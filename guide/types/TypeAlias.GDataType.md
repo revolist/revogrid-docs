@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.31.8](README.md) / GDataType
+[RevoGrid Documentation v4.32.2](README.md) / GDataType
 
 # Type Alias: GDataType
 
@@ -8,4 +8,4 @@ type GDataType: DataType | ColumnRegular;
 
 ## Defined in
 
-[src/store/dataSource/data.store.ts:35](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/store/dataSource/data.store.ts#L35)
+[src/store/dataSource/data.store.ts:35](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/store/dataSource/data.store.ts#L35)

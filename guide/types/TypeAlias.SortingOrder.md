@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.31.8](README.md) / SortingOrder
+[RevoGrid Documentation v4.32.2](README.md) / SortingOrder
 
 # Type Alias: SortingOrder
 
@@ -10,4 +10,4 @@ Current sorting order per column property.
 
 ## Defined in
 
-[src/plugins/sorting/sorting.types.ts:6](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/sorting/sorting.types.ts#L6)
+[src/plugins/sorting/sorting.types.ts:6](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/sorting/sorting.types.ts#L6)

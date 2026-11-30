@@ -284,6 +284,16 @@ Type: `Promise<any[]>`
 
 
 
+### `isGridReady() => Promise<boolean>`
+
+Whether this grid has completed its initial provider and plugin setup.
+
+#### Returns
+
+Type: `Promise<boolean>`
+
+
+
 ### `refresh(type?: DimensionRows | "all") => Promise<void>`
 
 Refreshes data viewport.

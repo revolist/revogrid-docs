@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.31.8](README.md) / ReadOnlyFormat
+[RevoGrid Documentation v4.32.2](README.md) / ReadOnlyFormat
 
 # Type Alias: ReadOnlyFormat\<TModel, TColumn\>
 
@@ -22,4 +22,4 @@ ColumnDataSchemaModel.
 
 ## Defined in
 
-[src/types/interfaces.ts:102](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/types/interfaces.ts#L102)
+[src/types/interfaces.ts:102](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L102)
