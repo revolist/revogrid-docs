@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import { fileURLToPath, URL } from 'node:url'
 import { type DefaultTheme, defineConfig, type HeadConfig, type UserConfig } from 'vitepress'
 import svgLoader from 'vite-svg-loader'
@@ -209,6 +210,15 @@ const archiveControlledHead = (head: HeadConfig[] | undefined): HeadConfig[] | u
 
     return true
   })
+}
+
+const require = createRequire(import.meta.url)
+let hasPdfJs = false
+try {
+  require.resolve('pdfjs-dist/build/pdf.mjs')
+  hasPdfJs = true
+} catch {
+  // PDF viewer support is optional.
 }
 
 const config: UserConfig<DefaultTheme.Config> = {
@@ -603,6 +613,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       ],
     },
     build: {
+      rollupOptions: { external: hasPdfJs ? [] : [/^pdfjs-dist(?:\/|$)/] },
       sourcemap: false,
     },
     optimizeDeps: {

@@ -9,6 +9,8 @@ const ignoredDirectories = new Set([
   'cache',
   'dist',
   'node_modules',
+  'output',
+  'policies',
   'reports',
   'revogrid-demos',
 ])
@@ -45,13 +47,16 @@ test('public docs never describe the Pro trial as a request workflow', () => {
   assert.deepEqual(staleFiles, [])
 })
 
-test('Excel landing uses the install-accurate Pro trial CTA and preserves its route', () => {
+test('Excel landing CTAs use the configured demo links', () => {
+  const content = readFileSync(join(root, 'excel-data-grid.md'), 'utf8')
+  assert.equal((content.match(/primary: \{ label: Demos, href: \/demo\/ \}/g) || []).length, 2)
   for (const file of [
     'excel-data-grid/ExcelHeroSection.vue',
     'excel-data-grid/ExcelClosingSection.vue',
   ]) {
     const source = readFileSync(join(root, file), 'utf8')
-    assert.match(source, /href="\/trial"[^>]*>Get Pro Trial<\/ProDocButton>/)
+    assert.match(source, /:href="content\.primary\.href"/)
+    assert.match(source, /content\.primary\.label/)
     assert.doesNotMatch(source, /Request\s+Pro\s+Trial/)
   }
 })
