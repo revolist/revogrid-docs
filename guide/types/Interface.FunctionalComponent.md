@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.31.8](README.md) / FunctionalComponent
+[RevoGrid Documentation v4.32.1](README.md) / FunctionalComponent
 
 # Interface: FunctionalComponent()\<T\>
 

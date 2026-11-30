@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.31.8](README.md) / RowResizeEventDetail
+[RevoGrid Documentation v4.32.1](README.md) / RowResizeEventDetail
 
 # Type Alias: RowResizeEventDetail
 
@@ -17,13 +17,13 @@ type RowResizeEventDetail: {
 
 | Name | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| `index` | `number` | Boundary row whose handle started the gesture. | [src/plugins/row-resize/row-resize.types.ts:22](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/row-resize/row-resize.types.ts#L22) |
-| `indexes` | `number`[] | All virtual row indexes affected by this gesture. | [src/plugins/row-resize/row-resize.types.ts:24](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/row-resize/row-resize.types.ts#L24) |
-| `originalEvent` | `PointerEvent` | Most recent pointer event associated with this lifecycle event. | [src/plugins/row-resize/row-resize.types.ts:30](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/row-resize/row-resize.types.ts#L30) |
-| `previousSizes` | [`ViewSettingSizeProp`](TypeAlias.ViewSettingSizeProp.md) | Heights at the start of the gesture. | [src/plugins/row-resize/row-resize.types.ts:28](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/row-resize/row-resize.types.ts#L28) |
-| `rowType` | [`DimensionRows`](TypeAlias.DimensionRows.md) | Row dimension containing the resized rows. | [src/plugins/row-resize/row-resize.types.ts:20](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/row-resize/row-resize.types.ts#L20) |
-| `size` | `number` | Current absolute height applied to every affected row. | [src/plugins/row-resize/row-resize.types.ts:26](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/row-resize/row-resize.types.ts#L26) |
+| `index` | `number` | Boundary row whose handle started the gesture. | [src/plugins/row-resize/row-resize.types.ts:22](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/row-resize/row-resize.types.ts#L22) |
+| `indexes` | `number`[] | All virtual row indexes affected by this gesture. | [src/plugins/row-resize/row-resize.types.ts:24](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/row-resize/row-resize.types.ts#L24) |
+| `originalEvent` | `PointerEvent` | Most recent pointer event associated with this lifecycle event. | [src/plugins/row-resize/row-resize.types.ts:30](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/row-resize/row-resize.types.ts#L30) |
+| `previousSizes` | [`ViewSettingSizeProp`](TypeAlias.ViewSettingSizeProp.md) | Heights at the start of the gesture. | [src/plugins/row-resize/row-resize.types.ts:28](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/row-resize/row-resize.types.ts#L28) |
+| `rowType` | [`DimensionRows`](TypeAlias.DimensionRows.md) | Row dimension containing the resized rows. | [src/plugins/row-resize/row-resize.types.ts:20](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/row-resize/row-resize.types.ts#L20) |
+| `size` | `number` | Current absolute height applied to every affected row. | [src/plugins/row-resize/row-resize.types.ts:26](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/row-resize/row-resize.types.ts#L26) |
 
 ## Defined in
 
-[src/plugins/row-resize/row-resize.types.ts:18](https://github.com/revolist/revogrid/blob/d3fcbce83dfdc16a79a05fb2ad67e78e03bb7bb7/src/plugins/row-resize/row-resize.types.ts#L18)
+[src/plugins/row-resize/row-resize.types.ts:18](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/row-resize/row-resize.types.ts#L18)
