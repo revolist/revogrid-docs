@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.1](README.md) / ColumnTypes
+[RevoGrid Documentation v4.32.2](README.md) / ColumnTypes
 
 # Type Alias: ColumnTypes
 
@@ -15,4 +15,4 @@ The keys are the names of the column types and the values are the corresponding 
 
 ## Defined in
 
-[src/types/interfaces.ts:146](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/types/interfaces.ts#L146)
+[src/types/interfaces.ts:146](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L146)

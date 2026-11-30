@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.1](README.md) / GDimension
+[RevoGrid Documentation v4.32.2](README.md) / GDimension
 
 # Type Alias: GDimension
 
@@ -8,4 +8,4 @@ type GDimension: DimensionRows | DimensionCols;
 
 ## Defined in
 
-[src/store/dataSource/data.store.ts:36](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/store/dataSource/data.store.ts#L36)
+[src/store/dataSource/data.store.ts:36](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/store/dataSource/data.store.ts#L36)

@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.1](README.md) / ColumnAutoSizeMode
+[RevoGrid Documentation v4.32.2](README.md) / ColumnAutoSizeMode
 
 # Enumeration: ColumnAutoSizeMode
 
@@ -6,6 +6,6 @@
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| `autoSizeAll` | `"autoSizeAll"` | [src/plugins/column.auto-size.plugin.ts:61](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/column.auto-size.plugin.ts#L61) |
-| `autoSizeOnTextOverlap` | `"autoSizeOnTextOverlap"` | [src/plugins/column.auto-size.plugin.ts:59](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/column.auto-size.plugin.ts#L59) |
-| `headerClickAutosize` | `"headerClickAutoSize"` | [src/plugins/column.auto-size.plugin.ts:57](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/column.auto-size.plugin.ts#L57) |
+| `autoSizeAll` | `"autoSizeAll"` | [src/plugins/column.auto-size.plugin.ts:61](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/column.auto-size.plugin.ts#L61) |
+| `autoSizeOnTextOverlap` | `"autoSizeOnTextOverlap"` | [src/plugins/column.auto-size.plugin.ts:59](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/column.auto-size.plugin.ts#L59) |
+| `headerClickAutosize` | `"headerClickAutoSize"` | [src/plugins/column.auto-size.plugin.ts:57](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/column.auto-size.plugin.ts#L57) |

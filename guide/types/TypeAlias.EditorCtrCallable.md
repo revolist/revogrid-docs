@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.1](README.md) / EditorCtrCallable
+[RevoGrid Documentation v4.32.2](README.md) / EditorCtrCallable
 
 # Type Alias: EditorCtrCallable()
 
@@ -22,4 +22,4 @@ Editor component callable function
 
 ## Defined in
 
-[src/types/selection.ts:190](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/types/selection.ts#L190)
+[src/types/selection.ts:190](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/selection.ts#L190)

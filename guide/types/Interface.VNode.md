@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.1](README.md) / VNode
+[RevoGrid Documentation v4.32.2](README.md) / VNode
 
 # Interface: VNode
 

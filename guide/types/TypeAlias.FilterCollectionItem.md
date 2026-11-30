@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.1](README.md) / FilterCollectionItem
+[RevoGrid Documentation v4.32.2](README.md) / FilterCollectionItem
 
 # Type Alias: FilterCollectionItem
 
@@ -13,9 +13,9 @@ type FilterCollectionItem: {
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `type` | [`FilterType`](TypeAlias.FilterType.md) | [src/plugins/filter/filter.types.ts:173](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/filter/filter.types.ts#L173) |
-| `value` | `any` | [src/plugins/filter/filter.types.ts:174](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/filter/filter.types.ts#L174) |
+| `type` | [`FilterType`](TypeAlias.FilterType.md) | [src/plugins/filter/filter.types.ts:173](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/filter/filter.types.ts#L173) |
+| `value` | `any` | [src/plugins/filter/filter.types.ts:174](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/filter/filter.types.ts#L174) |
 
 ## Defined in
 
-[src/plugins/filter/filter.types.ts:172](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/filter/filter.types.ts#L172)
+[src/plugins/filter/filter.types.ts:172](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/filter/filter.types.ts#L172)

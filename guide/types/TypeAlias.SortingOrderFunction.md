@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.1](README.md) / SortingOrderFunction
+[RevoGrid Documentation v4.32.2](README.md) / SortingOrderFunction
 
 # Type Alias: SortingOrderFunction
 
@@ -12,4 +12,4 @@ Undefined comparator entries are treated as inactive sorting entries.
 
 ## Defined in
 
-[src/plugins/sorting/sorting.types.ts:13](https://github.com/revolist/revogrid/blob/f41314793ef5e0ecb05c1a761e5898309c282610/src/plugins/sorting/sorting.types.ts#L13)
+[src/plugins/sorting/sorting.types.ts:13](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/sorting/sorting.types.ts#L13)
