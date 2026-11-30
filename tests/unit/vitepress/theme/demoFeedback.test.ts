@@ -91,7 +91,7 @@ test('matches only catalogued demo routes after normalizing URLs, queries, and t
   assert.equal(getDemoByPath('/demo/planning')?.id, 'planning')
   assert.equal(getDemoByPath('/demo/grid-at-scale')?.id, 'grid-at-scale')
   assert.equal(getDemoByPath('/demo/hr')?.id, 'grid-at-scale')
-  assert.equal(getDemoByPath('/demo/color?from=pricing')?.id, 'project-tracker')
+  assert.equal(getDemoByPath('/demo/task-board?from=pricing')?.id, 'project-tracker')
   assert.equal(getDemoByPath('/guide/')?.id, undefined)
   assert.equal(getDemoByPath('/pricing')?.id, undefined)
 })

@@ -6,7 +6,8 @@ test('collapsed quarter headers use one row beneath an expanded year', async ({ 
     localStorage.removeItem('revogrid:pivot-showcase:preset:v1')
   })
   await page.goto('/demo/pivot')
-  await page.getByRole('tab', { name: 'Product Performance' }).click()
+  await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+  await page.getByRole('option', { name: 'Product Performance', exact: true }).click()
   await page.getByRole('button', { name: 'Expand 2025' }).first().click()
 
   const grid = page.locator('.financial-pivot-showcase revo-grid').first()

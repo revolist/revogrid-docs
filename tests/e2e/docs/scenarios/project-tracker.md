@@ -2,7 +2,7 @@
 
 Supplemental viewport/theme observations and live-checkout limitations: [catalog evidence matrix](README.md#viewport-and-theme-evidence). Apply [shared shell cases](shared-shell.md) alongside these cases; see [findings](observed-issues.md) for current failures.
 
-Route: `/demo/color`. Catalog ID: `project-tracker`.
+Route: `/demo/task-board`. Catalog ID: `project-tracker`.
 
 ## Evidence and setup
 
@@ -94,4 +94,4 @@ Repeat initial and primary interaction states in light and dark docs themes at 1
 
 Automated docs evidence: [Core/Pro docs suite](../core-pro-scenarios.spec.ts) passed TRACKER-001 initial fixture/toolbar controls, TRACKER-002 creation and cancellation, TRACKER-003 selection/Mark ready recovery, and the TRACKER-004 visible grouping, sort and reversible owner-column controls on 2026-09-10, including its narrow-layout check. [Checkbox styling checks](../../../../revogrid-demos/pro-project-table/tests/project-checkbox-styles.test.mjs) cover additional styling contracts.
 
-References: [route](../../../../demo/color.md), [view](../../../../revogrid-demos/pro-project-table/src/project-table.vue), [toolbar](../../../../revogrid-demos/pro-project-table/src/project-tracker/toolbar.ts), [seed data/draft](../../../../revogrid-demos/pro-project-table/src/project-tracker/data.ts), [shared contracts](../../../../revogrid-demos/pro-project-table/src/project-tracker.shared.ts).
+References: [route](../../../../demo/task-board.md), [view](../../../../revogrid-demos/pro-project-table/src/project-table.vue), [toolbar](../../../../revogrid-demos/pro-project-table/src/project-tracker/toolbar.ts), [seed data/draft](../../../../revogrid-demos/pro-project-table/src/project-tracker/data.ts), [shared contracts](../../../../revogrid-demos/pro-project-table/src/project-tracker.shared.ts).

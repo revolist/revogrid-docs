@@ -12,15 +12,12 @@ editLink: false
 
 <script setup>
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
 import FinancialDemo from '@revogrid-demos/pro-advanced-pivot/src/financial-demo.vue'
 </script>
 
-<DemoPageLayout demo-id="pivot-financial">
-  <div class="demo-main-widget"><FinancialDemo /></div>
+<DemoPageLayout demo-id="pivot-financial" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots"><FinancialDemo /></EmbeddedShowcaseShell>
 </DemoPageLayout>
-
-<style scoped>
-.demo-main-widget { min-height: 0; height: 100%; }
-</style>

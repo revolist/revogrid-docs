@@ -2,7 +2,8 @@ import { expect, test } from '@playwright/test'
 
 test('Product Performance prints display formats, labels and totals without changing raw exports', async ({ page }) => {
   await page.goto('/demo/pivot')
-  await page.getByRole('tab', { name: 'Product Performance', exact: true }).click()
+  await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+  await page.getByRole('option', { name: 'Product Performance', exact: true }).click()
   const grid = page.locator('.financial-pivot-showcase revo-grid').first()
   await expect(grid.getByRole('columnheader').filter({ hasText: 'Grand Total Revenue' }).first()).toBeVisible()
   const result = await grid.evaluate(async (element: any) => {

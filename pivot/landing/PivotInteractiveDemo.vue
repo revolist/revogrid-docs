@@ -73,7 +73,7 @@ import RevoGrid, { type GridPlugin } from '@revolist/vue3-datagrid'
 import { AGG_MODES, RAW, REGIONS, type AggMode } from './pivotLandingData'
 import { PivotPlugin, type PivotConfig } from '../../.vitepress/revogrid-pivot-shim'
 import { commonAggregators } from '../../.vitepress/revogrid-pro-shim'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 
 const agg = ref<AggMode>('sum')

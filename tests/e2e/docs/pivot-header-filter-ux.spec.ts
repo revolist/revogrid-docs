@@ -9,7 +9,8 @@ test('financial Pivot keeps filters in menus instead of header search rows', asy
   const grid = page.locator('.financial-pivot-showcase revo-grid').first()
 
   for (const preset of ['Profitability', 'Sales Overview']) {
-    await page.getByRole('tab', { name: preset }).click()
+    await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+    await page.getByRole('option', { name: preset, exact: true }).click()
     await expect(grid.locator('revogr-header .rgHeaderCell').first()).toBeVisible()
     await expect(grid.locator('revogr-header input[type="text"]')).toHaveCount(0)
 

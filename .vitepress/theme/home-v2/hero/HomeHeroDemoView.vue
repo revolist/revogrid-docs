@@ -78,7 +78,7 @@ import { useHeroProduct } from './useHeroProduct'
 import HomeHeroCharts from './HomeHeroCharts.vue'
 import HeroBudgetChart from './HeroBudgetChart.vue'
 import HeroPivotControls from './HeroPivotControls.vue'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 
 const props = defineProps<{
   view: HeroView

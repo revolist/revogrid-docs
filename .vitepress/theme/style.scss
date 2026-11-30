@@ -1,3 +1,5 @@
+@use '@revolist/ui/styles/_cell-editor-frame.scss' as editor-frame;
+
 /**
  * Customize default theme styling by overriding CSS variables:
  * https://github.com/vuejs/vitepress/blob/main/src/client/theme-default/styles/vars.css
@@ -784,4 +786,11 @@ revo-grid:not(.skip-style) {
 // Keep the property booking overlay inside the docs viewport.
 .property-booking-dialog.rv-dialog-overlay {
   --rv-dialog-width: min(600px, calc(100vw - 32px));
+}
+
+// Keep grid text editors consistent across demos, including those with their
+// own focus-visible styles for form controls.
+:is(body, .workbench, .forecast) revo-grid revogr-edit > input:not([type='checkbox'], [type='range'], [type='hidden']):focus-visible {
+  @include editor-frame.cell-editor-frame;
+  box-shadow: none;
 }

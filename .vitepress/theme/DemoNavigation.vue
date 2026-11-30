@@ -44,15 +44,16 @@
             v-show="isGroupExpanded(group)"
             class="demo-nav__children"
           >
+            <template v-for="(item, index) in group.items" :key="item.id">
+            <h3 v-if="group.id === 'showcases' && (index === 0 || showcaseSection(item.id) !== showcaseSection(group.items[index - 1].id))" class="demo-nav__subheading">{{ showcaseSection(item.id) }}</h3>
             <a
-              v-for="item in group.items"
-              :key="item.id"
               :href="item.href"
               :class="{ active: active(item.href) }"
               @click="open = false"
               ><FontAwesomeSvgIcon :name="item.icon" /><span>{{ item.label }}</span
               ><small v-if="item.plan">{{ item.plan }}</small></a
             >
+            </template>
           </div>
         </section>
         <p v-if="!hasSearchMatches">No matching demos</p>
@@ -72,6 +73,7 @@ import { useScrollLock } from '@vueuse/core'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { inBrowser, useRoute } from 'vitepress'
 import { PRODUCT_CATALOG, type DemoId } from '../../commercial/productCatalog'
+import { ADVANCED_GRID_SHOWCASES } from '../../commercial/advancedGridShowcases.ts'
 import { getDemoPageConfig } from './demoPageLayout'
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue'
 const route = useRoute()
@@ -159,6 +161,43 @@ const pinnedGroup = {
 }
 const featureGroups = [
   {
+    id: 'showcases',
+    label: 'Showcases',
+    icon: 'app',
+    items: [
+      ...ADVANCED_GRID_SHOWCASES.filter(({ id }) => id !== 'service-visits' && id !== 'job-schedule' && id !== 'reliability-index').flatMap(({ id, title }) => [
+        ...(id === 'project-budget' ? [createItem('project-tracker', 'Task Board', '/demo/task-board', 'listCheck', ['Color', 'Data grid'])] : []),
+        createItem(id, title, PRODUCT_CATALOG.demos[id].pageUrl, 'grid', ['Data grid']),
+      ]),
+      createItem('excel', 'Collaboration', '/demo/excel', 'users', [
+        'Excel',
+        'Spreadsheet',
+        'Data grid',
+      ]),
+      createItem('service-visits', 'Visit Planner', PRODUCT_CATALOG.demos['service-visits'].pageUrl, 'grid', ['Data grid']),
+      createItem('job-schedule', 'Crew Timesheets', PRODUCT_CATALOG.demos['job-schedule'].pageUrl, 'grid', ['Data grid']),
+      createItem('pivot-charts', 'Charts dashboard', '/demo/pivot-charts', 'chartColumn', ['Pivot']),
+      createItem('pivot-financial', 'Financial analysis', '/demo/pivot-financial', 'chartColumn', [
+        'Pivot',
+      ]),
+      createItem('pivot-operations', 'Ticket investigation', '/demo/pivot-operations', 'chartColumn', [
+        'Pivot',
+      ]),
+      createItem('reliability-index', 'Service Health', PRODUCT_CATALOG.demos['reliability-index'].pageUrl, 'chartColumn'),
+      createItem('property-booking', 'Property booking', '/demo/property-booking', 'calendarDays', [
+        'Scheduler',
+        'Reservations',
+        'Hospitality',
+        'Nightly stays',
+      ]),
+      createItem('event-scheduler', 'Shift scheduling', '/demo/event-scheduler', 'calendarDays', [
+        'Scheduler',
+        'Calendar',
+        'Event scheduler',
+      ]),
+    ],
+  },
+  {
     id: 'data-grid',
     label: 'Data grid',
     icon: 'grid',
@@ -173,8 +212,6 @@ const featureGroups = [
         'Row master',
       ]),
       createItem('audit-history', 'Audit history', '/demo/audit-history', 'edit'),
-      createItem('project-tracker', 'Project tracker', '/demo/color', 'listCheck', ['Color']),
-      createItem('excel', 'Collaboration', '/demo/excel', 'users', ['Excel', 'Spreadsheet']),
       createItem('project-portfolio', 'Row Grouping', '/demo/project-portfolio', 'chart', [
         'Project portfolio',
       ]),
@@ -186,9 +223,6 @@ const featureGroups = [
     icon: 'chartColumn',
     items: [
       createItem('pivot', 'Pivot table', '/demo/pivot', 'chartColumn'),
-      createItem('pivot-charts', 'Charts dashboard', '/demo/pivot-charts', 'chartColumn'),
-      createItem('pivot-financial', 'Financial analysis', '/demo/pivot-financial', 'chartColumn'),
-      createItem('pivot-operations', 'Ticket investigation', '/demo/pivot-operations', 'chartColumn'),
       createItem('pivot-import', 'Pivot your data', '/demo/pivot-import', 'chartColumn'),
       createItem('pivot-scale', 'Pivot at scale', '/demo/pivot-scale', 'chartColumn'),
     ],
@@ -215,11 +249,6 @@ const featureGroups = [
     items: [
       createItem('scheduler-basic', 'Basic scheduler', '/demo/scheduler-basic', 'calendarDays', ['Resource timeline', 'Events', 'Drag and drop']),
       createItem('calendar', 'Calendar', '/demo/calendar', 'calendarDays', ['Events', 'Week', 'Month', 'Schedule']),
-      createItem('property-booking', 'Property booking', '/demo/property-booking', 'calendarDays', ['Reservations', 'Hospitality', 'Nightly stays']),
-      createItem('event-scheduler', 'Shift scheduling', '/demo/event-scheduler', 'calendarDays', [
-        'Calendar',
-        'Event scheduler',
-      ]),
     ],
   },
   {
@@ -239,6 +268,11 @@ const featureGroups = [
   },
 ]
 const featureGroupIds = new Set(featureGroups.map(group => group.id))
+function showcaseSection(id: DemoId) {
+  if (id === 'pivot-charts' || id === 'pivot-financial' || id === 'pivot-operations' || id === 'reliability-index') return 'Pivot & Charts'
+  if (id === 'property-booking' || id === 'event-scheduler') return 'Scheduler'
+  return 'Data Grid'
+}
 const queryValue = computed(() => query.value.trim().toLowerCase())
 const filteredPinnedItems = computed(() => {
   if (!queryValue.value) return pinnedGroup.items
@@ -264,6 +298,7 @@ function matchesSearch(
   return (
     !value ||
     group.label.toLowerCase().includes(value) ||
+    (group.id === 'showcases' && showcaseSection(item.id).toLowerCase().includes(value)) ||
     item.searchTerms.some(term => term.includes(value))
   )
 }
@@ -423,6 +458,16 @@ function active(href: string) {
   scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
+.demo-nav__subheading {
+  margin: 26px 8px 4px;
+  color: var(--vp-c-text-2);
+  font-size: 10px;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+.demo-nav__subheading:first-child { margin-top: 14px; }
 .demo-nav__pinned {
   flex: none;
   margin-top: 12px;

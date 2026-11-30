@@ -16,19 +16,26 @@ head:
 
 <script setup>
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/scheduler/styles.css'
-import { defineAsyncComponent } from 'vue'
+import { defineAsyncComponent, ref } from 'vue'
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
+import plusIcon from '@fortawesome/fontawesome-free/svgs/solid/plus.svg?raw'
+const booking = ref()
+function addBooking() { booking.value?.querySelector('button[aria-label="New booking"]')?.click() }
 
 const PropertyBooking = defineAsyncComponent(() =>
   import('@revogrid-demos/pro-advanced-scheduler/src/examples/property-booking/PropertyBooking.vue')
 )
 </script>
 
-<DemoPageLayout demo-id="property-booking">
-  <div class="demo-main-widget">
+<DemoPageLayout demo-id="property-booking" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots">
+    <template #leading><button class="rv-btn rv-btn-primary demo-shell__add" type="button" aria-label="New booking" title="New booking" @click="addBooking" v-html="plusIcon" /></template>
+  <div ref="booking" class="demo-main-widget">
     <PropertyBooking />
   </div>
+  </EmbeddedShowcaseShell>
 </DemoPageLayout>
 
 <style scoped>
@@ -37,4 +44,12 @@ const PropertyBooking = defineAsyncComponent(() =>
   height: 100%;
   border-radius: 0;
 }
+.demo-main-widget :deep(.property-booking-demo__toolbar > button[aria-label='New booking']) { display: none; }
+.demo-main-widget :deep(.rv-calendar-navigator > .rv-date-picker) { display: none; }
+.demo-main-widget :deep(.rv-calendar-navigator > button) { border-radius: 0; box-shadow: none; }
+.demo-main-widget :deep(.rv-calendar-navigator > button + button) { margin-inline-start: 0; border-inline-start: 0; }
+.demo-main-widget :deep(.rv-calendar-navigator > button:first-child) { border-start-start-radius: 8px; border-end-start-radius: 8px; }
+.demo-main-widget :deep(.rv-calendar-navigator > button:nth-child(3)) { border-start-end-radius: 8px; border-end-end-radius: 8px; }
+.demo-main-widget :deep(.property-booking-demo) { height: 100%; min-height: 0; }
+.demo-main-widget :deep(.property-booking-demo__grid) { min-height: 0; flex: 1 1 0; }
 </style>

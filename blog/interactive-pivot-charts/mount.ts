@@ -6,7 +6,7 @@ import {
   type PivotChartRef,
   type PivotConfig,
 } from '@revolist/pivot'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 import { sales } from './sales'
 import { salesChartCsv } from './csv'

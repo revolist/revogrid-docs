@@ -60,7 +60,8 @@ test('financial Pivot keeps generated value headers free of inline filters', asy
 
 test('Running total Country label leaves its menu filter reachable', async ({ page }) => {
   await page.goto('/demo/pivot-financial')
-  await page.getByRole('tab', { name: 'Running total', exact: true }).click()
+  await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+  await page.getByRole('option', { name: 'Running total', exact: true }).click()
   const country = page.getByRole('columnheader', { name: /^Country(?:\s*[↑↓])?$/ }).first()
   await expectHeaderControls(country)
   await country.locator('.rv-filter').click()
@@ -69,7 +70,8 @@ test('Running total Country label leaves its menu filter reachable', async ({ pa
 
 test('Profitability Rows sort arrow stays aligned across expanded year headers', async ({ page }) => {
   await page.goto('/demo/pivot')
-  await page.getByRole('tab', { name: 'Profitability', exact: true }).click()
+  await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+  await page.getByRole('option', { name: 'Profitability', exact: true }).click()
   await page.getByRole('button', { name: 'Expand 2025', exact: true }).click()
   await expect(page.getByRole('button', { name: 'Collapse 2025', exact: true })).toBeVisible()
   const rows = page.getByRole('columnheader', { name: /^Rows(?:\s*[↑↓])?$/ }).first()

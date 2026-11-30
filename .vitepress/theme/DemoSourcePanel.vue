@@ -3,7 +3,7 @@
   <aside
     ref="panelRef"
     class="demo-source"
-    :class="{ 'demo-source--mobile-fullscreen': mobileFullscreen }"
+    :class="{ 'demo-source--mobile-fullscreen': mobileFullscreen, 'demo-source--overlay': overlay }"
     role="dialog"
     aria-modal="true"
     aria-label="Example source code"
@@ -16,6 +16,7 @@
           :key="id"
           type="button"
           role="tab"
+          class="rv-btn rv-btn-ghost"
           :aria-selected="framework === id"
           :class="{ active: framework === id }"
           @click="selectFramework(id as DemoSourceFramework)"
@@ -25,14 +26,23 @@
       </nav>
       <div class="demo-source__header-actions">
         <button
-          class="demo-source__fullscreen"
+          class="demo-source__copy rv-btn rv-btn-ghost"
+          type="button"
+          :aria-label="copyState"
+          :title="copyState"
+          :disabled="loading || !!error"
+          @click="copy(rawSource)"
+        ><FontAwesomeSvgIcon name="copy" /></button>
+        <span class="demo-source__copy-status" role="status" aria-live="polite">{{ copyState === 'Copy file' ? '' : copyState }}</span>
+        <button
+          class="demo-source__fullscreen rv-btn rv-btn-ghost"
           type="button"
           :aria-label="fullscreen ? 'Exit full screen code' : 'Full screen code'"
           :title="fullscreen ? 'Exit full screen' : 'Full screen'"
           @click="toggleFullscreen"
         >
           <FontAwesomeSvgIcon name="expand" /></button
-        ><button ref="closeRef" type="button" aria-label="Back to demo" @click="$emit('close')">
+        ><button ref="closeRef" class="rv-btn rv-btn-ghost" type="button" aria-label="Back to demo" @click="$emit('close')">
           <span class="demo-source__back">Back to demo</span
           ><span class="demo-source__close" aria-hidden="true">×</span>
         </button>
@@ -40,7 +50,7 @@
     </div>
     <label class="demo-source__file"
       ><span>File</span
-      ><select v-model.number="fileIndex">
+      ><select v-model.number="fileIndex" v-rv-control class="rv-control">
         <option v-for="(item, index) in current.files" :key="item.path" :value="index">
           {{ item.label }}
         </option>
@@ -50,14 +60,11 @@
       <p v-if="loading">Loading source…</p>
       <div v-else-if="error">
         <p>{{ error }}</p>
-        <button type="button" @click="load">Retry</button>
+        <button class="rv-btn rv-btn-ghost" type="button" @click="load">Retry</button>
       </div>
       <pre v-else-if="plainText"><code>{{ rawSource }}</code></pre>
       <div v-else v-html="highlighted"></div>
     </div>
-    <footer>
-      <button type="button" @click="copy(rawSource)">{{ copyState }}</button>
-    </footer>
   </aside>
   </Teleport>
 </template>
@@ -65,10 +72,13 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { codeToHtml } from 'shiki'
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue'
+import { vRvControl } from '@revolist/ui/vue-control'
+import '@revolist/ui/styles.css'
 import { loadDemoSource, type DemoSourceFramework, type DemoSourceEntry } from './demoSources'
 const props = defineProps<{
   sources: Record<DemoSourceFramework, DemoSourceEntry>
   dark: boolean
+  overlay?: boolean
 }>()
 const emit = defineEmits<{ close: []; framework: [value: DemoSourceFramework]; copy: [] }>()
 const remembered =
@@ -171,7 +181,7 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFulls
 <style scoped>
 .demo-source {
   display: grid;
-  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto minmax(0, 1fr);
   width: 420px;
   min-width: 420px;
   height: 100%;
@@ -185,6 +195,14 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFulls
   min-width: 0;
   border-left: 0;
 }
+.demo-source--overlay {
+  position: absolute;
+  z-index: 3;
+  inset: 0 0 0 auto;
+  width: min(720px, 100%);
+  min-width: 0;
+  box-shadow: -8px 0 28px rgb(0 0 0 / 16%);
+}
 .demo-source.demo-source--mobile-fullscreen {
   position: fixed;
   z-index: 1000;
@@ -194,7 +212,6 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFulls
   height: 100dvh;
   border: 0;
 }
-.demo-source footer,
 .demo-source nav,
 .demo-source__file,
 .demo-source__toolbar,
@@ -209,14 +226,18 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFulls
   padding: 0 18px;
   border-bottom: 1px solid var(--vp-c-divider);
 }
-.demo-source button,
 .demo-source select {
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
   background: var(--vp-c-bg);
   color: inherit;
 }
+.demo-source button {
+  border: 0;
+  color: inherit;
+}
 .demo-source__header-actions {
+  position: relative;
   flex: none;
   gap: 8px;
   margin-bottom: 6px;
@@ -226,14 +247,14 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFulls
   padding: 0 10px;
   font-size: 13px;
 }
-.demo-source__header-actions .demo-source__fullscreen {
+.demo-source__header-actions :is(.demo-source__fullscreen, .demo-source__copy) {
   display: inline-flex;
   width: 34px;
   align-items: center;
   justify-content: center;
   padding: 0;
 }
-.demo-source__fullscreen :deep(.fa-svg-icon) {
+.demo-source__header-actions :is(.demo-source__fullscreen, .demo-source__copy) :deep(.fa-svg-icon) {
   width: 15px;
   height: 15px;
 }
@@ -284,14 +305,20 @@ onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFulls
   font-size: 12px !important;
   line-height: 19px !important;
 }
-.demo-source footer {
-  justify-content: flex-start;
-  padding: 12px 18px;
-  border-top: 1px solid var(--vp-c-divider);
+.demo-source__copy-status {
+  position: absolute;
+  z-index: 1;
+  top: 100%;
+  right: 76px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--vp-c-text-1);
+  color: var(--vp-c-bg);
+  font-size: 12px;
+  white-space: nowrap;
 }
-.demo-source footer button {
-  height: 30px;
-  padding: 0 9px;
+.demo-source__copy-status:empty {
+  display: none;
 }
 @media (max-width: 1099px) {
   .demo-source {

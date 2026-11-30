@@ -1,3 +1,4 @@
+import { ADVANCED_GRID_SHOWCASES, type AdvancedGridShowcaseId } from '../../commercial/advancedGridShowcases.ts'
 import {
   PRODUCT_CATALOG,
   type CatalogDemo,
@@ -26,7 +27,18 @@ export interface DemoPageConfig extends DemoPageContent {
   pricingUrl: string
 }
 
+const advancedGridContent = Object.fromEntries(
+  ADVANCED_GRID_SHOWCASES.map(({ id, title, description, directory, source }) => [id, {
+    title, description,
+    implementationUrl: id === 'category-forecast'
+      ? 'https://github.com/revolist/revogrid-demos/blob/main/pro-category-forecast/src/forecast.ts'
+      : `https://github.com/revolist/revogrid-demos/blob/main/pro-advanced-grids/src/examples/${directory}/${source}`,
+    featureBadges: [{ label: 'Interactive data grid', source: '@revolist/revogrid + @revolist/revogrid-pro' }],
+  }]),
+) as Record<AdvancedGridShowcaseId, DemoPageContent>
+
 const DEMO_PAGE_CONTENT = {
+  ...advancedGridContent,
   'grid-at-scale': {
     title: 'Grid at Scale Demo',
     description: 'Explore fast editing, filtering, and sorting across a large virtualized dataset.',
@@ -54,7 +66,7 @@ const DEMO_PAGE_CONTENT = {
     ],
   },
   'project-tracker': {
-    title: 'Project Tracker Demo',
+    title: 'Task Board',
     description:
       'Manage owners, priorities, statuses, and deadlines in an editable project workspace.',
     implementationUrl:

@@ -1,7 +1,7 @@
 async page=>{
   page.setDefaultTimeout(8000);
   await page.setViewportSize({width:1440,height:1000});
-  await page.goto('http://127.0.0.1:49283/demo/color',{waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:49283/demo/task-board',{waitUntil:'domcontentloaded'});
   const grid=page.locator('revo-grid.project-tracker-grid');
   await grid.locator('.rgCell').first().waitFor();
   const results=[];

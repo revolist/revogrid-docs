@@ -163,7 +163,7 @@ recommended:
 #       target: _self
 #     - title: Spreadsheet Editing
 #       description: Selection, copy/paste, keyboard navigation, and inline editors.
-#       link: /demo/color
+#       link: /demo/task-board
 #       type: editing
 #       target: _self
 #     - title: Custom Cell Types
@@ -218,7 +218,7 @@ developer:
     - text: Read docs
       link: /guide/
     - text: View examples
-      link: /demo/color
+      link: /demo/task-board
       target: _self
   tabs:
     - id: angular

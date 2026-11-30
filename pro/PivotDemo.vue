@@ -99,7 +99,7 @@ import {
   usePivotShowcaseCharts,
 } from '../pivot/page-layout/usePivotShowcaseCharts'
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 
 defineProps<{ resolveLink: (href: string) => string }>()

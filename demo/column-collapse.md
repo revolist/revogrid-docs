@@ -15,8 +15,9 @@ head:
 ---
 
 <script setup>
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import { defineAsyncComponent } from 'vue'
 
 const ColumnCollapseDemo = defineAsyncComponent(() =>
@@ -24,10 +25,12 @@ const ColumnCollapseDemo = defineAsyncComponent(() =>
 )
 </script>
 
-<DemoPageLayout demo-id="column-collapse">
+<DemoPageLayout demo-id="column-collapse" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots">
   <div class="demo-main-widget">
     <ColumnCollapseDemo />
   </div>
+  </EmbeddedShowcaseShell>
 </DemoPageLayout>
 
 <style scoped>

@@ -12,7 +12,7 @@ editLink: false
 
 <script setup>
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 import OperationsDemo from '@revogrid-demos/pro-advanced-pivot/examples/operations/src/OperationsDemo.vue'
 </script>

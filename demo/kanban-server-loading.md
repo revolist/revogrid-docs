@@ -15,8 +15,9 @@ head:
 ---
 
 <script setup>
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/kanban/styles.css'
 import { defineAsyncComponent } from 'vue'
 
@@ -25,10 +26,12 @@ const KanbanServerLoading = defineAsyncComponent(() =>
 )
 </script>
 
-<DemoPageLayout demo-id="kanban-server-loading">
+<DemoPageLayout demo-id="kanban-server-loading" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots">
   <div class="demo-main-widget">
     <KanbanServerLoading />
   </div>
+  </EmbeddedShowcaseShell>
 </DemoPageLayout>
 
 <style scoped>

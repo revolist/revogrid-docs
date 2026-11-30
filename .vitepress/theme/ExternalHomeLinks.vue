@@ -1,4 +1,4 @@
-<template></template>
+<template><span hidden aria-hidden="true" /></template>
 
 <script lang="ts" setup>
 import { nextTick, onMounted, watch } from 'vue'

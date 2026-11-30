@@ -27,7 +27,7 @@ import {
   type EventSchedulerResourceEntity,
 } from '@revolist/scheduler'
 
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/scheduler/styles.css'
 
 const { isDark } = useData()

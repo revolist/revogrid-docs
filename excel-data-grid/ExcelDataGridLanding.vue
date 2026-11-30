@@ -23,7 +23,7 @@
 </template>
 
 <script setup lang="ts">
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import ExcelCapabilitySection from './ExcelCapabilitySection.vue'
 import ExcelClipboardSection from './ExcelClipboardSection.vue'
 import ExcelClosingSection from './ExcelClosingSection.vue'

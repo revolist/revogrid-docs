@@ -438,7 +438,7 @@ Read the complete [clipboard operations guide](/guide/clipboard) for copy, paste
 The previous example uses the [MIT-licensed Core](/guide/licensing). Spreadsheet-heavy applications can add focused [RevoGrid Pro modules](/pro/) without replacing the grid.
 
 ```js
-import '@revolist/revogrid-pro/dist/revogrid-pro.css';
+import '@revolist/revogrid-pro/styles.css';
 
 import {
   AutoFillPlugin,

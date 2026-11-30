@@ -5,6 +5,7 @@ import { navbarEn } from './configs/navbar/index.ts'
 import { sidebarEn } from './configs/sidebar/index.ts'
 import dotenv from 'dotenv'
 import path from 'node:path'
+import { existsSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
 import { containerPreview } from './plugin.preview.ts'
@@ -71,13 +72,23 @@ const revogridDemosRoot = path.resolve(import.meta.dirname, '../revogrid-demos')
 const revogridDemoDataSuffix = '.revogrid-demo-source.ts'
 const localProPackageRoot = path.resolve(revogridProWorkspaceRoot, 'packages/pro')
 const standaloneProductNames = ['gantt', 'kanban', 'pivot', 'scheduler'] as const
-// Opt in for production-build verification against an unreleased workspace.
-// Normal publication continues to resolve installed package versions.
-const useLocalProPackages =
-  process.env.REVOGRID_USE_LOCAL_PACKAGES === '1' ||
-  process.env.npm_lifecycle_event === 'dev' ||
-  process.env.npm_lifecycle_script?.includes('vitepress dev') ||
-  process.argv.some(argument => argument === 'dev')
+// Opt in when developing against an unreleased workspace; otherwise use the
+// installed package versions in both development and production.
+const useLocalProPackages = process.env.REVOGRID_USE_LOCAL_PACKAGES === '1'
+const localSchedulerRoot = path.resolve(revogridProWorkspaceRoot, 'packages/scheduler/dist')
+// In local development, use a built workspace scheduler when available. The
+// published package remains the fallback for standalone docs and site builds.
+const useLocalScheduler = useLocalProPackages || (
+  process.env.NODE_ENV !== 'production' &&
+  existsSync(path.join(localSchedulerRoot, 'scheduler.js')) &&
+  existsSync(path.join(localSchedulerRoot, 'scheduler.css'))
+)
+const localSchedulerAliases = useLocalScheduler && !useLocalProPackages
+  ? [
+      { find: /^@revolist\/scheduler\/styles\.css$/, replacement: path.join(localSchedulerRoot, 'scheduler.css') },
+      { find: /^@revolist\/scheduler$/, replacement: path.join(localSchedulerRoot, 'scheduler.js') },
+    ]
+  : []
 const localProPackageAliases = useLocalProPackages
   ? [
       {
@@ -605,7 +616,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               '@revolist/gantt',
               '@revolist/kanban',
               '@revolist/pivot',
-              '@revolist/scheduler',
+              ...(useLocalScheduler ? [] : ['@revolist/scheduler']),
             ]),
         '@braintree/sanitize-url',
         'dayjs',
@@ -625,7 +636,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               '@revolist/scheduler',
             ],
           }
-        : {}),
+        : useLocalScheduler ? { exclude: ['@revolist/scheduler'] } : {}),
     },
     resolve: {
       // Nested demos must share the host grid and UI runtimes. UI bundles its
@@ -636,6 +647,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '@revolist/scheduler',
         '@revolist/ui',
         'preact',
+        'react',
+        'react-dom',
       ],
       extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json', '.svg'],
       alias: [
@@ -656,6 +669,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           replacement: `${path.resolve(import.meta.dirname, '../')}/`,
         },
         ...localProPackageAliases,
+        ...localSchedulerAliases,
         {
           find: 'dayjs/plugin/advancedFormat.js',
           replacement: 'dayjs/esm/plugin/advancedFormat',

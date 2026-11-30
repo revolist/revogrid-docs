@@ -64,7 +64,7 @@ test.describe('docs planning, Gantt and scheduler scenarios', () => {
     expect(errors).toEqual([])
   })
 
-  test('PLAN-04/09: selection indicators and fullscreen are reversible', async ({
+  test('PLAN-04/09: selection indicators remain usable', async ({
     page,
   }) => {
     const errors = docsErrors(page)
@@ -77,11 +77,7 @@ test.describe('docs planning, Gantt and scheduler scenarios', () => {
     await selection.nth(1).click()
     await expect(footer).toContainText('1 selected')
 
-    const fullscreen = page.getByRole('button', { name: 'Full screen', exact: true })
-    await fullscreen.click()
-    await expect(page.locator('.planning-demo:fullscreen')).toBeVisible()
-    await page.keyboard.press('Escape')
-    await expect(page.locator('.planning-demo:fullscreen')).toHaveCount(0)
+    await expect(page.getByRole('button', { name: 'Full screen', exact: true })).toHaveCount(0)
     expect(errors).toEqual([])
   })
 

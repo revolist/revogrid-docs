@@ -1,7 +1,8 @@
 <template>
-  <div class="demo-page-layout" :data-demo-id="demoId">
-    <header class="demo-page-header">
-      <div class="demo-page-heading">
+  <div class="demo-page-layout" :class="{ 'demo-page-layout--embedded': embeddedHeader }" :data-demo-id="demoId">
+    <h1 v-if="embeddedHeader && !embeddedHeaderSlots" class="demo-page-sr-title">{{ config.title }}</h1>
+    <header v-show="!embeddedHeader" class="demo-page-header">
+      <div v-if="!embeddedHeader" class="demo-page-heading">
         <div class="demo-page-title-row">
           <h1>{{ config.title }}</h1>
           <span class="demo-page-plan" :class="`demo-page-plan--${config.demo.planId}`">{{
@@ -11,45 +12,57 @@
         <p>{{ config.description }}</p>
       </div>
 
+      <Teleport :to="embeddedHeaderSlots?.actions ?? 'body'" :disabled="!embeddedHeader || !embeddedHeaderSlots">
       <div class="demo-page-header-actions" aria-label="Demo actions">
         <button
           v-if="sources"
           ref="sourceButtonRef"
-          class="rg-btn rg-btn--medium rg-btn-secondary"
+          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action' : 'rg-btn rg-btn--medium rg-btn-secondary'"
+          :aria-label="embeddedHeader ? 'Code' : undefined"
+          :title="embeddedHeader ? 'Code' : undefined"
           type="button"
           :aria-expanded="sourceOpen"
           @click="openSource"
         >
-          <FontAwesomeSvgIcon name="code" />Code
+          <FontAwesomeSvgIcon name="code" /><span v-if="!embeddedHeader">Code</span>
         </button>
         <a
-          class="rg-btn rg-btn--medium rg-btn-secondary"
+          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action' : 'rg-btn rg-btn--medium rg-btn-secondary'"
+          :aria-label="embeddedHeader ? 'GitHub' : undefined"
+          :title="embeddedHeader ? 'GitHub' : undefined"
           :href="config.implementationUrl"
           target="_blank"
           rel="noopener noreferrer"
-          ><FontAwesomeSvgIcon name="github" />GitHub</a
+          ><FontAwesomeSvgIcon name="github" /><span v-if="!embeddedHeader">GitHub</span></a
         >
-        <span id="demo-feedback-trigger-host" />
+        <span id="demo-feedback-trigger-host" :data-ui-buttons="embeddedHeader || undefined" />
         <a
-          class="rg-btn rg-btn--medium"
+          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-primary' : 'rg-btn rg-btn--medium'"
           :href="primaryCtaHref"
           @click="trackCta('header', 'try_in_project')"
         >
           Try in your app
         </a>
       </div>
+      </Teleport>
     </header>
+    <Teleport v-if="embeddedHeader && embeddedHeaderSlots" :to="embeddedHeaderSlots.titleSuffix">
+      <span class="demo-page-plan" :class="`demo-page-plan--${config.demo.planId}`">{{
+        config.demo.planId === 'pro-advanced' ? 'Advanced' : config.planLabel
+      }}</span>
+    </Teleport>
 
     <div class="demo-page-stage" :class="{ 'source-open': sourceOpen }">
       <div ref="workspaceRef" class="demo-page-workspace">
         <ClientOnly>
-          <slot />
+          <slot :set-header-slots="setHeaderSlots" :title="config.title" :description="config.description" />
         </ClientOnly>
       </div>
       <DemoSourcePanel
         v-if="sourceOpen && sources"
         :sources="sources"
         :dark="isDark"
+        :overlay="embeddedHeader"
         @close="closeSource"
         @framework="trackSourceFramework"
         @copy="trackSourceCopy"
@@ -59,7 +72,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
 import { useData } from 'vitepress'
 import type { DemoId } from '../../commercial/productCatalog'
 import { createDemoPageAnalyticsEvent, getDemoPageConfig } from './demoPageLayout'
@@ -67,8 +80,16 @@ import { getAnalyticsExperimentVariant, trackSiteAnalytics } from './siteAnalyti
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue'
 import DemoSourcePanel from './DemoSourcePanel.vue'
 import { getDemoSources, type DemoSourceFramework } from './demoSources'
+import '@revolist/ui/styles.css'
 
-const props = defineProps<{ demoId: DemoId }>()
+interface EmbeddedHeaderSlots {
+  titleSuffix: HTMLElement
+  actions: HTMLElement
+}
+
+const props = defineProps<{ demoId: DemoId; embeddedHeader?: boolean }>()
+const embeddedHeaderSlots = shallowRef<EmbeddedHeaderSlots | null>(null)
+const setHeaderSlots = (slots: EmbeddedHeaderSlots) => { embeddedHeaderSlots.value = slots }
 const config = computed(() => getDemoPageConfig(props.demoId))
 const workspaceRef = ref<HTMLElement>()
 const primaryCtaHref = ref(config.value.primaryCtaUrl)
@@ -227,6 +248,18 @@ $max-content-width: 1240px;
   height: calc(100vh);
   display: flex;
   flex-direction: column;
+}
+
+.demo-page-sr-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .demo-page-header {
@@ -893,6 +926,73 @@ $max-content-width: 1240px;
 
   .demo-page-header-actions > a:not(.rg-btn-secondary) {
     grid-column: 1 / -1;
+  }
+}
+
+.demo-page-layout--embedded {
+  height: 100dvh;
+  min-height: 0;
+  padding-top: calc(var(--vp-nav-height, 64px) + 16px);
+}
+.demo-page-layout--embedded .demo-page-stage {
+  height: auto;
+}
+.demo-page-layout--embedded .demo-page-workspace {
+  height: 100%;
+}
+.demo-page-layout--embedded .demo-page-header-actions {
+  --rv-ui-radius: 999px;
+  --rv-control-radius: 999px;
+  --rv-ui-accent: var(--rg-green, var(--vp-c-brand-3));
+  --rv-ui-accent-hover: var(--rg-green, var(--vp-c-brand-3));
+  --rv-ui-accent-fg: var(--vp-c-text-1);
+}
+.demo-page-layout--embedded .demo-page-header-actions :deep(.rv-btn) {
+  --rv-control-height: 36px;
+  --rv-control-padding: 7px 14px;
+  --rv-control-font-size: 13px;
+  gap: 8px;
+}
+.demo-page-layout--embedded .demo-page-header-actions :deep(a.rv-btn) {
+  color: var(--rv-ui-btn-outline-fg);
+  text-decoration: none;
+}
+.demo-page-layout--embedded .demo-page-header-actions :deep(a.rv-btn-primary) {
+  color: #111;
+}
+.demo-page-layout--embedded .demo-page-header-actions .demo-page-icon-action {
+  width: 36px;
+  min-width: 36px;
+  padding: 0;
+}
+.demo-page-layout--embedded .demo-page-icon-action :deep(.fa-svg-icon) {
+  width: 14px;
+  height: 14px;
+}
+@media (max-width: 700px) {
+  .demo-page-layout--embedded .demo-page-header-actions {
+    grid-template-columns: 36px 36px minmax(0, 1fr);
+  }
+  .demo-page-layout--embedded .demo-page-header-actions :deep(.rv-btn) {
+    width: 100%;
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .demo-page-layout--embedded .demo-page-header-actions .demo-page-icon-action {
+    width: 36px;
+    padding: 0;
+  }
+  .demo-page-layout--embedded .demo-page-header-actions > a.rv-btn:not(.rv-btn-primary) {
+    grid-column: auto;
+  }
+  .demo-page-layout--embedded .demo-page-header-actions > .rv-btn-primary {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 959px) {
+  .demo-page-layout--embedded {
+    height: calc(100dvh - var(--vp-nav-height, 64px) - var(--vp-local-nav-height, 48px));
+    padding-top: 16px;
   }
 }
 </style>

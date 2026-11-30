@@ -53,10 +53,11 @@ test.describe('Core and Pro demo scenarios', () => {
     const joined = grid.locator('.rgCell[data-rgcol="5"][data-rgrow="2"]').first()
     await expect(joined).toHaveText('3/3/2020')
     await joined.dblclick()
-    const input = page.locator('.duet-date__input')
-    await expect(input).toHaveValue('3/3/2020')
+    const input = page.locator('.revo-date-input')
+    await expect(input).toHaveValue('03/03/2020')
     await expect(input).toHaveAttribute('placeholder', 'M/D/YYYY')
-    await page.getByRole('button', { name: '4 March', exact: true }).click()
+    await page.locator('.revo-date-toggle').click()
+    await page.locator('[data-calendar-date="2020-03-04"]').click()
     await expect(joined).toHaveText('3/4/2020')
     await joined.dblclick()
     await input.fill('12/25/2021')
@@ -195,7 +196,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('TRACKER-001 renders the initial Mobile checkout project and bulk controls', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/color', '.project-tracker-grid')
+    await openDemo(page, '/demo/task-board', '.project-tracker-grid')
     const toolbar = page.locator('project-tracker-toolbar')
     await expect(toolbar.locator('[data-toolbar-action="new"]')).toBeVisible()
     await expect(toolbar.locator('[data-toolbar-menu="group"] > summary')).toBeVisible()
@@ -213,7 +214,7 @@ test.describe('Core and Pro demo scenarios', () => {
   })
 
   test('project tracker opens and cancels the new-project workflow', async ({ page }) => {
-    await openDemo(page, '/demo/color', '.project-tracker-grid')
+    await openDemo(page, '/demo/task-board', '.project-tracker-grid')
     await expect(page.getByText('Mobile checkout', { exact: true })).toBeVisible()
     await page.locator('[data-toolbar-action="new"]').click()
     const dialog = page.locator('.project-modal')
@@ -228,7 +229,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('TRACKER-002 creates a valid project and keeps a later cancelled draft out of the grid', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/color', '.project-tracker-grid')
+    await openDemo(page, '/demo/task-board', '.project-tracker-grid')
     const toolbar = page.locator('project-tracker-toolbar')
     await expect(toolbar.locator('.project-selection-count')).toContainText('0 / 16')
     await toolbar.locator('[data-toolbar-action="new"]').click()
@@ -249,7 +250,7 @@ test.describe('Core and Pro demo scenarios', () => {
   })
 
   test('project tracker enables and clears bulk actions with its selection', async ({ page }) => {
-    await openDemo(page, '/demo/color', '.project-tracker-grid')
+    await openDemo(page, '/demo/task-board', '.project-tracker-grid')
     const toolbar = page.locator('project-tracker-toolbar')
     const markReady = toolbar.locator('[data-bulk-action="markReady"]')
     await expect(markReady).toBeDisabled()
@@ -267,7 +268,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('TRACKER-004 changes grouping and sorting through rendered toolbar menus', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/color', '.project-tracker-grid')
+    await openDemo(page, '/demo/task-board', '.project-tracker-grid')
     const toolbar = page.locator('project-tracker-toolbar')
     const group = toolbar.locator('[data-toolbar-menu="group"]')
     await group.locator('summary').click()
@@ -285,7 +286,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('TRACKER-004 keeps a hidden column reversible from the rendered Hide menu', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/color', '.project-tracker-grid')
+    await openDemo(page, '/demo/task-board', '.project-tracker-grid')
     const toolbar = page.locator('project-tracker-toolbar')
     const hide = toolbar.locator('.project-hide-menu')
     await hide.locator('summary').click()
@@ -1097,7 +1098,7 @@ test.describe('Project Tracker narrow layout', () => {
   test.use({ viewport: { width: 390, height: 844 } })
 
   test('keeps every bulk action within distinct, readable mobile targets', async ({ page }) => {
-    await openDemo(page, '/demo/color', '.project-tracker-grid')
+    await openDemo(page, '/demo/task-board', '.project-tracker-grid')
     const controls = page.locator('project-tracker-toolbar .project-bulk-bar > *')
     await expect(controls).toHaveCount(5)
     for (let index = 0; index < 5; index += 1) {

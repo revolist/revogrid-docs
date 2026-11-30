@@ -15,8 +15,9 @@ head:
 ---
 
 <script setup>
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/gantt/styles.css'
 import { defineAsyncComponent } from 'vue'
 
@@ -25,17 +26,20 @@ const GanttShowcase = defineAsyncComponent(() =>
 )
 </script>
 
-<DemoPageLayout demo-id="gantt">
+<DemoPageLayout demo-id="gantt" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots">
   <div class="demo-main-widget">
     <GanttShowcase />
   </div>
+  </EmbeddedShowcaseShell>
 </DemoPageLayout>
 
 <style scoped>
 .demo-main-widget {
   min-height: 0;
   height: 100%;
-  padding-top: 10px;
+  padding-top: 0;
   border-radius: 0;
 }
+.demo-main-widget :deep(.gantt-showcase-controls) { padding: 8px 16px; }
 </style>

@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts" setup>
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/kanban/styles.css'
 import { defineAsyncComponent } from 'vue'
 import type { GanttLandingPage } from './ganttLanding'

@@ -15,8 +15,9 @@ head:
 ---
 
 <script setup>
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/scheduler/styles.css'
 import { defineAsyncComponent } from 'vue'
 
@@ -25,10 +26,12 @@ const SchedulerBasic = defineAsyncComponent(() =>
 )
 </script>
 
-<DemoPageLayout demo-id="scheduler-basic">
+<DemoPageLayout demo-id="scheduler-basic" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots">
   <div class="demo-main-widget">
     <SchedulerBasic />
   </div>
+  </EmbeddedShowcaseShell>
 </DemoPageLayout>
 
 <style scoped>
@@ -40,5 +43,12 @@ const SchedulerBasic = defineAsyncComponent(() =>
 :deep(.scheduler-basic) {
   height: 100%;
   min-height: 0;
+}
+.demo-main-widget :deep(.scheduler-basic revogr-header .header-rgRow) {
+  box-shadow: inset 0 -1px 0 var(--rg-theme-header-border);
+}
+.demo-main-widget :deep(.scheduler-basic revogr-header .rgHeaderCell) {
+  border-bottom: 0;
+  box-shadow: inset -1px 0 0 var(--rg-theme-header-border);
 }
 </style>

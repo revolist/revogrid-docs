@@ -126,7 +126,7 @@ pnpm add @revolist/revogrid @revolist/react-datagrid \
 Import the commercial styles once in your application entry point:
 
 ```ts
-import '@revolist/revogrid-pro/dist/revogrid-pro.css';
+import '@revolist/revogrid-pro/styles.css';
 import '@revolist/pivot/styles.css';
 ```
 

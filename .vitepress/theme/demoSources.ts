@@ -1,3 +1,4 @@
+import { ADVANCED_GRID_SHOWCASES, type AdvancedGridShowcaseId } from '../../commercial/advancedGridShowcases.ts'
 import type { DemoId } from '../../commercial/productCatalog'
 
 export type DemoSourceFramework = 'vue' | 'ts' | 'react' | 'angular'
@@ -430,6 +431,8 @@ const demoSourceFile = (path: string) => sourceFile(path, async () => {
   supportingSourceLoaders ??= import.meta.glob<string>([
     '../../revogrid-demos/composables/*.ts',
     '../../revogrid-demos/pro-project-table/src/**/*.{ts,scss}',
+    '../../revogrid-demos/pro-advanced-grids/src/**/*.{ts,tsx,vue,css}',
+    '../../revogrid-demos/pro-category-forecast/src/**/*.{ts,css}',
     '../../revogrid-demos/pro-audit-history/src/**/*.ts',
     '../../revogrid-demos/pro-excel/src/**/*.ts',
     '../../revogrid-demos/pro-advanced-pivot/demo-host.css',
@@ -540,7 +543,32 @@ const basicSchedulerSources: Record<DemoSourceFramework, DemoSourceEntry> = {
   },
 }
 
+const advancedGridSources = Object.fromEntries(
+  ADVANCED_GRID_SHOWCASES.map(({ id, directory, source }) => {
+    const base = 'pro-advanced-grids/src'
+    const shared = [
+      `${base}/examples/${directory}/index.ts`,
+      ...(source === 'index.ts' ? [] : [`${base}/examples/${directory}/${source}`]),
+      `${base}/demo-entry.ts`,
+      `${base}/screens.ts`,
+      `${base}/shared/workbench-ui.ts`,
+      `${base}/shared/workbench-layout.ts`,
+      `${base}/shared/workbench-header-slots.ts`,
+      `${base}/workbench.css`,
+    ]
+    if (id === 'category-forecast') shared.push('pro-category-forecast/src/forecast.ts')
+    const files = (wrapper: string) => supportFiles([`${base}/${wrapper}`, ...shared])
+    return [id, {
+      vue: { label: 'Vue', command: 'pnpm --dir revogrid-demos/pro-advanced-grids dev:vue', documentationUrl: '/pro/', files: files('demo-preview.vue') },
+      ts: { label: 'JavaScript', command: 'pnpm --dir revogrid-demos/pro-advanced-grids dev:ts', documentationUrl: '/pro/', files: supportFiles(shared) },
+      react: { label: 'React', command: 'pnpm --dir revogrid-demos/pro-advanced-grids dev:react', documentationUrl: '/pro/', files: files('demo-preview.react.tsx') },
+      angular: { label: 'Angular', command: 'pnpm --dir revogrid-demos/pro-advanced-grids dev:angular', documentationUrl: '/pro/', files: files('demo-preview.angular.ts') },
+    }]
+  }),
+) as Record<AdvancedGridShowcaseId, Record<DemoSourceFramework, DemoSourceEntry>>
+
 export const DEMO_SOURCE_REGISTRY: Record<DemoId, Record<DemoSourceFramework, DemoSourceEntry>> = {
+  ...advancedGridSources,
   'scheduler-basic': basicSchedulerSources,
   calendar: calendarSources,
   'property-booking': {

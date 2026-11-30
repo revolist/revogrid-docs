@@ -5,9 +5,10 @@
       class="demo-feedback-trigger"
       :class="{
         'demo-feedback-trigger--inline': feedbackTriggerTarget !== 'body',
-        'rg-btn': feedbackTriggerTarget !== 'body',
-        'rg-btn--medium': feedbackTriggerTarget !== 'body',
-        'rg-btn-secondary': feedbackTriggerTarget !== 'body',
+        'rg-btn': feedbackTriggerTarget !== 'body' && !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
+        'rg-btn--medium': feedbackTriggerTarget !== 'body' && !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
+        'rg-btn-secondary': feedbackTriggerTarget !== 'body' && !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
+        'rv-btn rv-btn-lg rv-btn-ghost': feedbackTriggerTarget !== 'body' && feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
       }"
       type="button"
       @click="requestFeedback"
@@ -885,6 +886,8 @@ onBeforeUnmount(() => {
 
 .demo-feedback-trigger--inline {
   position: static;
+  font-size: 13px;
+  line-height: 1;
 }
 
 .demo-feedback-card-kicker {

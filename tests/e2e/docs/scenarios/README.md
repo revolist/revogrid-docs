@@ -19,7 +19,7 @@ All entries have source review and partial browser verification. Audit History's
 | [grid-at-scale](grid-at-scale.md)                         | Performance        | Core     | `/demo/grid-at-scale`             |     6 | Partial: Dataset size, save/reset                     |
 | [ai-agent](ai-agent.md)                                   | AI Agent           | Pro      | `/demo/ai-agent`                  |     1 | Suggested Region filter                              |
 | [project-portfolio](project-portfolio.md)                 | Row Grouping       | Core     | `/demo/project-portfolio`         |     5 | Partial: Collapse six departments, expand             |
-| [project-tracker](project-tracker.md)                     | Project tracker    | Pro      | `/demo/color`                     |     7 | Partial: Select Mobile checkout, Mark ready           |
+| [project-tracker](project-tracker.md)                     | Project tracker    | Pro      | `/demo/task-board`                     |     7 | Partial: Select Mobile checkout, Mark ready           |
 | [tree-data](tree-data.md)                                 | Tree data          | Pro      | `/demo/tree-data`                 |     5 | Partial: Collapse/expand, sticky toggle               |
 | [filtering](filtering.md)                                 | Filtering          | Pro      | `/demo/filtering`                 |     5 | Partial: 217 initial, clear to 10,000, example to 335 |
 | [infinity-scroll](infinity-scroll.md)                     | Infinity Scroll    | Pro      | `/demo/infinity-scroll`           |     5 | Partial: Remote chunk loading, pinned rows            |

@@ -1,3 +1,4 @@
+import { ADVANCED_GRID_SHOWCASES, type AdvancedGridShowcaseId } from './advancedGridShowcases.ts'
 import { stripeLinkWithClientReferenceId } from '../pricing-page/stripeClientReference.ts'
 import { featuresPro as proFeatureMarketing } from '../pro/features.pro.ts'
 
@@ -10,7 +11,7 @@ export type ApplicationLimit = 'unlimited-mit' | 'one-product' | 'unlimited-prod
 export type SourceAccess = 'public-source' | 'typed-private-packages' | 'original-private-source'
 export type TrialDeliveryMethod = 'none' | 'public-npm' | 'sales-assisted'
 export type ProductId = 'revogrid' | 'pivot' | 'kanban' | 'gantt' | 'scheduler' | 'event-scheduler'
-export type DemoId =
+export type DemoId = AdvancedGridShowcaseId
   | 'grid-at-scale'
   | 'ai-agent'
   | 'project-portfolio'
@@ -449,7 +450,15 @@ const products = {
   },
 } as const satisfies Record<ProductId, CatalogProduct>
 
+const advancedGridDemos = Object.fromEntries(
+  ADVANCED_GRID_SHOWCASES.map((showcase) => [showcase.id, {
+    id: showcase.id, title: showcase.title, planId: 'pro-lite', status: 'stable',
+    pageUrl: `/demo/${'slug' in showcase ? showcase.slug : showcase.id}`,
+  }]),
+) as { [Id in AdvancedGridShowcaseId]: CatalogDemo & { id: Id } }
+
 const demos = {
+  ...advancedGridDemos,
   'grid-at-scale': {
     id: 'grid-at-scale',
     title: 'Grid at Scale',
@@ -473,10 +482,10 @@ const demos = {
   },
   'project-tracker': {
     id: 'project-tracker',
-    title: 'Project Tracker',
+    title: 'Task Board',
     planId: 'pro-lite',
     status: 'stable',
-    pageUrl: '/demo/color',
+    pageUrl: '/demo/task-board',
   },
   'audit-history': {
     id: 'audit-history',

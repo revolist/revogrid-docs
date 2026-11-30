@@ -444,7 +444,7 @@ import {
   FIlTER_SELECTION,
   FIlTER_SLIDER,
 } from '@revolist/revogrid-pro';
-import '@revolist/revogrid-pro/dist/revogrid-pro.css';
+import '@revolist/revogrid-pro/styles.css';
 
 const plugins = [AdvanceFilterPlugin, FilterHeaderPlugin];
 

@@ -39,7 +39,7 @@ const demoSeoFiles = [
   'index.md',
   'grid-at-scale.md',
   'hr.md',
-  'color.md',
+  'task-board.md',
   'audit-history.md',
   'column-collapse.md',
   'context-menu.md',
@@ -320,7 +320,9 @@ test('describes the requested Scheduler capabilities without filter or history b
 })
 
 test('keeps Code for source inspection and routes GitHub to the planning README', () => {
-  assert.match(demoPageLayoutSource, /<FontAwesomeSvgIcon name="github" \/>GitHub/)
+  assert.match(demoPageLayoutSource, /<FontAwesomeSvgIcon name="github" \/><span v-if="!embeddedHeader">GitHub<\/span>/)
+  assert.match(demoPageLayoutSource, /:aria-label="embeddedHeader \? 'GitHub' : undefined"/)
+  assert.match(demoPageLayoutSource, /:aria-label="embeddedHeader \? 'Code' : undefined"/)
   assert.match(demoPageLayoutSource, /:href="config\.implementationUrl"/)
   assert.doesNotMatch(demoPageLayoutSource, /<summary>Features used<\/summary>/)
   assert.doesNotMatch(demoPageLayoutSource, /demo-page-guide|Show guide|guidedActions/)
@@ -396,7 +398,7 @@ test('groups demo navigation by plan and Pro Advanced product family', () => {
           '/demo/context-menu',
           '/demo/row-master',
           '/demo/audit-history',
-          '/demo/color',
+          '/demo/task-board',
           '/demo/excel',
         ],
       },

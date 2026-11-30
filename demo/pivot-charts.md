@@ -12,7 +12,7 @@ editLink: false
 
 <script setup>
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 import ChartsDashboard from '@revogrid-demos/pro-advanced-pivot/src/charts-dashboard.vue'
 </script>

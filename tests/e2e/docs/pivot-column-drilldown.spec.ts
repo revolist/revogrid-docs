@@ -6,7 +6,8 @@ test('Sales Overview expands Year and Quarter independently after adding Year', 
     localStorage.removeItem('revogrid:pivot-showcase:preset:v1')
   })
   await page.goto('/demo/pivot')
-  await page.getByRole('tab', { name: 'Sales Overview' }).click()
+  await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+  await page.getByRole('option', { name: 'Sales Overview', exact: true }).click()
   const grid = page.locator('.financial-pivot-showcase revo-grid').first()
   await expect(grid.getByRole('button', { name: 'Expand Q1', exact: true })).toBeVisible()
   // Apply the same config update emitted by the field configurator, preserving

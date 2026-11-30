@@ -1,5 +1,5 @@
 import type { ColumnRegular } from '@revolist/revogrid'
-import { renderBadgeValue, renderProgressLineValue } from '@revolist/ui/cell-visuals'
+import { renderBadgeValue, renderProgressLineValue } from '@revolist/revogrid-pro'
 
 type CellRenderer = NonNullable<ColumnRegular['cellTemplate']>
 const budgetFormat = new Intl.NumberFormat('en-US', {

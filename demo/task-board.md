@@ -1,5 +1,5 @@
 ---
-title: Project Tracker Data Grid Demo
+title: Task Board | RevoGrid Demo
 description: Edit projects, owners, priorities, statuses, and deadlines in a color-coded RevoGrid Pro project tracker with filtering and drag ordering.
 pageClass: demo-page-class no-x-padding no-top-padding no-bottom-padding
 layout: doc
@@ -16,24 +16,10 @@ head:
 
 <script setup>
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
-import { defineAsyncComponent } from 'vue'
-
-const ProjectTable = defineAsyncComponent(() =>
-  import('@revogrid-demos/pro-project-table/src/project-table.vue')
-)
+import '@revolist/revogrid-pro/styles.css'
+import TaskBoardPreview from '../.vitepress/theme/TaskBoardPreview.vue'
 </script>
 
-<DemoPageLayout demo-id="project-tracker">
-  <div class="demo-main-widget">
-    <ProjectTable />
-  </div>
+<DemoPageLayout demo-id="project-tracker" embedded-header v-slot="{ setHeaderSlots, title }">
+  <TaskBoardPreview :title="title" @header-slots-ready="setHeaderSlots" />
 </DemoPageLayout>
-
-<style scoped>
-.demo-main-widget {
-  min-height: 0;
-  height: 100%;
-  border-radius: 0;
-}
-</style>

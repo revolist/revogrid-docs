@@ -23,8 +23,6 @@ export default defineConfig({
       'inline-flex rounded-[var(--rv-ui-radius,6px)] border border-[var(--rv-ui-group-border)] overflow-hidden',
     'rv-btn-group-item':
       'relative inline-flex [&>input]:sr-only [&>input:checked~span]:bg-[var(--rv-ui-accent)] [&>input:checked~span]:text-[var(--rv-ui-accent-fg)] hover:[&>span]:bg-[var(--rv-ui-group-hover-bg)]',
-    'rv-badge':
-      'absolute -top-1.5 -right-1.5 min-w-[18px] h-[18px] rounded-full bg-[var(--rv-ui-badge-bg)] text-[var(--rv-ui-badge-fg)] text-[10px] font-bold flex items-center justify-center px-1 leading-none pointer-events-none',
   },
   content: {
     filesystem: [

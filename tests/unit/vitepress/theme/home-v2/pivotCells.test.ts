@@ -3,6 +3,7 @@ import test from 'node:test'
 import {
   createPivotBudgetRenderer,
   pivotProgressPresentation,
+  pivotProgressRenderer,
 } from '../../../../../.vitepress/theme/home-v2/hero/products/pivotCells.ts'
 
 const h = (tag: string, props: Record<string, any>, children: any) => ({ tag, props, children })
@@ -36,4 +37,12 @@ test('progress badges distinguish thresholds and format aggregated averages', ()
   assert.equal(pivotProgressPresentation(null), undefined)
   assert.equal(pivotProgressPresentation('invalid'), undefined)
   assert.equal(budgetCell(null, 0), '')
+})
+
+test('progress badges use the Pro visual renderer', () => {
+  const badge = pivotProgressRenderer(h as any, { value: 85 } as any) as any
+  assert.equal(badge.children, '85%')
+  assert.equal(badge.props.class, 'badge-cell')
+  assert.match(badge.props.style['--badge-cell-value-background-color'], /#059669/)
+  assert.equal(pivotProgressRenderer(h as any, { value: null } as any), '')
 })

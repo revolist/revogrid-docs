@@ -1,6 +1,6 @@
-// Run against /demo/color using playwright-cli run-code "$(cat tests/e2e/docs/checks/project-tracker-toolbar.js)"
+// Run against /demo/task-board using playwright-cli run-code "$(cat tests/e2e/docs/checks/project-tracker-toolbar.js)"
 async page => {
-  await page.goto('http://127.0.0.1:49281/demo/color', {waitUntil:'domcontentloaded'});
+  await page.goto('http://127.0.0.1:49281/demo/task-board', {waitUntil:'domcontentloaded'});
   const toolbar = page.locator('project-tracker-toolbar');
   const popup = page.locator('.project-toolbar-dropdown');
   const trigger = id => toolbar.locator(`[data-toolbar-menu="${id}"] > summary`);

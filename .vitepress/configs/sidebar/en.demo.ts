@@ -274,7 +274,7 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
       },
       {
         text: demoSidebarText('project-tracker'),
-        link: '/demo/color',
+        link: '/demo/task-board',
       },
       {
         text: demoSidebarText('excel'),

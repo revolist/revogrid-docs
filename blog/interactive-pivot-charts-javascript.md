@@ -102,7 +102,7 @@ Register the grid element, configure its plugins, and attach it to an existing c
 ```js
 import { defineCustomElements } from '@revolist/revogrid/loader'
 import { PivotPlugin, PivotChartsPlugin, createPivotChartsRenderer } from '@revolist/pivot'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 
 defineCustomElements()

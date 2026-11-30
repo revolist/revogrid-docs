@@ -54,7 +54,7 @@ import { computed, nextTick, ref, watch } from 'vue'
 import { useData } from 'vitepress'
 import { codeToHtml } from 'shiki'
 import VGrid from '@revolist/vue3-datagrid'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import type { CapabilityExample, ShowcaseFeature } from '../types'
 
 const props = defineProps<{

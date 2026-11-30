@@ -1,6 +1,26 @@
 /pro/prices /pricing 301
 /pro/pricing /pricing 301
 /prices /pricing 301
+/demo/color /demo/task-board 301
+/demo/color/ /demo/task-board 301
+/demo/campaign-performance /demo/ads-analytics 301
+/demo/campaign-performance/ /demo/ads-analytics 301
+/demo/product-kpis /demo/sales-performance 301
+/demo/product-kpis/ /demo/sales-performance 301
+/demo/service-visits /demo/visit-planner 301
+/demo/service-visits/ /demo/visit-planner 301
+/demo/job-schedule /demo/crew-timesheets 301
+/demo/job-schedule/ /demo/crew-timesheets 301
+/demo/venue-changeover /demo/crew-timesheets 301
+/demo/venue-changeover/ /demo/crew-timesheets 301
+/demo/category-forecast /demo/demand-forecast 301
+/demo/category-forecast/ /demo/demand-forecast 301
+/demo/reliability-index /demo/service-health 301
+/demo/reliability-index/ /demo/service-health 301
+/demo/scale-up-index /demo/growth-explorer 301
+/demo/scale-up-index/ /demo/growth-explorer 301
+/demo/patient-cohorts /demo/patient-access 301
+/demo/patient-cohorts/ /demo/patient-access 301
 
 # Retired satellite landing pages. Keep both clean-URL variants explicit so
 # existing links consolidate directly into the closest retained page.

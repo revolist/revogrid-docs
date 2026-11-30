@@ -491,7 +491,7 @@ This is an important distinction. `CollaborativePresencePlugin` is not the write
 A simplified setup may look like this:
 
 ```ts
-import '@revolist/revogrid-pro/dist/revogrid-pro.css';
+import '@revolist/revogrid-pro/styles.css';
 
 import {
   type CollaborativePresenceConfig,

@@ -13,7 +13,9 @@ test('financial Pivot merges a single value into month headers', async ({ page }
   await expect(page.getByLabel('Pivot summary')).toContainText('Revenue (USD)')
   await expect(grid.getByText('$43,590.43', { exact: true }).first()).toBeVisible()
 
-  await page.getByRole('tab', { name: 'Product Performance' }).click()
+  await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+
+  await page.getByRole('option', { name: 'Product Performance', exact: true }).click()
   await expect(grid.locator('revogr-header .rgHeaderCell').filter({ hasText: 'Revenue (USD)' }).first()).toBeVisible()
   await expect(grid.locator('revogr-header .rgHeaderCell').filter({ hasText: 'Quantity' }).first()).toBeVisible()
 })

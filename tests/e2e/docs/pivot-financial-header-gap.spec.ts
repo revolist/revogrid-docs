@@ -12,8 +12,9 @@ for (const width of [1280, 390]) {
     await expect(grid.locator('revogr-data .rgCell').first()).toBeVisible()
 
     for (const mode of ['Running total', 'Contribution', 'Ranking', 'Year over year', 'Running total', 'Profit', 'Ranking']) {
-      await page.getByRole('tab', { name: mode, exact: true }).click()
-      await expect(page.getByRole('tab', { name: mode, exact: true })).toHaveAttribute('aria-selected', 'true')
+      await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+      await page.getByRole('option', { name: mode, exact: true }).click()
+      await expect(page.getByRole('combobox', { name: 'Financial report presets' })).toContainText(mode)
       if (mode === 'Running total') {
         await expect(grid.locator('revogr-header .rgHeaderCell').filter({ hasText: 'January' }).first()).toBeVisible()
       } else if (mode === 'Contribution' || mode === 'Ranking') {

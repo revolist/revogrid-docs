@@ -27,6 +27,7 @@ import circleCheckIcon from '@fortawesome/fontawesome-free/svgs/solid/circle-che
 import commentIcon from '@fortawesome/fontawesome-free/svgs/solid/comment.svg?raw'
 import messageIcon from '@fortawesome/fontawesome-free/svgs/solid/message.svg?raw'
 import codeIcon from '@fortawesome/fontawesome-free/svgs/solid/code.svg?raw'
+import copyIcon from '@fortawesome/fontawesome-free/svgs/regular/copy.svg?raw'
 import filterIcon from '@fortawesome/fontawesome-free/svgs/solid/filter.svg?raw'
 import folderIcon from '@fortawesome/fontawesome-free/svgs/solid/folder.svg?raw'
 import gaugeHighIcon from '@fortawesome/fontawesome-free/svgs/solid/gauge-high.svg?raw'
@@ -95,6 +96,7 @@ const icons: Record<string, string> = {
   comment: commentIcon,
   message: messageIcon,
   code: codeIcon,
+  copy: copyIcon,
   calendarDays: calendarDaysIcon,
   headset: headsetIcon,
   users: usersIcon,

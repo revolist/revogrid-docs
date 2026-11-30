@@ -6,7 +6,8 @@ test('year over year shows both years of revenue and the 2025 change', async ({ 
     localStorage.removeItem('revogrid:pivot-showcase:preset:v1')
   })
   await page.goto('/demo/pivot-financial')
-  await page.getByRole('tab', { name: 'Year over year' }).click()
+  await page.getByRole('combobox', { name: 'Financial report presets' }).click()
+  await page.getByRole('option', { name: 'Year over year', exact: true }).click()
 
   const grid = page.locator('.financial-pivot-showcase revo-grid').first()
   await expect(grid.getByRole('columnheader', { name: 'Product', exact: true })).toHaveCSS('width', '275px')

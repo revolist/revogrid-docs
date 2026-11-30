@@ -16,19 +16,23 @@ head:
 
 <script setup>
 import 'virtual:uno.css'
-import '@revolist/revogrid-pro/dist/revogrid-pro.css'
+import '@revolist/revogrid-pro/styles.css'
 import '@revolist/scheduler/styles.css'
 import { defineAsyncComponent } from 'vue'
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
 
 const EventSchedulerShiftWeek = defineAsyncComponent(() =>
   import('@revogrid-demos/pro-advanced-scheduler/src/scheduler.vue')
 )
 </script>
 
-<DemoPageLayout demo-id="event-scheduler">
+<DemoPageLayout demo-id="event-scheduler" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots">
+  <template #header-controls><div id="scheduler-workspace-switch" /></template>
   <div class="demo-main-widget">
-    <EventSchedulerShiftWeek />
+    <EventSchedulerShiftWeek workspace-target="#scheduler-workspace-switch" />
   </div>
+  </EmbeddedShowcaseShell>
 </DemoPageLayout>
 
 <style scoped>
@@ -37,4 +41,5 @@ const EventSchedulerShiftWeek = defineAsyncComponent(() =>
   height: 100%;
   border-radius: 0;
 }
+.demo-main-widget :deep(.event-scheduler-shift-week-toolbar) { padding-inline: 16px; }
 </style>

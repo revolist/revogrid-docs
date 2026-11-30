@@ -2,7 +2,7 @@
 // Run with playwright-cli run-code "$(cat tests/e2e/docs/checks/filter-header-audit.js)"
 async page => {
   const fixtures = [
-    { path: '/demo/color' },
+    { path: '/demo/task-board' },
     { path: '/demo/filtering' },
     { path: '/demo/column-collapse' },
     { path: '/demo/excel' },
