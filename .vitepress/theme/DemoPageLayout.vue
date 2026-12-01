@@ -41,7 +41,7 @@
           :href="primaryCtaHref"
           @click="trackCta('header', 'try_in_project')"
         >
-          Try in your app
+          Try it
         </a>
       </div>
       </Teleport>
@@ -971,7 +971,9 @@ $max-content-width: 1240px;
 }
 @media (max-width: 700px) {
   .demo-page-layout--embedded .demo-page-header-actions {
-    grid-template-columns: 36px 36px minmax(0, 1fr);
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
   }
   .demo-page-layout--embedded .demo-page-header-actions :deep(.rv-btn) {
     width: 100%;
@@ -986,13 +988,47 @@ $max-content-width: 1240px;
     grid-column: auto;
   }
   .demo-page-layout--embedded .demo-page-header-actions > .rv-btn-primary {
-    grid-column: 1 / -1;
+    width: auto;
+    padding-inline: 14px;
+    white-space: nowrap;
   }
 }
 @media (max-width: 959px) {
   .demo-page-layout--embedded {
     height: calc(100dvh - var(--vp-nav-height, 64px) - var(--vp-local-nav-height, 48px));
     padding-top: 16px;
+  }
+}
+@media (max-width: 700px) {
+  .demo-page-layout,
+  .demo-page-layout--embedded,
+  .demo-page-layout[data-demo-id='pivot-operations'] {
+    height: auto;
+    min-height: 0;
+    padding: 0;
+  }
+  .demo-page-stage,
+  .demo-page-layout[data-demo-id='pivot-operations'] .demo-page-stage {
+    flex: none;
+    height: 100dvh;
+  }
+  .demo-page-layout--embedded .demo-page-stage {
+    height: auto;
+  }
+  .demo-page-layout--embedded .demo-page-workspace {
+    height: auto;
+  }
+  .demo-page-layout--embedded :deep(.embedded-shell) {
+    width: 100%;
+    height: auto;
+    margin: 0;
+    border-radius: 0;
+  }
+  .demo-page-layout--embedded :deep(.embedded-shell__body) {
+    flex: none;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
   }
 }
 </style>
