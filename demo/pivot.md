@@ -53,3 +53,9 @@ import PivotShowcase from '@revogrid-demos/pro-advanced-pivot/src/pivot.vue'
 :global(.demo-page-layout[data-demo-id='pivot'] .demo-page-header) { min-height: 74px; padding: 9px 0 8px; }
 :global(.demo-page-layout[data-demo-id='pivot'] .demo-page-heading p) { margin-top: 3px; }
 </style>
+
+<style>
+.demo-page-layout[data-demo-id='pivot'] .demo-page-workspace:has(.financial-pivot-showcase[data-expanded='true']) {
+  isolation: auto;
+}
+</style>
