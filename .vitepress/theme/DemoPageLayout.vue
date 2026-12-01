@@ -1018,6 +1018,10 @@ $max-content-width: 1240px;
   .demo-page-layout--embedded .demo-page-workspace {
     height: auto;
   }
+  .demo-page-layout--embedded :deep(.advanced-showcase),
+  .demo-page-layout--embedded :deep(.embedded-showcase) {
+    height: 100dvh;
+  }
   .demo-page-layout--embedded :deep(.embedded-shell) {
     width: 100%;
     height: auto;
