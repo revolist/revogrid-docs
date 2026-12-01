@@ -9,5 +9,12 @@ for (const showcase of ADVANCED_GRID_SHOWCASES) {
     await expect(grid).toBeVisible()
     await expect(grid.locator('revogr-data .rgCell').first()).toBeVisible()
     expect((await grid.boundingBox())!.height).toBeGreaterThan(200)
+    const shell = page.locator('.demo-page-workspace .demo-shell').first()
+    const body = shell.locator('.demo-shell__body').first()
+    await expect(shell).toHaveCSS('border-radius', '0px')
+    await expect(body).toHaveCSS('border-radius', '0px')
+    const box = (await body.boundingBox())!
+    expect(box.x).toBe(0)
+    expect(box.width).toBe(390)
   })
 }

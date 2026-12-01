@@ -1019,8 +1019,54 @@ $max-content-width: 1240px;
     height: auto;
   }
   .demo-page-layout--embedded :deep(.advanced-showcase),
-  .demo-page-layout--embedded :deep(.embedded-showcase) {
+  .demo-page-layout--embedded :deep(.embedded-showcase),
+  .demo-page-layout--embedded :deep(.task-board) {
     height: 100dvh;
+  }
+  .demo-page-layout--embedded :deep(.demo-shell) {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+  }
+  .demo-page-layout--embedded :deep(.demo-shell__body) {
+    border: 0;
+    border-radius: 0;
+  }
+  .demo-page-layout--embedded :deep(.workbench--product-kpis .workbench-heading) {
+    height: auto;
+  }
+  .demo-page-layout--embedded :deep(.workbench--product-kpis .workbench-toolbar) {
+    flex-wrap: wrap;
+  }
+  .demo-page-layout--embedded :deep(.campaign-grid-shell) {
+    position: relative;
+  }
+  .demo-page-layout--embedded :deep(.campaign-configurator-host) {
+    position: absolute;
+    z-index: 10;
+    inset-block: 0;
+    inset-inline-end: 0;
+    max-width: 100%;
+  }
+  .demo-page-layout[data-demo-id='audit-history'] :deep(.embedded-shell__body) {
+    height: auto;
+    overflow: visible;
+  }
+  .demo-page-layout[data-demo-id='audit-history'] :deep(.audit-workspace.rv-audit-history-dock--right) {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+  .demo-page-layout[data-demo-id='audit-history'] :deep(.audit-grid) {
+    flex: none;
+    height: 60dvh;
+  }
+  .demo-page-layout[data-demo-id='audit-history'] :deep(.audit-workspace .rv-audit-history-panel-host) {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex-basis: auto;
   }
   .demo-page-layout--embedded :deep(.embedded-shell) {
     width: 100%;
