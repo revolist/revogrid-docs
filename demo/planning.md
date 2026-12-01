@@ -18,7 +18,6 @@ head:
 ---
 
 <script setup>
-import 'virtual:uno.css'
 import '@revolist/revogrid-pro/styles.css'
 import '@revolist/gantt/styles.css'
 import '@revolist/kanban/styles.css'

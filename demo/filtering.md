@@ -16,7 +16,6 @@ head:
 
 <script setup>
 import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
-import 'virtual:uno.css'
 import '@fortawesome/fontawesome-free/css/all.min.css'
 import '@revolist/revogrid-pro/styles.css'
 import { defineAsyncComponent } from 'vue'

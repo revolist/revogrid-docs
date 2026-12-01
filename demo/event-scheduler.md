@@ -15,7 +15,6 @@ head:
 ---
 
 <script setup>
-import 'virtual:uno.css'
 import '@revolist/revogrid-pro/styles.css'
 import '@revolist/scheduler/styles.css'
 import { defineAsyncComponent } from 'vue'
