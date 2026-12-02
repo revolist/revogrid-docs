@@ -40,6 +40,20 @@
             {{ selectedTrial.description }} First point the <code>@revolist</code> npm scope to the
             public trial registry. No login or token is needed.
           </p>
+          <aside class="trial-build-notice" aria-labelledby="trial-build-notice-title">
+            <h3 id="trial-build-notice-title">Before you evaluate</h3>
+            <p>
+              Trial packages contain obfuscated JavaScript. Their packaging can affect runtime
+              performance, build time, memory usage, bundle optimization, and debugging.
+              Trial protection may also trigger <code>eval</code>-related Content Security Policy
+              (CSP) restrictions or Electron security warnings.
+            </p>
+            <p>
+              Use the trial to explore features and integration. For final performance and security
+              validation, use the licensed packages.
+              <a href="https://pro.rv-grid.com/legal/trial/#trial-build-limitations">Read about trial build limitations.</a>
+            </p>
+          </aside>
           <div class="command-block">
             <span>Registry setup command</span>
             <div class="command-block-heading">
@@ -480,6 +494,33 @@ const steps = [
 
 .quick-start-panel code {
   font-size: 0.92em;
+}
+
+.trial-build-notice {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-2);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.trial-build-notice h3 {
+  margin: 0;
+  color: var(--vp-c-text-1);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.trial-build-notice p {
+  margin: 0.5rem 0 0;
+}
+
+.trial-build-notice a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .command-block {
