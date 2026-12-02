@@ -2,6 +2,10 @@
 title: "Build an Editable Dashboard Where Charts, KPIs, and Cell Visuals Follow Grid Changes"
 description: "Build a React dashboard that derives charts, KPI totals and cell indicators from committed data grid edits, filters and sorting."
 excerpt: "Connect editable records, charts and application-owned KPI calculations without maintaining three independent datasets."
+cardTitle: "An editable grid as a dashboard data source"
+image: /blog/editable-data-grid-dashboard.svg
+imageAlt: "Committed grid records feed a cell indicator, chart series and KPI calculation."
+socialImage: /og-image.jpg
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -31,6 +35,9 @@ head:
 ---
 
 # Build an Editable Dashboard Where Charts, KPIs, and Cell Visuals Follow Grid Changes
+
+![Committed grid records feed a cell indicator, chart series and KPI calculation.](/blog/editable-data-grid-dashboard.svg)
+
 
 An editable dashboard has a harder consistency problem than a reporting dashboard. After an operator changes an order's revenue, the row, revenue chart and total should describe the same committed data. If a filter removes a record, both the chart and the KPI must use the same definition of the visible dataset.
 
@@ -107,7 +114,9 @@ const money = (cents: number) =>
     .format(cents / 100);
 const plugins = [EventManagerPlugin, CellValidatePlugin, GridChartsPlugin];
 const validCents = (v: unknown) =>
-  String(v).trim() !== '' && Number.isSafeInteger(Number(v)) &&
+  (typeof v === 'number' ||
+   (typeof v === 'string' && v.trim() !== '')) &&
+  Number.isSafeInteger(Number(v)) &&
   Number(v) >= 0 && Number(v) <= 100_000_000;
 const columns: ColumnRegular[] = [
   { prop: 'product', name: 'Product', readonly: true, sortable: true },
@@ -232,3 +241,5 @@ Also test an invalid edit, duplicate labels with different IDs, an empty filter 
 [AG Grid Integrated Charts](https://www.ag-grid.com/react-data-grid/integrated-charts/) also provides automatic chart updates after grid edits, sorting and filtering. This is a comparable approach when the chart is a view of grid data. The useful RevoGrid composition here is a separate chart runtime, a grid data binding, and a summary binding that can feed arbitrary application UI rather than only a chart component.
 
 If your dashboard only has application-level filters, a simpler React derived-state solution may be enough: see [our read-only invoice dashboard tutorial](/blog/react-invoice-dashboard). For grouped analytical results, [pivot charts](/blog/interactive-pivot-charts-javascript) use a different aggregation model. For a dashboard that edits operational records, explore the [Charts guide](https://pro.rv-grid.com/guides/charts/) and [RevoGrid Pro trial](/trial).
+
+For a broader feature comparison, see [RevoGrid vs AG Grid](/compare/ag-grid-alternative).
