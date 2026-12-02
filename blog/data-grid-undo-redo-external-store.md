@@ -2,6 +2,10 @@
 title: "Undo/Redo That Survives Sorting: Editing a Data Grid with an External Store"
 description: "Implement undo and redo for a React data grid backed by an immutable store. Preserve row identity across sorting, validate replay and handle rejected writes."
 excerpt: "Keep undo history attached to records, not visual row indexes, when React or a server owns the data."
+cardTitle: "Undo/redo with an external data store"
+image: /blog/data-grid-undo-redo-external-store.svg
+imageAlt: "Record A retains its identity when its row position changes after sorting."
+socialImage: /og-image.jpg
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -31,6 +35,9 @@ head:
 ---
 
 # Undo/Redo That Survives Sorting: Editing a Data Grid with an External Store
+
+![Record A retains its identity when its row position changes after sorting.](/blog/data-grid-undo-redo-external-store.svg)
+
 
 Undo in a data grid should restore a record's previous value, not whatever happens to occupy its old position. That distinction becomes important as soon as the grid can sort rows and an external store can replace them. The solution is to record edits against stable record identities, replay them through the same write path as ordinary edits, and advance history only after that write succeeds.
 
@@ -101,7 +108,8 @@ const columns = [
     prop: 'hours',
     name: 'Allocated hours',
     validate: (value: unknown) =>
-      String(value).trim() !== '' &&
+      (typeof value === 'number' ||
+       (typeof value === 'string' && value.trim() !== '')) &&
       Number.isInteger(Number(value)) && Number(value) >= 0,
   },
   { prop: 'available', name: 'Capacity', readonly: true },
@@ -125,7 +133,9 @@ export function AllocationGrid() {
         const results = candidates.map<ExternalEditResult>(candidate => {
           const { id, rowKey, prop, previousValue, proposedValue } = candidate;
           const row = typeof rowKey === 'string' ? next.get(rowKey) : undefined;
-          const hours = Number(proposedValue);
+          const hours = typeof proposedValue === 'number' ||
+            (typeof proposedValue === 'string' && proposedValue.trim() !== '')
+            ? Number(proposedValue) : NaN;
 
           if (!row || prop !== 'hours') {
             return { id, status: 'rejected', message: 'Unknown allocation' };
@@ -133,8 +143,7 @@ export function AllocationGrid() {
           if (historyDirection && row.hours !== previousValue) {
             return { id, status: 'rejected', message: 'Allocation changed' };
           }
-          if (String(proposedValue).trim() === '' ||
-              !Number.isInteger(hours) || hours < 0 || hours > row.available) {
+          if (!Number.isInteger(hours) || hours < 0 || hours > row.available) {
             return { id, status: 'rejected', message: 'Invalid allocation' };
           }
           if (hours === row.hours) return { id, status: 'unchanged' };
@@ -215,3 +224,5 @@ An aborted request is likewise not proof that the server rolled back. Coordinate
 The differentiator in this RevoGrid workflow is not undo itself. It is the explicit request/result contract between the grid's history and the store that owns the write.
 
 For a smaller spreadsheet that owns history entirely in React, see [our Core spreadsheet tutorial](/blog/react-spreadsheet-copy-paste-validation-undo-redo). For a production allocation workflow, try [RevoGrid Pro](/trial) and the [History guide](https://pro.rv-grid.com/guides/data-manage/history/).
+
+For a broader comparison, see [RevoGrid vs AG Grid](/compare/ag-grid-alternative) and [RevoGrid vs Handsontable](/compare/handsontable-alternative).
