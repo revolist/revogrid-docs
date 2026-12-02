@@ -2,6 +2,10 @@
 title: "Operate a Gantt Chart from the Keyboard: Move, Resize, and Undo Task Changes"
 description: "Implement keyboard-first Gantt task editing in React. Move and resize tasks through the scheduling engine, preserve focus, announce changes and undo accepted operations."
 excerpt: "A Gantt chart should make its scheduling commands available without requiring precise pointer gestures."
+cardTitle: "Keyboard editing for Gantt tasks"
+image: /blog/gantt-keyboard-task-editing.svg
+imageAlt: "Keyboard commands move a Gantt task and resize its start or finish through the scheduling engine."
+socialImage: /og-image.jpg
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -31,6 +35,9 @@ head:
 ---
 
 # Operate a Gantt Chart from the Keyboard: Move, Resize, and Undo Task Changes
+
+![Keyboard commands move a Gantt task and resize its start or finish through the scheduling engine.](/blog/gantt-keyboard-task-editing.svg)
+
 
 Dragging a Gantt bar is one way to express a schedule change. It should not be the only way. A keyboard user needs to select the same task, move its dates, change its duration, understand the scheduling result and undo an accepted change without reaching for a mouse.
 
@@ -187,3 +194,5 @@ Keep the focus ring visible and the task editor or an equivalent non-dragging po
 For an evaluation, distinguish navigating a Gantt chart or opening an editor from moving and resizing a focused bar directly. Test whether keyboard and pointer changes use the same scheduling and undo semantics in the versions you are evaluating. The RevoGrid workflow documented here includes those direct timeline commands; this does not establish that competing products cannot be configured to do the same.
 
 For more on the scheduling model, see [JavaScript Gantt chart dependencies](/blog/javascript-gantt-chart-dependencies) and [Gantt scheduling engine documentation](https://pro.rv-grid.com/guides/gantt/scheduling/engine/). Explore the [Gantt demo](/demo/gantt) and [Pro trial](/trial) with your own calendar and constraints.
+
+Compare scheduling and interaction features with [Bryntum Gantt](/compare/bryntum-gantt-alternative) and [Syncfusion Gantt](/compare/syncfusion-gantt-alternative).
