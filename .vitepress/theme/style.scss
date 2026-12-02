@@ -794,3 +794,30 @@ revo-grid:not(.skip-style) {
   @include editor-frame.cell-editor-frame;
   box-shadow: none;
 }
+
+// The date editor is inline in a cell, even when another demo supplies a
+// global floating-overlay style.
+revo-grid revogr-edit .revo-float.revo-date-editor {
+  position: relative;
+  inset: auto;
+}
+
+// Center the count with the title and disclosure icon in the configurator.
+.rv-configurator-available-fields > .rv-configurator-summary .rv-disclosure-summary__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+// Keep group-building controls compact in the docs showcase dialogs.
+.grouped-filter-group .grouped-filter-rail > button,
+.grouped-filter-group .grouped-filter-add-actions > button {
+  min-height: 28px;
+  height: 28px;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.grouped-filter-group .grouped-filter-rail > button {
+  padding-inline: 5px;
+}

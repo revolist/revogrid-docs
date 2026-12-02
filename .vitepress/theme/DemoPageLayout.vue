@@ -900,6 +900,24 @@ $max-content-width: 1240px;
   background: transparent;
 }
 @media (max-width: 700px) {
+  .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-header {
+    box-sizing: border-box;
+    gap: 8px;
+    padding-inline: 16px;
+  }
+
+  .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-title-row h1 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-size: 18px;
+  }
+
+  .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-heading p {
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
   .demo-page-title-row {
     flex-direction: row;
     align-items: center;
@@ -911,21 +929,22 @@ $max-content-width: 1240px;
   }
 
   .demo-page-header-actions {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
-    align-items: stretch;
+    align-items: center;
+    width: auto;
   }
 
   .demo-page-header-actions > .rg-btn,
   #demo-feedback-trigger-host :deep(.demo-feedback-trigger--inline) {
-    width: 100%;
+    width: auto;
     min-width: 0;
     padding-inline: 8px;
   }
 
   .demo-page-header-actions > a:not(.rg-btn-secondary) {
-    grid-column: 1 / -1;
+    width: auto;
   }
 }
 
@@ -1000,6 +1019,55 @@ $max-content-width: 1240px;
   }
 }
 @media (max-width: 700px) {
+  /* Phone layouts put the demo itself and its primary view controls first. */
+  .demo-page-layout--embedded :deep(.workbench--product-kpis .workbench-toolbar),
+  .demo-page-layout--embedded :deep(.workbench--campaign-performance .workbench-toolbar),
+  .demo-page-layout--embedded :deep(.workbench--service-visits .workbench-toolbar),
+  .demo-page-layout--embedded :deep(.workbench--job-schedule .workbench-toolbar > :not(.job-schedule__weeks)),
+  .demo-page-layout[data-demo-id='supplier-quality'] :deep([data-demo-dropdown]:has([aria-label='Quality queue'])),
+  .demo-page-layout[data-demo-id='supplier-quality'] :deep([data-demo-dropdown]:has([aria-label='Rows'])),
+  .demo-page-layout[data-demo-id='supplier-quality'] :deep([data-demo-dropdown]:has([aria-label='Period'])),
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .workbench-toolbar > :not(:first-child)),
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .cohort-stage-summary),
+  .demo-page-layout--embedded :deep(.workbench--reliability-index [data-demo-dropdown]:has([aria-label='Measure at objective'])),
+  .demo-page-layout--embedded :deep(.workbench--reliability-index [data-demo-dropdown]:has([aria-label='Team'])),
+  .demo-page-layout--embedded :deep(.forecast-toolbar > :first-child),
+  .demo-page-layout--embedded :deep(.forecast-legend),
+  .demo-page-layout--embedded :deep(.financial-pivot-header__action-group),
+  .demo-page-layout--embedded :deep(.financial-pivot-header__button--expand),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls > .dashboard-field:nth-child(2)),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls > button),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls button.rv-style-action),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls > .dashboard-summary),
+  .demo-page-layout[data-demo-id='pivot-operations'] :deep(.operations-demo .controls > :not(:first-child)),
+  .demo-page-layout--embedded :deep(.workbench .workbench-stats),
+  .demo-page-layout--embedded :deep(.workbench .workbench-search-tools),
+  .demo-page-layout--embedded :deep(.workbench .workbench-quick-filters),
+  .demo-page-layout--embedded :deep(.workbench .workbench-quick-filter),
+  .demo-page-layout--embedded :deep(.planning-demo__toolbar),
+  .demo-page-layout--embedded :deep(.hr-toolbar > :not(.hr-field--source)),
+  .demo-page-layout--embedded :deep(.hr-performance),
+  .demo-page-layout--embedded :deep(.order-explorer__search),
+  .demo-page-layout--embedded :deep(.order-explorer__summary),
+  .demo-page-layout--embedded :deep(.scale-actions),
+  .demo-page-layout--embedded :deep(.scale-performance),
+  .demo-page-layout--embedded :deep(.project-grid-toolbar > :not([data-toolbar-menu='group'], .project-bulk-bar)) {
+    display: none !important;
+  }
+  .demo-page-layout--embedded :deep(.hr-field--source) {
+    width: 100%;
+  }
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .cohort-tab-bar) {
+    display: block !important;
+  }
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .workbench-toolbar) {
+    min-height: 0;
+  }
+  .demo-page-layout--embedded :deep(.hr-field--source .dropdown-container) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .demo-page-layout,
   .demo-page-layout--embedded,
   .demo-page-layout[data-demo-id='pivot-operations'] {
@@ -1029,6 +1097,9 @@ $max-content-width: 1240px;
     margin: 0;
     border-radius: 0;
   }
+  .demo-page-layout--embedded :deep(.demo-shell.demo-shell.demo-shell) {
+    background: transparent;
+  }
   .demo-page-layout--embedded :deep(.demo-shell__body) {
     border: 0;
     border-radius: 0;
@@ -1039,6 +1110,16 @@ $max-content-width: 1240px;
   .demo-page-layout--embedded :deep(.workbench--product-kpis .workbench-toolbar) {
     flex-wrap: wrap;
   }
+  .demo-page-layout--embedded :deep(.workbench--product-kpis .workbench-search-tools > .rv-search-action-bar__actions) {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+  }
+  .demo-page-layout--embedded :deep(.workbench--product-kpis .rv-search-action-bar__actions > *) {
+    flex: none;
+    white-space: nowrap;
+  }
   .demo-page-layout--embedded :deep(.campaign-grid-shell) {
     position: relative;
   }
@@ -1048,6 +1129,48 @@ $max-content-width: 1240px;
     inset-block: 0;
     inset-inline-end: 0;
     max-width: 100%;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :is(.demo-page-stage, .demo-page-workspace),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.embedded-showcase),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench-host),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench--reliability-index),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench--reliability-index .demo-shell__body) {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-grid-shell) {
+    flex: none;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] .demo-page-workspace {
+    min-height: 100dvh;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench-toolbar) {
+    height: auto;
+    flex: none;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-grid-shell > .workbench-grid) {
+    flex: none;
+    height: 400px;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-chart) {
+    flex: none;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-chart__plot) {
+    flex: none;
+    height: 390px;
+  }
+  .demo-page-layout[data-demo-id='ai-agent'] :is(.demo-page-stage, .demo-page-workspace),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.embedded-shell),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.embedded-shell__body),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.demo-main-widget),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.ai-view-demo) {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.ai-view-demo) {
+    grid-template-rows: minmax(320px, 50dvh) minmax(500px, auto);
   }
   .demo-page-layout[data-demo-id='audit-history'] :deep(.embedded-shell__body) {
     height: auto;
