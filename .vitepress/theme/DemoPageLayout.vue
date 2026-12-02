@@ -1022,6 +1022,24 @@ $max-content-width: 1240px;
   /* Phone layouts put the demo itself and its primary view controls first. */
   .demo-page-layout--embedded :deep(.workbench--product-kpis .workbench-toolbar),
   .demo-page-layout--embedded :deep(.workbench--campaign-performance .workbench-toolbar),
+  .demo-page-layout--embedded :deep(.workbench--service-visits .workbench-toolbar),
+  .demo-page-layout--embedded :deep(.workbench--job-schedule .workbench-toolbar > :not(.job-schedule__weeks)),
+  .demo-page-layout[data-demo-id='supplier-quality'] :deep([data-demo-dropdown]:has([aria-label='Quality queue'])),
+  .demo-page-layout[data-demo-id='supplier-quality'] :deep([data-demo-dropdown]:has([aria-label='Rows'])),
+  .demo-page-layout[data-demo-id='supplier-quality'] :deep([data-demo-dropdown]:has([aria-label='Period'])),
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .workbench-toolbar > :not(:first-child)),
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .cohort-stage-summary),
+  .demo-page-layout--embedded :deep(.workbench--reliability-index [data-demo-dropdown]:has([aria-label='Measure at objective'])),
+  .demo-page-layout--embedded :deep(.workbench--reliability-index [data-demo-dropdown]:has([aria-label='Team'])),
+  .demo-page-layout--embedded :deep(.forecast-toolbar > :first-child),
+  .demo-page-layout--embedded :deep(.forecast-legend),
+  .demo-page-layout--embedded :deep(.financial-pivot-header__action-group),
+  .demo-page-layout--embedded :deep(.financial-pivot-header__button--expand),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls > .dashboard-field:nth-child(2)),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls > button),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls button.rv-style-action),
+  .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls > .dashboard-summary),
+  .demo-page-layout[data-demo-id='pivot-operations'] :deep(.operations-demo .controls > :not(:first-child)),
   .demo-page-layout--embedded :deep(.workbench .workbench-stats),
   .demo-page-layout--embedded :deep(.workbench .workbench-search-tools),
   .demo-page-layout--embedded :deep(.workbench .workbench-quick-filters),
@@ -1038,6 +1056,12 @@ $max-content-width: 1240px;
   }
   .demo-page-layout--embedded :deep(.hr-field--source) {
     width: 100%;
+  }
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .cohort-tab-bar) {
+    display: block !important;
+  }
+  .demo-page-layout--embedded :deep(.workbench--patient-cohorts .workbench-toolbar) {
+    min-height: 0;
   }
   .demo-page-layout--embedded :deep(.hr-field--source .dropdown-container) {
     flex: 1 1 auto;

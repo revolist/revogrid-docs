@@ -96,6 +96,7 @@ test('Visit Planner keeps its mobile search readable', async ({ page }) => {
 
 test('Visit Planner shows the selected booking status', async ({ page }) => {
   await page.goto('/demo/visit-planner')
+  await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
   await page.getByRole('button', { name: 'Book Visit' }).click()
   const awaiting = page.getByRole('radio', { name: 'Awaiting' })
   const confirmed = page.getByRole('radio', { name: 'Confirmed' })
@@ -230,6 +231,7 @@ for (const [path, name] of [['ads-analytics', 'Search campaigns'], ['crew-timesh
 test('Pivot Financial export control is legible in dark mode', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('vitepress-theme-appearance', 'dark'))
   await page.goto('/demo/pivot-financial')
+  await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
   const exportControl = page.locator('financial-pivot-header summary[data-action="export"]')
   await expect(exportControl).toBeVisible()
   const colors = await exportControl.evaluate(el => ({ background: getComputedStyle(el).backgroundColor, color: getComputedStyle(el).color }))
@@ -309,6 +311,7 @@ test('Service Health chart remains visible and reachable on mobile', async ({ pa
 
 test('Visit Planner uses distinct centered booking icons on mobile', async ({ page }) => {
   await page.goto('/demo/visit-planner')
+  await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
   const bookVisit = page.getByRole('button', { name: 'Book Visit' }).first()
   const bookAll = page.getByRole('button', { name: 'Book All' }).first()
   await expect(bookVisit).toHaveAttribute('data-icon', 'calendar-add')
