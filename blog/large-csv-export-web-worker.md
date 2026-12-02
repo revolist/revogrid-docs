@@ -2,6 +2,10 @@
 title: "Export Large CSV Files Without Freezing the UI"
 description: "Learn how to export large JavaScript data grids to CSV with a Web Worker, bounded batches, correct row ordering and a reproducible responsiveness test."
 excerpt: "Move CSV formatting off the main thread while retaining grid export semantics and measuring responsiveness."
+cardTitle: "Export large CSV files without blocking the UI"
+image: /blog/large-csv-export-web-worker.svg
+imageAlt: "Main-thread grid projection sends sequential batches to a CSV worker and collects Blob output."
+socialImage: /og-image.jpg
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -31,6 +35,9 @@ head:
 ---
 
 # Export Large CSV Files Without Freezing the UI
+
+![Main-thread grid projection sends sequential batches to a CSV worker and collects Blob output.](/blog/large-csv-export-web-worker.svg)
+
 
 A virtualized data grid can scroll smoothly through many records while still stalling during CSV export. Virtualization reduces rendered DOM nodes; it does not reduce the number of fields that must be serialized into a file.
 
@@ -215,3 +222,5 @@ Do not infer a measured speedup from the batch size or from worker usage. The pr
 For your own application, a worker is useful for client-owned loaded data. A server job is usually more appropriate for exporting every matching record from a remote database, particularly when the resulting file is too large to hold comfortably in memory.
 
 See the [background CSV export guide](https://pro.rv-grid.com/guides/grid-utilities/csv-export/) for the plugin configuration. The [grid-at-scale demo](/demo/grid-at-scale) demonstrates virtualization independently of export; it is not a CSV benchmark. Try [RevoGrid Pro](/trial) to integrate the worker into your actual dataset and measure the effect.
+
+For differences beyond CSV export, see [RevoGrid vs AG Grid](/compare/ag-grid-alternative).
