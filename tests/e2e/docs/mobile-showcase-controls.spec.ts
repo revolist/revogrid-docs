@@ -51,12 +51,12 @@ test('Ads Analytics columns panel covers the grid cleanly', async ({ page }) => 
   await field.check()
 })
 
-test('Sales Performance mobile header and toolbar do not overlap', async ({ page }) => {
+test('Sales Performance mobile header and grid do not overlap', async ({ page }) => {
   await page.goto('/demo/sales-performance')
   const actions = page.locator('.workbench--product-kpis .demo-page-header-actions')
-  const toolbar = page.locator('.workbench--product-kpis .workbench-toolbar')
+  const grid = page.locator('.workbench--product-kpis revo-grid').first()
   await expect(page.locator('.workbench--product-kpis revo-grid .rgCell').first()).toBeVisible()
-  const boxes = await Promise.all([actions, toolbar].map(el => el.boundingBox()))
+  const boxes = await Promise.all([actions, grid].map(el => el.boundingBox()))
   expect(boxes[0]!.y + boxes[0]!.height).toBeLessThanOrEqual(boxes[1]!.y + 1)
 })
 
@@ -64,6 +64,7 @@ for (const width of [320, 390]) {
   test(`Sales Performance search actions stay on one row at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 844 })
     await page.goto('/demo/sales-performance')
+    await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
     const row = page.locator('.workbench--product-kpis .rv-search-action-bar__actions')
     const filters = row.locator('.workbench-quick-filter')
     await expect(filters).toHaveCount(4)
@@ -82,6 +83,7 @@ for (const width of [320, 390]) {
 
 test('Visit Planner keeps its mobile search readable', async ({ page }) => {
   await page.goto('/demo/visit-planner')
+  await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
   const search = page.locator('.workbench--service-visits .workbench-search input')
   await expect(search).toBeVisible()
   const box = await search.boundingBox()
@@ -127,6 +129,7 @@ test('Brand Scorecard portfolio value does not cover its chart axis', async ({ p
 
 test('Brand Scorecard search remains readable on mobile', async ({ page }) => {
   await page.goto('/demo/brand-scorecard')
+  await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
   const search = page.getByRole('searchbox', { name: 'Search brands' })
   await expect(search).toBeVisible()
   expect((await search.boundingBox())!.width).toBeGreaterThan(180)
@@ -145,6 +148,7 @@ test('Brand Scorecard summary stays legible in dark mode', async ({ page }) => {
 })
 
 test('Growth Explorer uses singular labels for one search result', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 })
   await page.goto('/demo/growth-explorer')
   await page.getByPlaceholder(/search/i).first().fill('Civic')
   await expect(page.locator('.workbench-stats')).toContainText('1 company')
@@ -158,9 +162,6 @@ test('Project Budget uses a square mobile toolbar and a readable line column', a
   await expect(line).toBeVisible()
   await expect(toolbar).toHaveCSS('border-top-left-radius', '0px')
   expect((await line.boundingBox())!.width).toBeGreaterThan(190)
-  const search = page.locator('.workbench--project-budget .workbench-search input')
-  expect((await search.boundingBox())!.width).toBeGreaterThan(180)
-  expect(parseFloat(await search.evaluate(el => getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(12)
 })
 
 test('Patient Access shows answer counts beside the signal column on mobile', async ({ page }) => {
@@ -219,6 +220,7 @@ test('Kanban keeps swimlane labels expanded on desktop', async ({ page }) => {
 for (const [path, name] of [['ads-analytics', 'Search campaigns'], ['crew-timesheets', 'Event, venue or crew…']] as const) {
   test(`${path} leaves enough room for the search prompt on mobile`, async ({ page }) => {
     await page.goto(`/demo/${path}`)
+    await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
     const search = page.getByPlaceholder(name)
     await expect(search).toBeVisible()
     expect((await search.boundingBox())!.width).toBeGreaterThan(240)
@@ -257,4 +259,112 @@ test('AI assistant welcome title is visible without scrolling its panel', async 
   await expect(title).toBeVisible()
   const [viewportBox, titleBox] = await Promise.all([viewport.boundingBox(), title.boundingBox()])
   expect(titleBox!.y).toBeGreaterThanOrEqual(viewportBox!.y)
+})
+
+test('Sales Performance keeps filter badges aligned without docs shell styles', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/demo/sales-performance')
+  const row = page.locator('.workbench--product-kpis .rv-search-action-bar__actions')
+  const filters = row.locator('.workbench-quick-filter')
+  await expect(filters).toHaveCount(4)
+  await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
+  const geometry = await filters.evaluateAll(buttons => buttons.map(button => {
+    const control = button.getBoundingClientRect()
+    const badge = button.querySelector('.rv-badge')!.getBoundingClientRect()
+    return { top: control.top, bottom: control.bottom, badgeTop: badge.top, badgeBottom: badge.bottom }
+  }))
+  expect(new Set(geometry.map(box => box.top)).size).toBe(1)
+  expect(geometry.every(box => box.badgeTop >= box.top && box.badgeBottom <= box.bottom)).toBe(true)
+  await filters.last().scrollIntoViewIfNeeded()
+  await filters.last().click()
+  await expect(filters.last()).toHaveAttribute('aria-pressed', 'true')
+})
+
+for (const [path, selector] of [
+  ['sales-performance', '.workbench-quick-filter .rv-badge'],
+  ['project-budget', '.budget-line.is-group .rv-badge'],
+  ['patient-access', '.cohort-group .rv-badge, .cohort-signal .rv-badge'],
+] as const) {
+  test(`${path} keeps inline badges in their content flow`, async ({ page }) => {
+    await page.goto(`/demo/${path}`)
+    if (path === 'sales-performance') await page.locator('.demo-page-layout').evaluate(el => el.classList.remove('demo-page-layout--embedded'))
+    const badges = page.locator(selector)
+    await expect(badges.first()).toBeVisible()
+    await badges.evaluateAll(elements => elements.forEach(el => el.classList.remove('rv-badge--inline')))
+    for (const badge of await badges.all()) {
+      await expect(badge).toHaveCSS('position', 'static')
+    }
+  })
+}
+
+test('Service Health chart remains visible and reachable on mobile', async ({ page }) => {
+  await page.goto('/demo/service-health')
+  const chart = page.locator('.reliability-chart__plot').first()
+  await expect(chart).toBeVisible()
+  expect((await chart.boundingBox())!.height).toBeGreaterThan(150)
+  await chart.scrollIntoViewIfNeeded()
+  const box = (await chart.boundingBox())!
+  expect(box.y + Math.min(box.height, 150)).toBeLessThanOrEqual(844)
+})
+
+test('Visit Planner uses distinct centered booking icons on mobile', async ({ page }) => {
+  await page.goto('/demo/visit-planner')
+  const bookVisit = page.getByRole('button', { name: 'Book Visit' }).first()
+  const bookAll = page.getByRole('button', { name: 'Book All' }).first()
+  await expect(bookVisit).toHaveAttribute('data-icon', 'calendar-add')
+  await expect(bookAll).toHaveAttribute('data-icon', 'calendar-check')
+  for (const button of [bookVisit, bookAll]) {
+    await expect(button).toHaveCSS('justify-content', 'center')
+    await expect(button).toHaveCSS('align-items', 'center')
+  }
+})
+
+test('AI assistant composer is reachable below the grid on mobile', async ({ page }) => {
+  await page.goto('/demo/ai-agent')
+  const composer = page.getByRole('textbox', { name: 'Ask AI to change this view' })
+  await expect(composer).toBeVisible()
+  await composer.scrollIntoViewIfNeeded()
+  const box = (await composer.boundingBox())!
+  expect(box.y + box.height).toBeLessThanOrEqual(844)
+  await composer.fill('Show Europe')
+  await expect(composer).toHaveValue('Show Europe')
+})
+
+test('Grid Formatting toolbar scrolls to its last action on mobile', async ({ page }) => {
+  await page.goto('/demo/context-menu')
+  const row = page.locator('.rv-data-grid-formatting-panel__row')
+  await expect(row).toBeVisible()
+  await expect(row).toHaveCSS('overflow-x', 'auto')
+  const before = await row.evaluate(el => el.scrollLeft)
+  await row.evaluate(el => { el.scrollLeft = el.scrollWidth })
+  expect(await row.evaluate(el => el.scrollLeft)).toBeGreaterThan(before)
+})
+
+test('Kanban server notice stays below its header on mobile', async ({ page }) => {
+  await page.goto('/demo/kanban-server-loading')
+  const notice = page.locator('.kanban-server-loading__notice')
+  await expect(notice).toBeVisible()
+  await notice.evaluate(el => el.classList.remove('rv-badge--inline'))
+  await expect(notice).toHaveCSS('position', 'static')
+  const heading = page.locator('.demo-shell__heading').first()
+  const [a, b] = await Promise.all([heading.boundingBox(), notice.boundingBox()])
+  expect(b!.y).toBeGreaterThanOrEqual(a!.y + a!.height - 1)
+})
+
+for (const path of ['sales-performance', 'project-budget', 'ai-agent', 'kanban-server-loading']) {
+  test(`${path} has a transparent mobile demo shell`, async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem('vitepress-theme-appearance', 'dark'))
+    await page.goto(`/demo/${path}`)
+    const shell = page.locator('.demo-page-workspace .demo-shell').first()
+    await expect(shell).toBeVisible()
+    await expect(shell).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)')
+  })
+}
+
+test('Tree Data toolbar actions have no unintended shadow', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('vitepress-theme-appearance', 'dark'))
+  await page.goto('/demo/tree-data')
+  const buttons = page.locator('.tree-toolbar__actions .rv-btn-icon')
+  await expect(buttons).toHaveCount(3)
+  for (const button of await buttons.all()) await expect(button).toHaveCSS('box-shadow', 'none')
 })

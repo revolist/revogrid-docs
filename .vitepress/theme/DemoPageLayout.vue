@@ -1019,6 +1019,31 @@ $max-content-width: 1240px;
   }
 }
 @media (max-width: 700px) {
+  /* Phone layouts put the demo itself and its primary view controls first. */
+  .demo-page-layout--embedded :deep(.workbench--product-kpis .workbench-toolbar),
+  .demo-page-layout--embedded :deep(.workbench--campaign-performance .workbench-toolbar),
+  .demo-page-layout--embedded :deep(.workbench .workbench-stats),
+  .demo-page-layout--embedded :deep(.workbench .workbench-search-tools),
+  .demo-page-layout--embedded :deep(.workbench .workbench-quick-filters),
+  .demo-page-layout--embedded :deep(.workbench .workbench-quick-filter),
+  .demo-page-layout--embedded :deep(.planning-demo__toolbar),
+  .demo-page-layout--embedded :deep(.hr-toolbar > :not(.hr-field--source)),
+  .demo-page-layout--embedded :deep(.hr-performance),
+  .demo-page-layout--embedded :deep(.order-explorer__search),
+  .demo-page-layout--embedded :deep(.order-explorer__summary),
+  .demo-page-layout--embedded :deep(.scale-actions),
+  .demo-page-layout--embedded :deep(.scale-performance),
+  .demo-page-layout--embedded :deep(.project-grid-toolbar > :not([data-toolbar-menu='group'], .project-bulk-bar)) {
+    display: none !important;
+  }
+  .demo-page-layout--embedded :deep(.hr-field--source) {
+    width: 100%;
+  }
+  .demo-page-layout--embedded :deep(.hr-field--source .dropdown-container) {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
   .demo-page-layout,
   .demo-page-layout--embedded,
   .demo-page-layout[data-demo-id='pivot-operations'] {
@@ -1047,6 +1072,9 @@ $max-content-width: 1240px;
     max-width: none;
     margin: 0;
     border-radius: 0;
+  }
+  .demo-page-layout--embedded :deep(.demo-shell.demo-shell.demo-shell) {
+    background: transparent;
   }
   .demo-page-layout--embedded :deep(.demo-shell__body) {
     border: 0;
@@ -1077,6 +1105,48 @@ $max-content-width: 1240px;
     inset-block: 0;
     inset-inline-end: 0;
     max-width: 100%;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :is(.demo-page-stage, .demo-page-workspace),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.embedded-showcase),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench-host),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench--reliability-index),
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench--reliability-index .demo-shell__body) {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-grid-shell) {
+    flex: none;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] .demo-page-workspace {
+    min-height: 100dvh;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.workbench-toolbar) {
+    height: auto;
+    flex: none;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-grid-shell > .workbench-grid) {
+    flex: none;
+    height: 400px;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-chart) {
+    flex: none;
+  }
+  .demo-page-layout[data-demo-id='reliability-index'] :deep(.reliability-chart__plot) {
+    flex: none;
+    height: 390px;
+  }
+  .demo-page-layout[data-demo-id='ai-agent'] :is(.demo-page-stage, .demo-page-workspace),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.embedded-shell),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.embedded-shell__body),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.demo-main-widget),
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.ai-view-demo) {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+  .demo-page-layout[data-demo-id='ai-agent'] :deep(.ai-view-demo) {
+    grid-template-rows: minmax(320px, 50dvh) minmax(500px, auto);
   }
   .demo-page-layout[data-demo-id='audit-history'] :deep(.embedded-shell__body) {
     height: auto;
