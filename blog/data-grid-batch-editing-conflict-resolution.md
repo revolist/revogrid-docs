@@ -2,6 +2,10 @@
 title: "Batch Editing with Conflict Resolution: Review Original, Pending, and Server Values Before Saving"
 description: "Build a React data grid with staged edits, optimistic concurrency, three-way conflict review, revision-aware retries and atomic server commits."
 excerpt: "Compare the original, draft and authoritative server values before retrying a rejected batch."
+cardTitle: "Batch editing with three-way conflict review"
+image: /blog/data-grid-batch-editing-conflict-resolution.svg
+imageAlt: "Three-way review compares original value, local pending change, and current server value before retry."
+socialImage: /og-image.jpg
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -31,6 +35,9 @@ head:
 ---
 
 # Batch Editing with Conflict Resolution: Review Original, Pending, and Server Values Before Saving
+
+![Three-way review compares original value, local pending change, and current server value before retry.](/blog/data-grid-batch-editing-conflict-resolution.svg)
+
 
 A batch-editing data grid lets users stage many edits and save them together. But a save button does not solve concurrent editing. If another user has modified one of the same records, the editor needs to explain the conflict, preserve the draft and let the user review the current server values before retrying.
 
@@ -199,3 +206,5 @@ Use a backend transaction that checks current values again, or an application-ow
 Those are useful mechanisms for staged edits. A separate question is how a remote concurrency conflict gets resolved. RevoGrid's documented three-value review and reviewed-revision retry provide an explicit client integration for that workflow. Other products can implement a comparable workflow with custom data adapters and review UI; the server's transaction semantics remain necessary in every case.
 
 Explore [remote batch editing](https://pro.rv-grid.com/guides/data-manage/remote-batch-editing/), [data grid server-side pagination](/blog/javascript-data-grid-server-side-pagination-sorting-filtering) and the [Pro trial](/trial).
+
+See the broader [AG Grid alternative](/compare/ag-grid-alternative) and [Syncfusion alternative](/compare/syncfusion-alternative) comparisons.
