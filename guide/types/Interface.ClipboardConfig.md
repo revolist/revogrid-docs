@@ -8,4 +8,4 @@ Clipboard behavior configuration.
 
 | Property | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| `rangeFill?` | `boolean` | When true, pasting a single clipboard cell fills the selected range. Requires range selection to be enabled on the grid. | [src/types/interfaces.ts:936](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L936) |
+| `rangeFill?` | `boolean` | When true, pasting a single clipboard cell fills the selected range. Requires range selection to be enabled on the grid. | [src/types/interfaces.ts:952](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/interfaces.ts#L952) |

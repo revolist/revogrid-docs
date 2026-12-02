@@ -6,6 +6,6 @@
 
 | Property | Type | Defined in |
 | ------ | ------ | ------ |
-| `allowDuplicateOperators` | `boolean` | [src/components.d.ts:2656](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2656) |
-| `closeOnOutsideClick` | `boolean` | [src/components.d.ts:2655](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2655) |
-| `disableDynamicFiltering` | `boolean` | [src/components.d.ts:2654](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2654) |
+| `allowDuplicateOperators` | `boolean` | [src/components.d.ts:2644](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2644) |
+| `closeOnOutsideClick` | `boolean` | [src/components.d.ts:2643](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2643) |
+| `disableDynamicFiltering` | `boolean` | [src/components.d.ts:2642](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2642) |

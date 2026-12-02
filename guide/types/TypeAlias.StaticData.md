@@ -18,14 +18,14 @@ type StaticData: {
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `cols` | [`DimensionSettingsState`](Interface.DimensionSettingsState.md) | [src/plugins/moveColumn/column.drag.plugin.ts:45](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L45) |
-| `dataEl` | `HTMLElement` | [src/plugins/moveColumn/column.drag.plugin.ts:42](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L42) |
-| `gridEl` | `HTMLElement` | [src/plugins/moveColumn/column.drag.plugin.ts:44](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L44) |
-| `pin` | [`DimensionColPin`](TypeAlias.DimensionColPin.md) | [src/plugins/moveColumn/column.drag.plugin.ts:41](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L41) |
-| `scrollEl` | `Element` | [src/plugins/moveColumn/column.drag.plugin.ts:43](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L43) |
-| `startItem` | [`PositionItem`](Interface.PositionItem.md) | [src/plugins/moveColumn/column.drag.plugin.ts:40](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L40) |
-| `startPos` | `number` | [src/plugins/moveColumn/column.drag.plugin.ts:39](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L39) |
+| `cols` | [`DimensionSettingsState`](Interface.DimensionSettingsState.md) | [src/plugins/moveColumn/column.drag.plugin.ts:45](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L45) |
+| `dataEl` | `HTMLElement` | [src/plugins/moveColumn/column.drag.plugin.ts:42](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L42) |
+| `gridEl` | `HTMLElement` | [src/plugins/moveColumn/column.drag.plugin.ts:44](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L44) |
+| `pin` | [`DimensionColPin`](TypeAlias.DimensionColPin.md) | [src/plugins/moveColumn/column.drag.plugin.ts:41](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L41) |
+| `scrollEl` | `Element` | [src/plugins/moveColumn/column.drag.plugin.ts:43](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L43) |
+| `startItem` | [`PositionItem`](Interface.PositionItem.md) | [src/plugins/moveColumn/column.drag.plugin.ts:40](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L40) |
+| `startPos` | `number` | [src/plugins/moveColumn/column.drag.plugin.ts:39](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L39) |
 
 ## Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:38](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L38)
+[src/plugins/moveColumn/column.drag.plugin.ts:38](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/moveColumn/column.drag.plugin.ts#L38)

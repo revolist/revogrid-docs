@@ -6,28 +6,28 @@
 
 | Property | Type | Defined in |
 | ------ | ------ | ------ |
-| `accessible` | `boolean` | [src/components.d.ts:2634](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2634) |
-| `applyOnClose` | `boolean` | [src/components.d.ts:2623](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2623) |
-| `autoSizeColumn` | `boolean` \| [`AutoSizeColumnConfig`](TypeAlias.AutoSizeColumnConfig.md) | [src/components.d.ts:2626](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2626) |
-| `canDrag` | `boolean` | [src/components.d.ts:2636](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2636) |
-| `canFocus` | `boolean` | [src/components.d.ts:2621](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2621) |
-| `canMoveColumns` | `boolean` | [src/components.d.ts:2628](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2628) |
-| `colSize` | `number` | [src/components.d.ts:2615](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2615) |
-| `disableVirtualX` | `boolean` | [src/components.d.ts:2631](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2631) |
-| `disableVirtualY` | `boolean` | [src/components.d.ts:2632](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2632) |
-| `exporting` | `boolean` | [src/components.d.ts:2629](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2629) |
-| `filter` | `boolean` \| [`ColumnFilterConfig`](Interface.ColumnFilterConfig.md) | [src/components.d.ts:2627](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2627) |
-| `frameSize` | `number` | [src/components.d.ts:2613](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2613) |
-| `hideAttribution` | `boolean` | [src/components.d.ts:2633](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2633) |
-| `noHorizontalScrollTransfer` | `boolean` | [src/components.d.ts:2620](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2620) |
-| `range` | `boolean` | [src/components.d.ts:2616](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2616) |
-| `readonly` | `boolean` | [src/components.d.ts:2617](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2617) |
-| `resize` | `boolean` | [src/components.d.ts:2618](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2618) |
-| `resizeRow` | `boolean` \| [`RowResizeConfig`](TypeAlias.RowResizeConfig.md) | [src/components.d.ts:2619](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2619) |
-| `rowClass` | `string` | [src/components.d.ts:2625](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2625) |
-| `rowHeaders` | `boolean` \| [`RowHeaders`](Interface.RowHeaders.md) | [src/components.d.ts:2612](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2612) |
-| `rowSize` | `number` | [src/components.d.ts:2614](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2614) |
-| `rtl` | `boolean` | [src/components.d.ts:2635](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2635) |
-| `stretch` | `string` | [src/components.d.ts:2630](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2630) |
-| `theme` | `string` | [src/components.d.ts:2624](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2624) |
-| `useClipboard` | `boolean` \| [`ClipboardConfig`](Interface.ClipboardConfig.md) | [src/components.d.ts:2622](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2622) |
+| `accessible` | `boolean` | [src/components.d.ts:2622](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2622) |
+| `applyOnClose` | `boolean` | [src/components.d.ts:2611](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2611) |
+| `autoSizeColumn` | `boolean` \| [`AutoSizeColumnConfig`](TypeAlias.AutoSizeColumnConfig.md) | [src/components.d.ts:2614](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2614) |
+| `canDrag` | `boolean` | [src/components.d.ts:2624](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2624) |
+| `canFocus` | `boolean` | [src/components.d.ts:2609](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2609) |
+| `canMoveColumns` | `boolean` | [src/components.d.ts:2616](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2616) |
+| `colSize` | `number` | [src/components.d.ts:2603](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2603) |
+| `disableVirtualX` | `boolean` | [src/components.d.ts:2619](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2619) |
+| `disableVirtualY` | `boolean` | [src/components.d.ts:2620](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2620) |
+| `exporting` | `boolean` | [src/components.d.ts:2617](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2617) |
+| `filter` | `boolean` \| [`ColumnFilterConfig`](Interface.ColumnFilterConfig.md) | [src/components.d.ts:2615](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2615) |
+| `frameSize` | `number` | [src/components.d.ts:2601](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2601) |
+| `hideAttribution` | `boolean` | [src/components.d.ts:2621](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2621) |
+| `noHorizontalScrollTransfer` | `boolean` | [src/components.d.ts:2608](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2608) |
+| `range` | `boolean` | [src/components.d.ts:2604](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2604) |
+| `readonly` | `boolean` | [src/components.d.ts:2605](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2605) |
+| `resize` | `boolean` | [src/components.d.ts:2606](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2606) |
+| `resizeRow` | `boolean` \| [`RowResizeConfig`](TypeAlias.RowResizeConfig.md) | [src/components.d.ts:2607](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2607) |
+| `rowClass` | `string` | [src/components.d.ts:2613](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2613) |
+| `rowHeaders` | `boolean` \| [`RowHeaders`](Interface.RowHeaders.md) | [src/components.d.ts:2600](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2600) |
+| `rowSize` | `number` | [src/components.d.ts:2602](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2602) |
+| `rtl` | `boolean` | [src/components.d.ts:2623](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2623) |
+| `stretch` | `string` | [src/components.d.ts:2618](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2618) |
+| `theme` | `string` | [src/components.d.ts:2612](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2612) |
+| `useClipboard` | `boolean` \| [`ClipboardConfig`](Interface.ClipboardConfig.md) | [src/components.d.ts:2610](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/components.d.ts#L2610) |

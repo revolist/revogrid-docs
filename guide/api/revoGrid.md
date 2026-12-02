@@ -425,7 +425,7 @@ Type: `Promise<void>`
 
 
 
-### `setDataAt({ row, col, colType, rowType, val, skipDataUpdate }: { row: number; col: number; val?: any; skipDataUpdate?: boolean; } & AllDimensionType) => Promise<void | undefined>`
+### `setDataAt({ row, col, colType, rowType, val, skipDataUpdate, }: { row: number; col: number; val?: any; skipDataUpdate?: boolean; } & AllDimensionType) => Promise<void | undefined>`
 
 Refreshes data at specified cell.
 Useful for performance optimization.

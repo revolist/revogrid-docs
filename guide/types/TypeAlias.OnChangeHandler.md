@@ -1,6 +1,10 @@
 [RevoGrid Documentation v4.32.2](README.md) / OnChangeHandler
 
-# Interface: OnChangeHandler()\<StoreType\>
+# Type Alias: OnChangeHandler()\<StoreType\>
+
+```ts
+type OnChangeHandler<StoreType>: <Key>(propName: Key, cb: (newValue: StoreType[Key]) => void) => () => void;
+```
 
 ## Type Parameters
 
@@ -8,15 +12,11 @@
 | ------ |
 | `StoreType` |
 
-```ts
-interface OnChangeHandler<Key>(propName: Key, cb: (newValue: StoreType[Key]) => void): () => void
-```
-
 ## Type Parameters
 
 | Type Parameter |
 | ------ |
-| `Key` *extends* `string` \| `number` \| `symbol` |
+| `Key` *extends* keyof `StoreType` |
 
 ## Parameters
 
@@ -35,4 +35,4 @@ interface OnChangeHandler<Key>(propName: Key, cb: (newValue: StoreType[Key]) => 
 
 ## Defined in
 
-[src/utils/store.types.ts:18](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/utils/store.types.ts#L18)
+[src/utils/store.types.ts:21](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/utils/store.types.ts#L21)

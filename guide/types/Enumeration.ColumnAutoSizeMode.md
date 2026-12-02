@@ -6,6 +6,6 @@
 
 | Enumeration Member | Value | Defined in |
 | ------ | ------ | ------ |
-| `autoSizeAll` | `"autoSizeAll"` | [src/plugins/column.auto-size.plugin.ts:61](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/column.auto-size.plugin.ts#L61) |
-| `autoSizeOnTextOverlap` | `"autoSizeOnTextOverlap"` | [src/plugins/column.auto-size.plugin.ts:59](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/column.auto-size.plugin.ts#L59) |
-| `headerClickAutosize` | `"headerClickAutoSize"` | [src/plugins/column.auto-size.plugin.ts:57](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/column.auto-size.plugin.ts#L57) |
+| `autoSizeAll` | `"autoSizeAll"` | [src/plugins/column.auto-size.plugin.ts:61](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/column.auto-size.plugin.ts#L61) |
+| `autoSizeOnTextOverlap` | `"autoSizeOnTextOverlap"` | [src/plugins/column.auto-size.plugin.ts:59](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/column.auto-size.plugin.ts#L59) |
+| `headerClickAutosize` | `"headerClickAutoSize"` | [src/plugins/column.auto-size.plugin.ts:57](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/column.auto-size.plugin.ts#L57) |

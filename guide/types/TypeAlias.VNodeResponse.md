@@ -12,4 +12,4 @@ JSX is not valid.
 
 ## Defined in
 
-[src/types/interfaces.ts:366](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L366)
+[src/types/interfaces.ts:374](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/interfaces.ts#L374)
