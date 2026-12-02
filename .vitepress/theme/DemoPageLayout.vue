@@ -940,6 +940,11 @@ $max-content-width: 1240px;
 .demo-page-layout--embedded .demo-page-workspace {
   height: 100%;
 }
+.demo-page-layout--embedded :deep(.demo-shell:is(.workbench, .forecast)) {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+}
 .demo-page-layout--embedded .demo-page-header-actions {
   --rv-ui-radius: 999px;
   --rv-control-radius: 999px;
