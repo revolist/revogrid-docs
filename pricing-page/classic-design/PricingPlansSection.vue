@@ -7,7 +7,7 @@
 </template>
 
 <script lang="ts" setup>
-import ProPricingCards from './ProPricingCards.vue'
+import ProPricingCards from './ProPricingCards.vue';
 </script>
 
 <style lang="scss" scoped>

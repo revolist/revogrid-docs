@@ -3,7 +3,7 @@ export const statusBadgeStyles = {
   Growing: { backgroundColor: '#dbeafe', color: '#1d4ed8' },
   Review: { backgroundColor: '#fef3c7', color: '#92400e' },
   'At risk': { backgroundColor: '#fee2e2', color: '#b91c1c' },
-}
+};
 
 export const heatmapOptions = {
   minValue: -15,
@@ -12,4 +12,4 @@ export const heatmapOptions = {
   lowColor: '#fecaca',
   midColor: '#f8fafc',
   highColor: '#bbf7d0',
-}
+};

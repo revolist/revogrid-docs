@@ -1,5 +1,10 @@
 <template>
-  <section v-if="faq.items.length" :id="id" class="commercial-faq" :aria-labelledby="headingId">
+  <section
+    v-if="faq.items.length"
+    :id="id"
+    class="commercial-faq"
+    :aria-labelledby="headingId"
+  >
     <div class="commercial-faq__heading">
       <p>FAQ</p>
       <h2 :id="headingId">{{ faq.heading || 'Frequently asked questions' }}</h2>
@@ -38,45 +43,46 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useData } from 'vitepress'
+import { computed, ref } from 'vue';
+import { useData } from 'vitepress';
 
 interface CommercialFaqItem {
-  q: string
-  a: string
+  q: string;
+  a: string;
 }
 
 interface CommercialFaqData {
-  heading?: string
-  items?: CommercialFaqItem[]
+  heading?: string;
+  items?: CommercialFaqItem[];
 }
 
 const props = withDefaults(
   defineProps<{
-    data?: CommercialFaqData
-    id?: string
+    data?: CommercialFaqData;
+    id?: string;
   }>(),
   {
     data: undefined,
     id: 'commercial-faq',
   },
-)
+);
 
-const { frontmatter } = useData()
+const { frontmatter } = useData();
 const faq = computed(() => {
-  const source = props.data ?? (frontmatter.value.faq as CommercialFaqData | undefined)
+  const source =
+    props.data ?? (frontmatter.value.faq as CommercialFaqData | undefined);
   return {
     heading: source?.heading,
     items: source?.items ?? [],
-  }
-})
-const openItem = ref<number | null>(0)
-const headingId = computed(() => `${props.id}-heading`)
-const triggerId = (index: number) => `${props.id}-trigger-${index}`
-const panelId = (index: number) => `${props.id}-panel-${index}`
+  };
+});
+const openItem = ref<number | null>(0);
+const headingId = computed(() => `${props.id}-heading`);
+const triggerId = (index: number) => `${props.id}-trigger-${index}`;
+const panelId = (index: number) => `${props.id}-panel-${index}`;
 const toggle = (index: number) => {
-  openItem.value = openItem.value === index ? null : index
-}
+  openItem.value = openItem.value === index ? null : index;
+};
 </script>
 
 <style scoped>
@@ -123,7 +129,11 @@ const toggle = (index: number) => {
 }
 
 .commercial-faq__item.open {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1), var(--vp-c-divider) 58%);
+  border-color: color-mix(
+    in srgb,
+    var(--vp-c-brand-1),
+    var(--vp-c-divider) 58%
+  );
   box-shadow: 0 14px 36px color-mix(in srgb, #000, transparent 94%);
 }
 

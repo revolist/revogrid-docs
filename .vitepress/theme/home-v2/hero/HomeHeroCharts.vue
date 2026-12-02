@@ -9,14 +9,14 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
-import LiveChart from '../../../../charts/LiveChart.vue'
-import type { HomeV2Record } from '../homeV2Utils'
-import { createHeroChartCards } from './chartExamples'
-import type { HeroProject } from './portfolio'
+import { computed } from 'vue';
+import LiveChart from '../../../../charts/LiveChart.vue';
+import type { HomeV2Record } from '../homeV2Utils';
+import { createHeroChartCards } from './chartExamples';
+import type { HeroProject } from './portfolio';
 
-const props = defineProps<{ rows: HeroProject[]; labels: HomeV2Record }>()
-const cards = computed(() => createHeroChartCards(props.rows, props.labels))
+const props = defineProps<{ rows: HeroProject[]; labels: HomeV2Record }>();
+const cards = computed(() => createHeroChartCards(props.rows, props.labels));
 </script>
 <style scoped>
 .hero-chart-gallery {

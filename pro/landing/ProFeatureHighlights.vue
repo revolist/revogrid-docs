@@ -90,10 +90,17 @@
       </div>
     </div>
 
-    <div v-if="activeFeature" class="feat-modal" role="dialog" aria-modal="true">
+    <div
+      v-if="activeFeature"
+      class="feat-modal"
+      role="dialog"
+      aria-modal="true"
+    >
       <div class="feat-modal-overlay" @click="closeModal" />
       <div class="feat-modal-box">
-        <button class="feat-modal-close" aria-label="Close" @click="closeModal">✕</button>
+        <button class="feat-modal-close" aria-label="Close" @click="closeModal">
+          ✕
+        </button>
         <div class="feat-modal-video">
           <video
             v-if="activeVideoUrl"
@@ -113,7 +120,9 @@
             </div>
             <div class="feat-modal-player">
               <div class="feat-modal-play-btn">▶</div>
-              <div class="feat-modal-label">— {{ activeFeature.title.toLowerCase() }}</div>
+              <div class="feat-modal-label">
+                — {{ activeFeature.title.toLowerCase() }}
+              </div>
             </div>
           </template>
         </div>
@@ -127,7 +136,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 const VIDEO_MAP: Record<string, string> = {
   sheet: '/video/spreadhsheet.mp4',
@@ -137,7 +146,7 @@ const VIDEO_MAP: Record<string, string> = {
   kanban: '/video/kanban-demo.mp4',
   gantt: '/video/gantt-demo.mp4',
   server: '/video/server-grouping.mp4',
-}
+};
 
 const THUMB_MAP: Record<string, string> = {
   sheet: '/img/spreadsheet.png',
@@ -147,51 +156,51 @@ const THUMB_MAP: Record<string, string> = {
   kanban: '/blog/kanban-product-development-polished.png',
   gantt: '/img/gantt-demo.png',
   server: '/img/server-grouping.png',
-}
+};
 
 defineProps<{
-  page: Record<string, any>
-}>()
+  page: Record<string, any>;
+}>();
 
-const activeFeature = ref<Record<string, any> | null>(null)
-const modalVideoEl = ref<HTMLVideoElement | null>(null)
+const activeFeature = ref<Record<string, any> | null>(null);
+const modalVideoEl = ref<HTMLVideoElement | null>(null);
 
 const activeVideoUrl = computed(() =>
   activeFeature.value ? VIDEO_MAP[activeFeature.value.type] || '' : '',
-)
+);
 
 const activeThumb = computed(() =>
   activeFeature.value ? THUMB_MAP[activeFeature.value.type] || '' : '',
-)
+);
 
 const featureSlug = (title: string) =>
   title
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+    .replace(/^-|-$/g, '');
 
-const featurePreviewId = (title: string) => featureSlug(title)
+const featurePreviewId = (title: string) => featureSlug(title);
 
-watch(activeVideoUrl, async url => {
-  if (!url) return
-  await nextTick()
-  modalVideoEl.value?.play().catch(() => {})
-})
+watch(activeVideoUrl, async (url) => {
+  if (!url) return;
+  await nextTick();
+  modalVideoEl.value?.play().catch(() => {});
+});
 
 function openModal(feature: Record<string, any>) {
-  activeFeature.value = feature
-  document.body.style.overflow = 'hidden'
+  activeFeature.value = feature;
+  document.body.style.overflow = 'hidden';
 }
 
 function closeModal() {
-  activeFeature.value = null
-  document.body.style.overflow = ''
+  activeFeature.value = null;
+  document.body.style.overflow = '';
 }
 
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') closeModal()
+  if (e.key === 'Escape') closeModal();
 }
 
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onUnmounted(() => document.removeEventListener('keydown', onKeydown))
+onMounted(() => document.addEventListener('keydown', onKeydown));
+onUnmounted(() => document.removeEventListener('keydown', onKeydown));
 </script>

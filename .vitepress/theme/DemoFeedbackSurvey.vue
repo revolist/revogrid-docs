@@ -5,10 +5,18 @@
       class="demo-feedback-trigger"
       :class="{
         'demo-feedback-trigger--inline': feedbackTriggerTarget !== 'body',
-        'rg-btn': feedbackTriggerTarget !== 'body' && !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
-        'rg-btn--medium': feedbackTriggerTarget !== 'body' && !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
-        'rg-btn-secondary': feedbackTriggerTarget !== 'body' && !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
-        'rv-btn rv-btn-lg rv-btn-ghost': feedbackTriggerTarget !== 'body' && feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
+        'rg-btn':
+          feedbackTriggerTarget !== 'body' &&
+          !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
+        'rg-btn--medium':
+          feedbackTriggerTarget !== 'body' &&
+          !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
+        'rg-btn-secondary':
+          feedbackTriggerTarget !== 'body' &&
+          !feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
+        'rv-btn rv-btn-lg rv-btn-ghost':
+          feedbackTriggerTarget !== 'body' &&
+          feedbackTriggerTarget.hasAttribute('data-ui-buttons'),
       }"
       type="button"
       @click="requestFeedback"
@@ -34,7 +42,9 @@
         >
           <VPImage :image="{ src: 'plus.svg' }" aria-hidden="true" />
         </button>
-        <p class="demo-feedback-card-kicker">{{ DEMO_FEEDBACK_COPY.card.kicker }}</p>
+        <p class="demo-feedback-card-kicker">
+          {{ DEMO_FEEDBACK_COPY.card.kicker }}
+        </p>
         <p id="demo-feedback-card-title" class="demo-feedback-card-title">
           {{ DEMO_FEEDBACK_COPY.card.title(feedbackDemo.title) }}
         </p>
@@ -53,7 +63,11 @@
           </button>
         </div>
         <button
-          :id="DEMO_FEEDBACK_ELEMENT_IDS.cardResponse(DEMO_FEEDBACK_BROWSING_OPTION.code)"
+          :id="
+            DEMO_FEEDBACK_ELEMENT_IDS.cardResponse(
+              DEMO_FEEDBACK_BROWSING_OPTION.code,
+            )
+          "
           class="demo-feedback-card-browsing"
           type="button"
           @click="handleCardAnswer(DEMO_FEEDBACK_BROWSING_OPTION.code)"
@@ -79,11 +93,13 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useRoute } from 'vitepress'
-import type { CatalogDemo, DemoId } from '../../commercial/productCatalog'
-import DemoFeedbackFlow, { type DemoFeedbackFlowCloseReason } from './DemoFeedbackFlow.vue'
-import VPImage from './VPImage.vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useRoute } from 'vitepress';
+import type { CatalogDemo, DemoId } from '../../commercial/productCatalog';
+import DemoFeedbackFlow, {
+  type DemoFeedbackFlowCloseReason,
+} from './DemoFeedbackFlow.vue';
+import VPImage from './VPImage.vue';
 import {
   DEMO_FEEDBACK_BROWSING_OPTION,
   DEMO_FEEDBACK_CARD_OPTIONS,
@@ -140,94 +156,105 @@ import {
   type DemoFeedbackSessionContext,
   type DemoFeedbackSessionState,
   type DemoFeedbackTextUsage,
-} from './demoFeedback'
+} from './demoFeedback';
 
-type SubmissionState = 'idle' | 'submitting' | 'succeeded' | 'error'
-type DataLayerWindow = Window & { dataLayer?: Array<Record<string, unknown>> }
+type SubmissionState = 'idle' | 'submitting' | 'succeeded' | 'error';
+type DataLayerWindow = Window & { dataLayer?: Array<Record<string, unknown>> };
 
-const route = useRoute()
-const cardVisible = ref(false)
-const flowVisible = ref(false)
-const feedbackDemo = ref<CatalogDemo | null>(null)
-const feedbackTriggerTarget = ref<HTMLElement | 'body'>('body')
-const initialPrimaryAnswer = ref<DemoFeedbackPrimaryAnswer | undefined>()
-const submissionState = ref<SubmissionState>('idle')
-const errorMessage = ref('')
+const route = useRoute();
+const cardVisible = ref(false);
+const flowVisible = ref(false);
+const feedbackDemo = ref<CatalogDemo | null>(null);
+const feedbackTriggerTarget = ref<HTMLElement | 'body'>('body');
+const initialPrimaryAnswer = ref<DemoFeedbackPrimaryAnswer | undefined>();
+const submissionState = ref<SubmissionState>('idle');
+const errorMessage = ref('');
 
 const featureEnabled = ['1', 'true', 'yes'].includes(
   (import.meta.env.VITE_DEMO_FEEDBACK_ENABLED || '').toLowerCase(),
-)
-const contactApiUrl = (import.meta.env.VITE_API_URL || '').trim()
+);
+const contactApiUrl = (import.meta.env.VITE_API_URL || '').trim();
 
-let isActive = false
-let storage: Storage | null = null
-let cooldownStorage: Storage | null = null
-let feedbackState: DemoFeedbackSessionState
-let feedbackCooldownState: DemoFeedbackCooldownState
-let activeDemoId: DemoId | undefined
-let activeStartedAt: number | null = null
-let eligibilityTimer: number | undefined
-let gridObserver: MutationObserver | null = null
-let activeAbortController: AbortController | null = null
-const observedGrids = new Set<HTMLElement>()
+let isActive = false;
+let storage: Storage | null = null;
+let cooldownStorage: Storage | null = null;
+let feedbackState: DemoFeedbackSessionState;
+let feedbackCooldownState: DemoFeedbackCooldownState;
+let activeDemoId: DemoId | undefined;
+let activeStartedAt: number | null = null;
+let eligibilityTimer: number | undefined;
+let gridObserver: MutationObserver | null = null;
+let activeAbortController: AbortController | null = null;
+const observedGrids = new Set<HTMLElement>();
 
-const interactionEventNames = Object.keys(DEMO_FEEDBACK_INTERACTION_EVENTS)
-const directGridHandlers = new Map<HTMLElement, Map<string, EventListener>>()
+const interactionEventNames = Object.keys(DEMO_FEEDBACK_INTERACTION_EVENTS);
+const directGridHandlers = new Map<HTMLElement, Map<string, EventListener>>();
 
 const createSessionContext = (): DemoFeedbackSessionContext => ({
   anonymousSessionId: createDemoFeedbackSessionId(Date.now(), Math.random()),
-  landingPage: `${window.location.pathname}${window.location.search}`.slice(0, 500),
-  trafficSource: deriveDemoFeedbackTrafficSource(window.location.href, document.referrer),
-})
+  landingPage: `${window.location.pathname}${window.location.search}`.slice(
+    0,
+    500,
+  ),
+  trafficSource: deriveDemoFeedbackTrafficSource(
+    window.location.href,
+    document.referrer,
+  ),
+});
 
-const getBrowserStorage = (kind: 'sessionStorage' | 'localStorage'): Storage | null => {
+const getBrowserStorage = (
+  kind: 'sessionStorage' | 'localStorage',
+): Storage | null => {
   try {
-    const candidate = window[kind]
-    const probeKey = `${DEMO_FEEDBACK_SESSION_STORAGE_KEY}:${kind}:probe`
-    candidate.setItem(probeKey, '1')
-    candidate.removeItem(probeKey)
-    return candidate
+    const candidate = window[kind];
+    const probeKey = `${DEMO_FEEDBACK_SESSION_STORAGE_KEY}:${kind}:probe`;
+    candidate.setItem(probeKey, '1');
+    candidate.removeItem(probeKey);
+    return candidate;
   } catch {
-    return null
+    return null;
   }
-}
+};
 
 const disable = () => {
-  isActive = false
-  storage = null
-  cooldownStorage = null
-  cardVisible.value = false
-  flowVisible.value = false
-  if (eligibilityTimer !== undefined) window.clearTimeout(eligibilityTimer)
-}
+  isActive = false;
+  storage = null;
+  cooldownStorage = null;
+  cardVisible.value = false;
+  flowVisible.value = false;
+  if (eligibilityTimer !== undefined) window.clearTimeout(eligibilityTimer);
+};
 
 const persistState = (): boolean => {
-  if (!storage) return false
+  if (!storage) return false;
   try {
-    storage.setItem(DEMO_FEEDBACK_SESSION_STORAGE_KEY, serializeDemoFeedbackSession(feedbackState))
-    return true
+    storage.setItem(
+      DEMO_FEEDBACK_SESSION_STORAGE_KEY,
+      serializeDemoFeedbackSession(feedbackState),
+    );
+    return true;
   } catch {
-    disable()
-    return false
+    disable();
+    return false;
   }
-}
+};
 
 const persistCooldownState = (): boolean => {
-  if (!cooldownStorage) return false
+  if (!cooldownStorage) return false;
   try {
     cooldownStorage.setItem(
       DEMO_FEEDBACK_COOLDOWN_STORAGE_KEY,
       serializeDemoFeedbackCooldownState(feedbackCooldownState),
-    )
-    return true
+    );
+    return true;
   } catch {
-    disable()
-    return false
+    disable();
+    return false;
   }
-}
+};
 
 const activeElapsedMs = (): number =>
-  activeStartedAt === null ? 0 : Math.max(0, Date.now() - activeStartedAt)
+  activeStartedAt === null ? 0 : Math.max(0, Date.now() - activeStartedAt);
 
 const analyticsProperties = (
   primaryAnswer?: DemoFeedbackPrimaryAnswer,
@@ -235,8 +262,8 @@ const analyticsProperties = (
   nextAction?: DemoFeedbackAction['code'],
   outcome?: 'dismissed' | 'submitted',
 ): DemoFeedbackAnalyticsProperties | null => {
-  const demo = feedbackDemo.value
-  if (!demo) return null
+  const demo = feedbackDemo.value;
+  if (!demo) return null;
 
   if (primaryAnswer) {
     return {
@@ -259,19 +286,23 @@ const analyticsProperties = (
           : undefined,
         outcome,
       ),
-    }
+    };
   }
 
-  const engagement = feedbackState.demoEngagement[demo.id]
+  const engagement = feedbackState.demoEngagement[demo.id];
   return {
     survey_version: DEMO_FEEDBACK_SURVEY_VERSION,
     demo_name: demo.title,
     demo_slug: demo.id,
     demo_tier: demo.planId,
     feedback_trigger: DEMO_FEEDBACK_TRIGGER,
-    ...(feedbackState.cardResponse ? { card_response: feedbackState.cardResponse } : {}),
+    ...(feedbackState.cardResponse
+      ? { card_response: feedbackState.cardResponse }
+      : {}),
     time_on_demo: Math.floor(
-      ((engagement?.timeMs || 0) + (activeDemoId === demo.id ? activeElapsedMs() : 0)) / 1000,
+      ((engagement?.timeMs || 0) +
+        (activeDemoId === demo.id ? activeElapsedMs() : 0)) /
+        1000,
     ),
     demo_interactions: engagement?.interactions || 0,
     demos_viewed_in_session: getDemosViewedInSession(feedbackState),
@@ -286,8 +317,8 @@ const analyticsProperties = (
         : undefined,
       outcome,
     ),
-  }
-}
+  };
+};
 
 const pushAnalytics = (
   event: DemoFeedbackAnalyticsEvent,
@@ -295,26 +326,29 @@ const pushAnalytics = (
   properties: DemoFeedbackAnalyticsProperties | null,
   extra: Record<string, unknown> = {},
 ) => {
-  if (!properties) return
-  const result = recordDemoFeedbackAnalyticsKey(feedbackState, `${properties.demo_slug}:${key}`)
-  feedbackState = result.state
-  persistState()
-  if (!result.shouldEmit) return
+  if (!properties) return;
+  const result = recordDemoFeedbackAnalyticsKey(
+    feedbackState,
+    `${properties.demo_slug}:${key}`,
+  );
+  feedbackState = result.state;
+  persistState();
+  if (!result.shouldEmit) return;
 
-  const analyticsWindow = window as DataLayerWindow
-  analyticsWindow.dataLayer ??= []
-  analyticsWindow.dataLayer.push({ event, ...properties, ...extra })
-}
+  const analyticsWindow = window as DataLayerWindow;
+  analyticsWindow.dataLayer ??= [];
+  analyticsWindow.dataLayer.push({ event, ...properties, ...extra });
+};
 
 const recordOptionSelection = ({
   questionId,
   answerCode,
   isSelected,
 }: DemoFeedbackOptionSelection) => {
-  const properties = analyticsProperties()
-  if (!properties) return
-  const analyticsWindow = window as DataLayerWindow
-  analyticsWindow.dataLayer ??= []
+  const properties = analyticsProperties();
+  if (!properties) return;
+  const analyticsWindow = window as DataLayerWindow;
+  analyticsWindow.dataLayer ??= [];
   analyticsWindow.dataLayer.push(
     createDemoFeedbackOptionAnalyticsEvent(
       {
@@ -325,46 +359,55 @@ const recordOptionSelection = ({
       },
       { questionId, answerCode, isSelected },
     ),
-  )
-}
+  );
+};
 
-const recordTextUsage = ({ questionId, hasText, textLengthBucket }: DemoFeedbackTextUsage) => {
-  const properties = analyticsProperties()
-  if (!properties) return
-  const analyticsWindow = window as DataLayerWindow
-  analyticsWindow.dataLayer ??= []
+const recordTextUsage = ({
+  questionId,
+  hasText,
+  textLengthBucket,
+}: DemoFeedbackTextUsage) => {
+  const properties = analyticsProperties();
+  if (!properties) return;
+  const analyticsWindow = window as DataLayerWindow;
+  analyticsWindow.dataLayer ??= [];
   analyticsWindow.dataLayer.push(
     createDemoFeedbackTextAnalyticsEvent(properties.demo_slug, {
       questionId,
       hasText,
       textLengthBucket,
     }),
-  )
-}
+  );
+};
 
 const flushActiveTime = (restart = false) => {
-  if (!activeDemoId || activeStartedAt === null) return
-  feedbackState = addDemoVisibleTime(feedbackState, activeDemoId, activeElapsedMs())
-  activeStartedAt = restart && document.visibilityState === 'visible' ? Date.now() : null
-  persistState()
-}
+  if (!activeDemoId || activeStartedAt === null) return;
+  feedbackState = addDemoVisibleTime(
+    feedbackState,
+    activeDemoId,
+    activeElapsedMs(),
+  );
+  activeStartedAt =
+    restart && document.visibilityState === 'visible' ? Date.now() : null;
+  persistState();
+};
 
 const recordPromptOutcome = (outcome: 'dismissed' | 'submitted') => {
-  const demoId = feedbackDemo.value?.id
-  const promptedAt = feedbackState.lastPromptedAt
-  if (!demoId || promptedAt === undefined) return
+  const demoId = feedbackDemo.value?.id;
+  const promptedAt = feedbackState.lastPromptedAt;
+  if (!demoId || promptedAt === undefined) return;
   feedbackCooldownState = recordDemoFeedbackOutcome(
     feedbackCooldownState,
     demoId,
     outcome,
     promptedAt,
-  )
-  persistCooldownState()
-}
+  );
+  persistCooldownState();
+};
 
 const showFeedbackCard = (requestedByUser = false) => {
-  if (!activeDemoId) return
-  const now = Date.now()
+  if (!activeDemoId) return;
+  const now = Date.now();
   if (
     !requestedByUser &&
     !canRequestDemoFeedback(feedbackState, activeDemoId, {
@@ -372,201 +415,216 @@ const showFeedbackCard = (requestedByUser = false) => {
       cooldownState: feedbackCooldownState,
     })
   )
-    return
-  const demo = getDemoByPath(route.path)
-  if (!demo || demo.id !== activeDemoId) return
+    return;
+  const demo = getDemoByPath(route.path);
+  if (!demo || demo.id !== activeDemoId) return;
 
-  feedbackDemo.value = demo
-  feedbackCooldownState = recordDemoFeedbackPromptDisplay(feedbackCooldownState, demo.id, now)
-  feedbackState = markDemoFeedbackShown(feedbackState, demo.id, now)
-  if (!persistState() || !persistCooldownState()) return
-  cardVisible.value = true
-  pushAnalytics('demo_feedback_shown', 'shown', analyticsProperties())
-}
+  feedbackDemo.value = demo;
+  feedbackCooldownState = recordDemoFeedbackPromptDisplay(
+    feedbackCooldownState,
+    demo.id,
+    now,
+  );
+  feedbackState = markDemoFeedbackShown(feedbackState, demo.id, now);
+  if (!persistState() || !persistCooldownState()) return;
+  cardVisible.value = true;
+  pushAnalytics('demo_feedback_shown', 'shown', analyticsProperties());
+};
 
 const requestFeedback = () => {
-  showFeedbackCard(true)
-}
+  showFeedbackCard(true);
+};
 
 const evaluateEligibility = () => {
-  if (!isActive || !activeDemoId) return
-  feedbackDemo.value = getDemoByPath(route.path) || null
+  if (!isActive || !activeDemoId) return;
+  feedbackDemo.value = getDemoByPath(route.path) || null;
   const result = evaluateDemoFeedbackEligibility(feedbackState, {
     activeDemoId,
     activeElapsedMs: activeElapsedMs(),
     at: Date.now(),
     cooldownState: feedbackCooldownState,
-  })
-  feedbackState = result.state
+  });
+  feedbackState = result.state;
   if (result.becameEligible) {
-    persistState()
-    pushAnalytics('demo_feedback_eligible', 'eligible', analyticsProperties())
+    persistState();
+    pushAnalytics('demo_feedback_eligible', 'eligible', analyticsProperties());
   }
-}
+};
 
 const scheduleEligibilityCheck = () => {
-  if (eligibilityTimer !== undefined) window.clearTimeout(eligibilityTimer)
-  if (!isActive || !activeDemoId || document.visibilityState !== 'visible') return
+  if (eligibilityTimer !== undefined) window.clearTimeout(eligibilityTimer);
+  if (!isActive || !activeDemoId || document.visibilityState !== 'visible')
+    return;
 
-  const now = Date.now()
+  const now = Date.now();
   const nextAllowedAt = Math.max(
     now,
     (feedbackState.lastPromptedAt || 0) + DEMO_FEEDBACK_PROMPT_SPACING_MS,
-  )
+  );
   if (
     !canRequestDemoFeedback(feedbackState, activeDemoId, {
       at: nextAllowedAt,
       cooldownState: feedbackCooldownState,
     })
   )
-    return
+    return;
 
   const engagementRemaining = Math.max(
     0,
-    DEMO_FEEDBACK_MIN_TIME_MS - getDemoVisibleTime(feedbackState, activeDemoId, activeElapsedMs()),
-  )
-  const spacingRemaining = Math.max(0, nextAllowedAt - now)
-  const remaining = Math.max(engagementRemaining, spacingRemaining)
+    DEMO_FEEDBACK_MIN_TIME_MS -
+      getDemoVisibleTime(feedbackState, activeDemoId, activeElapsedMs()),
+  );
+  const spacingRemaining = Math.max(0, nextAllowedAt - now);
+  const remaining = Math.max(engagementRemaining, spacingRemaining);
   eligibilityTimer = window.setTimeout(() => {
-    eligibilityTimer = undefined
-    evaluateEligibility()
-    scheduleEligibilityCheck()
-  }, remaining + 20)
-}
+    eligibilityTimer = undefined;
+    evaluateEligibility();
+    scheduleEligibilityCheck();
+  }, remaining + 20);
+};
 
 const recordInteraction = (manipulatedData: boolean) => {
-  if (!isActive || !activeDemoId || document.visibilityState !== 'visible') return
+  if (!isActive || !activeDemoId || document.visibilityState !== 'visible')
+    return;
   const result = recordDemoInteraction(feedbackState, activeDemoId, {
     at: Date.now(),
     manipulatedData,
-  })
-  if (!result.recorded) return
-  feedbackState = result.state
-  persistState()
-  evaluateEligibility()
-  scheduleEligibilityCheck()
-}
+  });
+  if (!result.recorded) return;
+  feedbackState = result.state;
+  persistState();
+  evaluateEligibility();
+  scheduleEligibilityCheck();
+};
 
 const directGridEvent = (eventName: string) => {
   const interaction =
-    DEMO_FEEDBACK_INTERACTION_EVENTS[eventName as keyof typeof DEMO_FEEDBACK_INTERACTION_EVENTS]
-  if (interaction) recordInteraction(interaction.manipulatedData)
-}
+    DEMO_FEEDBACK_INTERACTION_EVENTS[
+      eventName as keyof typeof DEMO_FEEDBACK_INTERACTION_EVENTS
+    ];
+  if (interaction) recordInteraction(interaction.manipulatedData);
+};
 
 const observeGrid = (grid: HTMLElement) => {
-  if (observedGrids.has(grid)) return
-  observedGrids.add(grid)
-  const handlers = new Map<string, EventListener>()
+  if (observedGrids.has(grid)) return;
+  observedGrids.add(grid);
+  const handlers = new Map<string, EventListener>();
   for (const eventName of interactionEventNames) {
-    const handler = () => directGridEvent(eventName)
-    grid.addEventListener(eventName, handler)
-    handlers.set(eventName, handler)
+    const handler = () => directGridEvent(eventName);
+    grid.addEventListener(eventName, handler);
+    handlers.set(eventName, handler);
   }
-  directGridHandlers.set(grid, handlers)
-}
+  directGridHandlers.set(grid, handlers);
+};
 
 const scanForGrids = () => {
-  document.querySelectorAll<HTMLElement>('revo-grid').forEach(observeGrid)
+  document.querySelectorAll<HTMLElement>('revo-grid').forEach(observeGrid);
   for (const grid of observedGrids) {
-    if (grid.isConnected) continue
-    const handlers = directGridHandlers.get(grid)
-    handlers?.forEach((handler, eventName) => grid.removeEventListener(eventName, handler))
-    directGridHandlers.delete(grid)
-    observedGrids.delete(grid)
+    if (grid.isConnected) continue;
+    const handlers = directGridHandlers.get(grid);
+    handlers?.forEach((handler, eventName) =>
+      grid.removeEventListener(eventName, handler),
+    );
+    directGridHandlers.delete(grid);
+    observedGrids.delete(grid);
   }
-}
+};
 
 const handleDocumentInteractionEvent = (event: Event) => {
-  directGridEvent(event.type)
-}
+  directGridEvent(event.type);
+};
 
 const clickedElement = (event: Event): Element | null =>
-  event.target instanceof Element ? event.target : null
+  event.target instanceof Element ? event.target : null;
 
 const handleDocumentClick = (event: MouseEvent) => {
-  const target = clickedElement(event)
-  if (!target || target.closest('[data-demo-feedback-ui]')) return
+  const target = clickedElement(event);
+  if (!target || target.closest('[data-demo-feedback-ui]')) return;
 
-  const action = target.closest<HTMLElement>('a, button, [role="button"]')
+  const action = target.closest<HTMLElement>('a, button, [role="button"]');
   if (action) {
     const href =
-      action instanceof HTMLAnchorElement ? action.href : action.getAttribute('data-href') || ''
+      action instanceof HTMLAnchorElement
+        ? action.href
+        : action.getAttribute('data-href') || '';
     if (
       isDemoFeedbackConversionCta(
         href,
         action.textContent || action.getAttribute('aria-label') || '',
       )
     ) {
-      feedbackState = suppressDemoFeedbackForCta(feedbackState)
-      persistState()
-      cardVisible.value = false
+      feedbackState = suppressDemoFeedbackForCta(feedbackState);
+      persistState();
+      cardVisible.value = false;
       if (flowVisible.value) {
-        activeAbortController?.abort()
-        activeAbortController = null
-        flowVisible.value = false
-        submissionState.value = 'idle'
-        errorMessage.value = ''
+        activeAbortController?.abort();
+        activeAbortController = null;
+        flowVisible.value = false;
+        submissionState.value = 'idle';
+        errorMessage.value = '';
       }
-      scheduleEligibilityCheck()
-      return
+      scheduleEligibilityCheck();
+      return;
     }
   }
 
-  if (!activeDemoId || !target.closest('.demo-main-widget')) return
+  if (!activeDemoId || !target.closest('.demo-main-widget')) return;
   if (
     target.closest(
       'button, [role="button"], select, input[type="checkbox"], input[type="radio"], input[type="range"]',
     )
   ) {
-    recordInteraction(true)
+    recordInteraction(true);
   }
-}
+};
 
 const handleDocumentChange = (event: Event) => {
-  const target = clickedElement(event)
-  if (!activeDemoId || !target?.closest('.demo-main-widget')) return
-  if (target.matches('select, input')) recordInteraction(true)
-}
+  const target = clickedElement(event);
+  if (!activeDemoId || !target?.closest('.demo-main-widget')) return;
+  if (target.matches('select, input')) recordInteraction(true);
+};
 
 const handleVisibilityChange = () => {
   if (document.visibilityState === 'hidden') {
     if (eligibilityTimer !== undefined) {
-      window.clearTimeout(eligibilityTimer)
-      eligibilityTimer = undefined
+      window.clearTimeout(eligibilityTimer);
+      eligibilityTimer = undefined;
     }
-    flushActiveTime(false)
-    return
+    flushActiveTime(false);
+    return;
   }
-  if (activeDemoId && activeStartedAt === null) activeStartedAt = Date.now()
-  scheduleEligibilityCheck()
-}
+  if (activeDemoId && activeStartedAt === null) activeStartedAt = Date.now();
+  scheduleEligibilityCheck();
+};
 
 const activateRoute = async (path: string) => {
-  if (!isActive) return
-  flushActiveTime(false)
-  const demo = getDemoByPath(path)
-  activeDemoId = demo?.id
-  activeStartedAt = activeDemoId && document.visibilityState === 'visible' ? Date.now() : null
+  if (!isActive) return;
+  flushActiveTime(false);
+  const demo = getDemoByPath(path);
+  activeDemoId = demo?.id;
+  activeStartedAt =
+    activeDemoId && document.visibilityState === 'visible' ? Date.now() : null;
 
   if (activeDemoId) {
-    feedbackState = recordDemoView(feedbackState, activeDemoId, Date.now())
-    persistState()
-    await nextTick()
+    feedbackState = recordDemoView(feedbackState, activeDemoId, Date.now());
+    persistState();
+    await nextTick();
     // Shared demo headers reserve a host so feedback never covers report data.
-    feedbackTriggerTarget.value = document.getElementById('demo-feedback-trigger-host') || 'body'
-    scanForGrids()
-    cardVisible.value = false
-    evaluateEligibility()
+    feedbackTriggerTarget.value =
+      document.getElementById('demo-feedback-trigger-host') || 'body';
+    scanForGrids();
+    cardVisible.value = false;
+    evaluateEligibility();
   }
-  scheduleEligibilityCheck()
-}
+  scheduleEligibilityCheck();
+};
 
 const dismissCard = () => {
-  if (!cardVisible.value) return
-  cardVisible.value = false
-  feedbackState = dismissDemoFeedback(feedbackState)
-  recordPromptOutcome('dismissed')
-  persistState()
+  if (!cardVisible.value) return;
+  cardVisible.value = false;
+  feedbackState = dismissDemoFeedback(feedbackState);
+  recordPromptOutcome('dismissed');
+  persistState();
   pushAnalytics(
     'demo_feedback_closed',
     'closed',
@@ -574,42 +632,42 @@ const dismissCard = () => {
     {
       close_reason: 'card_dismissed',
     },
-  )
-  scheduleEligibilityCheck()
-}
+  );
+  scheduleEligibilityCheck();
+};
 
 const handleCardAnswer = (response: DemoFeedbackCardResponse) => {
-  feedbackState = setDemoFeedbackCardResponse(feedbackState, response)
-  cardVisible.value = false
-  const primaryAnswer = getPrimaryAnswerForCardResponse(response)
-  recordPrimaryAnswer(primaryAnswer)
+  feedbackState = setDemoFeedbackCardResponse(feedbackState, response);
+  cardVisible.value = false;
+  const primaryAnswer = getPrimaryAnswerForCardResponse(response);
+  recordPrimaryAnswer(primaryAnswer);
 
   if (response === DEMO_FEEDBACK_BROWSING_OPTION.code) {
     completeWithoutDetails({
       primaryAnswer,
       answers: createInitialDemoFeedbackAnswers(),
-    })
-    return
+    });
+    return;
   }
 
-  initialPrimaryAnswer.value = primaryAnswer
-  submissionState.value = 'idle'
-  errorMessage.value = ''
-  flowVisible.value = true
-}
+  initialPrimaryAnswer.value = primaryAnswer;
+  submissionState.value = 'idle';
+  errorMessage.value = '';
+  flowVisible.value = true;
+};
 
 const closeFlow = (reason: DemoFeedbackFlowCloseReason) => {
-  if (!flowVisible.value) return
-  activeAbortController?.abort()
-  activeAbortController = null
-  flowVisible.value = false
-  submissionState.value = 'idle'
-  errorMessage.value = ''
+  if (!flowVisible.value) return;
+  activeAbortController?.abort();
+  activeAbortController = null;
+  flowVisible.value = false;
+  submissionState.value = 'idle';
+  errorMessage.value = '';
   if (!feedbackState.submitted) {
-    feedbackState = dismissDemoFeedback(feedbackState)
-    recordPromptOutcome('dismissed')
+    feedbackState = dismissDemoFeedback(feedbackState);
+    recordPromptOutcome('dismissed');
   }
-  persistState()
+  persistState();
   pushAnalytics(
     'demo_feedback_closed',
     'closed',
@@ -622,41 +680,52 @@ const closeFlow = (reason: DemoFeedbackFlowCloseReason) => {
     {
       close_reason: reason,
     },
-  )
-  scheduleEligibilityCheck()
-}
+  );
+  scheduleEligibilityCheck();
+};
 
 const recordPrimaryAnswer = (answer: DemoFeedbackPrimaryAnswer) => {
-  feedbackState = setDemoFeedbackPrimaryAnswer(feedbackState, answer)
-  initialPrimaryAnswer.value = answer
-  persistState()
-  pushAnalytics('demo_feedback_primary_answer', `primary:${answer}`, analyticsProperties(answer))
-}
+  feedbackState = setDemoFeedbackPrimaryAnswer(feedbackState, answer);
+  initialPrimaryAnswer.value = answer;
+  persistState();
+  pushAnalytics(
+    'demo_feedback_primary_answer',
+    `primary:${answer}`,
+    analyticsProperties(answer),
+  );
+};
 
 const sendPayload = async (payload: DemoFeedbackPayload): Promise<void> => {
-  const controller = new AbortController()
-  activeAbortController = controller
-  const timeout = window.setTimeout(() => controller.abort(), 5_000)
+  const controller = new AbortController();
+  activeAbortController = controller;
+  const timeout = window.setTimeout(() => controller.abort(), 5_000);
   try {
     const response = await fetch(contactApiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal: controller.signal,
-    })
+    });
     if (!response.ok)
-      throw new Error(response.statusText || `Feedback request failed (${response.status})`)
+      throw new Error(
+        response.statusText || `Feedback request failed (${response.status})`,
+      );
   } finally {
-    window.clearTimeout(timeout)
-    if (activeAbortController === controller) activeAbortController = null
+    window.clearTimeout(timeout);
+    if (activeAbortController === controller) activeAbortController = null;
   }
-}
+};
 
 const sendPayloadInBackground = (payload: DemoFeedbackPayload) => {
-  const body = JSON.stringify(payload)
+  const body = JSON.stringify(payload);
   try {
-    if (navigator.sendBeacon?.(contactApiUrl, new Blob([body], { type: 'application/json' })))
-      return
+    if (
+      navigator.sendBeacon?.(
+        contactApiUrl,
+        new Blob([body], { type: 'application/json' }),
+      )
+    )
+      return;
   } catch {
     // Fall back to keepalive fetch when Beacon is unavailable or blocked.
   }
@@ -665,24 +734,24 @@ const sendPayloadInBackground = (payload: DemoFeedbackPayload) => {
     headers: { 'Content-Type': 'application/json' },
     body,
     keepalive: true,
-  }).catch(error => console.error('Error sending demo feedback:', error))
-}
+  }).catch((error) => console.error('Error sending demo feedback:', error));
+};
 
 const submitDetailedAnswer = async ({
   primaryAnswer,
   answers,
 }: {
-  primaryAnswer: DemoFeedbackPrimaryAnswer
-  answers: DemoFeedbackAnswers
+  primaryAnswer: DemoFeedbackPrimaryAnswer;
+  answers: DemoFeedbackAnswers;
 }) => {
   if (
     !feedbackDemo.value ||
     submissionState.value === 'submitting' ||
     !hasMeaningfulDemoFeedbackAnswers(answers)
   )
-    return
-  feedbackState = setDemoFeedbackPrimaryAnswer(feedbackState, primaryAnswer)
-  persistState()
+    return;
+  feedbackState = setDemoFeedbackPrimaryAnswer(feedbackState, primaryAnswer);
+  persistState();
   const payload = createDemoFeedbackPayload({
     demo: feedbackDemo.value,
     state: feedbackState,
@@ -690,40 +759,40 @@ const submitDetailedAnswer = async ({
     answers,
     activeDemoId,
     activeElapsedMs: activeElapsedMs(),
-  })
+  });
   pushAnalytics(
     'demo_feedback_detail_answer',
     `detail:${primaryAnswer}`,
     analyticsProperties(primaryAnswer, answers, undefined, 'submitted'),
-  )
+  );
 
-  submissionState.value = 'submitting'
-  errorMessage.value = ''
+  submissionState.value = 'submitting';
+  errorMessage.value = '';
   try {
-    await sendPayload(payload)
-    feedbackState = submitDemoFeedback(feedbackState)
-    recordPromptOutcome('submitted')
-    persistState()
-    submissionState.value = 'succeeded'
+    await sendPayload(payload);
+    feedbackState = submitDemoFeedback(feedbackState);
+    recordPromptOutcome('submitted');
+    persistState();
+    submissionState.value = 'succeeded';
   } catch (error) {
-    console.error('Error sending demo feedback:', error)
-    submissionState.value = 'error'
+    console.error('Error sending demo feedback:', error);
+    submissionState.value = 'error';
     errorMessage.value =
       error instanceof DOMException && error.name === 'AbortError'
         ? 'The request timed out. Please try again.'
-        : 'We could not send your feedback. Please try again.'
+        : 'We could not send your feedback. Please try again.';
   }
-}
+};
 
 const completeWithoutDetails = ({
   primaryAnswer,
   answers,
 }: {
-  primaryAnswer: DemoFeedbackPrimaryAnswer
-  answers: DemoFeedbackAnswers
+  primaryAnswer: DemoFeedbackPrimaryAnswer;
+  answers: DemoFeedbackAnswers;
 }) => {
-  if (!feedbackDemo.value) return
-  feedbackState = setDemoFeedbackPrimaryAnswer(feedbackState, primaryAnswer)
+  if (!feedbackDemo.value) return;
+  feedbackState = setDemoFeedbackPrimaryAnswer(feedbackState, primaryAnswer);
   const payload = createDemoFeedbackPayload({
     demo: feedbackDemo.value,
     state: feedbackState,
@@ -731,12 +800,12 @@ const completeWithoutDetails = ({
     answers,
     activeDemoId,
     activeElapsedMs: activeElapsedMs(),
-  })
-  feedbackState = submitDemoFeedback(feedbackState)
-  recordPromptOutcome('submitted')
-  persistState()
-  sendPayloadInBackground(payload)
-  flowVisible.value = false
+  });
+  feedbackState = submitDemoFeedback(feedbackState);
+  recordPromptOutcome('submitted');
+  persistState();
+  sendPayloadInBackground(payload);
+  flowVisible.value = false;
   pushAnalytics(
     'demo_feedback_closed',
     'closed',
@@ -744,20 +813,20 @@ const completeWithoutDetails = ({
     {
       close_reason: 'completed',
     },
-  )
-  scheduleEligibilityCheck()
-}
+  );
+  scheduleEligibilityCheck();
+};
 
 const takeNextAction = ({
   action,
   primaryAnswer,
   answers,
 }: {
-  action: DemoFeedbackAction
-  primaryAnswer: DemoFeedbackPrimaryAnswer
-  answers: DemoFeedbackAnswers
+  action: DemoFeedbackAction;
+  primaryAnswer: DemoFeedbackPrimaryAnswer;
+  answers: DemoFeedbackAnswers;
 }) => {
-  if (!feedbackDemo.value) return
+  if (!feedbackDemo.value) return;
   const payload = createDemoFeedbackPayload({
     demo: feedbackDemo.value,
     state: feedbackState,
@@ -766,19 +835,19 @@ const takeNextAction = ({
     nextAction: action.code,
     activeDemoId,
     activeElapsedMs: activeElapsedMs(),
-  })
+  });
   pushAnalytics(
     'demo_feedback_next_action',
     `next:${action.code}`,
     analyticsProperties(primaryAnswer, answers, action.code, 'submitted'),
-  )
+  );
   if (!feedbackState.submitted) {
-    feedbackState = submitDemoFeedback(feedbackState)
-    recordPromptOutcome('submitted')
-    persistState()
-    sendPayloadInBackground(payload)
+    feedbackState = submitDemoFeedback(feedbackState);
+    recordPromptOutcome('submitted');
+    persistState();
+    sendPayloadInBackground(payload);
   }
-  flowVisible.value = false
+  flowVisible.value = false;
   pushAnalytics(
     'demo_feedback_closed',
     'closed',
@@ -786,61 +855,67 @@ const takeNextAction = ({
     {
       close_reason: 'next_action',
     },
-  )
-  scheduleEligibilityCheck()
-}
+  );
+  scheduleEligibilityCheck();
+};
 
 watch(
   () => route.path,
-  path => {
-    void activateRoute(path)
+  (path) => {
+    void activateRoute(path);
   },
-)
+);
 
 onMounted(() => {
-  if (!featureEnabled || !contactApiUrl) return
-  storage = getBrowserStorage('sessionStorage')
-  cooldownStorage = getBrowserStorage('localStorage')
-  if (!storage || !cooldownStorage) return
+  if (!featureEnabled || !contactApiUrl) return;
+  storage = getBrowserStorage('sessionStorage');
+  cooldownStorage = getBrowserStorage('localStorage');
+  if (!storage || !cooldownStorage) return;
 
-  const context = createSessionContext()
+  const context = createSessionContext();
   feedbackState = parseDemoFeedbackSession(
     storage.getItem(DEMO_FEEDBACK_SESSION_STORAGE_KEY),
     context,
-  )
+  );
   feedbackCooldownState = parseDemoFeedbackCooldownState(
     cooldownStorage.getItem(DEMO_FEEDBACK_COOLDOWN_STORAGE_KEY),
-  )
-  isActive = true
-  document.addEventListener('click', handleDocumentClick, true)
-  document.addEventListener('change', handleDocumentChange, true)
-  document.addEventListener('visibilitychange', handleVisibilityChange)
-  interactionEventNames.forEach(eventName => {
-    document.addEventListener(eventName, handleDocumentInteractionEvent, true)
-  })
-  gridObserver = new MutationObserver(scanForGrids)
-  gridObserver.observe(document.body, { childList: true, subtree: true })
-  void activateRoute(route.path)
-})
+  );
+  isActive = true;
+  document.addEventListener('click', handleDocumentClick, true);
+  document.addEventListener('change', handleDocumentChange, true);
+  document.addEventListener('visibilitychange', handleVisibilityChange);
+  interactionEventNames.forEach((eventName) => {
+    document.addEventListener(eventName, handleDocumentInteractionEvent, true);
+  });
+  gridObserver = new MutationObserver(scanForGrids);
+  gridObserver.observe(document.body, { childList: true, subtree: true });
+  void activateRoute(route.path);
+});
 
 onBeforeUnmount(() => {
-  flushActiveTime(false)
-  isActive = false
-  activeAbortController?.abort()
-  if (eligibilityTimer !== undefined) window.clearTimeout(eligibilityTimer)
-  gridObserver?.disconnect()
-  document.removeEventListener('click', handleDocumentClick, true)
-  document.removeEventListener('change', handleDocumentChange, true)
-  document.removeEventListener('visibilitychange', handleVisibilityChange)
-  interactionEventNames.forEach(eventName => {
-    document.removeEventListener(eventName, handleDocumentInteractionEvent, true)
-  })
+  flushActiveTime(false);
+  isActive = false;
+  activeAbortController?.abort();
+  if (eligibilityTimer !== undefined) window.clearTimeout(eligibilityTimer);
+  gridObserver?.disconnect();
+  document.removeEventListener('click', handleDocumentClick, true);
+  document.removeEventListener('change', handleDocumentChange, true);
+  document.removeEventListener('visibilitychange', handleVisibilityChange);
+  interactionEventNames.forEach((eventName) => {
+    document.removeEventListener(
+      eventName,
+      handleDocumentInteractionEvent,
+      true,
+    );
+  });
   directGridHandlers.forEach((handlers, grid) => {
-    handlers.forEach((handler, eventName) => grid.removeEventListener(eventName, handler))
-  })
-  directGridHandlers.clear()
-  observedGrids.clear()
-})
+    handlers.forEach((handler, eventName) =>
+      grid.removeEventListener(eventName, handler),
+    );
+  });
+  directGridHandlers.clear();
+  observedGrids.clear();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -959,7 +1034,8 @@ onBeforeUnmount(() => {
     }
 
     &:focus-visible {
-      outline: 3px solid color-mix(in srgb, var(--vp-c-brand-1) 30%, transparent);
+      outline: 3px solid
+        color-mix(in srgb, var(--vp-c-brand-1) 30%, transparent);
       outline-offset: 2px;
     }
   }

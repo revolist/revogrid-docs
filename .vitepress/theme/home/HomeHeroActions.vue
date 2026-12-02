@@ -14,28 +14,30 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { useData } from 'vitepress'
-import AppButton from '../AppButton.vue'
-import { useHomeLink } from '../useHomeLink'
+import { computed } from 'vue';
+import { useData } from 'vitepress';
+import AppButton from '../AppButton.vue';
+import { useHomeLink } from '../useHomeLink';
 
 type HeroAction = {
-  theme?: 'brand' | 'alt'
-  text: string
-  link: string
-  target?: string
-  rel?: string
-}
+  theme?: 'brand' | 'alt';
+  text: string;
+  link: string;
+  target?: string;
+  rel?: string;
+};
 
-const { frontmatter } = useData()
-const { homeLink } = useHomeLink()
-const actions = computed<HeroAction[]>(() => frontmatter.value.hero?.actions ?? [])
+const { frontmatter } = useData();
+const { homeLink } = useHomeLink();
+const actions = computed<HeroAction[]>(
+  () => frontmatter.value.hero?.actions ?? [],
+);
 const resolvedActions = computed<HeroAction[]>(() =>
-  actions.value.map(action => ({
+  actions.value.map((action) => ({
     ...action,
     link: homeLink(action.link),
   })),
-)
+);
 </script>
 
 <style lang="scss" scoped>

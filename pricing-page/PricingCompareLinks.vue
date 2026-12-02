@@ -1,5 +1,8 @@
 <template>
-  <section class="compare-links-section" aria-labelledby="comparison-guides-heading">
+  <section
+    class="compare-links-section"
+    aria-labelledby="comparison-guides-heading"
+  >
     <div class="pricing-container">
       <div class="compare-links">
         <div class="compare-icon" aria-hidden="true">
@@ -9,9 +12,16 @@
           <h2 id="comparison-guides-heading">{{ compareLinks.heading }}</h2>
           <p>{{ compareLinks.description }}</p>
           <nav class="compare-examples" aria-label="Featured grid comparisons">
-            <template v-for="(example, index) in compareLinks.examples" :key="example.href">
+            <template
+              v-for="(example, index) in compareLinks.examples"
+              :key="example.href"
+            >
               <a :href="linkOf(example.href)">{{ example.label }}</a>
-              <span v-if="index < compareLinks.examples.length - 1" aria-hidden="true">·</span>
+              <span
+                v-if="index < compareLinks.examples.length - 1"
+                aria-hidden="true"
+                >·</span
+              >
             </template>
           </nav>
         </div>
@@ -34,15 +44,15 @@
 </template>
 
 <script lang="ts" setup>
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import { usePricingLinks } from './home-design/pricingDesignUtils'
-import type { PricingCompareLinksData } from './types'
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import { usePricingLinks } from './home-design/pricingDesignUtils';
+import type { PricingCompareLinksData } from './types';
 
 defineProps<{
-  compareLinks: PricingCompareLinksData
-}>()
+  compareLinks: PricingCompareLinksData;
+}>();
 
-const { linkOf } = usePricingLinks()
+const { linkOf } = usePricingLinks();
 </script>
 
 <style lang="scss" scoped>
@@ -53,7 +63,8 @@ const { linkOf } = usePricingLinks()
 .compare-links {
   display: grid;
   grid-template-columns: 78px minmax(0, 1fr) auto;
-  border: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 22%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--vp-c-brand-1) 22%, var(--rg-border));
   border-radius: 12px;
   align-items: center;
   gap: 26px;

@@ -1,23 +1,23 @@
-import { CHART_DEFINITIONS } from '@revolist/charts/catalog'
-import { DEFAULT_CHARTS_LOCALE_TEXT } from '@revolist/charts'
+import { CHART_DEFINITIONS } from '@revolist/charts/catalog';
+import { DEFAULT_CHARTS_LOCALE_TEXT } from '@revolist/charts';
 
-export const chartCatalog = CHART_DEFINITIONS.map(definition => ({
+export const chartCatalog = CHART_DEFINITIONS.map((definition) => ({
   ...definition,
   label: DEFAULT_CHARTS_LOCALE_TEXT.chartTypes[definition.type],
   description: DEFAULT_CHARTS_LOCALE_TEXT.chartDescriptions[definition.type],
-}))
+}));
 
-export type GalleryChart = (typeof chartCatalog)[number]
-export type GalleryChartType = GalleryChart['type']
+export type GalleryChart = (typeof chartCatalog)[number];
+export type GalleryChartType = GalleryChart['type'];
 
-export const familyLabels = DEFAULT_CHARTS_LOCALE_TEXT.gallery.families
+export const familyLabels = DEFAULT_CHARTS_LOCALE_TEXT.gallery.families;
 
 // Product-page stories mix chart families around a practical analytical question.
 const useCases: Array<{
-  id: string
-  title: string
-  description: string
-  types: readonly GalleryChartType[]
+  id: string;
+  title: string;
+  description: string;
+  types: readonly GalleryChartType[];
 }> = [
   {
     id: 'compare-performance',
@@ -71,7 +71,8 @@ const useCases: Array<{
   {
     id: 'check-targets',
     title: 'Are we on track to hit our targets?',
-    description: 'Put actual results against a goal and make progress easy to read at a glance.',
+    description:
+      'Put actual results against a goal and make progress easy to read at a glance.',
     types: ['bullet', 'gauge', 'progressGauge'],
   },
   {
@@ -84,7 +85,8 @@ const useCases: Array<{
   {
     id: 'coordinate-plans',
     title: 'Where do plans overlap?',
-    description: 'Compare start and end ranges to see timing, duration, and overlapping windows.',
+    description:
+      'Compare start and end ranges to see timing, duration, and overlapping windows.',
     types: ['timelineRange', 'rangeBar'],
   },
   {
@@ -94,9 +96,11 @@ const useCases: Array<{
       'Read opening and closing prices, inspect the trading range, and compare price with volume.',
     types: ['candlestick', 'volumePrice'],
   },
-]
+];
 
 export const galleryUseCases = useCases.map(({ types, ...useCase }) => ({
   ...useCase,
-  charts: types.map(type => chartCatalog.find(chart => chart.type === type)!),
-}))
+  charts: types.map(
+    (type) => chartCatalog.find((chart) => chart.type === type)!,
+  ),
+}));

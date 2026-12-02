@@ -1,27 +1,34 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
-import { onClickOutside } from '@vueuse/core'
-import { useRoute, withBase } from 'vitepress'
-import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue'
-import { useHomeLink } from './useHomeLink'
+import { computed, nextTick, ref, watch } from 'vue';
+import { onClickOutside } from '@vueuse/core';
+import { useRoute, withBase } from 'vitepress';
+import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
+import { useHomeLink } from './useHomeLink';
 
-type NavLink = { text: string; link: string; activeMatch?: string }
-type NavGroup = { text: string; items: NavLink[] }
+type NavLink = { text: string; link: string; activeMatch?: string };
+type NavGroup = { text: string; items: NavLink[] };
 const props = defineProps<{
-  text: string
-  items: (NavLink | NavGroup)[]
-  screenMenu?: boolean
-}>()
-const route = useRoute()
-const { homeLink } = useHomeLink()
-const root = ref<HTMLElement>()
-const trigger = ref<HTMLButtonElement>()
-const panel = ref<HTMLElement>()
-const open = ref(false)
-let openedByHover = false
-const products = computed(() => props.items.filter((item): item is NavLink => 'link' in item))
-const frameworks = computed(() => props.items.find((item): item is NavGroup => 'items' in item))
-const details: Record<string, { icon: string; color: string; description: string }> = {
+  text: string;
+  items: (NavLink | NavGroup)[];
+  screenMenu?: boolean;
+}>();
+const route = useRoute();
+const { homeLink } = useHomeLink();
+const root = ref<HTMLElement>();
+const trigger = ref<HTMLButtonElement>();
+const panel = ref<HTMLElement>();
+const open = ref(false);
+let openedByHover = false;
+const products = computed(() =>
+  props.items.filter((item): item is NavLink => 'link' in item),
+);
+const frameworks = computed(() =>
+  props.items.find((item): item is NavGroup => 'items' in item),
+);
+const details: Record<
+  string,
+  { icon: string; color: string; description: string }
+> = {
   '/excel-data-grid': {
     icon: 'grid',
     color: '#16865f',
@@ -52,47 +59,49 @@ const details: Record<string, { icon: string; color: string; description: string
     color: '#bc3481',
     description: 'Schedule events, teams, and resources.',
   },
-}
+};
 const frameworkIcons: Record<string, string> = {
   React: '/react.svg',
   Vue: '/vuejs.svg',
   Angular: '/angular.svg',
   Svelte: '/svelte.svg',
-}
-const href = (link: string) => withBase(homeLink(link))
+};
+const href = (link: string) => withBase(homeLink(link));
 const active = (item: NavLink) =>
-  new RegExp(item.activeMatch ?? `^${item.link}/?$`).test(route.path)
+  new RegExp(item.activeMatch ?? `^${item.link}/?$`).test(route.path);
 
-onClickOutside(root, () => (open.value = false))
+onClickOutside(root, () => (open.value = false));
 watch(
   () => route.path,
   () => (open.value = false),
-)
+);
 
 function enter() {
-  if (props.screenMenu) return
-  openedByHover = !open.value
-  open.value = true
+  if (props.screenMenu) return;
+  openedByHover = !open.value;
+  open.value = true;
 }
 function toggle() {
-  open.value = openedByHover ? true : !open.value
-  openedByHover = false
+  open.value = openedByHover ? true : !open.value;
+  openedByHover = false;
 }
 function leave() {
-  if (!props.screenMenu && !root.value?.contains(document.activeElement)) open.value = false
+  if (!props.screenMenu && !root.value?.contains(document.activeElement))
+    open.value = false;
 }
 function focusOut(event: FocusEvent) {
-  if (!root.value?.contains(event.relatedTarget as Node | null)) open.value = false
+  if (!root.value?.contains(event.relatedTarget as Node | null))
+    open.value = false;
 }
 function escape() {
-  if (!open.value) return
-  open.value = false
-  trigger.value?.focus()
+  if (!open.value) return;
+  open.value = false;
+  trigger.value?.focus();
 }
 async function focusFirst() {
-  open.value = true
-  await nextTick()
-  panel.value?.querySelector<HTMLAnchorElement>('a')?.focus()
+  open.value = true;
+  await nextTick();
+  panel.value?.querySelector<HTMLAnchorElement>('a')?.focus();
 }
 </script>
 
@@ -111,7 +120,9 @@ async function focusFirst() {
       class="product-dropdown__trigger"
       type="button"
       :aria-expanded="open"
-      :aria-controls="screenMenu ? 'product-menu-mobile' : 'product-menu-desktop'"
+      :aria-controls="
+        screenMenu ? 'product-menu-mobile' : 'product-menu-desktop'
+      "
       @click="toggle"
       @keydown.down.prevent="focusFirst"
     >
@@ -146,7 +157,9 @@ async function focusFirst() {
         </a>
       </div>
       <div v-if="frameworks" class="product-dropdown__footer">
-        <span class="product-dropdown__footer-label">{{ frameworks.text }}</span>
+        <span class="product-dropdown__footer-label">{{
+          frameworks.text
+        }}</span>
         <div class="product-dropdown__frameworks">
           <a
             v-for="framework in frameworks.items"
@@ -154,9 +167,12 @@ async function focusFirst() {
             :href="href(framework.link)"
             :aria-current="active(framework) ? 'page' : undefined"
             @click="open = false"
-            ><img :src="withBase(frameworkIcons[framework.text])" alt="" width="18" height="18" />{{
-              framework.text
-            }}</a
+            ><img
+              :src="withBase(frameworkIcons[framework.text])"
+              alt=""
+              width="18"
+              height="18"
+            />{{ framework.text }}</a
           >
         </div>
       </div>

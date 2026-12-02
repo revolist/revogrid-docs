@@ -1,11 +1,16 @@
 <template>
   <main class="charts-page">
     <section class="charts-hero section-width" aria-labelledby="charts-heading">
-      <p class="eyebrow">RevoGrid Charts <span>JavaScript · TypeScript</span></p>
-      <h1 id="charts-heading">JavaScript charts.<br /><span>Bring your data to life.</span></h1>
+      <p class="eyebrow">
+        RevoGrid Charts <span>JavaScript · TypeScript</span>
+      </p>
+      <h1 id="charts-heading">
+        JavaScript charts.<br /><span>Bring your data to life.</span>
+      </h1>
       <p class="hero-copy">
-        Build interactive dashboards with a JavaScript and TypeScript chart library for React, Vue,
-        Angular, and vanilla applications. Compare performance, spot trends, and explore your data.
+        Build interactive dashboards with a JavaScript and TypeScript chart
+        library for React, Vue, Angular, and vanilla applications. Compare
+        performance, spot trends, and explore your data.
       </p>
       <div class="hero-actions">
         <AppButton href="#chart-gallery"
@@ -16,11 +21,15 @@
         >
       </div>
       <p class="frameworks">
-        Vanilla JavaScript <i aria-hidden="true">/</i> React <i aria-hidden="true">/</i> Vue
-        <i aria-hidden="true">/</i> Angular
+        Vanilla JavaScript <i aria-hidden="true">/</i> React
+        <i aria-hidden="true">/</i> Vue <i aria-hidden="true">/</i> Angular
       </p>
       <div class="hero-financial-example">
-        <AdvancedFinancialCharts example="composition" :show-source="false" :show-hint="false">
+        <AdvancedFinancialCharts
+          example="composition"
+          :show-source="false"
+          :show-hint="false"
+        >
           <template #fallback>
             <img
               src="/blog/advanced-financial-charts/composition.svg"
@@ -38,31 +47,42 @@
       <div>
         <ChartsBenefitIcon kind="chart" />
         <h2>One chart. Or a whole story.</h2>
-        <p>Start with a standalone chart. Compose a dashboard as your questions grow.</p>
+        <p>
+          Start with a standalone chart. Compose a dashboard as your questions
+          grow.
+        </p>
       </div>
       <div>
         <ChartsBenefitIcon kind="appearance" />
         <h2>Your app. Your visual language.</h2>
-        <p>Bring your colors, labels, and theme. Keep every visualization feeling consistent.</p>
+        <p>
+          Bring your colors, labels, and theme. Keep every visualization feeling
+          consistent.
+        </p>
       </div>
       <div>
         <ChartsBenefitIcon kind="workflow" />
         <h2>From seeing to exploring.</h2>
         <p>
-          Take the next step with Pivot: connect charts to reports, filters, and aggregated data.
+          Take the next step with Pivot: connect charts to reports, filters, and
+          aggregated data.
         </p>
       </div>
     </section>
 
     <UseCaseExamples class="section-width" />
 
-    <section id="chart-gallery" class="gallery section-width" aria-labelledby="gallery-heading">
+    <section
+      id="chart-gallery"
+      class="gallery section-width"
+      aria-labelledby="gallery-heading"
+    >
       <div class="gallery-intro">
         <p class="eyebrow">Find your perspective</p>
         <h2 id="gallery-heading">A chart for every question.</h2>
         <p>
-          Start with the question you need to answer. Explore a few different ways to see the story
-          in your data.
+          Start with the question you need to answer. Explore a few different
+          ways to see the story in your data.
         </p>
       </div>
       <section
@@ -71,10 +91,19 @@
         class="gallery-area"
         :aria-labelledby="`case-${useCase.id}`"
       >
-        <h3 :id="`case-${useCase.id}`" class="area-heading">{{ useCase.title }}</h3>
+        <h3 :id="`case-${useCase.id}`" class="area-heading">
+          {{ useCase.title }}
+        </h3>
         <p class="area-description">{{ useCase.description }}</p>
-        <div class="chart-grid" :class="{ 'chart-grid-pair': useCase.charts.length === 2 }">
-          <article v-for="chart in useCase.charts" :key="chart.type" class="chart-card">
+        <div
+          class="chart-grid"
+          :class="{ 'chart-grid-pair': useCase.charts.length === 2 }"
+        >
+          <article
+            v-for="chart in useCase.charts"
+            :key="chart.type"
+            class="chart-card"
+          >
             <div class="card-topline">
               <span>{{ familyLabels[chart.family] }}</span
               ><span class="card-live">Live</span>
@@ -83,7 +112,11 @@
             <div class="card-copy">
               <h4>{{ chart.label }}</h4>
               <p>{{ chart.description }}</p>
-              <button type="button" :aria-label="`Explore ${chart.label}`" @click="explore(chart)">
+              <button
+                type="button"
+                :aria-label="`Explore ${chart.label}`"
+                @click="explore(chart)"
+              >
                 Explore chart <span aria-hidden="true">↗</span>
               </button>
             </div>
@@ -94,11 +127,13 @@
         <div>
           <h3>Taking your data places?</h3>
           <p>
-            Choropleth, proportional symbol, and geographic heatmaps are available through the
-            optional geographic capability pack, using your application's map provider and assets.
+            Choropleth, proportional symbol, and geographic heatmaps are
+            available through the optional geographic capability pack, using
+            your application's map provider and assets.
           </p>
         </div>
-        <a href="https://pro.rv-grid.com/guides/pivot-charts/chart-types/#optional-geographic-pack"
+        <a
+          href="https://pro.rv-grid.com/guides/pivot-charts/chart-types/#optional-geographic-pack"
           >Explore geographic charts <span aria-hidden="true">↗</span></a
         >
       </div>
@@ -108,21 +143,35 @@
 
     <TransitionExamples class="section-width" />
 
-    <section class="section-width charts-guides" aria-labelledby="charts-guides-heading">
+    <section
+      class="section-width charts-guides"
+      aria-labelledby="charts-guides-heading"
+    >
       <h2 id="charts-guides-heading">Build and customize.</h2>
       <p>
-        Explore the <a href="https://pro.rv-grid.com/guides/charts/">standalone Charts guides</a>
+        Explore the
+        <a href="https://pro.rv-grid.com/guides/charts/"
+          >standalone Charts guides</a
+        >
         for configuration, supported interactions and renderer limitations.
       </p>
       <nav aria-label="Charts configuration guides">
         <ul class="charts-guide-grid" role="list">
-          <li v-for="guide in chartGuides" :key="guide.href" class="charts-guide-card">
+          <li
+            v-for="guide in chartGuides"
+            :key="guide.href"
+            class="charts-guide-card"
+          >
             <span class="charts-guide-category">{{ guide.category }}</span>
             <a class="charts-guide-title" :href="guide.href">
               <span>{{ guide.title }}</span>
               <span class="charts-guide-arrow" aria-hidden="true">↗</span>
             </a>
-            <a v-if="guide.related" class="charts-guide-related" :href="guide.related.href">
+            <a
+              v-if="guide.related"
+              class="charts-guide-related"
+              :href="guide.related.href"
+            >
               {{ guide.related.title }} <span aria-hidden="true">→</span>
             </a>
           </li>
@@ -135,8 +184,9 @@
         <p class="eyebrow">Better together</p>
         <h2>The chart starts the conversation.<br />Pivot takes it further.</h2>
         <p>
-          Group and aggregate records in a Pivot table, then explore linked charts that follow the
-          report's filters. See the dashboard that brings it all together.
+          Group and aggregate records in a Pivot table, then explore linked
+          charts that follow the report's filters. See the dashboard that brings
+          it all together.
         </p>
         <AppButton href="/demo/pivot-charts"
           >Try the live dashboard <span aria-hidden="true">→</span></AppButton
@@ -153,7 +203,9 @@
       ]"
     />
     <RevoUiSection product="charts" />
-    <div class="section-width charts-faq"><CommercialFaq id="charts-faq" /></div>
+    <div class="section-width charts-faq">
+      <CommercialFaq id="charts-faq" />
+    </div>
     <ProCtaBanner
       title="Make your next dashboard a little more insightful."
       description="Explore the chart dashboard, or discover how Charts and Pivot fit into your application."
@@ -202,7 +254,11 @@
           <label v-if="selected.interactions.labels"
             ><input v-model="labels" type="checkbox" /> Show data labels</label
           ><span v-else>Illustrative sample data</span
-          ><button type="button" :disabled="!detailReady || downloading" @click="download">
+          ><button
+            type="button"
+            :disabled="!detailReady || downloading"
+            @click="download"
+          >
             {{ downloading ? 'Preparing SVG…' : 'Download SVG' }}
           </button>
         </div>
@@ -213,20 +269,20 @@
 </template>
 
 <script setup lang="ts">
-import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue'
-import { nextTick, onBeforeUnmount, ref } from 'vue'
-import AppButton from '../.vitepress/theme/AppButton.vue'
-import ProCtaBanner from '../pro/ProCtaBanner.vue'
-import CommercialFaq from '../pro/CommercialFaq.vue'
-import BlogRelated from '../blog/BlogRelated.vue'
-import LiveChart from './LiveChart.vue'
-import UseCaseExamples from './UseCaseExamples.vue'
-import TransitionExamples from './TransitionExamples.vue'
-import DatumStylingExamples from './DatumStylingExamples.vue'
-import FinancialShowcase from './FinancialShowcase.vue'
-import AdvancedFinancialCharts from '../.vitepress/theme/components/blog/advanced-financial-charts/AdvancedFinancialCharts.vue'
-import ChartsBenefitIcon from './ChartsBenefitIcon.vue'
-import { galleryUseCases, familyLabels, type GalleryChart } from './catalog'
+import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue';
+import { nextTick, onBeforeUnmount, ref } from 'vue';
+import AppButton from '../.vitepress/theme/AppButton.vue';
+import ProCtaBanner from '../pro/ProCtaBanner.vue';
+import CommercialFaq from '../pro/CommercialFaq.vue';
+import BlogRelated from '../blog/BlogRelated.vue';
+import LiveChart from './LiveChart.vue';
+import UseCaseExamples from './UseCaseExamples.vue';
+import TransitionExamples from './TransitionExamples.vue';
+import DatumStylingExamples from './DatumStylingExamples.vue';
+import FinancialShowcase from './FinancialShowcase.vue';
+import AdvancedFinancialCharts from '../.vitepress/theme/components/blog/advanced-financial-charts/AdvancedFinancialCharts.vue';
+import ChartsBenefitIcon from './ChartsBenefitIcon.vue';
+import { galleryUseCases, familyLabels, type GalleryChart } from './catalog';
 
 const chartGuides = [
   {
@@ -281,47 +337,47 @@ const chartGuides = [
     title: 'Financial sessions and trading controls',
     href: 'https://pro.rv-grid.com/guides/charts/tools/financial-sessions/',
   },
-]
+];
 
-const dialog = ref<HTMLDialogElement>()
-const selected = ref<GalleryChart>()
-const detailChart = ref<InstanceType<typeof LiveChart>>()
-const labels = ref(false)
-const detailReady = ref(false)
-const downloading = ref(false)
-const downloadError = ref('')
+const dialog = ref<HTMLDialogElement>();
+const selected = ref<GalleryChart>();
+const detailChart = ref<InstanceType<typeof LiveChart>>();
+const labels = ref(false);
+const detailReady = ref(false);
+const downloading = ref(false);
+const downloadError = ref('');
 async function explore(chart: GalleryChart) {
-  selected.value = chart
-  labels.value = false
-  detailReady.value = false
-  downloadError.value = ''
-  await nextTick()
-  dialog.value?.showModal()
+  selected.value = chart;
+  labels.value = false;
+  detailReady.value = false;
+  downloadError.value = '';
+  await nextTick();
+  dialog.value?.showModal();
 }
 function onBackdrop(event: MouseEvent) {
-  const modal = dialog.value
-  if (!modal || event.target !== modal) return
-  const rect = modal.getBoundingClientRect()
+  const modal = dialog.value;
+  if (!modal || event.target !== modal) return;
+  const rect = modal.getBoundingClientRect();
   if (
     event.clientX < rect.left ||
     event.clientX > rect.right ||
     event.clientY < rect.top ||
     event.clientY > rect.bottom
   )
-    modal.close()
+    modal.close();
 }
 async function download() {
-  downloading.value = true
-  downloadError.value = ''
+  downloading.value = true;
+  downloadError.value = '';
   try {
-    await detailChart.value?.download()
+    await detailChart.value?.download();
   } catch {
-    downloadError.value = 'The SVG could not download. Please try again.'
+    downloadError.value = 'The SVG could not download. Please try again.';
   } finally {
-    downloading.value = false
+    downloading.value = false;
   }
 }
-onBeforeUnmount(() => dialog.value?.close())
+onBeforeUnmount(() => dialog.value?.close());
 </script>
 
 <style scoped lang="scss" src="./charts-page.scss"></style>

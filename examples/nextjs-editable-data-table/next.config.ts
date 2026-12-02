@@ -1,6 +1,6 @@
-import type { NextConfig } from 'next'
+import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   serverExternalPackages: ['node:sqlite'],
-}
-export default config
+};
+export default config;

@@ -18,7 +18,11 @@
     <div class="rg-plan-divider"></div>
     <ul>
       <li v-for="feature in card.features" :key="featureKey(feature)">
-        <VPImage class="rg-feature-check" :image="{ src: 'check.svg' }" aria-hidden="true" />
+        <VPImage
+          class="rg-feature-check"
+          :image="{ src: 'check.svg' }"
+          aria-hidden="true"
+        />
         <a
           v-if="featureHref(feature)"
           :href="linkOf(featureHref(feature))"
@@ -41,36 +45,43 @@
     >
       {{ card.action }}
     </a>
-    <button v-else class="rg-btn rg-btn-secondary" type="button" @click="emit('contact-sales')">
+    <button
+      v-else
+      class="rg-btn rg-btn-secondary"
+      type="button"
+      @click="emit('contact-sales')"
+    >
       {{ card.action }}
     </button>
   </article>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import VPImage from '../../.vitepress/theme/VPImage.vue'
-import { handleStripeClientReferenceClick } from '../stripeClientReference'
-import type { PricingFeatureEntry, ResolvedPricingCardData } from '../types'
-import { usePricingLinks } from './pricingDesignUtils'
+import { computed } from 'vue';
+import VPImage from '../../.vitepress/theme/VPImage.vue';
+import { handleStripeClientReferenceClick } from '../stripeClientReference';
+import type { PricingFeatureEntry, ResolvedPricingCardData } from '../types';
+import { usePricingLinks } from './pricingDesignUtils';
 
 const props = defineProps<{
-  card: ResolvedPricingCardData
-}>()
+  card: ResolvedPricingCardData;
+}>();
 
 const emit = defineEmits<{
-  (event: 'contact-sales'): void
-}>()
+  (event: 'contact-sales'): void;
+}>();
 
-const { linkOf, targetOf, relOf } = usePricingLinks()
-const isPurchasable = computed(() => props.card.id === 'light' || props.card.id === 'advanced')
+const { linkOf, targetOf, relOf } = usePricingLinks();
+const isPurchasable = computed(
+  () => props.card.id === 'light' || props.card.id === 'advanced',
+);
 
 const featureText = (feature: PricingFeatureEntry) =>
-  typeof feature === 'string' ? feature : feature.text
+  typeof feature === 'string' ? feature : feature.text;
 const featureHref = (feature: PricingFeatureEntry) =>
-  typeof feature === 'string' ? undefined : feature.link
+  typeof feature === 'string' ? undefined : feature.link;
 const featureKey = (feature: PricingFeatureEntry) =>
-  `${featureText(feature)}:${featureHref(feature) ?? ''}`
+  `${featureText(feature)}:${featureHref(feature) ?? ''}`;
 </script>
 
 <style lang="scss" scoped>

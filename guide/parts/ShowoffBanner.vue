@@ -1,6 +1,6 @@
 <script setup>
-import VPTeamMembers from 'vitepress/dist/client/theme-default/components/VPTeamMembers.vue'
-import { features } from './showoff-banner.features'
+import VPTeamMembers from 'vitepress/dist/client/theme-default/components/VPTeamMembers.vue';
+import { features } from './showoff-banner.features';
 </script>
 
 <template>

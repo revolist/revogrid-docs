@@ -7,7 +7,14 @@
     :rel="rel"
   >
     <slot />
-    <svg v-if="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <svg
+      v-if="arrow"
+      width="14"
+      height="14"
+      viewBox="0 0 14 14"
+      fill="none"
+      aria-hidden="true"
+    >
       <path
         d="M3 7h8M8 4l3 3-3 3"
         stroke="currentColor"
@@ -22,11 +29,11 @@
 <script lang="ts" setup>
 withDefaults(
   defineProps<{
-    href: string
-    variant?: 'primary' | 'secondary'
-    target?: string
-    rel?: string
-    arrow?: boolean
+    href: string;
+    variant?: 'primary' | 'secondary';
+    target?: string;
+    rel?: string;
+    arrow?: boolean;
   }>(),
   {
     variant: 'primary',
@@ -34,5 +41,5 @@ withDefaults(
     rel: undefined,
     arrow: false,
   },
-)
+);
 </script>

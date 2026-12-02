@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { sidebarVue3En } from '../../.vitepress/configs/sidebar/en.demo'
+import { sidebarVue3En } from '../../.vitepress/configs/sidebar/en.demo';
 </script>
 
 <template>

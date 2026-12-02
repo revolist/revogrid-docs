@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref } from 'vue';
 
-const selected = ref('all')
+const selected = ref('all');
 const workflows = [
   { id: 'all', label: 'All seven' },
   { id: 'product', label: 'Product dashboard' },
   { id: 'analysis', label: 'Specialized analysis' },
   { id: 'reporting', label: 'Grid-connected reporting' },
   { id: 'material', label: 'Material UI app' },
-]
+];
 const libraries = [
   {
     id: 'recharts',
@@ -94,17 +94,26 @@ const libraries = [
     demo: '/charts/#chart-gallery',
     action: 'Switch chart types in the live gallery.',
   },
-]
+];
 const shortlist = computed(() =>
-  libraries.filter(item => selected.value === 'all' || item.groups.includes(selected.value)),
-)
+  libraries.filter(
+    (item) => selected.value === 'all' || item.groups.includes(selected.value),
+  ),
+);
 </script>
 
 <template>
-  <section class="library-chooser" aria-label="Interactive React chart library shortlist">
+  <section
+    class="library-chooser"
+    aria-label="Interactive React chart library shortlist"
+  >
     <p class="chooser-eyebrow">START WITH YOUR WORKFLOW</p>
     <p class="chooser-title">What are you building?</p>
-    <div class="chooser-filters" role="group" aria-label="Dashboard requirements">
+    <div
+      class="chooser-filters"
+      role="group"
+      aria-label="Dashboard requirements"
+    >
       <button
         v-for="workflow in workflows"
         :key="workflow.id"
@@ -116,7 +125,8 @@ const shortlist = computed(() =>
       </button>
     </div>
     <p class="chooser-count" role="status">
-      {{ shortlist.length }} {{ shortlist.length === 1 ? 'candidate' : 'candidates' }} to evaluate ·
+      {{ shortlist.length }}
+      {{ shortlist.length === 1 ? 'candidate' : 'candidates' }} to evaluate ·
       editorial shortlist, not a capability limit
     </p>
     <div class="chooser-grid">
@@ -129,20 +139,60 @@ const shortlist = computed(() =>
         <div class="card-heading">
           <svg viewBox="0 0 72 40" width="72" height="40" aria-hidden="true">
             <path d="M2 35H70" fill="none" stroke="currentColor" opacity=".2" />
-            <rect x="5" y="23" width="9" height="12" rx="2" fill="currentColor" opacity=".25" />
-            <rect x="22" y="15" width="9" height="20" rx="2" fill="currentColor" opacity=".4" />
-            <rect x="39" y="20" width="9" height="15" rx="2" fill="currentColor" opacity=".55" />
-            <rect x="56" y="5" width="9" height="30" rx="2" fill="currentColor" />
-            <path d="M9 18L26 10L43 14L60 2" fill="none" stroke="currentColor" stroke-width="2" />
+            <rect
+              x="5"
+              y="23"
+              width="9"
+              height="12"
+              rx="2"
+              fill="currentColor"
+              opacity=".25"
+            />
+            <rect
+              x="22"
+              y="15"
+              width="9"
+              height="20"
+              rx="2"
+              fill="currentColor"
+              opacity=".4"
+            />
+            <rect
+              x="39"
+              y="20"
+              width="9"
+              height="15"
+              rx="2"
+              fill="currentColor"
+              opacity=".55"
+            />
+            <rect
+              x="56"
+              y="5"
+              width="9"
+              height="30"
+              rx="2"
+              fill="currentColor"
+            />
+            <path
+              d="M9 18L26 10L43 14L60 2"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            />
           </svg>
           <span>{{ library.tag }}</span>
         </div>
         <h3>{{ library.name }}</h3>
         <p class="card-license">{{ library.license }}</p>
         <p>{{ library.fit }}</p>
-        <p class="card-boundary"><strong>Plan for:</strong> {{ library.boundary }}</p>
+        <p class="card-boundary">
+          <strong>Plan for:</strong> {{ library.boundary }}
+        </p>
         <a :href="`#${library.id}`">Read the evaluation →</a>
-        <a :href="library.demo" :aria-label="`Explore ${library.name} interactive examples`"
+        <a
+          :href="library.demo"
+          :aria-label="`Explore ${library.name} interactive examples`"
           >Interactive examples ↗</a
         >
         <p class="card-task">{{ library.action }}</p>

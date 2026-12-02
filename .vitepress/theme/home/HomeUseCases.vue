@@ -13,11 +13,11 @@
 </template>
 
 <script lang="ts" setup>
-import HomeUseCasesHero from './use-cases/HomeUseCasesHero.vue'
-import HomeUseCaseProjectTracker from './use-cases/HomeUseCaseProjectTracker.vue'
-import HomeUseCaseCustomerAnalytics from './use-cases/HomeUseCaseCustomerAnalytics.vue'
-import HomeUseCaseAnalytics from './use-cases/HomeUseCaseAnalytics.vue'
-import HomeUseCaseOperations from './use-cases/HomeUseCaseOperations.vue'
+import HomeUseCasesHero from './use-cases/HomeUseCasesHero.vue';
+import HomeUseCaseProjectTracker from './use-cases/HomeUseCaseProjectTracker.vue';
+import HomeUseCaseCustomerAnalytics from './use-cases/HomeUseCaseCustomerAnalytics.vue';
+import HomeUseCaseAnalytics from './use-cases/HomeUseCaseAnalytics.vue';
+import HomeUseCaseOperations from './use-cases/HomeUseCaseOperations.vue';
 </script>
 
 <style lang="scss">
@@ -301,7 +301,13 @@ import HomeUseCaseOperations from './use-cases/HomeUseCaseOperations.vue'
       content: '';
       display: block;
       height: 2px;
-      background: linear-gradient(90deg, transparent, var(--uc-teal) 40%, #3b82f6, transparent);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        var(--uc-teal) 40%,
+        #3b82f6,
+        transparent
+      );
     }
   }
 

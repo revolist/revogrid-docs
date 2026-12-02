@@ -1,13 +1,13 @@
-import { defineCustomElements } from '@revolist/revogrid/loader'
-import { EventSchedulerPlugin } from '@revolist/scheduler'
-import '@revolist/revogrid-pro/styles.css'
-import '@revolist/scheduler/styles.css'
+import { defineCustomElements } from '@revolist/revogrid/loader';
+import { EventSchedulerPlugin } from '@revolist/scheduler';
+import '@revolist/revogrid-pro/styles.css';
+import '@revolist/scheduler/styles.css';
 
-await defineCustomElements()
+await defineCustomElements();
 
-const grid = document.createElement('revo-grid')
-grid.style.height = '440px'
-grid.plugins = [EventSchedulerPlugin]
+const grid = document.createElement('revo-grid');
+grid.style.height = '440px';
+grid.plugins = [EventSchedulerPlugin];
 grid.eventScheduler = {
   view: 'resourceTimeline',
   weekStartDate: '2026-06-08',
@@ -18,11 +18,11 @@ grid.eventScheduler = {
   allowCreate: true,
   allowMove: true,
   allowResize: true,
-}
+};
 grid.eventSchedulerResources = [
   { id: 'room-a', name: 'Room A' },
   { id: 'room-b', name: 'Room B' },
-]
+];
 grid.source = [
   {
     id: 'booking-1',
@@ -31,5 +31,5 @@ grid.source = [
     startDateTime: '2026-06-08T09:00:00.000Z',
     endDateTime: '2026-06-08T11:00:00.000Z',
   },
-]
-document.querySelector('#app')!.append(grid)
+];
+document.querySelector('#app')!.append(grid);

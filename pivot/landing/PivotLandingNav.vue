@@ -4,10 +4,42 @@
       <a class="logo" href="#top" aria-label="PivotGrid.io home">
         <span class="logo-mark" aria-hidden="true">
           <svg viewBox="0 0 18 18" fill="none">
-            <rect x="1.5" y="1.5" width="6.5" height="6.5" rx="1.5" fill="white" opacity=".95" />
-            <rect x="10" y="1.5" width="6.5" height="6.5" rx="1.5" fill="white" opacity=".5" />
-            <rect x="1.5" y="10" width="6.5" height="6.5" rx="1.5" fill="white" opacity=".5" />
-            <rect x="10" y="10" width="6.5" height="6.5" rx="1.5" fill="white" opacity=".22" />
+            <rect
+              x="1.5"
+              y="1.5"
+              width="6.5"
+              height="6.5"
+              rx="1.5"
+              fill="white"
+              opacity=".95"
+            />
+            <rect
+              x="10"
+              y="1.5"
+              width="6.5"
+              height="6.5"
+              rx="1.5"
+              fill="white"
+              opacity=".5"
+            />
+            <rect
+              x="1.5"
+              y="10"
+              width="6.5"
+              height="6.5"
+              rx="1.5"
+              fill="white"
+              opacity=".5"
+            />
+            <rect
+              x="10"
+              y="10"
+              width="6.5"
+              height="6.5"
+              rx="1.5"
+              fill="white"
+              opacity=".22"
+            />
           </svg>
         </span>
         <span class="logo-copy">
@@ -31,7 +63,11 @@
       >
         <span></span>
       </button>
-      <a class="nav-cta" :href="useWithRevoGridUrl" target="_blank" rel="noopener"
+      <a
+        class="nav-cta"
+        :href="useWithRevoGridUrl"
+        target="_blank"
+        rel="noopener"
         >Use with RevoGrid -></a
       >
     </div>
@@ -39,11 +75,11 @@
 </template>
 
 <script lang="ts" setup>
-import { RV_GRID_BASE_URL } from './pivotLandingData'
+import { RV_GRID_BASE_URL } from './pivotLandingData';
 
 defineEmits<{
-  'toggle-theme': []
-}>()
+  'toggle-theme': [];
+}>();
 
-const useWithRevoGridUrl = `${RV_GRID_BASE_URL}/pro/`
+const useWithRevoGridUrl = `${RV_GRID_BASE_URL}/pro/`;
 </script>

@@ -9,9 +9,7 @@
       "containerId": "200055201",
       "name": "Revogrid TM",
       "publicId": "GTM-T7JNJDXW",
-      "usageContext": [
-        "WEB"
-      ],
+      "usageContext": ["WEB"],
       "fingerprint": "1794437489060",
       "tagManagerUrl": "https://tagmanager.google.com/#/container/accounts/6246106645/containers/200055201/workspaces?apiLink=container",
       "features": {
@@ -30,9 +28,7 @@
         "supportZones": true,
         "supportTransformations": false
       },
-      "tagIds": [
-        "GTM-T7JNJDXW"
-      ]
+      "tagIds": ["GTM-T7JNJDXW"]
     },
     "tag": [
       {
@@ -99,9 +95,7 @@
             "value": "G-894M8FYLZF"
           }
         ],
-        "firingTriggerId": [
-          "5"
-        ],
+        "firingTriggerId": ["5"],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
           "type": "MAP"
@@ -365,9 +359,7 @@
             "value": "G-894M8FYLZF"
           }
         ],
-        "firingTriggerId": [
-          "64"
-        ],
+        "firingTriggerId": ["64"],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
           "type": "MAP"
@@ -429,9 +421,7 @@
             "value": "false"
           }
         ],
-        "firingTriggerId": [
-          "11"
-        ],
+        "firingTriggerId": ["11"],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
           "type": "MAP"
@@ -695,9 +685,7 @@
             "value": "G-894M8FYLZF"
           }
         ],
-        "firingTriggerId": [
-          "64"
-        ],
+        "firingTriggerId": ["64"],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
           "type": "MAP"
@@ -885,9 +873,7 @@
             "value": "G-894M8FYLZF"
           }
         ],
-        "firingTriggerId": [
-          "65"
-        ],
+        "firingTriggerId": ["65"],
         "tagFiringOption": "ONCE_PER_EVENT",
         "monitoringMetadata": {
           "type": "MAP"

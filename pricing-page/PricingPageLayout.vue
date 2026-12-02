@@ -4,7 +4,9 @@
       <span class="pricing-promo-label">{{ pricingPromo.label }}</span>
       <span class="pricing-promo-copy">
         <strong>{{ pricingPromo.title }}</strong>
-        <span v-if="pricingPromo.description">{{ pricingPromo.description }}</span>
+        <span v-if="pricingPromo.description">{{
+          pricingPromo.description
+        }}</span>
       </span>
     </div>
 
@@ -20,7 +22,10 @@
     <PricingEvaluation :evaluation="pricingPage.evaluation" />
     <PricingFaq :faq="faq" />
     <PricingCompareLinks :compare-links="pricingPage.compareLinks" />
-    <ContactForm :is-visible="showContactForm" @close="showContactForm = false" />
+    <ContactForm
+      :is-visible="showContactForm"
+      @close="showContactForm = false"
+    />
     <PricingTailoredPackageForm
       :is-visible="showTailoredPackageForm"
       @close="showTailoredPackageForm = false"
@@ -29,33 +34,37 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { useData } from 'vitepress'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { useData } from 'vitepress';
 import {
   getPricingDifferenceRows,
   getPricingEvaluationFacts,
   resolveCommercialFaqs,
   type CommercialFaqKey,
-} from '../commercial/productCatalog'
-import ContactForm from '../pro/ContactForm.vue'
-import PricingCompareLinks from './PricingCompareLinks.vue'
-import PricingEvaluation from './PricingEvaluation.vue'
-import PricingFaq from './PricingFaq.vue'
-import PricingFeatureComparison from './PricingFeatureComparison.vue'
-import PricingTailoredPackageForm from './PricingTailoredPackageForm.vue'
-import HomePricing from './home-design/HomePricing.vue'
-import { resolvePlanPrice, SUMMER_SALE_CUTOFF } from './prices'
-import type { PricingFaqData, PricingPageData, PricingSectionData } from './types'
+} from '../commercial/productCatalog';
+import ContactForm from '../pro/ContactForm.vue';
+import PricingCompareLinks from './PricingCompareLinks.vue';
+import PricingEvaluation from './PricingEvaluation.vue';
+import PricingFaq from './PricingFaq.vue';
+import PricingFeatureComparison from './PricingFeatureComparison.vue';
+import PricingTailoredPackageForm from './PricingTailoredPackageForm.vue';
+import HomePricing from './home-design/HomePricing.vue';
+import { resolvePlanPrice, SUMMER_SALE_CUTOFF } from './prices';
+import type {
+  PricingFaqData,
+  PricingPageData,
+  PricingSectionData,
+} from './types';
 
-const { frontmatter } = useData()
-const pricingClock = ref(new Date())
-const showContactForm = ref(false)
-const showTailoredPackageForm = ref(false)
-let promotionTimer: ReturnType<typeof setTimeout> | undefined
+const { frontmatter } = useData();
+const pricingClock = ref(new Date());
+const showContactForm = ref(false);
+const showTailoredPackageForm = ref(false);
+let promotionTimer: ReturnType<typeof setTimeout> | undefined;
 
 const pricingPage = computed(() => {
-  const page = frontmatter.value.pricingPage as PricingPageData
-  const evaluationFacts = getPricingEvaluationFacts()
+  const page = frontmatter.value.pricingPage as PricingPageData;
+  const evaluationFacts = getPricingEvaluationFacts();
   return {
     ...page,
     keyDifferences: {
@@ -66,40 +75,44 @@ const pricingPage = computed(() => {
       ...page.evaluation,
       options: evaluationFacts.options,
     },
-  }
-})
-const pricingSection = computed(() => frontmatter.value.pricing as PricingSectionData)
+  };
+});
+const pricingSection = computed(
+  () => frontmatter.value.pricing as PricingSectionData,
+);
 const faq = computed(() => {
   const page = frontmatter.value as {
-    commercialFaqKeys?: CommercialFaqKey[]
-    faq: PricingFaqData
-  }
-  return { ...page.faq, items: resolveCommercialFaqs(page.commercialFaqKeys) }
-})
-const pricingPromo = computed(() => resolvePlanPrice('light', pricingClock.value).promotion)
+    commercialFaqKeys?: CommercialFaqKey[];
+    faq: PricingFaqData;
+  };
+  return { ...page.faq, items: resolveCommercialFaqs(page.commercialFaqKeys) };
+});
+const pricingPromo = computed(
+  () => resolvePlanPrice('light', pricingClock.value).promotion,
+);
 
 const schedulePromotionRefresh = () => {
-  if (promotionTimer) clearTimeout(promotionTimer)
+  if (promotionTimer) clearTimeout(promotionTimer);
 
-  const remaining = new Date(SUMMER_SALE_CUTOFF).getTime() - Date.now()
+  const remaining = new Date(SUMMER_SALE_CUTOFF).getTime() - Date.now();
   if (remaining <= 0) {
-    pricingClock.value = new Date()
-    return
+    pricingClock.value = new Date();
+    return;
   }
 
   promotionTimer = setTimeout(
     () => {
-      pricingClock.value = new Date()
-      schedulePromotionRefresh()
+      pricingClock.value = new Date();
+      schedulePromotionRefresh();
     },
     Math.min(remaining + 100, 2_147_483_647),
-  )
-}
+  );
+};
 
-onMounted(schedulePromotionRefresh)
+onMounted(schedulePromotionRefresh);
 onBeforeUnmount(() => {
-  if (promotionTimer) clearTimeout(promotionTimer)
-})
+  if (promotionTimer) clearTimeout(promotionTimer);
+});
 </script>
 
 <style lang="scss" scoped>

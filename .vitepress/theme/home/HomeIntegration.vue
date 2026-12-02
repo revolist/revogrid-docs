@@ -1,14 +1,14 @@
 <script setup lang="ts">
-import { useData } from 'vitepress'
-import { computed } from 'vue'
-import Icon from '../VPIcon.vue'
-const { frontmatter } = useData()
+import { useData } from 'vitepress';
+import { computed } from 'vue';
+import Icon from '../VPIcon.vue';
+const { frontmatter } = useData();
 const integrations = computed(() => {
   if (frontmatter.value.integrations?.length) {
-    return frontmatter.value.integrations
+    return frontmatter.value.integrations;
   }
-  return []
-})
+  return [];
+});
 </script>
 
 <template>
@@ -16,16 +16,21 @@ const integrations = computed(() => {
     <header>
       <div>
         <h2 class="rv-overline-1">Framework Integrations</h2>
-        <h3 class="rv-heading-2">A single component library for all of your apps.</h3>
+        <h3 class="rv-heading-2">
+          A single component library for all of your apps.
+        </h3>
       </div>
       <p class="rv-paragraph-2">
-        RevoGrid components are built to work with any major framework or no framework at all.
+        RevoGrid components are built to work with any major framework or no
+        framework at all.
       </p>
     </header>
     <div>
       <ul class="integrationsList">
         <li v-for="item in integrations">
-          <a :href="`docs/${item.title.toLowerCase()}.html`" class="card integrationsCard"
+          <a
+            :href="`docs/${item.title.toLowerCase()}.html`"
+            class="card integrationsCard"
             ><div>
               <h2 class="rv-overline-3">Integration</h2>
               <h3 class="rv-heading-5">{{ item.title }}</h3>
@@ -41,13 +46,20 @@ const integrations = computed(() => {
                 :width="40"
                 :height="45"
               />
-              <Icon alt="arrow" name="arrow-right-solid" :width="18" :height="16" />
+              <Icon
+                alt="arrow"
+                name="arrow-right-solid"
+                :width="18"
+                :height="16"
+              />
             </div>
           </a>
         </li>
       </ul>
       <div class="ctaFlex">
-        <a href="docs/overview" class="buttonSecondary">Explore Integrations →</a>
+        <a href="docs/overview" class="buttonSecondary"
+          >Explore Integrations →</a
+        >
       </div>
     </div>
   </section>

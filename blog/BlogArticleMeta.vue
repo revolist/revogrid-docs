@@ -7,23 +7,28 @@
       ><time v-if="post.date" :datetime="post.date">{{ post.dateLabel }}</time
       ><span>{{ post.readingTime }}</span
       ><span v-if="post.modifiedLabel"
-        >Updated <time :datetime="post.modified">{{ post.modifiedLabel }}</time></span
+        >Updated
+        <time :datetime="post.modified">{{ post.modifiedLabel }}</time></span
       ><a
         v-if="post.demoUrl"
-        :href="post.demoUrl.startsWith('#') ? post.demoUrl : withBase(post.demoUrl)"
+        :href="
+          post.demoUrl.startsWith('#') ? post.demoUrl : withBase(post.demoUrl)
+        "
         >Open demo ↗</a
       >
     </div>
   </div>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useData, withBase } from 'vitepress'
-import { data as posts } from './posts.data'
-const { page } = useData()
+import { computed } from 'vue';
+import { useData, withBase } from 'vitepress';
+import { data as posts } from './posts.data';
+const { page } = useData();
 const post = computed(() =>
-  posts.find(post => post.url === `/${page.value.relativePath.replace(/\.md$/, '')}`),
-)
+  posts.find(
+    (post) => post.url === `/${page.value.relativePath.replace(/\.md$/, '')}`,
+  ),
+);
 </script>
 <style>
 .blog-article-meta {

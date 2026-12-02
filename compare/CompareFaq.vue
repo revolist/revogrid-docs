@@ -23,7 +23,11 @@
           <span class="answer-toggle" aria-hidden="true">+</span>
         </button>
 
-        <div v-show="openAnswers[index]" :id="`compare-faq-answer-${index}`" class="answer-body">
+        <div
+          v-show="openAnswers[index]"
+          :id="`compare-faq-answer-${index}`"
+          class="answer-body"
+        >
           <p>{{ item.description }}</p>
           <div v-if="item.links?.length" class="answer-links">
             <a
@@ -43,28 +47,28 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from 'vue';
 
 defineProps<{
-  title: string
+  title: string;
   items: Array<{
-    title: string
-    description: string
+    title: string;
+    description: string;
     links?: Array<{
-      href: string
-      text: string
-      external?: boolean
-    }>
-  }>
-}>()
+      href: string;
+      text: string;
+      external?: boolean;
+    }>;
+  }>;
+}>();
 
-const openAnswers = ref<Record<number, boolean>>({ 0: true })
+const openAnswers = ref<Record<number, boolean>>({ 0: true });
 
 function toggleAnswer(index: number) {
   openAnswers.value = {
     ...openAnswers.value,
     [index]: !openAnswers.value[index],
-  }
+  };
 }
 </script>
 
@@ -111,7 +115,11 @@ function toggleAnswer(index: number) {
 }
 
 .answer-item.open {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1), var(--vp-c-divider) 55%);
+  border-color: color-mix(
+    in srgb,
+    var(--vp-c-brand-1),
+    var(--vp-c-divider) 55%
+  );
   box-shadow: 0 14px 36px color-mix(in srgb, #000, transparent 94%);
 }
 

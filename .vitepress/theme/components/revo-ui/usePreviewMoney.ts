@@ -1,8 +1,8 @@
-import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { computed } from 'vue';
+import { useData } from 'vitepress';
 
 export function usePreviewMoney() {
-  const { lang } = useData()
+  const { lang } = useData();
   const formatter = computed(
     () =>
       new Intl.NumberFormat(lang.value, {
@@ -10,6 +10,6 @@ export function usePreviewMoney() {
         currency: 'USD',
         maximumFractionDigits: 0,
       }),
-  )
-  return (value: number) => formatter.value.format(value)
+  );
+  return (value: number) => formatter.value.format(value);
 }

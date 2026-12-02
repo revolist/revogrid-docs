@@ -13,12 +13,12 @@
 </template>
 
 <script lang="ts" setup>
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import type { PricingDifferenceValue } from './types'
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import type { PricingDifferenceValue } from './types';
 
 defineProps<{
-  value: PricingDifferenceValue
-}>()
+  value: PricingDifferenceValue;
+}>();
 </script>
 
 <style lang="scss" scoped>

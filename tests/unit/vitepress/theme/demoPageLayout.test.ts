@@ -1,40 +1,49 @@
-import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
-import test from 'node:test'
-import type { DefaultTheme } from 'vitepress'
-import { PRODUCT_CATALOG, type DemoId } from '../../../../commercial/productCatalog'
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import test from 'node:test';
+import type { DefaultTheme } from 'vitepress';
+import {
+  PRODUCT_CATALOG,
+  type DemoId,
+} from '../../../../commercial/productCatalog';
 import {
   DEMO_PAGE_LAYOUT_VERSION,
   createDemoPageAnalyticsEvent,
   getAllDemoPageConfigs,
   getDemoPageConfig,
-} from '../../../../.vitepress/theme/demoPageLayout'
-import { sidebarDemonEn } from '../../../../.vitepress/configs/sidebar/en.demo'
+} from '../../../../.vitepress/theme/demoPageLayout';
+import { sidebarDemonEn } from '../../../../.vitepress/configs/sidebar/en.demo';
 
 const demoSidebarSource = readFileSync(
   new URL('../../../../.vitepress/configs/sidebar/en.demo.ts', import.meta.url),
   'utf8',
-)
+);
 const vitepressConfigSource = readFileSync(
   new URL('../../../../.vitepress/config.mts', import.meta.url),
   'utf8',
-)
+);
 const docsThemeSource = readFileSync(
   new URL('../../../../.vitepress/theme/style.scss', import.meta.url),
   'utf8',
-)
+);
 const demoPageLayoutSource = readFileSync(
   new URL('../../../../.vitepress/theme/DemoPageLayout.vue', import.meta.url),
   'utf8',
-)
+);
 const planningDemoStyleSource = readFileSync(
-  new URL('../../../../revogrid-demos/pro-advanced-planning/src/planning.scss', import.meta.url),
+  new URL(
+    '../../../../revogrid-demos/pro-advanced-planning/src/planning.scss',
+    import.meta.url,
+  ),
   'utf8',
-)
+);
 const planningDemoReadme = readFileSync(
-  new URL('../../../../revogrid-demos/pro-advanced-planning/README.md', import.meta.url),
+  new URL(
+    '../../../../revogrid-demos/pro-advanced-planning/README.md',
+    import.meta.url,
+  ),
   'utf8',
-)
+);
 const demoSeoFiles = [
   'index.md',
   'grid-at-scale.md',
@@ -60,36 +69,42 @@ const demoSeoFiles = [
   'property-booking.md',
   'planning.md',
   'excel.md',
-] as const
+] as const;
 const pivotHeaderStyleSource = readFileSync(
   new URL(
     '../../../../revogrid-demos/pro-advanced-pivot/src/financial-pivot-header/financial-pivot-header.scss',
     import.meta.url,
   ),
   'utf8',
-)
+);
 
 test('provides complete reusable layout content for every catalog demo', () => {
-  const configs = getAllDemoPageConfigs()
+  const configs = getAllDemoPageConfigs();
 
-  assert.equal(configs.length, Object.keys(PRODUCT_CATALOG.demos).length)
-  configs.forEach(config => {
-    assert.equal(config.demo, PRODUCT_CATALOG.demos[config.demo.id])
-    assert.ok(config.title.length > 4)
-    assert.match(config.description, /\.$/)
-    assert.match(config.implementationUrl, /[?&]source=demo-page/)
-    assert.match(config.implementationUrl, new RegExp(`[?&]demo=${config.demo.id}(?:&|$)`))
-    assert.match(config.pricingUrl, /^\/pricing\?source=demo-page/)
-  })
-})
+  assert.equal(configs.length, Object.keys(PRODUCT_CATALOG.demos).length);
+  configs.forEach((config) => {
+    assert.equal(config.demo, PRODUCT_CATALOG.demos[config.demo.id]);
+    assert.ok(config.title.length > 4);
+    assert.match(config.description, /\.$/);
+    assert.match(config.implementationUrl, /[?&]source=demo-page/);
+    assert.match(
+      config.implementationUrl,
+      new RegExp(`[?&]demo=${config.demo.id}(?:&|$)`),
+    );
+    assert.match(config.pricingUrl, /^\/pricing\?source=demo-page/);
+  });
+});
 
 test('uses the concise Project Portfolio description', () => {
-  assert.equal(getDemoPageConfig('project-portfolio').title, 'Row Grouping Demo')
+  assert.equal(
+    getDemoPageConfig('project-portfolio').title,
+    'Row Grouping Demo',
+  );
   assert.equal(
     getDemoPageConfig('project-portfolio').description,
     'Delivery portfolio with two-level row grouping, progress indicators, sorting, and filtering.',
-  )
-})
+  );
+});
 
 test('links advanced demos to their standalone implementation repositories', () => {
   const implementationRepositories = {
@@ -101,55 +116,81 @@ test('links advanced demos to their standalone implementation repositories', () 
     'kanban-performance': 'https://github.com/revolist/kanban',
     'kanban-server-loading': 'https://github.com/revolist/kanban',
     'event-scheduler': 'https://github.com/revolist/scheduler',
-  } as const satisfies Partial<Record<DemoId, string>>
+  } as const satisfies Partial<Record<DemoId, string>>;
 
-  Object.entries(implementationRepositories).forEach(([demoId, repositoryUrl]) => {
-    const implementationUrl = new URL(getDemoPageConfig(demoId as DemoId).implementationUrl)
-    assert.equal(`${implementationUrl.origin}${implementationUrl.pathname}`, repositoryUrl)
-  })
-})
+  Object.entries(implementationRepositories).forEach(
+    ([demoId, repositoryUrl]) => {
+      const implementationUrl = new URL(
+        getDemoPageConfig(demoId as DemoId).implementationUrl,
+      );
+      assert.equal(
+        `${implementationUrl.origin}${implementationUrl.pathname}`,
+        repositoryUrl,
+      );
+    },
+  );
+});
 
 test('Pivot demo GitHub links point to files in the dedicated Pivot repository', () => {
-  assert.equal(new URL(getDemoPageConfig('pivot').implementationUrl).pathname, '/revolist/pivot')
+  assert.equal(
+    new URL(getDemoPageConfig('pivot').implementationUrl).pathname,
+    '/revolist/pivot',
+  );
   assert.equal(
     new URL(getDemoPageConfig('pivot-charts').implementationUrl).pathname,
     '/revolist/pivot/blob/main/src/charts-dashboard.vue',
-  )
+  );
   assert.equal(
     new URL(getDemoPageConfig('pivot-financial').implementationUrl).pathname,
     '/revolist/pivot/blob/main/src/financial.pivot.ts',
-  )
-})
+  );
+});
 
 test('keeps every demo page on the shared SEO and social metadata contract', () => {
-  const entries = demoSeoFiles.map(file => {
-    const source = readFileSync(new URL(`../../../../demo/${file}`, import.meta.url), 'utf8')
-    const frontmatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? ''
-    const title = frontmatter.match(/^title:\s*(.+)$/m)?.[1] ?? ''
-    const description = frontmatter.match(/^description:\s*(.+)$/m)?.[1] ?? ''
+  const entries = demoSeoFiles.map((file) => {
+    const source = readFileSync(
+      new URL(`../../../../demo/${file}`, import.meta.url),
+      'utf8',
+    );
+    const frontmatter = source.match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+    const title = frontmatter.match(/^title:\s*(.+)$/m)?.[1] ?? '';
+    const description = frontmatter.match(/^description:\s*(.+)$/m)?.[1] ?? '';
 
-    assert.ok(title.length >= 20 && title.length <= 60, `${file} needs a concise title`)
+    assert.ok(
+      title.length >= 20 && title.length <= 60,
+      `${file} needs a concise title`,
+    );
     assert.ok(
       description.length >= 90 && description.length <= 180,
       `${file} needs a useful description`,
-    )
-    assert.match(frontmatter, /name:\s*keywords\n\s+content:\s*\S+/, `${file} needs search terms`)
+    );
+    assert.match(
+      frontmatter,
+      /name:\s*keywords\n\s+content:\s*\S+/,
+      `${file} needs search terms`,
+    );
     assert.doesNotMatch(
       frontmatter,
       /name:\s*description/,
       `${file} duplicates its frontmatter description`,
-    )
+    );
     assert.doesNotMatch(
       frontmatter,
       /property:\s*og:(?:title|description|url)/,
       `${file} bypasses shared Open Graph tags`,
-    )
+    );
 
-    return { file, title, description }
-  })
+    return { file, title, description };
+  });
 
-  assert.equal(new Set(entries.map(({ title }) => title)).size, entries.length - 1)
-  assert.equal(new Set(entries.map(({ description }) => description)).size, entries.length - 2)
+  assert.equal(
+    new Set(entries.map(({ title }) => title)).size,
+    entries.length - 1,
+  );
+  assert.equal(
+    new Set(entries.map(({ description }) => description)).size,
+    entries.length - 2,
+  );
 
   for (const tag of [
     'canonical',
@@ -159,94 +200,116 @@ test('keeps every demo page on the shared SEO and social metadata contract', () 
     'twitter:title',
     'twitter:description',
   ]) {
-    assert.match(vitepressConfigSource, new RegExp(tag.replace(':', '\\:')))
+    assert.match(vitepressConfigSource, new RegExp(tag.replace(':', '\\:')));
   }
-  assert.match(vitepressConfigSource, /property:\s*'og:image:alt'/)
-  assert.match(vitepressConfigSource, /name:\s*'twitter:image:alt'/)
+  assert.match(vitepressConfigSource, /property:\s*'og:image:alt'/);
+  assert.match(vitepressConfigSource, /name:\s*'twitter:image:alt'/);
 
-  const legacyHr = entries.find(({ file }) => file === 'hr.md')
-  assert.ok(legacyHr)
+  const legacyHr = entries.find(({ file }) => file === 'hr.md');
+  assert.ok(legacyHr);
   assert.match(
     readFileSync(new URL('../../../../demo/hr.md', import.meta.url), 'utf8'),
     /rel:\s*canonical\n\s+href:\s*https:\/\/rv-grid\.com\/demo\/grid-at-scale/,
-  )
-})
+  );
+});
 
 test('keeps the AI Agent header badge-free', () => {
-  assert.deepEqual(getDemoPageConfig('ai-agent').featureBadges, [])
-})
+  assert.deepEqual(getDemoPageConfig('ai-agent').featureBadges, []);
+});
 
 test('provides source-attributed feature badges for the remaining paid demos', () => {
-  const configs = getAllDemoPageConfigs()
-  const openSource = configs.find(config => config.demo.planId === 'open-source')
+  const configs = getAllDemoPageConfigs();
+  const openSource = configs.find(
+    (config) => config.demo.planId === 'open-source',
+  );
   const paid = configs.filter(
-    config => config.demo.planId !== 'open-source' && config.demo.id !== 'ai-agent',
-  )
+    (config) =>
+      config.demo.planId !== 'open-source' && config.demo.id !== 'ai-agent',
+  );
 
-  assert.deepEqual(openSource?.featureBadges, [])
+  assert.deepEqual(openSource?.featureBadges, []);
   assert.equal(
     paid.length,
     Object.values(PRODUCT_CATALOG.demos).filter(
-      demo => demo.planId !== 'open-source' && demo.id !== 'ai-agent',
+      (demo) => demo.planId !== 'open-source' && demo.id !== 'ai-agent',
     ).length,
-  )
-  paid.forEach(config => {
-    assert.ok(config.featureBadges.length >= 1)
+  );
+  paid.forEach((config) => {
+    assert.ok(config.featureBadges.length >= 1);
     assert.equal(
-      new Set(config.featureBadges.map(feature => feature.label)).size,
+      new Set(config.featureBadges.map((feature) => feature.label)).size,
       config.featureBadges.length,
-    )
-    assert.ok(config.featureBadges.every(feature => feature.source.trim().length > 0))
-    config.featureBadges.forEach(feature => {
-      assert.ok(feature.label.length > 3)
-      assert.ok(feature.source.length > 3)
-    })
-  })
-})
+    );
+    assert.ok(
+      config.featureBadges.every((feature) => feature.source.trim().length > 0),
+    );
+    config.featureBadges.forEach((feature) => {
+      assert.ok(feature.label.length > 3);
+      assert.ok(feature.source.length > 3);
+    });
+  });
+});
 
 test('describes concrete Project Tracker capabilities instead of preset infrastructure', () => {
-  const labels = getDemoPageConfig('project-tracker').featureBadges.map(({ label }) => label)
-  assert.ok(labels.includes('Row selection'))
-  assert.ok(labels.includes('Grouping summaries'))
-  assert.ok(labels.includes('Context menus'))
-})
+  const labels = getDemoPageConfig('project-tracker').featureBadges.map(
+    ({ label }) => label,
+  );
+  assert.ok(labels.includes('Row selection'));
+  assert.ok(labels.includes('Grouping summaries'));
+  assert.ok(labels.includes('Context menus'));
+});
 
 test('uses the requested Context Menu & Formatting feature badges', () => {
   assert.equal(
     getDemoPageConfig('context-menu').description,
     'Selection-aware commands and rich formatting across cells, rows, columns, and headers.',
-  )
+  );
   assert.deepEqual(getDemoPageConfig('context-menu').featureBadges, [
     { label: 'Context menu', source: 'DataGridContextMenuPlugin' },
-    { label: 'Cell formats', source: 'DataGridContextMenuPlugin formatting runtime' },
+    {
+      label: 'Cell formats',
+      source: 'DataGridContextMenuPlugin formatting runtime',
+    },
     { label: 'Multi-range selection', source: 'MultiRangeSelectionPlugin' },
     { label: 'Context filters', source: 'AdvanceFilterPlugin' },
     { label: 'Excel export', source: 'ExportExcelPlugin' },
-  ])
-})
+  ]);
+});
 
 test('uses the requested Audit History feature badges', () => {
   assert.deepEqual(getDemoPageConfig('audit-history').featureBadges, [
     { label: 'Change log', source: 'AuditHistoryPlugin' },
     { label: 'Audit panel', source: 'defineAuditHistoryPanel' },
-    { label: 'Compare revisions', source: 'AuditHistoryPanelOptions.allowCompare' },
-    { label: 'Export audit records', source: 'AuditHistoryPanelOptions.allowExport' },
-    { label: 'Restore changes', source: 'AuditHistoryPanelOptions.restoreActions' },
+    {
+      label: 'Compare revisions',
+      source: 'AuditHistoryPanelOptions.allowCompare',
+    },
+    {
+      label: 'Export audit records',
+      source: 'AuditHistoryPanelOptions.allowExport',
+    },
+    {
+      label: 'Restore changes',
+      source: 'AuditHistoryPanelOptions.restoreActions',
+    },
     { label: 'Change highlighting', source: 'CellFlashPlugin' },
-  ])
-})
+  ]);
+});
 
 test('uses the requested Tree Data feature badges', () => {
   assert.deepEqual(getDemoPageConfig('tree-data').featureBadges, [
     { label: 'Hierarchical rows', source: 'TreeDataPlugin' },
-    { label: 'Sticky parents', source: 'StickyCellsPlugin + TreeConfig.stickyParents' },
+    {
+      label: 'Sticky parents',
+      source: 'StickyCellsPlugin + TreeConfig.stickyParents',
+    },
     { label: 'Animated expansion', source: 'DimensionAnimationPlugin' },
     { label: 'Reorder rows', source: 'RowOrderPlugin' },
     { label: 'Advanced filters', source: 'AdvanceFilterPlugin' },
     { label: 'Row selection', source: 'RowSelectPlugin' },
     { label: 'Excel export', source: 'ExportExcelPlugin' },
-  ])
-})
+  ]);
+});
 
 test('describes the requested active Gantt capabilities without an export badge', () => {
   assert.deepEqual(getDemoPageConfig('gantt').featureBadges, [
@@ -260,12 +323,12 @@ test('describes the requested active Gantt capabilities without an export badge'
     { label: 'Context menus', source: 'ContextMenuPlugin' },
     { label: 'Calendars', source: 'GanttPlugin + ganttCalendars' },
     { label: 'Undo / redo', source: 'HistoryPlugin' },
-  ])
-})
+  ]);
+});
 
 test('uses the JavaScript Gantt Chart demo heading', () => {
-  assert.equal(getDemoPageConfig('gantt').title, 'JavaScript Gantt Chart Demo')
-})
+  assert.equal(getDemoPageConfig('gantt').title, 'JavaScript Gantt Chart Demo');
+});
 
 test('does not advertise full-dataset export in the Infinity Scroll header', () => {
   assert.equal(
@@ -273,8 +336,8 @@ test('does not advertise full-dataset export in the Infinity Scroll header', () 
       ({ label }) => label === 'Full-dataset export',
     ),
     false,
-  )
-})
+  );
+});
 
 test('does not advertise responsive columns in the Row Master header', () => {
   assert.equal(
@@ -282,103 +345,164 @@ test('does not advertise responsive columns in the Row Master header', () => {
       ({ label }) => label === 'Responsive columns',
     ),
     false,
-  )
-})
+  );
+});
 
 test('uses the concise Calendar badge in the Large Dataset Gantt header', () => {
-  const labels = getDemoPageConfig('gantt-big-data').featureBadges.map(({ label }) => label)
-  assert.ok(labels.includes('Calendar'))
-  assert.ok(!labels.includes('Working calendar'))
-})
+  const labels = getDemoPageConfig('gantt-big-data').featureBadges.map(
+    ({ label }) => label,
+  );
+  assert.ok(labels.includes('Calendar'));
+  assert.ok(!labels.includes('Working calendar'));
+});
 
 test('uses the 50K-Task title for the Kanban performance example', () => {
-  assert.equal(getDemoPageConfig('kanban-performance').title, '50K-Task Kanban Performance Demo')
-})
+  assert.equal(
+    getDemoPageConfig('kanban-performance').title,
+    '50K-Task Kanban Performance Demo',
+  );
+});
 
 test('describes the 100K Kanban server-loading example', () => {
-  const config = getDemoPageConfig('kanban-server-loading')
-  assert.equal(config.title, '100K Kanban Server-Loading Demo')
-  assert.ok(config.featureBadges.some(({ label }) => label === 'Server loading'))
-  assert.ok(config.featureBadges.some(({ label }) => label === 'Loading placeholders'))
-})
+  const config = getDemoPageConfig('kanban-server-loading');
+  assert.equal(config.title, '100K Kanban Server-Loading Demo');
+  assert.ok(
+    config.featureBadges.some(({ label }) => label === 'Server loading'),
+  );
+  assert.ok(
+    config.featureBadges.some(({ label }) => label === 'Loading placeholders'),
+  );
+});
 
 test('describes the requested Scheduler capabilities without filter or history badges', () => {
   assert.deepEqual(getDemoPageConfig('event-scheduler').featureBadges, [
     { label: 'Scheduler & Calendar', source: 'EventSchedulerPlugin' },
-    { label: 'Event editing', source: 'EventSchedulerPlugin: create, move, resize, delete' },
+    {
+      label: 'Event editing',
+      source: 'EventSchedulerPlugin: create, move, resize, delete',
+    },
     { label: 'Conflicts', source: 'EventSchedulerPlugin' },
     { label: 'Context menus', source: 'ContextMenuPlugin' },
     {
       label: 'Working calendars',
-      source: 'EventSchedulerPlugin calendars: weekday, open coverage, and training',
+      source:
+        'EventSchedulerPlugin calendars: weekday, open coverage, and training',
     },
     {
       label: 'Shifts & blocked time',
-      source: 'EventSchedulerPlugin: open shifts, locked events, and closed slots',
+      source:
+        'EventSchedulerPlugin: open shifts, locked events, and closed slots',
     },
-  ])
-})
+  ]);
+});
 
 test('keeps Code for source inspection and routes GitHub to the planning README', () => {
-  assert.match(demoPageLayoutSource, /<FontAwesomeSvgIcon name="github" \/><span v-if="!embeddedHeader">GitHub<\/span>/)
-  assert.match(demoPageLayoutSource, /:aria-label="embeddedHeader \? 'GitHub' : undefined"/)
-  assert.match(demoPageLayoutSource, /:aria-label="embeddedHeader \? 'Code' : undefined"/)
-  assert.match(demoPageLayoutSource, /:href="config\.implementationUrl"/)
-  assert.doesNotMatch(demoPageLayoutSource, /<summary>Features used<\/summary>/)
-  assert.doesNotMatch(demoPageLayoutSource, /demo-page-guide|Show guide|guidedActions/)
+  assert.match(
+    demoPageLayoutSource,
+    /<FontAwesomeSvgIcon name="github" \/><span v-if="!embeddedHeader">GitHub<\/span>/,
+  );
+  assert.match(
+    demoPageLayoutSource,
+    /:aria-label="embeddedHeader \? 'GitHub' : undefined"/,
+  );
+  assert.match(
+    demoPageLayoutSource,
+    /:aria-label="embeddedHeader \? 'Code' : undefined"/,
+  );
+  assert.match(demoPageLayoutSource, /:href="config\.implementationUrl"/);
+  assert.doesNotMatch(
+    demoPageLayoutSource,
+    /<summary>Features used<\/summary>/,
+  );
+  assert.doesNotMatch(
+    demoPageLayoutSource,
+    /demo-page-guide|Show guide|guidedActions/,
+  );
   assert.match(
     getDemoPageConfig('planning').implementationUrl,
     /revogrid-demos\/tree\/main\/pro-advanced-planning\?[^#]+#readme/,
-  )
-  assert.match(planningDemoReadme, /This is one workspace inside the \*\*full\*\*/)
-  assert.match(planningDemoReadme, /git clone https:\/\/github\.com\/revolist\/revogrid-demos\.git/)
-  assert.match(planningDemoReadme, /pnpm --filter revogrid-demo-pro-advanced-planning dev:ts/)
-  assert.match(planningDemoReadme, /pnpm --filter revogrid-demo-pro-advanced-planning dev:react/)
-  assert.match(planningDemoReadme, /pnpm --filter revogrid-demo-pro-advanced-planning dev:vue/)
-  assert.match(planningDemoReadme, /pnpm --filter revogrid-demo-pro-advanced-planning dev:angular/)
-  assert.match(planningDemoReadme, /@revolist\/rv-pro-trial@\d+\.\d+\.\d+/)
-  assert.match(planningDemoReadme, /@revolist\/kanban-trial@\d+\.\d+\.\d+/)
-  assert.match(planningDemoReadme, /@revolist\/gantt-trial@\d+\.\d+\.\d+/)
-  assert.match(planningDemoReadme, /@revolist\/scheduler-trial@\d+\.\d+\.\d+/)
-})
+  );
+  assert.match(
+    planningDemoReadme,
+    /This is one workspace inside the \*\*full\*\*/,
+  );
+  assert.match(
+    planningDemoReadme,
+    /git clone https:\/\/github\.com\/revolist\/revogrid-demos\.git/,
+  );
+  assert.match(
+    planningDemoReadme,
+    /pnpm --filter revogrid-demo-pro-advanced-planning dev:ts/,
+  );
+  assert.match(
+    planningDemoReadme,
+    /pnpm --filter revogrid-demo-pro-advanced-planning dev:react/,
+  );
+  assert.match(
+    planningDemoReadme,
+    /pnpm --filter revogrid-demo-pro-advanced-planning dev:vue/,
+  );
+  assert.match(
+    planningDemoReadme,
+    /pnpm --filter revogrid-demo-pro-advanced-planning dev:angular/,
+  );
+  assert.match(planningDemoReadme, /@revolist\/rv-pro-trial@\d+\.\d+\.\d+/);
+  assert.match(planningDemoReadme, /@revolist\/kanban-trial@\d+\.\d+\.\d+/);
+  assert.match(planningDemoReadme, /@revolist\/gantt-trial@\d+\.\d+\.\d+/);
+  assert.match(planningDemoReadme, /@revolist\/scheduler-trial@\d+\.\d+\.\d+/);
+});
 
 test('does not repeat the header CTA inside the demo workspace', () => {
-  assert.doesNotMatch(demoPageLayoutSource, /Ready to test this with your own data/)
-  assert.doesNotMatch(demoPageLayoutSource, /demo-page-bottom-cta/)
-})
+  assert.doesNotMatch(
+    demoPageLayoutSource,
+    /Ready to test this with your own data/,
+  );
+  assert.doesNotMatch(demoPageLayoutSource, /demo-page-bottom-cta/);
+});
 
 test('uses the Pro Advanced violet palette for Advanced sidebar badges', () => {
-  assert.match(docsThemeSource, /\.demo-sidebar-badge\s*\{[\s\S]*?font-weight:\s*500;/)
+  assert.match(
+    docsThemeSource,
+    /\.demo-sidebar-badge\s*\{[\s\S]*?font-weight:\s*500;/,
+  );
   assert.match(
     docsThemeSource,
     /\.demo-sidebar-badge--pro-advanced\s*\{[\s\S]*?border-color:\s*color-mix\(in srgb, #8b5cf6 28%, transparent\);[\s\S]*?background:\s*color-mix\(in srgb, #8b5cf6 14%, transparent\);[\s\S]*?color:\s*#7c3aed;/,
-  )
-})
+  );
+});
 
 test('shows plan badges once on top-level demo groups instead of every demo row', () => {
-  const topLevelText = sidebarDemonEn.map(group => String(group.text))
-  assert.equal(topLevelText.filter(text => text.includes('demo-sidebar-badge')).length, 3)
-  assert.match(topLevelText[0], />Core<\/span>[\s\S]*>Core<\/span>/)
-  assert.match(topLevelText[1], />Pro<\/span>[\s\S]*>Lite<\/span>/)
-  assert.match(topLevelText[2], />Pro Advanced<\/span>[\s\S]*>Adv<\/span>/)
-  topLevelText.forEach(text => assert.match(text, /aria-hidden="true"/))
+  const topLevelText = sidebarDemonEn.map((group) => String(group.text));
+  assert.equal(
+    topLevelText.filter((text) => text.includes('demo-sidebar-badge')).length,
+    3,
+  );
+  assert.match(topLevelText[0], />Core<\/span>[\s\S]*>Core<\/span>/);
+  assert.match(topLevelText[1], />Pro<\/span>[\s\S]*>Lite<\/span>/);
+  assert.match(topLevelText[2], />Pro Advanced<\/span>[\s\S]*>Adv<\/span>/);
+  topLevelText.forEach((text) => assert.match(text, /aria-hidden="true"/));
 
   const itemText = (items: DefaultTheme.SidebarItem[] = []): string[] =>
-    items.flatMap(item => [String(item.text ?? ''), ...itemText(item.items ?? [])])
+    items.flatMap((item) => [
+      String(item.text ?? ''),
+      ...itemText(item.items ?? []),
+    ]);
   assert.equal(
-    itemText(sidebarDemonEn.flatMap(group => group.items ?? [])).some(text =>
-      text.includes('demo-sidebar-badge'),
+    itemText(sidebarDemonEn.flatMap((group) => group.items ?? [])).some(
+      (text) => text.includes('demo-sidebar-badge'),
     ),
     false,
-  )
-})
+  );
+});
 
 test('groups demo navigation by plan and Pro Advanced product family', () => {
   assert.deepEqual(
-    sidebarDemonEn.slice(0, 2).map(group => ({
-      text: String(group.text).match(/<span>([^<]+)<\/span>/)?.[1] ?? String(group.text),
+    sidebarDemonEn.slice(0, 2).map((group) => ({
+      text:
+        String(group.text).match(/<span>([^<]+)<\/span>/)?.[1] ??
+        String(group.text),
       collapsed: group.collapsed,
-      links: group.items?.map(item => item.link),
+      links: group.items?.map((item) => item.link),
     })),
     [
       {
@@ -403,20 +527,23 @@ test('groups demo navigation by plan and Pro Advanced product family', () => {
         ],
       },
     ],
-  )
+  );
 
-  const proAdvanced = sidebarDemonEn[2]
-  assert.match(String(proAdvanced.text), />Pro Advanced<\/span>/)
-  assert.equal(proAdvanced.collapsed, false)
-  assert.equal(proAdvanced.items?.[0]?.link, '/demo/')
-  assert.match(String(proAdvanced.items?.[0]?.text), /All-in-One Planning/)
-  assert.match(String(proAdvanced.items?.[2]?.items?.[1]?.text), /10K tasks/)
-  assert.match(String(proAdvanced.items?.[2]?.items?.[2]?.text), /20-year timeline/)
+  const proAdvanced = sidebarDemonEn[2];
+  assert.match(String(proAdvanced.text), />Pro Advanced<\/span>/);
+  assert.equal(proAdvanced.collapsed, false);
+  assert.equal(proAdvanced.items?.[0]?.link, '/demo/');
+  assert.match(String(proAdvanced.items?.[0]?.text), /All-in-One Planning/);
+  assert.match(String(proAdvanced.items?.[2]?.items?.[1]?.text), /10K tasks/);
+  assert.match(
+    String(proAdvanced.items?.[2]?.items?.[2]?.text),
+    /20-year timeline/,
+  );
   assert.deepEqual(
-    proAdvanced.items?.slice(1, 5).map(group => ({
+    proAdvanced.items?.slice(1, 5).map((group) => ({
       text: group.text,
       collapsed: group.collapsed,
-      links: group.items?.map(item => item.link),
+      links: group.items?.map((item) => item.link),
     })),
     [
       {
@@ -434,39 +561,60 @@ test('groups demo navigation by plan and Pro Advanced product family', () => {
       {
         text: 'Gantt Chart',
         collapsed: false,
-        links: ['/demo/gantt', '/demo/gantt-big-data', '/demo/gantt-horizontal-big-data'],
+        links: [
+          '/demo/gantt',
+          '/demo/gantt-big-data',
+          '/demo/gantt-horizontal-big-data',
+        ],
       },
       {
         text: 'Scheduler',
         collapsed: false,
-        links: ['/demo/scheduler-basic', '/demo/calendar', '/demo/property-booking', '/demo/event-scheduler'],
+        links: [
+          '/demo/scheduler-basic',
+          '/demo/calendar',
+          '/demo/property-booking',
+          '/demo/event-scheduler',
+        ],
       },
       {
         text: 'Kanban',
         collapsed: false,
-        links: ['/demo/kanban', '/demo/kanban-performance', '/demo/kanban-server-loading'],
+        links: [
+          '/demo/kanban',
+          '/demo/kanban-performance',
+          '/demo/kanban-server-loading',
+        ],
       },
     ],
-  )
-})
+  );
+});
 
 test('resolves the requested public plan labels and try-in-project destinations', () => {
   const expected = {
     'grid-at-scale': { plan: 'Free', destination: '/guide/' },
     'ai-agent': { plan: 'Pro Lite', destination: 'https://rv-grid.com/trial' },
     'project-portfolio': { plan: 'Free', destination: '/guide/' },
-    'project-tracker': { plan: 'Pro Lite', destination: 'https://rv-grid.com/trial' },
+    'project-tracker': {
+      plan: 'Pro Lite',
+      destination: 'https://rv-grid.com/trial',
+    },
     pivot: { plan: 'Pro Advanced', destination: 'https://rv-grid.com/trial' },
-  } as const satisfies Partial<Record<DemoId, { plan: string; destination: string }>>
+  } as const satisfies Partial<
+    Record<DemoId, { plan: string; destination: string }>
+  >;
 
   Object.entries(expected).forEach(([demoId, value]) => {
-    const config = getDemoPageConfig(demoId as DemoId)
-    assert.equal(config.planLabel, value.plan)
-    assert.ok(config.primaryCtaUrl.startsWith(value.destination))
-    assert.match(config.primaryCtaUrl, new RegExp(`[?&]demo=${demoId}(?:&|$)`))
-    assert.match(config.primaryCtaUrl, new RegExp(`[?&]demo_id=${demoId}(?:&|$)`))
-  })
-})
+    const config = getDemoPageConfig(demoId as DemoId);
+    assert.equal(config.planLabel, value.plan);
+    assert.ok(config.primaryCtaUrl.startsWith(value.destination));
+    assert.match(config.primaryCtaUrl, new RegExp(`[?&]demo=${demoId}(?:&|$)`));
+    assert.match(
+      config.primaryCtaUrl,
+      new RegExp(`[?&]demo_id=${demoId}(?:&|$)`),
+    );
+  });
+});
 
 test('creates stable data-layer events without allowing detail fields to replace identity', () => {
   const event = createDemoPageAnalyticsEvent('demo_action', 'pivot', {
@@ -474,7 +622,7 @@ test('creates stable data-layer events without allowing detail fields to replace
     demo_slug: 'overridden',
     action_id: 'move-field',
     placement: 'source_panel',
-  })
+  });
 
   assert.deepEqual(event, {
     action_id: 'move-field',
@@ -485,54 +633,75 @@ test('creates stable data-layer events without allowing detail fields to replace
     demo_slug: 'pivot',
     demo_tier: 'pro-advanced',
     demo_layout_version: DEMO_PAGE_LAYOUT_VERSION,
-  })
-})
+  });
+});
 
 test('reports ready only after an observed demo grid finishes initializing', () => {
-  assert.match(demoPageLayoutSource, /componentOnReady/)
-  assert.match(demoPageLayoutSource, /markDemoReady/)
+  assert.match(demoPageLayoutSource, /componentOnReady/);
+  assert.match(demoPageLayoutSource, /markDemoReady/);
   assert.doesNotMatch(
     demoPageLayoutSource,
     /scanForGrids\(\)\s*\n\s*pushAnalytics\(createDemoPageAnalyticsEvent\('demo_ready'/,
-  )
-})
+  );
+});
 
 test('preserves experiment attribution in the demo trial link after hydration', () => {
-  assert.match(demoPageLayoutSource, /primaryCtaHref/)
-  assert.match(demoPageLayoutSource, /target\.searchParams\.set\('experiment_variant'/)
-})
+  assert.match(demoPageLayoutSource, /primaryCtaHref/);
+  assert.match(
+    demoPageLayoutSource,
+    /target\.searchParams\.set\('experiment_variant'/,
+  );
+});
 
 test('keeps docs grid resets scoped', () => {
-  assert.doesNotMatch(docsThemeSource, /(^|\n)revo-grid\s*\{/)
-  assert.match(docsThemeSource, /\.vp-doc\s*\{[\s\S]*?revo-grid:not\(\.skip-style\)\s*\{/)
-  assert.match(docsThemeSource, /revo-grid:not\(\.skip-style\)\s*\{\s*revogr-edit input/)
-})
+  assert.doesNotMatch(docsThemeSource, /(^|\n)revo-grid\s*\{/);
+  assert.match(
+    docsThemeSource,
+    /\.vp-doc\s*\{[\s\S]*?revo-grid:not\(\.skip-style\)\s*\{/,
+  );
+  assert.match(
+    docsThemeSource,
+    /revo-grid:not\(\.skip-style\)\s*\{\s*revogr-edit input/,
+  );
+});
 
 test('does not expose the retired ecommerce demo', () => {
-  assert.equal('ecommerce' in PRODUCT_CATALOG.demos, false)
-  assert.doesNotMatch(demoSidebarSource, /demoSidebarText\('ecommerce'\)|\/demo\/ecommerce/)
-  assert.equal(existsSync(new URL('../../../../demo/ecommerce.md', import.meta.url)), false)
-})
+  assert.equal('ecommerce' in PRODUCT_CATALOG.demos, false);
+  assert.doesNotMatch(
+    demoSidebarSource,
+    /demoSidebarText\('ecommerce'\)|\/demo\/ecommerce/,
+  );
+  assert.equal(
+    existsSync(new URL('../../../../demo/ecommerce.md', import.meta.url)),
+    false,
+  );
+});
 
 test('exposes the Excel demo in the typed catalog and demo navigation', () => {
-  assert.equal('excel' in PRODUCT_CATALOG.demos, true)
-  assert.match(demoSidebarSource, /demoSidebarText\('excel'\)[\s\S]*?\/demo\/excel/)
-  assert.doesNotMatch(vitepressConfigSource, /['"]demo\/excel\.md['"]/)
-  assert.equal(existsSync(new URL('../../../../demo/excel.md', import.meta.url)), true)
-})
+  assert.equal('excel' in PRODUCT_CATALOG.demos, true);
+  assert.match(
+    demoSidebarSource,
+    /demoSidebarText\('excel'\)[\s\S]*?\/demo\/excel/,
+  );
+  assert.doesNotMatch(vitepressConfigSource, /['"]demo\/excel\.md['"]/);
+  assert.equal(
+    existsSync(new URL('../../../../demo/excel.md', import.meta.url)),
+    true,
+  );
+});
 
 test('insets the Pivot preset switch and toolbar actions from both edges', () => {
   assert.match(
     pivotHeaderStyleSource,
     /\.financial-pivot-header__toolbar\s*\{[\s\S]*?box-sizing:\s*border-box;[\s\S]*?padding-inline:\s*8px;/,
-  )
-})
+  );
+});
 
 test('presents the integrated Project Workspace without an inner grid frame', () => {
-  assert.equal(PRODUCT_CATALOG.demos.planning.title, 'Project Workspace')
-  assert.match(planningDemoStyleSource, /\.planning-demo__switch/)
+  assert.equal(PRODUCT_CATALOG.demos.planning.title, 'Project Workspace');
+  assert.match(planningDemoStyleSource, /\.planning-demo__switch/);
   assert.match(
     planningDemoStyleSource,
     /\.planning-demo__grid\s*\{[\s\S]*?height:\s*100%;[\s\S]*?min-height:\s*0\s*!important;/,
-  )
-})
+  );
+});

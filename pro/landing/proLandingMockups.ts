@@ -1,17 +1,59 @@
-import { defineComponent, h } from 'vue'
+import { defineComponent, h } from 'vue';
 
 export const PivotMockup = defineComponent({
   name: 'PivotMockup',
   setup() {
     const cells = [
       ['Region / Quarter', 'Q1', 'Q2', 'Q3', 'Q4', 'Total'],
-      ['▾ EMEA', 'EUR 142,400', 'EUR 168,920', 'EUR 191,210', 'EUR 218,460', 'EUR 720,990'],
-      ['Germany', 'EUR 58,200', 'EUR 71,100', 'EUR 80,800', 'EUR 94,300', 'EUR 304,400'],
-      ['Poland', 'EUR 42,800', 'EUR 49,600', 'EUR 58,210', 'EUR 67,100', 'EUR 217,710'],
-      ['▸ Americas', 'EUR 188,100', 'EUR 212,400', 'EUR 240,890', 'EUR 271,200', 'EUR 912,590'],
-      ['▸ APAC', 'EUR 71,300', 'EUR 86,440', 'EUR 102,100', 'EUR 124,800', 'EUR 384,640'],
-      ['Grand total', 'EUR 401,800', 'EUR 467,760', 'EUR 534,200', 'EUR 614,460', 'EUR 2,018,220'],
-    ]
+      [
+        '▾ EMEA',
+        'EUR 142,400',
+        'EUR 168,920',
+        'EUR 191,210',
+        'EUR 218,460',
+        'EUR 720,990',
+      ],
+      [
+        'Germany',
+        'EUR 58,200',
+        'EUR 71,100',
+        'EUR 80,800',
+        'EUR 94,300',
+        'EUR 304,400',
+      ],
+      [
+        'Poland',
+        'EUR 42,800',
+        'EUR 49,600',
+        'EUR 58,210',
+        'EUR 67,100',
+        'EUR 217,710',
+      ],
+      [
+        '▸ Americas',
+        'EUR 188,100',
+        'EUR 212,400',
+        'EUR 240,890',
+        'EUR 271,200',
+        'EUR 912,590',
+      ],
+      [
+        '▸ APAC',
+        'EUR 71,300',
+        'EUR 86,440',
+        'EUR 102,100',
+        'EUR 124,800',
+        'EUR 384,640',
+      ],
+      [
+        'Grand total',
+        'EUR 401,800',
+        'EUR 467,760',
+        'EUR 534,200',
+        'EUR 614,460',
+        'EUR 2,018,220',
+      ],
+    ];
 
     return () =>
       h('div', { class: 'mockup-pivot' }, [
@@ -26,7 +68,9 @@ export const PivotMockup = defineComponent({
                   class: [
                     rowIndex === 0 ? 'ph' : 'pl',
                     colIndex > 0 ? 'num' : '',
-                    rowIndex > 1 && rowIndex < 4 && colIndex === 0 ? 'indent' : '',
+                    rowIndex > 1 && rowIndex < 4 && colIndex === 0
+                      ? 'indent'
+                      : '',
                     colIndex === 5 ? 'tot' : '',
                     rowIndex === 6 ? 'gtot' : '',
                     rowIndex > 0 &&
@@ -50,9 +94,9 @@ export const PivotMockup = defineComponent({
           h('span', { class: 'chip-label' }, 'Values ->'),
           h('span', { class: 'chip val' }, 'SUM(Revenue)'),
         ]),
-      ])
+      ]);
   },
-})
+});
 
 export const GanttMockup = defineComponent({
   name: 'GanttMockup',
@@ -66,7 +110,7 @@ export const GanttMockup = defineComponent({
       ['Prototype', 'violet child', '37%', '14%', '25%'],
       ['Engineering', 'teal', '48%', '32%', ''],
       ['Launch', 'rose', '80%', '18%', ''],
-    ]
+    ];
 
     return () =>
       h('div', { class: 'mockup-gantt' }, [
@@ -75,23 +119,38 @@ export const GanttMockup = defineComponent({
           h(
             'div',
             { class: 'gh-weeks' },
-            ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'].map(week =>
+            ['W1', 'W2', 'W3', 'W4', 'W5', 'W6', 'W7', 'W8'].map((week) =>
               h('span', { class: week === 'W4' ? 'today' : '' }, week),
             ),
           ),
         ]),
         ...rows.map(([label, tone, left, width, text]) =>
           h('div', { class: 'gantt-row' }, [
-            h('div', { class: ['gr-label', tone.includes('child') ? 'child' : ''] }, [
-              !tone.includes('child') ? h('span', { class: ['ind', tone.split(' ')[0]] }) : null,
-              label,
-            ]),
+            h(
+              'div',
+              { class: ['gr-label', tone.includes('child') ? 'child' : ''] },
+              [
+                !tone.includes('child')
+                  ? h('span', { class: ['ind', tone.split(' ')[0]] })
+                  : null,
+                label,
+              ],
+            ),
             h('div', { class: 'gr-track' }, [
-              h('div', { class: ['bar', tone.split(' ')[0]], style: { left, width } }, [
-                h('span', { class: 'pct', style: { width: text ? text : '100%' } }),
-                text,
-              ]),
-              tone.includes('violet') || tone.includes('teal') || tone.includes('rose')
+              h(
+                'div',
+                { class: ['bar', tone.split(' ')[0]], style: { left, width } },
+                [
+                  h('span', {
+                    class: 'pct',
+                    style: { width: text ? text : '100%' },
+                  }),
+                  text,
+                ],
+              ),
+              tone.includes('violet') ||
+              tone.includes('teal') ||
+              tone.includes('rose')
                 ? h('div', { class: 'gantt-today', style: { left: '37.5%' } })
                 : null,
             ]),
@@ -100,13 +159,20 @@ export const GanttMockup = defineComponent({
         h('div', { class: 'gantt-foot' }, [
           h('div', { class: 'leg' }, [h('i', { class: 'coral' }), 'Discovery']),
           h('div', { class: 'leg' }, [h('i', { class: 'violet' }), 'Design']),
-          h('div', { class: 'leg' }, [h('i', { class: 'teal' }), 'Engineering']),
+          h('div', { class: 'leg' }, [
+            h('i', { class: 'teal' }),
+            'Engineering',
+          ]),
           h('div', { class: 'leg' }, [h('i', { class: 'rose' }), 'Launch']),
-          h('div', { class: 'gantt-summary' }, 'Critical path: 6w - Slack: 2d - Resources: 4'),
+          h(
+            'div',
+            { class: 'gantt-summary' },
+            'Critical path: 6w - Slack: 2d - Resources: 4',
+          ),
         ]),
-      ])
+      ]);
   },
-})
+});
 
 export const SheetMockup = defineComponent({
   name: 'SheetMockup',
@@ -119,7 +185,7 @@ export const SheetMockup = defineComponent({
       ['5', 'Q5', 'EUR 244,100', '21%', '+12%', 'EMEA'],
       ['6', 'Q6', 'EUR 271,200', '21%', '+11%', 'EMEA'],
       ['7', 'Total', 'EUR 1,236,290', '-', '-', '-'],
-    ]
+    ];
 
     return () =>
       h('div', { class: 'mockup-sheet' }, [
@@ -130,7 +196,9 @@ export const SheetMockup = defineComponent({
         ]),
         h('div', { class: 'sheet-grid' }, [
           h('div', { class: 'row-h' }),
-          ...['A', 'B', 'C', 'D', 'E'].map(col => h('div', { class: 'col-h' }, col)),
+          ...['A', 'B', 'C', 'D', 'E'].map((col) =>
+            h('div', { class: 'col-h' }, col),
+          ),
           ...rows.flatMap((row, rowIndex) => [
             h('div', { class: 'row-h' }, row[0]),
             ...row.slice(1).map((cell, colIndex) =>
@@ -140,7 +208,9 @@ export const SheetMockup = defineComponent({
                   class: [
                     'cell',
                     colIndex === 0 ? 'left' : '',
-                    colIndex === 1 && rowIndex > 0 && rowIndex < 6 ? 'range' : '',
+                    colIndex === 1 && rowIndex > 0 && rowIndex < 6
+                      ? 'range'
+                      : '',
                     colIndex === 1 && rowIndex === 5 ? 'range-corner' : '',
                     rowIndex === 6 && colIndex === 1 ? 'total' : '',
                     cell.startsWith('+') ? 'green' : '',
@@ -148,15 +218,17 @@ export const SheetMockup = defineComponent({
                 },
                 [
                   cell,
-                  colIndex === 1 && rowIndex === 5 ? h('span', { class: 'fill-handle' }) : null,
+                  colIndex === 1 && rowIndex === 5
+                    ? h('span', { class: 'fill-handle' })
+                    : null,
                 ],
               ),
             ),
           ]),
         ]),
-      ])
+      ]);
   },
-})
+});
 
 export const TreeMockup = defineComponent({
   name: 'TreeMockup',
@@ -217,21 +289,37 @@ export const TreeMockup = defineComponent({
           h('div', [h('span', { class: 'badge badge-info' }, 'Onboarding')]),
           h('div', { class: 'actions' }, '...'),
         ]),
-      ])
+      ]);
   },
-})
+});
 
 export const AuditMockup = defineComponent({
   name: 'AuditMockup',
   setup() {
     const items = [
-      ['14:32:08', 'maks@revolist edited F7  EUR 218,460 -> EUR 244,100', 'EDIT'],
+      [
+        '14:32:08',
+        'maks@revolist edited F7  EUR 218,460 -> EUR 244,100',
+        'EDIT',
+      ],
       ['14:31:55', 'maks@revolist applied auto-fill to range B2:B6', 'RANGE'],
-      ['14:30:41', 'anna@revolist added row #48,220  "Vandelay Industries"', 'ADD'],
+      [
+        '14:30:41',
+        'anna@revolist added row #48,220  "Vandelay Industries"',
+        'ADD',
+      ],
       ['14:28:19', 'anna@revolist deleted column G - Notes', 'UNDONE'],
-      ['14:24:02', 'maks@revolist pasted JSON clipboard payload (12 cells)', 'PASTE'],
-      ['14:22:48', 'system validation failed on D5  "value out of range"', 'REJECT'],
-    ]
+      [
+        '14:24:02',
+        'maks@revolist pasted JSON clipboard payload (12 cells)',
+        'PASTE',
+      ],
+      [
+        '14:22:48',
+        'system validation failed on D5  "value out of range"',
+        'REJECT',
+      ],
+    ];
 
     return () =>
       h('div', { class: 'mockup-audit' }, [
@@ -247,13 +335,17 @@ export const AuditMockup = defineComponent({
           'div',
           { class: 'audit-list' },
           items.map(([time, msg, tag]) =>
-            h('div', { class: ['audit-item', tag === 'UNDONE' ? 'undone' : ''] }, [
-              h('div', { class: 'time' }, time),
-              h('div', { class: 'msg' }, msg),
-              h('div', { class: ['tag', tag.toLowerCase()] }, tag),
-            ]),
+            h(
+              'div',
+              { class: ['audit-item', tag === 'UNDONE' ? 'undone' : ''] },
+              [
+                h('div', { class: 'time' }, time),
+                h('div', { class: 'msg' }, msg),
+                h('div', { class: ['tag', tag.toLowerCase()] }, tag),
+              ],
+            ),
           ),
         ),
-      ])
+      ]);
   },
-})
+});

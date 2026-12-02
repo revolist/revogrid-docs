@@ -67,8 +67,16 @@ body:has(.vp-doc._excel-data-grid) {
   --xl-frame-accent-bg: #0c1813;
   --xl-frame-accent-border: #284137;
   --xl-frame-accent-text: #29c57a;
-  --xl-hierarchy-level-0: color-mix(in srgb, var(--xl-accent) 8%, var(--xl-surface));
-  --xl-hierarchy-level-1: color-mix(in srgb, var(--xl-accent) 4%, var(--xl-surface));
+  --xl-hierarchy-level-0: color-mix(
+    in srgb,
+    var(--xl-accent) 8%,
+    var(--xl-surface)
+  );
+  --xl-hierarchy-level-1: color-mix(
+    in srgb,
+    var(--xl-accent) 4%,
+    var(--xl-surface)
+  );
 
   position: relative;
   overflow: clip;
@@ -2285,7 +2293,11 @@ body:has(.vp-doc._excel-data-grid) {
   height: 306px;
   --rv-filter-input-border: var(--xl-line);
   --rv-filter-active-column-bg: var(--xl-accent-soft);
-  --rv-filter-active-column-focused-bg: color-mix(in srgb, var(--xl-accent) 18%, var(--xl-surface));
+  --rv-filter-active-column-focused-bg: color-mix(
+    in srgb,
+    var(--xl-accent) 18%,
+    var(--xl-surface)
+  );
 }
 .excel-live-grid--structure {
   height: 322px;

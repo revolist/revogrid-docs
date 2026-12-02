@@ -1,20 +1,26 @@
-import { createPivotController, PIVOT_REPORT_KIND } from '@revolist/pivot/headless'
+import {
+  createPivotController,
+  PIVOT_REPORT_KIND,
+} from '@revolist/pivot/headless';
 import {
   createStandalonePivotChart,
   createStandalonePivotChartDataset,
   createPivotChartsRenderer,
-} from '@revolist/pivot/charts'
-import { CHART_THEME_DARK, CHART_THEME_LIGHT } from '@revolist/ui/color-palette/chart-palettes'
-import { statuses, type Order } from '../shared/query.ts'
-import { statusColors, type StatusLabels } from './status-badges.ts'
+} from '@revolist/pivot/charts';
+import {
+  CHART_THEME_DARK,
+  CHART_THEME_LIGHT,
+} from '@revolist/ui/color-palette/chart-palettes';
+import { statuses, type Order } from '../shared/query.ts';
+import { statusColors, type StatusLabels } from './status-badges.ts';
 
 type Captions = {
-  chartMeasure: string
-  chartCount: string
-  chartCountOne: string
-  chartUnavailable: string
-  empty: string
-}
+  chartMeasure: string;
+  chartCount: string;
+  chartCountOne: string;
+  chartUnavailable: string;
+  empty: string;
+};
 /** Native Pivot aggregates only the accepted page. There is no second data fetch. */
 export function mountPageChart(
   host: HTMLElement,
@@ -33,20 +39,30 @@ export function mountPageChart(
       rows: ['status'],
       columns: [],
       filters: [],
-      measures: [{ id: 'orders', fieldId: 'id', aggregator: 'count', label: t.chartMeasure }],
+      measures: [
+        {
+          id: 'orders',
+          fieldId: 'id',
+          aggregator: 'count',
+          label: t.chartMeasure,
+        },
+      ],
     },
     source: [],
     historyLimit: 0,
-  })
-  let disposed = false
-  let dark = matchMedia('(prefers-color-scheme: dark)').matches
+  });
+  let disposed = false;
+  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
   const dataset = () => {
-    const data = pivot.getExportData()
-    const measure = data.columns.find(column => 'prop' in column && column.prop !== 'status')
-    if (!measure || !('prop' in measure)) throw new Error('Pivot count measure unavailable')
-    const field = String(measure.prop)
+    const data = pivot.getExportData();
+    const measure = data.columns.find(
+      (column) => 'prop' in column && column.prop !== 'status',
+    );
+    if (!measure || !('prop' in measure))
+      throw new Error('Pivot count measure unavailable');
+    const field = String(measure.prop);
     return createStandalonePivotChartDataset(
-      (data.source ?? []).map(row => ({
+      (data.source ?? []).map((row) => ({
         ...row,
         statusLabel: labels[String(row.status) as keyof StatusLabels],
       })),
@@ -54,8 +70,8 @@ export function mountPageChart(
         category: { field: 'status', label: 'statusLabel' },
         series: [{ field, id: 'orders', label: t.chartMeasure }],
       },
-    )
-  }
+    );
+  };
   const ready = createStandalonePivotChart({
     container: host,
     chartType: 'donut',
@@ -69,7 +85,7 @@ export function mountPageChart(
       transitions: { duration: 0 },
     }),
     colors: {
-      members: statuses.map(status => ({
+      members: statuses.map((status) => ({
         axis: 'row',
         path: [{ field: 'status', value: status }],
         color: statusColors[status],
@@ -78,55 +94,56 @@ export function mountPageChart(
     presentation: { legendPosition: 'bottom' },
     interaction: { mode: 'event' },
     onError: () => {
-      if (!disposed) summary.textContent = t.chartUnavailable
+      if (!disposed) summary.textContent = t.chartUnavailable;
     },
-  })
+  });
   // Source IDs stay canonical for semantic color identity; only labels are translated.
   const unsubscribe = pivot.subscribe(() => {
-    const snapshot = pivot.getSnapshot()
-    if (snapshot.status !== 'ready') return
-    const next = dataset()
+    const snapshot = pivot.getSnapshot();
+    if (snapshot.status !== 'ready') return;
+    const next = dataset();
     void ready
-      .then(chart => {
-        if (!disposed) return chart.update({ dataset: next })
+      .then((chart) => {
+        if (!disposed) return chart.update({ dataset: next });
       })
       .catch(() => {
-        if (!disposed) summary.textContent = t.chartUnavailable
-      })
-  })
+        if (!disposed) summary.textContent = t.chartUnavailable;
+      });
+  });
   void ready.catch(() => {
-    if (!disposed) summary.textContent = t.chartUnavailable
-  })
+    if (!disposed) summary.textContent = t.chartUnavailable;
+  });
   return {
     clear() {
-      host.hidden = true
-      summary.textContent = ''
+      host.hidden = true;
+      summary.textContent = '';
     },
     setRows(rows: Order[]) {
-      host.hidden = rows.length === 0
+      host.hidden = rows.length === 0;
       summary.textContent =
         rows.length === 1
           ? t.chartCountOne
           : rows.length
             ? t.chartCount.replace('{total}', String(rows.length))
-            : t.empty
+            : t.empty;
       void pivot.replaceSource(rows).catch(() => {
-        if (!disposed) summary.textContent = t.chartUnavailable
-      })
+        if (!disposed) summary.textContent = t.chartUnavailable;
+      });
     },
     setTheme(value: boolean) {
-      dark = value
+      dark = value;
       void ready
-        .then(chart => {
-          if (!disposed) return chart.update({ theme: dark ? 'dark' : 'light' })
+        .then((chart) => {
+          if (!disposed)
+            return chart.update({ theme: dark ? 'dark' : 'light' });
         })
-        .catch(() => {})
+        .catch(() => {});
     },
     destroy() {
-      disposed = true
-      unsubscribe()
-      pivot.dispose()
-      void ready.then(chart => chart.destroy()).catch(() => {})
+      disposed = true;
+      unsubscribe();
+      pivot.dispose();
+      void ready.then((chart) => chart.destroy()).catch(() => {});
     },
-  }
+  };
 }

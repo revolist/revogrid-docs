@@ -1,4 +1,4 @@
-import type { DefaultTheme } from 'vitepress'
+import type { DefaultTheme } from 'vitepress';
 
 export const navbarEn: DefaultTheme.NavItem[] = [
   {
@@ -109,4 +109,4 @@ export const navbarEn: DefaultTheme.NavItem[] = [
       },
     ],
   },
-]
+];

@@ -5,16 +5,18 @@
     :class="{ [frontmatter.pageClass || 'no-class']: true }"
   >
     <VPPage>
-      <template #doc-top v-if="frontmatter.breadcrumbs !== false"> <Breadcrumbs /></template>
+      <template #doc-top v-if="frontmatter.breadcrumbs !== false">
+        <Breadcrumbs
+      /></template>
     </VPPage>
   </div>
 </template>
 <script setup lang="ts">
-import { useData } from 'vitepress'
-import VPPage from 'vitepress/dist/client/theme-default/components/VPDoc.vue'
-import Breadcrumbs from './Breadcrumbs.vue'
+import { useData } from 'vitepress';
+import VPPage from 'vitepress/dist/client/theme-default/components/VPDoc.vue';
+import Breadcrumbs from './Breadcrumbs.vue';
 
-const { frontmatter } = useData()
+const { frontmatter } = useData();
 </script>
 
 <style lang="scss" scoped>

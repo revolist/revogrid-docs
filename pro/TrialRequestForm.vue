@@ -17,7 +17,10 @@
       >
         <div class="form-grid">
           <label class="form-field form-field-wide" for="trialBusinessEmail">
-            <span>{{ isTrialRequest ? 'Email' : 'Business Email' }} <em>*</em></span>
+            <span
+              >{{ isTrialRequest ? 'Email' : 'Business Email' }}
+              <em>*</em></span
+            >
             <input
               id="trialBusinessEmail"
               v-model.trim="form.businessEmail"
@@ -85,15 +88,24 @@
             :disabled="isSubmitting"
           />
           <span>
-            I give my consent to the processing of my personal data for the purpose of addressing
-            this inquiry.
+            I give my consent to the processing of my personal data for the
+            purpose of addressing this inquiry.
           </span>
         </label>
 
-        <p v-if="errorMessage" class="form-error" role="alert">{{ errorMessage }}</p>
+        <p v-if="errorMessage" class="form-error" role="alert">
+          {{ errorMessage }}
+        </p>
 
         <div class="form-actions">
-          <VPButton class="submit-button" tag="button" size="big" theme="brand" type="submit" :disabled="isSubmitting">
+          <VPButton
+            class="submit-button"
+            tag="button"
+            size="big"
+            theme="brand"
+            type="submit"
+            :disabled="isSubmitting"
+          >
             <span>{{ isSubmitting ? 'Sending' : submitLabel }}</span>
             <img
               v-if="isSubmitting"
@@ -109,7 +121,12 @@
     </template>
 
     <div v-else class="form-success" role="status">
-      <img class="form-success-icon" :src="successIcon" alt="" aria-hidden="true" />
+      <img
+        class="form-success-icon"
+        :src="successIcon"
+        alt=""
+        aria-hidden="true"
+      />
       <h2>{{ successTitle }}</h2>
       <p>{{ successMessage }}</p>
     </div>
@@ -117,32 +134,36 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { VPButton } from 'vitepress/theme'
-import successIcon from '../.vitepress/theme/images/wcag.svg'
-import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics'
+import { computed, ref } from 'vue';
+import { VPButton } from 'vitepress/theme';
+import successIcon from '../.vitepress/theme/images/wcag.svg';
+import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics';
 
-const API_URL = import.meta.env.VITE_API_URL
-type RequestType = 'contact' | 'trial'
-type AnalyticsAction = 'started' | 'validation_error' | 'submitted' | 'submit_failed'
+const API_URL = import.meta.env.VITE_API_URL;
+type RequestType = 'contact' | 'trial';
+type AnalyticsAction =
+  | 'started'
+  | 'validation_error'
+  | 'submitted'
+  | 'submit_failed';
 
 const requestLabels: Record<RequestType, string> = {
   contact: 'Contact request',
   trial: 'Trial request',
-}
+};
 
 const props = withDefaults(
   defineProps<{
-    eyebrow?: string
-    helper?: string
-    title?: string
-    subtitle?: string
-    submitLabel?: string
-    successTitle?: string
-    successMessage?: string
-    requestType?: RequestType
-    demoId?: string
-    experimentVariant?: string
+    eyebrow?: string;
+    helper?: string;
+    title?: string;
+    subtitle?: string;
+    submitLabel?: string;
+    successTitle?: string;
+    successMessage?: string;
+    requestType?: RequestType;
+    demoId?: string;
+    experimentVariant?: string;
   }>(),
   {
     eyebrow: '',
@@ -154,44 +175,48 @@ const props = withDefaults(
     successMessage: 'We will get back to you as soon as possible.',
     requestType: 'contact',
   },
-)
+);
 
 type TrialRequestPayload = {
-  fullName: string
-  companyName: string
-  businessEmail: string
-  applicationInfo: string
-  consent: boolean
-  requestType: RequestType
-  requestLabel: string
-}
+  fullName: string;
+  companyName: string;
+  businessEmail: string;
+  applicationInfo: string;
+  consent: boolean;
+  requestType: RequestType;
+  requestLabel: string;
+};
 
 const emit = defineEmits<{
-  (event: 'submit', formData: TrialRequestPayload): void
-}>()
+  (event: 'submit', formData: TrialRequestPayload): void;
+}>();
 
-const formElement = ref<HTMLFormElement | null>(null)
+const formElement = ref<HTMLFormElement | null>(null);
 const form = ref({
   fullName: '',
   companyName: '',
   businessEmail: '',
   applicationInfo: '',
   consent: false,
-})
+});
 
-const isSubmitting = ref(false)
-const isSent = ref(false)
-const errorMessage = ref('')
-const hasStarted = ref(false)
+const isSubmitting = ref(false);
+const isSent = ref(false);
+const errorMessage = ref('');
+const hasStarted = ref(false);
 
-const isTrialRequest = computed(() => props.requestType === 'trial')
+const isTrialRequest = computed(() => props.requestType === 'trial');
 const isFormValid = computed(() => {
-  const hasRequiredName = isTrialRequest.value || Boolean(form.value.fullName)
-  const hasRequiredCompany = isTrialRequest.value || Boolean(form.value.companyName)
+  const hasRequiredName = isTrialRequest.value || Boolean(form.value.fullName);
+  const hasRequiredCompany =
+    isTrialRequest.value || Boolean(form.value.companyName);
   return Boolean(
-    hasRequiredName && hasRequiredCompany && form.value.businessEmail && form.value.consent,
-  )
-})
+    hasRequiredName &&
+    hasRequiredCompany &&
+    form.value.businessEmail &&
+    form.value.consent,
+  );
+});
 
 const pushAnalytics = (
   action: AnalyticsAction,
@@ -200,54 +225,57 @@ const pushAnalytics = (
   const event =
     props.requestType === 'trial' && action === 'submitted'
       ? 'trial_contact_submit'
-      : `${props.requestType}_request_form_${action}`
+      : `${props.requestType}_request_form_${action}`;
   trackSiteAnalytics(event, {
     request_type: props.requestType,
     ...(props.demoId ? { demo_id: props.demoId } : {}),
-    ...(props.experimentVariant ? { experiment_variant: props.experimentVariant } : {}),
+    ...(props.experimentVariant
+      ? { experiment_variant: props.experimentVariant }
+      : {}),
     ...properties,
-  })
-}
+  });
+};
 
 const handleFormStart = () => {
-  if (hasStarted.value) return
-  hasStarted.value = true
-  pushAnalytics('started')
-}
+  if (hasStarted.value) return;
+  hasStarted.value = true;
+  pushAnalytics('started');
+};
 
 const fieldNames: Record<string, string> = {
   trialFullName: 'name',
   trialCompanyName: 'company',
   trialBusinessEmail: 'email',
   trialConsent: 'consent',
-}
+};
 
 const handleInvalid = (event: Event) => {
-  handleFormStart()
+  handleFormStart();
   const field =
     event.target instanceof HTMLInputElement
       ? (fieldNames[event.target.id] ?? 'unknown')
-      : 'unknown'
-  pushAnalytics('validation_error', { field })
-}
+      : 'unknown';
+  pushAnalytics('validation_error', { field });
+};
 
 const handleSubmit = async () => {
-  if (isSubmitting.value) return
+  if (isSubmitting.value) return;
 
-  handleFormStart()
+  handleFormStart();
   if (!isFormValid.value) {
-    errorMessage.value = 'Please complete the required fields and give your consent.'
-    pushAnalytics('validation_error', { field: 'required_fields' })
-    return
+    errorMessage.value =
+      'Please complete the required fields and give your consent.';
+    pushAnalytics('validation_error', { field: 'required_fields' });
+    return;
   }
 
-  errorMessage.value = ''
-  isSubmitting.value = true
+  errorMessage.value = '';
+  isSubmitting.value = true;
   const payload: TrialRequestPayload = {
     ...form.value,
     requestType: props.requestType,
     requestLabel: requestLabels[props.requestType],
-  }
+  };
 
   try {
     const response = await fetch(API_URL, {
@@ -256,24 +284,24 @@ const handleSubmit = async () => {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(payload),
-    })
+    });
 
     if (!response.ok) {
-      throw new Error(response.statusText || 'Request failed')
+      throw new Error(response.statusText || 'Request failed');
     }
 
-    emit('submit', payload)
-    pushAnalytics('submitted')
-    isSent.value = true
+    emit('submit', payload);
+    pushAnalytics('submitted');
+    isSent.value = true;
   } catch (error) {
-    console.error('Error sending trial request:', error)
-    pushAnalytics('submit_failed')
+    console.error('Error sending trial request:', error);
+    pushAnalytics('submit_failed');
     errorMessage.value =
-      'We could not send the request. Please try again or email contact@revolist.eu.'
+      'We could not send the request. Please try again or email contact@revolist.eu.';
   } finally {
-    isSubmitting.value = false
+    isSubmitting.value = false;
   }
-}
+};
 </script>
 
 <style lang="scss" scoped>

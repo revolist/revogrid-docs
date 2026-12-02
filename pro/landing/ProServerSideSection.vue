@@ -34,7 +34,11 @@
         </ol>
 
         <div class="server-stats">
-          <div v-for="stat in page.serverSide.stats" :key="stat.label" class="server-stat">
+          <div
+            v-for="stat in page.serverSide.stats"
+            :key="stat.label"
+            class="server-stat"
+          >
             <div class="value">{{ stat.value }}</div>
             <div class="label">{{ stat.label }}</div>
           </div>
@@ -46,6 +50,6 @@
 
 <script setup lang="ts">
 defineProps<{
-  page: Record<string, any>
-}>()
+  page: Record<string, any>;
+}>();
 </script>

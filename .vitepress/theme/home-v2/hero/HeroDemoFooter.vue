@@ -1,6 +1,12 @@
 <template>
   <footer class="hero-demo-footer">
-    <button v-if="hasFilters" v-rv-control class="rv-btn" type="button" @click="emit('clear')">
+    <button
+      v-if="hasFilters"
+      v-rv-control
+      class="rv-btn"
+      type="button"
+      @click="emit('clear')"
+    >
       {{ labels.clearFilters }}
     </button>
     <button
@@ -10,29 +16,37 @@
       :aria-pressed="largeOnly"
       @click="emit('toggle-budget')"
     >
-      <FontAwesomeSvgIcon name="star" />{{ largeOnly ? labels.reset : labels.guidedAction }}
+      <FontAwesomeSvgIcon name="star" />{{
+        largeOnly ? labels.reset : labels.guidedAction
+      }}
     </button>
-    <span role="status">{{ visibleCount }} / {{ totalCount }} {{ labels.projectsLabel }}</span>
-    <span v-if="hasFilters" class="hero-demo-filter-scope">{{ labels.sharedFilters }}</span>
+    <span role="status"
+      >{{ visibleCount }} / {{ totalCount }} {{ labels.projectsLabel }}</span
+    >
+    <span v-if="hasFilters" class="hero-demo-filter-scope">{{
+      labels.sharedFilters
+    }}</span>
     <div v-if="trialLink" class="hero-demo-package">
-      <a class="rv-btn" :href="linkOf(trialLink)" @click="emit('trial')">{{ labels.trial }}</a>
+      <a class="rv-btn" :href="linkOf(trialLink)" @click="emit('trial')">{{
+        labels.trial
+      }}</a>
     </div>
   </footer>
 </template>
 <script setup lang="ts">
-import { vRvControl } from '@revolist/ui/vue-control'
-import FontAwesomeSvgIcon from '../FontAwesomeSvgIcon.vue'
-import { useHomeV2Links, type HomeV2Record } from '../homeV2Utils'
+import { vRvControl } from '@revolist/ui/vue-control';
+import FontAwesomeSvgIcon from '../FontAwesomeSvgIcon.vue';
+import { useHomeV2Links, type HomeV2Record } from '../homeV2Utils';
 defineProps<{
-  labels: HomeV2Record
-  visibleCount: number
-  totalCount: number
-  hasFilters: boolean
-  largeOnly: boolean
-  trialLink?: string
-}>()
-const emit = defineEmits<{ clear: []; 'toggle-budget': []; trial: [] }>()
-const { linkOf } = useHomeV2Links()
+  labels: HomeV2Record;
+  visibleCount: number;
+  totalCount: number;
+  hasFilters: boolean;
+  largeOnly: boolean;
+  trialLink?: string;
+}>();
+const emit = defineEmits<{ clear: []; 'toggle-budget': []; trial: [] }>();
+const { linkOf } = useHomeV2Links();
 </script>
 <style scoped>
 .hero-demo-footer {

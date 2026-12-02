@@ -25,18 +25,26 @@
             <tr v-for="row in differences.rows" :key="featureText(row.feature)">
               <th scope="row">
                 <span class="capability-layout">
-                  <FontAwesomeSvgIcon class="capability-icon" :name="featureIcon(row.feature)" />
+                  <FontAwesomeSvgIcon
+                    class="capability-icon"
+                    :name="featureIcon(row.feature)"
+                  />
                   <span class="capability-copy">
                     <span class="capability-title">
                       <template
                         v-for="(part, index) in featureParts(row.feature)"
                         :key="`${featureText(row.feature)}-${index}`"
                       >
-                        <a v-if="part.href" :href="linkOf(part.href)">{{ part.text }}</a>
+                        <a v-if="part.href" :href="linkOf(part.href)">{{
+                          part.text
+                        }}</a>
                         <span v-else>{{ part.text }}</span>
                       </template>
                     </span>
-                    <span v-if="featureDescription(row.feature)" class="capability-description">
+                    <span
+                      v-if="featureDescription(row.feature)"
+                      class="capability-description"
+                    >
                       {{ featureDescription(row.feature) }}
                     </span>
                   </span>
@@ -63,39 +71,41 @@
 </template>
 
 <script lang="ts" setup>
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import PricingDifferenceCell from './PricingDifferenceCell.vue'
-import PricingTailoredPackage from './PricingTailoredPackage.vue'
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import PricingDifferenceCell from './PricingDifferenceCell.vue';
+import PricingTailoredPackage from './PricingTailoredPackage.vue';
 import type {
   PricingDifferenceFeature,
   PricingDifferenceFeaturePart,
   PricingKeyDifferencesData,
-} from './types'
-import { usePricingLinks } from './home-design/pricingDesignUtils'
+} from './types';
+import { usePricingLinks } from './home-design/pricingDesignUtils';
 
 defineProps<{
-  differences: PricingKeyDifferencesData
-}>()
+  differences: PricingKeyDifferencesData;
+}>();
 
 defineEmits<{
-  (event: 'tailored-package'): void
-}>()
+  (event: 'tailored-package'): void;
+}>();
 
-const { linkOf } = usePricingLinks()
+const { linkOf } = usePricingLinks();
 
 const featureText = (feature: PricingDifferenceFeature) =>
-  typeof feature === 'string' ? feature : feature.text
+  typeof feature === 'string' ? feature : feature.text;
 
-const featureParts = (feature: PricingDifferenceFeature): PricingDifferenceFeaturePart[] => {
-  if (typeof feature === 'string') return [{ text: feature }]
-  return feature.parts ?? [{ text: feature.text, href: feature.href }]
-}
+const featureParts = (
+  feature: PricingDifferenceFeature,
+): PricingDifferenceFeaturePart[] => {
+  if (typeof feature === 'string') return [{ text: feature }];
+  return feature.parts ?? [{ text: feature.text, href: feature.href }];
+};
 
 const featureDescription = (feature: PricingDifferenceFeature) =>
-  typeof feature === 'string' ? undefined : feature.description
+  typeof feature === 'string' ? undefined : feature.description;
 
 const featureIcon = (feature: PricingDifferenceFeature) =>
-  typeof feature === 'string' ? 'grid' : (feature.icon ?? 'grid')
+  typeof feature === 'string' ? 'grid' : (feature.icon ?? 'grid');
 </script>
 
 <style lang="scss" scoped>
@@ -134,7 +144,8 @@ const featureIcon = (feature: PricingDifferenceFeature) =>
   outline: none;
 
   &:focus-visible {
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--rg-font-green) 30%, transparent);
+    box-shadow: 0 0 0 3px
+      color-mix(in srgb, var(--rg-font-green) 30%, transparent);
   }
 }
 
@@ -216,7 +227,11 @@ th:first-child {
 tbody th a {
   color: inherit;
   text-decoration-line: underline;
-  text-decoration-color: color-mix(in srgb, var(--rg-font-green) 55%, transparent);
+  text-decoration-color: color-mix(
+    in srgb,
+    var(--rg-font-green) 55%,
+    transparent
+  );
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 

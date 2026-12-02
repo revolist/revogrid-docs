@@ -26,14 +26,20 @@
               />
             </svg>
           </a>
-          <a :href="pageText.hero.actions.secondary.href" class="rg-btn rg-btn-secondary">{{
-            pageText.hero.actions.secondary.label
-          }}</a>
+          <a
+            :href="pageText.hero.actions.secondary.href"
+            class="rg-btn rg-btn-secondary"
+            >{{ pageText.hero.actions.secondary.label }}</a
+          >
         </div>
         <DemoSlider class="fade-up-4" />
         <br /><br />
         <div class="hero-stats fade-up-4">
-          <div v-for="s in pageText.hero.stats" :key="s.label" class="hero-stat">
+          <div
+            v-for="s in pageText.hero.stats"
+            :key="s.label"
+            class="hero-stat"
+          >
             <div class="hero-stat-label">{{ s.label }}</div>
             <div class="hero-stat-sub">{{ s.sub }}</div>
           </div>
@@ -46,7 +52,9 @@
       <div class="container">
         <div class="eyebrow">{{ pageText.features.eyebrow }}</div>
         <h2 class="section-title">
-          {{ pageText.features.title.main }}<br />{{ pageText.features.title.highlight }}
+          {{ pageText.features.title.main }}<br />{{
+            pageText.features.title.highlight
+          }}
         </h2>
         <p class="section-sub">
           {{ PRO_FEATURE_COUNT }} {{ pageText.features.description.prefix }}
@@ -54,7 +62,11 @@
         </p>
 
         <div class="feature-grid">
-          <div v-for="cat in PRO_CATEGORIES" :key="cat.label" class="feature-card">
+          <div
+            v-for="cat in PRO_CATEGORIES"
+            :key="cat.label"
+            class="feature-card"
+          >
             <div class="fc-header">
               <div class="fc-icon">{{ cat.icon }}</div>
               <div class="fc-label">{{ cat.label }}</div>
@@ -71,8 +83,12 @@
                 >
                   {{ f.title }}
                 </a>
-                <span v-else class="fc-feat-title fc-feat-title-static">{{ f.title }}</span>
-                <span v-if="f.beta" class="fc-beta">{{ pageText.features.betaLabel }}</span>
+                <span v-else class="fc-feat-title fc-feat-title-static">{{
+                  f.title
+                }}</span>
+                <span v-if="f.beta" class="fc-beta">{{
+                  pageText.features.betaLabel
+                }}</span>
                 <span v-if="f.description" class="fc-info-wrap">
                   <button
                     type="button"
@@ -82,7 +98,11 @@
                   >
                     ?
                   </button>
-                  <span :id="featureInfoId(f.title)" class="fc-tooltip" role="tooltip">
+                  <span
+                    :id="featureInfoId(f.title)"
+                    class="fc-tooltip"
+                    role="tooltip"
+                  >
                     {{ f.description }}
                   </span>
                 </span>
@@ -94,8 +114,17 @@
                   :aria-label="`${pageText.features.videoButtonAria.prefix} ${f.title} ${pageText.features.videoButtonAria.suffix}`"
                   @click="openVideo(f.videoUrl)"
                 >
-                  <svg width="13" height="13" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M5.25 4.25v5.5L9.75 7 5.25 4.25Z" fill="currentColor" />
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 14 14"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M5.25 4.25v5.5L9.75 7 5.25 4.25Z"
+                      fill="currentColor"
+                    />
                     <rect
                       x="1.5"
                       y="2.5"
@@ -149,9 +178,11 @@
             />
           </svg>
         </a>
-        <a :href="pageText.cta.actions.secondary.href" class="rg-btn rg-btn-secondary">{{
-          pageText.cta.actions.secondary.label
-        }}</a>
+        <a
+          :href="pageText.cta.actions.secondary.href"
+          class="rg-btn rg-btn-secondary"
+          >{{ pageText.cta.actions.secondary.label }}</a
+        >
       </div>
       <div class="cta-note">{{ pageText.cta.note }}</div>
     </section>
@@ -186,40 +217,41 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
-import { useData } from 'vitepress'
-import DemoSlider from './DemoSlider.vue'
-import { featuresPro } from './features.pro'
+import { computed, ref } from 'vue';
+import { useData } from 'vitepress';
+import DemoSlider from './DemoSlider.vue';
+import { featuresPro } from './features.pro';
 
-type ProFeature = (typeof featuresPro)[number]
+type ProFeature = (typeof featuresPro)[number];
 
-const { frontmatter } = useData()
-const pageText = computed(() => frontmatter.value.proPage)
+const { frontmatter } = useData();
+const pageText = computed(() => frontmatter.value.proPage);
 
-const featureHref = (feature: ProFeature) => feature.demoUrl
+const featureHref = (feature: ProFeature) => feature.demoUrl;
 
-const isExternalLink = (href: string) => /^https?:\/\//.test(href)
+const isExternalLink = (href: string) => /^https?:\/\//.test(href);
 const featureInfoId = (title: string) =>
-  `pro-feature-info-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
+  `pro-feature-info-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
 const featureDescription = (description?: string) =>
   description
     ?.replace(/<[^>]+>/g, ' ')
     .replace(/`/g, '')
     .replace(/\s+/g, ' ')
-    .trim()
+    .trim();
 
 const PRO_CATEGORIES = computed(() => {
   const groups = featuresPro.reduce(
     (groups, feature) => {
-      const label = feature.group || pageText.value.features.defaultGroupLabel
+      const label = feature.group || pageText.value.features.defaultGroupLabel;
 
       if (!groups[label]) {
         groups[label] = {
           label,
           icon:
-            pageText.value.features.groupIcons?.[label] || pageText.value.features.defaultGroupIcon,
+            pageText.value.features.groupIcons?.[label] ||
+            pageText.value.features.defaultGroupIcon,
           features: [],
-        }
+        };
       }
 
       groups[label].features.push({
@@ -228,46 +260,48 @@ const PRO_CATEGORIES = computed(() => {
         videoUrl: feature.videoUrl,
         beta: feature.beta,
         description: featureDescription(feature.description),
-      })
+      });
 
-      return groups
+      return groups;
     },
     {} as Record<
       string,
       {
-        label: string
-        icon: string
+        label: string;
+        icon: string;
         features: Array<{
-          title: string
-          href?: string
-          videoUrl?: string
-          beta?: boolean
-          description?: string
-        }>
+          title: string;
+          href?: string;
+          videoUrl?: string;
+          beta?: boolean;
+          description?: string;
+        }>;
       }
     >,
-  )
+  );
 
-  const groupOrder = Object.keys(pageText.value.features.groupIcons || {})
-  const orderByLabel = new Map(groupOrder.map((label, index) => [label, index]))
+  const groupOrder = Object.keys(pageText.value.features.groupIcons || {});
+  const orderByLabel = new Map(
+    groupOrder.map((label, index) => [label, index]),
+  );
 
   return Object.values(groups).sort((a, b) => {
-    const aOrder = orderByLabel.get(a.label) ?? Number.MAX_SAFE_INTEGER
-    const bOrder = orderByLabel.get(b.label) ?? Number.MAX_SAFE_INTEGER
+    const aOrder = orderByLabel.get(a.label) ?? Number.MAX_SAFE_INTEGER;
+    const bOrder = orderByLabel.get(b.label) ?? Number.MAX_SAFE_INTEGER;
 
-    return aOrder - bOrder
-  })
-})
+    return aOrder - bOrder;
+  });
+});
 
-const PRO_FEATURE_COUNT = featuresPro.length
-const activeVideoUrl = ref('')
+const PRO_FEATURE_COUNT = featuresPro.length;
+const activeVideoUrl = ref('');
 
 function openVideo(videoUrl: string) {
-  activeVideoUrl.value = videoUrl
+  activeVideoUrl.value = videoUrl;
 }
 
 function closeVideo() {
-  activeVideoUrl.value = ''
+  activeVideoUrl.value = '';
 }
 </script>
 
@@ -334,7 +368,11 @@ function closeVideo() {
   transform: translateX(-50%);
   width: 900px;
   height: 500px;
-  background: radial-gradient(ellipse at 50% 30%, var(--pro-soft) 0%, transparent 70%);
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    var(--pro-soft) 0%,
+    transparent 70%
+  );
   pointer-events: none;
 }
 
@@ -620,7 +658,8 @@ function closeVideo() {
   width: min(300px, 70vw);
   color: var(--vp-c-text-1);
   background: color-mix(in srgb, var(--vp-c-bg-elv) 94%, transparent);
-  border: 1px solid color-mix(in srgb, var(--vp-c-divider) 78%, var(--vp-c-brand-1));
+  border: 1px solid
+    color-mix(in srgb, var(--vp-c-divider) 78%, var(--vp-c-brand-1));
   border-radius: 8px;
   box-shadow:
     0 18px 44px rgba(15, 23, 42, 0.18),
@@ -645,8 +684,10 @@ function closeVideo() {
   width: 10px;
   height: 10px;
   background: var(--vp-c-bg-elv);
-  border-right: 1px solid color-mix(in srgb, var(--vp-c-divider) 78%, var(--vp-c-brand-1));
-  border-bottom: 1px solid color-mix(in srgb, var(--vp-c-divider) 78%, var(--vp-c-brand-1));
+  border-right: 1px solid
+    color-mix(in srgb, var(--vp-c-divider) 78%, var(--vp-c-brand-1));
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--vp-c-divider) 78%, var(--vp-c-brand-1));
   content: '';
   transform: translate(-50%, -5px) rotate(45deg);
 }
@@ -766,7 +807,11 @@ function closeVideo() {
   transform: translateX(-50%);
   width: 700px;
   height: 400px;
-  background: radial-gradient(ellipse, var(--vp-c-brand-soft) 0%, transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    var(--vp-c-brand-soft) 0%,
+    transparent 70%
+  );
   pointer-events: none;
 }
 

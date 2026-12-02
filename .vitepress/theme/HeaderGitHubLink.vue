@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
-import { useData } from 'vitepress'
-import { useGitHubStars } from './useGitHubStars'
+import { computed, onMounted } from 'vue';
+import { useData } from 'vitepress';
+import { useGitHubStars } from './useGitHubStars';
 
-defineProps<{ screen?: boolean }>()
-const { lang } = useData()
-const { stars, loadStars } = useGitHubStars()
+defineProps<{ screen?: boolean }>();
+const { lang } = useData();
+const { stars, loadStars } = useGitHubStars();
 const count = computed(() =>
   stars.value === null
     ? ''
@@ -13,13 +13,13 @@ const count = computed(() =>
         notation: 'compact',
         maximumFractionDigits: 1,
       }).format(stars.value),
-)
+);
 const label = computed(() =>
   stars.value === null
     ? 'GitHub'
     : `GitHub · ${new Intl.NumberFormat(lang.value).format(stars.value)} ★`,
-)
-onMounted(loadStars)
+);
+onMounted(loadStars);
 </script>
 
 <template>

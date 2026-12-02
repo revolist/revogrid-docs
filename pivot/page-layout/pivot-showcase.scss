@@ -237,7 +237,9 @@
 .pivot-showcase .pivot-product-workspace financial-pivot-header + div {
   display: none;
 }
-.pivot-showcase .pivot-product-workspace > .financial-pivot-showcase[data-expanded='true'] {
+.pivot-showcase
+  .pivot-product-workspace
+  > .financial-pivot-showcase[data-expanded='true'] {
   height: auto;
 }
 .pivot-showcase .pivot-workspace-loading {

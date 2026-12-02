@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useData } from 'vitepress'
+import { computed } from 'vue';
+import { useData } from 'vitepress';
 
-const { isDark } = useData()
-const closeScript = '</scr' + 'ipt>'
+const { isDark } = useData();
+const closeScript = '</scr' + 'ipt>';
 
 const srcDoc = computed(() =>
   [
@@ -52,7 +52,7 @@ const srcDoc = computed(() =>
     '</body>',
     '</html>',
   ].join('\n'),
-)
+);
 </script>
 
 <template>

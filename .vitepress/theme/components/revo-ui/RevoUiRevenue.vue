@@ -3,7 +3,9 @@
     <div class="revenue-top">
       <div>
         <p>{{ copy.revenue }}</p>
-        <output class="revenue-total" :aria-label="copy.revenue">{{ money(total) }}</output>
+        <output class="revenue-total" :aria-label="copy.revenue">{{
+          money(total)
+        }}</output>
       </div>
       <SegmentedSwitch
         :value="period"
@@ -26,7 +28,8 @@
     />
     <div class="revenue-breakdown">
       <div>
-        <span class="revenue-dot" />{{ copy.recurring }}<strong>{{ money(total * 0.76) }}</strong>
+        <span class="revenue-dot" />{{ copy.recurring
+        }}<strong>{{ money(total * 0.76) }}</strong>
       </div>
       <div>
         <span class="revenue-dot secondary" />{{ copy.oneTime
@@ -36,40 +39,43 @@
   </section>
 </template>
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useData } from 'vitepress'
-import { AreaChart } from '@revolist/ui/vue'
-import { VueSegmentedSwitch as SegmentedSwitch } from '@revolist/ui/vue-segmented-switch'
-import { usePreviewMoney } from './usePreviewMoney'
-import type { RevoUiPreviewCopy } from './revoUiContent'
+import { computed, ref } from 'vue';
+import { useData } from 'vitepress';
+import { AreaChart } from '@revolist/ui/vue';
+import { VueSegmentedSwitch as SegmentedSwitch } from '@revolist/ui/vue-segmented-switch';
+import { usePreviewMoney } from './usePreviewMoney';
+import type { RevoUiPreviewCopy } from './revoUiContent';
 
-const props = defineProps<{ copy: RevoUiPreviewCopy }>()
-const { lang } = useData()
-const money = usePreviewMoney()
-const period = ref(6)
+const props = defineProps<{ copy: RevoUiPreviewCopy }>();
+const { lang } = useData();
+const money = usePreviewMoney();
+const period = ref(6);
 const periods = computed(() => [
   { value: 3, label: props.copy.threeMonths },
   { value: 6, label: props.copy.sixMonths },
-])
-const amounts = [29600, 36200, 34800, 41200, 38700, 48290]
+]);
+const amounts = [29600, 36200, 34800, 41200, 38700, 48290];
 const data = computed(() =>
   amounts
     .map((value, index) => {
-      const month = new Intl.DateTimeFormat(lang.value, { month: 'short', timeZone: 'UTC' }).format(
-        new Date(Date.UTC(2026, index + 6, 1)),
-      )
+      const month = new Intl.DateTimeFormat(lang.value, {
+        month: 'short',
+        timeZone: 'UTC',
+      }).format(new Date(Date.UTC(2026, index + 6, 1)));
       return {
         key: month,
         value,
         selected: true,
         tooltip: { title: month, details: [money(value)] },
-      }
+      };
     })
     .slice(-period.value),
-)
-const total = computed(() => data.value.reduce((sum, item) => sum + item.value, 0))
+);
+const total = computed(() =>
+  data.value.reduce((sum, item) => sum + item.value, 0),
+);
 function changePeriod(value: string | number) {
-  if (value === 3 || value === 6) period.value = value
+  if (value === 3 || value === 6) period.value = value;
 }
 </script>
 <style scoped>

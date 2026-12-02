@@ -38,8 +38,8 @@
       <div class="custom-pill status"><span>●</span> Active</div>
       <div class="custom-pill progress-text">▓▓▓▓░░ 65%</div>
       <div class="custom-pill rating">
-        <span class="on">★</span><span class="on">★</span><span class="on">★</span><span>★</span
-        ><span>★</span>
+        <span class="on">★</span><span class="on">★</span
+        ><span class="on">★</span><span>★</span><span>★</span>
       </div>
       <div class="custom-divider"></div>
       <small>custom renderers</small>
@@ -47,7 +47,11 @@
     <div v-else class="realtime-mini">
       <div v-for="bar in realtimeBars" :key="bar.color" class="realtime-bar">
         <i
-          :style="{ width: `${bar.width}%`, background: bar.color, animationDelay: bar.delay }"
+          :style="{
+            width: `${bar.width}%`,
+            background: bar.color,
+            animationDelay: bar.delay,
+          }"
         ></i>
       </div>
       <small>live data updates</small>
@@ -56,12 +60,12 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import MiniGridPreview from './MiniGridPreview.vue'
+import { computed } from 'vue';
+import MiniGridPreview from './MiniGridPreview.vue';
 
 const props = defineProps<{
-  type: string
-}>()
+  type: string;
+}>();
 
 const gridRows = computed(() => {
   if (props.type === 'dataset') {
@@ -75,7 +79,7 @@ const gridRows = computed(() => {
       ],
       ['003', 'Gamma LLC', '211'],
       ['...', { text: '100,000+ rows', class: 'muted-small' }, '...'],
-    ]
+    ];
   }
   if (props.type === 'editing') {
     return [
@@ -83,7 +87,7 @@ const gridRows = computed(() => {
       ['Widget A', { text: '2,450', class: 'editing' }, '1,890'],
       ['Widget B', '3,100', '2,750'],
       ['Widget C', '980', '1,200'],
-    ]
+    ];
   }
   if (props.type === 'grouping') {
     return [
@@ -95,16 +99,16 @@ const gridRows = computed(() => {
       ['Region', 'Revenue', 'Margin', 'Revenue', 'Margin'],
       ['EMEA', '2.1M', '34%', '2.4M', '36%'],
       ['APAC', '1.8M', '28%', '2.1M', '31%'],
-    ]
+    ];
   }
-  return null
-})
+  return null;
+});
 
 const realtimeBars = [
   { width: 72, color: 'var(--rg-font-green)', delay: '0s' },
   { width: 58, color: '#3b82f6', delay: '0.3s' },
   { width: 85, color: '#f59e0b', delay: '0.6s' },
-]
+];
 </script>
 
 <style lang="scss" scoped>

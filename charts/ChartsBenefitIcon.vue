@@ -19,7 +19,12 @@
       transform="rotate(9 39 35)"
     />
     <rect class="front-layer" x="5" y="3" width="48" height="48" rx="10" />
-    <g stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <g
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
       <template v-if="kind === 'chart'">
         <path d="M17 15v24h25" />
         <path d="M23 33v-6m7 6V22m7 11V17" />
@@ -40,7 +45,7 @@
 </template>
 
 <script setup lang="ts">
-defineProps<{ kind: 'chart' | 'appearance' | 'workflow' }>()
+defineProps<{ kind: 'chart' | 'appearance' | 'workflow' }>();
 </script>
 
 <style scoped>
@@ -63,7 +68,9 @@ defineProps<{ kind: 'chart' | 'appearance' | 'workflow' }>()
 .front-layer {
   fill: var(--vp-c-bg);
   stroke: color-mix(in srgb, currentColor 22%, var(--vp-c-divider));
-  filter: drop-shadow(0 3px 4px color-mix(in srgb, currentColor 10%, transparent));
+  filter: drop-shadow(
+    0 3px 4px color-mix(in srgb, currentColor 10%, transparent)
+  );
 }
 :global(.dark) .benefit-icon--chart {
   color: #ab98ff;

@@ -36,23 +36,23 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, ref, watch } from 'vue'
-import VPImage from './VPImage.vue'
+import { nextTick, onBeforeUnmount, ref, watch } from 'vue';
+import VPImage from './VPImage.vue';
 
-export type ModalDialogCloseReason = 'close' | 'escape' | 'backdrop'
+export type ModalDialogCloseReason = 'close' | 'escape' | 'backdrop';
 
 const props = withDefaults(
   defineProps<{
-    isVisible: boolean
-    titleId: string
-    descriptionId?: string
-    closeLabel?: string
-    dialogId?: string
-    closeButtonId?: string
-    initialFocus?: string
-    size?: 'default' | 'wide'
-    mobilePresentation?: 'dialog' | 'sheet'
-    closeOnBackdrop?: boolean
+    isVisible: boolean;
+    titleId: string;
+    descriptionId?: string;
+    closeLabel?: string;
+    dialogId?: string;
+    closeButtonId?: string;
+    initialFocus?: string;
+    size?: 'default' | 'wide';
+    mobilePresentation?: 'dialog' | 'sheet';
+    closeOnBackdrop?: boolean;
   }>(),
   {
     descriptionId: '',
@@ -64,16 +64,16 @@ const props = withDefaults(
     mobilePresentation: 'dialog',
     closeOnBackdrop: true,
   },
-)
+);
 
 const emit = defineEmits<{
-  (event: 'close', reason: ModalDialogCloseReason): void
-}>()
+  (event: 'close', reason: ModalDialogCloseReason): void;
+}>();
 
-const dialogRef = ref<HTMLElement | null>(null)
-let previouslyFocused: HTMLElement | null = null
-let previousBodyOverflow = ''
-let isListening = false
+const dialogRef = ref<HTMLElement | null>(null);
+let previouslyFocused: HTMLElement | null = null;
+let previousBodyOverflow = '';
+let isListening = false;
 
 const focusableSelector = [
   'a[href]',
@@ -82,82 +82,88 @@ const focusableSelector = [
   'textarea:not([disabled])',
   'select:not([disabled])',
   '[tabindex]:not([tabindex="-1"])',
-].join(',')
+].join(',');
 
 const visibleFocusableElements = () => {
-  if (!dialogRef.value) return []
-  return Array.from(dialogRef.value.querySelectorAll<HTMLElement>(focusableSelector)).filter(
-    element => element.offsetParent !== null,
-  )
-}
+  if (!dialogRef.value) return [];
+  return Array.from(
+    dialogRef.value.querySelectorAll<HTMLElement>(focusableSelector),
+  ).filter((element) => element.offsetParent !== null);
+};
 
 const handleDialogKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
-    event.preventDefault()
-    emit('close', 'escape')
-    return
+    event.preventDefault();
+    emit('close', 'escape');
+    return;
   }
 
-  if (event.key !== 'Tab' || !dialogRef.value) return
+  if (event.key !== 'Tab' || !dialogRef.value) return;
 
-  const focusable = visibleFocusableElements()
+  const focusable = visibleFocusableElements();
   if (!focusable.length) {
-    event.preventDefault()
-    dialogRef.value.focus()
-    return
+    event.preventDefault();
+    dialogRef.value.focus();
+    return;
   }
 
-  const first = focusable[0]
-  const last = focusable[focusable.length - 1]
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
   if (event.shiftKey && document.activeElement === first) {
-    event.preventDefault()
-    last.focus()
+    event.preventDefault();
+    last.focus();
   } else if (!event.shiftKey && document.activeElement === last) {
-    event.preventDefault()
-    first.focus()
+    event.preventDefault();
+    first.focus();
   }
-}
+};
 
 const restorePageState = () => {
   if (isListening) {
-    document.removeEventListener('keydown', handleDialogKeydown)
-    isListening = false
+    document.removeEventListener('keydown', handleDialogKeydown);
+    isListening = false;
   }
-  document.body.style.overflow = previousBodyOverflow
-  previouslyFocused?.focus()
-  previouslyFocused = null
-}
+  document.body.style.overflow = previousBodyOverflow;
+  previouslyFocused?.focus();
+  previouslyFocused = null;
+};
 
 const handleBackdrop = () => {
-  if (props.closeOnBackdrop) emit('close', 'backdrop')
-}
+  if (props.closeOnBackdrop) emit('close', 'backdrop');
+};
 
 watch(
   () => props.isVisible,
-  async isVisible => {
+  async (isVisible) => {
     if (!isVisible) {
-      restorePageState()
-      return
+      restorePageState();
+      return;
     }
 
     previouslyFocused =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null
-    previousBodyOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    document.addEventListener('keydown', handleDialogKeydown)
-    isListening = true
-    await nextTick()
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    previousBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    document.addEventListener('keydown', handleDialogKeydown);
+    isListening = true;
+    await nextTick();
 
     const requestedFocus = props.initialFocus
       ? dialogRef.value?.querySelector<HTMLElement>(props.initialFocus)
-      : null
-    ;(requestedFocus ?? visibleFocusableElements()[0] ?? dialogRef.value)?.focus()
+      : null;
+    (
+      requestedFocus ??
+      visibleFocusableElements()[0] ??
+      dialogRef.value
+    )?.focus();
   },
-)
+);
 
 onBeforeUnmount(() => {
-  if (props.isVisible) restorePageState()
-})
+  if (props.isVisible) restorePageState();
+});
 </script>
 
 <style lang="scss" scoped>

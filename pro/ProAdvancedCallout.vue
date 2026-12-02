@@ -6,14 +6,19 @@
           <div class="callout-eyebrow">Included in {{ plan.name }}</div>
           <h2 class="callout-title">{{ title }}</h2>
           <p class="callout-desc">
-            {{ product.name }} is included with {{ plan.name }}, together with original private
-            source access, unlimited product usage, and priority support.
+            {{ product.name }} is included with {{ plan.name }}, together with
+            original private source access, unlimited product usage, and
+            priority support.
           </p>
           <div class="callout-actions">
-            <ProDocButton :href="proAdvancedLink" @click="handleStripeClientReferenceClick"
+            <ProDocButton
+              :href="proAdvancedLink"
+              @click="handleStripeClientReferenceClick"
               >See Pro Advanced pricing</ProDocButton
             >
-            <ProDocButton href="/pro/" variant="secondary">Explore Pro bundle</ProDocButton>
+            <ProDocButton href="/pro/" variant="secondary"
+              >Explore Pro bundle</ProDocButton
+            >
           </div>
         </div>
         <div class="callout-price" aria-label="Pro Advanced price">
@@ -36,22 +41,27 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { getPlan, getProduct, resolvePlanPrice, type ProductId } from '../commercial/productCatalog'
-import { handleStripeClientReferenceClick } from '../pricing-page/stripeClientReference'
-import ProDocButton from './ProDocButton.vue'
+import { computed } from 'vue';
+import {
+  getPlan,
+  getProduct,
+  resolvePlanPrice,
+  type ProductId,
+} from '../commercial/productCatalog';
+import { handleStripeClientReferenceClick } from '../pricing-page/stripeClientReference';
+import ProDocButton from './ProDocButton.vue';
 
 const props = defineProps<{
-  title: string
-  sectionId?: string
-  productId?: ProductId
-}>()
+  title: string;
+  sectionId?: string;
+  productId?: ProductId;
+}>();
 
-const product = computed(() => getProduct(props.productId ?? 'revogrid'))
-const plan = getPlan('pro-advanced')
-const proAdvancedPrice = resolvePlanPrice('pro-advanced')
-const proAdvancedUsdYear = proAdvancedPrice.year.USD
-const proAdvancedLink = proAdvancedPrice.link
+const product = computed(() => getProduct(props.productId ?? 'revogrid'));
+const plan = getPlan('pro-advanced');
+const proAdvancedPrice = resolvePlanPrice('pro-advanced');
+const proAdvancedUsdYear = proAdvancedPrice.year.USD;
+const proAdvancedLink = proAdvancedPrice.link;
 
 const INCLUDED = [
   'Pivot Tables',
@@ -59,14 +69,18 @@ const INCLUDED = [
   'Original source repository',
   plan.billingSummary,
   'Priority support',
-]
+];
 </script>
 
 <style lang="scss" scoped>
 .pro-advanced-callout {
   --callout-accent: var(--pro-doc-accent, var(--gantt-accent, #1d4ed8));
   --callout-blue: var(--pro-doc-accent-2, var(--gantt-accent-2, #2563eb));
-  --callout-accent-border: color-mix(in srgb, var(--callout-accent) 24%, transparent);
+  --callout-accent-border: color-mix(
+    in srgb,
+    var(--callout-accent) 24%,
+    transparent
+  );
   padding: 88px 0;
   border-top: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg);

@@ -1,19 +1,21 @@
-import type { ColumnRegular } from '@revolist/vue3-datagrid'
+import type { ColumnRegular } from '@revolist/vue3-datagrid';
 import {
   avatarTemplate,
   editorDropdown,
   dropdownEditor,
   editorSlider,
-} from '@revolist/revogrid-pro'
-import NumberColumnType from '@revolist/revogrid-column-numeral'
-import type { HomeV2Record } from '../homeV2Utils'
-import { heroOwnerPhotos } from './people'
+} from '@revolist/revogrid-pro';
+import NumberColumnType from '@revolist/revogrid-column-numeral';
+import type { HomeV2Record } from '../homeV2Utils';
+import { heroOwnerPhotos } from './people';
 
-export const createHeroColumnTypes = () => ({ currency: new NumberColumnType('$0,0') })
+export const createHeroColumnTypes = () => ({
+  currency: new NumberColumnType('$0,0'),
+});
 
 /** Native grid editors and filter configuration, separate from view lifecycle. */
 export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
-  const statusName = (value: string) => labels.statuses[value] ?? value
+  const statusName = (value: string) => labels.statuses[value] ?? value;
   const ownerCell: ColumnRegular['cellTemplate'] = (h, { value }) =>
     h('span', { class: 'hero-owner' }, [
       h(
@@ -26,15 +28,15 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
         }),
       ),
       h('span', {}, value),
-    ])
+    ]);
   const statusColors: Record<string, string> = {
     'not-started': '#d97706',
     'in-progress': '#3b82f6',
     done: '#16a34a',
     blocked: '#ef4444',
-  }
+  };
   const statusCell: ColumnRegular['cellTemplate'] = (h, { value }) => {
-    const color = statusColors[value] ?? '#64748b'
+    const color = statusColors[value] ?? '#64748b';
     return h(
       'span',
       {
@@ -50,12 +52,14 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
         },
       },
       statusName(value),
-    )
-  }
+    );
+  };
   // Use the shared renderer/editor directly so each trigger can carry its own
   // project-specific accessible name through the public dropdown config.
   const labeledDropdown =
-    (message: 'ownerControl' | 'statusControl'): NonNullable<ColumnRegular['cellTemplate']> =>
+    (
+      message: 'ownerControl' | 'statusControl',
+    ): NonNullable<ColumnRegular['cellTemplate']> =>
     (h, cell, additionalData) =>
       editorDropdown(
         h,
@@ -67,13 +71,16 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
               ...cell.column.dropdown,
               config: {
                 ...cell.column.dropdown?.config,
-                ariaLabel: String(labels[message]).replace('{project}', String(cell.model.name)),
+                ariaLabel: String(labels[message]).replace(
+                  '{project}',
+                  String(cell.model.name),
+                ),
               },
             },
           },
         },
         additionalData,
-      )
+      );
   // Bounds let native stretching fit the pane while keeping editors usable.
   return [
     {
@@ -96,7 +103,10 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
       cellTemplate: labeledDropdown('ownerControl'),
       dropdown: {
         config: { ariaLabel: labels.owner },
-        source: Object.keys(heroOwnerPhotos).map(value => ({ value, label: value })),
+        source: Object.keys(heroOwnerPhotos).map((value) => ({
+          value,
+          label: value,
+        })),
         syncCellTemplate: true,
         cellTemplate: ownerCell,
       },
@@ -113,7 +123,10 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
       cellTemplate: labeledDropdown('statusControl'),
       dropdown: {
         config: { ariaLabel: labels.status },
-        source: Object.entries(labels.statuses).map(([value, label]) => ({ value, label })),
+        source: Object.entries(labels.statuses).map(([value, label]) => ({
+          value,
+          label,
+        })),
         syncCellTemplate: true,
         cellTemplate: statusCell,
       },
@@ -146,8 +159,10 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
       columnType: 'currency',
       filter: ['number'],
       filterPlaceholder: labels.budgetRange,
-      cellProperties: () => ({ style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums' } }),
+      cellProperties: () => ({
+        style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums' },
+      }),
       columnProperties: () => ({ class: 'hero-budget-header' }),
     },
-  ]
+  ];
 }

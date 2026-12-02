@@ -1,8 +1,8 @@
-import type { DefaultTheme } from 'vitepress'
-import { sidebarDemonEn } from './en.demo.ts'
-import { sidebarGuideEn } from './en.guide.ts'
-import dotenv from 'dotenv'
-dotenv.config()
+import type { DefaultTheme } from 'vitepress';
+import { sidebarDemonEn } from './en.demo.ts';
+import { sidebarGuideEn } from './en.guide.ts';
+import dotenv from 'dotenv';
+dotenv.config();
 
 // const PRO_BADGE = '<a href="/pro" rel="noopener noreferrer" target="_blank"><span class="VPBadge info">P</span></a>';
 
@@ -24,4 +24,4 @@ export const sidebarEn: DefaultTheme.Sidebar = {
       link: '/gantt',
     },
   ],
-}
+};

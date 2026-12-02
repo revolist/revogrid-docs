@@ -4,12 +4,16 @@
       <div class="section-tag">Use Cases</div>
       <h2 class="section-title">What teams build with it.</h2>
       <p class="section-sub">
-        RevoGrid Pivot ships with linked charts for BI dashboards, analytics products, financial
-        reporting tools, and data-heavy internal apps.
+        RevoGrid Pivot ships with linked charts for BI dashboards, analytics
+        products, financial reporting tools, and data-heavy internal apps.
       </p>
 
       <div class="usecase-grid">
-        <article v-for="useCase in USE_CASES" :key="useCase.number" class="usecase-card">
+        <article
+          v-for="useCase in USE_CASES"
+          :key="useCase.number"
+          class="usecase-card"
+        >
           <figure class="usecase-media">
             <img
               :src="useCase.image.src"
@@ -26,7 +30,11 @@
             <h3 class="usecase-title">{{ useCase.title }}</h3>
             <p class="usecase-desc">{{ useCase.description }}</p>
             <div class="usecase-features">
-              <div v-for="feature in useCase.features" :key="feature" class="usecase-feature">
+              <div
+                v-for="feature in useCase.features"
+                :key="feature"
+                class="usecase-feature"
+              >
                 <span class="usecase-dot"></span>
                 <span>{{ feature }}</span>
               </div>
@@ -101,7 +109,7 @@ const USE_CASES = [
       height: 1024,
     },
   },
-] as const
+] as const;
 </script>
 
 <style lang="scss" scoped>

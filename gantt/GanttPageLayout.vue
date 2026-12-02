@@ -44,7 +44,11 @@
       </div>
     </section>
 
-    <section v-if="page.positioning" :id="page.positioning.id" class="content-section">
+    <section
+      v-if="page.positioning"
+      :id="page.positioning.id"
+      class="content-section"
+    >
       <div class="container split-section">
         <div>
           <div class="section-kicker">{{ page.positioning.kicker }}</div>
@@ -52,7 +56,10 @@
           <p class="section-sub">
             {{ page.positioning.description }}
           </p>
-          <div v-if="page.positioning.actions?.length" class="positioning-actions">
+          <div
+            v-if="page.positioning.actions?.length"
+            class="positioning-actions"
+          >
             <ProDocButton
               v-for="action in page.positioning.actions"
               :key="action.href"
@@ -64,7 +71,11 @@
         </div>
 
         <div class="positioning-grid">
-          <article v-for="item in page.positioning.items" :key="item.title" class="content-card">
+          <article
+            v-for="item in page.positioning.items"
+            :key="item.title"
+            class="content-card"
+          >
             <h3>{{ item.title }}</h3>
             <p>{{ item.description }}</p>
           </article>
@@ -72,7 +83,11 @@
       </div>
     </section>
 
-    <section v-if="page.features.items.length" :id="page.features.id" class="features">
+    <section
+      v-if="page.features.items.length"
+      :id="page.features.id"
+      class="features"
+    >
       <div class="container">
         <div class="section-kicker">{{ page.features.kicker }}</div>
         <h2 class="section-title">{{ page.features.title }}</h2>
@@ -90,7 +105,11 @@
       :resolve-link="resolveLandingLink"
     />
 
-    <section v-if="page.featureComparison" :id="page.featureComparison.id" class="content-section">
+    <section
+      v-if="page.featureComparison"
+      :id="page.featureComparison.id"
+      class="content-section"
+    >
       <div class="container">
         <div class="section-kicker">{{ page.featureComparison.kicker }}</div>
         <h2 class="section-title">{{ page.featureComparison.title }}</h2>
@@ -102,7 +121,12 @@
           <table class="comparison-table">
             <thead>
               <tr>
-                <th v-for="column in page.featureComparison.columns" :key="column">{{ column }}</th>
+                <th
+                  v-for="column in page.featureComparison.columns"
+                  :key="column"
+                >
+                  {{ column }}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -122,7 +146,9 @@
       :id="page.useCases.id"
       :class="[
         'content-section use-cases-section',
-        page.useCases.items.some(item => item.theme) ? 'use-cases-section--themed' : '',
+        page.useCases.items.some((item) => item.theme)
+          ? 'use-cases-section--themed'
+          : '',
       ]"
     >
       <div class="container">
@@ -148,7 +174,10 @@
             v-for="item in page.useCases.items"
             :key="item.title"
             :href="item.href ? resolveLandingLink(item.href) : undefined"
-            :class="['use-case-card', item.theme ? `use-case-card--${item.theme}` : '']"
+            :class="[
+              'use-case-card',
+              item.theme ? `use-case-card--${item.theme}` : '',
+            ]"
           >
             <div v-if="item.media" class="use-case-media">
               <video
@@ -165,7 +194,9 @@
               ></video>
               <img
                 v-if="item.mediaKind !== 'video' || item.poster"
-                :class="{ 'use-case-media__poster': item.mediaKind === 'video' }"
+                :class="{
+                  'use-case-media__poster': item.mediaKind === 'video',
+                }"
                 :src="item.mediaKind === 'video' ? item.poster : item.media"
                 :alt="item.mediaAlt || ''"
                 width="1200"
@@ -177,7 +208,9 @@
             <div class="use-case-copy">
               <h3>{{ item.title }}</h3>
               <p>{{ item.description }}</p>
-              <strong v-if="item.href">{{ item.cta || 'Explore this use case' }} →</strong>
+              <strong v-if="item.href"
+                >{{ item.cta || 'Explore this use case' }} →</strong
+              >
             </div>
           </component>
         </div>
@@ -224,7 +257,11 @@
 
     <slot name="before-resources" />
 
-    <section v-if="page.linkSections" :id="page.linkSections.id" class="content-section">
+    <section
+      v-if="page.linkSections"
+      :id="page.linkSections.id"
+      class="content-section"
+    >
       <div class="container">
         <div class="section-kicker">{{ page.linkSections.kicker }}</div>
         <h2 class="section-title">{{ page.linkSections.title }}</h2>
@@ -272,44 +309,47 @@
 </template>
 
 <script lang="ts" setup>
-import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue'
-import { computed } from 'vue'
-import { useData } from 'vitepress'
+import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue';
+import { computed } from 'vue';
+import { useData } from 'vitepress';
 import {
   getPlan,
   getProduct,
   resolveCommercialFaqs,
   resolvePlanPrice,
   type CommercialFaqKey,
-} from '../commercial/productCatalog'
-import CommercialFaq from '../pro/CommercialFaq.vue'
-import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue'
-import ProCtaBanner from '../pro/ProCtaBanner.vue'
-import ProDocButton from '../pro/ProDocButton.vue'
-import ProFeatureGrid from '../pro/ProFeatureGrid.vue'
-import GanttHero from './GanttHero.vue'
-import GanttIntegrations from './GanttIntegrations.vue'
-import { mergeGanttPageConfig } from './ganttLanding'
+} from '../commercial/productCatalog';
+import CommercialFaq from '../pro/CommercialFaq.vue';
+import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue';
+import ProCtaBanner from '../pro/ProCtaBanner.vue';
+import ProDocButton from '../pro/ProDocButton.vue';
+import ProFeatureGrid from '../pro/ProFeatureGrid.vue';
+import GanttHero from './GanttHero.vue';
+import GanttIntegrations from './GanttIntegrations.vue';
+import { mergeGanttPageConfig } from './ganttLanding';
 
-const { frontmatter, isDark } = useData()
+const { frontmatter, isDark } = useData();
 const rvGridBaseUrl = trimTrailingSlash(
   import.meta.env.VITE_RV_GRID_BASE_URL || 'https://rv-grid.com',
-)
+);
 const rvGridProBaseUrl = trimTrailingSlash(
   import.meta.env.VITE_RV_GRID_PRO_BASE_URL || 'https://pro.rv-grid.com',
-)
+);
 const page = computed(() => {
-  const merged = mergeGanttPageConfig(frontmatter.value.ganttLanding ?? {})
-  const product = getProduct(merged.catalogProductId)
-  const plan = getPlan(product.minimumPlan)
-  const trialDays = plan.trial.durationDays ?? 30
+  const merged = mergeGanttPageConfig(frontmatter.value.ganttLanding ?? {});
+  const product = getProduct(merged.catalogProductId);
+  const plan = getPlan(product.minimumPlan);
+  const trialDays = plan.trial.durationDays ?? 30;
   const commercialFaqs = resolveCommercialFaqs(
     (frontmatter.value.commercialFaqKeys ?? []) as CommercialFaqKey[],
-  )
+  );
   return {
     ...merged,
     advancedCallout: merged.advancedCallout
-      ? { ...merged.advancedCallout, title: `${product.name} is part of the ${plan.name} bundle.` }
+      ? {
+          ...merged.advancedCallout,
+          title: `${product.name} is part of the ${plan.name} bundle.`,
+        }
       : undefined,
     evaluation: merged.evaluation
       ? {
@@ -333,7 +373,11 @@ const page = computed(() => {
           ],
           actions: [
             { label: 'Get Pro Trial', href: product.trialUrl! },
-            { label: 'Review all pricing', href: '/pricing', variant: 'secondary' as const },
+            {
+              label: 'Review all pricing',
+              href: '/pricing',
+              variant: 'secondary' as const,
+            },
           ],
         }
       : undefined,
@@ -354,37 +398,47 @@ const page = computed(() => {
           secondaryLabel: 'Get Pro Trial',
         }
       : undefined,
-  }
-})
+  };
+});
 const faqData = computed(() =>
-  page.value.faq ? { heading: page.value.faq.title, items: page.value.faq.items } : undefined,
-)
-const proAdvancedUsdYear = resolvePlanPrice('pro-advanced').year.USD
+  page.value.faq
+    ? { heading: page.value.faq.title, items: page.value.faq.items }
+    : undefined,
+);
+const proAdvancedUsdYear = resolvePlanPrice('pro-advanced').year.USD;
 const pageStyle = computed(() => ({
-  '--gantt-accent': isDark.value ? page.value.colors.darkAccent : page.value.colors.accent,
-  '--gantt-accent-2': isDark.value ? page.value.colors.darkAccent2 : page.value.colors.accent2,
-  '--gantt-soft': isDark.value ? page.value.colors.darkSoft : page.value.colors.soft,
-  '--gantt-accent-border': isDark.value ? page.value.colors.darkBorder : page.value.colors.border,
-}))
+  '--gantt-accent': isDark.value
+    ? page.value.colors.darkAccent
+    : page.value.colors.accent,
+  '--gantt-accent-2': isDark.value
+    ? page.value.colors.darkAccent2
+    : page.value.colors.accent2,
+  '--gantt-soft': isDark.value
+    ? page.value.colors.darkSoft
+    : page.value.colors.soft,
+  '--gantt-accent-border': isDark.value
+    ? page.value.colors.darkBorder
+    : page.value.colors.border,
+}));
 
 function trimTrailingSlash(value: string) {
-  return value.replace(/\/+$/, '')
+  return value.replace(/\/+$/, '');
 }
 
 function resolveLandingLink(href: string) {
   if (href.startsWith('https://rv-grid.com')) {
-    return `${rvGridBaseUrl}${href.slice('https://rv-grid.com'.length)}`
+    return `${rvGridBaseUrl}${href.slice('https://rv-grid.com'.length)}`;
   }
 
   if (href.startsWith('https://pro.rv-grid.com')) {
-    return `${rvGridProBaseUrl}${href.slice('https://pro.rv-grid.com'.length)}`
+    return `${rvGridProBaseUrl}${href.slice('https://pro.rv-grid.com'.length)}`;
   }
 
   if (frontmatter.value.externalHomeLinks && href.startsWith('/')) {
-    return `${rvGridBaseUrl}${href}`
+    return `${rvGridBaseUrl}${href}`;
   }
 
-  return href
+  return href;
 }
 </script>
 

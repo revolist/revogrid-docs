@@ -1,6 +1,6 @@
-import { EventSchedulerPlugin } from '@revolist/scheduler'
-import '@revolist/scheduler/styles.css'
-import type { HeroProductModule } from './types'
+import { EventSchedulerPlugin } from '@revolist/scheduler';
+import '@revolist/scheduler/styles.css';
+import type { HeroProductModule } from './types';
 
 export default {
   plugins: [EventSchedulerPlugin],
@@ -28,4 +28,4 @@ export default {
       eventEditorStatusOptions: Object.keys(labels.statuses),
     },
   }),
-} satisfies HeroProductModule
+} satisfies HeroProductModule;

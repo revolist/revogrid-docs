@@ -127,7 +127,8 @@ const featuresProBase = [
     title: 'Grouping Aggregation',
     thumbnail: '/img/aggregation.png',
     group: 'Advanced Calculations',
-    description: 'Apply summary functions like sum, average, and more to grouped data.',
+    description:
+      'Apply summary functions like sum, average, and more to grouped data.',
   },
   {
     title: 'Advanced Selection Filtering',
@@ -169,7 +170,8 @@ const featuresProBase = [
     title: 'Column Stretch',
     thumbnail: '/img/column-stretch.png',
     group: 'Layout & Styling',
-    description: 'Automatically adjusts column widths to fit the grid layout efficiently.',
+    description:
+      'Automatically adjusts column widths to fit the grid layout efficiently.',
     videoUrl: '/video/column-stretch.mp4',
   },
   {
@@ -293,14 +295,16 @@ const featuresProBase = [
     title: 'Row Odd Styling',
     thumbnail: '/img/row-odd.png',
     group: 'Layout & Styling',
-    description: 'Distinct styles to odd rows for improved readability and better data separation.',
+    description:
+      'Distinct styles to odd rows for improved readability and better data separation.',
     videoUrl: '/video/row-odd.mp4',
   },
   {
     title: 'Row Custom Heading',
     thumbnail: '/img/row-heading.png',
     group: 'Layout & Styling',
-    description: 'Add custom heading to rows for improved readability and data distinction.',
+    description:
+      'Add custom heading to rows for improved readability and data distinction.',
     videoUrl: '/video/row-heading.mp4',
   },
   {
@@ -323,21 +327,24 @@ const featuresProBase = [
     title: 'Column Selection',
     thumbnail: '/img/column-selection.png',
     group: 'User Interaction',
-    description: 'Enable easy selection of entire columns for enhanced data manipulation.',
+    description:
+      'Enable easy selection of entire columns for enhanced data manipulation.',
     videoUrl: '/video/column-selection.mp4',
   },
   {
     title: 'Next Line Focus (WCAG)',
     thumbnail: '/img/auto-focus.png',
     group: 'User Interaction',
-    description: 'Automatically move focus to the next row for streamlined data entry and editing.',
+    description:
+      'Automatically move focus to the next row for streamlined data entry and editing.',
     videoUrl: '/video/auto-focus.mp4',
   },
   {
     title: 'Overlay layers',
     thumbnail: '/img/overlay.png',
     group: 'Layout & Styling',
-    description: 'Push and pop layers on top of the grid to enhance the user experience.',
+    description:
+      'Push and pop layers on top of the grid to enhance the user experience.',
   },
   {
     title: 'Smart Auto Fill',
@@ -433,8 +440,13 @@ const featuresProBase = [
       { title: 'Remote row and column axis windowing' },
       { title: 'Remote sorting and filtering integration' },
       { title: 'Drilldown request/response contract for fact rows' },
-      { title: 'Field registry validation for selectors, summaries, and intervals' },
-      { title: 'Deterministic remote cache keys and serializable Pivot errors' },
+      {
+        title:
+          'Field registry validation for selectors, summaries, and intervals',
+      },
+      {
+        title: 'Deterministic remote cache keys and serializable Pivot errors',
+      },
       { title: 'Pivot state save/load contract' },
     ],
   },
@@ -450,12 +462,18 @@ const featuresProBase = [
     subFeatures: [
       { title: 'Pointer, touch, and keyboard card movement' },
       { title: 'Multi-card selection and movement' },
-      { title: 'Collapsible swimlanes with independent row and column virtualization' },
+      {
+        title:
+          'Collapsible swimlanes with independent row and column virtualization',
+      },
       { title: 'WIP limits with warning and blocking modes' },
       { title: 'Cancelable movement rules and destination validation' },
       { title: 'Inline card editing with undo and redo history' },
       { title: 'Custom cards, columns, context menus, and board styling' },
-      { title: 'Text, assignee, and label filters with serializable board state' },
+      {
+        title:
+          'Text, assignee, and label filters with serializable board state',
+      },
     ],
   },
   {
@@ -467,16 +485,23 @@ const featuresProBase = [
       'Production-ready Gantt chart and scheduling view for project planning, dependency management, resource allocation, and timeline analysis.',
     subFeatures: [
       {
-        title: 'Project, task, dependency, calendar, resource, assignment, and baseline data model',
+        title:
+          'Project, task, dependency, calendar, resource, assignment, and baseline data model',
       },
       { title: 'Summary tasks, regular tasks, and milestones' },
       { title: 'Tree hierarchy with WBS task structure' },
       { title: 'Automatic scheduling engine' },
       { title: 'Calendar-aware duration with working days and holidays' },
-      { title: 'Manual, inactive, constrained, and deadline-aware task scheduling' },
+      {
+        title:
+          'Manual, inactive, constrained, and deadline-aware task scheduling',
+      },
       { title: 'Dependency graph validation and cycle detection' },
       { title: 'FS, SS, FF, and SF dependencies with lead/lag' },
-      { title: 'Dependency arrows with hover, selection, keyboard delete, and drag-to-connect' },
+      {
+        title:
+          'Dependency arrows with hover, selection, keyboard delete, and drag-to-connect',
+      },
       { title: 'Predecessor and successor field editing' },
       { title: 'Critical path and slack calculation' },
       { title: 'Baseline overlays and baseline selection' },
@@ -485,12 +510,23 @@ const featuresProBase = [
       { title: 'Interactive task create, move, and resize controls' },
       { title: 'Progress drag/edit controls' },
       { title: 'Task indent and outdent actions' },
-      { title: 'Cancelable before-change events for tasks, dependencies, and assignments' },
+      {
+        title:
+          'Cancelable before-change events for tasks, dependencies, and assignments',
+      },
       { title: 'Built-in timeline zoom levels from day/week to multi-year' },
-      { title: 'Wheel zoom, zoom anchors, locale formatting, and custom header formatting' },
+      {
+        title:
+          'Wheel zoom, zoom anchors, locale formatting, and custom header formatting',
+      },
       { title: 'Resizable task table and timeline panels' },
-      { title: 'Today line, project line, milestone lines, and highlighted time ranges' },
-      { title: 'Non-working time shading, task labels, and custom task markers' },
+      {
+        title:
+          'Today line, project line, milestone lines, and highlighted time ranges',
+      },
+      {
+        title: 'Non-working time shading, task labels, and custom task markers',
+      },
     ],
   },
   {
@@ -505,16 +541,26 @@ const featuresProBase = [
     subFeatures: [
       { title: 'Day, week, month, and resource timeline views' },
       { title: 'Event side-channel props for controlled scheduler data' },
-      { title: 'Resource, assignment, availability, template, and coverage datasets' },
-      { title: 'Create, move, resize, edit, delete, select, copy, paste, and duplicate workflows' },
+      {
+        title:
+          'Resource, assignment, availability, template, and coverage datasets',
+      },
+      {
+        title:
+          'Create, move, resize, edit, delete, select, copy, paste, and duplicate workflows',
+      },
       { title: 'Cancelable mutation lifecycle and host-owned persistence' },
-      { title: 'Calendars, working hours, blocked time, holidays, breaks, and availability rules' },
+      {
+        title:
+          'Calendars, working hours, blocked time, holidays, breaks, and availability rules',
+      },
       {
         title:
           'Overlap, outside-availability, locked-change, duration, resource, and capacity conflicts',
       },
       {
-        title: 'Resource grouping, unassigned work, coverage requirements, and utilization metrics',
+        title:
+          'Resource grouping, unassigned work, coverage requirements, and utilization metrics',
       },
       {
         title:
@@ -542,9 +588,9 @@ const featuresProBase = [
     description:
       'Real-time multi-user editing that lets multiple people work on the same grid simultaneously. See live cursors and cell highlights for every connected user, track who is editing what, and commit changes through a shared conflict-resolution layer — so every participant always sees a consistent, up-to-date view of the data.',
   },
-]
+];
 
-export const featuresPro = featuresProBase
+export const featuresPro = featuresProBase;
 export const proWhy = [
   {
     avatar: '/flash-circle.svg',
@@ -561,4 +607,4 @@ export const proWhy = [
     name: 'Gain Insights and Support',
     desc: 'Benefit from access to exclusive expert support that helps you troubleshoot complex issues quickly.',
   },
-]
+];

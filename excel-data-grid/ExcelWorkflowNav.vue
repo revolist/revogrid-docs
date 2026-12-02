@@ -17,7 +17,7 @@
 </template>
 
 <script setup lang="ts">
-import type { ExcelLandingContent } from './excelLandingContent'
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['workflowNav'] }>()
+defineProps<{ content: ExcelLandingContent['workflowNav'] }>();
 </script>

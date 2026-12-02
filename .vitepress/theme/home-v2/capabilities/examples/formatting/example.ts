@@ -1,9 +1,12 @@
-import type { ColumnRegular } from '@revolist/revogrid'
-import { DataGridFormattingPlugin, progressLineRenderer } from '@revolist/revogrid-pro'
-import { ownerColumn } from '../../shared/columns'
-import { defineCapabilityExample } from '../../shared/defineExample'
-import { formattingRows } from './data'
-import { projectFormattingConfig } from './formatting'
+import type { ColumnRegular } from '@revolist/revogrid';
+import {
+  DataGridFormattingPlugin,
+  progressLineRenderer,
+} from '@revolist/revogrid-pro';
+import { ownerColumn } from '../../shared/columns';
+import { defineCapabilityExample } from '../../shared/defineExample';
+import { formattingRows } from './data';
+import { projectFormattingConfig } from './formatting';
 
 export const formattingColumns: ColumnRegular[] = [
   { name: 'Project', prop: 'project', size: 176, sortable: true, order: 'asc' },
@@ -18,8 +21,14 @@ export const formattingColumns: ColumnRegular[] = [
     maxValue: 100,
     cellTemplate: progressLineRenderer,
   },
-  { name: 'Budget', prop: 'budget', size: 104, sortable: true, columnType: 'budgetCurrency' },
-]
+  {
+    name: 'Budget',
+    prop: 'budget',
+    size: 104,
+    sortable: true,
+    columnType: 'budgetCurrency',
+  },
+];
 
 export const formattingExample = defineCapabilityExample({
   id: 'formatting',
@@ -43,5 +52,5 @@ export const formattingExample = defineCapabilityExample({
   contextMenu: {},
   rowSize: 40,
   height: 272,
-  theme: isDark => (isDark ? 'darkMaterial' : 'material'),
-})
+  theme: (isDark) => (isDark ? 'darkMaterial' : 'material'),
+});

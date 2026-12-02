@@ -1,14 +1,14 @@
 <script setup lang="ts">
 defineProps<{
-  theme: string
-  eyebrow: string
-  title: string
-  introduction: string
-  problemTitle: string
-  problem: string
-  benefits: Array<{ title: string; description: string }>
-  details: Array<{ label: string; value: string }>
-}>()
+  theme: string;
+  eyebrow: string;
+  title: string;
+  introduction: string;
+  problemTitle: string;
+  problem: string;
+  benefits: Array<{ title: string; description: string }>;
+  details: Array<{ label: string; value: string }>;
+}>();
 </script>
 
 <template>
@@ -33,7 +33,10 @@ defineProps<{
         <p>{{ problem }}</p>
       </section>
 
-      <aside class="kanban-story__details" aria-label="What this board keeps visible">
+      <aside
+        class="kanban-story__details"
+        aria-label="What this board keeps visible"
+      >
         <div v-for="item in details" :key="item.label">
           <span>{{ item.label }}</span>
           <strong>{{ item.value }}</strong>
@@ -53,7 +56,9 @@ defineProps<{
 
       <footer class="kanban-story__footer">
         <div>
-          <div class="kanban-story__section-kicker">Try it with your workflow</div>
+          <div class="kanban-story__section-kicker">
+            Try it with your workflow
+          </div>
           <h2>Bring one real process and test the decisions that matter.</h2>
         </div>
         <div class="kanban-story__actions">

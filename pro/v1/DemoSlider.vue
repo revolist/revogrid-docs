@@ -30,11 +30,11 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 
-const currentIndex = ref(0)
-const videoRef = ref<HTMLVideoElement | null>(null)
-let timer: number | undefined
+const currentIndex = ref(0);
+const videoRef = ref<HTMLVideoElement | null>(null);
+let timer: number | undefined;
 
 const videos = [
   {
@@ -47,43 +47,43 @@ const videos = [
     src: '/video/demo-color.mp4',
     poster: '/img/demo-color-preview.jpg',
   },
-]
+];
 
-const currentVideo = computed(() => videos[currentIndex.value])
+const currentVideo = computed(() => videos[currentIndex.value]);
 
 const playCurrentVideo = async () => {
-  if (!videoRef.value) return
+  if (!videoRef.value) return;
 
-  videoRef.value.load()
-  videoRef.value.currentTime = 0
+  videoRef.value.load();
+  videoRef.value.currentTime = 0;
 
   try {
-    await videoRef.value.play()
+    await videoRef.value.play();
   } catch {
     // Browser autoplay policy can still block playback in some contexts.
   }
-}
+};
 
 const goToSlide = async (index: number) => {
-  if (index === currentIndex.value) return
+  if (index === currentIndex.value) return;
 
-  videoRef.value?.pause()
-  currentIndex.value = index
-  await playCurrentVideo()
-}
+  videoRef.value?.pause();
+  currentIndex.value = index;
+  await playCurrentVideo();
+};
 
 const startTimer = () => {
-  window.clearInterval(timer)
+  window.clearInterval(timer);
   timer = window.setInterval(() => {
-    void goToSlide((currentIndex.value + 1) % videos.length)
-  }, 15000)
-}
+    void goToSlide((currentIndex.value + 1) % videos.length);
+  }, 15000);
+};
 
-onMounted(startTimer)
+onMounted(startTimer);
 
 onUnmounted(() => {
-  window.clearInterval(timer)
-})
+  window.clearInterval(timer);
+});
 </script>
 
 <style scoped>

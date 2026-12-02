@@ -1,5 +1,5 @@
-import type { ChartOptions } from '@revolist/charts'
-import type { StoryChartOptions } from './use-cases/types'
+import type { ChartOptions } from '@revolist/charts';
+import type { StoryChartOptions } from './use-cases/types';
 
 // ChartRef.update ignores undefined patch values. Recreate when an authored
 // setting disappears so the new example gets clean defaults.
@@ -11,13 +11,18 @@ const capturedSettings = [
   'viewport',
   'interaction',
   'rangeSelection',
-] as const
+] as const;
 
-export function needsLiveChartRemount(previous?: StoryChartOptions, next?: StoryChartOptions) {
+export function needsLiveChartRemount(
+  previous?: StoryChartOptions,
+  next?: StoryChartOptions,
+) {
   return (
     previous?.rendererOptions !== next?.rendererOptions ||
-    capturedSettings.some(key => previous?.[key] !== undefined && next?.[key] === undefined)
-  )
+    capturedSettings.some(
+      (key) => previous?.[key] !== undefined && next?.[key] === undefined,
+    )
+  );
 }
 
 /** Shared serialization/defaults for native chart creation and value updates. */
@@ -28,7 +33,7 @@ export function liveChartOptions(
   dark: boolean,
   labels: boolean,
 ) {
-  const { rendererOptions: _rendererOptions, ...settings } = example ?? {}
+  const { rendererOptions: _rendererOptions, ...settings } = example ?? {};
   return {
     ...structuredClone(settings),
     dataset: structuredClone(example?.dataset ?? preview.dataset),
@@ -39,5 +44,5 @@ export function liveChartOptions(
       dataLabels: labels,
     },
     theme: dark ? ('dark' as const) : ('light' as const),
-  }
+  };
 }

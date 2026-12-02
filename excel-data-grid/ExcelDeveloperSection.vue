@@ -1,5 +1,9 @@
 <template>
-  <section id="developers" class="excel-story-section" aria-labelledby="developers-title">
+  <section
+    id="developers"
+    class="excel-story-section"
+    aria-labelledby="developers-title"
+  >
     <div class="excel-container">
       <div class="excel-story-heading">
         <div>
@@ -44,7 +48,10 @@
             </button>
           </div>
           <div class="excel-extension-list">
-            <article v-for="extension in content.extensions" :key="extension.title">
+            <article
+              v-for="extension in content.extensions"
+              :key="extension.title"
+            >
               <FontAwesomeSvgIcon :name="extension.icon" />
               <div>
                 <strong>{{ extension.title }}</strong>
@@ -59,17 +66,17 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import ExcelHighlightedCode from './ExcelHighlightedCode.vue'
-import { FRAMEWORK_SAMPLES } from './excelLandingState.mjs'
-import type { ExcelLandingContent } from './excelLandingContent'
+import { computed, ref } from 'vue';
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import ExcelHighlightedCode from './ExcelHighlightedCode.vue';
+import { FRAMEWORK_SAMPLES } from './excelLandingState.mjs';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['developer'] }>()
+defineProps<{ content: ExcelLandingContent['developer'] }>();
 
-const frameworks = Object.keys(FRAMEWORK_SAMPLES)
-const activeFramework = ref('React')
-const frameworkCode = computed(() => FRAMEWORK_SAMPLES[activeFramework.value])
+const frameworks = Object.keys(FRAMEWORK_SAMPLES);
+const activeFramework = ref('React');
+const frameworkCode = computed(() => FRAMEWORK_SAMPLES[activeFramework.value]);
 const frameworkLanguage = computed(
   () =>
     ({
@@ -79,7 +86,7 @@ const frameworkLanguage = computed(
       JavaScript: 'js',
       TypeScript: 'ts',
     })[activeFramework.value],
-)
+);
 const frameworkPackage = computed(
   () =>
     ({
@@ -89,7 +96,7 @@ const frameworkPackage = computed(
       JavaScript: '@revolist/revogrid',
       TypeScript: '@revolist/revogrid',
     })[activeFramework.value],
-)
+);
 const frameworkGuide = computed(
   () =>
     ({
@@ -99,5 +106,5 @@ const frameworkGuide = computed(
       JavaScript: '/guide/',
       TypeScript: '/guide/ts/',
     })[activeFramework.value],
-)
+);
 </script>

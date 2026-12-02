@@ -6,8 +6,9 @@
           <p class="eyebrow">Public Pro trial</p>
           <h1>Evaluate Pro now</h1>
           <p class="lead">
-            Install trial packages from the public registry or clone the public starter. You can
-            start evaluating in your application immediately—no form or approval step required.
+            Install trial packages from the public registry or clone the public
+            starter. You can start evaluating in your application immediately—no
+            form or approval step required.
           </p>
 
           <div class="trial-actions" aria-label="Start evaluating RevoGrid Pro">
@@ -37,16 +38,26 @@
           <p class="eyebrow">Minimum setup</p>
           <h2 id="quick-start-title">Install {{ selectedTrial.name }}</h2>
           <p>
-            {{ selectedTrial.description }} First point the <code>@revolist</code> npm scope to the
-            public trial registry. No login or token is needed.
+            {{ selectedTrial.description }} First point the
+            <code>@revolist</code> npm scope to the public trial registry. No
+            login or token is needed.
           </p>
           <div class="command-block">
             <span>Registry setup command</span>
             <div class="command-block-heading">
-              <span v-if="copiedPlacement === 'registry'" class="copy-confirmation" role="status" aria-live="polite">
+              <span
+                v-if="copiedPlacement === 'registry'"
+                class="copy-confirmation"
+                role="status"
+                aria-live="polite"
+              >
                 <FontAwesomeSvgIcon name="check" />Copied
               </span>
-              <UiButton type="button" size="compact" :on-click="() => copyCommand(registryCommand, 'registry')">
+              <UiButton
+                type="button"
+                size="compact"
+                :on-click="() => copyCommand(registryCommand, 'registry')"
+              >
                 Copy
               </UiButton>
             </div>
@@ -55,36 +66,55 @@
           <div class="command-block">
             <span>{{ selectedTrial.name }} packages</span>
             <div class="command-block-heading">
-              <span v-if="copiedPlacement === 'packages'" class="copy-confirmation" role="status" aria-live="polite">
+              <span
+                v-if="copiedPlacement === 'packages'"
+                class="copy-confirmation"
+                role="status"
+                aria-live="polite"
+              >
                 <FontAwesomeSvgIcon name="check" />Copied
               </span>
-              <UiButton type="button" size="compact" :on-click="() => copyCommand(packageInstallCommand, 'packages')">
+              <UiButton
+                type="button"
+                size="compact"
+                :on-click="() => copyCommand(packageInstallCommand, 'packages')"
+              >
                 Copy
               </UiButton>
             </div>
             <pre tabindex="0"><code>{{ packageInstallCommand }}</code></pre>
           </div>
-          <p v-if="copyStatus" class="copy-status" role="alert">{{ copyStatus }}</p>
+          <p v-if="copyStatus" class="copy-status" role="alert">
+            {{ copyStatus }}
+          </p>
           <p v-if="selectedTrial.id !== 'pro'" class="quick-start-note">
             Standalone product trials build on the Pro trial, so keep
-            <code>@revolist/revogrid</code> and <code>@revolist/rv-pro-trial</code> installed with
+            <code>@revolist/revogrid</code> and
+            <code>@revolist/rv-pro-trial</code> installed with
             <code>{{ selectedTrial.packageName }}</code
             >.
           </p>
           <p class="quick-start-note">
             Trial packages use trial-specific package and CSS names. Follow
-            <a href="https://pro.rv-grid.com/guides/installation-npm/">the installation guide</a>
+            <a href="https://pro.rv-grid.com/guides/installation-npm/"
+              >the installation guide</a
+            >
             when moving from evaluation to paid packages.
           </p>
 
-          <nav class="package-options" aria-label="Choose trial installation instructions">
+          <nav
+            class="package-options"
+            aria-label="Choose trial installation instructions"
+          >
             <span>Installation for</span>
             <div>
               <a
                 v-for="option in trialOptions"
                 :key="option.id"
                 :href="trialOptionHref(option.id)"
-                :aria-current="option.id === selectedTrial.id ? 'page' : undefined"
+                :aria-current="
+                  option.id === selectedTrial.id ? 'page' : undefined
+                "
                 @click="selectedTrial = option"
               >
                 {{ option.shortName }}
@@ -103,7 +133,8 @@
           <p class="eyebrow">Choose your starting point</p>
           <h2 id="trial-steps-title">Start evaluating in minutes</h2>
           <p>
-            Use the package path or the ready-to-run starter, then test against your own workflow.
+            Use the package path or the ready-to-run starter, then test against
+            your own workflow.
           </p>
         </div>
 
@@ -128,12 +159,12 @@
           <p class="eyebrow">Optional support</p>
           <h2 id="trial-support-title">Talk through your evaluation</h2>
           <p>
-            Want evaluation help, architecture guidance, or commercial information? Contact our
-            team.
+            Want evaluation help, architecture guidance, or commercial
+            information? Contact our team.
           </p>
           <p>
-            This form is optional. Installation instructions and the public starter are available
-            above without submitting any details.
+            This form is optional. Installation instructions and the public
+            starter are available above without submitting any details.
           </p>
         </div>
 
@@ -163,34 +194,37 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
-import { Button as UiButton } from '@revolist/ui/vue'
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { Button as UiButton } from '@revolist/ui/vue';
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import {
   getAnalyticsExperimentVariant,
   trackSiteAnalytics,
-} from '../.vitepress/theme/siteAnalytics'
-import TrustedLogoStrip from '../.vitepress/theme/TrustedLogoStrip.vue'
-import { getPlan } from '../commercial/productCatalog'
-import CommercialFaq from './CommercialFaq.vue'
-import ProDocButton from './ProDocButton.vue'
-import TrialRequestForm from './TrialRequestForm.vue'
+} from '../.vitepress/theme/siteAnalytics';
+import TrustedLogoStrip from '../.vitepress/theme/TrustedLogoStrip.vue';
+import { getPlan } from '../commercial/productCatalog';
+import CommercialFaq from './CommercialFaq.vue';
+import ProDocButton from './ProDocButton.vue';
+import TrialRequestForm from './TrialRequestForm.vue';
 
-const litePlan = getPlan('pro-lite')
-const advancedPlan = getPlan('pro-advanced')
+const litePlan = getPlan('pro-lite');
+const advancedPlan = getPlan('pro-advanced');
 
-type TrialProductId = 'pro' | 'pivot' | 'kanban' | 'gantt' | 'scheduler'
+type TrialProductId = 'pro' | 'pivot' | 'kanban' | 'gantt' | 'scheduler';
 
 interface TrialOption {
-  id: TrialProductId
-  name: string
-  shortName: string
-  description: string
-  packageName: string
-  commands: string[]
+  id: TrialProductId;
+  name: string;
+  shortName: string;
+  description: string;
+  packageName: string;
+  commands: string[];
 }
 
-const baseInstallCommands = ['pnpm i @revolist/revogrid', 'pnpm i @revolist/rv-pro-trial']
+const baseInstallCommands = [
+  'pnpm i @revolist/revogrid',
+  'pnpm i @revolist/rv-pro-trial',
+];
 
 const trialOptions: TrialOption[] = [
   {
@@ -237,39 +271,49 @@ const trialOptions: TrialOption[] = [
     packageName: '@revolist/scheduler-trial',
     commands: [...baseInstallCommands, 'pnpm i @revolist/scheduler-trial'],
   },
-]
+];
 
-const selectedTrial = ref<TrialOption>(trialOptions[0])
-const demoId = ref<string>()
-const experimentVariant = ref<string>()
-const copyStatus = ref('')
-const copiedPlacement = ref<'registry' | 'packages'>()
-let copyConfirmationTimer: ReturnType<typeof setTimeout> | undefined
-onBeforeUnmount(() => clearTimeout(copyConfirmationTimer))
-const registryCommand = 'npm config set "@revolist:registry=https://trial.rv-grid.com"'
-const packageInstallCommand = computed(() => selectedTrial.value.commands.join('\n'))
+const selectedTrial = ref<TrialOption>(trialOptions[0]);
+const demoId = ref<string>();
+const experimentVariant = ref<string>();
+const copyStatus = ref('');
+const copiedPlacement = ref<'registry' | 'packages'>();
+let copyConfirmationTimer: ReturnType<typeof setTimeout> | undefined;
+onBeforeUnmount(() => clearTimeout(copyConfirmationTimer));
+const registryCommand =
+  'npm config set "@revolist:registry=https://trial.rv-grid.com"';
+const packageInstallCommand = computed(() =>
+  selectedTrial.value.commands.join('\n'),
+);
 
 function findTrialOption(product: string | null): TrialOption {
-  const normalizedProduct = product === 'event-scheduler' ? 'scheduler' : product
-  return trialOptions.find(option => option.id === normalizedProduct) ?? trialOptions[0]
+  const normalizedProduct =
+    product === 'event-scheduler' ? 'scheduler' : product;
+  return (
+    trialOptions.find((option) => option.id === normalizedProduct) ??
+    trialOptions[0]
+  );
 }
 
 function trialOptionHref(product: TrialProductId): string {
-  const query = new URLSearchParams({ product })
-  if (demoId.value) query.set('demo_id', demoId.value)
-  if (experimentVariant.value) query.set('experiment_variant', experimentVariant.value)
-  return `/trial?${query.toString()}`
+  const query = new URLSearchParams({ product });
+  if (demoId.value) query.set('demo_id', demoId.value);
+  if (experimentVariant.value)
+    query.set('experiment_variant', experimentVariant.value);
+  return `/trial?${query.toString()}`;
 }
 
 onMounted(() => {
-  const query = new URLSearchParams(window.location.search)
-  const product = query.get('product')
-  selectedTrial.value = findTrialOption(product)
-  const incomingDemoId = query.get('demo_id')?.trim()
+  const query = new URLSearchParams(window.location.search);
+  const product = query.get('product');
+  selectedTrial.value = findTrialOption(product);
+  const incomingDemoId = query.get('demo_id')?.trim();
   demoId.value =
-    incomingDemoId && /^[a-z0-9-]{1,80}$/i.test(incomingDemoId) ? incomingDemoId : undefined
-  experimentVariant.value = getAnalyticsExperimentVariant(window.location)
-})
+    incomingDemoId && /^[a-z0-9-]{1,80}$/i.test(incomingDemoId)
+      ? incomingDemoId
+      : undefined;
+  experimentVariant.value = getAnalyticsExperimentVariant(window.location);
+});
 
 function trackTrialClick(
   event: 'trial_starter_click',
@@ -280,24 +324,31 @@ function trackTrialClick(
     {
       placement,
       ...(demoId.value ? { demo_id: demoId.value } : {}),
-      ...(experimentVariant.value ? { experiment_variant: experimentVariant.value } : {}),
+      ...(experimentVariant.value
+        ? { experiment_variant: experimentVariant.value }
+        : {}),
     },
     `${event}:${placement}:${demoId.value ?? 'direct'}`,
-  )
+  );
 }
 
-async function copyCommand(command: string, placement: 'registry' | 'packages') {
-  clearTimeout(copyConfirmationTimer)
-  copiedPlacement.value = undefined
-  copyStatus.value = ''
+async function copyCommand(
+  command: string,
+  placement: 'registry' | 'packages',
+) {
+  clearTimeout(copyConfirmationTimer);
+  copiedPlacement.value = undefined;
+  copyStatus.value = '';
   try {
-    await navigator.clipboard.writeText(command)
-    copiedPlacement.value = placement
-    copyConfirmationTimer = setTimeout(() => { copiedPlacement.value = undefined }, 2000)
-    trackSiteAnalytics('trial_command_copy', { placement })
+    await navigator.clipboard.writeText(command);
+    copiedPlacement.value = placement;
+    copyConfirmationTimer = setTimeout(() => {
+      copiedPlacement.value = undefined;
+    }, 2000);
+    trackSiteAnalytics('trial_command_copy', { placement });
   } catch {
     copyStatus.value =
-      'Copy is unavailable in this browser. Select the command and copy it manually.'
+      'Copy is unavailable in this browser. Select the command and copy it manually.';
   }
 }
 
@@ -306,7 +357,7 @@ const accessDetails = [
   'No license key is required to start the trial.',
   'No approval email is required.',
   'The public starter can be cloned and run immediately.',
-]
+];
 
 const steps = [
   {
@@ -329,7 +380,7 @@ const steps = [
     title: `Evaluate for ${litePlan.trial.durationDays} days`,
     description: `Test the published trial packages you need with your own data and compare the fit with ${litePlan.name} and ${advancedPlan.name}. Trial builds are evaluation-only and cannot be redistributed or used in production.`,
   },
-]
+];
 </script>
 
 <style lang="scss" scoped>
@@ -715,7 +766,6 @@ const steps = [
     grid-template-columns: minmax(0, 0.8fr) minmax(430px, 1.2fr);
     gap: 2.5rem;
   }
-
 }
 
 @media (max-width: 820px) {
@@ -734,7 +784,6 @@ const steps = [
   .support-copy {
     position: static;
   }
-
 
   .benefit-list {
     margin-top: 2.5rem;

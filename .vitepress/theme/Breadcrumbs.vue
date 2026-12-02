@@ -12,29 +12,29 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vitepress'
+import { computed } from 'vue';
+import { useRoute } from 'vitepress';
 
 interface Crumb {
-  label: string
-  path: string
+  label: string;
+  path: string;
 }
 
 // Get the current route
-const route = useRoute()
+const route = useRoute();
 
 // Dynamically generate breadcrumbs based on the current route
 const crumbs = computed<Crumb[]>(() => {
-  const pathParts = route.path.split('/').filter(Boolean)
+  const pathParts = route.path.split('/').filter(Boolean);
   return pathParts.map((part, index) => {
-    const path = '/' + pathParts.slice(0, index + 1).join('/')
+    const path = '/' + pathParts.slice(0, index + 1).join('/');
     const label = part
       .replace(/-/g, ' ')
-      .replace(/^\w/, c => c.toUpperCase())
-      .replace('.html', '')
-    return { label, path }
-  })
-})
+      .replace(/^\w/, (c) => c.toUpperCase())
+      .replace('.html', '');
+    return { label, path };
+  });
+});
 </script>
 
 <style scoped>

@@ -7,10 +7,16 @@
           {{ hero.eyebrow }}
         </div>
         <h1 class="hero-title fade-up-2">
-          <span v-if="hero.titleHighlightParts.length" class="hero-title-highlight">
-            <span v-for="part in hero.titleHighlightParts" :key="part" class="hero-title-part">{{
-              part
-            }}</span>
+          <span
+            v-if="hero.titleHighlightParts.length"
+            class="hero-title-highlight"
+          >
+            <span
+              v-for="part in hero.titleHighlightParts"
+              :key="part"
+              class="hero-title-part"
+              >{{ part }}</span
+            >
           </span>
           {{ hero.titleSuffix }}
         </h1>
@@ -39,11 +45,11 @@
 </template>
 
 <script lang="ts" setup>
-import ProDocButton from '../../pro/ProDocButton.vue'
-import type { PivotLandingPage } from './types'
+import ProDocButton from '../../pro/ProDocButton.vue';
+import type { PivotLandingPage } from './types';
 
 defineProps<{
-  hero: PivotLandingPage['hero']
-  resolveLink: (href: string) => string
-}>()
+  hero: PivotLandingPage['hero'];
+  resolveLink: (href: string) => string;
+}>();
 </script>

@@ -8,14 +8,14 @@
   </div>
 </template>
 <script lang="ts" setup>
-import markdownit from 'markdown-it'
-import { useData } from 'vitepress'
-import { computed } from 'vue'
-const md = markdownit()
-const { frontmatter } = useData()
+import markdownit from 'markdown-it';
+import { useData } from 'vitepress';
+import { computed } from 'vue';
+const md = markdownit();
+const { frontmatter } = useData();
 const value = computed(() => {
-  return frontmatter.value.hero.license ?? {}
-})
+  return frontmatter.value.hero.license ?? {};
+});
 </script>
 <style lang="scss" scoped>
 .mit-section {

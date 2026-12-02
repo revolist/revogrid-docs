@@ -5,15 +5,16 @@
         <div class="section-label centered">Interactive Demo</div>
         <h2>Pivot. Group. Aggregate. <span>Instantly.</span></h2>
         <p>
-          Switch aggregation mode - all cells recalculate in real time, client-side. Hover rows to
-          inspect.
+          Switch aggregation mode - all cells recalculate in real time,
+          client-side. Hover rows to inspect.
         </p>
       </div>
 
       <div class="demo-frame">
         <div class="demo-bar">
           <div class="window-dots">
-            <span class="red"></span><span class="yellow"></span><span class="green"></span>
+            <span class="red"></span><span class="yellow"></span
+            ><span class="green"></span>
           </div>
           <span class="zone-label">Rows</span>
           <span class="field-tag blue">Region</span>
@@ -61,28 +62,33 @@
           <span class="powered">Powered by RevoGrid</span>
         </div>
       </div>
-      <div class="demo-caption">Real-time client-side pivoting · RevoGrid Pro pivot plugin</div>
+      <div class="demo-caption">
+        Real-time client-side pivoting · RevoGrid Pro pivot plugin
+      </div>
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue'
-import NumberColumnType from '@revolist/revogrid-column-numeral'
-import RevoGrid, { type GridPlugin } from '@revolist/vue3-datagrid'
-import { AGG_MODES, RAW, REGIONS, type AggMode } from './pivotLandingData'
-import { PivotPlugin, type PivotConfig } from '../../.vitepress/revogrid-pivot-shim'
-import { commonAggregators } from '../../.vitepress/revogrid-pro-shim'
-import '@revolist/revogrid-pro/styles.css'
-import '@revolist/pivot/styles.css'
+import { computed, ref } from 'vue';
+import NumberColumnType from '@revolist/revogrid-column-numeral';
+import RevoGrid, { type GridPlugin } from '@revolist/vue3-datagrid';
+import { AGG_MODES, RAW, REGIONS, type AggMode } from './pivotLandingData';
+import {
+  PivotPlugin,
+  type PivotConfig,
+} from '../../.vitepress/revogrid-pivot-shim';
+import { commonAggregators } from '../../.vitepress/revogrid-pro-shim';
+import '@revolist/revogrid-pro/styles.css';
+import '@revolist/pivot/styles.css';
 
-const agg = ref<AggMode>('sum')
-const plugins: GridPlugin[] = [PivotPlugin]
+const agg = ref<AggMode>('sum');
+const plugins: GridPlugin[] = [PivotPlugin];
 
 const columnTypes = {
   currency: new NumberColumnType('$0,0.0a'),
   integer: new NumberColumnType('0,0'),
-}
+};
 
 const pivotConfig = computed(
   () =>
@@ -107,7 +113,7 @@ const pivotConfig = computed(
       columns: ['quarter'],
       values: [{ prop: 'rev', aggregator: agg.value }],
       collapsed: true,
-      expanded: Object.fromEntries(REGIONS.map(region => [region, true])),
+      expanded: Object.fromEntries(REGIONS.map((region) => [region, true])),
       groupAggregations: true,
       groupLabelColumn: 'firstVisible',
       mergeValueHeaders: true,
@@ -117,5 +123,5 @@ const pivotConfig = computed(
         grandTotalLabel: 'Grand Total',
       },
     }) satisfies PivotConfig,
-)
+);
 </script>

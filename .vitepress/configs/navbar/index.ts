@@ -1,1 +1,1 @@
-export * from './en.ts'
+export * from './en.ts';

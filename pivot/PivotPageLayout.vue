@@ -43,18 +43,18 @@
 </template>
 
 <script lang="ts" setup>
-import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue'
-import PivotDemo from '../pro/PivotDemo.vue'
-import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue'
-import ProCtaBanner from '../pro/ProCtaBanner.vue'
-import CommercialFaq from '../pro/CommercialFaq.vue'
-import PivotUseCases from '../pro/PivotUseCases.vue'
-import GanttIntegrations from '../gantt/GanttIntegrations.vue'
-import PivotFeaturesSection from './page-layout/PivotFeaturesSection.vue'
-import PivotHeroSection from './page-layout/PivotHeroSection.vue'
-import { usePivotPage } from './page-layout/usePivotPage'
+import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue';
+import PivotDemo from '../pro/PivotDemo.vue';
+import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue';
+import ProCtaBanner from '../pro/ProCtaBanner.vue';
+import CommercialFaq from '../pro/CommercialFaq.vue';
+import PivotUseCases from '../pro/PivotUseCases.vue';
+import GanttIntegrations from '../gantt/GanttIntegrations.vue';
+import PivotFeaturesSection from './page-layout/PivotFeaturesSection.vue';
+import PivotHeroSection from './page-layout/PivotHeroSection.vue';
+import { usePivotPage } from './page-layout/usePivotPage';
 
-const { page, pageStyle, resolvePivotLink } = usePivotPage()
+const { page, pageStyle, resolvePivotLink } = usePivotPage();
 </script>
 
 <style lang="scss" src="./page-layout/pivot-page-layout.scss"></style>

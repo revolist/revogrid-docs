@@ -25,7 +25,9 @@
             @tree-state-changed="onTreeStateChanged"
           />
           <div class="excel-table-status">
-            <span>{{ visibleTreeCount }} visible of {{ treeNodes.length }} nodes</span
+            <span
+              >{{ visibleTreeCount }} visible of
+              {{ treeNodes.length }} nodes</span
             ><span>TreeDataPlugin reads parent references from your model</span>
           </div>
         </div>
@@ -45,26 +47,26 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref } from 'vue'
-import { TreeDataPlugin, type TreeConfig } from '@revolist/revogrid-pro'
-import ExcelHighlightedCode from './ExcelHighlightedCode.vue'
-import ExcelRevoGrid from './ExcelRevoGrid.vue'
+import { nextTick, ref } from 'vue';
+import { TreeDataPlugin, type TreeConfig } from '@revolist/revogrid-pro';
+import ExcelHighlightedCode from './ExcelHighlightedCode.vue';
+import ExcelRevoGrid from './ExcelRevoGrid.vue';
 import {
   createHierarchyFormattingState,
   excelMonoFormat,
   excelMonoRightFormat,
   excelProgressFormat,
-} from './excelFormattingPlugins'
-import type { ExcelLandingContent } from './excelLandingContent'
+} from './excelFormattingPlugins';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['tree'] }>()
+defineProps<{ content: ExcelLandingContent['tree'] }>();
 
 const treeShapeCode = `{
   id: 'ws-2',
   parent: 'atlas',
   name: 'Data migration',
   effort: 420
-}`
+}`;
 
 const treeNodes = [
   {
@@ -256,37 +258,46 @@ const treeNodes = [
     progress: 18,
     due: '2027-04-15',
   },
-]
-const treePlugins = [TreeDataPlugin]
+];
+const treePlugins = [TreeDataPlugin];
 const treeConfig: TreeConfig = {
   idField: 'id',
   parentIdField: 'parentId',
   rootParentId: null,
   expandedRowIds: new Set(['atlas', 'migration', 'cutover']),
-}
-const visibleTreeCount = ref(11)
-const treeNodeById = new Map(treeNodes.map(node => [node.id, node]))
-const treeFormattingRows = treeNodes.map(node => {
-  let depth = 0
-  let parentId = node.parentId
+};
+const visibleTreeCount = ref(11);
+const treeNodeById = new Map(treeNodes.map((node) => [node.id, node]));
+const treeFormattingRows = treeNodes.map((node) => {
+  let depth = 0;
+  let parentId = node.parentId;
   while (parentId) {
-    depth += 1
-    parentId = treeNodeById.get(parentId)?.parentId ?? null
+    depth += 1;
+    parentId = treeNodeById.get(parentId)?.parentId ?? null;
   }
   return {
     depth,
-    hasChildren: treeNodes.some(candidate => candidate.parentId === node.id),
-  }
-})
-const treeFormatting = createHierarchyFormattingState(treeFormattingRows)
+    hasChildren: treeNodes.some((candidate) => candidate.parentId === node.id),
+  };
+});
+const treeFormatting = createHierarchyFormattingState(treeFormattingRows);
 
-async function onTreeStateChanged(event: CustomEvent<{ expandedRowIds: Set<string> }>) {
-  await nextTick()
-  const grid = event.target as HTMLRevoGridElement | null
-  visibleTreeCount.value = (await grid?.getVisibleSource?.())?.length ?? visibleTreeCount.value
+async function onTreeStateChanged(
+  event: CustomEvent<{ expandedRowIds: Set<string> }>,
+) {
+  await nextTick();
+  const grid = event.target as HTMLRevoGridElement | null;
+  visibleTreeCount.value =
+    (await grid?.getVisibleSource?.())?.length ?? visibleTreeCount.value;
 }
 const treeColumns = [
-  { name: 'Project structure', prop: 'label', size: 390, readonly: true, tree: true },
+  {
+    name: 'Project structure',
+    prop: 'label',
+    size: 390,
+    readonly: true,
+    tree: true,
+  },
   { name: 'Assignee', prop: 'owner', size: 130, readonly: true },
   {
     name: 'Effort',
@@ -302,6 +313,12 @@ const treeColumns = [
     readonly: true,
     dataGridFormat: excelProgressFormat,
   },
-  { name: 'Due', prop: 'due', size: 115, readonly: true, dataGridFormat: excelMonoFormat },
-]
+  {
+    name: 'Due',
+    prop: 'due',
+    size: 115,
+    readonly: true,
+    dataGridFormat: excelMonoFormat,
+  },
+];
 </script>

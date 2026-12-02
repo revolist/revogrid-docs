@@ -1,24 +1,28 @@
 export type TailoredCapabilitySelection = {
-  id: string
-  name: string
-}
+  id: string;
+  name: string;
+};
 
 export type TailoredPackageRequestInput = {
-  email: string
-  message: string
-  selectedCapabilities: TailoredCapabilitySelection[]
-  describeItMyself: boolean
-  pageUrl: string
-}
+  email: string;
+  message: string;
+  selectedCapabilities: TailoredCapabilitySelection[];
+  describeItMyself: boolean;
+  pageUrl: string;
+};
 
-const SOURCE = 'pricing-tailored-package'
+const SOURCE = 'pricing-tailored-package';
 
-export const createTailoredPackageRequestPayload = (input: TailoredPackageRequestInput) => {
-  const selectedCapabilities = input.selectedCapabilities.map(({ id }) => id)
-  const selectedCapabilityNames = input.selectedCapabilities.map(({ name }) => name)
+export const createTailoredPackageRequestPayload = (
+  input: TailoredPackageRequestInput,
+) => {
+  const selectedCapabilities = input.selectedCapabilities.map(({ id }) => id);
+  const selectedCapabilityNames = input.selectedCapabilities.map(
+    ({ name }) => name,
+  );
   const capabilitySummary = selectedCapabilityNames.length
-    ? selectedCapabilityNames.map(name => `- ${name}`).join('\n')
-    : 'None — described in own words'
+    ? selectedCapabilityNames.map((name) => `- ${name}`).join('\n')
+    : 'None — described in own words';
   const message = [
     'Request details:',
     input.message,
@@ -29,7 +33,7 @@ export const createTailoredPackageRequestPayload = (input: TailoredPackageReques
     `Describe it myself: ${input.describeItMyself ? 'Yes' : 'No'}`,
     `Source: ${SOURCE}`,
     `Page URL: ${input.pageUrl}`,
-  ].join('\n')
+  ].join('\n');
 
   return {
     // The existing Cloudflare email template renders these four field names.
@@ -49,5 +53,5 @@ export const createTailoredPackageRequestPayload = (input: TailoredPackageReques
     applicationInfo: message,
     requestType: 'contact' as const,
     requestLabel: 'Tailored package request',
-  }
-}
+  };
+};

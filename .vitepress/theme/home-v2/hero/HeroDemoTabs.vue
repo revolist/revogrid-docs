@@ -1,7 +1,10 @@
 <template>
   <div
     class="hero-demo-menu"
-    :class="{ 'can-scroll-left': canScrollLeft, 'can-scroll-right': canScrollRight }"
+    :class="{
+      'can-scroll-left': canScrollLeft,
+      'can-scroll-right': canScrollRight,
+    }"
   >
     <div
       ref="scroller"
@@ -15,8 +18,8 @@
         :id="`hero-tab-${tab.id}`"
         :key="tab.id"
         :ref="
-          el => {
-            if (el) buttons[index] = el as HTMLButtonElement
+          (el) => {
+            if (el) buttons[index] = el as HTMLButtonElement;
           }
         "
         v-rv-control
@@ -35,49 +38,55 @@
   </div>
 </template>
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { vRvControl } from '@revolist/ui/vue-control'
-import FontAwesomeSvgIcon from '../FontAwesomeSvgIcon.vue'
-import type { HomeV2Record } from '../homeV2Utils'
-import type { HeroView } from './portfolio'
-const props = defineProps<{ active: HeroView; tabs: HomeV2Record[]; label: string }>()
-const emit = defineEmits<{ 'update:active': [view: HeroView] }>()
-const buttons = ref<HTMLButtonElement[]>([])
-const scroller = ref<HTMLElement>()
-const canScrollLeft = ref(false)
-const canScrollRight = ref(false)
-let resizeObserver: ResizeObserver | undefined
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { vRvControl } from '@revolist/ui/vue-control';
+import FontAwesomeSvgIcon from '../FontAwesomeSvgIcon.vue';
+import type { HomeV2Record } from '../homeV2Utils';
+import type { HeroView } from './portfolio';
+const props = defineProps<{
+  active: HeroView;
+  tabs: HomeV2Record[];
+  label: string;
+}>();
+const emit = defineEmits<{ 'update:active': [view: HeroView] }>();
+const buttons = ref<HTMLButtonElement[]>([]);
+const scroller = ref<HTMLElement>();
+const canScrollLeft = ref(false);
+const canScrollRight = ref(false);
+let resizeObserver: ResizeObserver | undefined;
 
 function updateEdges() {
-  const element = scroller.value
-  if (!element) return
-  canScrollLeft.value = element.scrollLeft > 1
-  canScrollRight.value = element.scrollLeft + element.clientWidth < element.scrollWidth - 1
+  const element = scroller.value;
+  if (!element) return;
+  canScrollLeft.value = element.scrollLeft > 1;
+  canScrollRight.value =
+    element.scrollLeft + element.clientWidth < element.scrollWidth - 1;
 }
 function observeSizes() {
-  resizeObserver?.disconnect()
-  if (scroller.value) resizeObserver?.observe(scroller.value)
-  buttons.value.forEach(button => resizeObserver?.observe(button))
-  updateEdges()
+  resizeObserver?.disconnect();
+  if (scroller.value) resizeObserver?.observe(scroller.value);
+  buttons.value.forEach((button) => resizeObserver?.observe(button));
+  updateEdges();
 }
 onMounted(() => {
-  resizeObserver = new ResizeObserver(updateEdges)
-  observeSizes()
-})
-watch(() => props.tabs, observeSizes, { flush: 'post' })
-onBeforeUnmount(() => resizeObserver?.disconnect())
+  resizeObserver = new ResizeObserver(updateEdges);
+  observeSizes();
+});
+watch(() => props.tabs, observeSizes, { flush: 'post' });
+onBeforeUnmount(() => resizeObserver?.disconnect());
 
 function moveTab(event: KeyboardEvent, index: number) {
-  let next = index
-  if (event.key === 'ArrowRight') next = (index + 1) % props.tabs.length
-  else if (event.key === 'ArrowLeft') next = (index - 1 + props.tabs.length) % props.tabs.length
-  else if (event.key === 'Home') next = 0
-  else if (event.key === 'End') next = props.tabs.length - 1
-  else return
-  event.preventDefault()
-  emit('update:active', props.tabs[next].id)
-  buttons.value[next]?.focus()
-  buttons.value[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+  let next = index;
+  if (event.key === 'ArrowRight') next = (index + 1) % props.tabs.length;
+  else if (event.key === 'ArrowLeft')
+    next = (index - 1 + props.tabs.length) % props.tabs.length;
+  else if (event.key === 'Home') next = 0;
+  else if (event.key === 'End') next = props.tabs.length - 1;
+  else return;
+  event.preventDefault();
+  emit('update:active', props.tabs[next].id);
+  buttons.value[next]?.focus();
+  buttons.value[next]?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
 }
 </script>
 <style scoped>

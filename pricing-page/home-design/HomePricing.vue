@@ -5,7 +5,11 @@
     aria-labelledby="pricing-page-title"
   >
     <div class="rg-container">
-      <PricingSectionHeader :section="section" heading-level="h1" heading-id="pricing-page-title" />
+      <PricingSectionHeader
+        :section="section"
+        heading-level="h1"
+        heading-id="pricing-page-title"
+      />
       <div class="rg-pricing-grid">
         <HomePricingCard
           v-for="card in pricingCards"
@@ -26,27 +30,31 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { getPlan } from '../../commercial/productCatalog'
-import FontAwesomeSvgIcon from '../../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import { resolvePlanPrice, type PriceTimestamp } from '../prices'
-import type { PricingCardData, PricingSectionData, ResolvedPricingCardData } from '../types'
-import HomePricingCard from './HomePricingCard.vue'
-import PricingSectionHeader from './PricingSectionHeader.vue'
+import { computed } from 'vue';
+import { getPlan } from '../../commercial/productCatalog';
+import FontAwesomeSvgIcon from '../../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import { resolvePlanPrice, type PriceTimestamp } from '../prices';
+import type {
+  PricingCardData,
+  PricingSectionData,
+  ResolvedPricingCardData,
+} from '../types';
+import HomePricingCard from './HomePricingCard.vue';
+import PricingSectionHeader from './PricingSectionHeader.vue';
 
 const props = defineProps<{
-  section?: PricingSectionData
-  at?: PriceTimestamp
-}>()
+  section?: PricingSectionData;
+  at?: PriceTimestamp;
+}>();
 
 defineEmits<{
-  (event: 'contact-sales'): void
-}>()
+  (event: 'contact-sales'): void;
+}>();
 
 const resolveCard = (card: PricingCardData): ResolvedPricingCardData => {
   if (card.id === 'light') {
-    const plan = getPlan('pro-lite')
-    const price = resolvePlanPrice('light', props.at)
+    const plan = getPlan('pro-lite');
+    const price = resolvePlanPrice('light', props.at);
     return {
       ...card,
       name: plan.name,
@@ -54,34 +62,38 @@ const resolveCard = (card: PricingCardData): ResolvedPricingCardData => {
       features: [...plan.pricingHighlights],
       badge: undefined,
       price: `$${price.year}`,
-      compareAtPrice: price.compareAtYear ? `$${price.compareAtYear}` : undefined,
+      compareAtPrice: price.compareAtYear
+        ? `$${price.compareAtYear}`
+        : undefined,
       discountLabel: price.promotion?.discountLabel,
       period: '/ year',
       sub: '',
       billingNote: plan.billingSummary,
       link: price.link,
-    }
+    };
   }
 
   if (card.id === 'advanced') {
-    const plan = getPlan('pro-advanced')
-    const price = resolvePlanPrice('advanced', props.at)
+    const plan = getPlan('pro-advanced');
+    const price = resolvePlanPrice('advanced', props.at);
     return {
       ...card,
       name: plan.name,
       action: plan.actionLabel,
       features: [...plan.pricingHighlights],
       price: `$${price.year}`,
-      compareAtPrice: price.compareAtYear ? `$${price.compareAtYear}` : undefined,
+      compareAtPrice: price.compareAtYear
+        ? `$${price.compareAtYear}`
+        : undefined,
       discountLabel: price.promotion?.discountLabel,
       period: '/ year',
       sub: '',
       billingNote: plan.billingSummary,
       link: price.link,
-    }
+    };
   }
 
-  const plan = getPlan('enterprise')
+  const plan = getPlan('enterprise');
   return {
     ...card,
     name: plan.name,
@@ -90,12 +102,12 @@ const resolveCard = (card: PricingCardData): ResolvedPricingCardData => {
     price: 'Custom',
     billingNote: plan.billingSummary,
     link: '#contact-sales',
-  }
-}
+  };
+};
 
 const pricingCards = computed<ResolvedPricingCardData[]>(() =>
   (props.section?.cards ?? []).map(resolveCard),
-)
+);
 </script>
 
 <style lang="scss" scoped>

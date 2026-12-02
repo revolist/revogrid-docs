@@ -3,13 +3,20 @@
     <div class="rg-container">
       <div class="rg-advanced-heading">
         <HomeSectionHeader :section="section" />
-        <a class="rg-advanced-heading-action" :href="linkOf(section?.action?.link)">
+        <a
+          class="rg-advanced-heading-action"
+          :href="linkOf(section?.action?.link)"
+        >
           {{ section?.action?.text }}
           <HomeChevron />
         </a>
       </div>
       <div class="rg-modules-grid">
-        <article v-for="item in section?.items" :key="item.title" class="rg-module-card">
+        <article
+          v-for="item in section?.items"
+          :key="item.title"
+          class="rg-module-card"
+        >
           <ModulePreview
             :type="item.type"
             :title="item.title"
@@ -20,7 +27,10 @@
             <h3>
               {{ item.title }}
               <span class="rg-module-tag">{{ catalogTag(item) }}</span>
-              <span v-if="catalogStatus(item) !== 'stable'" class="rg-module-tag">
+              <span
+                v-if="catalogStatus(item) !== 'stable'"
+                class="rg-module-tag"
+              >
                 {{ catalogStatus(item) }}
               </span>
             </h3>
@@ -43,30 +53,39 @@
 </template>
 
 <script lang="ts" setup>
-import { getFeature, getPlan, getProduct } from '../../../commercial/productCatalog'
-import HomeSectionHeader from './HomeSectionHeader.vue'
-import HomeChevron from './HomeChevron.vue'
-import ModulePreview from './ModulePreview.vue'
-import { type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import {
+  getFeature,
+  getPlan,
+  getProduct,
+} from '../../../commercial/productCatalog';
+import HomeSectionHeader from './HomeSectionHeader.vue';
+import HomeChevron from './HomeChevron.vue';
+import ModulePreview from './ModulePreview.vue';
+import { type HomeV2Record, useHomeV2Links } from './homeV2Utils';
 
 defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 
-const { linkOf, targetOf, relOf } = useHomeV2Links()
+const { linkOf, targetOf, relOf } = useHomeV2Links();
 const catalogFacts = (item: HomeV2Record) => {
   if (item.catalogProductId) {
-    const product = getProduct(item.catalogProductId)
-    return { planId: product.minimumPlan, status: product.status }
+    const product = getProduct(item.catalogProductId);
+    return { planId: product.minimumPlan, status: product.status };
   }
-  const feature = item.catalogFeatureId ? getFeature(item.catalogFeatureId) : undefined
-  return feature ? { planId: feature.minimumPlan, status: feature.status } : undefined
-}
+  const feature = item.catalogFeatureId
+    ? getFeature(item.catalogFeatureId)
+    : undefined;
+  return feature
+    ? { planId: feature.minimumPlan, status: feature.status }
+    : undefined;
+};
 const catalogTag = (item: HomeV2Record) => {
-  const facts = catalogFacts(item)
-  return facts ? getPlan(facts.planId).name : item.tag
-}
-const catalogStatus = (item: HomeV2Record) => catalogFacts(item)?.status ?? 'stable'
+  const facts = catalogFacts(item);
+  return facts ? getPlan(facts.planId).name : item.tag;
+};
+const catalogStatus = (item: HomeV2Record) =>
+  catalogFacts(item)?.status ?? 'stable';
 </script>
 
 <style lang="scss">

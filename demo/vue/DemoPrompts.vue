@@ -34,8 +34,8 @@
   </ClientOnly>
 </template>
 <script lang="ts" setup>
-import { onMounted, ref } from 'vue'
-import { useData } from 'vitepress'
+import { onMounted, ref } from 'vue';
+import { useData } from 'vitepress';
 import VGrid, {
   type ColumnGrouping,
   type ColumnRegular,
@@ -44,18 +44,18 @@ import VGrid, {
   type HyperFunc,
   TextEditor,
   type VNode,
-} from '@revolist/vue3-datagrid'
+} from '@revolist/vue3-datagrid';
 // @ts-ignore
-import { data } from './demoPrompts.data.ts'
+import { data } from './demoPrompts.data.ts';
 
-const { isDark } = useData()
+const { isDark } = useData();
 
-const gridColumns = ref<(ColumnGrouping | ColumnRegular)[]>([])
-const gridData = ref<any>([])
+const gridColumns = ref<(ColumnGrouping | ColumnRegular)[]>([]);
+const gridData = ref<any>([]);
 
 class PromptEditor extends TextEditor {
   constructor(...args: any[]) {
-    super(args[0], args[1])
+    super(args[0], args[1]);
   }
   render(h: HyperFunc<VNode>) {
     return h?.('textarea', {
@@ -73,20 +73,20 @@ class PromptEditor extends TextEditor {
       value: this.editCell?.val ?? '',
       // save input element as ref for further usage
       ref: (el: HTMLInputElement | null) => {
-        this.editInput = el
+        this.editInput = el;
       },
       // listen to keydown event on input element
       onKeyDown: (e: KeyboardEvent) => this.onKeyDown(e),
-    })
+    });
   }
 }
 
 const editors = ref<Editors>({
   prompt: PromptEditor as EditorCtrConstructible,
-})
+});
 
 onMounted(async () => {
-  gridData.value = [...data]
+  gridData.value = [...data];
   const columns: (ColumnGrouping | ColumnRegular)[] = [
     {
       name: 'Actor',
@@ -99,22 +99,25 @@ onMounted(async () => {
       size: 650,
       editor: 'prompt',
     },
-  ]
+  ];
 
-  gridColumns.value = columns
-})
+  gridColumns.value = columns;
+});
 
 const search = async (e: Event) => {
-  const value = (e.target as HTMLInputElement).value?.trim().toLocaleLowerCase()
+  const value = (e.target as HTMLInputElement).value
+    ?.trim()
+    .toLocaleLowerCase();
   if (value) {
     gridData.value = data.filter(
       (d: { prompt?: string; act?: string }) =>
-        d.prompt?.toLocaleLowerCase().includes(value) || d.act?.toLocaleLowerCase().includes(value),
-    )
+        d.prompt?.toLocaleLowerCase().includes(value) ||
+        d.act?.toLocaleLowerCase().includes(value),
+    );
   } else {
-    gridData.value = [...data]
+    gridData.value = [...data];
   }
-}
+};
 </script>
 
 <style lang="scss" scoped>

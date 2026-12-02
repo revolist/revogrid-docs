@@ -13,18 +13,20 @@
       >
         {{ pill.label }}
       </span>
-      <span v-if="preview.liveLabel" class="product-preview-live">{{ preview.liveLabel }}</span>
+      <span v-if="preview.liveLabel" class="product-preview-live">{{
+        preview.liveLabel
+      }}</span>
     </div>
     <slot />
   </div>
 </template>
 
 <script lang="ts" setup>
-import type { GanttLandingPage } from './ganttLanding'
+import type { GanttLandingPage } from './ganttLanding';
 
 defineProps<{
-  preview: GanttLandingPage['preview']
-}>()
+  preview: GanttLandingPage['preview'];
+}>();
 </script>
 
 <style lang="scss" scoped>

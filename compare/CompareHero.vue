@@ -8,8 +8,8 @@
     </p>
 
     <p>
-      This comparison is for teams evaluating {{ competitorName }} against RevoGrid for
-      {{ useCases }}.
+      This comparison is for teams evaluating {{ competitorName }} against
+      RevoGrid for {{ useCases }}.
     </p>
 
     <CompareCta
@@ -20,32 +20,33 @@
     />
 
     <p class="compare-note">
-      Evaluate RevoGrid Pro in your own application for 30 days. No form, npm login, or license key
-      required.
+      Evaluate RevoGrid Pro in your own application for 30 days. No form, npm
+      login, or license key required.
     </p>
 
     <p class="compare-note">
-      Last reviewed: {{ reviewedDate }}. Vendor pricing, license terms, and feature packaging can
-      change. Verify official vendor pages before purchase.
+      Last reviewed: {{ reviewedDate }}. Vendor pricing, license terms, and
+      feature packaging can change. Verify official vendor pages before
+      purchase.
     </p>
   </div>
 </template>
 
 <script lang="ts" setup>
-import CompareCta from './CompareCta.vue'
+import CompareCta from './CompareCta.vue';
 
 withDefaults(
   defineProps<{
-    competitorName: string
-    competitorSummary: string
-    useCases: string
-    eyebrow?: string
-    primaryCtaHref?: string
-    primaryCtaLabel?: string
-    revoSummary?: string
-    reviewedDate?: string
-    secondaryCtaHref?: string
-    secondaryCtaLabel?: string
+    competitorName: string;
+    competitorSummary: string;
+    useCases: string;
+    eyebrow?: string;
+    primaryCtaHref?: string;
+    primaryCtaLabel?: string;
+    revoSummary?: string;
+    reviewedDate?: string;
+    secondaryCtaHref?: string;
+    secondaryCtaLabel?: string;
   }>(),
   {
     eyebrow: 'Deep technical comparison for product teams',
@@ -57,7 +58,7 @@ withDefaults(
     secondaryCtaHref: '/pricing#pro-advanced',
     secondaryCtaLabel: 'Buy Pro',
   },
-)
+);
 </script>
 
 <style scoped>

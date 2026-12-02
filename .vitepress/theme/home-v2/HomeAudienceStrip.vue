@@ -6,7 +6,11 @@
         <h2 id="rg-audience-title">{{ section?.details }}</h2>
       </header>
 
-      <article v-for="item in section?.features" :key="item.title" class="rg-audience-item">
+      <article
+        v-for="item in section?.features"
+        :key="item.title"
+        class="rg-audience-item"
+      >
         <span class="rg-audience-icon" aria-hidden="true">
           <component :is="iconOf(item.icon?.src)" />
         </span>
@@ -20,22 +24,22 @@
 </template>
 
 <script lang="ts" setup>
-import IndividualIcon from '../images/individual.svg'
-import OrganizationIcon from '../images/org.svg'
-import StartupIcon from '../images/startup.svg'
-import type { HomeV2Record } from './homeV2Utils'
+import IndividualIcon from '../images/individual.svg';
+import OrganizationIcon from '../images/org.svg';
+import StartupIcon from '../images/startup.svg';
+import type { HomeV2Record } from './homeV2Utils';
 
 defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 
 const icons: Record<string, unknown> = {
   'individual.svg': IndividualIcon,
   'startup.svg': StartupIcon,
   'org.svg': OrganizationIcon,
-}
+};
 
-const iconOf = (src?: string) => (src ? icons[src] : undefined)
+const iconOf = (src?: string) => (src ? icons[src] : undefined);
 </script>
 
 <style lang="scss" scoped>
