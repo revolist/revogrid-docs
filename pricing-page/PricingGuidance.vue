@@ -19,16 +19,16 @@
 </template>
 
 <script lang="ts" setup>
-import VPImage from '../.vitepress/theme/VPImage.vue'
-import type { PricingGuidanceData } from './types'
+import VPImage from '../.vitepress/theme/VPImage.vue';
+import type { PricingGuidanceData } from './types';
 
 defineProps<{
-  guidance: PricingGuidanceData
-}>()
+  guidance: PricingGuidanceData;
+}>();
 
 defineEmits<{
-  (event: 'contact-sales'): void
-}>()
+  (event: 'contact-sales'): void;
+}>();
 </script>
 
 <style lang="scss" scoped>
@@ -42,7 +42,8 @@ defineEmits<{
   align-items: center;
   gap: 22px;
   padding: 28px 30px;
-  border: 1px solid color-mix(in srgb, var(--rg-font-green) 22%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--rg-font-green) 22%, var(--rg-border));
   border-radius: 14px;
   background: color-mix(in srgb, var(--rg-font-green) 3%, var(--rg-bg-2));
 
@@ -56,7 +57,8 @@ defineEmits<{
   width: 54px;
   height: 54px;
   place-items: center;
-  border: 1px solid color-mix(in srgb, var(--rg-font-green) 26%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--rg-font-green) 26%, var(--rg-border));
   border-radius: 50%;
   background: var(--rg-bg);
 

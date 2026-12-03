@@ -1,4 +1,4 @@
-import type { CustomerRow } from '../types'
+import type { CustomerRow } from '../types';
 
 export const customerRows: CustomerRow[] = [
   {
@@ -41,8 +41,11 @@ export const customerRows: CustomerRow[] = [
     growth: 21,
     health: 'On track',
   },
-]
+];
 
-export const ownerOptions = customerRows.map(({ owner, ownerIndex }) => ({ owner, ownerIndex }))
+export const ownerOptions = customerRows.map(({ owner, ownerIndex }) => ({
+  owner,
+  ownerIndex,
+}));
 
-export const statusOptions = ['On track', 'Growing', 'Review', 'At risk']
+export const statusOptions = ['On track', 'Growing', 'Review', 'At risk'];

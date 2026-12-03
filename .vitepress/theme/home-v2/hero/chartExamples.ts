@@ -1,35 +1,39 @@
-import { createChartDataset, type ChartDataset } from '@revolist/charts'
-import type { StoryChartOptions } from '../../../../charts/use-cases/types'
-import type { GalleryChartType } from '../../../../charts/catalog'
-import type { HomeV2Record } from '../homeV2Utils'
+import { createChartDataset, type ChartDataset } from '@revolist/charts';
+import type { StoryChartOptions } from '../../../../charts/use-cases/types';
+import type { GalleryChartType } from '../../../../charts/catalog';
+import type { HomeV2Record } from '../homeV2Utils';
 import {
   heroChartPalette,
   heroChartStatuses,
   heroStatusColor,
   type HeroBudgetRow,
   type HeroProject,
-} from './portfolio'
+} from './portfolio';
 
 export interface HeroChartCard {
-  id: string
-  title: string
-  unit: string
-  type: GalleryChartType
-  example: StoryChartOptions
+  id: string;
+  title: string;
+  unit: string;
+  type: GalleryChartType;
+  example: StoryChartOptions;
 }
 
 export function createHeroBudgetDataset(rows: HeroBudgetRow[], label: string) {
   return createChartDataset(rows, {
     category: { field: 'id', label: 'name' },
     series: [{ field: 'budget', label }],
-  })
+  });
 }
 
 /** Keep every bounded demo category visible, including on narrow screens. */
-function fullCategoryViewport(dataset: ChartDataset): StoryChartOptions['viewport'] {
-  const first = dataset.categories[0]
-  const last = dataset.categories.at(-1)
-  return first && last ? { x: { scale: 'category', startId: first.id, endId: last.id } } : {}
+function fullCategoryViewport(
+  dataset: ChartDataset,
+): StoryChartOptions['viewport'] {
+  const first = dataset.categories[0];
+  const last = dataset.categories.at(-1);
+  return first && last
+    ? { x: { scale: 'category', startId: first.id, endId: last.id } }
+    : {};
 }
 
 export function createHeroBudgetExample(
@@ -52,13 +56,18 @@ export function createHeroBudgetExample(
       },
     },
     presentation: { description: title, legendPosition: 'none' },
-    chartOptions: { groupPadding: dataset.categories.length === 1 ? 0.42 : 0.18 },
+    chartOptions: {
+      groupPadding: dataset.categories.length === 1 ? 0.42 : 0.18,
+    },
     navigation: { actions: { reset: 'hidden' } },
-  }
+  };
 }
 
-export function createHeroChartCards(rows: HeroProject[], labels: HomeV2Record): HeroChartCard[] {
-  const budget = createHeroBudgetDataset(rows, labels.budget)
+export function createHeroChartCards(
+  rows: HeroProject[],
+  labels: HomeV2Record,
+): HeroChartCard[] {
+  const budget = createHeroBudgetDataset(rows, labels.budget);
   const progress = createChartDataset(
     rows.map(({ id, name, percentDone }) => ({
       id,
@@ -73,18 +82,21 @@ export function createHeroChartCards(rows: HeroProject[], labels: HomeV2Record):
         { field: 'remaining', label: labels.remaining },
       ],
     },
-  )
+  );
   const statusBudget = createChartDataset(
-    heroChartStatuses.map(id => ({
+    heroChartStatuses.map((id) => ({
       id,
       name: labels.statuses[id],
-      budget: rows.reduce((sum, row) => sum + (row.workflowStatus === id ? row.budget : 0), 0),
+      budget: rows.reduce(
+        (sum, row) => sum + (row.workflowStatus === id ? row.budget : 0),
+        0,
+      ),
     })),
     {
       category: { field: 'id', label: 'name' },
       series: [{ field: 'budget', label: labels.budget }],
     },
-  )
+  );
   return [
     {
       id: 'budget',
@@ -93,7 +105,7 @@ export function createHeroChartCards(rows: HeroProject[], labels: HomeV2Record):
       type: 'groupedColumn',
       example: createHeroBudgetExample(
         budget,
-        rows.map(row => heroStatusColor(row.workflowStatus)),
+        rows.map((row) => heroStatusColor(row.workflowStatus)),
         labels.chartTitle,
       ),
     },
@@ -105,7 +117,10 @@ export function createHeroChartCards(rows: HeroProject[], labels: HomeV2Record):
       example: {
         dataset: progress,
         viewport: fullCategoryViewport(progress),
-        presentation: { description: labels.progressChartTitle, legendPosition: 'bottom' },
+        presentation: {
+          description: labels.progressChartTitle,
+          legendPosition: 'bottom',
+        },
         seriesOverrides: {
           percentDone: { color: heroChartPalette[0] },
           remaining: { color: heroChartPalette[2] },
@@ -120,8 +135,11 @@ export function createHeroChartCards(rows: HeroProject[], labels: HomeV2Record):
       type: 'donut',
       example: {
         dataset: statusBudget,
-        presentation: { description: labels.statusChartTitle, legendPosition: 'bottom' },
+        presentation: {
+          description: labels.statusChartTitle,
+          legendPosition: 'bottom',
+        },
       },
     },
-  ]
+  ];
 }

@@ -11,9 +11,9 @@
 
 <script lang="ts" setup>
 defineProps<{
-  items: readonly { value: string; label: string }[]
-  ariaLabel?: string
-}>()
+  items: readonly { value: string; label: string }[];
+  ariaLabel?: string;
+}>();
 </script>
 
 <style lang="scss" scoped>

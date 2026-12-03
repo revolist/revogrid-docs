@@ -1,16 +1,27 @@
 <template>
-  <section class="transition-examples" aria-labelledby="transition-heading" :data-status="status">
+  <section
+    class="transition-examples"
+    aria-labelledby="transition-heading"
+    :data-status="status"
+  >
     <h2 id="transition-heading">See your data change.</h2>
     <p>
-      Line, grouped column and grouped bar charts animate data updates for 180 ms with ease-out by
-      default. Compare the same update with motion switched off. Initial rendering is immediate;
-      your device’s reduced-motion preference is respected.
+      Line, grouped column and grouped bar charts animate data updates for 180
+      ms with ease-out by default. Compare the same update with motion switched
+      off. Initial rendering is immediate; your device’s reduced-motion
+      preference is respected.
     </p>
-    <button type="button" :disabled="status !== 'ready' || updating" @click="updateData">
+    <button
+      type="button"
+      :disabled="status !== 'ready' || updating"
+      @click="updateData"
+    >
       Change data
     </button>
     <span role="status">{{
-      status === 'error' ? 'Unable to load this example.' : `Dataset ${revision + 1}`
+      status === 'error'
+        ? 'Unable to load this example.'
+        : `Dataset ${revision + 1}`
     }}</span>
     <div class="transition-pair">
       <article>
@@ -26,96 +37,114 @@
       </article>
       <article>
         <h3>Explicit opt-out</h3>
-        <div ref="immediateHost" class="transition-chart" aria-label="Immediate sales chart"></div>
+        <div
+          ref="immediateHost"
+          class="transition-chart"
+          aria-label="Immediate sales chart"
+        ></div>
         <ChartsCodeExample label="View immediate chart code"
           ><TransitionImmediateSource
         /></ChartsCodeExample>
       </article>
     </div>
     <p class="transition-note">
-      Override timing with <code>transitions: { duration: 300, easing: 'linear' }</code> in
-      rendererOptions. Other chart families, batched SVG and WebGL remain immediate. Resize cancels
-      motion; image and vector exports settle to committed data.
+      Override timing with
+      <code>transitions: { duration: 300, easing: 'linear' }</code> in
+      rendererOptions. Other chart families, batched SVG and WebGL remain
+      immediate. Resize cancels motion; image and vector exports settle to
+      committed data.
     </p>
   </section>
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData } from 'vitepress'
-import { createChart, type ChartRef } from '@revolist/charts'
-import ChartsCodeExample from './ChartsCodeExample.vue'
-import TransitionAnimatedSource from '../.vitepress/theme/components/charts/TransitionAnimatedSource.md'
-import TransitionImmediateSource from '../.vitepress/theme/components/charts/TransitionImmediateSource.md'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useData } from 'vitepress';
+import { createChart, type ChartRef } from '@revolist/charts';
+import ChartsCodeExample from './ChartsCodeExample.vue';
+import TransitionAnimatedSource from '../.vitepress/theme/components/charts/TransitionAnimatedSource.md';
+import TransitionImmediateSource from '../.vitepress/theme/components/charts/TransitionImmediateSource.md';
 
-const { isDark } = useData()
-const animatedHost = ref<HTMLElement>()
-const immediateHost = ref<HTMLElement>()
-const status = ref('loading')
-const updating = ref(false)
-const revision = ref(0)
-const charts: ChartRef[] = []
-const controller = new AbortController()
+const { isDark } = useData();
+const animatedHost = ref<HTMLElement>();
+const immediateHost = ref<HTMLElement>();
+const status = ref('loading');
+const updating = ref(false);
+const revision = ref(0);
+const charts: ChartRef[] = [];
+const controller = new AbortController();
 const samples = [
   [25, 65, 40, 85],
   [80, 30, 75, 20],
   [45, 90, 20, 60],
-]
+];
 const rows = () =>
   samples[revision.value].map((sales, index) => ({
     region: ['North', 'South', 'East', 'West'][index],
     sales,
-  }))
+  }));
 
 onMounted(async () => {
   try {
-    for (const [index, container] of [animatedHost.value, immediateHost.value].entries()) {
-      if (controller.signal.aborted || !container) return
+    for (const [index, container] of [
+      animatedHost.value,
+      immediateHost.value,
+    ].entries()) {
+      if (controller.signal.aborted || !container) return;
       const chart = await createChart({
         container,
         signal: controller.signal,
         chartType: 'groupedColumn',
         data: rows(),
-        mapping: { category: { field: 'region' }, series: [{ field: 'sales' }] },
+        mapping: {
+          category: { field: 'region' },
+          series: [{ field: 'sales' }],
+        },
         axes: { y: { min: 0, max: 100 } },
         presentation: { legendPosition: 'none' },
         theme: isDark.value ? 'dark' : 'light',
-        ...(index === 1 ? { rendererOptions: { transitions: false as const } } : {}),
-      })
+        ...(index === 1
+          ? { rendererOptions: { transitions: false as const } }
+          : {}),
+      });
       if (controller.signal.aborted) {
-        chart.destroy()
-        return
+        chart.destroy();
+        return;
       }
-      charts.push(chart)
+      charts.push(chart);
     }
-    status.value = 'ready'
+    status.value = 'ready';
   } catch {
-    charts.splice(0).forEach(chart => chart.destroy())
-    if (!controller.signal.aborted) status.value = 'error'
+    charts.splice(0).forEach((chart) => chart.destroy());
+    if (!controller.signal.aborted) status.value = 'error';
   }
-})
+});
 async function updateData() {
-  updating.value = true
-  revision.value = (revision.value + 1) % samples.length
+  updating.value = true;
+  revision.value = (revision.value + 1) % samples.length;
   try {
-    await Promise.all(charts.map(chart => chart.update({ data: rows() })))
+    await Promise.all(charts.map((chart) => chart.update({ data: rows() })));
   } catch {
-    status.value = 'error'
+    status.value = 'error';
   } finally {
-    updating.value = false
+    updating.value = false;
   }
 }
 watch(isDark, async () => {
   try {
-    await Promise.all(charts.map(chart => chart.update({ theme: isDark.value ? 'dark' : 'light' })))
+    await Promise.all(
+      charts.map((chart) =>
+        chart.update({ theme: isDark.value ? 'dark' : 'light' }),
+      ),
+    );
   } catch {
-    if (!controller.signal.aborted) status.value = 'error'
+    if (!controller.signal.aborted) status.value = 'error';
   }
-})
+});
 onBeforeUnmount(() => {
-  controller.abort()
-  charts.splice(0).forEach(chart => chart.destroy())
-})
+  controller.abort();
+  charts.splice(0).forEach((chart) => chart.destroy());
+});
 </script>
 
 <style scoped>

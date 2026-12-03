@@ -21,21 +21,23 @@
 type MiniCell =
   | string
   | {
-      text: string
-      class?: string
-      span?: number
-    }
+      text: string;
+      class?: string;
+      span?: number;
+    };
 
 defineProps<{
-  rows: MiniCell[][]
-}>()
+  rows: MiniCell[][];
+}>();
 
-const cellText = (cell: MiniCell) => (typeof cell === 'string' ? cell.replace('*', '') : cell.text)
+const cellText = (cell: MiniCell) =>
+  typeof cell === 'string' ? cell.replace('*', '') : cell.text;
 const cellClass = (cell: MiniCell) => {
-  if (typeof cell !== 'string') return cell.class ?? ''
-  return cell.includes('*') ? 'selected' : ''
-}
-const cellSpan = (cell: MiniCell) => (typeof cell === 'string' ? undefined : cell.span)
+  if (typeof cell !== 'string') return cell.class ?? '';
+  return cell.includes('*') ? 'selected' : '';
+};
+const cellSpan = (cell: MiniCell) =>
+  typeof cell === 'string' ? undefined : cell.span;
 </script>
 
 <style lang="scss" scoped>

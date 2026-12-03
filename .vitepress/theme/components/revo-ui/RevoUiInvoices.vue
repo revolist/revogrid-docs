@@ -18,7 +18,9 @@
             :checked="selected.includes(invoice.id)"
             :disabled="paid.includes(invoice.id)"
             :label="invoice.name"
-            v-bind="{ ariaLabel: copy.selectInvoice.replace('{invoice}', invoice.id) }"
+            v-bind="{
+              ariaLabel: copy.selectInvoice.replace('{invoice}', invoice.id),
+            }"
             :on-change="(checked: boolean) => select(invoice.id, checked)"
           />
           <span class="invoice-id">{{ invoice.id }}</span>
@@ -27,7 +29,9 @@
           <strong>{{ money(invoice.amount) }}</strong>
           <UiBadge
             variant="neutral"
-            :class="paid.includes(invoice.id) ? 'invoice-paid' : 'invoice-pending'"
+            :class="
+              paid.includes(invoice.id) ? 'invoice-paid' : 'invoice-pending'
+            "
           >
             {{ paid.includes(invoice.id) ? copy.paid : copy.pending }}
           </UiBadge>
@@ -36,49 +40,64 @@
     </ul>
     <footer>
       <span class="invoice-selection">{{ selectionLabel }}</span>
-      <UiButton variant="primary" :disabled="!selected.length" :on-click="settle">{{
-        copy.markPaid
-      }}</UiButton>
+      <UiButton
+        variant="primary"
+        :disabled="!selected.length"
+        :on-click="settle"
+        >{{ copy.markPaid }}</UiButton
+      >
     </footer>
     <div v-if="paid.length" class="invoice-result">
-      <span role="status">{{ copy.settled.replace('{count}', String(paid.length)) }}</span>
+      <span role="status">{{
+        copy.settled.replace('{count}', String(paid.length))
+      }}</span>
     </div>
   </section>
 </template>
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { Button as UiButton, Checkbox as UiCheckbox, Badge as UiBadge } from '@revolist/ui/vue'
-import type { RevoUiPreviewCopy } from './revoUiContent'
-import { usePreviewMoney } from './usePreviewMoney'
+import { computed, ref } from 'vue';
+import {
+  Button as UiButton,
+  Checkbox as UiCheckbox,
+  Badge as UiBadge,
+} from '@revolist/ui/vue';
+import type { RevoUiPreviewCopy } from './revoUiContent';
+import { usePreviewMoney } from './usePreviewMoney';
 
-const props = defineProps<{ copy: RevoUiPreviewCopy }>()
-const money = usePreviewMoney()
+const props = defineProps<{ copy: RevoUiPreviewCopy }>();
+const money = usePreviewMoney();
 const invoices = [
   { id: 'INV-1051', name: 'Studio North', amount: 2400 },
   { id: 'INV-1052', name: 'Orbit Design', amount: 1850 },
   { id: 'INV-1053', name: 'Forma Collective', amount: 3200 },
-]
-const selected = ref<string[]>([])
-const paid = ref<string[]>([])
+];
+const selected = ref<string[]>([]);
+const paid = ref<string[]>([]);
 const outstanding = computed(() =>
-  invoices.reduce((sum, item) => sum + (paid.value.includes(item.id) ? 0 : item.amount), 0),
-)
+  invoices.reduce(
+    (sum, item) => sum + (paid.value.includes(item.id) ? 0 : item.amount),
+    0,
+  ),
+);
 const selectedAmount = computed(() =>
-  invoices.reduce((sum, item) => sum + (selected.value.includes(item.id) ? item.amount : 0), 0),
-)
+  invoices.reduce(
+    (sum, item) => sum + (selected.value.includes(item.id) ? item.amount : 0),
+    0,
+  ),
+);
 const selectionLabel = computed(() =>
   props.copy.selection
     .replace('{count}', String(selected.value.length))
     .replace('{amount}', money(selectedAmount.value)),
-)
+);
 function select(id: string, checked: boolean) {
   selected.value = checked
     ? [...new Set([...selected.value, id])]
-    : selected.value.filter(value => value !== id)
+    : selected.value.filter((value) => value !== id);
 }
 function settle() {
-  paid.value = [...new Set([...paid.value, ...selected.value])]
-  selected.value = []
+  paid.value = [...new Set([...paid.value, ...selected.value])];
+  selected.value = [];
 }
 </script>
 <style scoped>

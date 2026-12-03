@@ -1,15 +1,20 @@
-import { capabilityColumnTypes } from './columnTypes'
-import type { CapabilityExample } from '../types'
+import { capabilityColumnTypes } from './columnTypes';
+import type { CapabilityExample } from '../types';
 
 type ExampleConfig = Pick<
   CapabilityExample,
   'id' | 'code' | 'source' | 'columns' | 'rowSize' | 'height' | 'theme'
 > &
   Partial<
-    Omit<CapabilityExample, 'id' | 'code' | 'source' | 'columns' | 'rowSize' | 'height' | 'theme'>
-  >
+    Omit<
+      CapabilityExample,
+      'id' | 'code' | 'source' | 'columns' | 'rowSize' | 'height' | 'theme'
+    >
+  >;
 
-export function defineCapabilityExample(config: ExampleConfig): CapabilityExample {
+export function defineCapabilityExample(
+  config: ExampleConfig,
+): CapabilityExample {
   return {
     columnTypes: capabilityColumnTypes,
     plugins: [],
@@ -21,5 +26,5 @@ export function defineCapabilityExample(config: ExampleConfig): CapabilityExampl
     surface: 'default',
     syncFilterColumns: false,
     ...config,
-  }
+  };
 }

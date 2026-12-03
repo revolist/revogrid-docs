@@ -9,16 +9,27 @@ export class InventoryHistory {
   private readonly limit: number;
 
   constructor(rows: readonly InventoryRow[], limit = 50) {
-    if (!Number.isInteger(limit) || limit < 1) throw new Error('History limit must be positive.');
+    if (!Number.isInteger(limit) || limit < 1)
+      throw new Error('History limit must be positive.');
     this.limit = limit;
     this.present = cloneRows(rows);
     this.saved = cloneRows(rows);
   }
-  get canUndo(): boolean { return this.past.length > 0; }
-  get canRedo(): boolean { return this.future.length > 0; }
-  get dirty(): boolean { return !sameRows(this.present, this.saved); }
-  get undoCount(): number { return this.past.length; }
-  snapshot(): InventoryRow[] { return cloneRows(this.present); }
+  get canUndo(): boolean {
+    return this.past.length > 0;
+  }
+  get canRedo(): boolean {
+    return this.future.length > 0;
+  }
+  get dirty(): boolean {
+    return !sameRows(this.present, this.saved);
+  }
+  get undoCount(): number {
+    return this.past.length;
+  }
+  snapshot(): InventoryRow[] {
+    return cloneRows(this.present);
+  }
 
   commit(next: readonly InventoryRow[]): boolean {
     if (sameRows(this.present, next)) return false;
@@ -42,7 +53,9 @@ export class InventoryHistory {
     this.present = next;
     return true;
   }
-  markSaved(rows: readonly InventoryRow[]): void { this.saved = cloneRows(rows); }
+  markSaved(rows: readonly InventoryRow[]): void {
+    this.saved = cloneRows(rows);
+  }
   reset(rows: readonly InventoryRow[]): void {
     this.present = cloneRows(rows);
     this.saved = cloneRows(rows);

@@ -1,5 +1,8 @@
 <template>
-  <div class="scheduler-preview" aria-label="JavaScript Scheduler shift planner preview">
+  <div
+    class="scheduler-preview"
+    aria-label="JavaScript Scheduler shift planner preview"
+  >
     <div class="scheduler-grid-stage">
       <RevoGrid
         ref="gridRef"
@@ -12,29 +15,29 @@
         :plugins="plugins"
       />
     </div>
-
-
   </div>
 </template>
 
 <script lang="ts" setup>
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData } from 'vitepress'
-import RevoGrid from '@revolist/vue3-datagrid'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { useData } from 'vitepress';
+import RevoGrid from '@revolist/vue3-datagrid';
 import {
   type EventSchedulerConfig,
   type EventSchedulerEventEntity,
   type EventSchedulerResourceEntity,
-} from '@revolist/scheduler'
+} from '@revolist/scheduler';
 
-import '@revolist/revogrid-pro/styles.css'
-import '@revolist/scheduler/styles.css'
+import '@revolist/revogrid-pro/styles.css';
+import '@revolist/scheduler/styles.css';
 
-const { isDark } = useData()
-const plugins = ref<unknown[]>([])
+const { isDark } = useData();
+const plugins = ref<unknown[]>([]);
 const gridRef = ref<
-  (InstanceType<typeof RevoGrid> & { $el?: HTMLRevoGridElement }) | HTMLRevoGridElement | null
->(null)
+  | (InstanceType<typeof RevoGrid> & { $el?: HTMLRevoGridElement })
+  | HTMLRevoGridElement
+  | null
+>(null);
 // ClickUp core accents: https://clickup.com/brand
 const events = ref<EventSchedulerEventEntity[]>([
   {
@@ -85,7 +88,7 @@ const events = ref<EventSchedulerEventEntity[]>([
     endDateTime: '2026-06-08T17:00:00.000Z',
     color: '#0091FF',
   },
-])
+]);
 
 const resources: EventSchedulerResourceEntity[] = [
   {
@@ -132,7 +135,7 @@ const resources: EventSchedulerResourceEntity[] = [
     group: 'Support',
     color: '#FF02F0',
   },
-]
+];
 
 const schedulerConfig: EventSchedulerConfig = {
   view: 'resourceTimeline',
@@ -152,55 +155,57 @@ const schedulerConfig: EventSchedulerConfig = {
   allowResize: true,
   allowDelete: true,
   currentTimeMarker: false,
-}
+};
 
-let applyFrame = 0
+let applyFrame = 0;
 
 function getGridEl(): HTMLRevoGridElement | null {
-  const refValue = gridRef.value
-  if (!refValue) return null
-  return '$el' in refValue ? (refValue.$el ?? null) : refValue
+  const refValue = gridRef.value;
+  if (!refValue) return null;
+  return '$el' in refValue ? (refValue.$el ?? null) : refValue;
 }
 
 function applySchedulerProperties() {
-  const grid = getGridEl()
-  if (!grid) return
+  const grid = getGridEl();
+  if (!grid) return;
 
-  grid.eventScheduler = schedulerConfig
-  grid.eventSchedulerResources = resources
-  grid.source = events.value
+  grid.eventScheduler = schedulerConfig;
+  grid.eventSchedulerResources = resources;
+  grid.source = events.value;
 }
 
 function syncEvents(event: Event) {
-  const detail = (event as CustomEvent<{ events?: readonly EventSchedulerEventEntity[] }>).detail
-  if (!detail?.events) return
-  events.value = [...detail.events]
+  const detail = (
+    event as CustomEvent<{ events?: readonly EventSchedulerEventEntity[] }>
+  ).detail;
+  if (!detail?.events) return;
+  events.value = [...detail.events];
 }
 
 onMounted(async () => {
-  await nextTick()
-  const scheduler = await import('@revolist/scheduler')
-  plugins.value = [scheduler.EventSchedulerPlugin]
-  await nextTick()
-  applyFrame = requestAnimationFrame(applySchedulerProperties)
+  await nextTick();
+  const scheduler = await import('@revolist/scheduler');
+  plugins.value = [scheduler.EventSchedulerPlugin];
+  await nextTick();
+  applyFrame = requestAnimationFrame(applySchedulerProperties);
 
-  const grid = getGridEl()
-  grid?.addEventListener('event-scheduler-event-created', syncEvents)
-  grid?.addEventListener('event-scheduler-event-changed', syncEvents)
-  grid?.addEventListener('event-scheduler-event-deleted', syncEvents)
-})
+  const grid = getGridEl();
+  grid?.addEventListener('event-scheduler-event-created', syncEvents);
+  grid?.addEventListener('event-scheduler-event-changed', syncEvents);
+  grid?.addEventListener('event-scheduler-event-deleted', syncEvents);
+});
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(applyFrame)
-  const grid = getGridEl()
-  grid?.removeEventListener('event-scheduler-event-created', syncEvents)
-  grid?.removeEventListener('event-scheduler-event-changed', syncEvents)
-  grid?.removeEventListener('event-scheduler-event-deleted', syncEvents)
-})
+  cancelAnimationFrame(applyFrame);
+  const grid = getGridEl();
+  grid?.removeEventListener('event-scheduler-event-created', syncEvents);
+  grid?.removeEventListener('event-scheduler-event-changed', syncEvents);
+  grid?.removeEventListener('event-scheduler-event-deleted', syncEvents);
+});
 
 watch(isDark, () => {
-  requestAnimationFrame(applySchedulerProperties)
-})
+  requestAnimationFrame(applySchedulerProperties);
+});
 </script>
 
 <style lang="scss" scoped>

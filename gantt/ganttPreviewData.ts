@@ -5,14 +5,14 @@ import {
   type GanttPluginConfig,
   type ResourceEntity,
   type TaskEntity,
-} from '@revolist/gantt'
+} from '@revolist/gantt';
 
-const GANTT_PROJECT_ID = 'launch-saas-product'
-const GANTT_CALENDAR_ID = 'launch-standard'
+const GANTT_PROJECT_ID = 'launch-saas-product';
+const GANTT_CALENDAR_ID = 'launch-standard';
 
 type LandingTask = TaskEntity & {
-  estimatedCost?: number
-}
+  estimatedCost?: number;
+};
 
 function task(
   data: Omit<LandingTask, 'projectId' | 'calendarId' | 'isCritical' | 'tags'> &
@@ -25,7 +25,7 @@ function task(
     isCritical: data.isCritical ?? false,
     manuallyScheduled: data.manuallyScheduled ?? true,
     tags: data.tags ?? [],
-  }
+  };
 }
 
 function taskColumn(
@@ -37,20 +37,20 @@ function taskColumn(
     ...createDefaultTaskTableColumn(prop),
     ...(size ? { size } : {}),
     ...overrides,
-  }
+  };
 }
 
 function getLandingTaskBarColor({
   row,
 }: {
   row: {
-    id: string
-    tags?: readonly string[]
-    taskKind?: string
-    assigneeDetails?: readonly unknown[]
-  }
+    id: string;
+    tags?: readonly string[];
+    taskKind?: string;
+    assigneeDetails?: readonly unknown[];
+  };
 }) {
-  const hasAssignee = (row.assigneeDetails?.length ?? 0) > 0
+  const hasAssignee = (row.assigneeDetails?.length ?? 0) > 0;
   if (row.taskKind === 'summary') {
     return {
       className: 'gantt-bar--landing-summary',
@@ -58,7 +58,7 @@ function getLandingTaskBarColor({
       progressColor: '#1d4ed8',
       textColor: '#ffffff',
       borderColor: '#1d4ed8',
-    }
+    };
   }
 
   if (row.tags?.includes('DevOps')) {
@@ -68,7 +68,7 @@ function getLandingTaskBarColor({
       progressColor: '#d97706',
       textColor: '#111827',
       borderColor: '#d97706',
-    }
+    };
   }
 
   if (row.tags?.includes('QA')) {
@@ -78,7 +78,7 @@ function getLandingTaskBarColor({
       progressColor: '#7c3aed',
       textColor: '#ffffff',
       borderColor: '#7c3aed',
-    }
+    };
   }
 
   if (row.tags?.includes('Frontend')) {
@@ -88,7 +88,7 @@ function getLandingTaskBarColor({
       progressColor: '#0f766e',
       textColor: '#ffffff',
       borderColor: '#0f766e',
-    }
+    };
   }
 
   return {
@@ -97,18 +97,22 @@ function getLandingTaskBarColor({
     progressColor: '#2563eb',
     textColor: '#ffffff',
     borderColor: '#2563eb',
-  }
+  };
 }
 
 function renderLandingTaskBarContent({ h, row, defaultContent }: any) {
   if (!row.assigneeDetails?.length || row.taskKind === 'summary') {
-    return defaultContent
+    return defaultContent;
   }
 
   return [
     ...defaultContent,
-    h('span', { class: { 'gantt-bar__assignee-badge': true } }, row.assigneeDetails[0].initials),
-  ]
+    h(
+      'span',
+      { class: { 'gantt-bar__assignee-badge': true } },
+      row.assigneeDetails[0].initials,
+    ),
+  ];
 }
 
 export const ganttConfig: GanttPluginConfig = {
@@ -151,7 +155,7 @@ export const ganttConfig: GanttPluginConfig = {
     taskBarColorHook: getLandingTaskBarColor,
     taskBarContentHook: renderLandingTaskBarContent,
   },
-}
+};
 
 export const calendars: CalendarEntity[] = [
   {
@@ -162,7 +166,7 @@ export const calendars: CalendarEntity[] = [
     holidays: [],
     hoursPerDay: 8,
   },
-]
+];
 
 export const tasks: LandingTask[] = [
   task({
@@ -308,7 +312,7 @@ export const tasks: LandingTask[] = [
     isCritical: true,
     tags: ['QA'],
   }),
-]
+];
 
 export const resources: ResourceEntity[] = [
   {
@@ -351,7 +355,7 @@ export const resources: ResourceEntity[] = [
     allocationCapacity: 100,
     hourlyCost: 90,
   },
-]
+];
 
 export const assignments: AssignmentEntity[] = [
   {
@@ -410,6 +414,6 @@ export const assignments: AssignmentEntity[] = [
     allocationUnits: 100,
     responsibility: 'Owner',
   },
-]
+];
 
-export const columns = [taskColumn('name', 230, { name: 'Task' })]
+export const columns = [taskColumn('name', 230, { name: 'Task' })];

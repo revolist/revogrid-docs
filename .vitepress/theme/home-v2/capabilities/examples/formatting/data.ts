@@ -1,11 +1,11 @@
 export type FormattingRow = {
-  id: string
-  project: string
-  owner: string
-  ownerIndex: number
-  progress: number
-  budget: number
-}
+  id: string;
+  project: string;
+  owner: string;
+  ownerIndex: number;
+  progress: number;
+  budget: number;
+};
 
 export const formattingRows: FormattingRow[] = [
   {
@@ -48,4 +48,4 @@ export const formattingRows: FormattingRow[] = [
     progress: 100,
     budget: 150000,
   },
-]
+];

@@ -1,5 +1,9 @@
 <template>
-  <div class="rg-showcase-features" role="tablist" aria-label="RevoGrid capabilities">
+  <div
+    class="rg-showcase-features"
+    role="tablist"
+    aria-label="RevoGrid capabilities"
+  >
     <div
       v-for="feature in features"
       :key="feature.id"
@@ -39,21 +43,21 @@
 </template>
 
 <script lang="ts" setup>
-import FontAwesomeSvgIcon from '../../FontAwesomeSvgIcon.vue'
-import HomeChevron from '../../HomeChevron.vue'
-import { useHomeV2Links } from '../../homeV2Utils'
-import type { FeatureId, ShowcaseFeature } from '../types'
+import FontAwesomeSvgIcon from '../../FontAwesomeSvgIcon.vue';
+import HomeChevron from '../../HomeChevron.vue';
+import { useHomeV2Links } from '../../homeV2Utils';
+import type { FeatureId, ShowcaseFeature } from '../types';
 
 defineProps<{
-  features: ShowcaseFeature[]
-  activeId: FeatureId
-}>()
+  features: ShowcaseFeature[];
+  activeId: FeatureId;
+}>();
 
 defineEmits<{
-  select: [id: FeatureId]
-}>()
+  select: [id: FeatureId];
+}>();
 
-const { linkOf } = useHomeV2Links()
+const { linkOf } = useHomeV2Links();
 </script>
 
 <style lang="scss" scoped>

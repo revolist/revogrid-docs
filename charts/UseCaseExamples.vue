@@ -1,12 +1,16 @@
 <template>
-  <section id="chart-use-cases" class="use-case-examples" aria-labelledby="use-cases-heading">
+  <section
+    id="chart-use-cases"
+    class="use-case-examples"
+    aria-labelledby="use-cases-heading"
+  >
     <header class="stories-heading">
       <p class="eyebrow">See the whole story</p>
       <h2 id="use-cases-heading">From one chart to a decision.</h2>
       <p>
-        Explore three runnable dashboards. Each uses one fictional source dataset, with explicit
-        filters that update complementary views. Choose a story, change a filter and inspect the
-        data.
+        Explore three runnable dashboards. Each uses one fictional source
+        dataset, with explicit filters that update complementary views. Choose a
+        story, change a filter and inspect the data.
       </p>
     </header>
     <nav class="story-picker" aria-label="Choose a chart use case">
@@ -42,13 +46,13 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import ServiceReliability from './use-cases/ServiceReliability.vue'
-import FulfilmentBottlenecks from './use-cases/FulfilmentBottlenecks.vue'
-import ManufacturingQuality from './use-cases/ManufacturingQuality.vue'
-import ReliabilitySource from '../.vitepress/theme/components/chart-stories/ReliabilitySource.md'
-import FulfilmentSource from '../.vitepress/theme/components/chart-stories/FulfilmentSource.md'
-import ManufacturingSource from '../.vitepress/theme/components/chart-stories/ManufacturingSource.md'
+import { computed, ref } from 'vue';
+import ServiceReliability from './use-cases/ServiceReliability.vue';
+import FulfilmentBottlenecks from './use-cases/FulfilmentBottlenecks.vue';
+import ManufacturingQuality from './use-cases/ManufacturingQuality.vue';
+import ReliabilitySource from '../.vitepress/theme/components/chart-stories/ReliabilitySource.md';
+import FulfilmentSource from '../.vitepress/theme/components/chart-stories/FulfilmentSource.md';
+import ManufacturingSource from '../.vitepress/theme/components/chart-stories/ManufacturingSource.md';
 
 const stories = [
   {
@@ -81,9 +85,11 @@ const stories = [
     sourceNote:
       'Histogram totals and box samples use all selected measured parts. Fixed 0.05 mm bins retain their edges. The separate reference is N × bin width × an authored normal density (mean 20 mm, standard deviation 0.04 mm), not fitted measurements. Only scatter points open part records.',
   },
-] as const
-const selected = ref<(typeof stories)[number]['id']>('reliability')
-const active = computed(() => stories.find(story => story.id === selected.value)!)
+] as const;
+const selected = ref<(typeof stories)[number]['id']>('reliability');
+const active = computed(
+  () => stories.find((story) => story.id === selected.value)!,
+);
 </script>
 
 <style scoped>

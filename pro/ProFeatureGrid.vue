@@ -1,5 +1,8 @@
 <template>
-  <div class="feature-grid" :class="{ 'feature-grid--visual': hasVisualFeatures }">
+  <div
+    class="feature-grid"
+    :class="{ 'feature-grid--visual': hasVisualFeatures }"
+  >
     <article
       v-for="feature in features"
       :key="feature.title"
@@ -12,7 +15,9 @@
       <div
         v-if="feature.media"
         class="feature-media"
-        :style="feature.mediaAspect ? { aspectRatio: feature.mediaAspect } : undefined"
+        :style="
+          feature.mediaAspect ? { aspectRatio: feature.mediaAspect } : undefined
+        "
       >
         <video
           v-if="feature.mediaKind === 'video'"
@@ -31,7 +36,11 @@
           :alt="feature.mediaAlt || feature.title"
           :width="feature.mediaWidth"
           :height="feature.mediaHeight"
-          :style="feature.mediaPosition ? { objectPosition: feature.mediaPosition } : undefined"
+          :style="
+            feature.mediaPosition
+              ? { objectPosition: feature.mediaPosition }
+              : undefined
+          "
           loading="lazy"
           decoding="async"
         />
@@ -40,16 +49,22 @@
       <div class="feature-copy">
         <div class="feature-meta">
           <div v-if="showIcons" class="feature-icon">{{ feature.icon }}</div>
-          <span v-if="feature.href" class="feature-demo-label">Live example</span>
+          <span v-if="feature.href" class="feature-demo-label"
+            >Live example</span
+          >
         </div>
         <h3>{{ feature.title }}</h3>
         <p>{{ feature.description }}</p>
-        <ProFeatureCodeExample v-if="feature.codeExample" :example="feature.codeExample" />
+        <ProFeatureCodeExample
+          v-if="feature.codeExample"
+          :example="feature.codeExample"
+        />
         <div class="feature-tags">
           <span v-for="tag in feature.tags" :key="tag">{{ tag }}</span>
         </div>
         <a v-if="feature.href" class="feature-link" :href="feature.href">
-          {{ feature.cta || 'Explore the feature' }} <span aria-hidden="true">→</span>
+          {{ feature.cta || 'Explore the feature' }}
+          <span aria-hidden="true">→</span>
         </a>
       </div>
     </article>
@@ -57,40 +72,42 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import ProFeatureCodeExample from './ProFeatureCodeExample.vue'
+import { computed } from 'vue';
+import ProFeatureCodeExample from './ProFeatureCodeExample.vue';
 
 interface ProFeatureItem {
-  icon: string
-  title: string
-  description: string
-  tags: readonly string[]
-  codeExample?: 'pivot'
-  media?: string
-  mediaKind?: 'image' | 'video'
-  mediaAlt?: string
-  mediaWidth?: number
-  mediaHeight?: number
-  mediaAspect?: string
-  mediaFit?: 'cover' | 'contain'
-  mediaPosition?: string
-  poster?: string
-  href?: string
-  cta?: string
-  featured?: boolean
+  icon: string;
+  title: string;
+  description: string;
+  tags: readonly string[];
+  codeExample?: 'pivot';
+  media?: string;
+  mediaKind?: 'image' | 'video';
+  mediaAlt?: string;
+  mediaWidth?: number;
+  mediaHeight?: number;
+  mediaAspect?: string;
+  mediaFit?: 'cover' | 'contain';
+  mediaPosition?: string;
+  poster?: string;
+  href?: string;
+  cta?: string;
+  featured?: boolean;
 }
 
 const props = withDefaults(
   defineProps<{
-    features: readonly ProFeatureItem[]
-    showIcons?: boolean
+    features: readonly ProFeatureItem[];
+    showIcons?: boolean;
   }>(),
   {
     showIcons: true,
   },
-)
+);
 
-const hasVisualFeatures = computed(() => props.features.some(feature => feature.media))
+const hasVisualFeatures = computed(() =>
+  props.features.some((feature) => feature.media),
+);
 </script>
 
 <style lang="scss" scoped>
@@ -250,7 +267,11 @@ const hasVisualFeatures = computed(() => props.features.some(feature => feature.
   height: 42px;
   margin-bottom: 18px;
   border: 1px solid
-    color-mix(in srgb, var(--pro-doc-accent, var(--gantt-accent, #1d4ed8)) 20%, transparent);
+    color-mix(
+      in srgb,
+      var(--pro-doc-accent, var(--gantt-accent, #1d4ed8)) 20%,
+      transparent
+    );
   border-radius: 10px;
   color: var(--pro-doc-accent, var(--gantt-accent, #1d4ed8));
   background: var(--pro-doc-soft, var(--gantt-soft, rgba(29, 78, 216, 0.09)));

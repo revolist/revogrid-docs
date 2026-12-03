@@ -1,19 +1,33 @@
 <template>
-  <VGrid :source="source" :columns="rvColumns" hide-attribution @beforeedit="handleEdit" />
+  <VGrid
+    :source="source"
+    :columns="rvColumns"
+    hide-attribution
+    @beforeedit="handleEdit"
+  />
 </template>
 
 <script setup lang="ts">
-import { VGrid, type ColumnProp } from '@revolist/vue3-datagrid'
+import { VGrid, type ColumnProp } from '@revolist/vue3-datagrid';
 
-import { useVueTable, getCoreRowModel, type ColumnDef, type RowData } from '@tanstack/vue-table'
+import {
+  useVueTable,
+  getCoreRowModel,
+  type ColumnDef,
+  type RowData,
+} from '@tanstack/vue-table';
 
-import { computed, ref } from 'vue'
-import { tanstackToRvGridColumns } from '../tanstack/utils'
-import { makeData, type Person } from '../makeData'
+import { computed, ref } from 'vue';
+import { tanstackToRvGridColumns } from '../tanstack/utils';
+import { makeData, type Person } from '../makeData';
 
 declare module '@tanstack/vue-table' {
   interface TableMeta<_TData extends RowData> {
-    updateData: (rowIndex: number, columnId: ColumnProp, value: unknown) => void
+    updateData: (
+      rowIndex: number,
+      columnId: ColumnProp,
+      value: unknown,
+    ) => void;
   }
 }
 
@@ -32,8 +46,8 @@ const columns: ColumnDef<Person>[] = [
       },
     ],
   },
-]
-const data = ref<Person[]>(makeData(5))
+];
+const data = ref<Person[]>(makeData(5));
 
 // define tanstack table
 const table = useVueTable({
@@ -47,27 +61,31 @@ const table = useVueTable({
           return {
             ...data.value[rowIndex]!,
             [columnId]: value,
-          }
+          };
         }
-        return row
-      })
+        return row;
+      });
     },
   },
-})
+});
 
 // get data from tanstack table
 const source = computed(() => {
-  const rows = table.getRowModel().flatRows
-  return rows
-})
+  const rows = table.getRowModel().flatRows;
+  return rows;
+});
 
 const rvColumns = computed(() => {
   // transform tanstack to revogrid format
-  return tanstackToRvGridColumns(table.getAllColumns())
-})
+  return tanstackToRvGridColumns(table.getAllColumns());
+});
 
 function handleEdit(e: CustomEvent<HTMLRevoGridElementEventMap['beforeedit']>) {
-  e.preventDefault()
-  table.options.meta?.updateData(e.detail.model.index, e.detail.prop, e.detail.val)
+  e.preventDefault();
+  table.options.meta?.updateData(
+    e.detail.model.index,
+    e.detail.prop,
+    e.detail.val,
+  );
 }
 </script>

@@ -1,52 +1,58 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useData, useRoute } from 'vitepress'
+import { computed } from 'vue';
+import { useData, useRoute } from 'vitepress';
 
 const props = withDefaults(
   defineProps<{
-    fallbackDemo?: string
-    title?: string
+    fallbackDemo?: string;
+    title?: string;
   }>(),
   {
     fallbackDemo: 'hr',
   },
-)
+);
 
-const demoOrigin = 'https://pro.rv-grid.com'
-const route = useRoute()
-const { frontmatter, isDark } = useData()
+const demoOrigin = 'https://pro.rv-grid.com';
+const route = useRoute();
+const { frontmatter, isDark } = useData();
 
 function demoPathFromRoute(path: string) {
   const cleanPath = path
     .split('?')[0]
     .split('#')[0]
     .replace(/\.html$/, '')
-    .replace(/\/$/, '')
+    .replace(/\/$/, '');
 
   if (!cleanPath || cleanPath === '/demo') {
-    return `/demo/${props.fallbackDemo}`
+    return `/demo/${props.fallbackDemo}`;
   }
 
   if (!cleanPath.startsWith('/demo/')) {
-    return `/demo/${props.fallbackDemo}`
+    return `/demo/${props.fallbackDemo}`;
   }
 
-  return cleanPath
+  return cleanPath;
 }
 
 const iframeSrc = computed(() => {
-  const url = new URL(demoPathFromRoute(route.path), demoOrigin)
-  url.searchParams.set('view', 'headless')
-  url.searchParams.set('theme', isDark.value ? 'dark' : 'light')
-  return url.toString()
-})
+  const url = new URL(demoPathFromRoute(route.path), demoOrigin);
+  url.searchParams.set('view', 'headless');
+  url.searchParams.set('theme', isDark.value ? 'dark' : 'light');
+  return url.toString();
+});
 
-const frameTitle = computed(() => props.title || frontmatter.value.title || 'RevoGrid Pro Demo')
+const frameTitle = computed(
+  () => props.title || frontmatter.value.title || 'RevoGrid Pro Demo',
+);
 </script>
 
 <template>
   <ClientOnly>
-    <iframe :src="iframeSrc" class="pro-demo-frame" :title="frameTitle"></iframe>
+    <iframe
+      :src="iframeSrc"
+      class="pro-demo-frame"
+      :title="frameTitle"
+    ></iframe>
   </ClientOnly>
 </template>
 

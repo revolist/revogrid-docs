@@ -1,17 +1,17 @@
 <script setup lang="ts">
-import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue'
+import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue';
 
 type GanttUseCase = {
-  title: string
-  eyebrow: string
-  description: string
-  question: string
-  image: string
-  articleHref: string
-  articleLabel: string
-  liveHref: string
-  tone: string
-}
+  title: string;
+  eyebrow: string;
+  description: string;
+  question: string;
+  image: string;
+  articleHref: string;
+  articleLabel: string;
+  liveHref: string;
+  tone: string;
+};
 
 const useCases: GanttUseCase[] = [
   {
@@ -19,7 +19,8 @@ const useCases: GanttUseCase[] = [
     eyebrow: 'ERP',
     description:
       'Bring work orders, shop-floor status, dependencies, baselines, and customer delivery commitments into the operational screen planners already use.',
-    question: 'Which work order needs attention before the delivery promise moves?',
+    question:
+      'Which work order needs attention before the delivery promise moves?',
     image: '/img/gantt-use-cases/erp.webp?v=20260808-polished',
     articleHref: '/gantt/erp-gantt',
     articleLabel: 'Read the ERP guide',
@@ -31,11 +32,14 @@ const useCases: GanttUseCase[] = [
     eyebrow: 'PSA',
     description:
       'Connect client phases, consultants, commercial context, milestones, and delivery capacity without replacing the PSA or finance system.',
-    question: 'Where should the team resolve a staffing conflict before the client feels it?',
-    image: '/img/gantt-use-cases/professional-services.webp?v=20260808-polished',
+    question:
+      'Where should the team resolve a staffing conflict before the client feels it?',
+    image:
+      '/img/gantt-use-cases/professional-services.webp?v=20260808-polished',
     articleHref: '/gantt/professional-services-gantt',
     articleLabel: 'Read the services guide',
-    liveHref: 'https://gantt.rv-grid.com/?use-case=industry-professional-services',
+    liveHref:
+      'https://gantt.rv-grid.com/?use-case=industry-professional-services',
     tone: 'services',
   },
   {
@@ -43,7 +47,8 @@ const useCases: GanttUseCase[] = [
     eyebrow: 'Construction',
     description:
       'Coordinate work packages, crews, suppliers, inspections, and handoffs with a schedule connected to live project records.',
-    question: 'Will the next trade, delivery, and inspection be ready for one another?',
+    question:
+      'Will the next trade, delivery, and inspection be ready for one another?',
     image: '/img/gantt-use-cases/construction.webp?v=20260808-exact',
     articleHref: '/gantt/construction-gantt',
     articleLabel: 'Read the construction guide',
@@ -67,7 +72,8 @@ const useCases: GanttUseCase[] = [
     eyebrow: 'Resource planning',
     description:
       'Show assignments, allocation units, calendars, shared facilities, and downstream commitments without turning a warning into a judgment about a person.',
-    question: 'Which overlap needs a planning conversation, and what depends on it?',
+    question:
+      'Which overlap needs a planning conversation, and what depends on it?',
     image: '/img/gantt-use-cases/resource-planning.webp?v=20260808-polished',
     articleHref: '/gantt/resource-planning',
     articleLabel: 'Read the capacity guide',
@@ -86,7 +92,7 @@ const useCases: GanttUseCase[] = [
     liveHref: 'https://gantt.rv-grid.com/?use-case=industry-internal-tools',
     tone: 'internal',
   },
-]
+];
 </script>
 
 <template>
@@ -98,13 +104,18 @@ const useCases: GanttUseCase[] = [
           <p class="eyebrow">Embedded planning use cases</p>
           <h1>Put the plan where people do the work.</h1>
           <p class="hero-copy">
-            These are production-shaped RevoGrid Gantt examples, not conceptual mockups. Each one
-            keeps operational context beside the timeline so people can understand a constraint,
-            discuss the tradeoff, and act from a shared plan.
+            These are production-shaped RevoGrid Gantt examples, not conceptual
+            mockups. Each one keeps operational context beside the timeline so
+            people can understand a constraint, discuss the tradeoff, and act
+            from a shared plan.
           </p>
           <div class="hero-actions">
-            <a class="button button--primary" href="#industry-use-cases">Explore six workflows</a>
-            <a class="button button--secondary" href="/gantt/benefits-of-gantt-chart"
+            <a class="button button--primary" href="#industry-use-cases"
+              >Explore six workflows</a
+            >
+            <a
+              class="button button--secondary"
+              href="/gantt/benefits-of-gantt-chart"
               >Why a shared visual plan helps</a
             >
           </div>
@@ -113,8 +124,9 @@ const useCases: GanttUseCase[] = [
           <span>One planning surface</span>
           <strong>Operational data + time + dependencies</strong>
           <p>
-            The host product keeps ownership of records, permissions, validation, and persistence.
-            RevoGrid Gantt makes the schedule understandable and editable in context.
+            The host product keeps ownership of records, permissions,
+            validation, and persistence. RevoGrid Gantt makes the schedule
+            understandable and editable in context.
           </p>
         </aside>
       </div>
@@ -126,9 +138,9 @@ const useCases: GanttUseCase[] = [
           <p class="eyebrow">Real Gantt workflows</p>
           <h2>Six ways teams bring planning into their product.</h2>
           <p>
-            Every preview below was captured from the real Gantt plugin with task hierarchy,
-            dependencies, assignments, calendars, baselines, milestones, progress, and
-            domain-specific fields.
+            Every preview below was captured from the real Gantt plugin with
+            task hierarchy, dependencies, assignments, calendars, baselines,
+            milestones, progress, and domain-specific fields.
           </p>
         </div>
 
@@ -158,7 +170,11 @@ const useCases: GanttUseCase[] = [
                 <a class="text-link text-link--primary" :href="item.articleHref"
                   >{{ item.articleLabel }} →</a
                 >
-                <a class="text-link" :href="item.liveHref" target="_blank" rel="noopener noreferrer"
+                <a
+                  class="text-link"
+                  :href="item.liveHref"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   >Open the interactive plan ↗</a
                 >
               </div>
@@ -179,24 +195,27 @@ const useCases: GanttUseCase[] = [
             <span>01</span>
             <h3>See the same commitment</h3>
             <p>
-              Dates, owners, operational fields, and dependencies stay together, so teams spend less
-              time rebuilding context across tabs and meetings.
+              Dates, owners, operational fields, and dependencies stay together,
+              so teams spend less time rebuilding context across tabs and
+              meetings.
             </p>
           </article>
           <article>
             <span>02</span>
             <h3>Discuss a constraint early</h3>
             <p>
-              A supplier delay, shared resource, approval, or missed handoff becomes a visible
-              planning question before it turns into a private surprise.
+              A supplier delay, shared resource, approval, or missed handoff
+              becomes a visible planning question before it turns into a private
+              surprise.
             </p>
           </article>
           <article>
             <span>03</span>
             <h3>Keep authority clear</h3>
             <p>
-              The surrounding product still owns permissions, validation, source records, and
-              accepted changes. The Gantt makes their timing impact understandable.
+              The surrounding product still owns permissions, validation, source
+              records, and accepted changes. The Gantt makes their timing impact
+              understandable.
             </p>
           </article>
         </div>
@@ -242,7 +261,11 @@ const useCases: GanttUseCase[] = [
   padding: 92px 0 82px;
   border-bottom: 1px solid var(--uc-line);
   background:
-    radial-gradient(circle at 82% 20%, rgba(79, 70, 216, 0.12), transparent 27%),
+    radial-gradient(
+      circle at 82% 20%,
+      rgba(79, 70, 216, 0.12),
+      transparent 27%
+    ),
     linear-gradient(145deg, #fbfcfc 0%, #f4f7f6 70%, #f8f6ff 100%);
 }
 
@@ -549,7 +572,12 @@ const useCases: GanttUseCase[] = [
 
 :global(.dark .use-cases-hero) {
   background:
-    radial-gradient(circle at 82% 20%, rgba(119, 107, 255, 0.18), transparent 30%), #111615;
+    radial-gradient(
+      circle at 82% 20%,
+      rgba(119, 107, 255, 0.18),
+      transparent 30%
+    ),
+    #111615;
 }
 
 :global(.dark .hero-principle),
@@ -578,7 +606,12 @@ const useCases: GanttUseCase[] = [
   }
   .use-cases-hero {
     background:
-      radial-gradient(circle at 82% 20%, rgba(119, 107, 255, 0.18), transparent 30%), #111615;
+      radial-gradient(
+        circle at 82% 20%,
+        rgba(119, 107, 255, 0.18),
+        transparent 30%
+      ),
+      #111615;
   }
   .hero-principle,
   .use-case-panel,

@@ -8,7 +8,9 @@
           {{ content.eyebrow }}
         </div>
         <h1 id="excel-hero-title">
-          <span class="excel-hero-title__accent">{{ content.titleAccent }}</span>
+          <span class="excel-hero-title__accent">{{
+            content.titleAccent
+          }}</span>
           <span class="excel-hero-title__line">
             {{ content.titleLine }}
             <span class="excel-hero-title__gesture">
@@ -96,12 +98,12 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef } from 'vue'
-import { FormulaPlugin } from '@revolist/revogrid-pro'
-import type { DataGridContextMenuConfig } from '@revolist/revogrid-pro'
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import ProDocButton from '../pro/ProDocButton.vue'
-import ExcelRevoGrid from './ExcelRevoGrid.vue'
+import { computed, onMounted, ref, shallowRef } from 'vue';
+import { FormulaPlugin } from '@revolist/revogrid-pro';
+import type { DataGridContextMenuConfig } from '@revolist/revogrid-pro';
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import ProDocButton from '../pro/ProDocButton.vue';
+import ExcelRevoGrid from './ExcelRevoGrid.vue';
 import {
   excelBoldFormat,
   createBadgeFormat,
@@ -109,23 +111,35 @@ import {
   excelMonoFormat,
   excelNumberFormat,
   excelPercentFormat,
-} from './excelFormattingPlugins'
+} from './excelFormattingPlugins';
 import {
   buildVirtualPipelineRows,
   summarizeGridSelection,
   summarizePipelineRows,
-} from './excelLandingState.mjs'
-import type { ExcelLandingContent } from './excelLandingContent'
+} from './excelLandingState.mjs';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['hero'] }>()
+defineProps<{ content: ExcelLandingContent['hero'] }>();
 
 const heroStageStyles = {
-  Negotiation: { backgroundColor: 'var(--xl-blue-soft)', color: 'var(--xl-blue)' },
+  Negotiation: {
+    backgroundColor: 'var(--xl-blue-soft)',
+    color: 'var(--xl-blue)',
+  },
   Discovery: { backgroundColor: 'var(--xl-soft)', color: 'var(--xl-muted)' },
-  Proposal: { backgroundColor: 'var(--xl-accent-soft)', color: 'var(--xl-accent)' },
-}
+  Proposal: {
+    backgroundColor: 'var(--xl-accent-soft)',
+    color: 'var(--xl-accent)',
+  },
+};
 const heroColumns = [
-  { name: 'Account', prop: 'account', size: 220, sortable: true, dataGridFormat: excelBoldFormat },
+  {
+    name: 'Account',
+    prop: 'account',
+    size: 220,
+    sortable: true,
+    dataGridFormat: excelBoldFormat,
+  },
   { name: 'Owner', prop: 'owner', size: 150, sortable: true },
   {
     name: 'Stage',
@@ -134,7 +148,13 @@ const heroColumns = [
     sortable: true,
     dataGridFormat: createBadgeFormat(heroStageStyles),
   },
-  { name: 'ARR', prop: 'arr', size: 130, sortable: true, dataGridFormat: excelNumberFormat },
+  {
+    name: 'ARR',
+    prop: 'arr',
+    size: 130,
+    sortable: true,
+    dataGridFormat: excelNumberFormat,
+  },
   {
     name: 'Prob.',
     prop: 'probability',
@@ -156,9 +176,9 @@ const heroColumns = [
     sortable: true,
     columnProperties: () => ({ class: { 'excel-hero-region-header': true } }),
   },
-]
-const heroPlugins = [FormulaPlugin]
-const HERO_ROW_COUNT = 10_000
+];
+const heroPlugins = [FormulaPlugin];
+const HERO_ROW_COUNT = 10_000;
 const heroSeedRows = [
   {
     account: 'Northwind Logistics',
@@ -223,22 +243,25 @@ const heroSeedRows = [
     closeDate: '2026-10-30',
     region: 'EMEA',
   },
-]
-const heroRows = shallowRef(heroSeedRows)
-const heroSummary = computed(() => summarizePipelineRows(heroRows.value))
-const heroInitialRange = { start: { x: 3, y: 1 }, end: { x: 4, y: 2 } }
-const heroContextMenu: DataGridContextMenuConfig = {}
-const heroSelection = ref({ count: 4, region: 'EMEA' })
+];
+const heroRows = shallowRef(heroSeedRows);
+const heroSummary = computed(() => summarizePipelineRows(heroRows.value));
+const heroInitialRange = { start: { x: 3, y: 1 }, end: { x: 4, y: 2 } };
+const heroContextMenu: DataGridContextMenuConfig = {};
+const heroSelection = ref({ count: 4, region: 'EMEA' });
 onMounted(() => {
-  heroRows.value = buildVirtualPipelineRows(heroSeedRows, HERO_ROW_COUNT)
-})
+  heroRows.value = buildVirtualPipelineRows(heroSeedRows, HERO_ROW_COUNT);
+});
 function onHeroSelectionChange(payload: {
-  range: { x: number; y: number; x1: number; y1: number } | null
-  visibleSource: Record<string, unknown>[]
+  range: { x: number; y: number; x1: number; y1: number } | null;
+  visibleSource: Record<string, unknown>[];
 }) {
-  heroSelection.value = summarizeGridSelection(payload.range, payload.visibleSource)
+  heroSelection.value = summarizeGridSelection(
+    payload.range,
+    payload.visibleSource,
+  );
 }
 function onHeroSourceChange(payload: { source: Record<string, unknown>[] }) {
-  heroRows.value = payload.source
+  heroRows.value = payload.source;
 }
 </script>

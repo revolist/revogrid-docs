@@ -10,5 +10,11 @@
     "noEmit": true,
     "allowImportingTsExtensions": true
   },
-  "include": ["src/**/*.ts", "shared/**/*.ts", "server/**/*.ts", "tests/**/*.ts", "vite.config.ts"]
+  "include": [
+    "src/**/*.ts",
+    "shared/**/*.ts",
+    "server/**/*.ts",
+    "tests/**/*.ts",
+    "vite.config.ts"
+  ]
 }

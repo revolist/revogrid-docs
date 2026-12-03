@@ -1,55 +1,58 @@
 <script setup lang="ts">
-import { ref, computed } from 'vue'
-import VPImage from '../.vitepress/theme/VPImage.vue'
+import { ref, computed } from 'vue';
+import VPImage from '../.vitepress/theme/VPImage.vue';
 
 // Define the interface for a feature card
 interface Feature {
-  title: string
-  description: string
-  videoUrl?: string
-  demoUrl?: string
-  thumbnail: string
-  fullWidth?: boolean
-  group?: string
-  beta?: boolean
+  title: string;
+  description: string;
+  videoUrl?: string;
+  demoUrl?: string;
+  thumbnail: string;
+  fullWidth?: boolean;
+  group?: string;
+  beta?: boolean;
 }
 
 const props = defineProps<{
-  features: Feature[]
-}>()
+  features: Feature[];
+}>();
 
 // State to track which card is currently flipped
-const flippedCardId = ref<string | null>()
+const flippedCardId = ref<string | null>();
 
 const toggleFlip = (id: string) => {
   if (flippedCardId.value === id) {
     // If the clicked card is already flipped, flip it back
-    flippedCardId.value = null
+    flippedCardId.value = null;
   } else {
     // Flip the new card and reset any previously flipped card
-    flippedCardId.value = id
+    flippedCardId.value = id;
   }
-}
+};
 
 // Group features by their group field
 const groupedFeatures = computed(() => {
-  const groups = props.features.reduce((acc: Record<string, Feature[]>, feature: Feature) => {
-    const group = feature.group || 'Other'
-    if (!acc[group]) {
-      acc[group] = []
-    }
-    acc[group].push(feature)
-    return acc
-  }, {})
+  const groups = props.features.reduce(
+    (acc: Record<string, Feature[]>, feature: Feature) => {
+      const group = feature.group || 'Other';
+      if (!acc[group]) {
+        acc[group] = [];
+      }
+      acc[group].push(feature);
+      return acc;
+    },
+    {},
+  );
 
   if (groups['Pro Advanced Modules']) {
-    const proAdvancedModules = groups['Pro Advanced Modules']
-    delete groups['Pro Advanced Modules']
-    groups['Pro Advanced Modules'] = proAdvancedModules
+    const proAdvancedModules = groups['Pro Advanced Modules'];
+    delete groups['Pro Advanced Modules'];
+    groups['Pro Advanced Modules'] = proAdvancedModules;
   }
 
-  return groups
-})
+  return groups;
+});
 </script>
 
 <template>
@@ -76,10 +79,15 @@ const groupedFeatures = computed(() => {
           <div class="card-inner">
             <div class="card-front">
               <div class="thumbnail-container">
-                <img :src="feature.thumbnail" :alt="feature.title" class="thumbnail" />
+                <img
+                  :src="feature.thumbnail"
+                  :alt="feature.title"
+                  class="thumbnail"
+                />
               </div>
               <h3 class="title">
-                {{ feature.title }} <Badge v-if="feature.beta" type="warning" text="BETA" />
+                {{ feature.title }}
+                <Badge v-if="feature.beta" type="warning" text="BETA" />
               </h3>
               <p class="description" v-html="feature.description" />
               <a
@@ -94,7 +102,14 @@ const groupedFeatures = computed(() => {
               </a>
             </div>
             <div v-if="feature.videoUrl" class="card-back">
-              <video class="video" :src="feature.videoUrl" loop muted playsinline autoplay></video>
+              <video
+                class="video"
+                :src="feature.videoUrl"
+                loop
+                muted
+                playsinline
+                autoplay
+              ></video>
               <a
                 v-if="feature.demoUrl"
                 class="demo-link demo-link-back"
@@ -106,7 +121,9 @@ const groupedFeatures = computed(() => {
                 Demo
               </a>
             </div>
-            <span v-if="feature.videoUrl" class="plus-icon"><VPImage :image="'plus.svg'" /></span>
+            <span v-if="feature.videoUrl" class="plus-icon"
+              ><VPImage :image="'plus.svg'"
+            /></span>
           </div>
         </div>
       </div>

@@ -27,13 +27,13 @@
   </div>
 </template>
 <script lang="ts" setup>
-import { onMounted, onBeforeUnmount, ref } from 'vue'
-import { useData } from 'vitepress'
-import VGrid, { type ColumnRegular, type VNode } from '@revolist/vue3-datagrid'
+import { onMounted, onBeforeUnmount, ref } from 'vue';
+import { useData } from 'vitepress';
+import VGrid, { type ColumnRegular, type VNode } from '@revolist/vue3-datagrid';
 // @ts-ignore
-import { stocks } from '@/json/stock.json'
+import { stocks } from '@/json/stock.json';
 
-const { isDark } = useData()
+const { isDark } = useData();
 const gridColumns: ColumnRegular[] = [
   {
     name: '🎰 Ticker',
@@ -42,8 +42,9 @@ const gridColumns: ColumnRegular[] = [
     order: 'asc',
     prevPrice: {},
     cellTemplate(h, { value, column, model }) {
-      const changeColor = column.prevPrice[value] > model.price ? 'red' : 'green'
-      column.prevPrice[value] = model.price
+      const changeColor =
+        column.prevPrice[value] > model.price ? 'red' : 'green';
+      column.prevPrice[value] = model.price;
       return h(
         'strong',
         {
@@ -53,7 +54,7 @@ const gridColumns: ColumnRegular[] = [
           },
         },
         value,
-      )
+      );
     },
   },
   {
@@ -71,16 +72,16 @@ const gridColumns: ColumnRegular[] = [
     }),
     prevPrice: 0,
     cellTemplate(h) {
-      const barWidth = 8
-      const barSpacing = 5
-      const maxHeight = 30
-      const bars: VNode[] = []
+      const barWidth = 8;
+      const barSpacing = 5;
+      const maxHeight = 30;
+      const bars: VNode[] = [];
 
       // Draw 5 vertical bars with random heights
       for (let i = 0; i < 5; i++) {
-        const barHeight = Math.random() * maxHeight
-        const x = i * (barWidth + barSpacing)
-        const y = maxHeight - barHeight + 5
+        const barHeight = Math.random() * maxHeight;
+        const x = i * (barWidth + barSpacing);
+        const y = maxHeight - barHeight + 5;
 
         // Create the rectangle element for the bar
         const rect = h('rect', {
@@ -91,10 +92,10 @@ const gridColumns: ColumnRegular[] = [
           height: barHeight,
           fill: 'blue',
           rx: 2,
-        })
+        });
 
         // Append the rectangle to the group
-        bars.push(rect)
+        bars.push(rect);
       }
       return h(
         'svg',
@@ -103,7 +104,7 @@ const gridColumns: ColumnRegular[] = [
           height: maxHeight + 10,
         },
         h('g', {}, bars),
-      )
+      );
     },
   },
   {
@@ -111,36 +112,37 @@ const gridColumns: ColumnRegular[] = [
     prop: 'price',
     prevPrice: {},
     cellTemplate(h, { value, model, column }) {
-      const change = column.prevPrice[model.symbol] > value ? ' ▼' : ' ▲'
-      const changeColor = column.prevPrice[model.symbol] > value ? 'red' : 'green'
-      column.prevPrice[model.symbol] = value
+      const change = column.prevPrice[model.symbol] > value ? ' ▼' : ' ▲';
+      const changeColor =
+        column.prevPrice[model.symbol] > value ? 'red' : 'green';
+      column.prevPrice[model.symbol] = value;
       return h('span', null, [
         value,
         h('span', { class: 'change', style: { color: changeColor } }, change),
-      ])
+      ]);
     },
   },
-]
-const gridData = ref<any>([])
+];
+const gridData = ref<any>([]);
 
-let interval
+let interval;
 
 onMounted(() => {
-  gridData.value = stocks
+  gridData.value = stocks;
   interval = setInterval(() => {
-    gridData.value = gridData.value.map(stock => {
+    gridData.value = gridData.value.map((stock) => {
       return {
         ...stock,
         price: (Math.random() * 4000).toFixed(2),
         change: (Math.random() * (20 - -5) + -5).toFixed(2),
-      }
-    })
-  }, 1000)
-})
+      };
+    });
+  }, 1000);
+});
 
 onBeforeUnmount(() => {
-  clearInterval(interval)
-})
+  clearInterval(interval);
+});
 </script>
 <style lang="scss" scoped>
 .revo-grid-wrapper {
@@ -164,7 +166,12 @@ onBeforeUnmount(() => {
     content: '';
     display: block;
     height: 2px;
-    background: linear-gradient(90deg, transparent, var(--vp-c-brand-1), transparent);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--vp-c-brand-1),
+      transparent
+    );
   }
 }
 .mock-header {

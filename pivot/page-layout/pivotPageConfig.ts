@@ -1,4 +1,4 @@
-import type { PivotLandingPage, PivotLandingPageConfig } from './types'
+import type { PivotLandingPage, PivotLandingPageConfig } from './types';
 
 const DEFAULT_PAGE: PivotLandingPage = {
   catalogProductId: 'pivot',
@@ -21,8 +21,16 @@ const DEFAULT_PAGE: PivotLandingPage = {
     description:
       'Give your users a report they can explore. Group and aggregate data, drill into the details, and turn results into linked charts—all inside your application.',
     actions: [
-      { label: 'Explore the live report', href: '#pivot-playground', arrow: true },
-      { label: 'Get Pro Trial', href: 'https://rv-grid.com/trial', variant: 'secondary' },
+      {
+        label: 'Explore the live report',
+        href: '#pivot-playground',
+        arrow: true,
+      },
+      {
+        label: 'Get Pro Trial',
+        href: 'https://rv-grid.com/trial',
+        variant: 'secondary',
+      },
     ],
     badges: [
       'Drag-and-drop dimensions',
@@ -176,9 +184,11 @@ const DEFAULT_PAGE: PivotLandingPage = {
     secondaryHref: 'https://rv-grid.com/trial',
     secondaryLabel: 'Get Pro Trial',
   },
-}
+};
 
-export function mergePivotPageConfig(config: PivotLandingPageConfig = {}): PivotLandingPage {
+export function mergePivotPageConfig(
+  config: PivotLandingPageConfig = {},
+): PivotLandingPage {
   return {
     ...DEFAULT_PAGE,
     ...config,
@@ -192,6 +202,7 @@ export function mergePivotPageConfig(config: PivotLandingPageConfig = {}): Pivot
       config.advancedCallout === null
         ? undefined
         : { ...DEFAULT_PAGE.advancedCallout, ...config.advancedCallout },
-    cta: config.cta === null ? undefined : { ...DEFAULT_PAGE.cta, ...config.cta },
-  }
+    cta:
+      config.cta === null ? undefined : { ...DEFAULT_PAGE.cta, ...config.cta },
+  };
 }

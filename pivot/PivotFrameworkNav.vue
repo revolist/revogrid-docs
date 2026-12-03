@@ -1,5 +1,8 @@
 <template>
-  <nav class="pivot-framework-nav" aria-label="Pivot Table Component pages by framework">
+  <nav
+    class="pivot-framework-nav"
+    aria-label="Pivot Table Component pages by framework"
+  >
     <span class="pivot-framework-nav__label">Choose framework</span>
     <div class="pivot-framework-nav__actions">
       <ProDocButton
@@ -16,18 +19,22 @@
 </template>
 
 <script setup lang="ts">
-import ProDocButton from '../pro/ProDocButton.vue'
+import ProDocButton from '../pro/ProDocButton.vue';
 
 defineProps<{
-  active: 'react' | 'vue' | 'angular' | 'javascript'
-}>()
+  active: 'react' | 'vue' | 'angular' | 'javascript';
+}>();
 
 const frameworks = [
   { id: 'react', label: 'React', href: '/pivot/react-pivot-table' },
   { id: 'vue', label: 'Vue', href: '/pivot/vue-pivot-table' },
   { id: 'angular', label: 'Angular', href: '/pivot/angular-pivot-table' },
-  { id: 'javascript', label: 'JavaScript', href: '/pivot/javascript-pivot-table' },
-] as const
+  {
+    id: 'javascript',
+    label: 'JavaScript',
+    href: '/pivot/javascript-pivot-table',
+  },
+] as const;
 </script>
 
 <style scoped>

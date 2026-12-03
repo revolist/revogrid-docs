@@ -1,9 +1,15 @@
 <template>
   <section class="faq-section" aria-labelledby="faq-heading">
     <div class="pricing-container">
-      <h2 id="faq-heading" class="pricing-section-heading">{{ faq.heading }}</h2>
+      <h2 id="faq-heading" class="pricing-section-heading">
+        {{ faq.heading }}
+      </h2>
       <div class="faq-grid">
-        <article v-for="(item, index) in faq.items" :key="item.q" class="faq-item">
+        <article
+          v-for="(item, index) in faq.items"
+          :key="item.q"
+          class="faq-item"
+        >
           <h3>
             <button
               :id="triggerId(index)"
@@ -38,27 +44,27 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
-import VPImage from '../.vitepress/theme/VPImage.vue'
-import type { PricingFaqData } from './types'
+import { ref } from 'vue';
+import VPImage from '../.vitepress/theme/VPImage.vue';
+import type { PricingFaqData } from './types';
 
 defineProps<{
-  faq: PricingFaqData
-}>()
+  faq: PricingFaqData;
+}>();
 
-const openItem = ref<number | null>(null)
-const triggerId = (index: number) => `pricing-faq-trigger-${index}`
-const panelId = (index: number) => `pricing-faq-panel-${index}`
+const openItem = ref<number | null>(null);
+const triggerId = (index: number) => `pricing-faq-trigger-${index}`;
+const panelId = (index: number) => `pricing-faq-panel-${index}`;
 const toggle = (index: number) => {
-  openItem.value = openItem.value === index ? null : index
-}
+  openItem.value = openItem.value === index ? null : index;
+};
 
 const handleKeydown = (event: KeyboardEvent, index: number) => {
-  if (event.key !== 'Enter' && event.key !== ' ') return
+  if (event.key !== 'Enter' && event.key !== ' ') return;
 
-  event.preventDefault()
-  toggle(index)
-}
+  event.preventDefault();
+  toggle(index);
+};
 </script>
 
 <style lang="scss" scoped>

@@ -55,26 +55,42 @@
         </div>
         <div v-if="hero?.installCommand" class="rg-hero-install">
           <code>{{ hero.installCommand }}</code>
-          <VPButton tag="button" theme="alt" type="button" @click="copyInstallCommand">
+          <VPButton
+            tag="button"
+            theme="alt"
+            type="button"
+            @click="copyInstallCommand"
+          >
             {{ installCopied ? 'copied' : 'copy' }}
           </VPButton>
         </div>
         <div v-else-if="hero?.frameworks?.length" class="rg-frameworks">
-          <span class="rg-frameworks-label">{{ hero?.frameworksLabel ?? 'Works with' }}</span>
+          <span class="rg-frameworks-label">{{
+            hero?.frameworksLabel ?? 'Works with'
+          }}</span>
           <a
             v-for="fw in hero?.frameworks"
             :key="fw.name"
             class="rg-framework"
             :href="linkOf(fw.link)"
           >
-            <img v-if="fw.icon" :src="linkOf(fw.icon)" alt="" width="18" height="18" />
+            <img
+              v-if="fw.icon"
+              :src="linkOf(fw.icon)"
+              alt=""
+              width="18"
+              height="18"
+            />
             {{ fw.name }}
           </a>
         </div>
       </div>
 
       <div class="rg-hero-preview">
-        <div class="rg-hero-visual" :class="{ 'rg-hero-visual--film': hero?.film }">
+        <div
+          class="rg-hero-visual"
+          :class="{ 'rg-hero-visual--film': hero?.film }"
+        >
           <video
             v-if="hero?.film"
             ref="film"
@@ -108,134 +124,157 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData } from 'vitepress'
-import { getFilmState, getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs'
-import { VPButton } from 'vitepress/theme'
-import '@revolist/ui/styles.css'
-import HomeChevron from './HomeChevron.vue'
-import HomeHeroHeadline from './hero/HomeHeroHeadline.vue'
-import { escapeHtml, linkProductMentions, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import {
+  computed,
+  defineAsyncComponent,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from 'vue';
+import { useData } from 'vitepress';
+import {
+  getFilmState,
+  getFilmProductLabels,
+} from '../../../scripts/product-film/timeline.mjs';
+import { VPButton } from 'vitepress/theme';
+import '@revolist/ui/styles.css';
+import HomeChevron from './HomeChevron.vue';
+import HomeHeroHeadline from './hero/HomeHeroHeadline.vue';
+import {
+  escapeHtml,
+  linkProductMentions,
+  type HomeV2Record,
+  useHomeV2Links,
+} from './homeV2Utils';
 
-const HomeHero = defineAsyncComponent(() => import('./hero/HomeHeroDemos.vue'))
+const HomeHero = defineAsyncComponent(() => import('./hero/HomeHeroDemos.vue'));
 
 const props = defineProps<{
-  hero?: HomeV2Record
-}>()
+  hero?: HomeV2Record;
+}>();
 
-const { linkOf } = useHomeV2Links()
+const { linkOf } = useHomeV2Links();
 
-const { isDark } = useData()
+const { isDark } = useData();
 const headlineProducts = computed(() =>
   props.hero?.film
     ? getFilmProductLabels(props.hero.film.productLabels)
     : props.hero?.rotatingProducts,
-)
+);
 const filmSource = computed(() =>
   linkOf(
-    isDark.value && props.hero?.film?.darkSrc ? props.hero.film.darkSrc : props.hero?.film?.src,
+    isDark.value && props.hero?.film?.darkSrc
+      ? props.hero.film.darkSrc
+      : props.hero?.film?.src,
   ),
-)
+);
 const filmPoster = computed(() =>
   linkOf(
     isDark.value && props.hero?.film?.darkPoster
       ? props.hero.film.darkPoster
       : props.hero?.film?.poster,
   ),
-)
-const film = ref<HTMLVideoElement>()
-const filmProductIndex = ref(0)
-let filmFrameId: number | undefined
+);
+const film = ref<HTMLVideoElement>();
+const filmProductIndex = ref(0);
+let filmFrameId: number | undefined;
 function syncFilmProduct(mediaTime?: number) {
-  const video = film.value
-  if (!video?.readyState) return
-  filmProductIndex.value = getFilmState(mediaTime ?? video.currentTime).activeIndex
+  const video = film.value;
+  if (!video?.readyState) return;
+  filmProductIndex.value = getFilmState(
+    mediaTime ?? video.currentTime,
+  ).activeIndex;
 }
 function stopFilmFrames() {
-  if (filmFrameId !== undefined) film.value?.cancelVideoFrameCallback?.(filmFrameId)
-  filmFrameId = undefined
+  if (filmFrameId !== undefined)
+    film.value?.cancelVideoFrameCallback?.(filmFrameId);
+  filmFrameId = undefined;
 }
 function scheduleFilmFrame() {
-  const video = film.value
-  if (!video?.requestVideoFrameCallback) return
+  const video = film.value;
+  if (!video?.requestVideoFrameCallback) return;
   filmFrameId = video.requestVideoFrameCallback((_now, metadata) => {
-    syncFilmProduct(metadata.mediaTime)
-    scheduleFilmFrame()
-  })
+    syncFilmProduct(metadata.mediaTime);
+    scheduleFilmFrame();
+  });
 }
 function startFilmFrames() {
-  stopFilmFrames()
-  scheduleFilmFrame()
+  stopFilmFrames();
+  scheduleFilmFrame();
 }
-onBeforeUnmount(stopFilmFrames)
-let filmPosition = 0
+onBeforeUnmount(stopFilmFrames);
+let filmPosition = 0;
 watch(filmSource, () => {
-  const video = film.value
-  if (video?.readyState) filmPosition = video.currentTime
-  stopFilmFrames()
-})
+  const video = film.value;
+  if (video?.readyState) filmPosition = video.currentTime;
+  stopFilmFrames();
+});
 function onFilmMetadata() {
-  const video = film.value
-  if (!video) return
-  video.currentTime = Math.min(filmPosition, Math.max(0, video.duration - 0.05))
-  syncFilmProduct()
-  startFilmFrames()
-  void video.play().catch(() => {})
+  const video = film.value;
+  if (!video) return;
+  video.currentTime = Math.min(
+    filmPosition,
+    Math.max(0, video.duration - 0.05),
+  );
+  syncFilmProduct();
+  startFilmFrames();
+  void video.play().catch(() => {});
 }
 onMounted(() => {
-  startFilmFrames()
+  startFilmFrames();
   // Explicit playback keeps native autoplay visibility heuristics from pausing the film.
-  void film.value?.play().catch(() => {})
-})
+  void film.value?.play().catch(() => {});
+});
 
-const heroFocused = ref(false)
+const heroFocused = ref(false);
 function onHeroFocusOut(event: FocusEvent) {
   heroFocused.value =
     !!event.relatedTarget &&
-    (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)
+    (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node);
 }
 
-const performanceClaim = '60fps, 3x less memory.'
+const performanceClaim = '60fps, 3x less memory.';
 const heroTagline = computed(() => {
-  const tagline = linkProductMentions(props.hero?.tagline, linkOf)
-  const label = escapeHtml(performanceClaim)
-  const href = escapeHtml(linkOf('/benchmarks'))
+  const tagline = linkProductMentions(props.hero?.tagline, linkOf);
+  const label = escapeHtml(performanceClaim);
+  const href = escapeHtml(linkOf('/benchmarks'));
 
-  const claimIndex = tagline.indexOf(label)
-  if (claimIndex < 0) return tagline
+  const claimIndex = tagline.indexOf(label);
+  if (claimIndex < 0) return tagline;
 
-  return `<span class="rg-hero-performance">${tagline.slice(0, claimIndex)}<a class="rg-product-link" href="${href}">${label}</a><br></span>${tagline.slice(claimIndex + label.length).trimStart()}`
-})
-const installCopied = ref(false)
+  return `<span class="rg-hero-performance">${tagline.slice(0, claimIndex)}<a class="rg-product-link" href="${href}">${label}</a><br></span>${tagline.slice(claimIndex + label.length).trimStart()}`;
+});
+const installCopied = ref(false);
 
 async function copyInstallCommand() {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined') return;
 
-  const command = String(props.hero?.installCommand ?? '')
-  if (!command) return
+  const command = String(props.hero?.installCommand ?? '');
+  if (!command) return;
 
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(command)
+      await navigator.clipboard.writeText(command);
     } else {
-      const textarea = document.createElement('textarea')
-      textarea.value = command
-      textarea.setAttribute('readonly', '')
-      textarea.style.position = 'fixed'
-      textarea.style.left = '-9999px'
-      textarea.style.top = '0'
-      document.body.appendChild(textarea)
-      textarea.select()
-      document.execCommand('copy')
-      document.body.removeChild(textarea)
+      const textarea = document.createElement('textarea');
+      textarea.value = command;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
     }
 
-    installCopied.value = true
+    installCopied.value = true;
     window.setTimeout(() => {
-      installCopied.value = false
-    }, 1400)
+      installCopied.value = false;
+    }, 1400);
   } catch (error) {
-    console.warn('Unable to copy install command', error)
+    console.warn('Unable to copy install command', error);
   }
 }
 </script>

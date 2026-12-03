@@ -1,4 +1,4 @@
-import type { ChartOptions } from '@revolist/charts'
+import type { ChartOptions } from '@revolist/charts';
 
 /** Declarative example input; LiveChart owns the mounted chart and cleanup. */
 export type StoryChartOptions = Pick<
@@ -15,4 +15,4 @@ export type StoryChartOptions = Pick<
   | 'viewport'
   | 'interaction'
   | 'rangeSelection'
->
+>;

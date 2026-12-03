@@ -3,8 +3,8 @@
     <div class="glow" aria-hidden="true"></div>
     <h2 class="cta-title">Ready to ship your next<br />data-heavy app?</h2>
     <p class="cta-sub">
-      Start free with the MIT core. Upgrade to Pro when you're ready for advanced features and
-      commercial support.
+      Start free with the MIT core. Upgrade to Pro when you're ready for
+      advanced features and commercial support.
     </p>
     <div class="cta-actions">
       <AppButton href="https://rv-grid.com/demo/" variant="primary">
@@ -19,16 +19,18 @@
           />
         </svg>
       </AppButton>
-      <AppButton :href="homeLink('/guide/')" variant="secondary">Read the docs</AppButton>
+      <AppButton :href="homeLink('/guide/')" variant="secondary"
+        >Read the docs</AppButton
+      >
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
-import AppButton from '../AppButton.vue'
-import { useHomeLink } from '../useHomeLink'
+import AppButton from '../AppButton.vue';
+import { useHomeLink } from '../useHomeLink';
 
-const { homeLink } = useHomeLink()
+const { homeLink } = useHomeLink();
 </script>
 
 <style lang="scss" scoped>
@@ -48,7 +50,11 @@ const { homeLink } = useHomeLink()
   transform: translateX(-50%);
   width: 600px;
   height: 300px;
-  background: radial-gradient(ellipse, var(--vp-c-brand-soft) 0%, transparent 70%);
+  background: radial-gradient(
+    ellipse,
+    var(--vp-c-brand-soft) 0%,
+    transparent 70%
+  );
   pointer-events: none;
 }
 

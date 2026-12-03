@@ -20,9 +20,10 @@
         <h2 class="rv-overline-1">Get started</h2>
         <div class="rv-heading-2">In a few seconds.</div>
         <div class="details">
-          With just a few lines of code, you can have a powerful data grid up and running. Simple
-          API, intuitive configuration, and out of the box integration with your favorite framework
-          - Vue, React, Angular, Svelte or vanilla JavaScript.
+          With just a few lines of code, you can have a powerful data grid up
+          and running. Simple API, intuitive configuration, and out of the box
+          integration with your favorite framework - Vue, React, Angular, Svelte
+          or vanilla JavaScript.
           <br /><br />
           Easy right? So what are you waiting for?
           <br />
@@ -52,45 +53,45 @@
 </template>
 
 <script lang="ts" setup>
-import VPFeatures from 'vitepress/dist/client/theme-default/components/VPFeatures.vue'
-import { VPButton } from 'vitepress/theme'
-import { useData } from 'vitepress'
-import { codeToHtml } from 'shiki'
-import { computed, ref, watch } from 'vue'
-import VueExample from '../../../demo/vue/vue3-short.vue?raw'
-import AngularExample from '../../../demo/angular/angular.simple-grid.ts?raw'
-import ReactExample from '../../../demo/react/react.simple-grid.tsx?raw'
-import SvelteExample from '../../../demo/svelte/svelte.simple-grid.svelte?raw'
-import JSExample from '../../../demo/js/simple-grid.js?raw'
+import VPFeatures from 'vitepress/dist/client/theme-default/components/VPFeatures.vue';
+import { VPButton } from 'vitepress/theme';
+import { useData } from 'vitepress';
+import { codeToHtml } from 'shiki';
+import { computed, ref, watch } from 'vue';
+import VueExample from '../../../demo/vue/vue3-short.vue?raw';
+import AngularExample from '../../../demo/angular/angular.simple-grid.ts?raw';
+import ReactExample from '../../../demo/react/react.simple-grid.tsx?raw';
+import SvelteExample from '../../../demo/svelte/svelte.simple-grid.svelte?raw';
+import JSExample from '../../../demo/js/simple-grid.js?raw';
 
-const { frontmatter } = useData()
+const { frontmatter } = useData();
 const value = computed(() => {
-  return frontmatter.value.recommended ?? {}
-})
+  return frontmatter.value.recommended ?? {};
+});
 const features = computed(() => {
-  return frontmatter.value.recommended.features ?? []
-})
+  return frontmatter.value.recommended.features ?? [];
+});
 
-const code = ref('')
-const activeTab = ref(0)
+const code = ref('');
+const activeTab = ref(0);
 const tabs = [
   { label: 'Vue', code: VueExample, lang: 'vue' },
   { label: 'React', code: ReactExample, lang: 'tsx' },
   { label: 'Angular', code: AngularExample, lang: 'ts' },
   { label: 'Svelte', code: SvelteExample, lang: 'svelte' },
   { label: 'JS', code: JSExample, lang: 'js' },
-]
+];
 watch(
   activeTab,
-  async newTab => {
+  async (newTab) => {
     const html = await codeToHtml(tabs[newTab].code, {
       lang: tabs[newTab].lang,
       theme: 'github-dark-high-contrast',
-    })
-    code.value = html
+    });
+    code.value = html;
   },
   { immediate: true },
-)
+);
 </script>
 
 <style lang="scss" scoped>

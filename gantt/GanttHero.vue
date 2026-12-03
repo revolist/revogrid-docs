@@ -66,29 +66,37 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, defineAsyncComponent } from 'vue'
-import ProDocButton from '../pro/ProDocButton.vue'
-import type { GanttLandingPage } from './ganttLanding'
+import { computed, defineAsyncComponent } from 'vue';
+import ProDocButton from '../pro/ProDocButton.vue';
+import type { GanttLandingPage } from './ganttLanding';
 
-const EventSchedulerPreview = defineAsyncComponent(() => import('./EventSchedulerPreview.vue'))
-const GanttPreviewGrid = defineAsyncComponent(() => import('./GanttPreviewGrid.vue'))
-const KanbanPreviewGrid = defineAsyncComponent(() => import('./KanbanPreviewGrid.vue'))
+const EventSchedulerPreview = defineAsyncComponent(
+  () => import('./EventSchedulerPreview.vue'),
+);
+const GanttPreviewGrid = defineAsyncComponent(
+  () => import('./GanttPreviewGrid.vue'),
+);
+const KanbanPreviewGrid = defineAsyncComponent(
+  () => import('./KanbanPreviewGrid.vue'),
+);
 
 const props = defineProps<{
-  hero: GanttLandingPage['hero']
-  preview: GanttLandingPage['preview']
-  isDark: boolean
-  resolveLink: (href: string) => string
-}>()
+  hero: GanttLandingPage['hero'];
+  preview: GanttLandingPage['preview'];
+  isDark: boolean;
+  resolveLink: (href: string) => string;
+}>();
 
 const heroImageSrc = computed(() => {
-  if (props.preview.kind !== 'image') return ''
+  if (props.preview.kind !== 'image') return '';
   return props.isDark
     ? props.preview.darkSrc || props.preview.lightSrc || ''
-    : props.preview.lightSrc || props.preview.darkSrc || ''
-})
+    : props.preview.lightSrc || props.preview.darkSrc || '';
+});
 
-const heroImageAlt = computed(() => props.preview.alt || 'RevoGrid Gantt preview')
+const heroImageAlt = computed(
+  () => props.preview.alt || 'RevoGrid Gantt preview',
+);
 </script>
 
 <style lang="scss" scoped>

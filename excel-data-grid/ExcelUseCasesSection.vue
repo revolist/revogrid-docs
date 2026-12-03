@@ -1,5 +1,8 @@
 <template>
-  <section class="excel-use-cases excel-story-section" aria-labelledby="excel-use-cases-title">
+  <section
+    class="excel-use-cases excel-story-section"
+    aria-labelledby="excel-use-cases-title"
+  >
     <div class="excel-container">
       <div class="excel-use-cases__heading">
         <h2 id="excel-use-cases-title">{{ content.title }}</h2>
@@ -26,23 +29,31 @@
 </template>
 
 <script setup lang="ts">
-import { VGridVueTemplate } from '@revolist/vue3-datagrid'
-import ExcelRevoGrid from './ExcelRevoGrid.vue'
-import ExcelMiniTreeCell from './ExcelMiniTreeCell.vue'
+import { VGridVueTemplate } from '@revolist/vue3-datagrid';
+import ExcelRevoGrid from './ExcelRevoGrid.vue';
+import ExcelMiniTreeCell from './ExcelMiniTreeCell.vue';
 import {
   excelDecimalFormat,
   excelNumberFormat,
   excelSignedNumberFormat,
-} from './excelFormattingPlugins'
-import type { ExcelLandingContent, ExcelUseCaseId } from './excelLandingContent'
+} from './excelFormattingPlugins';
+import type {
+  ExcelLandingContent,
+  ExcelUseCaseId,
+} from './excelLandingContent';
 
-const props = defineProps<{ content: ExcelLandingContent['useCases'] }>()
+const props = defineProps<{ content: ExcelLandingContent['useCases'] }>();
 
-const makeColumns = (a: string, b: string, c: string, format = excelNumberFormat) => [
+const makeColumns = (
+  a: string,
+  b: string,
+  c: string,
+  format = excelNumberFormat,
+) => [
   { name: a, prop: 'a', size: 95 },
   { name: b, prop: 'b', size: 74 },
   { name: c, prop: 'c', size: 56, dataGridFormat: format },
-]
+];
 const useCaseDemos: Record<
   ExcelUseCaseId,
   { columns: Record<string, unknown>[]; rows: Record<string, unknown>[] }
@@ -96,9 +107,9 @@ const useCaseDemos: Record<
       { a: 'Winback', b: 'Email', c: 3.4 },
     ],
   },
-}
-const useCases = props.content.items.map(item => ({
+};
+const useCases = props.content.items.map((item) => ({
   ...useCaseDemos[item.id],
   ...item,
-}))
+}));
 </script>

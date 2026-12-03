@@ -7,7 +7,10 @@
           <h2 class="rg-section-title">{{ section?.title }}</h2>
           <p class="rg-native-desc" v-html="sectionDescription"></p>
         </div>
-        <div class="rg-native-examples" aria-label="Native framework cell examples">
+        <div
+          class="rg-native-examples"
+          aria-label="Native framework cell examples"
+        >
           <article
             v-for="example in section?.examples"
             :key="example.framework"
@@ -17,11 +20,18 @@
               <span :style="{ background: example.color }"></span>
               {{ example.framework }}
             </div>
-            <div class="rg-native-code" v-html="highlightedExamples[example.framework] ?? ''"></div>
+            <div
+              class="rg-native-code"
+              v-html="highlightedExamples[example.framework] ?? ''"
+            ></div>
           </article>
         </div>
         <div class="rg-native-links">
-          <a v-for="link in section?.links" :key="link.text" :href="linkOf(link.href)">
+          <a
+            v-for="link in section?.links"
+            :key="link.text"
+            :href="linkOf(link.href)"
+          >
             {{ link.text }}
           </a>
         </div>
@@ -31,55 +41,60 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, ref, watch } from 'vue'
-import { codeToHtml } from 'shiki'
-import { escapeHtml, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import { computed, ref, watch } from 'vue';
+import { codeToHtml } from 'shiki';
+import { escapeHtml, type HomeV2Record, useHomeV2Links } from './homeV2Utils';
 
 const props = defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 
-const { linkOf } = useHomeV2Links()
-const highlightedExamples = ref<Record<string, string>>({})
+const { linkOf } = useHomeV2Links();
+const highlightedExamples = ref<Record<string, string>>({});
 
-const examples = computed<HomeV2Record[]>(() => props.section?.examples ?? [])
-const sectionDescription = computed(() => linkFrameworkMentions(props.section?.description))
+const examples = computed<HomeV2Record[]>(() => props.section?.examples ?? []);
+const sectionDescription = computed(() =>
+  linkFrameworkMentions(props.section?.description),
+);
 
 watch(
   examples,
-  async items => {
+  async (items) => {
     const highlighted = await Promise.all(
-      items.map(async example => {
-        const code = decodeCode(example.code ?? '')
+      items.map(async (example) => {
+        const code = decodeCode(example.code ?? '');
         const html = await codeToHtml(code, {
           lang: example.lang ?? 'ts',
           theme: 'github-dark-high-contrast',
-        })
-        return [example.framework, html] as const
+        });
+        return [example.framework, html] as const;
       }),
-    )
-    highlightedExamples.value = Object.fromEntries(highlighted)
+    );
+    highlightedExamples.value = Object.fromEntries(highlighted);
   },
   { immediate: true },
-)
+);
 
 function decodeCode(code: string) {
-  return code.replaceAll('__LT__', '<').replaceAll('__GT__', '>')
+  return code.replaceAll('__LT__', '<').replaceAll('__GT__', '>');
 }
 
 function linkFrameworkMentions(value: string | undefined) {
-  if (!value) return ''
+  if (!value) return '';
 
   const links: Record<string, string> = {
     React: '/guide/react/',
     Vue: '/guide/vue3/',
     Angular: '/guide/angular/',
     Svelte: '/guide/svelte/',
-  }
+  };
 
-  return escapeHtml(value).replace(/\b(React|Vue|Angular|Svelte)\b/g, label => {
-    return `<a class="rg-product-link" href="${escapeHtml(linkOf(links[label]))}">${label}</a>`
-  })
+  return escapeHtml(value).replace(
+    /\b(React|Vue|Angular|Svelte)\b/g,
+    (label) => {
+      return `<a class="rg-product-link" href="${escapeHtml(linkOf(links[label]))}">${label}</a>`;
+    },
+  );
 }
 </script>
 

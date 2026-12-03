@@ -8,10 +8,14 @@
       <span class="tailored-new-badge">New</span>
       <h3 id="tailored-package-heading">Need only part of RevoGrid?</h3>
       <p>
-        Choose the grid capabilities required for your project, and we'll suggest a tailored
-        package.
+        Choose the grid capabilities required for your project, and we'll
+        suggest a tailored package.
       </p>
-      <button class="rg-btn tailored-action" type="button" @click="$emit('contact-sales')">
+      <button
+        class="rg-btn tailored-action"
+        type="button"
+        @click="$emit('contact-sales')"
+      >
         Tell us what you need
       </button>
       <div class="review-note">
@@ -26,7 +30,11 @@
     </div>
 
     <div class="capability-map" aria-hidden="true">
-      <svg class="connection-lines" viewBox="0 0 600 310" preserveAspectRatio="none">
+      <svg
+        class="connection-lines"
+        viewBox="0 0 600 310"
+        preserveAspectRatio="none"
+      >
         <path d="M72 55 H240 Q250 55 250 65 V80" />
         <path d="M528 55 H360 Q350 55 350 65 V80" />
         <path d="M72 255 H240 Q250 255 250 245 V230" />
@@ -52,7 +60,11 @@
       <span class="map-grid">
         <span class="map-grid-bar"></span>
         <span class="map-grid-cells">
-          <i v-for="cell in 15" :key="cell" :class="{ highlighted: [8, 12].includes(cell) }"></i>
+          <i
+            v-for="cell in 15"
+            :key="cell"
+            :class="{ highlighted: [8, 12].includes(cell) }"
+          ></i>
         </span>
       </span>
     </div>
@@ -60,14 +72,14 @@
 </template>
 
 <script lang="ts" setup>
-import { useData } from 'vitepress'
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
+import { useData } from 'vitepress';
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 
-const { isDark } = useData()
+const { isDark } = useData();
 
 defineEmits<{
-  (event: 'contact-sales'): void
-}>()
+  (event: 'contact-sales'): void;
+}>();
 </script>
 
 <style lang="scss" scoped>
@@ -78,7 +90,8 @@ defineEmits<{
   overflow: hidden;
   position: relative;
   margin-top: 30px;
-  border: 1px solid color-mix(in srgb, var(--rg-font-green) 30%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--rg-font-green) 30%, var(--rg-border));
   border-radius: 14px;
   background:
     radial-gradient(
@@ -161,7 +174,8 @@ defineEmits<{
   width: 42px;
   height: 42px;
   overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--rg-font-green) 28%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--rg-font-green) 28%, var(--rg-border));
   border-radius: 50%;
   background: var(--rg-bg);
 
@@ -189,10 +203,12 @@ defineEmits<{
   top: 76px;
   left: 50%;
   transform: translateX(-50%);
-  border: 1px solid color-mix(in srgb, var(--rg-font-green) 20%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--rg-font-green) 20%, var(--rg-border));
   border-radius: 9px;
   background: var(--rg-bg);
-  box-shadow: 0 14px 30px color-mix(in srgb, var(--rg-font-green) 13%, transparent);
+  box-shadow: 0 14px 30px
+    color-mix(in srgb, var(--rg-font-green) 13%, transparent);
 }
 
 .map-grid-bar {
@@ -248,7 +264,8 @@ defineEmits<{
 
     &.highlighted {
       background: color-mix(in srgb, var(--rg-font-green) 38%, #20362c);
-      box-shadow: inset 0 0 18px color-mix(in srgb, var(--rg-font-green) 14%, transparent);
+      box-shadow: inset 0 0 18px
+        color-mix(in srgb, var(--rg-font-green) 14%, transparent);
     }
   }
 }
@@ -265,7 +282,8 @@ defineEmits<{
   place-items: center;
   position: absolute;
   z-index: 3;
-  border: 1px solid color-mix(in srgb, var(--rg-font-green) 18%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--rg-font-green) 18%, var(--rg-border));
   border-radius: 9px;
   background: var(--rg-bg);
   color: var(--rg-font-green);
@@ -310,7 +328,8 @@ defineEmits<{
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  border: 1px dashed color-mix(in srgb, var(--rg-font-green) 28%, var(--rg-border));
+  border: 1px dashed
+    color-mix(in srgb, var(--rg-font-green) 28%, var(--rg-border));
   border-radius: 7px;
 }
 

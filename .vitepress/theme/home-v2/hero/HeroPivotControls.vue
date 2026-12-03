@@ -11,20 +11,23 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
-import { VueSegmentedSwitch as SegmentedSwitch } from '@revolist/ui/vue-segmented-switch'
-import '@revolist/ui/styles.css'
-import type { HomeV2Record } from '../homeV2Utils'
-import type { HeroPivotGrouping } from './products/types'
+import { computed } from 'vue';
+import { VueSegmentedSwitch as SegmentedSwitch } from '@revolist/ui/vue-segmented-switch';
+import '@revolist/ui/styles.css';
+import type { HomeV2Record } from '../homeV2Utils';
+import type { HeroPivotGrouping } from './products/types';
 
-const props = defineProps<{ modelValue: HeroPivotGrouping; labels: HomeV2Record }>()
-const emit = defineEmits<{ 'update:modelValue': [value: HeroPivotGrouping] }>()
+const props = defineProps<{
+  modelValue: HeroPivotGrouping;
+  labels: HomeV2Record;
+}>();
+const emit = defineEmits<{ 'update:modelValue': [value: HeroPivotGrouping] }>();
 const options = computed(() => [
   { value: 'status', label: props.labels.status },
   { value: 'owner', label: props.labels.owner },
-])
+]);
 function changeGrouping(value: string | number) {
-  if (value === 'status' || value === 'owner') emit('update:modelValue', value)
+  if (value === 'status' || value === 'owner') emit('update:modelValue', value);
 }
 </script>
 <style scoped>

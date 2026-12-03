@@ -17,9 +17,9 @@
 </template>
 
 <script lang="ts" setup>
-import { useData } from 'vitepress'
-import { computed } from 'vue'
-import { useHomeLink } from '../useHomeLink'
+import { useData } from 'vitepress';
+import { computed } from 'vue';
+import { useHomeLink } from '../useHomeLink';
 
 const FW_COLORS: Record<string, string> = {
   Vue: '#4fc08d',
@@ -27,18 +27,20 @@ const FW_COLORS: Record<string, string> = {
   Angular: '#dd1b16',
   Svelte: '#ff3e00',
   JavaScript: '#f7df1e',
-}
+};
 
-const { frontmatter } = useData()
-const { homeLink } = useHomeLink()
-const showFrameworkBadges = computed(() => frontmatter.value.hero?.showFrameworkBadges !== false)
+const { frontmatter } = useData();
+const { homeLink } = useHomeLink();
+const showFrameworkBadges = computed(
+  () => frontmatter.value.hero?.showFrameworkBadges !== false,
+);
 const integrations = computed(() =>
   (frontmatter.value.integrations ?? []).map((item: any) => ({
     ...item,
     path: homeLink(item.path),
     color: FW_COLORS[item.title] ?? 'var(--vp-c-brand-1)',
   })),
-)
+);
 </script>
 
 <style lang="scss" scoped>

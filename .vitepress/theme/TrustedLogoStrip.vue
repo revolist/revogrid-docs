@@ -2,17 +2,26 @@
   <section
     class="trusted-logo-strip"
     :class="variantClasses"
-    :aria-labelledby="resolvedSection.title && props.variant !== 'home' ? titleId : undefined"
+    :aria-labelledby="
+      resolvedSection.title && props.variant !== 'home' ? titleId : undefined
+    "
     :aria-label="
-      resolvedSection.title && props.variant !== 'home' ? undefined : resolvedSection.kicker
+      resolvedSection.title && props.variant !== 'home'
+        ? undefined
+        : resolvedSection.kicker
     "
   >
     <div class="trusted-logo-strip__inner">
       <div class="trusted-logo-strip__copy">
         <p class="trusted-logo-strip__kicker">{{ resolvedSection.kicker }}</p>
-        <h2 v-if="resolvedSection.title" :id="titleId">{{ resolvedSection.title }}</h2>
+        <h2 v-if="resolvedSection.title" :id="titleId">
+          {{ resolvedSection.title }}
+        </h2>
       </div>
-      <div class="trusted-logo-strip__logos" aria-label="Companies using RevoGrid">
+      <div
+        class="trusted-logo-strip__logos"
+        aria-label="Companies using RevoGrid"
+      >
         <span
           v-for="logo in trustedLogos"
           :key="logo.name"
@@ -23,7 +32,11 @@
         </span>
       </div>
       <dl v-if="metrics.length" class="trusted-logo-strip__metrics">
-        <div v-for="metric in metrics" :key="metric.label" class="trusted-logo-strip__metric">
+        <div
+          v-for="metric in metrics"
+          :key="metric.label"
+          class="trusted-logo-strip__metric"
+        >
           <dt>{{ metric.value }}</dt>
           <dd>{{ metric.label }}</dd>
         </div>
@@ -33,42 +46,42 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import AxonLogo from '../../public/orgs/axon.svg'
-import BasfLogo from '../../public/orgs/basf.svg'
-import BayerLogo from '../../public/orgs/bayer.svg'
-import CbreLogo from '../../public/orgs/cbre.svg'
-import DeltekLogo from '../../public/orgs/deltek.svg'
-import SiemensLogo from '../../public/orgs/siemens.svg'
+import { computed } from 'vue';
+import AxonLogo from '../../public/orgs/axon.svg';
+import BasfLogo from '../../public/orgs/basf.svg';
+import BayerLogo from '../../public/orgs/bayer.svg';
+import CbreLogo from '../../public/orgs/cbre.svg';
+import DeltekLogo from '../../public/orgs/deltek.svg';
+import SiemensLogo from '../../public/orgs/siemens.svg';
 
-type TrustedLogoId = 'axon' | 'basf' | 'bayer' | 'cbre' | 'deltek' | 'siemens'
+type TrustedLogoId = 'axon' | 'basf' | 'bayer' | 'cbre' | 'deltek' | 'siemens';
 type TrustedLogoConfig = {
-  name: string
-  id: TrustedLogoId
-}
+  name: string;
+  id: TrustedLogoId;
+};
 type TrustedLogoSection = {
-  kicker?: string
-  title?: string
-  logos?: TrustedLogoConfig[]
-}
+  kicker?: string;
+  title?: string;
+  logos?: TrustedLogoConfig[];
+};
 type TrustedLogoMetric = {
-  value: string
-  label: string
-}
+  value: string;
+  label: string;
+};
 
 const props = withDefaults(
   defineProps<{
-    section?: TrustedLogoSection
-    titleId?: string
-    variant?: 'home' | 'pivot' | 'trial'
-    metrics?: TrustedLogoMetric[]
+    section?: TrustedLogoSection;
+    titleId?: string;
+    variant?: 'home' | 'pivot' | 'trial';
+    metrics?: TrustedLogoMetric[];
   }>(),
   {
     titleId: 'trusted-logo-strip-title',
     variant: 'home',
     metrics: () => [],
   },
-)
+);
 
 const LOGO_COMPONENTS = {
   axon: AxonLogo,
@@ -77,7 +90,7 @@ const LOGO_COMPONENTS = {
   cbre: CbreLogo,
   deltek: DeltekLogo,
   siemens: SiemensLogo,
-} satisfies Record<TrustedLogoId, unknown>
+} satisfies Record<TrustedLogoId, unknown>;
 
 const DEFAULT_SECTION: Required<TrustedLogoSection> = {
   kicker: 'Used by teams at companies including',
@@ -90,27 +103,27 @@ const DEFAULT_SECTION: Required<TrustedLogoSection> = {
     { name: 'CBRE', id: 'cbre' },
     { name: 'Deltek', id: 'deltek' },
   ],
-}
+};
 
 const resolvedSection = computed(() => ({
   ...DEFAULT_SECTION,
   ...props.section,
   logos: props.section?.logos ?? DEFAULT_SECTION.logos,
-}))
+}));
 
 const trustedLogos = computed(() => {
   return resolvedSection.value.logos
-    .map(logo => ({
+    .map((logo) => ({
       ...logo,
       component: LOGO_COMPONENTS[logo.id],
     }))
-    .filter(logo => Boolean(logo.component))
-})
+    .filter((logo) => Boolean(logo.component));
+});
 
 const variantClasses = computed(() => ({
   [`trusted-logo-strip--${props.variant}`]: true,
   'trusted-logo-strip--with-metrics': Boolean(props.metrics.length),
-}))
+}));
 </script>
 
 <style lang="scss" scoped>

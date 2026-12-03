@@ -1,10 +1,10 @@
 <script setup lang="ts">
 defineProps<{
-  slug: string
-  alt: string
-  caption: string
-  liveHref: string
-}>()
+  slug: string;
+  alt: string;
+  caption: string;
+  liveHref: string;
+}>();
 
 const mediaRevisions: Readonly<Record<string, string>> = {
   construction: '20260808-exact',
@@ -13,7 +13,7 @@ const mediaRevisions: Readonly<Record<string, string>> = {
   manufacturing: '20260808-polished',
   'professional-services': '20260808-polished',
   'resource-planning': '20260808-polished',
-}
+};
 </script>
 
 <template>

@@ -1,172 +1,172 @@
 export type GanttLandingAction = {
-  label: string
-  href: string
-  variant?: 'primary' | 'secondary'
-  target?: string
-  rel?: string
-  arrow?: boolean
-}
+  label: string;
+  href: string;
+  variant?: 'primary' | 'secondary';
+  target?: string;
+  rel?: string;
+  arrow?: boolean;
+};
 
 export type GanttLandingPage = {
-  catalogProductId: 'gantt' | 'kanban' | 'scheduler' | 'event-scheduler'
+  catalogProductId: 'gantt' | 'kanban' | 'scheduler' | 'event-scheduler';
   colors: {
-    accent: string
-    accent2: string
-    soft: string
-    border: string
-    darkAccent: string
-    darkAccent2: string
-    darkSoft: string
-    darkBorder: string
-  }
+    accent: string;
+    accent2: string;
+    soft: string;
+    border: string;
+    darkAccent: string;
+    darkAccent2: string;
+    darkSoft: string;
+    darkBorder: string;
+  };
   hero: {
-    eyebrow: string
-    title: string
-    description: string
-    actions: GanttLandingAction[]
-    badges: string[]
-  }
+    eyebrow: string;
+    title: string;
+    description: string;
+    actions: GanttLandingAction[];
+    badges: string[];
+  };
   preview: {
-    enabled: boolean
-    kind?: 'gantt' | 'kanban' | 'eventScheduler' | 'image'
-    title: string
-    pills: { label: string; active?: boolean }[]
-    liveLabel?: string
-    lightSrc?: string
-    darkSrc?: string
-    alt?: string
-  }
-  statsAriaLabel: string
-  stats: { value: string; label: string }[]
+    enabled: boolean;
+    kind?: 'gantt' | 'kanban' | 'eventScheduler' | 'image';
+    title: string;
+    pills: { label: string; active?: boolean }[];
+    liveLabel?: string;
+    lightSrc?: string;
+    darkSrc?: string;
+    alt?: string;
+  };
+  statsAriaLabel: string;
+  stats: { value: string; label: string }[];
   features: {
-    id: string
-    kicker: string
-    title: string
-    description: string
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
     items: {
-      icon: string
-      title: string
-      description: string
-      tags: string[]
-      media?: string
-      mediaKind?: 'image' | 'video'
-      mediaAlt?: string
-      mediaWidth?: number
-      mediaHeight?: number
-      mediaAspect?: string
-      poster?: string
-      theme?: string
-      href?: string
-      cta?: string
-      featured?: boolean
-    }[]
-  }
+      icon: string;
+      title: string;
+      description: string;
+      tags: string[];
+      media?: string;
+      mediaKind?: 'image' | 'video';
+      mediaAlt?: string;
+      mediaWidth?: number;
+      mediaHeight?: number;
+      mediaAspect?: string;
+      poster?: string;
+      theme?: string;
+      href?: string;
+      cta?: string;
+      featured?: boolean;
+    }[];
+  };
   integrations: {
-    id: string
-    kicker: string
-    title: string
-    description: string
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
     items: {
-      icon: string
-      iconSrc?: string
-      name: string
-      badge?: string
-      href?: string
-    }[]
-  }
+      icon: string;
+      iconSrc?: string;
+      name: string;
+      badge?: string;
+      href?: string;
+    }[];
+  };
   demos?: {
-    id: string
-    kicker: string
-    title: string
-    description: string
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
     items: {
-      title: string
-      description: string
-      href: string
-      media: string
-      mediaKind?: 'image' | 'video'
-      poster?: string
-      mediaFit?: 'cover' | 'contain'
-    }[]
-  }
+      title: string;
+      description: string;
+      href: string;
+      media: string;
+      mediaKind?: 'image' | 'video';
+      poster?: string;
+      mediaFit?: 'cover' | 'contain';
+    }[];
+  };
   evidence?: {
-    id: string
-    kicker: string
-    title: string
-    description: string
-    items: { value: string; title: string; description: string }[]
-    note?: string
-    links: { label: string; href: string }[]
-  }
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
+    items: { value: string; title: string; description: string }[];
+    note?: string;
+    links: { label: string; href: string }[];
+  };
   evaluation?: {
-    id: string
-    kicker: string
-    title: string
-    description: string
-    priceLabel: string
-    items: { title: string; description: string }[]
-    actions: GanttLandingAction[]
-  }
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
+    priceLabel: string;
+    items: { title: string; description: string }[];
+    actions: GanttLandingAction[];
+  };
   positioning?: {
-    id: string
-    kicker: string
-    title: string
-    description: string
-    items: { title: string; description: string }[]
-    actions?: GanttLandingAction[]
-  }
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
+    items: { title: string; description: string }[];
+    actions?: GanttLandingAction[];
+  };
   featureComparison?: {
-    id: string
-    kicker: string
-    title: string
-    description: string
-    columns: string[]
-    rows: { feature: string; revogrid: string; note: string }[]
-  }
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
+    columns: string[];
+    rows: { feature: string; revogrid: string; note: string }[];
+  };
   useCases?: {
-    id: string
-    kicker: string
-    title: string
-    description: string
-    benefits?: { label: string; href: string }
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
+    benefits?: { label: string; href: string };
     items: {
-      title: string
-      description: string
-      media?: string
-      mediaKind?: 'image' | 'video'
-      mediaAlt?: string
-      poster?: string
-      theme?: string
-      href?: string
-      cta?: string
-    }[]
-  }
+      title: string;
+      description: string;
+      media?: string;
+      mediaKind?: 'image' | 'video';
+      mediaAlt?: string;
+      poster?: string;
+      theme?: string;
+      href?: string;
+      cta?: string;
+    }[];
+  };
   faq?: {
-    id: string
-    kicker: string
-    title: string
-    items: { q: string; a: string }[]
-  }
+    id: string;
+    kicker: string;
+    title: string;
+    items: { q: string; a: string }[];
+  };
   linkSections?: {
-    id: string
-    kicker: string
-    title: string
-    description: string
-    sections: { title: string; items: { label: string; href: string }[] }[]
-  }
+    id: string;
+    kicker: string;
+    title: string;
+    description: string;
+    sections: { title: string; items: { label: string; href: string }[] }[];
+  };
   advancedCallout?: {
-    title: string
-    sectionId?: string
-  }
+    title: string;
+    sectionId?: string;
+  };
   cta?: {
-    title: string
-    description: string
-    primaryHref: string
-    primaryLabel: string
-    secondaryHref: string
-    secondaryLabel: string
-  }
-}
+    title: string;
+    description: string;
+    primaryHref: string;
+    primaryLabel: string;
+    secondaryHref: string;
+    secondaryLabel: string;
+  };
+};
 
 export const DEFAULT_GANTT_PAGE: GanttLandingPage = {
   catalogProductId: 'gantt',
@@ -186,10 +186,19 @@ export const DEFAULT_GANTT_PAGE: GanttLandingPage = {
     description:
       'Production-ready project scheduling for SaaS, ERP, and operations platforms. Drag-to-reschedule tasks, assign owners, track progress, and embed it as a native product feature.',
     actions: [
-      { label: 'View Demo', href: 'https://rv-grid.com/demo/gantt', arrow: true },
+      {
+        label: 'View Demo',
+        href: 'https://rv-grid.com/demo/gantt',
+        arrow: true,
+      },
       { label: 'Get Pro Trial', href: '/trial', variant: 'secondary' },
     ],
-    badges: ['Drag to reschedule', 'Inline assignees', 'Progress bars', 'Milestones'],
+    badges: [
+      'Drag to reschedule',
+      'Inline assignees',
+      'Progress bars',
+      'Milestones',
+    ],
   },
   preview: {
     enabled: true,
@@ -259,7 +268,8 @@ export const DEFAULT_GANTT_PAGE: GanttLandingPage = {
     id: 'integrations',
     kicker: 'Integrations',
     title: 'Works with your stack',
-    description: 'One scheduling component with framework bindings for the RevoGrid ecosystem.',
+    description:
+      'One scheduling component with framework bindings for the RevoGrid ecosystem.',
     items: [
       { icon: 'JS', iconSrc: '/js.svg', name: 'JavaScript', badge: '' },
       { icon: 'Vue', iconSrc: '/vuejs.svg', name: 'Vue', badge: '' },
@@ -280,9 +290,11 @@ export const DEFAULT_GANTT_PAGE: GanttLandingPage = {
     secondaryHref: '/trial',
     secondaryLabel: 'Get Pro Trial',
   },
-}
+};
 
-export function mergeGanttPageConfig(config: Partial<GanttLandingPage> = {}): GanttLandingPage {
+export function mergeGanttPageConfig(
+  config: Partial<GanttLandingPage> = {},
+): GanttLandingPage {
   return {
     ...DEFAULT_GANTT_PAGE,
     ...config,
@@ -290,7 +302,10 @@ export function mergeGanttPageConfig(config: Partial<GanttLandingPage> = {}): Ga
     hero: { ...DEFAULT_GANTT_PAGE.hero, ...config.hero },
     preview: { ...DEFAULT_GANTT_PAGE.preview, ...config.preview },
     features: { ...DEFAULT_GANTT_PAGE.features, ...config.features },
-    integrations: { ...DEFAULT_GANTT_PAGE.integrations, ...config.integrations },
+    integrations: {
+      ...DEFAULT_GANTT_PAGE.integrations,
+      ...config.integrations,
+    },
     positioning: config.positioning,
     featureComparison: config.featureComparison,
     useCases: config.useCases,
@@ -300,6 +315,9 @@ export function mergeGanttPageConfig(config: Partial<GanttLandingPage> = {}): Ga
       config.advancedCallout === null
         ? undefined
         : { ...DEFAULT_GANTT_PAGE.advancedCallout, ...config.advancedCallout },
-    cta: config.cta === null ? undefined : { ...DEFAULT_GANTT_PAGE.cta, ...config.cta },
-  }
+    cta:
+      config.cta === null
+        ? undefined
+        : { ...DEFAULT_GANTT_PAGE.cta, ...config.cta },
+  };
 }

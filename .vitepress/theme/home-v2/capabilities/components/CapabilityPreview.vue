@@ -8,7 +8,9 @@
   >
     <div
       class="rg-showcase-surface"
-      :class="{ 'rg-showcase-surface-spreadsheet': example.surface === 'spreadsheet' }"
+      :class="{
+        'rg-showcase-surface-spreadsheet': example.surface === 'spreadsheet',
+      }"
     >
       <ClientOnly>
         <VGrid
@@ -30,7 +32,10 @@
           :data-grid-formatting-panel.prop="false"
           :data-grid-context-menu.prop="example.contextMenu"
           :row-size="example.rowSize"
-          :style="{ height: `${example.height}px`, minHeight: `${example.height}px` }"
+          :style="{
+            height: `${example.height}px`,
+            minHeight: `${example.height}px`,
+          }"
           :stretch="true"
           range
           resize
@@ -50,54 +55,58 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, nextTick, ref, watch } from 'vue'
-import { useData } from 'vitepress'
-import { codeToHtml } from 'shiki'
-import VGrid from '@revolist/vue3-datagrid'
-import '@revolist/revogrid-pro/styles.css'
-import type { CapabilityExample, ShowcaseFeature } from '../types'
+import { computed, nextTick, ref, watch } from 'vue';
+import { useData } from 'vitepress';
+import { codeToHtml } from 'shiki';
+import VGrid from '@revolist/vue3-datagrid';
+import '@revolist/revogrid-pro/styles.css';
+import type { CapabilityExample, ShowcaseFeature } from '../types';
 
 const props = defineProps<{
-  feature: ShowcaseFeature
-  example: CapabilityExample
-}>()
+  feature: ShowcaseFeature;
+  example: CapabilityExample;
+}>();
 
-const { isDark } = useData()
-const gridRef = ref<{ $el?: HTMLRevoGridElement } | HTMLRevoGridElement | null>(null)
-const gridTheme = computed(() => props.example.theme(isDark.value))
-const gridFilter = computed(() => (props.example.syncFilterColumns ? false : props.example.filter))
-const highlightedCode = ref('')
+const { isDark } = useData();
+const gridRef = ref<{ $el?: HTMLRevoGridElement } | HTMLRevoGridElement | null>(
+  null,
+);
+const gridTheme = computed(() => props.example.theme(isDark.value));
+const gridFilter = computed(() =>
+  props.example.syncFilterColumns ? false : props.example.filter,
+);
+const highlightedCode = ref('');
 
 function getGrid() {
-  const current = gridRef.value
-  return current && '$el' in current ? current.$el : (current ?? undefined)
+  const current = gridRef.value;
+  return current && '$el' in current ? current.$el : (current ?? undefined);
 }
 
 watch(
   () => props.example,
-  async example => {
-    if (!example.syncFilterColumns) return
-    await nextTick()
-    const grid = getGrid()
-    await grid?.componentOnReady?.()
-    if (!grid || props.example !== example) return
-    grid.filter = example.filter
-    grid.columns = example.columns
+  async (example) => {
+    if (!example.syncFilterColumns) return;
+    await nextTick();
+    const grid = getGrid();
+    await grid?.componentOnReady?.();
+    if (!grid || props.example !== example) return;
+    grid.filter = example.filter;
+    grid.columns = example.columns;
   },
   { flush: 'post' },
-)
+);
 
 watch(
   () => props.example.code,
-  async code => {
+  async (code) => {
     const html = await codeToHtml(code, {
       lang: 'tsx',
       theme: 'github-dark-high-contrast',
-    })
-    if (code === props.example.code) highlightedCode.value = html
+    });
+    if (code === props.example.code) highlightedCode.value = html;
   },
   { immediate: true },
-)
+);
 </script>
 
 <style lang="scss" scoped>

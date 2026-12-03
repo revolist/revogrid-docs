@@ -1,5 +1,5 @@
 // Snag your grid element from the DOM
-const grid = document.querySelector('revo-grid')
+const grid = document.querySelector('revo-grid');
 
 // Let the grid know about your columns and data
 grid.columns = [
@@ -17,7 +17,7 @@ grid.columns = [
         value || '',
       ),
   },
-]
+];
 // Here's your data, ready to be displayed
 grid.source = [
   {
@@ -25,4 +25,4 @@ grid.source = [
     second: 'Item description',
     //... Add more rows as needed
   },
-]
+];

@@ -5,9 +5,13 @@
       <h2>{{ title }}</h2>
       <p>{{ description }}</p>
       <div class="cta-actions">
-        <ProDocButton :href="primaryHref" :target="primaryTarget" :rel="primaryRel" arrow>{{
-          primaryLabel
-        }}</ProDocButton>
+        <ProDocButton
+          :href="primaryHref"
+          :target="primaryTarget"
+          :rel="primaryRel"
+          arrow
+          >{{ primaryLabel }}</ProDocButton
+        >
         <ProDocButton
           :href="secondaryHref"
           :target="secondaryTarget"
@@ -21,20 +25,20 @@
 </template>
 
 <script lang="ts" setup>
-import ProDocButton from './ProDocButton.vue'
+import ProDocButton from './ProDocButton.vue';
 
 defineProps<{
-  title: string
-  description: string
-  primaryHref: string
-  primaryLabel: string
-  primaryTarget?: string
-  primaryRel?: string
-  secondaryHref: string
-  secondaryLabel: string
-  secondaryTarget?: string
-  secondaryRel?: string
-}>()
+  title: string;
+  description: string;
+  primaryHref: string;
+  primaryLabel: string;
+  primaryTarget?: string;
+  primaryRel?: string;
+  secondaryHref: string;
+  secondaryLabel: string;
+  secondaryTarget?: string;
+  secondaryRel?: string;
+}>();
 </script>
 
 <style lang="scss" scoped>

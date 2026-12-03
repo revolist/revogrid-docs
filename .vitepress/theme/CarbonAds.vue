@@ -6,10 +6,10 @@
   />
 </template>
 <script lang="ts" setup>
-import { useData } from 'vitepress'
+import { useData } from 'vitepress';
 
-const { theme } = useData()
-import VPDocAsideCarbonAds from 'vitepress/dist/client/theme-default/components/VPDocAsideCarbonAds.vue'
+const { theme } = useData();
+import VPDocAsideCarbonAds from 'vitepress/dist/client/theme-default/components/VPDocAsideCarbonAds.vue';
 </script>
 
 <style lang="scss" scoped>

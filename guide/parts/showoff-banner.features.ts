@@ -11,4 +11,4 @@ export const features = [
     name: 'Powerhouse',
     desc: 'Packed with drag & drop, formulas, master rows and CRUD magic! <br/>Plus, dark mode and import/export tools—build apps faster than ever!',
   },
-]
+];

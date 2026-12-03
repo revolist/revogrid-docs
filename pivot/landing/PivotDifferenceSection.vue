@@ -16,12 +16,14 @@
             <span>✓</span><strong>{{ item.title }}</strong> {{ item.text }}
           </li>
         </ul>
-        <div class="diff-note">Pivot is a plugin. RevoGrid is the foundation.</div>
+        <div class="diff-note">
+          Pivot is a plugin. RevoGrid is the foundation.
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
-import { REVO, TYPICAL } from './pivotLandingData'
+import { REVO, TYPICAL } from './pivotLandingData';
 </script>

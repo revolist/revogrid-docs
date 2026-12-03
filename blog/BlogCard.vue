@@ -1,6 +1,10 @@
 <template>
   <article class="blog-card" :class="{ 'blog-card--featured': featured }">
-    <a class="blog-card__link" :href="withBase(post.url)" :aria-labelledby="`post-${id}`">
+    <a
+      class="blog-card__link"
+      :href="withBase(post.url)"
+      :aria-labelledby="`post-${id}`"
+    >
       <div class="blog-card__media" :data-topic="post.topic">
         <img
           :src="withBase(post.image)"
@@ -15,16 +19,26 @@
       <div class="blog-card__content">
         <div class="blog-card__eyebrow">
           <span>{{ featured ? 'Featured article' : post.topic }}</span
-          ><span v-if="featured" class="blog-card__featured-mark" aria-hidden="true">↗</span>
+          ><span
+            v-if="featured"
+            class="blog-card__featured-mark"
+            aria-hidden="true"
+            >↗</span
+          >
         </div>
-        <component :is="featured ? 'h2' : 'h3'" :id="`post-${id}`" class="ignore-header">{{
-          post.cardTitle
-        }}</component>
+        <component
+          :is="featured ? 'h2' : 'h3'"
+          :id="`post-${id}`"
+          class="ignore-header"
+          >{{ post.cardTitle }}</component
+        >
         <p>{{ post.excerpt }}</p>
         <div class="blog-card__footer">
           <span>{{ post.readingTime }}</span
           ><span aria-hidden="true">·</span>
-          <time v-if="post.date" :datetime="post.date">{{ post.dateLabel }}</time>
+          <time v-if="post.date" :datetime="post.date">{{
+            post.dateLabel
+          }}</time>
           <span v-else>Engineering guide</span>
           <span class="blog-card__arrow" aria-hidden="true">↗</span>
         </div>
@@ -33,11 +47,14 @@
   </article>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
-import { withBase } from 'vitepress'
-import type { BlogPost } from './blog'
-const props = defineProps<{ post: BlogPost; featured?: boolean }>()
-const id = computed(() => `${props.featured ? 'featured-' : ''}${props.post.url.split('/').pop()}`)
+import { computed } from 'vue';
+import { withBase } from 'vitepress';
+import type { BlogPost } from './blog';
+const props = defineProps<{ post: BlogPost; featured?: boolean }>();
+const id = computed(
+  () =>
+    `${props.featured ? 'featured-' : ''}${props.post.url.split('/').pop()}`,
+);
 </script>
 <style>
 .blog-page,

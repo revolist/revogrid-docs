@@ -1,16 +1,16 @@
-import type { ColumnFilterConfig } from '@revolist/revogrid'
-import { FIlTER_SLIDER } from '@revolist/revogrid-pro'
+import type { ColumnFilterConfig } from '@revolist/revogrid';
+import { FIlTER_SLIDER } from '@revolist/revogrid-pro';
 
 type FilterConfigOptions = {
-  applyGrowthFilter?: boolean
-  syncCellTemplate?: boolean
-}
+  applyGrowthFilter?: boolean;
+  syncCellTemplate?: boolean;
+};
 
 export function createFilterConfig({
   applyGrowthFilter = false,
   syncCellTemplate = false,
 }: FilterConfigOptions = {}): ColumnFilterConfig {
-  const formatGrowthPercent = (value: number) => `${(value * 100).toFixed(1)}%`
+  const formatGrowthPercent = (value: number) => `${(value * 100).toFixed(1)}%`;
 
   return {
     allowDuplicateOperators: true,
@@ -36,11 +36,13 @@ export function createFilterConfig({
     slider: {
       showRangeDisplay: true,
       showRangeInputs: true,
-      formatValue: applyGrowthFilter ? formatGrowthPercent : value => `${value}%`,
+      formatValue: applyGrowthFilter
+        ? formatGrowthPercent
+        : (value) => `${value}%`,
       formatInputValue: applyGrowthFilter ? formatGrowthPercent : undefined,
       parseInputValue: applyGrowthFilter
-        ? value => Number(value.replace('%', '').trim()) / 100
+        ? (value) => Number(value.replace('%', '').trim()) / 100
         : undefined,
     },
-  }
+  };
 }

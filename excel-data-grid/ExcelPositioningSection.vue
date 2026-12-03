@@ -16,7 +16,9 @@
           <span>{{ content.spreadsheet.label }}</span>
           <h3>{{ content.spreadsheet.title }}</h3>
           <ul>
-            <li v-for="item in content.spreadsheet.items" :key="item"><i>—</i>{{ item }}</li>
+            <li v-for="item in content.spreadsheet.items" :key="item">
+              <i>—</i>{{ item }}
+            </li>
           </ul>
         </article>
         <article class="is-revogrid">
@@ -34,8 +36,8 @@
 </template>
 
 <script setup lang="ts">
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import type { ExcelLandingContent } from './excelLandingContent'
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['positioning'] }>()
+defineProps<{ content: ExcelLandingContent['positioning'] }>();
 </script>

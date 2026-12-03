@@ -6,7 +6,7 @@
 </template>
 
 <script>
-import VGrid from '@revolist/vue-datagrid' // Import the VGrid component
+import VGrid from '@revolist/vue-datagrid'; // Import the VGrid component
 
 export default {
   name: 'App',
@@ -21,7 +21,7 @@ export default {
       ],
       // Define the data source for the grid
       rows: [{ name: '1', details: 'Item 1' }],
-    }
+    };
   },
-}
+};
 </script>

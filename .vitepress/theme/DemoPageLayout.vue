@@ -1,61 +1,109 @@
 <template>
-  <div class="demo-page-layout" :class="{ 'demo-page-layout--embedded': embeddedHeader }" :data-demo-id="demoId">
-    <h1 v-if="embeddedHeader && !embeddedHeaderSlots" class="demo-page-sr-title">{{ config.title }}</h1>
+  <div
+    class="demo-page-layout"
+    :class="{ 'demo-page-layout--embedded': embeddedHeader }"
+    :data-demo-id="demoId"
+  >
+    <h1
+      v-if="embeddedHeader && !embeddedHeaderSlots"
+      class="demo-page-sr-title"
+    >
+      {{ config.title }}
+    </h1>
     <header v-show="!embeddedHeader" class="demo-page-header">
       <div v-if="!embeddedHeader" class="demo-page-heading">
         <div class="demo-page-title-row">
           <h1>{{ config.title }}</h1>
-          <span class="demo-page-plan" :class="`demo-page-plan--${config.demo.planId}`">{{
-            config.demo.planId === 'pro-advanced' ? 'Advanced' : config.planLabel
-          }}</span>
+          <span
+            class="demo-page-plan"
+            :class="`demo-page-plan--${config.demo.planId}`"
+            >{{
+              config.demo.planId === 'pro-advanced'
+                ? 'Advanced'
+                : config.planLabel
+            }}</span
+          >
         </div>
         <p>{{ config.description }}</p>
       </div>
 
-      <Teleport :to="embeddedHeaderSlots?.actions ?? 'body'" :disabled="!embeddedHeader || !embeddedHeaderSlots">
-      <div class="demo-page-header-actions" aria-label="Demo actions">
-        <button
-          v-if="sources"
-          ref="sourceButtonRef"
-          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action' : 'rg-btn rg-btn--medium rg-btn-secondary'"
-          :aria-label="embeddedHeader ? 'Code' : undefined"
-          :title="embeddedHeader ? 'Code' : undefined"
-          type="button"
-          :aria-expanded="sourceOpen"
-          @click="openSource"
-        >
-          <FontAwesomeSvgIcon name="code" /><span v-if="!embeddedHeader">Code</span>
-        </button>
-        <a
-          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action' : 'rg-btn rg-btn--medium rg-btn-secondary'"
-          :aria-label="embeddedHeader ? 'GitHub' : undefined"
-          :title="embeddedHeader ? 'GitHub' : undefined"
-          :href="config.implementationUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          ><FontAwesomeSvgIcon name="github" /><span v-if="!embeddedHeader">GitHub</span></a
-        >
-        <span id="demo-feedback-trigger-host" :data-ui-buttons="embeddedHeader || undefined" />
-        <a
-          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-primary' : 'rg-btn rg-btn--medium'"
-          :href="primaryCtaHref"
-          @click="trackCta('header', 'try_in_project')"
-        >
-          Try in your app
-        </a>
-      </div>
+      <Teleport
+        :to="embeddedHeaderSlots?.actions ?? 'body'"
+        :disabled="!embeddedHeader || !embeddedHeaderSlots"
+      >
+        <div class="demo-page-header-actions" aria-label="Demo actions">
+          <button
+            v-if="sources"
+            ref="sourceButtonRef"
+            :class="
+              embeddedHeader
+                ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action'
+                : 'rg-btn rg-btn--medium rg-btn-secondary'
+            "
+            :aria-label="embeddedHeader ? 'Code' : undefined"
+            :title="embeddedHeader ? 'Code' : undefined"
+            type="button"
+            :aria-expanded="sourceOpen"
+            @click="openSource"
+          >
+            <FontAwesomeSvgIcon name="code" /><span v-if="!embeddedHeader"
+              >Code</span
+            >
+          </button>
+          <a
+            :class="
+              embeddedHeader
+                ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action'
+                : 'rg-btn rg-btn--medium rg-btn-secondary'
+            "
+            :aria-label="embeddedHeader ? 'GitHub' : undefined"
+            :title="embeddedHeader ? 'GitHub' : undefined"
+            :href="config.implementationUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><FontAwesomeSvgIcon name="github" /><span v-if="!embeddedHeader"
+              >GitHub</span
+            ></a
+          >
+          <span
+            id="demo-feedback-trigger-host"
+            :data-ui-buttons="embeddedHeader || undefined"
+          />
+          <a
+            :class="
+              embeddedHeader
+                ? 'rv-btn rv-btn-lg rv-btn-primary'
+                : 'rg-btn rg-btn--medium'
+            "
+            :href="primaryCtaHref"
+            @click="trackCta('header', 'try_in_project')"
+          >
+            Try in your app
+          </a>
+        </div>
       </Teleport>
     </header>
-    <Teleport v-if="embeddedHeader && embeddedHeaderSlots" :to="embeddedHeaderSlots.titleSuffix">
-      <span class="demo-page-plan" :class="`demo-page-plan--${config.demo.planId}`">{{
-        config.demo.planId === 'pro-advanced' ? 'Advanced' : config.planLabel
-      }}</span>
+    <Teleport
+      v-if="embeddedHeader && embeddedHeaderSlots"
+      :to="embeddedHeaderSlots.titleSuffix"
+    >
+      <span
+        class="demo-page-plan"
+        :class="`demo-page-plan--${config.demo.planId}`"
+        >{{
+          config.demo.planId === 'pro-advanced' ? 'Advanced' : config.planLabel
+        }}</span
+      >
     </Teleport>
 
     <div class="demo-page-stage" :class="{ 'source-open': sourceOpen }">
       <div ref="workspaceRef" class="demo-page-workspace">
         <ClientOnly>
-          <slot :set-header-slots="setHeaderSlots" :title="config.title" :description="config.description" />
+          <slot
+            :set-header-slots="setHeaderSlots"
+            :title="config.title"
+            :description="config.description"
+          />
         </ClientOnly>
       </div>
       <DemoSourcePanel
@@ -72,58 +120,75 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, shallowRef } from 'vue'
-import { useData } from 'vitepress'
-import type { DemoId } from '../../commercial/productCatalog'
-import { createDemoPageAnalyticsEvent, getDemoPageConfig } from './demoPageLayout'
-import { getAnalyticsExperimentVariant, trackSiteAnalytics } from './siteAnalytics'
-import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue'
-import DemoSourcePanel from './DemoSourcePanel.vue'
-import { getDemoSources, type DemoSourceFramework } from './demoSources'
-import '@revolist/ui/styles.css'
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+} from 'vue';
+import { useData } from 'vitepress';
+import type { DemoId } from '../../commercial/productCatalog';
+import {
+  createDemoPageAnalyticsEvent,
+  getDemoPageConfig,
+} from './demoPageLayout';
+import {
+  getAnalyticsExperimentVariant,
+  trackSiteAnalytics,
+} from './siteAnalytics';
+import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
+import DemoSourcePanel from './DemoSourcePanel.vue';
+import { getDemoSources, type DemoSourceFramework } from './demoSources';
+import '@revolist/ui/styles.css';
 
 interface EmbeddedHeaderSlots {
-  titleSuffix: HTMLElement
-  actions: HTMLElement
+  titleSuffix: HTMLElement;
+  actions: HTMLElement;
 }
 
-const props = defineProps<{ demoId: DemoId; embeddedHeader?: boolean }>()
-const embeddedHeaderSlots = shallowRef<EmbeddedHeaderSlots | null>(null)
-const setHeaderSlots = (slots: EmbeddedHeaderSlots) => { embeddedHeaderSlots.value = slots }
-const config = computed(() => getDemoPageConfig(props.demoId))
-const workspaceRef = ref<HTMLElement>()
-const primaryCtaHref = ref(config.value.primaryCtaUrl)
-const sourceOpen = ref(false)
-const sourceButtonRef = ref<HTMLButtonElement>()
-let sourceReturnFocus: HTMLElement | undefined
-const { isDark } = useData()
-const sources = computed(() => getDemoSources(props.demoId))
+const props = defineProps<{ demoId: DemoId; embeddedHeader?: boolean }>();
+const embeddedHeaderSlots = shallowRef<EmbeddedHeaderSlots | null>(null);
+const setHeaderSlots = (slots: EmbeddedHeaderSlots) => {
+  embeddedHeaderSlots.value = slots;
+};
+const config = computed(() => getDemoPageConfig(props.demoId));
+const workspaceRef = ref<HTMLElement>();
+const primaryCtaHref = ref(config.value.primaryCtaUrl);
+const sourceOpen = ref(false);
+const sourceButtonRef = ref<HTMLButtonElement>();
+let sourceReturnFocus: HTMLElement | undefined;
+const { isDark } = useData();
+const sources = computed(() => getDemoSources(props.demoId));
 
-const observedGrids = new Set<HTMLElement>()
-let gridObserver: MutationObserver | undefined
+const observedGrids = new Set<HTMLElement>();
+let gridObserver: MutationObserver | undefined;
 
 const analyticsContext = () => {
-  const experimentVariant = getAnalyticsExperimentVariant(window.location)
-  return experimentVariant ? { experiment_variant: experimentVariant } : {}
-}
+  const experimentVariant = getAnalyticsExperimentVariant(window.location);
+  return experimentVariant ? { experiment_variant: experimentVariant } : {};
+};
 
 const hydratePrimaryCtaHref = () => {
-  const target = new URL(config.value.primaryCtaUrl, window.location.origin)
-  const experimentVariant = getAnalyticsExperimentVariant(window.location)
+  const target = new URL(config.value.primaryCtaUrl, window.location.origin);
+  const experimentVariant = getAnalyticsExperimentVariant(window.location);
   if (target.pathname === '/trial' && experimentVariant) {
-    target.searchParams.set('experiment_variant', experimentVariant)
+    target.searchParams.set('experiment_variant', experimentVariant);
   }
   primaryCtaHref.value =
     target.origin === window.location.origin
       ? `${target.pathname}${target.search}${target.hash}`
-      : target.href
-}
+      : target.href;
+};
 
-const pushAnalytics = (event: ReturnType<typeof createDemoPageAnalyticsEvent>, dedupeKey: string) =>
-  trackSiteAnalytics(event.event, event, dedupeKey)
+const pushAnalytics = (
+  event: ReturnType<typeof createDemoPageAnalyticsEvent>,
+  dedupeKey: string,
+) => trackSiteAnalytics(event.event, event, dedupeKey);
 
 const trackCta = (location: 'header', action: 'try_in_project') => {
-  const target = new URL(primaryCtaHref.value, window.location.origin)
+  const target = new URL(primaryCtaHref.value, window.location.origin);
   if (target.pathname === '/trial') {
     pushAnalytics(
       createDemoPageAnalyticsEvent('demo_trial_click', props.demoId, {
@@ -132,9 +197,9 @@ const trackCta = (location: 'header', action: 'try_in_project') => {
         ...analyticsContext(),
       }),
       `demo_trial_click:${props.demoId}:${location}:${action}`,
-    )
+    );
   }
-}
+};
 
 const trackImplementationOpen = () => {
   pushAnalytics(
@@ -143,19 +208,20 @@ const trackImplementationOpen = () => {
       implementation_url: config.value.implementationUrl,
     }),
     `demo_implementation_open:${props.demoId}:header`,
-  )
-}
+  );
+};
 const openSource = (event?: Event) => {
-  sourceReturnFocus = event?.target instanceof HTMLElement ? event.target : sourceButtonRef.value
-  sourceOpen.value = true
-  trackImplementationOpen()
-}
+  sourceReturnFocus =
+    event?.target instanceof HTMLElement ? event.target : sourceButtonRef.value;
+  sourceOpen.value = true;
+  trackImplementationOpen();
+};
 const closeSource = () => {
-  sourceOpen.value = false
+  sourceOpen.value = false;
   nextTick(() => {
-    ;(sourceReturnFocus ?? sourceButtonRef.value)?.focus()
-  })
-}
+    (sourceReturnFocus ?? sourceButtonRef.value)?.focus();
+  });
+};
 const trackSourceFramework = (framework: DemoSourceFramework) =>
   pushAnalytics(
     createDemoPageAnalyticsEvent('demo_action', props.demoId, {
@@ -164,7 +230,7 @@ const trackSourceFramework = (framework: DemoSourceFramework) =>
       ...analyticsContext(),
     }),
     `demo_source_framework:${props.demoId}:${framework}`,
-  )
+  );
 const trackSourceCopy = () =>
   pushAnalytics(
     createDemoPageAnalyticsEvent('demo_action', props.demoId, {
@@ -173,12 +239,14 @@ const trackSourceCopy = () =>
       ...analyticsContext(),
     }),
     `demo_source_copy:${props.demoId}`,
-  )
+  );
 const trackWorkspaceAction = (event: Event) => {
   const target =
-    event.target instanceof Element ? event.target.closest<HTMLElement>('[data-demo-action]') : null
-  const action = target?.dataset.demoAction
-  if (!action) return
+    event.target instanceof Element
+      ? event.target.closest<HTMLElement>('[data-demo-action]')
+      : null;
+  const action = target?.dataset.demoAction;
+  if (!action) return;
   pushAnalytics(
     createDemoPageAnalyticsEvent('demo_action', props.demoId, {
       action_id: action,
@@ -186,54 +254,62 @@ const trackWorkspaceAction = (event: Event) => {
       ...analyticsContext(),
     }),
     `demo_workspace_action:${props.demoId}:${action}`,
-  )
-}
+  );
+};
 const markDemoReady = () => {
   pushAnalytics(
-    createDemoPageAnalyticsEvent('demo_ready', props.demoId, analyticsContext()),
+    createDemoPageAnalyticsEvent(
+      'demo_ready',
+      props.demoId,
+      analyticsContext(),
+    ),
     `demo_ready:${props.demoId}`,
-  )
-}
+  );
+};
 
 const observeGrid = (grid: HTMLElement) => {
-  if (observedGrids.has(grid)) return
-  observedGrids.add(grid)
-  const readyGrid = grid as HTMLElement & { componentOnReady?: () => Promise<unknown> }
-  const readiness = readyGrid.componentOnReady?.() ?? Promise.resolve()
+  if (observedGrids.has(grid)) return;
+  observedGrids.add(grid);
+  const readyGrid = grid as HTMLElement & {
+    componentOnReady?: () => Promise<unknown>;
+  };
+  const readiness = readyGrid.componentOnReady?.() ?? Promise.resolve();
   void readiness
     .then(() => {
-      if (grid.isConnected) markDemoReady()
+      if (grid.isConnected) markDemoReady();
     })
-    .catch(() => undefined)
-}
+    .catch(() => undefined);
+};
 
 const scanForGrids = () => {
-  workspaceRef.value?.querySelectorAll<HTMLElement>('revo-grid').forEach(observeGrid)
-  observedGrids.forEach(grid => {
-    if (grid.isConnected) return
-    observedGrids.delete(grid)
-  })
-}
+  workspaceRef.value
+    ?.querySelectorAll<HTMLElement>('revo-grid')
+    .forEach(observeGrid);
+  observedGrids.forEach((grid) => {
+    if (grid.isConnected) return;
+    observedGrids.delete(grid);
+  });
+};
 
 onMounted(async () => {
-  await nextTick()
-  hydratePrimaryCtaHref()
+  await nextTick();
+  hydratePrimaryCtaHref();
   pushAnalytics(
     createDemoPageAnalyticsEvent('demo_view', props.demoId, analyticsContext()),
     `demo_view:${props.demoId}`,
-  )
-  scanForGrids()
-  if (!workspaceRef.value) return
-  workspaceRef.value.addEventListener('click', trackWorkspaceAction)
-  gridObserver = new MutationObserver(scanForGrids)
-  gridObserver.observe(workspaceRef.value, { childList: true, subtree: true })
-})
+  );
+  scanForGrids();
+  if (!workspaceRef.value) return;
+  workspaceRef.value.addEventListener('click', trackWorkspaceAction);
+  gridObserver = new MutationObserver(scanForGrids);
+  gridObserver.observe(workspaceRef.value, { childList: true, subtree: true });
+});
 
 onBeforeUnmount(() => {
-  workspaceRef.value?.removeEventListener('click', trackWorkspaceAction)
-  gridObserver?.disconnect()
-  observedGrids.clear()
-})
+  workspaceRef.value?.removeEventListener('click', trackWorkspaceAction);
+  gridObserver?.disconnect();
+  observedGrids.clear();
+});
 </script>
 
 <style lang="scss" scoped>
@@ -320,7 +396,11 @@ $max-content-width: 1240px;
 }
 
 .demo-page-feature-badges--pro-advanced li {
-  border-color: color-mix(in srgb, var(--vp-c-brand-1) 24%, var(--vp-c-divider));
+  border-color: color-mix(
+    in srgb,
+    var(--vp-c-brand-1) 24%,
+    var(--vp-c-divider)
+  );
   background: color-mix(in srgb, var(--vp-c-brand-1) 7%, var(--vp-c-bg));
   color: var(--vp-c-brand-1);
 }
@@ -386,12 +466,20 @@ $max-content-width: 1240px;
 }
 
 .demo-page-button--primary {
-  background: linear-gradient(135deg, var(--demo-page-green), var(--vp-c-brand-2));
+  background: linear-gradient(
+    135deg,
+    var(--demo-page-green),
+    var(--vp-c-brand-2)
+  );
   color: var(--vp-button-brand-text);
 }
 
 .demo-page-button--primary:hover {
-  background: linear-gradient(135deg, var(--demo-page-green-dark), var(--demo-page-green));
+  background: linear-gradient(
+    135deg,
+    var(--demo-page-green-dark),
+    var(--demo-page-green)
+  );
   color: var(--vp-button-brand-text);
 }
 
@@ -402,7 +490,11 @@ $max-content-width: 1240px;
 }
 
 .demo-page-button--secondary:hover {
-  border-color: color-mix(in srgb, var(--demo-page-green) 54%, var(--vp-c-divider));
+  border-color: color-mix(
+    in srgb,
+    var(--demo-page-green) 54%,
+    var(--vp-c-divider)
+  );
   color: var(--vp-c-text-1);
 }
 
@@ -677,7 +769,11 @@ $max-content-width: 1240px;
   font-weight: 600;
 }
 .demo-page-button--primary {
-  border-color: color-mix(in srgb, var(--demo-page-green) 82%, var(--vp-c-text-1));
+  border-color: color-mix(
+    in srgb,
+    var(--demo-page-green) 82%,
+    var(--vp-c-text-1)
+  );
   background: var(--demo-page-green);
   color: #fff;
 }
@@ -827,9 +923,12 @@ $max-content-width: 1240px;
 }
 
 /* These standalone examples provide their own intro; the docs shell already has one. */
-.demo-page-layout[data-demo-id='pivot-charts'] :deep(.pivot-dashboard > .dashboard-header),
-.demo-page-layout[data-demo-id='pivot-operations'] :deep(.operations-demo > .page-header),
-.demo-page-layout[data-demo-id='pivot-scale'] :deep(.scale-demo > .scale-header) {
+.demo-page-layout[data-demo-id='pivot-charts']
+  :deep(.pivot-dashboard > .dashboard-header),
+.demo-page-layout[data-demo-id='pivot-operations']
+  :deep(.operations-demo > .page-header),
+.demo-page-layout[data-demo-id='pivot-scale']
+  :deep(.scale-demo > .scale-header) {
   display: none;
 }
 
@@ -871,11 +970,16 @@ $max-content-width: 1240px;
   background: transparent;
 }
 
-.demo-page-layout[data-demo-id='event-scheduler'] :deep(.event-scheduler-shift-week-demo),
-.demo-page-layout[data-demo-id='event-scheduler'] :deep(.event-scheduler-shift-week-main),
-.demo-page-layout[data-demo-id='event-scheduler'] :deep(.event-scheduler-shift-week-sidebar),
-.demo-page-layout[data-demo-id='event-scheduler'] :deep(.event-scheduler-shift-week-toolbar),
-.demo-page-layout[data-demo-id='event-scheduler'] :deep(.event-scheduler-shift-week-table) {
+.demo-page-layout[data-demo-id='event-scheduler']
+  :deep(.event-scheduler-shift-week-demo),
+.demo-page-layout[data-demo-id='event-scheduler']
+  :deep(.event-scheduler-shift-week-main),
+.demo-page-layout[data-demo-id='event-scheduler']
+  :deep(.event-scheduler-shift-week-sidebar),
+.demo-page-layout[data-demo-id='event-scheduler']
+  :deep(.event-scheduler-shift-week-toolbar),
+.demo-page-layout[data-demo-id='event-scheduler']
+  :deep(.event-scheduler-shift-week-table) {
   background: transparent;
 }
 
@@ -987,7 +1091,9 @@ $max-content-width: 1240px;
     width: 36px;
     padding: 0;
   }
-  .demo-page-layout--embedded .demo-page-header-actions > a.rv-btn:not(.rv-btn-primary) {
+  .demo-page-layout--embedded
+    .demo-page-header-actions
+    > a.rv-btn:not(.rv-btn-primary) {
     grid-column: auto;
   }
   .demo-page-layout--embedded .demo-page-header-actions > .rv-btn-primary {
@@ -996,7 +1102,9 @@ $max-content-width: 1240px;
 }
 @media (max-width: 959px) {
   .demo-page-layout--embedded {
-    height: calc(100dvh - var(--vp-nav-height, 64px) - var(--vp-local-nav-height, 48px));
+    height: calc(
+      100dvh - var(--vp-nav-height, 64px) - var(--vp-local-nav-height, 48px)
+    );
     padding-top: 16px;
   }
 }

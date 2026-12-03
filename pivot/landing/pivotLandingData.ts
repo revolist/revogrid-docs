@@ -1,22 +1,23 @@
-export type AggMode = 'sum' | 'avg' | 'count'
+export type AggMode = 'sum' | 'avg' | 'count';
 
-export const RV_GRID_BASE_URL = import.meta.env.VITE_RV_GRID_BASE_URL || 'https://rv-grid.com'
+export const RV_GRID_BASE_URL =
+  import.meta.env.VITE_RV_GRID_BASE_URL || 'https://rv-grid.com';
 export const RV_GRID_PRO_BASE_URL =
-  import.meta.env.VITE_RV_GRID_PRO_BASE_URL || 'https://pro.rv-grid.com'
+  import.meta.env.VITE_RV_GRID_PRO_BASE_URL || 'https://pro.rv-grid.com';
 
 export type PivotRawRow = {
-  region: string
-  product: string
-  quarter: string
-  rev: number
-}
+  region: string;
+  product: string;
+  quarter: string;
+  rev: number;
+};
 
-export const AGG_MODES: AggMode[] = ['sum', 'avg', 'count']
-export const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4']
-export const REGIONS = ['EMEA', 'Americas', 'APAC']
-export const PRODUCTS = ['Pro', 'Advanced']
+export const AGG_MODES: AggMode[] = ['sum', 'avg', 'count'];
+export const QUARTERS = ['Q1', 'Q2', 'Q3', 'Q4'];
+export const REGIONS = ['EMEA', 'Americas', 'APAC'];
+export const PRODUCTS = ['Pro', 'Advanced'];
 
-export const PIVOT_DOCS_URL = `${RV_GRID_PRO_BASE_URL}/guides/pivot/`
+export const PIVOT_DOCS_URL = `${RV_GRID_PRO_BASE_URL}/guides/pivot/`;
 
 export const RAW: PivotRawRow[] = [
   { region: 'EMEA', product: 'Pro', quarter: 'Q1', rev: 84200 },
@@ -43,7 +44,7 @@ export const RAW: PivotRawRow[] = [
   { region: 'APAC', product: 'Advanced', quarter: 'Q2', rev: 112300 },
   { region: 'APAC', product: 'Advanced', quarter: 'Q3', rev: 94500 },
   { region: 'APAC', product: 'Advanced', quarter: 'Q4', rev: 128600 },
-]
+];
 
 export const FRAMEWORKS = [
   { name: 'Vue', color: '#41B883' },
@@ -51,14 +52,14 @@ export const FRAMEWORKS = [
   { name: 'React', color: '#61DAFB' },
   { name: 'Svelte', color: '#FF3E00' },
   { name: 'JavaScript', color: '#F7DF1E' },
-]
+];
 
 export const STATS = [
   { value: '900K<span>+</span>', label: 'JSDELIVR downloads / mo' },
   { value: '3.4K<span>+</span>', label: 'GitHub stars' },
   { value: '8K<span>+</span>', label: 'Developers using RevoGrid' },
   { value: 'v4<span>.x</span>', label: 'Latest stable release' },
-]
+];
 
 export const CAPABILITIES = [
   {
@@ -97,7 +98,7 @@ export const CAPABILITIES = [
     title: 'Flexible column structure',
     text: "Dynamic column generation from data values. Fully compatible with RevoGrid's column type system.",
   },
-]
+];
 
 export const TYPICAL = [
   'Pivot runs server-side - every filter change triggers a network request and full reload',
@@ -105,19 +106,41 @@ export const TYPICAL = [
   'Custom cell renderers require patching or forking internal library code',
   'Separate component means separate styling, separate event model, separate state',
   'Enterprise licensing spikes with per-row, per-app, or per-deployment models',
-]
+];
 
 export const REVO = [
-  { title: 'Fully client-side.', text: 'Aggregation runs locally - UI stays responsive at scale.' },
-  { title: 'Native virtual rendering.', text: 'Only visible cells touch the DOM.' },
+  {
+    title: 'Fully client-side.',
+    text: 'Aggregation runs locally - UI stays responsive at scale.',
+  },
+  {
+    title: 'Native virtual rendering.',
+    text: 'Only visible cells touch the DOM.',
+  },
   { title: 'First-class cells.', text: 'Every pivot cell is a RevoGrid cell.' },
-  { title: 'One grid, all modes.', text: 'Pivot, flat, and group view via configuration.' },
-  { title: 'Per-seat pricing.', text: 'No row limits, deployment restrictions, or per-app fees.' },
-]
+  {
+    title: 'One grid, all modes.',
+    text: 'Pivot, flat, and group view via configuration.',
+  },
+  {
+    title: 'Per-seat pricing.',
+    text: 'No row limits, deployment restrictions, or per-app fees.',
+  },
+];
 
 export const COMPARE = [
-  { feature: 'Client-side aggregation', revo: '✓ Smart Cache', ag: '✓', generic: '✓' },
-  { feature: 'Virtual row + column rendering', revo: '✓ Native', ag: '✓', generic: '✕ DOM-heavy' },
+  {
+    feature: 'Client-side aggregation',
+    revo: '✓ Smart Cache',
+    ag: '✓',
+    generic: '✓',
+  },
+  {
+    feature: 'Virtual row + column rendering',
+    revo: '✓ Native',
+    ag: '✓',
+    generic: '✕ DOM-heavy',
+  },
   {
     feature: 'Custom cell renderers in pivot',
     revo: '✓ Full access',
@@ -136,14 +159,19 @@ export const COMPARE = [
     ag: 'React, Vue, Angular',
     generic: 'Varies',
   },
-  { feature: 'Open-source base layer', revo: '✓ MIT core', ag: '✕ Fully commercial', generic: '✓' },
+  {
+    feature: 'Open-source base layer',
+    revo: '✓ MIT core',
+    ag: '✕ Fully commercial',
+    generic: '✓',
+  },
   {
     feature: 'Pricing model',
     revo: 'Per-seat, no row/app limits',
     ag: 'Per-dev, costly at scale',
     generic: 'Free / inconsistent',
   },
-]
+];
 
 export const USE_CASES = [
   {
@@ -170,7 +198,7 @@ export const USE_CASES = [
     text: 'Replace a BI iframe with a native pivot that matches your design system.',
     tag: 'BI · data product · analytics',
   },
-]
+];
 
 export const REVO_FEATURES = [
   'Framework-agnostic - React, Vue, Angular, Svelte, vanilla JS',
@@ -178,4 +206,4 @@ export const REVO_FEATURES = [
   'Spreadsheet-like UX - inline editing, multi-select, clipboard',
   'Plugin architecture - custom column types, editors, renderers',
   'Open-core - MIT base layer + Pro plugin tier',
-]
+];

@@ -1,26 +1,29 @@
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute } from 'vitepress'
+import { computed } from 'vue';
+import { useRoute } from 'vitepress';
 
-const route = useRoute()
+const route = useRoute();
 
 const framework = computed(() => {
-  const path = route.path
+  const path = route.path;
 
   if (path.includes('/guide/react/') || path.includes('/guide/demos/react/')) {
-    return 'react'
+    return 'react';
   }
 
   if (path.includes('/guide/vue') || path.includes('/guide/demos/vue/')) {
-    return 'vue'
+    return 'vue';
   }
 
-  if (path.includes('/guide/angular/') || path.includes('/guide/demos/angular/')) {
-    return 'angular'
+  if (
+    path.includes('/guide/angular/') ||
+    path.includes('/guide/demos/angular/')
+  ) {
+    return 'angular';
   }
 
-  return 'ts'
-})
+  return 'ts';
+});
 </script>
 
 <template>

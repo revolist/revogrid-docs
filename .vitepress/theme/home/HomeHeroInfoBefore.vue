@@ -11,13 +11,15 @@
 </template>
 
 <script lang="ts" setup>
-import { useData } from 'vitepress'
-import { computed } from 'vue'
-const { frontmatter } = useData()
+import { useData } from 'vitepress';
+import { computed } from 'vue';
+const { frontmatter } = useData();
 const value = computed(() => {
-  return frontmatter.value.hero?.banner ?? {}
-})
-const eyebrow = computed(() => frontmatter.value.hero?.eyebrow ?? 'High-performance data grid')
+  return frontmatter.value.hero?.banner ?? {};
+});
+const eyebrow = computed(
+  () => frontmatter.value.hero?.eyebrow ?? 'High-performance data grid',
+);
 </script>
 
 <style lang="scss" scoped>

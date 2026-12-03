@@ -1,5 +1,8 @@
 <template>
-  <div class="rg-module-preview" :class="[`rg-module-preview--${type}`, { 'is-playing': playing }]">
+  <div
+    class="rg-module-preview"
+    :class="[`rg-module-preview--${type}`, { 'is-playing': playing }]"
+  >
     <div class="rg-module-preview-inner">
       <div v-show="!playing" class="rg-module-front">
         <img
@@ -49,36 +52,36 @@
 </template>
 
 <script lang="ts" setup>
-import { nextTick, onBeforeUnmount, ref } from 'vue'
+import { nextTick, onBeforeUnmount, ref } from 'vue';
 
 const props = defineProps<{
-  type: string
-  title?: string
-  thumbnail?: string
-  videoUrl?: string
-}>()
+  type: string;
+  title?: string;
+  thumbnail?: string;
+  videoUrl?: string;
+}>();
 
-const playing = ref(false)
-const videoEl = ref<HTMLVideoElement | null>(null)
+const playing = ref(false);
+const videoEl = ref<HTMLVideoElement | null>(null);
 
 async function play() {
-  if (!props.videoUrl) return
-  playing.value = true
-  await nextTick()
-  if (!videoEl.value) return
-  videoEl.value.currentTime = 0
+  if (!props.videoUrl) return;
+  playing.value = true;
+  await nextTick();
+  if (!videoEl.value) return;
+  videoEl.value.currentTime = 0;
   await videoEl.value.play().catch(() => {
-    playing.value = false
-  })
+    playing.value = false;
+  });
 }
 
 function close() {
-  playing.value = false
-  if (!videoEl.value) return
-  videoEl.value.pause()
+  playing.value = false;
+  if (!videoEl.value) return;
+  videoEl.value.pause();
 }
 
-onBeforeUnmount(close)
+onBeforeUnmount(close);
 </script>
 
 <style lang="scss" scoped>

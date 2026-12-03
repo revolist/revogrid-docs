@@ -1,48 +1,65 @@
-import { ADVANCED_GRID_SHOWCASES, type AdvancedGridShowcaseId } from '../../commercial/advancedGridShowcases.ts'
+import {
+  ADVANCED_GRID_SHOWCASES,
+  type AdvancedGridShowcaseId,
+} from '../../commercial/advancedGridShowcases.ts';
 import {
   PRODUCT_CATALOG,
   type CatalogDemo,
   type DemoId,
   type PlanId,
-} from '../../commercial/productCatalog'
+} from '../../commercial/productCatalog';
 
-export const DEMO_PAGE_LAYOUT_VERSION = 'demo-page-v3' as const
+export const DEMO_PAGE_LAYOUT_VERSION = 'demo-page-v3' as const;
 
 export interface DemoFeatureBadge {
-  label: string
-  source: string
+  label: string;
+  source: string;
 }
 
 export interface DemoPageContent {
-  title: string
-  description: string
-  implementationUrl: string
-  featureBadges: readonly DemoFeatureBadge[]
+  title: string;
+  description: string;
+  implementationUrl: string;
+  featureBadges: readonly DemoFeatureBadge[];
 }
 
 export interface DemoPageConfig extends DemoPageContent {
-  demo: CatalogDemo
-  planLabel: 'Free' | 'Pro Lite' | 'Pro Advanced'
-  primaryCtaUrl: string
-  pricingUrl: string
+  demo: CatalogDemo;
+  planLabel: 'Free' | 'Pro Lite' | 'Pro Advanced';
+  primaryCtaUrl: string;
+  pricingUrl: string;
 }
 
 const advancedGridContent = Object.fromEntries(
-  ADVANCED_GRID_SHOWCASES.map(({ id, title, description, directory, source }) => [id, {
-    title, description,
-    implementationUrl: id === 'category-forecast'
-      ? 'https://github.com/revolist/revogrid-demos/blob/main/pro-category-forecast/src/forecast.ts'
-      : `https://github.com/revolist/revogrid-demos/blob/main/pro-advanced-grids/src/examples/${directory}/${source}`,
-    featureBadges: [{ label: 'Interactive data grid', source: '@revolist/revogrid + @revolist/revogrid-pro' }],
-  }]),
-) as Record<AdvancedGridShowcaseId, DemoPageContent>
+  ADVANCED_GRID_SHOWCASES.map(
+    ({ id, title, description, directory, source }) => [
+      id,
+      {
+        title,
+        description,
+        implementationUrl:
+          id === 'category-forecast'
+            ? 'https://github.com/revolist/revogrid-demos/blob/main/pro-category-forecast/src/forecast.ts'
+            : `https://github.com/revolist/revogrid-demos/blob/main/pro-advanced-grids/src/examples/${directory}/${source}`,
+        featureBadges: [
+          {
+            label: 'Interactive data grid',
+            source: '@revolist/revogrid + @revolist/revogrid-pro',
+          },
+        ],
+      },
+    ],
+  ),
+) as Record<AdvancedGridShowcaseId, DemoPageContent>;
 
 const DEMO_PAGE_CONTENT = {
   ...advancedGridContent,
   'grid-at-scale': {
     title: 'Grid at Scale Demo',
-    description: 'Explore fast editing, filtering, and sorting across a large virtualized dataset.',
-    implementationUrl: 'https://github.com/revolist/revogrid-demos/blob/main/core-free/src/hr.vue',
+    description:
+      'Explore fast editing, filtering, and sorting across a large virtualized dataset.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/blob/main/core-free/src/hr.vue',
     featureBadges: [],
   },
   'ai-agent': {
@@ -79,7 +96,10 @@ const DEMO_PAGE_CONTENT = {
         source: 'FilterHeaderPlugin + filterHeaderTemplate',
       },
       { label: 'Hide columns', source: 'ColumnHidePlugin' },
-      { label: 'Grouping summaries', source: 'Core grouping API + groupLabelTemplate' },
+      {
+        label: 'Grouping summaries',
+        source: 'Core grouping API + groupLabelTemplate',
+      },
       {
         label: 'Advanced column types',
         source:
@@ -91,21 +111,32 @@ const DEMO_PAGE_CONTENT = {
   },
   'audit-history': {
     title: 'Audit History Demo',
-    description: 'Compare revisions, export records, and restore earlier values.',
+    description:
+      'Compare revisions, export records, and restore earlier values.',
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/blob/main/pro-audit-history/src/audit-history.vue',
     featureBadges: [
       { label: 'Change log', source: 'AuditHistoryPlugin' },
       { label: 'Audit panel', source: 'defineAuditHistoryPanel' },
-      { label: 'Compare revisions', source: 'AuditHistoryPanelOptions.allowCompare' },
-      { label: 'Export audit records', source: 'AuditHistoryPanelOptions.allowExport' },
-      { label: 'Restore changes', source: 'AuditHistoryPanelOptions.restoreActions' },
+      {
+        label: 'Compare revisions',
+        source: 'AuditHistoryPanelOptions.allowCompare',
+      },
+      {
+        label: 'Export audit records',
+        source: 'AuditHistoryPanelOptions.allowExport',
+      },
+      {
+        label: 'Restore changes',
+        source: 'AuditHistoryPanelOptions.restoreActions',
+      },
       { label: 'Change highlighting', source: 'CellFlashPlugin' },
     ],
   },
   'column-collapse': {
     title: 'Column Collapse Demo',
-    description: 'Collapsible groups, sealed summaries, filtering, selection & responsive columns.',
+    description:
+      'Collapsible groups, sealed summaries, filtering, selection & responsive columns.',
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/blob/main/pro-column-collapse/src/column-collapse.vue',
     featureBadges: [
@@ -125,7 +156,10 @@ const DEMO_PAGE_CONTENT = {
       'https://github.com/revolist/revogrid-demos/blob/main/pro-data-grid-context-menu/src/data-grid-context-menu.vue',
     featureBadges: [
       { label: 'Context menu', source: 'DataGridContextMenuPlugin' },
-      { label: 'Cell formats', source: 'DataGridContextMenuPlugin formatting runtime' },
+      {
+        label: 'Cell formats',
+        source: 'DataGridContextMenuPlugin formatting runtime',
+      },
       { label: 'Multi-range selection', source: 'MultiRangeSelectionPlugin' },
       { label: 'Context filters', source: 'AdvanceFilterPlugin' },
       { label: 'Excel export', source: 'ExportExcelPlugin' },
@@ -142,13 +176,17 @@ const DEMO_PAGE_CONTENT = {
       { label: 'Header filtering', source: 'FilterHeaderPlugin' },
       { label: 'Quick search', source: 'RevoGrid quickFilter property' },
       { label: 'Filter expressions', source: 'ColumnFilterConfig.expressions' },
-      { label: 'Selection cascades', source: 'ColumnFilterConfig.selection.cascadeOptions' },
+      {
+        label: 'Selection cascades',
+        source: 'ColumnFilterConfig.selection.cascadeOptions',
+      },
       { label: 'Range sliders', source: 'FIlTER_SLIDER' },
     ],
   },
   'infinity-scroll': {
     title: 'Infinity Scroll Demo',
-    description: 'Load remote rows in buffered chunks with server-side sorting and filtering.',
+    description:
+      'Load remote rows in buffered chunks with server-side sorting and filtering.',
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/blob/main/pro-infinity-scroll/src/infinity-scroll.vue',
     featureBadges: [
@@ -157,9 +195,18 @@ const DEMO_PAGE_CONTENT = {
         label: 'Buffered preloading',
         source: 'InfinityScrollConfig.bufferSize + preloadThreshold',
       },
-      { label: 'Server-side sorting', source: 'InfinityScrollConfig.loadData order argument' },
-      { label: 'Server-side filtering', source: 'InfinityScrollConfig.loadData filter arguments' },
-      { label: 'Pinned summaries', source: 'pinnedTopSource + pinnedBottomSource' },
+      {
+        label: 'Server-side sorting',
+        source: 'InfinityScrollConfig.loadData order argument',
+      },
+      {
+        label: 'Server-side filtering',
+        source: 'InfinityScrollConfig.loadData filter arguments',
+      },
+      {
+        label: 'Pinned summaries',
+        source: 'pinnedTopSource + pinnedBottomSource',
+      },
     ],
   },
   'row-master': {
@@ -171,7 +218,10 @@ const DEMO_PAGE_CONTENT = {
     featureBadges: [
       { label: 'Master-detail rows', source: 'MasterRowPlugin' },
       { label: 'Custom detail templates', source: 'RowMasterConfig.template' },
-      { label: 'Asynchronous details', source: 'RowMasterConfig template data loader' },
+      {
+        label: 'Asynchronous details',
+        source: 'RowMasterConfig template data loader',
+      },
       { label: 'Tree hierarchy', source: 'TreeDataPlugin' },
       { label: 'Focus verification', source: 'CellColumnFocusVerifyPlugin' },
     ],
@@ -184,7 +234,10 @@ const DEMO_PAGE_CONTENT = {
       'https://github.com/revolist/revogrid-demos/blob/main/pro-tree-data/src/tree.vue',
     featureBadges: [
       { label: 'Hierarchical rows', source: 'TreeDataPlugin' },
-      { label: 'Sticky parents', source: 'StickyCellsPlugin + TreeConfig.stickyParents' },
+      {
+        label: 'Sticky parents',
+        source: 'StickyCellsPlugin + TreeConfig.stickyParents',
+      },
       { label: 'Animated expansion', source: 'DimensionAnimationPlugin' },
       { label: 'Reorder rows', source: 'RowOrderPlugin' },
       { label: 'Advanced filters', source: 'AdvanceFilterPlugin' },
@@ -199,8 +252,14 @@ const DEMO_PAGE_CONTENT = {
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/blob/main/pro-excel/src/excel.vue',
     featureBadges: [
-      { label: 'Spreadsheet editing', source: 'RevoGrid Pro workbook configuration' },
-      { label: 'Excel import and export', source: 'Excel import/export plugin' },
+      {
+        label: 'Spreadsheet editing',
+        source: 'RevoGrid Pro workbook configuration',
+      },
+      {
+        label: 'Excel import and export',
+        source: 'Excel import/export plugin',
+      },
       { label: 'Presence', source: 'Shared spreadsheet presence model' },
     ],
   },
@@ -220,7 +279,8 @@ const DEMO_PAGE_CONTENT = {
     title: 'Pivot Charts Dashboard Demo',
     description:
       'Filter a 20,000-row synthetic sales dataset and explore three linked charts above a Pivot report.',
-    implementationUrl: 'https://github.com/revolist/pivot/blob/main/src/charts-dashboard.vue',
+    implementationUrl:
+      'https://github.com/revolist/pivot/blob/main/src/charts-dashboard.vue',
     featureBadges: [
       { label: 'Linked charts', source: 'PivotChartsPlugin + mountPivotChart' },
       { label: 'Shared filters', source: 'PivotConfig + filtered source rows' },
@@ -230,7 +290,8 @@ const DEMO_PAGE_CONTENT = {
     title: 'Pivot Financial Analysis Demo',
     description:
       'Compare profit, contribution share, running totals, year-over-year change, and ranking.',
-    implementationUrl: 'https://github.com/revolist/pivot/blob/main/src/financial.pivot.ts',
+    implementationUrl:
+      'https://github.com/revolist/pivot/blob/main/src/financial.pivot.ts',
     featureBadges: [
       { label: 'Calculations', source: 'PivotConfig value calculations' },
       { label: 'Cross-measure formulas', source: 'Pivot value formula API' },
@@ -241,30 +302,45 @@ const DEMO_PAGE_CONTENT = {
     title: 'Pivot Support Investigation Demo',
     description:
       'Investigate synthetic support tickets by team and priority, then inspect source records for a focused value cell.',
-    implementationUrl: 'https://github.com/revolist/pivot/tree/main/examples/operations',
+    implementationUrl:
+      'https://github.com/revolist/pivot/tree/main/examples/operations',
     featureBadges: [
       { label: 'Counts and averages', source: 'PivotPlugin aggregators' },
-      { label: 'Source drill-through', source: 'PivotPlugin.loadPivotDrilldown' },
+      {
+        label: 'Source drill-through',
+        source: 'PivotPlugin.loadPivotDrilldown',
+      },
     ],
   },
   'pivot-import': {
     title: 'Pivot Your Data',
     description:
       'Open an Excel or CSV file, review detected fields, and explore an interactive Pivot entirely in your browser.',
-    implementationUrl: 'https://github.com/revolist/pivot/tree/main/examples/import',
+    implementationUrl:
+      'https://github.com/revolist/pivot/tree/main/examples/import',
     featureBadges: [
       { label: 'Excel & CSV', source: 'Browser-local workbook parsing' },
-      { label: 'Automatic fields', source: 'Detected types + PivotConfig dimensions' },
-      { label: 'Build your report', source: 'PivotPlugin + native configurator' },
+      {
+        label: 'Automatic fields',
+        source: 'Detected types + PivotConfig dimensions',
+      },
+      {
+        label: 'Build your report',
+        source: 'PivotPlugin + native configurator',
+      },
     ],
   },
   'pivot-scale': {
     title: 'Pivot at Scale Demo',
     description:
       'Choose 10K, 100K, or opt-in 1M synthetic rows and inspect browser-labelled timing.',
-    implementationUrl: 'https://github.com/revolist/pivot/tree/main/examples/scale',
+    implementationUrl:
+      'https://github.com/revolist/pivot/tree/main/examples/scale',
     featureBadges: [
-      { label: 'Workload timings', source: 'Browser performance API + Pivot model-change event' },
+      {
+        label: 'Workload timings',
+        source: 'Browser performance API + Pivot model-change event',
+      },
     ],
   },
   gantt: {
@@ -292,23 +368,45 @@ const DEMO_PAGE_CONTENT = {
     featureBadges: [
       { label: 'Gantt timeline', source: 'GanttPlugin' },
       { label: '10,000 tasks', source: 'createGanttBigDataSet task fixture' },
-      { label: '19,796 dependencies', source: 'createGanttBigDataSet dependency graph' },
+      {
+        label: '19,796 dependencies',
+        source: 'createGanttBigDataSet dependency graph',
+      },
       { label: 'Row virtualization', source: 'RevoGrid virtual row rendering' },
-      { label: 'Day and week scale', source: 'GanttPlugin zoomPreset: day-week' },
+      {
+        label: 'Day and week scale',
+        source: 'GanttPlugin zoomPreset: day-week',
+      },
       { label: 'Calendar', source: 'GanttPlugin ganttCalendars' },
     ],
   },
   'gantt-horizontal-big-data': {
     title: '20Y-Timeline Gantt Demo',
-    description: 'Linked tasks across a twenty-year program with month-and-quarter scaling.',
+    description:
+      'Linked tasks across a twenty-year program with month-and-quarter scaling.',
     implementationUrl: 'https://github.com/revolist/gantt',
     featureBadges: [
       { label: 'Gantt timeline', source: 'GanttPlugin' },
-      { label: '20-year range', source: '2026–2045 horizontal big-data fixture' },
-      { label: '100 tasks', source: 'createGanttHorizontalBigDataSet task fixture' },
-      { label: '194 dependencies', source: 'createGanttHorizontalBigDataSet dependency graph' },
-      { label: 'Horizontal virtualization', source: 'RevoGrid virtual column rendering' },
-      { label: 'Month and quarter scale', source: 'GanttPlugin zoomPreset: month-quarter' },
+      {
+        label: '20-year range',
+        source: '2026–2045 horizontal big-data fixture',
+      },
+      {
+        label: '100 tasks',
+        source: 'createGanttHorizontalBigDataSet task fixture',
+      },
+      {
+        label: '194 dependencies',
+        source: 'createGanttHorizontalBigDataSet dependency graph',
+      },
+      {
+        label: 'Horizontal virtualization',
+        source: 'RevoGrid virtual column rendering',
+      },
+      {
+        label: 'Month and quarter scale',
+        source: 'GanttPlugin zoomPreset: month-quarter',
+      },
     ],
   },
   kanban: {
@@ -318,24 +416,46 @@ const DEMO_PAGE_CONTENT = {
     implementationUrl: 'https://github.com/revolist/kanban',
     featureBadges: [
       { label: 'Kanban board', source: 'KanbanPlugin' },
-      { label: 'Card movement', source: 'KanbanPlugin source-backed drag and drop' },
+      {
+        label: 'Card movement',
+        source: 'KanbanPlugin source-backed drag and drop',
+      },
       { label: 'Swimlanes', source: 'KanbanConfig swimlaneField + swimlanes' },
-      { label: 'WIP limits', source: 'KanbanConfig column and swimlane WIP limits' },
+      {
+        label: 'WIP limits',
+        source: 'KanbanConfig column and swimlane WIP limits',
+      },
       { label: 'Card rules', source: 'KanbanConfig cardRules' },
-      { label: 'Custom cards', source: 'KanbanConfig customization.cardContent' },
+      {
+        label: 'Custom cards',
+        source: 'KanbanConfig customization.cardContent',
+      },
     ],
   },
   'kanban-performance': {
     title: '50K-Task Kanban Performance Demo',
-    description: 'Virtualize 50K tasks across ten workflow columns and two team swimlanes.',
+    description:
+      'Virtualize 50K tasks across ten workflow columns and two team swimlanes.',
     implementationUrl: 'https://github.com/revolist/kanban',
     featureBadges: [
       { label: 'Kanban board', source: 'KanbanPlugin' },
-      { label: '50,000 tasks', source: 'createKanbanBoardRows performance fixture' },
-      { label: 'Ten workflow columns', source: 'createKanbanBoardConfig columns' },
-      { label: 'Team swimlanes', source: 'KanbanConfig swimlaneField + swimlanes' },
+      {
+        label: '50,000 tasks',
+        source: 'createKanbanBoardRows performance fixture',
+      },
+      {
+        label: 'Ten workflow columns',
+        source: 'createKanbanBoardConfig columns',
+      },
+      {
+        label: 'Team swimlanes',
+        source: 'KanbanConfig swimlaneField + swimlanes',
+      },
       { label: 'Row virtualization', source: 'RevoGrid virtual row rendering' },
-      { label: 'Column virtualization', source: 'RevoGrid virtual column rendering' },
+      {
+        label: 'Column virtualization',
+        source: 'RevoGrid virtual column rendering',
+      },
     ],
   },
   'kanban-server-loading': {
@@ -348,7 +468,10 @@ const DEMO_PAGE_CONTENT = {
       { label: '100,000 cards', source: 'KanbanConfig remote.total' },
       { label: 'Server loading', source: 'KanbanConfig remote.loadData' },
       { label: 'Chunked requests', source: 'KanbanConfig remote.chunkSize' },
-      { label: 'Loading placeholders', source: 'KanbanConfig remote.placeholder' },
+      {
+        label: 'Loading placeholders',
+        source: 'KanbanConfig remote.placeholder',
+      },
       { label: 'Remote status', source: 'KanbanPlugin getRemoteState' },
     ],
   },
@@ -359,48 +482,73 @@ const DEMO_PAGE_CONTENT = {
     implementationUrl:
       'https://github.com/revolist/scheduler/tree/main/src/examples/property-booking',
     featureBadges: [
-      { label: 'Nightly stays', source: 'Scheduler calendarDays duration mode' },
-      { label: 'Conflict prevention', source: 'Scheduler overlap and blocked-time validation' },
+      {
+        label: 'Nightly stays',
+        source: 'Scheduler calendarDays duration mode',
+      },
+      {
+        label: 'Conflict prevention',
+        source: 'Scheduler overlap and blocked-time validation',
+      },
       { label: 'Daily totals', source: 'Scheduler timelineSummary' },
-      { label: 'Selected properties', source: 'Scheduler timelineSummary.resourceIds' },
+      {
+        label: 'Selected properties',
+        source: 'Scheduler timelineSummary.resourceIds',
+      },
     ],
   },
   'scheduler-basic': {
     title: 'Basic Scheduler Demo',
-    description: 'Create, move, and resize events on a simple team resource timeline.',
-    implementationUrl: 'https://github.com/revolist/scheduler/tree/main/src/examples/scheduler-basic',
+    description:
+      'Create, move, and resize events on a simple team resource timeline.',
+    implementationUrl:
+      'https://github.com/revolist/scheduler/tree/main/src/examples/scheduler-basic',
     featureBadges: [
       { label: 'Resource timeline', source: 'EventSchedulerPlugin' },
-      { label: 'Event editing', source: 'EventSchedulerConfig allowCreate + allowMove + allowResize + allowDelete' },
+      {
+        label: 'Event editing',
+        source:
+          'EventSchedulerConfig allowCreate + allowMove + allowResize + allowDelete',
+      },
     ],
   },
   calendar: {
     title: 'Calendar Demo',
-    description: 'Plan events with multiple assignees, calendar views, and team filters.',
+    description:
+      'Plan events with multiple assignees, calendar views, and team filters.',
     implementationUrl: 'https://github.com/revolist/scheduler',
     featureBadges: [
       { label: 'Calendar views', source: 'EventSchedulerPlugin' },
       { label: 'Event editing', source: 'EventSchedulerPlugin' },
-      { label: 'Multiple assignees', source: 'EventSchedulerConfig allowMultiResourceAssignment' },
+      {
+        label: 'Multiple assignees',
+        source: 'EventSchedulerConfig allowMultiResourceAssignment',
+      },
       { label: 'Team filters', source: 'Scheduler sidebar filters' },
     ],
   },
   'event-scheduler': {
     title: 'JavaScript Scheduler Demo',
-    description: 'Build resource schedules with events, movement, resizing, and calendar views.',
+    description:
+      'Build resource schedules with events, movement, resizing, and calendar views.',
     implementationUrl: 'https://github.com/revolist/scheduler',
     featureBadges: [
       { label: 'Scheduler & Calendar', source: 'EventSchedulerPlugin' },
-      { label: 'Event editing', source: 'EventSchedulerPlugin: create, move, resize, delete' },
+      {
+        label: 'Event editing',
+        source: 'EventSchedulerPlugin: create, move, resize, delete',
+      },
       { label: 'Conflicts', source: 'EventSchedulerPlugin' },
       { label: 'Context menus', source: 'ContextMenuPlugin' },
       {
         label: 'Working calendars',
-        source: 'EventSchedulerPlugin calendars: weekday, open coverage, and training',
+        source:
+          'EventSchedulerPlugin calendars: weekday, open coverage, and training',
       },
       {
         label: 'Shifts & blocked time',
-        source: 'EventSchedulerPlugin: open shifts, locked events, and closed slots',
+        source:
+          'EventSchedulerPlugin: open shifts, locked events, and closed slots',
       },
     ],
   },
@@ -410,44 +558,57 @@ const DEMO_PAGE_CONTENT = {
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/tree/main/pro-advanced-planning#readme',
     featureBadges: [
-      { label: 'Shared model', source: 'Reactive task state shared across every planning view' },
+      {
+        label: 'Shared model',
+        source: 'Reactive task state shared across every planning view',
+      },
       {
         label: 'Data grid',
-        source: 'RevoGrid editing, filtering, sorting, ranges, and column moving',
+        source:
+          'RevoGrid editing, filtering, sorting, ranges, and column moving',
       },
       { label: 'Gantt', source: 'GanttPlugin' },
-      { label: 'Resource scheduling', source: 'EventSchedulerPlugin resourceTimeline view' },
+      {
+        label: 'Resource scheduling',
+        source: 'EventSchedulerPlugin resourceTimeline view',
+      },
       { label: 'Calendar', source: 'EventSchedulerPlugin day view' },
       {
         label: 'Resource assignments',
-        source: 'Gantt resources and assignments synchronized with scheduler events',
+        source:
+          'Gantt resources and assignments synchronized with scheduler events',
       },
     ],
   },
-} as const satisfies Record<DemoId, DemoPageContent>
+} as const satisfies Record<DemoId, DemoPageContent>;
 
 const PLAN_LABELS = {
   'open-source': 'Free',
   'pro-lite': 'Pro Lite',
   'pro-advanced': 'Pro Advanced',
-} as const satisfies Partial<Record<PlanId, DemoPageConfig['planLabel']>>
+} as const satisfies Partial<Record<PlanId, DemoPageConfig['planLabel']>>;
 
-const PUBLIC_SITE_ORIGIN = 'https://rv-grid.com'
+const PUBLIC_SITE_ORIGIN = 'https://rv-grid.com';
 
-const withDemoAttribution = (href: string, demoId: DemoId, preserveAbsolute = false): string => {
-  const url = new URL(href, PUBLIC_SITE_ORIGIN)
-  url.searchParams.set('source', 'demo-page')
-  url.searchParams.set('demo', demoId)
-  url.searchParams.set('demo_id', demoId)
+const withDemoAttribution = (
+  href: string,
+  demoId: DemoId,
+  preserveAbsolute = false,
+): string => {
+  const url = new URL(href, PUBLIC_SITE_ORIGIN);
+  url.searchParams.set('source', 'demo-page');
+  url.searchParams.set('demo', demoId);
+  url.searchParams.set('demo_id', demoId);
   return url.origin === PUBLIC_SITE_ORIGIN && !preserveAbsolute
     ? `${url.pathname}${url.search}${url.hash}`
-    : url.toString()
-}
+    : url.toString();
+};
 
 export const getDemoPageConfig = (demoId: DemoId): DemoPageConfig => {
-  const demo = PRODUCT_CATALOG.demos[demoId]
-  const planLabel = PLAN_LABELS[demo.planId]
-  if (!planLabel) throw new Error(`Demo page layout does not support plan "${demo.planId}"`)
+  const demo = PRODUCT_CATALOG.demos[demoId];
+  const planLabel = PLAN_LABELS[demo.planId];
+  if (!planLabel)
+    throw new Error(`Demo page layout does not support plan "${demo.planId}"`);
 
   return {
     ...DEMO_PAGE_CONTENT[demoId],
@@ -457,20 +618,27 @@ export const getDemoPageConfig = (demoId: DemoId): DemoPageConfig => {
       demo.planId === 'open-source'
         ? withDemoAttribution('/guide/', demoId)
         : withDemoAttribution(PRODUCT_CATALOG.urls.trialRequest, demoId, true),
-    implementationUrl: withDemoAttribution(DEMO_PAGE_CONTENT[demoId].implementationUrl, demoId),
+    implementationUrl: withDemoAttribution(
+      DEMO_PAGE_CONTENT[demoId].implementationUrl,
+      demoId,
+    ),
     pricingUrl: withDemoAttribution(PRODUCT_CATALOG.urls.pricing, demoId),
-  }
-}
+  };
+};
 
 export type DemoPageAnalyticsEventName =
-  'demo_view' | 'demo_ready' | 'demo_action' | 'demo_trial_click' | 'demo_implementation_open'
+  | 'demo_view'
+  | 'demo_ready'
+  | 'demo_action'
+  | 'demo_trial_click'
+  | 'demo_implementation_open';
 
 export const createDemoPageAnalyticsEvent = (
   event: DemoPageAnalyticsEventName,
   demoId: DemoId,
   details: Record<string, unknown> = {},
 ) => {
-  const demo = PRODUCT_CATALOG.demos[demoId]
+  const demo = PRODUCT_CATALOG.demos[demoId];
   return {
     ...details,
     event,
@@ -479,8 +647,8 @@ export const createDemoPageAnalyticsEvent = (
     demo_slug: demo.id,
     demo_tier: demo.planId,
     demo_layout_version: DEMO_PAGE_LAYOUT_VERSION,
-  }
-}
+  };
+};
 
 export const getAllDemoPageConfigs = (): DemoPageConfig[] =>
-  (Object.keys(PRODUCT_CATALOG.demos) as DemoId[]).map(getDemoPageConfig)
+  (Object.keys(PRODUCT_CATALOG.demos) as DemoId[]).map(getDemoPageConfig);

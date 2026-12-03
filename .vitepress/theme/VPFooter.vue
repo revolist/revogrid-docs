@@ -1,40 +1,44 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { useData } from 'vitepress'
-import { useLayout } from 'vitepress/dist/client/theme-default/composables/layout.js'
-import ContactForm from '../../pro/ContactForm.vue'
-import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue'
-import VPImage from './VPImage.vue'
-import { useHomeLink } from './useHomeLink'
+import { computed, ref } from 'vue';
+import { useData } from 'vitepress';
+import { useLayout } from 'vitepress/dist/client/theme-default/composables/layout.js';
+import ContactForm from '../../pro/ContactForm.vue';
+import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
+import VPImage from './VPImage.vue';
+import { useHomeLink } from './useHomeLink';
 
-const showForm = ref(false)
-const { site, theme, frontmatter } = useData()
-const { hasSidebar } = useLayout()
-const { homeLink } = useHomeLink()
+const showForm = ref(false);
+const { site, theme, frontmatter } = useData();
+const { hasSidebar } = useLayout();
+const { homeLink } = useHomeLink();
 
 const footerLink = (text: string, link: string) => {
-  if (!frontmatter.value.externalHomeLinks) return homeLink(link)
-  if (text === 'About us') return homeLink('/about/')
-  if (text === 'Services') return homeLink('/services/')
-  return homeLink(link)
-}
+  if (!frontmatter.value.externalHomeLinks) return homeLink(link);
+  if (text === 'About us') return homeLink('/about/');
+  if (text === 'Services') return homeLink('/services/');
+  return homeLink(link);
+};
 
 const footerSections = computed(() =>
-  (theme.value.footer?.items ?? []).map(section => ({
+  (theme.value.footer?.items ?? []).map((section) => ({
     ...section,
-    links: section.links.map(item => ({
+    links: section.links.map((item) => ({
       ...item,
       link: item.link ? footerLink(item.text, item.link) : undefined,
     })),
   })),
-)
+);
 
-const homeUrl = computed(() => homeLink('/'))
-const contactUrl = computed(() => homeLink('/contact/'))
+const homeUrl = computed(() => homeLink('/'));
+const contactUrl = computed(() => homeLink('/contact/'));
 </script>
 
 <template>
-  <ContactForm key="footer-contact" :is-visible="showForm" @close="showForm = false" />
+  <ContactForm
+    key="footer-contact"
+    :is-visible="showForm"
+    @close="showForm = false"
+  />
   <footer
     v-if="theme.footer && frontmatter.footer !== false"
     class="VPFooter"
@@ -69,16 +73,28 @@ const contactUrl = computed(() => homeLink('/contact/'))
           </div>
         </div>
 
-        <nav v-if="footerSections.length" class="footer-sections" aria-label="Footer navigation">
-          <section v-for="section in footerSections" :key="section.title" class="footer-section">
+        <nav
+          v-if="footerSections.length"
+          class="footer-sections"
+          aria-label="Footer navigation"
+        >
+          <section
+            v-for="section in footerSections"
+            :key="section.title"
+            class="footer-section"
+          >
             <h2>{{ section.title }}</h2>
             <ul>
               <li v-for="item in section.links" :key="item.text">
                 <a :href="item.link">{{ item.text }}</a>
               </li>
               <li v-if="section.title === 'Company'">
-                <a v-if="frontmatter.externalHomeLinks" :href="contactUrl">Contact</a>
-                <button v-else type="button" @click="showForm = true">Contact</button>
+                <a v-if="frontmatter.externalHomeLinks" :href="contactUrl"
+                  >Contact</a
+                >
+                <button v-else type="button" @click="showForm = true">
+                  Contact
+                </button>
               </li>
             </ul>
           </section>

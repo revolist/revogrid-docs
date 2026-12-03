@@ -1,5 +1,9 @@
 <template>
-  <section id="structure" class="excel-story-section" aria-labelledby="structure-title">
+  <section
+    id="structure"
+    class="excel-story-section"
+    aria-labelledby="structure-title"
+  >
     <div class="excel-container">
       <div class="excel-story-heading">
         <div>
@@ -28,7 +32,8 @@
         />
         <div class="excel-table-status">
           <div>
-            <span>Pinned: Store</span><span>Range {{ structureSummary.range }}</span
+            <span>Pinned: Store</span
+            ><span>Range {{ structureSummary.range }}</span
             ><span>Sum {{ formatMoney(structureSummary.sum) }}</span>
           </div>
         </div>
@@ -44,33 +49,33 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { ref } from 'vue';
 import {
   DataGridContextMenuPlugin,
   MultiRangeSelectionPlugin,
   RowHeaderPlugin,
   RowOrderPlugin,
   rowHeaders,
-} from '@revolist/revogrid-pro'
-import ExcelRevoGrid from './ExcelRevoGrid.vue'
-import { excelBoldFormat, excelNumberFormat } from './excelFormattingPlugins'
-import { summarizeNumericGridSelection } from './excelLandingState.mjs'
-import type { ExcelLandingContent } from './excelLandingContent'
+} from '@revolist/revogrid-pro';
+import ExcelRevoGrid from './ExcelRevoGrid.vue';
+import { excelBoldFormat, excelNumberFormat } from './excelFormattingPlugins';
+import { summarizeNumericGridSelection } from './excelLandingState.mjs';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['structure'] }>()
+defineProps<{ content: ExcelLandingContent['structure'] }>();
 
 const structurePlugins = [
   DataGridContextMenuPlugin,
   RowOrderPlugin,
   MultiRangeSelectionPlugin,
   RowHeaderPlugin,
-]
+];
 const structureRowHeaders = {
   ...rowHeaders({ rowDrag: true, showSelectAllButton: true }),
   size: 44,
-}
-const structureRowOrder = { prop: 'store', preview: 'compact' } as const
-const structureContextMenu = {}
+};
+const structureRowOrder = { prop: 'store', preview: 'compact' } as const;
+const structureContextMenu = {};
 
 const structureRows = [
   ['Oslo Storgata', 'Flagship', 4210, 4480, 4120, 3980, 4340, 4510],
@@ -81,7 +86,7 @@ const structureRows = [
   ['Helsinki Kamppi', 'Standard', 2640, 2720, 2580, 2690, 2750, 2810],
   ['Aarhus Vest', 'Compact', 980, 1040, 920, 1010, 1060, 1120],
   ['Gothenburg Nordstan', 'Flagship', 3860, 3980, 3740, 3910, 4020, 4140],
-].map(row => ({
+].map((row) => ({
   store: row[0],
   format: row[1],
   w32: row[2],
@@ -90,7 +95,7 @@ const structureRows = [
   w35: row[5],
   w36: row[6],
   w37: row[7],
-}))
+}));
 const structureColumns = [
   {
     name: 'Store ▮',
@@ -108,22 +113,24 @@ const structureColumns = [
     readonly: true,
     dataGridFormat: excelNumberFormat,
   })),
-]
-const structureSummary = ref(summarizeNumericGridSelection(null, structureRows, structureColumns))
+];
+const structureSummary = ref(
+  summarizeNumericGridSelection(null, structureRows, structureColumns),
+);
 function onStructureSelectionChange(payload: {
-  range: { x: number; y: number; x1: number; y1: number } | null
-  visibleSource: Record<string, unknown>[]
-  visibleColumns: Record<string, unknown>[]
-  columnOffset: number
+  range: { x: number; y: number; x1: number; y1: number } | null;
+  visibleSource: Record<string, unknown>[];
+  visibleColumns: Record<string, unknown>[];
+  columnOffset: number;
 }) {
   structureSummary.value = summarizeNumericGridSelection(
     payload.range,
     payload.visibleSource,
     payload.visibleColumns,
     payload.columnOffset,
-  )
+  );
 }
 function formatMoney(value: number) {
-  return value.toLocaleString('en-US')
+  return value.toLocaleString('en-US');
 }
 </script>

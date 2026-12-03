@@ -1,5 +1,5 @@
-import type { DataGridContextMenuConfig } from '@revolist/revogrid-pro'
-import { excelFormattingContextMenu } from './excelFormattingPlugins'
+import type { DataGridContextMenuConfig } from '@revolist/revogrid-pro';
+import { excelFormattingContextMenu } from './excelFormattingPlugins';
 
 const dataMutationItems = {
   'cell.edit': true,
@@ -15,7 +15,7 @@ const dataMutationItems = {
   'column.insertRight': true,
   'column.duplicate': true,
   'column.delete': true,
-} as const
+} as const;
 
 /**
  * Preserve the maintained Pro formatting domain while optionally treating
@@ -37,5 +37,5 @@ export function resolveExcelContextMenu(
       ...(dataReadonly ? dataMutationItems : {}),
       ...contextMenu.hiddenItems,
     },
-  }
+  };
 }

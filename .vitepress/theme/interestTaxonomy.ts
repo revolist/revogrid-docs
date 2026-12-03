@@ -1,11 +1,13 @@
-import { PRODUCT_CATALOG } from '../../commercial/productCatalog'
-import { featuresPro } from '../../pro/features.pro'
+import { PRODUCT_CATALOG } from '../../commercial/productCatalog';
+import { featuresPro } from '../../pro/features.pro';
 
 export const publicScreenPath = (value: string) => {
   const path =
-    new URL(value, 'https://rv-grid.com').pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/'
-  return /^\/[a-zA-Z0-9/_.-]{0,180}$/.test(path) ? path : '/other'
-}
+    new URL(value, 'https://rv-grid.com').pathname
+      .replace(/\.html$/, '')
+      .replace(/\/$/, '') || '/';
+  return /^\/[a-zA-Z0-9/_.-]{0,180}$/.test(path) ? path : '/other';
+};
 
 // Explicit aliases keep existing marketing slugs from creating multiple feature IDs.
 const demoFeatures: Record<string, string> = {
@@ -17,15 +19,17 @@ const demoFeatures: Record<string, string> = {
   filtering: 'advanced-selection-filtering',
   'infinity-scroll': 'infinite-scroll',
   'context-menu': 'context-menu',
-}
+};
 export const featureInterestGroup = (id: string) => {
-  const feature = PRODUCT_CATALOG.features.find(feature => feature.id === id)
-  const group = featuresPro.find(marketing => marketing.title === feature?.title)?.group
+  const feature = PRODUCT_CATALOG.features.find((feature) => feature.id === id);
+  const group = featuresPro.find(
+    (marketing) => marketing.title === feature?.title,
+  )?.group;
   if (group)
     return group
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-|-$/g, '')
+      .replace(/^-|-$/g, '');
   if (
     [
       'column-reorder',
@@ -36,12 +40,13 @@ export const featureInterestGroup = (id: string) => {
       'row-grouping',
     ].includes(id)
   )
-    return 'grid-structure'
-  if (['editing', 'clipboard', 'filtering', 'sorting'].includes(id)) return 'data-management'
-  return id ? 'other' : 'overview'
-}
+    return 'grid-structure';
+  if (['editing', 'clipboard', 'filtering', 'sorting'].includes(id))
+    return 'data-management';
+  return id ? 'other' : 'overview';
+};
 export function classifyInterestScreen(value: string) {
-  const screen_id = publicScreenPath(value)
+  const screen_id = publicScreenPath(value);
   const screen_type = screen_id.startsWith('/demo')
     ? 'demo'
     : screen_id.startsWith('/blog/')
@@ -54,10 +59,11 @@ export function classifyInterestScreen(value: string) {
             ? 'trial'
             : screen_id.startsWith('/guide') || screen_id.startsWith('/pro/')
               ? 'documentation'
-              : 'product'
-  const demoSlug = screen_id.split('/')[2] || ''
+              : 'product';
+  const demoSlug = screen_id.split('/')[2] || '';
   const product_id =
-    /(?:^|\/)(?:gantt)(?:[-/]|$)/.test(screen_id) || screen_id.includes('js-gantt')
+    /(?:^|\/)(?:gantt)(?:[-/]|$)/.test(screen_id) ||
+    screen_id.includes('js-gantt')
       ? 'gantt'
       : screen_id.includes('pivot')
         ? 'pivot'
@@ -67,10 +73,12 @@ export function classifyInterestScreen(value: string) {
             ? 'kanban'
             : screen_id.includes('charts')
               ? 'charts'
-              : 'revogrid'
-  const feature = PRODUCT_CATALOG.features.find(feature =>
-    [feature.docsUrl, feature.demoUrl].some(url => url && publicScreenPath(url) === screen_id),
-  )
+              : 'revogrid';
+  const feature = PRODUCT_CATALOG.features.find((feature) =>
+    [feature.docsUrl, feature.demoUrl].some(
+      (url) => url && publicScreenPath(url) === screen_id,
+    ),
+  );
   const feature_id =
     feature?.id ||
     demoFeatures[demoSlug] ||
@@ -90,9 +98,13 @@ export function classifyInterestScreen(value: string) {
         '/guide/tree-data': 'hierarchical-data-view',
       } as Record<string, string>
     )[screen_id] ||
-    ''
+    '';
   const interest_category =
-    product_id !== 'revogrid' ? 'product' : feature_id ? 'grid_feature' : 'grid'
+    product_id !== 'revogrid'
+      ? 'product'
+      : feature_id
+        ? 'grid_feature'
+        : 'grid';
   return {
     screen_id,
     screen_type,
@@ -100,5 +112,5 @@ export function classifyInterestScreen(value: string) {
     feature_id,
     interest_category,
     feature_group: featureInterestGroup(feature_id),
-  }
+  };
 }

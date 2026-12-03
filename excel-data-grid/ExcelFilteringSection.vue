@@ -1,5 +1,9 @@
 <template>
-  <section id="filtering" class="excel-story-section" aria-labelledby="filtering-title">
+  <section
+    id="filtering"
+    class="excel-story-section"
+    aria-labelledby="filtering-title"
+  >
     <div class="excel-container">
       <div class="excel-story-heading">
         <div>
@@ -21,7 +25,8 @@
             :aria-pressed="activeRegions.includes(region)"
             @click="toggleRegion(region)"
           >
-            Region: {{ region }} <small>{{ activeRegions.includes(region) ? '✓' : '+' }}</small>
+            Region: {{ region }}
+            <small>{{ activeRegions.includes(region) ? '✓' : '+' }}</small>
           </button>
           <button
             v-for="status in customerStatuses"
@@ -31,10 +36,12 @@
             :aria-pressed="activeStatuses.includes(status)"
             @click="toggleStatus(status)"
           >
-            Status: {{ status }} <small>{{ activeStatuses.includes(status) ? '✓' : '+' }}</small>
+            Status: {{ status }}
+            <small>{{ activeStatuses.includes(status) ? '✓' : '+' }}</small>
           </button>
           <button class="excel-sort-button" type="button" @click="toggleSort">
-            ARR <small>{{ sortDirection === 'desc' ? '↓ desc' : '↑ asc' }}</small>
+            ARR
+            <small>{{ sortDirection === 'desc' ? '↓ desc' : '↑ asc' }}</small>
           </button>
           <span class="excel-filter-count"
             >{{ visibleCustomers.length }} of {{ customers.length }} rows</span
@@ -57,7 +64,9 @@
         />
         <div class="excel-table-status">
           <div>
-            <span>{{ visibleCustomers.length }} of {{ customers.length }} rows</span
+            <span
+              >{{ visibleCustomers.length }} of
+              {{ customers.length }} rows</span
             ><span>Total ARR {{ formatMoney(filteredArr) }}</span>
           </div>
           <span>filter applied in &lt;1ms</span>
@@ -69,32 +78,40 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
-import { AdvanceFilterPlugin, FIlTER_SELECTION, FilterHeaderPlugin } from '@revolist/revogrid-pro'
-import ExcelRevoGrid from './ExcelRevoGrid.vue'
-import { createBadgeFormat, excelBoldFormat, excelNumberFormat } from './excelFormattingPlugins'
+import { computed, nextTick, ref, watch } from 'vue';
+import {
+  AdvanceFilterPlugin,
+  FIlTER_SELECTION,
+  FilterHeaderPlugin,
+} from '@revolist/revogrid-pro';
+import ExcelRevoGrid from './ExcelRevoGrid.vue';
+import {
+  createBadgeFormat,
+  excelBoldFormat,
+  excelNumberFormat,
+} from './excelFormattingPlugins';
 import {
   createCustomerAdvancedFilter,
   filterAndSortCustomers,
   readCustomerAdvancedFilterState,
-} from './excelLandingState.mjs'
-import type { ExcelLandingContent } from './excelLandingContent'
+} from './excelLandingState.mjs';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['filtering'] }>()
+defineProps<{ content: ExcelLandingContent['filtering'] }>();
 
 const statusStyles = {
   Active: { backgroundColor: '#e7f7ef', color: '#0b8a4f' },
   'At risk': { backgroundColor: '#fdf1e3', color: '#a5651c' },
   Churned: { backgroundColor: '#f5f0f0', color: '#8a5d5d' },
-}
+};
 const emptyInactiveFilterHeader = (
   _h: unknown,
   { active, text }: { active: boolean; text: string },
-) => (active ? text : '')
+) => (active ? text : '');
 const emptyFilterHeader = {
   filterPlaceholder: '',
   filterHeaderTemplate: emptyInactiveFilterHeader,
-}
+};
 const customerColumns = [
   {
     ...emptyFilterHeader,
@@ -121,9 +138,21 @@ const customerColumns = [
     filter: ['number'],
     dataGridFormat: excelNumberFormat,
   },
-  { ...emptyFilterHeader, prop: 'renewal', name: 'Renewal', size: 120, filter: ['date'] },
-  { ...emptyFilterHeader, prop: 'owner', name: 'Owner', size: 130, filter: ['string'] },
-]
+  {
+    ...emptyFilterHeader,
+    prop: 'renewal',
+    name: 'Renewal',
+    size: 120,
+    filter: ['date'],
+  },
+  {
+    ...emptyFilterHeader,
+    prop: 'owner',
+    name: 'Owner',
+    size: 130,
+    filter: ['string'],
+  },
+];
 const customers = [
   {
     customer: 'Northwind Logistics',
@@ -251,90 +280,109 @@ const customers = [
     renewal: '2027-03-12',
     owner: 'D. Okonjo',
   },
-]
-const regions = ['EMEA', 'AMER', 'APAC']
-const customerStatuses = ['Active', 'At risk', 'Churned']
-const activeRegions = ref(['EMEA'])
-const activeStatuses = ref(['Active', 'At risk'])
-const sortDirection = ref('desc')
-const filterPlugins = [AdvanceFilterPlugin, FilterHeaderPlugin]
-const filtersReady = ref(false)
+];
+const regions = ['EMEA', 'AMER', 'APAC'];
+const customerStatuses = ['Active', 'At risk', 'Churned'];
+const activeRegions = ref(['EMEA']);
+const activeStatuses = ref(['Active', 'At risk']);
+const sortDirection = ref('desc');
+const filterPlugins = [AdvanceFilterPlugin, FilterHeaderPlugin];
+const filtersReady = ref(false);
 const filterGrid = ref<{
-  applyFilterItems: (items: Record<string, unknown[]>) => Promise<void>
-} | null>(null)
+  applyFilterItems: (items: Record<string, unknown[]>) => Promise<void>;
+} | null>(null);
 const filterConfig = {
   selection: { sortDirection: 'asc', sourceRowTypes: ['rgRow'] },
-}
+};
 const sortedCustomers = computed(() =>
-  filterAndSortCustomers(customers, 'All', customerStatuses, sortDirection.value),
-)
+  filterAndSortCustomers(
+    customers,
+    'All',
+    customerStatuses,
+    sortDirection.value,
+  ),
+);
 const visibleCustomers = ref(
-  filterAndSortCustomers(customers, 'EMEA', activeStatuses.value, sortDirection.value),
-)
+  filterAndSortCustomers(
+    customers,
+    'EMEA',
+    activeStatuses.value,
+    sortDirection.value,
+  ),
+);
 const filteredArr = computed(() =>
-  visibleCustomers.value.reduce((total: number, row: { arr: number }) => total + row.arr, 0),
-)
+  visibleCustomers.value.reduce(
+    (total: number, row: { arr: number }) => total + row.arr,
+    0,
+  ),
+);
 function currentChipFilterItems() {
   return createCustomerAdvancedFilter({
     regions,
     statuses: customerStatuses,
     activeRegions: activeRegions.value,
     activeStatuses: activeStatuses.value,
-  }).multiFilterItems
+  }).multiFilterItems;
 }
 async function applyChipFilters() {
-  if (!filtersReady.value) return
-  await filterGrid.value?.applyFilterItems(currentChipFilterItems())
+  if (!filtersReady.value) return;
+  await filterGrid.value?.applyFilterItems(currentChipFilterItems());
 }
 async function onFiltersReady() {
-  filtersReady.value = true
-  await nextTick()
-  await applyChipFilters()
+  filtersReady.value = true;
+  await nextTick();
+  await applyChipFilters();
 }
 function toggleRegion(region: string) {
   activeRegions.value = activeRegions.value.includes(region)
-    ? activeRegions.value.filter(item => item !== region)
-    : [...activeRegions.value, region]
+    ? activeRegions.value.filter((item) => item !== region)
+    : [...activeRegions.value, region];
 }
 function toggleStatus(status: string) {
   activeStatuses.value = activeStatuses.value.includes(status)
-    ? activeStatuses.value.filter(item => item !== status)
-    : [...activeStatuses.value, status]
+    ? activeStatuses.value.filter((item) => item !== status)
+    : [...activeStatuses.value, status];
 }
 function sameSelection(current: string[], next: string[]) {
-  return current.length === next.length && current.every(item => next.includes(item))
+  return (
+    current.length === next.length &&
+    current.every((item) => next.includes(item))
+  );
 }
-let skipNextChipApply = false
+let skipNextChipApply = false;
 function onGridFilterChange(payload: {
-  visibleSource: Record<string, unknown>[]
-  filterItems: Record<string, unknown[]>
+  visibleSource: Record<string, unknown>[];
+  filterItems: Record<string, unknown[]>;
 }) {
-  visibleCustomers.value = payload.visibleSource as typeof customers
+  visibleCustomers.value = payload.visibleSource as typeof customers;
   const next = readCustomerAdvancedFilterState(payload.filterItems, {
     regions,
     statuses: customerStatuses,
-  })
-  const regionChanged = !sameSelection(activeRegions.value, next.activeRegions)
-  const statusChanged = !sameSelection(activeStatuses.value, next.activeStatuses)
-  if (regionChanged || statusChanged) skipNextChipApply = true
-  if (regionChanged) activeRegions.value = next.activeRegions
-  if (statusChanged) activeStatuses.value = next.activeStatuses
+  });
+  const regionChanged = !sameSelection(activeRegions.value, next.activeRegions);
+  const statusChanged = !sameSelection(
+    activeStatuses.value,
+    next.activeStatuses,
+  );
+  if (regionChanged || statusChanged) skipNextChipApply = true;
+  if (regionChanged) activeRegions.value = next.activeRegions;
+  if (statusChanged) activeStatuses.value = next.activeStatuses;
 }
 watch(
   [activeRegions, activeStatuses],
   () => {
     if (skipNextChipApply) {
-      skipNextChipApply = false
-      return
+      skipNextChipApply = false;
+      return;
     }
-    void applyChipFilters()
+    void applyChipFilters();
   },
   { deep: true },
-)
+);
 function toggleSort() {
-  sortDirection.value = sortDirection.value === 'desc' ? 'asc' : 'desc'
+  sortDirection.value = sortDirection.value === 'desc' ? 'asc' : 'desc';
 }
 function formatMoney(value: number) {
-  return value.toLocaleString('en-US')
+  return value.toLocaleString('en-US');
 }
 </script>

@@ -1,49 +1,54 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-const host = ref<HTMLElement>()
-const ready = ref(false)
-const busy = ref(false)
-const error = ref('')
-const path = ref<string[]>([])
-const february = ref(false)
-let example: Awaited<ReturnType<typeof import('./mount').mountSalesExample>> | undefined
-let disposed = false
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+const host = ref<HTMLElement>();
+const ready = ref(false);
+const busy = ref(false);
+const error = ref('');
+const path = ref<string[]>([]);
+const february = ref(false);
+let example:
+  | Awaited<ReturnType<typeof import('./mount').mountSalesExample>>
+  | undefined;
+let disposed = false;
 async function act(action: () => Promise<unknown> | undefined) {
-  busy.value = true
-  error.value = ''
+  busy.value = true;
+  error.value = '';
   try {
-    await action()
+    await action();
   } catch (cause) {
-    error.value = String(cause)
+    error.value = String(cause);
   } finally {
-    busy.value = false
+    busy.value = false;
   }
 }
 onMounted(async () => {
   try {
-    const { mountSalesExample } = await import('./mount')
-    if (disposed || !host.value) return
-    host.value.addEventListener('sales-chart-change', event => {
-      ready.value = true
-      path.value = (event as CustomEvent).detail.path.map(String)
-    })
-    host.value.addEventListener('sales-chart-error', event => {
-      error.value = (event as CustomEvent).detail
-    })
-    example = await mountSalesExample(host.value)
-    if (disposed) example.destroy()
+    const { mountSalesExample } = await import('./mount');
+    if (disposed || !host.value) return;
+    host.value.addEventListener('sales-chart-change', (event) => {
+      ready.value = true;
+      path.value = (event as CustomEvent).detail.path.map(String);
+    });
+    host.value.addEventListener('sales-chart-error', (event) => {
+      error.value = (event as CustomEvent).detail;
+    });
+    example = await mountSalesExample(host.value);
+    if (disposed) example.destroy();
   } catch (cause) {
-    error.value = String(cause)
+    error.value = String(cause);
   }
-})
+});
 onBeforeUnmount(() => {
-  disposed = true
-  example?.destroy()
-})
+  disposed = true;
+  example?.destroy();
+});
 </script>
 
 <template>
-  <section class="sales-example" aria-label="Interactive sales Pivot Charts example">
+  <section
+    class="sales-example"
+    aria-label="Interactive sales Pivot Charts example"
+  >
     <header class="sales-example-header">
       <div>
         <span class="sales-eyebrow">FROM SUMMARY TO SOURCE</span>
@@ -52,7 +57,9 @@ onBeforeUnmount(() => {
       <span class="sales-data-label">18 fictional order lines · USD</span>
     </header>
     <div class="sales-actions">
-      <button :disabled="!ready || busy" @click="act(() => example?.reset())">All regions</button>
+      <button :disabled="!ready || busy" @click="act(() => example?.reset())">
+        All regions
+      </button>
       <button
         :disabled="!ready || busy || path[0] === 'Europe'"
         @click="act(() => example?.exploreEurope())"
@@ -68,7 +75,10 @@ onBeforeUnmount(() => {
         />
         February only</label
       >
-      <button :disabled="!ready || busy" @click="act(() => example?.exportCsv())">
+      <button
+        :disabled="!ready || busy"
+        @click="act(() => example?.exportCsv())"
+      >
         Export chart CSV
       </button>
     </div>
@@ -82,8 +92,9 @@ onBeforeUnmount(() => {
     <p v-if="error" role="alert">{{ error }}</p>
     <div ref="host" class="sales-render-host" :aria-busy="busy" />
     <p class="sales-hint">
-      Click a region bar to drill into products. The period filter updates the linked report; chart
-      drilling leaves the table layout unchanged. CSV exports chart data at the current drill level.
+      Click a region bar to drill into products. The period filter updates the
+      linked report; chart drilling leaves the table layout unchanged. CSV
+      exports chart data at the current drill level.
     </p>
   </section>
 </template>

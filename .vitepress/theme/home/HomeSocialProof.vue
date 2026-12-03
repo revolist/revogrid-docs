@@ -14,8 +14,8 @@
         </div>
       </div>
       <p class="trust-text">
-        Used by engineering teams at Fortune 500 companies in automotive, pharma, finance, and
-        enterprise software
+        Used by engineering teams at Fortune 500 companies in automotive,
+        pharma, finance, and enterprise software
       </p>
     </div>
   </section>
@@ -42,7 +42,7 @@ const STATS = [
     link: 'https://github.com/revolist/revogrid/releases',
     title: 'RevoGrid releases on GitHub',
   },
-]
+];
 </script>
 
 <style lang="scss" scoped>

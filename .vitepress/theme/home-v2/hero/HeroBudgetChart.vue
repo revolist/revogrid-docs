@@ -5,28 +5,41 @@
   </aside>
 </template>
 <script setup lang="ts">
-import { computed } from 'vue'
-import LiveChart from '../../../../charts/LiveChart.vue'
-import type { HomeV2Record } from '../homeV2Utils'
-import { createHeroBudgetDataset, createHeroBudgetExample } from './chartExamples'
-import { heroBudgetRows, heroStatusColor, type HeroBudgetRow, type HeroProject } from './portfolio'
+import { computed } from 'vue';
+import LiveChart from '../../../../charts/LiveChart.vue';
+import type { HomeV2Record } from '../homeV2Utils';
+import {
+  createHeroBudgetDataset,
+  createHeroBudgetExample,
+} from './chartExamples';
+import {
+  heroBudgetRows,
+  heroStatusColor,
+  type HeroBudgetRow,
+  type HeroProject,
+} from './portfolio';
 
-const props = defineProps<{ rows: HeroProject[]; labels: HomeV2Record }>()
+const props = defineProps<{ rows: HeroProject[]; labels: HomeV2Record }>();
 // Stable projections stop owner/progress edits from updating an unrelated chart.
-const budgetRows = computed<HeroBudgetRow[]>(previous => heroBudgetRows(props.rows, previous))
-const colors = computed<string[]>(previous => {
-  const next = props.rows.map(row => heroStatusColor(row.workflowStatus))
-  return previous?.length === next.length && next.every((color, index) => color === previous[index])
+const budgetRows = computed<HeroBudgetRow[]>((previous) =>
+  heroBudgetRows(props.rows, previous),
+);
+const colors = computed<string[]>((previous) => {
+  const next = props.rows.map((row) => heroStatusColor(row.workflowStatus));
+  return previous?.length === next.length &&
+    next.every((color, index) => color === previous[index])
     ? previous
-    : next
-})
-const dataset = computed(() => createHeroBudgetDataset(budgetRows.value, props.labels.budget))
+    : next;
+});
+const dataset = computed(() =>
+  createHeroBudgetDataset(budgetRows.value, props.labels.budget),
+);
 const example = computed(() =>
   createHeroBudgetExample(dataset.value, colors.value, props.labels.chartTitle),
-)
+);
 const chartStyle = computed(() => ({
   maxHeight: `${Math.max(240, budgetRows.value.length * 38 + 60)}px`,
-}))
+}));
 </script>
 <style scoped>
 .hero-budget-chart {

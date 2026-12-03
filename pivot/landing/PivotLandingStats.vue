@@ -10,5 +10,5 @@
 </template>
 
 <script lang="ts" setup>
-import { STATS } from './pivotLandingData'
+import { STATS } from './pivotLandingData';
 </script>

@@ -17,14 +17,21 @@
       <div class="blog-library__heading">
         <div>
           <p class="blog-eyebrow">Explore the library</p>
-          <h2 id="latest-posts">{{ isFiltering ? 'Find your next read' : 'Latest articles' }}</h2>
+          <h2 id="latest-posts">
+            {{ isFiltering ? 'Find your next read' : 'Latest articles' }}
+          </h2>
         </div>
         <label class="blog-search"
-          ><span class="blog-sr-only">Search blog articles</span><span aria-hidden="true">⌕</span
+          ><span class="blog-sr-only">Search blog articles</span
+          ><span aria-hidden="true">⌕</span
           ><input v-model="query" type="search" placeholder="Search articles…"
         /></label>
       </div>
-      <div class="blog-topics" role="group" aria-label="Filter articles by topic">
+      <div
+        class="blog-topics"
+        role="group"
+        aria-label="Filter articles by topic"
+      >
         <button
           v-for="topic in topics"
           :key="topic"
@@ -35,8 +42,14 @@
           {{ topic }}
         </button>
       </div>
-      <p class="blog-result-count" role="status" aria-live="polite" aria-atomic="true">
-        {{ visiblePosts.length }} {{ visiblePosts.length === 1 ? 'article' : 'articles'
+      <p
+        class="blog-result-count"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+      >
+        {{ visiblePosts.length }}
+        {{ visiblePosts.length === 1 ? 'article' : 'articles'
         }}{{ selectedTopic !== 'All' ? ` in ${selectedTopic}` : ''
         }}{{ query.trim() ? ` matching “${query.trim()}”` : '' }}
       </p>
@@ -45,7 +58,9 @@
       </div>
       <div v-else class="blog-empty">
         <h3>No articles found</h3>
-        <p>Try another topic or search for a framework, feature, or workflow.</p>
+        <p>
+          Try another topic or search for a framework, feature, or workflow.
+        </p>
         <button type="button" @click="reset">Clear filters</button>
       </div>
     </section>
@@ -71,33 +86,42 @@
   </section>
 </template>
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { withBase } from 'vitepress'
-import { data as posts } from './posts.data'
-import { blogTopics } from './blog'
-import BlogCard from './BlogCard.vue'
-const query = ref('')
-const selectedTopic = ref('All')
+import { computed, ref } from 'vue';
+import { withBase } from 'vitepress';
+import { data as posts } from './posts.data';
+import { blogTopics } from './blog';
+import BlogCard from './BlogCard.vue';
+const query = ref('');
+const selectedTopic = ref('All');
 const topics = computed(() => [
   'All',
-  ...blogTopics.filter(topic => posts.some(post => post.topic === topic)),
-])
-const featured = computed(() => posts.find(post => post.featured) || posts[0])
-const isFiltering = computed(() => selectedTopic.value !== 'All' || Boolean(query.value.trim()))
+  ...blogTopics.filter((topic) => posts.some((post) => post.topic === topic)),
+]);
+const featured = computed(
+  () => posts.find((post) => post.featured) || posts[0],
+);
+const isFiltering = computed(
+  () => selectedTopic.value !== 'All' || Boolean(query.value.trim()),
+);
 const visiblePosts = computed(() =>
-  posts.filter(post => {
-    if (!isFiltering.value && post.url === featured.value?.url) return false
-    const matchesTopic = selectedTopic.value === 'All' || selectedTopic.value === post.topic
-    const terms = query.value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean)
+  posts.filter((post) => {
+    if (!isFiltering.value && post.url === featured.value?.url) return false;
+    const matchesTopic =
+      selectedTopic.value === 'All' || selectedTopic.value === post.topic;
+    const terms = query.value
+      .toLocaleLowerCase()
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean);
     const haystack =
-      `${post.title} ${post.description} ${post.topic} ${post.tags.join(' ')}`.toLocaleLowerCase()
-    return matchesTopic && terms.every(term => haystack.includes(term))
+      `${post.title} ${post.description} ${post.topic} ${post.tags.join(' ')}`.toLocaleLowerCase();
+    return matchesTopic && terms.every((term) => haystack.includes(term));
   }),
-)
+);
 const reset = () => {
-  query.value = ''
-  selectedTopic.value = 'All'
-}
+  query.value = '';
+  selectedTopic.value = 'All';
+};
 </script>
 <style>
 .blog-page .VPDoc:not(.has-sidebar) .container {
