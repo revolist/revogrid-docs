@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / EditorBase
+[RevoGrid Documentation v4.32.5](README.md) / EditorBase
 
 # Interface: EditorBase
 
@@ -8,8 +8,8 @@ Editor interface
 
 | Property | Type | Defined in |
 | ------ | ------ | ------ |
-| `editCell?` | [`EditCell`](TypeAlias.EditCell.md) | [src/types/selection.ts:213](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L213) |
-| `element?` | `null` \| `Element` | [src/types/selection.ts:212](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L212) |
+| `editCell?` | [`EditCell`](TypeAlias.EditCell.md) | [src/types/selection.ts:213](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L213) |
+| `element?` | `null` \| `Element` | [src/types/selection.ts:212](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L212) |
 
 ## Methods
 
@@ -34,7 +34,7 @@ Return true when the editor handled the value.
 
 #### Defined in
 
-[src/types/selection.ts:220](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L220)
+[src/types/selection.ts:220](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L220)
 
 ***
 
@@ -59,7 +59,7 @@ Prevents Editor save. Manual save usage required.
 
 #### Defined in
 
-[src/types/selection.ts:229](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L229)
+[src/types/selection.ts:229](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L229)
 
 ***
 
@@ -78,7 +78,7 @@ Can be triggered multiple times before actual disconnect.
 
 #### Defined in
 
-[src/types/selection.ts:235](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L235)
+[src/types/selection.ts:235](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L235)
 
 ***
 
@@ -94,7 +94,7 @@ optional beforeUpdate(): void
 
 #### Defined in
 
-[src/types/selection.ts:230](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L230)
+[src/types/selection.ts:230](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L230)
 
 ***
 
@@ -110,7 +110,7 @@ optional componentDidRender(): void
 
 #### Defined in
 
-[src/types/selection.ts:236](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L236)
+[src/types/selection.ts:236](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L236)
 
 ***
 
@@ -126,7 +126,7 @@ optional disconnectedCallback(): void
 
 #### Defined in
 
-[src/types/selection.ts:237](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L237)
+[src/types/selection.ts:237](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L237)
 
 ***
 
@@ -144,7 +144,7 @@ Autosave usage when you want to return value for models.
 
 #### Defined in
 
-[src/types/selection.ts:224](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L224)
+[src/types/selection.ts:224](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L224)
 
 ***
 
@@ -168,7 +168,7 @@ Prepare for native input, or begin an active edit when no callback is supplied.
 
 #### Defined in
 
-[src/types/selection.ts:215](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L215)
+[src/types/selection.ts:215](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L215)
 
 ***
 
@@ -191,4 +191,4 @@ render(createElement: HyperFunc<VNode>, additionalData?: any): string | void | V
 
 #### Defined in
 
-[src/types/selection.ts:238](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/selection.ts#L238)
+[src/types/selection.ts:238](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L238)

@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / Getter
+[RevoGrid Documentation v4.32.5](README.md) / Getter
 
 # Interface: Getter()\<T\>
 
@@ -30,4 +30,4 @@ interface Getter<P>(propName: P & string): T[P]
 
 ## Defined in
 
-[src/utils/store.types.ts:36](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/utils/store.types.ts#L36)
+[src/utils/store.types.ts:36](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/utils/store.types.ts#L36)

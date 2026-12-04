@@ -1,6 +1,6 @@
 {
   "name": "revogrid",
-  "version": "4.32.5",
+  "version": "4.32.6",
   "description": "Data Grid Library on steroids - RevoGrid",
   "main": "index.js",
   "scripts": {
@@ -105,7 +105,7 @@
     "@revolist/rv-pro-trial": "4.5.1",
     "@revolist/scheduler": "4.5.1",
     "@revolist/ui": "4.5.1",
-    "@revolist/vue3-datagrid": "4.32.5",
+    "@revolist/vue3-datagrid": "4.32.6",
     "@vueuse/core": "^15.1.0",
     "lodash-es": "^4.18.1",
     "numeral": "^2.0.6",

@@ -1,8 +1,14 @@
-[RevoGrid Documentation v4.32.2](README.md) / PluginBaseComponent
+[RevoGrid Documentation v4.32.5](README.md) / PluginBaseComponent
 
 # Interface: PluginBaseComponent
 
 Interface for plugin components
+
+## Properties
+
+| Property | Modifier | Type | Description | Defined in |
+| ------ | ------ | ------ | ------ | ------ |
+| `name?` | `readonly` | `string` | Stable, optional identifier. Names must be unique ignoring case. | [src/types/plugin.ts:6](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/plugin.ts#L6) |
 
 ## Methods
 
@@ -20,4 +26,4 @@ Cleans up plugin's resources
 
 #### Defined in
 
-[src/types/plugin.ts:8](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/types/plugin.ts#L8)
+[src/types/plugin.ts:10](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/plugin.ts#L10)
