@@ -1,6 +1,12 @@
 <template>
-  <div class="demo-page-layout" :class="{ 'demo-page-layout--embedded': embeddedHeader }" :data-demo-id="demoId">
-    <h1 v-if="embeddedHeader && !embeddedHeaderSlots" class="demo-page-sr-title">{{ config.title }}</h1>
+  <div
+    class="demo-page-layout"
+    :class="{ 'demo-page-layout--embedded': embeddedHeader }"
+    :data-demo-id="demoId"
+  >
+    <h1 v-if="embeddedHeader && !embeddedHeaderSlots" class="demo-page-sr-title">
+      {{ config.title }}
+    </h1>
     <header v-show="!embeddedHeader" class="demo-page-header">
       <div v-if="!embeddedHeader" class="demo-page-heading">
         <div class="demo-page-title-row">
@@ -12,38 +18,53 @@
         <p>{{ config.description }}</p>
       </div>
 
-      <Teleport :to="embeddedHeaderSlots?.actions ?? 'body'" :disabled="!embeddedHeader || !embeddedHeaderSlots">
-      <div class="demo-page-header-actions" aria-label="Demo actions">
-        <button
-          v-if="sources"
-          ref="sourceButtonRef"
-          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action' : 'rg-btn rg-btn--medium rg-btn-secondary'"
-          :aria-label="embeddedHeader ? 'Code' : undefined"
-          :title="embeddedHeader ? 'Code' : undefined"
-          type="button"
-          :aria-expanded="sourceOpen"
-          @click="openSource"
-        >
-          <FontAwesomeSvgIcon name="code" /><span v-if="!embeddedHeader">Code</span>
-        </button>
-        <a
-          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action' : 'rg-btn rg-btn--medium rg-btn-secondary'"
-          :aria-label="embeddedHeader ? 'GitHub' : undefined"
-          :title="embeddedHeader ? 'GitHub' : undefined"
-          :href="config.implementationUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          ><FontAwesomeSvgIcon name="github" /><span v-if="!embeddedHeader">GitHub</span></a
-        >
-        <span id="demo-feedback-trigger-host" :data-ui-buttons="embeddedHeader || undefined" />
-        <a
-          :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-primary' : 'rg-btn rg-btn--medium'"
-          :href="primaryCtaHref"
-          @click="trackCta('header', 'try_in_project')"
-        >
-          Try in your app
-        </a>
-      </div>
+      <Teleport
+        :to="embeddedHeaderSlots?.actions ?? 'body'"
+        :disabled="!embeddedHeader || !embeddedHeaderSlots"
+      >
+        <div class="demo-page-header-actions" aria-label="Demo actions">
+          <button
+            v-if="sources"
+            ref="sourceButtonRef"
+            :class="
+              embeddedHeader
+                ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action'
+                : 'rg-btn rg-btn--medium rg-btn-secondary'
+            "
+            :aria-label="embeddedHeader ? 'Code' : undefined"
+            :title="embeddedHeader ? 'Code' : undefined"
+            type="button"
+            :aria-expanded="sourceOpen"
+            @click="openSource"
+          >
+            <FontAwesomeSvgIcon name="code" /><span v-if="!embeddedHeader">Code</span>
+          </button>
+          <a
+            :class="
+              embeddedHeader
+                ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action'
+                : 'rg-btn rg-btn--medium rg-btn-secondary'
+            "
+            :aria-label="embeddedHeader ? 'GitHub' : undefined"
+            :title="embeddedHeader ? 'GitHub' : undefined"
+            :href="config.implementationUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><FontAwesomeSvgIcon name="github" /><span v-if="!embeddedHeader">GitHub</span></a
+          >
+          <span
+            v-show="!embeddedHeader"
+            id="demo-feedback-trigger-host"
+            :data-ui-buttons="embeddedHeader || undefined"
+          />
+          <a
+            :class="embeddedHeader ? 'rv-btn rv-btn-lg rv-btn-primary' : 'rg-btn rg-btn--medium'"
+            :href="primaryCtaHref"
+            @click="trackCta('header', 'try_in_project')"
+          >
+            {{ embeddedHeader ? 'Try it' : 'Try in your app' }}
+          </a>
+        </div>
       </Teleport>
     </header>
     <Teleport v-if="embeddedHeader && embeddedHeaderSlots" :to="embeddedHeaderSlots.titleSuffix">
@@ -55,7 +76,11 @@
     <div class="demo-page-stage" :class="{ 'source-open': sourceOpen }">
       <div ref="workspaceRef" class="demo-page-workspace">
         <ClientOnly>
-          <slot :set-header-slots="setHeaderSlots" :title="config.title" :description="config.description" />
+          <slot
+            :set-header-slots="setHeaderSlots"
+            :title="config.title"
+            :description="config.description"
+          />
         </ClientOnly>
       </div>
       <DemoSourcePanel
@@ -89,7 +114,9 @@ interface EmbeddedHeaderSlots {
 
 const props = defineProps<{ demoId: DemoId; embeddedHeader?: boolean }>()
 const embeddedHeaderSlots = shallowRef<EmbeddedHeaderSlots | null>(null)
-const setHeaderSlots = (slots: EmbeddedHeaderSlots) => { embeddedHeaderSlots.value = slots }
+const setHeaderSlots = (slots: EmbeddedHeaderSlots) => {
+  embeddedHeaderSlots.value = slots
+}
 const config = computed(() => getDemoPageConfig(props.demoId))
 const workspaceRef = ref<HTMLElement>()
 const primaryCtaHref = ref(config.value.primaryCtaUrl)
@@ -944,6 +971,22 @@ $max-content-width: 1240px;
   width: 100%;
   max-width: none;
   margin-inline: 0;
+}
+@media (min-width: 651px) {
+  .demo-page-layout--embedded :deep(.demo-shell:is(.workbench, .forecast)) {
+    width: calc(100% - 64px);
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+  .demo-page-layout--embedded[data-demo-id='patient-cohorts'] :deep(.workbench--patient-cohorts) {
+    width: calc(100% - 128px);
+  }
+  .demo-page-layout--embedded :deep(.workbench-header-host-actions) {
+    order: 10;
+  }
+}
+.demo-page-layout--embedded :deep(.demo-shell__heading > .demo-shell__add) {
+  order: -1;
 }
 .demo-page-layout--embedded .demo-page-header-actions {
   --rv-ui-radius: 999px;

@@ -33,3 +33,24 @@ test('task board dark controls use readable dark surfaces', async ({ page }) => 
   await expect(list).toBeVisible()
   await expect(list).toHaveCSS('color-scheme', 'dark')
 })
+
+for (const theme of ['light', 'dark']) {
+  test(`Task Board grid headers stay transparent in ${theme} mode`, async ({ page }) => {
+    await page.addInitScript(
+      value => localStorage.setItem('vitepress-theme-appearance', value),
+      theme,
+    )
+    await page.goto('/demo/task-board')
+    const headers = page.locator(
+      'revo-grid.project-tracker-grid revogr-header .rgHeaderCell',
+    )
+    await expect(headers.first()).toBeVisible()
+    const backgrounds = await headers.evaluateAll(elements =>
+      elements
+        .filter(element => element.getClientRects().length)
+        .map(element => getComputedStyle(element).backgroundColor),
+    )
+    expect(backgrounds.length).toBeGreaterThan(0)
+    expect(backgrounds.every(color => color === 'rgba(0, 0, 0, 0)')).toBe(true)
+  })
+}

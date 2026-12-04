@@ -13,14 +13,14 @@ editLink: false
 <script setup>
 import { defineAsyncComponent } from 'vue'
 
-const AdvancedGridPreview = defineAsyncComponent(() =>
-  import('@revogrid-demos/pro-advanced-grids/src/demo-preview.vue')
+const ProductPerformance = defineAsyncComponent(() =>
+  import('@revogrid-demos/pro-advanced-grids/src/examples/products/vue/ProductPerformance.vue')
 )
 </script>
 
 <DemoPageLayout demo-id="product-kpis" embedded-header v-slot="{ setHeaderSlots, title }">
   <div class="advanced-showcase">
-    <AdvancedGridPreview example-id="product-kpis" header-slots :header-title="title" @header-slots-ready="setHeaderSlots" />
+    <ProductPerformance header-slots :header-title="title" @header-slots-ready="setHeaderSlots" />
   </div>
 </DemoPageLayout>
 

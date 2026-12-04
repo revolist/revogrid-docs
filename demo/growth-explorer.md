@@ -14,13 +14,13 @@ editLink: false
 import { defineAsyncComponent } from 'vue'
 import '../.vitepress/theme/embeddedShowcase.css'
 
-const AdvancedGridPreview = defineAsyncComponent(() =>
-  import('@revogrid-demos/pro-advanced-grids/src/demo-preview.vue')
+const GrowthExplorer = defineAsyncComponent(() =>
+  import('@revogrid-demos/pro-advanced-grids/src/examples/scale-ups/vue/GrowthExplorer.vue')
 )
 </script>
 
 <DemoPageLayout demo-id="scale-up-index" embedded-header v-slot="{ setHeaderSlots, title }">
   <div class="embedded-showcase">
-    <AdvancedGridPreview example-id="scale-up-index" header-slots :header-title="title" @header-slots-ready="setHeaderSlots" />
+    <GrowthExplorer header-slots :header-title="title" @header-slots-ready="setHeaderSlots" />
   </div>
 </DemoPageLayout>

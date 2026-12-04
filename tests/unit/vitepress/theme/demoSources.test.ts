@@ -44,7 +44,8 @@ test('registers every Grid at Scale source module under its consuming framework'
     'hr.columns.ts',
     'hr.data.ts',
     'hr.data.generator.ts',
-    'hr.css',
+    'hr.scss',
+    '_demo-layout.scss',
   ]
   const files = (framework: 'vue' | 'ts' | 'react' | 'angular') =>
     DEMO_SOURCE_REGISTRY['grid-at-scale'][framework].files.map(file => file.label)
@@ -56,7 +57,12 @@ test('registers every Grid at Scale source module under its consuming framework'
 })
 
 test('registers every AI Agent source module under each framework', () => {
-  const sharedFiles = ['AiAssistant.shared.ts', 'AiAssistant.data.ts', 'AiAssistant.actions.ts', 'ai-assistant.scss']
+  const sharedFiles = [
+    'AiAssistant.shared.ts',
+    'AiAssistant.data.ts',
+    'AiAssistant.actions.ts',
+    'ai-assistant.scss',
+  ]
   const files = (framework: 'vue' | 'ts' | 'react' | 'angular') =>
     DEMO_SOURCE_REGISTRY['ai-agent'][framework].files.map(file => file.label)
 
@@ -67,7 +73,7 @@ test('registers every AI Agent source module under each framework', () => {
 })
 
 test('registers every Project Portfolio source module under each framework', () => {
-  const sharedFiles = ['project-portfolio.shared.ts', 'project-portfolio.css']
+  const sharedFiles = ['project-portfolio.shared.ts', 'project-portfolio.scss', '_demo-layout.scss']
   const files = (framework: 'vue' | 'ts' | 'react' | 'angular') =>
     DEMO_SOURCE_REGISTRY['project-portfolio'][framework].files.map(file => file.label)
 
@@ -656,7 +662,7 @@ test('aligns the Grid at Scale data source toolbar with the demo heading', () =>
 test('aligns the Project Portfolio grouping controls with the demo heading', () => {
   const styles = readFileSync(
     new URL(
-      '../../../../revogrid-demos/core-project-portfolio/src/project-portfolio.css',
+      '../../../../revogrid-demos/core-project-portfolio/src/project-portfolio.scss',
       import.meta.url,
     ),
     'utf8',
@@ -751,22 +757,33 @@ test('gives the Pivot field configuration panel room to avoid horizontal scrolli
   )
 })
 
-
 test('property booking source panels reuse the pushed Scheduler example in every framework', () => {
   for (const framework of ['vue', 'ts', 'react', 'angular'] as const) {
-    const files = getDemoSources('property-booking')[framework].files;
-    assert.ok(files[0].path.startsWith('pro-advanced-scheduler/src/examples/property-booking/'));
-    for (const name of ['demo.ts', 'data.ts', 'editor.ts', 'icons.ts', 'photos.ts', 'styles.scss']) {
-      assert.ok(files.some(file => file.label === name), `${framework}: ${name}`);
+    const files = getDemoSources('property-booking')[framework].files
+    assert.ok(files[0].path.startsWith('pro-advanced-scheduler/src/examples/property-booking/'))
+    for (const name of [
+      'demo.ts',
+      'data.ts',
+      'editor.ts',
+      'icons.ts',
+      'photos.ts',
+      'styles.scss',
+    ]) {
+      assert.ok(
+        files.some(file => file.label === name),
+        `${framework}: ${name}`,
+      )
     }
   }
-});
-
+})
 
 test('Calendar uses the multiassignment example in the scheduler submodule', () => {
   const entries = DEMO_SOURCE_REGISTRY.calendar
   for (const entry of Object.values(entries)) {
-    assert.match(entry.files[0].path, /pro-advanced-scheduler\/src\/examples\/calendar-multiassign\/CalendarMultiAssign/)
+    assert.match(
+      entry.files[0].path,
+      /pro-advanced-scheduler\/src\/examples\/calendar-multiassign\/CalendarMultiAssign/,
+    )
     assert.ok(entry.files.some(file => file.label === 'demo.ts'))
     assert.ok(entry.files.some(file => file.label === 'avatars.ts'))
   }

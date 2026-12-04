@@ -9,14 +9,14 @@ importers:
   .:
     dependencies:
       '@revolist/react-datagrid':
-        specifier: 4.32.0
-        version: 4.32.0
+        specifier: 4.32.5
+        version: 4.32.5
       '@revolist/revogrid':
-        specifier: 4.32.1
-        version: 4.32.1
+        specifier: 4.32.5
+        version: 4.32.5
       '@revolist/ui':
-        specifier: 4.4.2
-        version: 4.4.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 4.5.1
+        version: 4.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       next:
         specifier: 16.4.6
         version: 16.4.6(@types/node@24.10.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(sass@1.99.0)
@@ -321,17 +321,14 @@ packages:
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
 
-  '@revolist/react-datagrid@4.32.0':
-    resolution: {integrity: sha512-fl8Z9qp9yFygAYFxX1f2Woh2k5O8nbjzK7GZ5ITQ1yVbgOwUKgaf0cd2LICscABe/lXRP7Cyh1WR1N/X0VuESw==}
+  '@revolist/react-datagrid@4.32.5':
+    resolution: {integrity: sha512-cAQtMlnkxgpx8kyc6aOqOWXuusJeS328WQL725mNr/v/Dz19Lnt/oKpJiz4l4nyDth9H+rlVge3Tvac8Z5mJ+g==}
 
-  '@revolist/revogrid@4.32.0':
-    resolution: {integrity: sha512-pabm2ITtE4MYQMW2b/BJmrmMSJKxIYRXpBVzZFzopLL5TzeDFbUV7lfWzvK4zVG9bB9KUYHCGiHwl2MMEtvQPg==}
+  '@revolist/revogrid@4.32.5':
+    resolution: {integrity: sha512-+ldJ+e8kg80UDIvP1GaUaDfpZfdrSK6T730Q5dh68jOGRwXtcfLc1EfBUQX7juQmWjHQGXwL45/I8SZurUKB+g==}
 
-  '@revolist/revogrid@4.32.1':
-    resolution: {integrity: sha512-mpFXScKuCfK1jQptyqsZyf+x0j6a6/FxKei+ywi9SRb8GowMcnxRgcBf8yEkv5e5yhy7j9Uyqagv6nWmevHYzQ==}
-
-  '@revolist/ui@4.4.2':
-    resolution: {integrity: sha512-fxcScbN197cS1mIRp9uoDoNvDL06FofeKoHRpDWdT7gM2eCbd1aLGiVtcdurjLaDBwQx5OqztlXoaGYsyDLaKQ==}
+  '@revolist/ui@4.5.1':
+    resolution: {integrity: sha512-IvMer71VVTbah4lbseOjODKdK8DLRza8imWEoJO7aHfVYEUShLjeOJY1oyUaLPi3JLWEk4X6DjpkWWGNzc1hbw==}
     peerDependencies:
       '@angular/core': '>=20'
       pdfjs-dist: ^6.4.299
@@ -700,15 +697,13 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.6.0
     optional: true
 
-  '@revolist/react-datagrid@4.32.0':
+  '@revolist/react-datagrid@4.32.5':
     dependencies:
-      '@revolist/revogrid': 4.32.0
+      '@revolist/revogrid': 4.32.5
 
-  '@revolist/revogrid@4.32.0': {}
+  '@revolist/revogrid@4.32.5': {}
 
-  '@revolist/revogrid@4.32.1': {}
-
-  '@revolist/ui@4.4.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@revolist/ui@4.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     optionalDependencies:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)

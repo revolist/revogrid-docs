@@ -790,7 +790,15 @@ revo-grid:not(.skip-style) {
 
 // Keep grid text editors consistent across demos, including those with their
 // own focus-visible styles for form controls.
-:is(body, .workbench, .forecast) revo-grid revogr-edit > input:not([type='checkbox'], [type='range'], [type='hidden']):focus-visible {
+:is(body, .workbench, .forecast)
+  revo-grid
+  revogr-edit
+  > input:not([type='checkbox'], [type='range'], [type='hidden']):focus-visible {
   @include editor-frame.cell-editor-frame;
   box-shadow: none;
+}
+
+/* Fixed demo notifications must clear the sticky documentation navigation. */
+body:has(.demo-page-class) .rv-toaster[data-position^='top-']:not(dialog .rv-toaster) {
+  inset-block-start: max(calc(var(--vp-nav-height, 64px) + 16px), env(safe-area-inset-top));
 }

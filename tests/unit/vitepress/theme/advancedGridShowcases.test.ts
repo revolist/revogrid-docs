@@ -7,7 +7,7 @@ import { getDemoPageConfig } from '../../../../.vitepress/theme/demoPageLayout.t
 import { getDemoSources } from '../../../../.vitepress/theme/demoSources.ts'
 
 test('advanced grid showcases have a working docs route and framework source entries', () => {
-  assert.equal(new Set(ADVANCED_GRID_SHOWCASES.map(example => example.id)).size, 11)
+  assert.equal(new Set(ADVANCED_GRID_SHOWCASES.map(example => example.id)).size, 12)
   for (const showcase of ADVANCED_GRID_SHOWCASES) {
     const { id, title } = showcase
     const demo = PRODUCT_CATALOG.demos[id]
@@ -16,7 +16,7 @@ test('advanced grid showcases have a working docs route and framework source ent
     assert.equal(getDemoPageConfig(id).title, title)
     const page = readFileSync(new URL(`../../../../demo/${slug}.md`, import.meta.url), 'utf8')
     assert.match(page, new RegExp(`<DemoPageLayout demo-id="${id}"(?:\\s|>)`))
-    assert.match(page, new RegExp(`example-id="${id}"`))
+    assert.ok(page.includes(`example-id="${id}"`) || page.includes(`/src/examples/${showcase.directory}/vue/`), `${id}: embedded view`)
     const sources = getDemoSources(id)
     for (const framework of ['vue', 'ts', 'react', 'angular'] as const) {
       assert.ok(sources[framework].files.length > 0, `${id}: ${framework}`)

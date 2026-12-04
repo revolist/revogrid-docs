@@ -14,13 +14,13 @@ editLink: false
 import { defineAsyncComponent } from 'vue'
 import '../.vitepress/theme/embeddedShowcase.css'
 
-const AdvancedGridPreview = defineAsyncComponent(() =>
-  import('@revogrid-demos/pro-advanced-grids/src/demo-preview.vue')
+const PatientAccess = defineAsyncComponent(() =>
+  import('@revogrid-demos/pro-advanced-grids/src/examples/patient-cohorts/vue/PatientAccess.vue')
 )
 </script>
 
 <DemoPageLayout demo-id="patient-cohorts" embedded-header v-slot="{ setHeaderSlots, title }">
   <div class="embedded-showcase">
-    <AdvancedGridPreview example-id="patient-cohorts" header-slots :header-title="title" @header-slots-ready="setHeaderSlots" />
+    <PatientAccess header-slots :header-title="title" @header-slots-ready="setHeaderSlots" />
   </div>
 </DemoPageLayout>

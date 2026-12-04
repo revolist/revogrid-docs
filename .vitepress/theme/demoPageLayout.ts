@@ -1,4 +1,7 @@
-import { ADVANCED_GRID_SHOWCASES, type AdvancedGridShowcaseId } from '../../commercial/advancedGridShowcases.ts'
+import {
+  ADVANCED_GRID_SHOWCASES,
+  type AdvancedGridShowcaseId,
+} from '../../commercial/advancedGridShowcases.ts'
 import {
   PRODUCT_CATALOG,
   type CatalogDemo,
@@ -28,13 +31,20 @@ export interface DemoPageConfig extends DemoPageContent {
 }
 
 const advancedGridContent = Object.fromEntries(
-  ADVANCED_GRID_SHOWCASES.map(({ id, title, description, directory, source }) => [id, {
-    title, description,
-    implementationUrl: id === 'category-forecast'
-      ? 'https://github.com/revolist/revogrid-demos/blob/main/pro-category-forecast/src/forecast.ts'
-      : `https://github.com/revolist/revogrid-demos/blob/main/pro-advanced-grids/src/examples/${directory}/${source}`,
-    featureBadges: [{ label: 'Interactive data grid', source: '@revolist/revogrid + @revolist/revogrid-pro' }],
-  }]),
+  ADVANCED_GRID_SHOWCASES.map(({ id, title, description, directory, source }) => [
+    id,
+    {
+      title,
+      description,
+      implementationUrl:
+        id === 'category-forecast'
+          ? 'https://github.com/revolist/revogrid-demos/blob/main/pro-category-forecast/src/javascript/forecast.ts'
+          : `https://github.com/revolist/revogrid-demos/blob/main/pro-advanced-grids/src/examples/${directory}/${['job-schedule', 'patient-cohorts', 'supplier-quality', 'reliability-index', 'campaign-performance', 'product-kpis', 'sales-to-target', 'brand-scorecard', 'scale-up-index'].includes(id) ? 'javascript/' : ''}${source}`,
+      featureBadges: [
+        { label: 'Interactive data grid', source: '@revolist/revogrid + @revolist/revogrid-pro' },
+      ],
+    },
+  ]),
 ) as Record<AdvancedGridShowcaseId, DemoPageContent>
 
 const DEMO_PAGE_CONTENT = {
@@ -368,10 +378,14 @@ const DEMO_PAGE_CONTENT = {
   'scheduler-basic': {
     title: 'Basic Scheduler Demo',
     description: 'Create, move, and resize events on a simple team resource timeline.',
-    implementationUrl: 'https://github.com/revolist/scheduler/tree/main/src/examples/scheduler-basic',
+    implementationUrl:
+      'https://github.com/revolist/scheduler/tree/main/src/examples/scheduler-basic',
     featureBadges: [
       { label: 'Resource timeline', source: 'EventSchedulerPlugin' },
-      { label: 'Event editing', source: 'EventSchedulerConfig allowCreate + allowMove + allowResize + allowDelete' },
+      {
+        label: 'Event editing',
+        source: 'EventSchedulerConfig allowCreate + allowMove + allowResize + allowDelete',
+      },
     ],
   },
   calendar: {
@@ -463,7 +477,11 @@ export const getDemoPageConfig = (demoId: DemoId): DemoPageConfig => {
 }
 
 export type DemoPageAnalyticsEventName =
-  'demo_view' | 'demo_ready' | 'demo_action' | 'demo_trial_click' | 'demo_implementation_open'
+  | 'demo_view'
+  | 'demo_ready'
+  | 'demo_action'
+  | 'demo_trial_click'
+  | 'demo_implementation_open'
 
 export const createDemoPageAnalyticsEvent = (
   event: DemoPageAnalyticsEventName,
