@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / RowResizeCancelEventDetail
+[RevoGrid Documentation v4.32.5](README.md) / RowResizeCancelEventDetail
 
 # Type Alias: RowResizeCancelEventDetail
 
@@ -12,8 +12,8 @@ type RowResizeCancelEventDetail: RowResizeEventDetail & {
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `reason` | [`RowResizeCancelReason`](TypeAlias.RowResizeCancelReason.md) | [src/plugins/row-resize/row-resize.types.ts:43](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/row-resize/row-resize.types.ts#L43) |
+| `reason` | [`RowResizeCancelReason`](TypeAlias.RowResizeCancelReason.md) | [src/plugins/row-resize/row-resize.types.ts:43](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/row-resize/row-resize.types.ts#L43) |
 
 ## Defined in
 
-[src/plugins/row-resize/row-resize.types.ts:42](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/row-resize/row-resize.types.ts#L42)
+[src/plugins/row-resize/row-resize.types.ts:42](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/row-resize/row-resize.types.ts#L42)

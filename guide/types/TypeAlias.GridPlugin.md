@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / GridPlugin
+[RevoGrid Documentation v4.32.5](README.md) / GridPlugin
 
 # Type Alias: GridPlugin
 
@@ -8,4 +8,4 @@ type GridPlugin: typeof BasePlugin;
 
 ## Defined in
 
-[src/plugins/base.plugin.ts:133](https://github.com/revolist/revogrid/blob/27ab3d1661e9860c8a47d5ea4f55de1bb6fb7209/src/plugins/base.plugin.ts#L133)
+[src/plugins/base.plugin.ts:133](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/base.plugin.ts#L133)
