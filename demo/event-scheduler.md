@@ -41,6 +41,12 @@ const EventSchedulerShiftWeek = defineAsyncComponent(() =>
   border-radius: 0;
 }
 .demo-main-widget :deep(.event-scheduler-shift-week-toolbar) { padding-inline: 16px; }
+.demo-main-widget :deep(.event-scheduler-shift-week-grid revogr-header .rgHeaderCell:is(.event-scheduler-header-group, .event-scheduler-timeline-header)) {
+  box-shadow: inset -1px 0 var(--event-scheduler-grid-line, var(--rv-ui-border));
+}
+.demo-main-widget :deep(.event-scheduler-shift-week-grid .rgCol revogr-header .actual-rgRow) {
+  box-shadow: none;
+}
 @media (max-width: 700px) {
   :deep(.embedded-shell .workbench-heading:has(.workbench-header-host-actions) > .embedded-shell__title) {
     flex: 1 0 100%;

@@ -50,6 +50,15 @@ const PlanningViews = defineAsyncComponent(() => import('@revogrid-demos/pro-adv
   inset-block-start: 8px;
   inset-inline-end: 16px;
 }
+.demo-main-widget :deep(.planning-demo:not(:fullscreen) .planning-demo__grid--timeline.gantt-plugin) {
+  margin-block-start: 0;
+}
+.demo-main-widget :deep(.planning-demo .gantt-plugin .gantt-header-cell--leaf) {
+  border-block-end: 0;
+}
+.demo-main-widget :deep(.planning-demo .gantt-plugin revogr-header .actual-rgRow) {
+  box-shadow: none;
+}
 .demo-main-widget :deep(.event-scheduler-plugin revogr-header .rgHeaderCell:is(.event-scheduler-header-group, .event-scheduler-timeline-header)) {
   box-shadow: inset -1px 0 var(--event-scheduler-grid-line, var(--rv-ui-border));
 }

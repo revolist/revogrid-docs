@@ -224,7 +224,21 @@ test('Growth Explorer keeps search and filter controls in its header', async ({ 
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/demo/growth-explorer')
   const heading = page.locator('.workbench--scale-up-index .workbench-heading')
-  await expect(heading.getByRole('searchbox', { name: 'Search companies' })).toBeVisible()
+  const title = heading.getByRole('heading', { name: 'Growth Explorer' })
+  const docsActions = heading.locator('.demo-page-header-actions')
+  const search = heading.getByRole('searchbox', { name: 'Search companies' })
+  const columns = heading.getByRole('button', { name: 'Columns', exact: true })
+  const exportButton = heading.getByRole('button', { name: 'Export XLSX' })
+  await expect(search).toBeVisible()
+  await expect(docsActions.getByRole('link', { name: 'Try it' })).toBeVisible()
+  const [titleBox, actionsBox, searchBox, columnsBox, exportBox] = await Promise.all(
+    [title, docsActions, search, columns, exportButton].map(control => control.boundingBox()),
+  )
+  expect(actionsBox!.x).toBeGreaterThan(titleBox!.x + titleBox!.width)
+  expect(actionsBox!.y).toBeLessThan(titleBox!.y + titleBox!.height)
+  expect(searchBox!.y).toBeGreaterThanOrEqual(actionsBox!.y + actionsBox!.height)
+  expect(Math.abs(searchBox!.x + searchBox!.width - columnsBox!.x)).toBeLessThanOrEqual(2)
+  expect(Math.abs(columnsBox!.x + columnsBox!.width - exportBox!.x)).toBeLessThanOrEqual(2)
   await expect(heading.getByRole('combobox', { name: 'Province', exact: true })).toBeVisible()
   await expect(heading.getByRole('combobox', { name: 'Company view', exact: true })).toBeVisible()
   await heading.getByRole('combobox', { name: 'Province', exact: true }).click()
@@ -234,6 +248,10 @@ test('Growth Explorer keeps search and filter controls in its header', async ({ 
   )
   await heading.getByRole('button', { name: 'Expand all', exact: true }).click()
   await expect(heading.getByRole('button', { name: 'Collapse all', exact: true })).toBeVisible()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(search).toBeVisible()
+  await expect(columns).toBeVisible()
+  await expect(exportButton).toBeVisible()
 })
 
 test('Brand Scorecard toolbar controls do not overlap on mobile', async ({ page }) => {

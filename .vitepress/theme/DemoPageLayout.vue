@@ -1085,7 +1085,7 @@ $max-content-width: 1240px;
   .demo-page-layout[data-demo-id='pivot-charts'] :deep(.dashboard-controls > .dashboard-summary),
   .demo-page-layout[data-demo-id='pivot-operations'] :deep(.operations-demo .controls > :not(:first-child)),
   .demo-page-layout--embedded :deep(.workbench .workbench-stats),
-  .demo-page-layout--embedded :deep(.workbench .workbench-search-tools),
+  .demo-page-layout--embedded :deep(.workbench:not(.workbench--scale-up-index) .workbench-search-tools),
   .demo-page-layout--embedded :deep(.workbench .workbench-quick-filters),
   .demo-page-layout--embedded :deep(.workbench .workbench-quick-filter),
   .demo-page-layout--embedded :deep(.planning-demo__toolbar),
