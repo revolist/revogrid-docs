@@ -236,6 +236,7 @@ html:has(.demo-page-class) {
     Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
     'Helvetica Neue', Helvetica, Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji',
     'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+  --revo-grid-font-family: var(--vp-font-family-base);
   --vp-custom-block-tip-border: transparent;
   --vp-custom-block-tip-text: var(--vp-c-text-1);
   --vp-custom-block-tip-bg: var(--vp-c-brand-soft);
@@ -801,4 +802,31 @@ revo-grid:not(.skip-style) {
 /* Fixed demo notifications must clear the sticky documentation navigation. */
 body:has(.demo-page-class) .rv-toaster[data-position^='top-']:not(dialog .rv-toaster) {
   inset-block-start: max(calc(var(--vp-nav-height, 64px) + 16px), env(safe-area-inset-top));
+}
+
+// The date editor is inline in a cell, even when another demo supplies a
+// global floating-overlay style.
+revo-grid revogr-edit .revo-float.revo-date-editor {
+  position: relative;
+  inset: auto;
+}
+
+// Center the count with the title and disclosure icon in the configurator.
+.rv-configurator-available-fields > .rv-configurator-summary .rv-disclosure-summary__label {
+  display: inline-flex;
+  align-items: center;
+}
+
+// Keep group-building controls compact in the docs showcase dialogs.
+.grouped-filter-group .grouped-filter-rail > button,
+.grouped-filter-group .grouped-filter-add-actions > button {
+  min-height: 28px;
+  height: 28px;
+  padding: 2px 8px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+.grouped-filter-group .grouped-filter-rail > button {
+  padding-inline: 5px;
 }

@@ -16,7 +16,6 @@ head:
 
 <script setup>
 import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'
-import 'virtual:uno.css'
 import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 

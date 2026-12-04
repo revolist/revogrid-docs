@@ -11,7 +11,6 @@ editLink: false
 ---
 
 <script setup>
-import 'virtual:uno.css'
 import '@revolist/revogrid-pro/styles.css'
 import '@revolist/pivot/styles.css'
 import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue'

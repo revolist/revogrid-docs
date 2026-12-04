@@ -58,7 +58,7 @@ test.describe('shared docs shell scenarios', () => {
       await expect(page.locator(demoReadiness[demo.id])).toBeVisible()
       await expect(layout.getByRole('button', { name: 'Code', exact: true })).toBeVisible()
       await expect(layout.locator('.demo-page-github')).toHaveAttribute('href', /github\.com/)
-      await expect(layout.getByRole('link', { name: /Try in your app/ })).toHaveAttribute(
+      await expect(layout.getByRole('link', { name: /Try it/ })).toHaveAttribute(
         'href',
         /\S+/,
       )

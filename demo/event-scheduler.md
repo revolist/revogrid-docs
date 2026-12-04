@@ -15,7 +15,6 @@ head:
 ---
 
 <script setup>
-import 'virtual:uno.css'
 import '@revolist/revogrid-pro/styles.css'
 import '@revolist/scheduler/styles.css'
 import { defineAsyncComponent } from 'vue'
@@ -42,4 +41,9 @@ const EventSchedulerShiftWeek = defineAsyncComponent(() =>
   border-radius: 0;
 }
 .demo-main-widget :deep(.event-scheduler-shift-week-toolbar) { padding-inline: 16px; }
+@media (max-width: 700px) {
+  :deep(.embedded-shell .workbench-heading:has(.workbench-header-host-actions) > .embedded-shell__title) {
+    flex: 1 0 100%;
+  }
+}
 </style>

@@ -148,7 +148,7 @@ test('mobile demo header starts below the local navigation toolbar', async ({ pa
   const title = page.getByRole('heading', { name: 'Project workspace' })
   await expect(title).toBeVisible()
   expect((await title.boundingBox())!.y).toBeLessThanOrEqual(160)
-  await expect(page.getByRole('link', { name: /Try in your app/ })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Try it/ })).toBeVisible()
 })
 
 test('Code and GitHub header actions use matching typography', async ({ page }) => {
