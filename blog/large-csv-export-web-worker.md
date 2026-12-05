@@ -4,8 +4,8 @@ description: "Learn how to export large JavaScript data grids to CSV with a Web 
 excerpt: "Move CSV formatting off the main thread while retaining grid export semantics and measuring responsiveness."
 cardTitle: "Export large CSV files without blocking the UI"
 image: /blog/large-csv-export-web-worker.webp
-imageAlt: "A data grid remains scrollable while a CSV file is being prepared."
-socialImage: /og-image.jpg
+imageAlt: "Account directory with compact rows, an Export CSV control, and a Preparing CSV status panel."
+socialImage: /blog/large-csv-export-web-worker.webp
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -36,7 +36,7 @@ head:
 
 # Export Large CSV Files Without Freezing the UI
 
-![A data grid remains scrollable while a CSV file is being prepared.](/blog/large-csv-export-web-worker.webp)
+![Account directory with compact rows, an Export CSV control, and a Preparing CSV status panel.](/blog/large-csv-export-web-worker.webp)
 
 
 A virtualized data grid can scroll smoothly through many records while still stalling during CSV export. Virtualization reduces rendered DOM nodes; it does not reduce the number of fields that must be serialized into a file.
