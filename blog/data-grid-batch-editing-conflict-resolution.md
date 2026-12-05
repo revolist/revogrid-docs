@@ -4,8 +4,8 @@ description: "Build a React data grid with staged edits, optimistic concurrency,
 excerpt: "Compare the original, draft and authoritative server values before retrying a rejected batch."
 cardTitle: "Batch editing with three-way conflict review"
 image: /blog/data-grid-batch-editing-conflict-resolution.webp
-imageAlt: "Original, pending, and server values appear side by side for review before saving."
-socialImage: /og-image.jpg
+imageAlt: "Order grid with pending edits and a conflict review comparing original, edited, and server values."
+socialImage: /blog/data-grid-batch-editing-conflict-resolution.webp
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -36,7 +36,7 @@ head:
 
 # Batch Editing with Conflict Resolution: Review Original, Pending, and Server Values Before Saving
 
-![Original, pending, and server values appear side by side for review before saving.](/blog/data-grid-batch-editing-conflict-resolution.webp)
+![Order grid with pending edits and a conflict review comparing original, edited, and server values.](/blog/data-grid-batch-editing-conflict-resolution.webp)
 
 
 A batch-editing data grid lets users stage many edits and save them together. But a save button does not solve concurrent editing. If another user has modified one of the same records, the editor needs to explain the conflict, preserve the draft and let the user review the current server values before retrying.
