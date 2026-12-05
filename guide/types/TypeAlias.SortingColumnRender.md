@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / SortingColumnRender
+[RevoGrid Documentation v4.32.5](README.md) / SortingColumnRender
 
 # Type Alias: SortingColumnRender
 
@@ -14,8 +14,8 @@ Header metadata used to display additive sort priority.
 
 | Name | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| `sortIndex` | `number` | One-based additive sorting rank. | [src/plugins/sorting/sorting.types.ts:45](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/sorting/sorting.types.ts#L45) |
+| `sortIndex` | `number` | One-based additive sorting rank. | [src/plugins/sorting/sorting.types.ts:51](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/sorting/sorting.types.ts#L51) |
 
 ## Defined in
 
-[src/plugins/sorting/sorting.types.ts:41](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/sorting/sorting.types.ts#L41)
+[src/plugins/sorting/sorting.types.ts:47](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/sorting/sorting.types.ts#L47)

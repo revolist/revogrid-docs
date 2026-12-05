@@ -18,6 +18,14 @@ export const ADVANCED_GRID_SHOWCASES = [
     source: 'products.ts',
   },
   {
+    id: 'sales-to-target',
+    slug: 'store-sales-vs-targets',
+    title: 'Store Sales vs. Targets',
+    description: 'Compare monthly store sales with targets across regions.',
+    directory: 'sales-targets',
+    source: 'sales-targets.ts',
+  },
+  {
     id: 'project-budget',
     title: 'Project Budget Tracker',
     description:

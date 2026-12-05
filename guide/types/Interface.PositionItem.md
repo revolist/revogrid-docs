@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / PositionItem
+[RevoGrid Documentation v4.32.5](README.md) / PositionItem
 
 # Interface: PositionItem
 
@@ -10,6 +10,6 @@
 
 | Property | Type | Defined in |
 | ------ | ------ | ------ |
-| `end` | `number` | [src/types/interfaces.ts:669](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L669) |
-| `itemIndex` | `number` | [src/types/interfaces.ts:667](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L667) |
-| `start` | `number` | [src/types/interfaces.ts:668](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L668) |
+| `end` | `number` | [src/types/interfaces.ts:677](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/interfaces.ts#L677) |
+| `itemIndex` | `number` | [src/types/interfaces.ts:675](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/interfaces.ts#L675) |
+| `start` | `number` | [src/types/interfaces.ts:676](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/interfaces.ts#L676) |

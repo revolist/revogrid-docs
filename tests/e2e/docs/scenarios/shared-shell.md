@@ -8,7 +8,7 @@ Sources: [navigation](../../../../.vitepress/theme/DemoNavigation.vue), [layout 
 
 Purpose: catch wrong mounts, broken assets and shell-only false positives.
 
-1. Open each of the 21 routes in the index independently → one `[data-demo-id]` matches the catalog ID, the corresponding heading/plan appears and Code, GitHub and Try in your app are reachable.
+1. Open each of the 21 routes in the index independently → one `[data-demo-id]` matches the catalog ID, the corresponding heading/plan appears and Code, GitHub and Try it are reachable.
 2. Wait for the fixture identity in that demo's initial-load case → its real content appears; a shell, empty custom element or loading skeleton alone is insufficient. For remote examples wait for loaded content/status.
 3. Inspect navigation → exactly one matching canonical example has the active presentation; its destination agrees with the catalog.
 4. Open Code and close with Back to demo → original workspace remains present and no second demo is mounted.

@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / Editors
+[RevoGrid Documentation v4.32.5](README.md) / Editors
 
 # Type Alias: Editors
 
@@ -14,4 +14,4 @@ Available editors in grid
 
 ## Defined in
 
-[src/types/selection.ts:174](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/selection.ts#L174)
+[src/types/selection.ts:175](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L175)

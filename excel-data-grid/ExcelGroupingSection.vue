@@ -19,6 +19,7 @@
           <button type="button" @click="expandAllGroups">Expand all</button>
         </div>
         <ExcelRevoGrid
+          ref="gridRef"
           class="excel-live-grid--grouping"
           :source="projectRows"
           :columns="groupColumns"
@@ -181,7 +182,7 @@ const projectRows: ProjectRow[] = (
 }));
 
 const groupingProps = ref<ColumnProp[]>(['region', 'department']);
-const expandedAll = ref(true);
+const gridRef = ref<InstanceType<typeof ExcelRevoGrid> | null>(null);
 
 const groupCellTemplate: GroupCellTemplateFunc = (h, props) => {
   const columnProp = props.column.prop;
@@ -257,7 +258,7 @@ const groupCellTemplate: GroupCellTemplateFunc = (h, props) => {
 
 const grouping = computed<GroupingOptions>(() => ({
   props: groupingProps.value,
-  expandedAll: expandedAll.value,
+  expandedAll: true,
   preserveGroupingOnUpdate: true,
   groupCellTemplate,
 }));
@@ -275,11 +276,11 @@ const groupLeafCellTemplate: CellTemplate<ProjectRow> = (h, props) => {
 };
 
 function collapseAllGroups() {
-  expandedAll.value = false;
+  void gridRef.value?.setAllGroupsExpanded(false);
 }
 
 function expandAllGroups() {
-  expandedAll.value = true;
+  void gridRef.value?.setAllGroupsExpanded(true);
 }
 
 const groupColumns = [

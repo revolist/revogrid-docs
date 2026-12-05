@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / [JSX](Namespace.JSX.md) / RevogrFilterPanelAttributes
+[RevoGrid Documentation v4.32.5](README.md) / [JSX](Namespace.JSX.md) / RevogrFilterPanelAttributes
 
 # Interface: RevogrFilterPanelAttributes
 
@@ -6,6 +6,6 @@
 
 | Property | Type | Defined in |
 | ------ | ------ | ------ |
-| `allowDuplicateOperators` | `boolean` | [src/components.d.ts:2656](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2656) |
-| `closeOnOutsideClick` | `boolean` | [src/components.d.ts:2655](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2655) |
-| `disableDynamicFiltering` | `boolean` | [src/components.d.ts:2654](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/components.d.ts#L2654) |
+| `allowDuplicateOperators` | `boolean` | [src/components.d.ts:2648](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/components.d.ts#L2648) |
+| `closeOnOutsideClick` | `boolean` | [src/components.d.ts:2647](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/components.d.ts#L2647) |
+| `disableDynamicFiltering` | `boolean` | [src/components.d.ts:2646](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/components.d.ts#L2646) |

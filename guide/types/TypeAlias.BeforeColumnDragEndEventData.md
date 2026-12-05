@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / BeforeColumnDragEndEventData
+[RevoGrid Documentation v4.32.5](README.md) / BeforeColumnDragEndEventData
 
 # Type Alias: BeforeColumnDragEndEventData
 
@@ -14,10 +14,10 @@ type BeforeColumnDragEndEventData: StaticData & {
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `newItem` | [`ColumnRegular`](Interface.ColumnRegular.md) | [src/plugins/moveColumn/column.drag.plugin.ts:71](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L71) |
-| `newPosition` | [`PositionItem`](Interface.PositionItem.md) | [src/plugins/moveColumn/column.drag.plugin.ts:70](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L70) |
-| `startPosition` | [`PositionItem`](Interface.PositionItem.md) | [src/plugins/moveColumn/column.drag.plugin.ts:69](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L69) |
+| `newItem` | [`ColumnRegular`](Interface.ColumnRegular.md) | [src/plugins/moveColumn/column.drag.plugin.ts:71](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/moveColumn/column.drag.plugin.ts#L71) |
+| `newPosition` | [`PositionItem`](Interface.PositionItem.md) | [src/plugins/moveColumn/column.drag.plugin.ts:70](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/moveColumn/column.drag.plugin.ts#L70) |
+| `startPosition` | [`PositionItem`](Interface.PositionItem.md) | [src/plugins/moveColumn/column.drag.plugin.ts:69](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/moveColumn/column.drag.plugin.ts#L69) |
 
 ## Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:68](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/moveColumn/column.drag.plugin.ts#L68)
+[src/plugins/moveColumn/column.drag.plugin.ts:68](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/moveColumn/column.drag.plugin.ts#L68)

@@ -232,7 +232,17 @@ async function applyFilterItems(filterItems: Record<string, unknown[]>) {
   await filterPlugin?.onFilterChange?.(filterItems);
 }
 
-defineExpose({ applyFilterItems, selectRange });
+async function setAllGroupsExpanded(expanded: boolean) {
+  const plugins = await getGridElement()?.getPlugins();
+  const groupingPlugin = plugins?.find(
+    (plugin) =>
+      'setAllGroupsExpanded' in plugin &&
+      typeof plugin.setAllGroupsExpanded === 'function',
+  ) as { setAllGroupsExpanded(expanded: boolean): void } | undefined;
+  groupingPlugin?.setAllGroupsExpanded(expanded);
+}
+
+defineExpose({ applyFilterItems, selectRange, setAllGroupsExpanded });
 
 async function onGridInit() {
   const grid = getGridElement();

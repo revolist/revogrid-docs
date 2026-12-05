@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / ColumnSetEvent
+[RevoGrid Documentation v4.32.5](README.md) / ColumnSetEvent
 
 # Type Alias: ColumnSetEvent
 
@@ -14,8 +14,8 @@ Sorting information emitted after columns are set.
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `order` | [`SortingOrder`](TypeAlias.SortingOrder.md) | [src/plugins/sorting/sorting.types.ts:74](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/sorting/sorting.types.ts#L74) |
+| `order` | [`SortingOrder`](TypeAlias.SortingOrder.md) | [src/plugins/sorting/sorting.types.ts:80](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/sorting/sorting.types.ts#L80) |
 
 ## Defined in
 
-[src/plugins/sorting/sorting.types.ts:73](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/sorting/sorting.types.ts#L73)
+[src/plugins/sorting/sorting.types.ts:79](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/sorting/sorting.types.ts#L79)

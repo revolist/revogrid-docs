@@ -164,8 +164,8 @@ onBeforeUnmount(() => {
   min-height: 1lh;
   padding: 0.18em 0.5em;
   border-radius: 999px;
-  background: #e0f5eb;
-  color: #087f55;
+  background: var(--hero-selection-fill);
+  color: var(--hero-selection-ink);
   font-size: 0.88em;
   letter-spacing: -0.04em;
   transition:
@@ -173,26 +173,6 @@ onBeforeUnmount(() => {
     background-color 300ms,
     color 300ms;
   overflow: hidden;
-}
-.rg-hero-product[data-product='1'] {
-  background: #ece7ff;
-  color: #6245cb;
-}
-.rg-hero-product[data-product='2'] {
-  background: #e3efff;
-  color: #266fc2;
-}
-.rg-hero-product[data-product='3'] {
-  background: #ffecd9;
-  color: #a85513;
-}
-.rg-hero-product[data-product='4'] {
-  background: #fce4f4;
-  color: #ae307d;
-}
-.rg-hero-product[data-product='5'] {
-  background: #e1f2fa;
-  color: #176a91;
 }
 .rg-hero-product-label {
   display: inline-flex;

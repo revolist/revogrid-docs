@@ -203,6 +203,22 @@ Type: `Promise<FocusedData | null>`
 
 
 
+### `getPlugin<T extends PluginBaseComponent>(plugin: string | (new (...args: any[]) => T)) => Promise<T | undefined>`
+
+Get an active plugin by constructor or case-insensitive stable name.
+
+#### Parameters
+
+| Name     | Type                                    | Description |
+| -------- | --------------------------------------- | ----------- |
+| `plugin` | `string \| (new (...args: any[]) => T)` |             |
+
+#### Returns
+
+Type: `Promise<T | undefined>`
+
+
+
 ### `getPlugins() => Promise<PluginBaseComponent[]>`
 
 Get all active plugins instances
@@ -425,7 +441,7 @@ Type: `Promise<void>`
 
 
 
-### `setDataAt({ row, col, colType, rowType, val, skipDataUpdate }: { row: number; col: number; val?: any; skipDataUpdate?: boolean; } & AllDimensionType) => Promise<void | undefined>`
+### `setDataAt({ row, col, colType, rowType, val, skipDataUpdate, }: { row: number; col: number; val?: any; skipDataUpdate?: boolean; } & AllDimensionType) => Promise<void | undefined>`
 
 Refreshes data at specified cell.
 Useful for performance optimization.

@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / ResetEventHandler
+[RevoGrid Documentation v4.32.5](README.md) / ResetEventHandler
 
 # Type Alias: ResetEventHandler()
 
@@ -12,4 +12,4 @@ type ResetEventHandler: () => void;
 
 ## Defined in
 
-[src/utils/store.types.ts:9](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/utils/store.types.ts#L9)
+[src/utils/store.types.ts:13](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/utils/store.types.ts#L13)

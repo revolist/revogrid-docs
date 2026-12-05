@@ -5,6 +5,7 @@ import DefaultTheme from 'vitepress/theme';
 import BlogArticleMeta from '../../blog/BlogArticleMeta.vue';
 import BlogRelated from '../../blog/BlogRelated.vue';
 import { ID_INJECTION_KEY, ZINDEX_INJECTION_KEY } from 'element-plus';
+import 'virtual:uno.css';
 import './style.scss';
 import HomeHero from './home/HomeHero.vue';
 import HomeHeroActions from './home/HomeHeroActions.vue';

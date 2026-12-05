@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / Range
+[RevoGrid Documentation v4.32.5](README.md) / Range
 
 # Type Alias: Range
 
@@ -15,9 +15,9 @@ type Range: {
 
 | Name | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| `end` | `number` | The end of the range. | [src/types/interfaces.ts:577](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L577) |
-| `start` | `number` | The start of the range. | [src/types/interfaces.ts:573](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L573) |
+| `end` | `number` | The end of the range. | [src/types/interfaces.ts:585](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/interfaces.ts#L585) |
+| `start` | `number` | The start of the range. | [src/types/interfaces.ts:581](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/interfaces.ts#L581) |
 
 ## Defined in
 
-[src/types/interfaces.ts:569](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/interfaces.ts#L569)
+[src/types/interfaces.ts:577](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/interfaces.ts#L577)

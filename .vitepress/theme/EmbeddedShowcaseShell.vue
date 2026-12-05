@@ -18,8 +18,8 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
-import '@revogrid-demos/composables/demo-palette.css';
-import '@revogrid-demos/pro-advanced-grids/src/workbench.css';
+import '@revogrid-demos/composables/demo-palette.scss';
+import '@revogrid-demos/pro-advanced-grids/src/styles/workbench.scss';
 
 defineProps<{ title: string; description: string }>();
 const emit = defineEmits<{

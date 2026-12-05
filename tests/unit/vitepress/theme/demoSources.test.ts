@@ -53,7 +53,8 @@ test('registers every Grid at Scale source module under its consuming framework'
     'hr.columns.ts',
     'hr.data.ts',
     'hr.data.generator.ts',
-    'hr.css',
+    'hr.scss',
+    '_demo-layout.scss',
   ];
   const files = (framework: 'vue' | 'ts' | 'react' | 'angular') =>
     DEMO_SOURCE_REGISTRY['grid-at-scale'][framework].files.map(
@@ -87,7 +88,11 @@ test('registers every AI Agent source module under each framework', () => {
 });
 
 test('registers every Project Portfolio source module under each framework', () => {
-  const sharedFiles = ['project-portfolio.shared.ts', 'project-portfolio.css'];
+  const sharedFiles = [
+    'project-portfolio.shared.ts',
+    'project-portfolio.scss',
+    '_demo-layout.scss',
+  ];
   const files = (framework: 'vue' | 'ts' | 'react' | 'angular') =>
     DEMO_SOURCE_REGISTRY['project-portfolio'][framework].files.map(
       (file) => file.label,
@@ -863,7 +868,7 @@ test('aligns the Grid at Scale data source toolbar with the demo heading', () =>
 test('aligns the Project Portfolio grouping controls with the demo heading', () => {
   const styles = readFileSync(
     new URL(
-      '../../../../revogrid-demos/core-project-portfolio/src/project-portfolio.css',
+      '../../../../revogrid-demos/core-project-portfolio/src/project-portfolio.scss',
       import.meta.url,
     ),
     'utf8',

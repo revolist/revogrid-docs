@@ -67,7 +67,7 @@ test.describe('shared docs shell scenarios', () => {
         /github\.com/,
       );
       await expect(
-        layout.getByRole('link', { name: /Try in your app/ }),
+        layout.getByRole('link', { name: /Try it/ }),
       ).toHaveAttribute('href', /\S+/);
       await expect(page.locator('.demo-page-layout')).toHaveCount(1);
     }

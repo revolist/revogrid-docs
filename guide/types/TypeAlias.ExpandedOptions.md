@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / ExpandedOptions
+[RevoGrid Documentation v4.32.5](README.md) / ExpandedOptions
 
 # Type Alias: ExpandedOptions
 
@@ -17,13 +17,13 @@ type ExpandedOptions: {
 
 | Name | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| `emptyGroupValue` | `any` | Replacement group value for `null` and `undefined` keys. Used by the default group value resolver. **Default** `''` | [src/plugins/groupingRow/grouping.row.types.ts:160](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/groupingRow/grouping.row.types.ts#L160) |
-| `expandedAll` | `boolean` | Is expanded by default | [src/plugins/groupingRow/grouping.row.types.ts:149](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/groupingRow/grouping.row.types.ts#L149) |
-| `groupCellTemplate` | [`GroupCellTemplateFunc`](TypeAlias.GroupCellTemplateFunc.md) | Custom template for virtualized cells in synthetic group rows. | [src/plugins/groupingRow/grouping.row.types.ts:168](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/groupingRow/grouping.row.types.ts#L168) |
-| `groupLabelTemplate` | [`GroupLabelTemplateFunc`](TypeAlias.GroupLabelTemplateFunc.md) | Custom group label template | [src/plugins/groupingRow/grouping.row.types.ts:164](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/groupingRow/grouping.row.types.ts#L164) |
-| `prevExpanded` | `Record`\<`string`, `boolean`\> | Currently expanded items. to set expanded: '{ 'a': true, 'a,b': true, 'a,b,c': true }' | [src/plugins/groupingRow/grouping.row.types.ts:144](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/groupingRow/grouping.row.types.ts#L144) |
-| `getGroupValue` | `any` | Custom group label value parser | [src/plugins/groupingRow/grouping.row.types.ts:154](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/groupingRow/grouping.row.types.ts#L154) |
+| `emptyGroupValue` | `any` | Replacement group value for `null` and `undefined` keys. Used by the default group value resolver. **Default** `''` | [src/plugins/groupingRow/grouping.row.types.ts:163](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/groupingRow/grouping.row.types.ts#L163) |
+| `expandedAll` | `boolean` | Is expanded by default | [src/plugins/groupingRow/grouping.row.types.ts:152](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/groupingRow/grouping.row.types.ts#L152) |
+| `groupCellTemplate` | [`GroupCellTemplateFunc`](TypeAlias.GroupCellTemplateFunc.md) | Custom template for virtualized cells in synthetic group rows. | [src/plugins/groupingRow/grouping.row.types.ts:171](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/groupingRow/grouping.row.types.ts#L171) |
+| `groupLabelTemplate` | [`GroupLabelTemplateFunc`](TypeAlias.GroupLabelTemplateFunc.md) | Custom group label template | [src/plugins/groupingRow/grouping.row.types.ts:167](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/groupingRow/grouping.row.types.ts#L167) |
+| `prevExpanded` | `Record`\<`string`, `boolean`\> | Currently expanded items. to set expanded: '{ 'a': true, 'a,b': true, 'a,b,c': true }' | [src/plugins/groupingRow/grouping.row.types.ts:147](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/groupingRow/grouping.row.types.ts#L147) |
+| `getGroupValue` | `any` | Custom group label value parser | [src/plugins/groupingRow/grouping.row.types.ts:157](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/groupingRow/grouping.row.types.ts#L157) |
 
 ## Defined in
 
-[src/plugins/groupingRow/grouping.row.types.ts:140](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/plugins/groupingRow/grouping.row.types.ts#L140)
+[src/plugins/groupingRow/grouping.row.types.ts:143](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/groupingRow/grouping.row.types.ts#L143)

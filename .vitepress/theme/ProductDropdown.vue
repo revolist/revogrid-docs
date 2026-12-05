@@ -128,55 +128,59 @@ async function focusFirst() {
     >
       {{ text }}<span class="product-dropdown__chevron" aria-hidden="true" />
     </button>
-    <div
-      v-show="open"
-      :id="screenMenu ? 'product-menu-mobile' : 'product-menu-desktop'"
-      ref="panel"
-      class="product-dropdown__panel"
-    >
-      <div class="product-dropdown__products">
-        <a
-          v-for="product in products"
-          :key="product.link"
-          class="product-dropdown__card"
-          :href="href(product.link)"
-          :aria-current="active(product) ? 'page' : undefined"
-          :style="{ '--product-color': details[product.link]?.color }"
-          @click="open = false"
-        >
-          <span class="product-dropdown__icon"
-            ><FontAwesomeSvgIcon :name="details[product.link]?.icon ?? 'grid'"
-          /></span>
-          <span class="product-dropdown__copy">
-            <span class="product-dropdown__title">{{ product.text }}</span>
-            <span class="product-dropdown__description">{{
-              details[product.link]?.description
-            }}</span>
-          </span>
-          <span class="product-dropdown__arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <div v-if="frameworks" class="product-dropdown__footer">
-        <span class="product-dropdown__footer-label">{{
-          frameworks.text
-        }}</span>
-        <div class="product-dropdown__frameworks">
+    <Transition name="product-menu">
+      <div
+        v-show="open"
+        :id="screenMenu ? 'product-menu-mobile' : 'product-menu-desktop'"
+        ref="panel"
+        class="product-dropdown__panel"
+        :inert="!open"
+      >
+        <div class="product-dropdown__products">
           <a
-            v-for="framework in frameworks.items"
-            :key="framework.link"
-            :href="href(framework.link)"
-            :aria-current="active(framework) ? 'page' : undefined"
+            v-for="product in products"
+            :key="product.link"
+            class="product-dropdown__card"
+            :href="href(product.link)"
+            :aria-current="active(product) ? 'page' : undefined"
+            :style="{ '--product-color': details[product.link]?.color }"
             @click="open = false"
-            ><img
-              :src="withBase(frameworkIcons[framework.text])"
-              alt=""
-              width="18"
-              height="18"
-            />{{ framework.text }}</a
           >
+            <span class="product-dropdown__icon"
+              ><FontAwesomeSvgIcon
+                :name="details[product.link]?.icon ?? 'grid'"
+            /></span>
+            <span class="product-dropdown__copy">
+              <span class="product-dropdown__title">{{ product.text }}</span>
+              <span class="product-dropdown__description">{{
+                details[product.link]?.description
+              }}</span>
+            </span>
+            <span class="product-dropdown__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div v-if="frameworks" class="product-dropdown__footer">
+          <span class="product-dropdown__footer-label">{{
+            frameworks.text
+          }}</span>
+          <div class="product-dropdown__frameworks">
+            <a
+              v-for="framework in frameworks.items"
+              :key="framework.link"
+              :href="href(framework.link)"
+              :aria-current="active(framework) ? 'page' : undefined"
+              @click="open = false"
+              ><img
+                :src="withBase(frameworkIcons[framework.text])"
+                alt=""
+                width="18"
+                height="18"
+              />{{ framework.text }}</a
+            >
+          </div>
         </div>
       </div>
-    </div>
+    </Transition>
   </div>
 </template>
 
@@ -221,6 +225,28 @@ async function focusFirst() {
   border-radius: 18px;
   background: var(--vp-c-bg-elv);
   box-shadow: var(--vp-shadow-3);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .product-dropdown__panel {
+    background: color-mix(in srgb, var(--vp-c-bg-elv) 82%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    backdrop-filter: blur(24px) saturate(160%);
+    box-shadow:
+      0 16px 48px rgb(0 0 0 / 16%),
+      0 2px 8px rgb(0 0 0 / 8%),
+      inset 0 1px 0 rgb(255 255 255 / 28%);
+  }
+}
+.product-menu-enter-active,
+.product-menu-leave-active {
+  transition:
+    opacity 200ms ease,
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.product-menu-enter-from,
+.product-menu-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -10px) scale(0.985);
 }
 .product-dropdown__products {
   display: grid;
@@ -349,6 +375,10 @@ button:focus-visible {
     box-shadow: none;
     border-radius: 12px;
   }
+  .product-menu-enter-from,
+  .product-menu-leave-to {
+    transform: translateY(-10px);
+  }
   .product-dropdown__products {
     grid-template-columns: 1fr;
     padding: 8px;
@@ -365,6 +395,7 @@ button:focus-visible {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .product-dropdown .product-dropdown__panel,
   .product-dropdown * {
     transition: none;
   }

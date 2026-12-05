@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.2](README.md) / EditorCtrConstructible
+[RevoGrid Documentation v4.32.5](README.md) / EditorCtrConstructible
 
 # Interface: EditorCtrConstructible
 
@@ -29,4 +29,4 @@ new EditorCtrConstructible(
 
 #### Defined in
 
-[src/types/selection.ts:201](https://github.com/revolist/revogrid/blob/9d56cc92256a12ff4b8a480077d3b9651c2de4cb/src/types/selection.ts#L201)
+[src/types/selection.ts:201](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/types/selection.ts#L201)

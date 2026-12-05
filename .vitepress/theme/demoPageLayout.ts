@@ -39,8 +39,8 @@ const advancedGridContent = Object.fromEntries(
         description,
         implementationUrl:
           id === 'category-forecast'
-            ? 'https://github.com/revolist/revogrid-demos/blob/main/pro-category-forecast/src/forecast.ts'
-            : `https://github.com/revolist/revogrid-demos/blob/main/pro-advanced-grids/src/examples/${directory}/${source}`,
+            ? 'https://github.com/revolist/revogrid-demos/blob/main/pro-category-forecast/src/javascript/forecast.ts'
+            : `https://github.com/revolist/revogrid-demos/blob/main/pro-advanced-grids/src/examples/${directory}/${['job-schedule', 'patient-cohorts', 'supplier-quality', 'reliability-index', 'campaign-performance', 'product-kpis', 'sales-to-target', 'brand-scorecard', 'scale-up-index'].includes(id) ? 'javascript/' : ''}${source}`,
         featureBadges: [
           {
             label: 'Interactive data grid',

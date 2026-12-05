@@ -111,7 +111,6 @@ import {
   SHOWCASE_COLORS,
   usePivotShowcaseCharts,
 } from '../pivot/page-layout/usePivotShowcaseCharts';
-import 'virtual:uno.css';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/pivot/styles.css';
 

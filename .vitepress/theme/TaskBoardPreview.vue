@@ -27,8 +27,8 @@
 <script setup lang="ts">
 import { defineAsyncComponent, onMounted, ref } from 'vue';
 import plusIcon from '@fortawesome/fontawesome-free/svgs/solid/plus.svg?raw';
-import '@revogrid-demos/composables/demo-palette.css';
-import '@revogrid-demos/pro-advanced-grids/src/workbench.css';
+import '@revogrid-demos/composables/demo-palette.scss';
+import '@revogrid-demos/pro-advanced-grids/src/styles/workbench.scss';
 const ProjectTable = defineAsyncComponent(
   () => import('@revogrid-demos/pro-project-table/src/project-table.vue'),
 );

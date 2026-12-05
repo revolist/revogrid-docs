@@ -9,7 +9,7 @@ import { getDemoSources } from '../../../../.vitepress/theme/demoSources.ts';
 test('advanced grid showcases have a working docs route and framework source entries', () => {
   assert.equal(
     new Set(ADVANCED_GRID_SHOWCASES.map((example) => example.id)).size,
-    11,
+    12,
   );
   for (const showcase of ADVANCED_GRID_SHOWCASES) {
     const { id, title } = showcase;
@@ -22,7 +22,11 @@ test('advanced grid showcases have a working docs route and framework source ent
       'utf8',
     );
     assert.match(page, new RegExp(`<DemoPageLayout demo-id="${id}"(?:\\s|>)`));
-    assert.match(page, new RegExp(`example-id="${id}"`));
+    assert.ok(
+      page.includes(`example-id="${id}"`) ||
+        page.includes(`/src/examples/${showcase.directory}/vue/`),
+      `${id}: embedded view`,
+    );
     const sources = getDemoSources(id);
     for (const framework of ['vue', 'ts', 'react', 'angular'] as const) {
       assert.ok(sources[framework].files.length > 0, `${id}: ${framework}`);
