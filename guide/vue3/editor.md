@@ -15,15 +15,17 @@ import Examples from './examples.vue'
 
 <!--@include: ../parts/_editor.header.md-->
 
-<!--@include: ../../guide/demos/vue/vue.editor.composition.md-->
+## Vue 3 Data Grid Cell Editor component (Composition API)
 
-## Data Grid App
+<!--@include: ../demos/vue/vue.editor.composition.md#Vue-3-Data-Grid-Cell-Editor-component-Composition-API- -->
+
+### Data Grid App
 
 ```vue
 <!--@include: ../../demo/vue/vue.editor.composition.example.vue-->
 ```
 
-## Data Grid Editor Component
+### Data Grid Editor Component
 
 ```vue
 <!--@include: ../../demo/vue/vue.editor.composition.example-editor.vue-->

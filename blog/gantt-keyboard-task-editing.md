@@ -1,6 +1,6 @@
 ---
-title: "Gantt Chart Keyboard Shortcuts for Task Editing"
-description: "Use keyboard shortcuts to move, resize and undo tasks in a React Gantt chart. See how each edit respects dependencies, working calendars and focus."
+title: "Keyboard Shortcuts for Editing Gantt Tasks"
+description: "Move, resize and undo tasks with keyboard shortcuts in RevoGrid Gantt. See how each edit follows dependencies and working calendars."
 excerpt: "A Gantt chart should make its scheduling commands available without requiring precise pointer gestures."
 cardTitle: "Keyboard editing for Gantt tasks"
 image: /blog/gantt-keyboard-task-editing.webp

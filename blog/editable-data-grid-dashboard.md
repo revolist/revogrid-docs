@@ -1,5 +1,5 @@
 ---
-title: "Build a React Dashboard with an Editable Data Grid"
+title: "Editable Data Grid for a React Dashboard"
 description: "Build a React dashboard with an editable data grid. Try a live example where changing one cell updates a linked chart, KPI total and target indicator."
 excerpt: "Connect editable records, charts and application-owned KPI calculations without maintaining three independent datasets."
 cardTitle: "An editable grid as a dashboard data source"

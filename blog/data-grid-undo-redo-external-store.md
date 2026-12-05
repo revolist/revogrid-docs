@@ -1,5 +1,5 @@
 ---
-title: "React Data Grid Undo and Redo After Sorting"
+title: "Undo and Redo in a Sorted React Data Grid"
 description: "Implement undo and redo for a React data grid backed by an immutable store. Preserve row identity across sorting, validate replay and handle rejected writes."
 excerpt: "Keep undo history attached to records, not visual row indexes, when React or a server owns the data."
 cardTitle: "Undo/redo with an external data store"

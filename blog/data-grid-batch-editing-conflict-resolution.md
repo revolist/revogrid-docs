@@ -1,5 +1,5 @@
 ---
-title: "React Data Grid Batch Editing with Conflict Resolution"
+title: "React Data Grid Batch Editing and Conflict Review"
 description: "Stage edits in a React data grid, compare original, pending and server values, and retry a batch save against the reviewed revision with RevoGrid Pro."
 excerpt: "Compare the original, draft and authoritative server values before retrying a rejected batch."
 cardTitle: "Batch editing with three-way conflict review"

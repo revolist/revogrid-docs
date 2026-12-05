@@ -1,5 +1,5 @@
 ---
-title: "Build Custom Data Grid Toolbars with Shared State in React, Vue, and Angular"
+title: "Data Grid Toolbars in React, Vue and Angular"
 description: "Connect custom React, Vue and Angular data grid toolbars to a scoped RevoGrid instance. Synchronize history state and handle grid replacement and cleanup."
 excerpt: "Use one scoped grid connection for framework-native controls instead of wiring each toolbar button to a global ref."
 cardTitle: "Scoped data grid toolbars in React, Vue and Angular"
