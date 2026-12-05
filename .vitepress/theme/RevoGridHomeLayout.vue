@@ -5,6 +5,7 @@
     <HomeAudienceStrip :section="data.recommended" />
     <HomeDemoGallery v-if="data.demos" :section="data.demos" />
     <HomeCapabilities :section="data.capabilities" />
+    <HomeAssistantSection v-if="data.assistant" :section="data.assistant" />
     <HomeDeveloperSection :section="data.developer" />
     <HomeFeedbackCloud :section="data.feedback" />
     <HomeAdvancedModules :section="data.advanced" />
@@ -23,6 +24,7 @@ import RevoUiSection from './components/revo-ui/RevoUiSection.vue';
 import { computed } from 'vue';
 import { useData } from 'vitepress';
 import HomeAdvancedModules from './home-v2/HomeAdvancedModules.vue';
+import HomeAssistantSection from './home-v2/HomeAssistantSection.vue';
 import HomeAudienceStrip from './home-v2/HomeAudienceStrip.vue';
 import HomeCapabilities from './home-v2/HomeCapabilities.vue';
 import HomeComparison from './home-v2/HomeComparison.vue';
@@ -43,6 +45,7 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 
 <style lang="scss">
 .rg-home {
+  --rg-widget-shadow: 0 24px 64px color-mix(in srgb, var(--rg-text) 11%, transparent);
   background: var(--rg-bg);
   color: var(--rg-text);
   min-height: 100vh;

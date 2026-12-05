@@ -5,7 +5,7 @@
   border: 1px solid var(--rg-border-hover);
   border-radius: 20px;
   background: transparent;
-  box-shadow: 0 24px 64px color-mix(in srgb, var(--rg-text) 11%, transparent);
+  box-shadow: var(--rg-widget-shadow);
   margin-top: 8px;
 }
 

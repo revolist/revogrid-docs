@@ -197,6 +197,32 @@ hero:
       icon: /js.svg
       link: /guide/
 
+assistant:
+  label: RevoGrid Pro · AI assistant
+  title: Put AI to work in your grid.
+  description: Fill cells, render artwork, and update rows with the AI assistant. Connect your own actions and cell renderers through the assistant protocol.
+  demo: { text: Try the assistant, link: 'https://pro.rv-grid.com/guides/ai-view-assistant/#try-it-before-setting-it-up' }
+  guide: { text: Explore the protocol, link: 'https://pro.rv-grid.com/guides/ai-assistant/custom-behavior/#2-add-one-application-action' }
+  workspace: Marketing campaigns
+  assistantName: AI assistant
+  chaptersLabel: Choose a grid action
+  queued: Queued
+  review: In review
+  live: Live
+  columns: { campaign: Campaign, channel: Channel, brief: Brief, artwork: Artwork, status: Status }
+  chapters:
+    - { label: Fill cells, prompt: Write a brief for each campaign., complete: '{count} briefs filled' }
+    - { label: Render assets, prompt: Add artwork to each campaign., complete: '{count} assets added' }
+    - { label: Update status, prompt: Mark the campaigns as live., complete: '{count} campaigns live' }
+  artTitles: [Alpine light, Pacific blue, Forest trail]
+  campaigns:
+    - { campaign: Alpine escape, channel: Social, brief: Explore the high peaks }
+    - { campaign: Coast to coast, channel: Email, brief: Follow the shoreline }
+    - { campaign: Into the forest, channel: Video, brief: Find a quieter trail }
+    - { campaign: Summit series, channel: Social, brief: Catch the first light }
+    - { campaign: Pacific days, channel: Email, brief: Plan a coastal escape }
+    - { campaign: Trail notes, channel: Video, brief: Discover the backroads }
+
 trust:
   kicker: Used by teams at
   title: Companies using RevoGrid

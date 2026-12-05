@@ -7,7 +7,7 @@ for (const width of [390, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/');
     const sections = page.locator('.rg-home > section');
-    expect(await sections.count()).toBeGreaterThan(5);
+    await expect(sections.nth(5)).toBeAttached();
     expect(
       await sections.evaluateAll((elements) =>
         elements.flatMap((el) => {
