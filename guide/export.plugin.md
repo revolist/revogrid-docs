@@ -41,6 +41,8 @@ grid.getPlugins().then(plugins => {
 });
 ``` 
 
+For large client-side exports, [try the Web Worker CSV example](/blog/large-csv-export-web-worker). The optional RevoGrid Pro exporter formats loaded rows in the background and follows the grid’s current sort and filter order.
+
 ## Public methods
 
 There are next methods available in export plugin and `options` object as `FormatterOptions`:

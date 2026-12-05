@@ -44,6 +44,8 @@ RevoGrid Gantt extends the same grid engine used for data-heavy RevoGrid screens
 
 The practical test is whether the component exposes typed configuration, predictable events, cleanup, custom rendering hooks, and stable data ownership. Use the [live Gantt demo](/demo/gantt) to inspect interaction behavior, then validate the integration inside your actual React application with the [publicly installable 30-day trial](/trial).
 
+To evaluate keyboard editing, try the [Gantt task editing shortcuts](/blog/gantt-keyboard-task-editing) and check how a task move affects its dependencies and Undo history.
+
 ## RevoGrid Gantt vs an ordinary React timeline
 
 An ordinary timeline library starts with shapes and dates. RevoGrid starts with the task data surface. This is a better fit when users spend substantial time editing columns, selecting ranges, navigating with the keyboard, filtering projects, or adding product-specific fields beside the schedule.

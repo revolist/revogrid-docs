@@ -1,5 +1,5 @@
 ---
-title: "Undo/Redo That Survives Sorting: Editing a Data Grid with an External Store"
+title: "React Data Grid Undo and Redo After Sorting"
 description: "Implement undo and redo for a React data grid backed by an immutable store. Preserve row identity across sorting, validate replay and handle rejected writes."
 excerpt: "Keep undo history attached to records, not visual row indexes, when React or a server owns the data."
 cardTitle: "Undo/redo with an external data store"
@@ -9,6 +9,7 @@ socialImage: /blog/data-grid-undo-redo-external-store.webp
 mermaidTheme: neutral
 outline: deep
 date: 2026-12-02
+dateModified: 2026-12-05
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -23,7 +24,7 @@ head:
       href: https://rv-grid.com/blog/data-grid-undo-redo-external-store
   - - meta
     - property: og:title
-      content: "Undo/Redo That Survives Sorting: Editing a Data Grid with an External Store"
+      content: "React Data Grid Undo and Redo After Sorting"
   - - meta
     - property: og:description
       content: "Implement undo and redo for a React data grid backed by an immutable store. Preserve row identity across sorting, validate replay and handle rejected writes."
@@ -35,14 +36,26 @@ head:
       content: https://rv-grid.com/blog/data-grid-undo-redo-external-store
 ---
 
-# Undo/Redo That Survives Sorting: Editing a Data Grid with an External Store
+# React Data Grid Undo and Redo After Sorting
 
 ![Three grid states show record A edited from 16 to 24 hours, moved to row two by sorting, and restored to 16 hours by undo.](/blog/data-grid-undo-redo-external-store.webp)
 
 
 Undo in a data grid should restore a record's previous value, not whatever happens to occupy its old position. That distinction becomes important as soon as the grid can sort rows and an external store can replace them. The solution is to record edits against stable record identities, replay them through the same write path as ordinary edits, and advance history only after that write succeeds.
 
-We'll use a project allocation editor in React: an operator pastes hours into two rows, sorts the table, then reverses the paste without disturbing the sort. RevoGrid Pro 4.4.3 provides the edit and history integration; the application remains responsible for the data and its validation.
+We'll use a project allocation editor in React: an operator pastes hours into two rows, sorts the table, then reverses the paste without disturbing the sort. RevoGrid Pro provides the edit and history integration; the application remains responsible for the data and its validation.
+
+## Try the paste, sort and undo workflow
+
+Open the [store-owned editing example in the Event Manager guide](https://pro.rv-grid.com/guides/data-manage/event-manager-explanation/#store-owned-editing-with-undo-after-sorting). It includes React, Vue, Angular and TypeScript implementations.
+
+1. Paste two lines containing 20 and 28 into the Allocated hours column starting at Design.
+2. Sort Project so Engineering is first.
+3. Press Undo. Verify Engineering is 24, Design is 16, and the sort remains unchanged.
+4. Redo. Verify Engineering is 28 and Design is 20.
+5. Attempt to paste values exceeding both capacities. Verify the store remains unchanged and that the rejected attempt does not create an additional history step.
+
+Use the explicit Undo button when focus is on a toolbar; keyboard shortcuts may otherwise belong to another component.
 
 ## Why an index-based undo fails
 
@@ -242,18 +255,6 @@ export function AllocationGrid() {
 The `flushSync` call is deliberate: RevoGrid needs the committed source to be published before the edit handler returns its outcomes. The ref gives the handler the latest snapshot rather than the state from the render that created the configuration. The example uses a synchronous store; do not hold a React render open while awaiting a network request.
 
 The three possible candidate outcomes are `changed`, `unchanged` and `rejected`. A confirmed change can carry the actual normalized value written by the store. A rejected edit can carry a validation message. The candidate ID correlates the result with the request; it is not the record ID.
-
-## Try the paste, sort and undo workflow
-
-Open the [store-owned editing example in the Event Manager guide](https://pro.rv-grid.com/guides/data-manage/event-manager-explanation/#store-owned-editing-with-undo-after-sorting). It includes React, Vue, Angular and TypeScript implementations.
-
-1. Paste two lines containing 20 and 28 into the Allocated hours column starting at Design.
-2. Sort Project so Engineering is first.
-3. Press Undo. Verify Engineering is 24, Design is 16, and the sort remains unchanged.
-4. Redo. Verify Engineering is 28 and Design is 20.
-5. Attempt to paste values exceeding both capacities. Verify the store remains unchanged and that the rejected attempt does not create an additional history step.
-
-Use the explicit Undo button when focus is on a toolbar; keyboard shortcuts may otherwise belong to another component.
 
 ## What happens when the source changes?
 

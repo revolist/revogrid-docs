@@ -8,6 +8,7 @@ imageAlt: "Projects and Resources grids with separate toolbars and independent u
 socialImage: /blog/custom-data-grid-toolbar-frameworks.png
 outline: deep
 date: 2026-12-02
+dateModified: 2026-12-05
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -34,6 +35,10 @@ head:
       content: https://rv-grid.com/blog/custom-data-grid-toolbar-frameworks
 ---
 
+<script setup>
+import ScopedHistoryDemo from './custom-data-grid-toolbar/ScopedHistoryDemo.vue';
+</script>
+
 # Build Custom Data Grid Toolbars with Shared State in React, Vue, and Angular
 
 ![Projects and Resources grids with separate toolbars and independent undo history.](/blog/custom-data-grid-toolbar-frameworks.png)
@@ -41,9 +46,47 @@ head:
 
 A toolbar outside a data grid needs more than a reference to the grid. Its Undo button should disable when history is empty or replaying, its Redo button should follow changes caused by keyboard shortcuts, and its actions must target the correct grid when an application renders two independent tables.
 
-The solution is to scope the connection to one grid, read the plugin's actual state, subscribe to state changes and dispose subscriptions when the grid instance changes. RevoGrid Pro v4.4.3 exposes framework-native providers and accessors for that pattern in React, Vue and Angular.
+The solution is to scope the connection to one grid, read the plugin's actual state, subscribe to state changes and dispose subscriptions when the grid instance changes. RevoGrid Pro exposes framework-native providers and accessors for that pattern in React, Vue and Angular.
 
 We'll build custom history buttons in all three frameworks using the same small TypeScript adapter. You can apply the pattern to filtering, export and other plugin controls, but each plugin has its own state contract.
+
+## Start with the built-in toolbar
+
+Use `HistoryControls` when you need standard Undo and Redo actions. It reads state from the grid discovered by `GridControlsProvider`. The [framework controls guide](https://pro.rv-grid.com/guides/frameworks/sync-grid-controls/) has the equivalent Vue and Angular setup.
+
+Double-click **Draft** under Design, enter **Approved**, and press Enter. Design’s **Undo** becomes available while Engineering’s stays disabled. Select **Undo** to restore Draft, then **Redo** to bring back Approved. Engineering stays **In progress**.
+
+<ScopedHistoryDemo />
+
+```tsx
+import { RevoGrid } from '@revolist/react-datagrid';
+import { HistoryPlugin } from '@revolist/revogrid-pro';
+import {
+  GridControlsProvider,
+  HistoryControls,
+} from '@revolist/revogrid-pro/react';
+import '@revolist/revogrid-pro/styles.css';
+
+const columns = [{ prop: 'name', name: 'Name' }];
+const plugins = [HistoryPlugin];
+const rows = [{ name: 'Design' }];
+
+export function GridWithHistory() {
+  return (
+    <GridControlsProvider>
+      <HistoryControls />
+      <RevoGrid
+        style={{ height: 240 }}
+        columns={columns}
+        plugins={plugins}
+        source={rows}
+      />
+    </GridControlsProvider>
+  );
+}
+```
+
+Open the [scoped grid controls demo](https://demo.rv-grid.com/scoped-grid-controls) to see other packaged controls. For an application-specific toolbar, see the [two-grid React example](#React-use-the-nearest-grid-provider) below.
 
 ## Do not mirror grid state in every button
 
@@ -311,14 +354,6 @@ export class TeamGrid {
 ```
 
 Import the Pro stylesheet in your global styles. The Angular provider's content query cannot find a grid hidden inside another component's private view. Keep the provider at the level where the grid is projected, or use an explicit connection where appropriate.
-
-## Reuse built-in controls before building custom ones
-
-If you only need standard undo/redo buttons, use `HistoryControls` from your framework entry rather than the custom adapter. The provider also supports controls for batch editing, filtering, formatting, pagination, status lines, formulas, audit history and export. Each needs its matching plugin and configuration.
-
-Custom controls make sense for application-specific layout, accessibility requirements, business actions and integration with your own design system. Keep options and translation objects stable; replacing them can reconnect controls and reset unfinished forms. The provider is scoped to one grid: use separate or nested providers for independent grids. React and Vue return null outside a provider; Angular injection needs an appropriate provider.
-
-The [scoped grid controls demo](https://demo.rv-grid.com/scoped-grid-controls) and [framework control guide](https://pro.rv-grid.com/guides/frameworks/sync-grid-controls/) show the packaged integrations.
 
 ## Test lifecycle and ownership
 

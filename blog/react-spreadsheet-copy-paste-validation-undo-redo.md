@@ -454,6 +454,8 @@ The existing [Excel-style spreadsheet demo](https://example.rv-grid.com/excel/) 
 
 When adopting that Pro approach, replace the custom commit interception and history layer with the documented plugin workflow. Do not add a second independent history stack and assume both will stay synchronized.
 
+If the application owns an immutable store, follow [React Data Grid Undo and Redo After Sorting](/blog/data-grid-undo-redo-external-store) to keep paste history attached to stable record IDs.
+
 Start with [the Pro overview](/pro/) and [current licensing options](/pricing) when your requirements extend beyond this tutorial.
 
 ## Check these behaviors before shipping

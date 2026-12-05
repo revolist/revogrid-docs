@@ -174,6 +174,8 @@ RevoGrid applies cell edits before `afteredit` fires. That makes optimistic save
 
 Use `beforeedit` when a rule can be decided locally and the edit should be blocked before it changes the model. Use `afteredit` when the server is the authority and the UI should feel responsive while the save is in flight.
 
+For staged changes that share a single server commit, see [batch editing with conflict resolution](/blog/data-grid-batch-editing-conflict-resolution) for revision checks and reviewing conflicting values before retrying.
+
 ## Loading and error states
 
 Keep loading and error state in the controller or app shell:

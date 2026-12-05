@@ -144,6 +144,8 @@ Start with a per-chart import when you need a specific visualization. RevoGrid C
 
 Map your rows to categories and numeric series, then update the chart as application data changes. Row mapping does not automatically group or aggregate records: prepare the values your visualization needs. The [installation guide](https://pro.rv-grid.com/guides/charts/installation/) explains package access, imports and mounting your first chart.
 
+When users edit the underlying data in a grid, see [Build a React Dashboard with an Editable Data Grid](/blog/editable-data-grid-dashboard) for a chart and revenue total that follow accepted edits.
+
 Themes, presentation settings and export help the result fit into the rest of the product. Use supported chart options to set titles, labels and colors, and let users take a graphic into a report with SVG or PNG export. Navigation and interaction capabilities depend on the selected chart type.
 
 <figure>

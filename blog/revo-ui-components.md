@@ -363,6 +363,8 @@ For example, the invoice tutorial uses Revo UI inputs to update React state, sen
 
 Revo UI is also used inside RevoGrid Pro. The [Revo UI integration guide](https://pro.rv-grid.com/guides/revo-ui) describes shared controls in the Grid Configurator, Pivot Configurator, and date and time editor. Using the library elsewhere in your application gives you access to that same UI foundation.
 
+If a toolbar needs to read a specific grid's plugin state, see the [custom data grid toolbar examples for React, Vue, and Angular](/blog/custom-data-grid-toolbar-frameworks).
+
 When changing themes, set the Revo UI theme and the grid's [`theme` property](/guide/theme) explicitly. For example, use `data-theme="dark"` for the controls and `theme="darkCompact"` for the grid. One application preference can drive both settings.
 
 The compact charts in Revo UI are useful for summaries near your controls. For the separate charting product and its dashboard workflows, see [RevoGrid Charts](/blog/javascript-charts-for-dashboards).

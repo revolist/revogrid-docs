@@ -33,6 +33,8 @@ editFirstRowBtn?.addEventListener('click', async () => {
 });
 ```
 
+For Pro controls that follow plugin state and target the nearest grid, see [Custom Data Grid Toolbars in React, Vue, and Angular](/blog/custom-data-grid-toolbar-frameworks).
+
 ## Update one cell with `setDataAt`
 
 Use `setDataAt` when you want to update a specific visible cell and refresh that cell without rebuilding the full grid.

@@ -270,6 +270,8 @@ Begin with the supplied seed and reproduce the Needle Supply search, the tied-to
 
 [**Run the server-side data-grid example**](/examples/server-side-data-grid.zip) to inspect the complete client and backend together. Keep the [server-side reference](https://rv-grid.com/guide/server-side-data) nearby while adapting the integration, and retain the query cases as regression examples for your own data layer.
 
+If users also edit these remote pages, use [batch editing with conflict resolution](/blog/data-grid-batch-editing-conflict-resolution) to stage changes, review concurrent updates, and retry against the server's current revision.
+
 ## Source map and verified cases
 
 The download contains `shared/query.ts` (runtime query/response validation), `server/database.ts` (allowlisted parameterized SQL), `server/fixture.ts` (server-only seed), `server/http.ts` (HTTP and the 8-KiB body limit), `src/load-orders.ts` (the Pro loader adapter), `src/main.ts` (the controls and grid), the lockfile, tests and setup README. `mountOrders` accepts host message overrides.

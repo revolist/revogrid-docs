@@ -1,13 +1,14 @@
 ---
-title: "Export Large CSV Files Without Freezing the UI"
-description: "Learn how to export large JavaScript data grids to CSV with a Web Worker, bounded batches, correct row ordering and a reproducible responsiveness test."
+title: "Export Large CSV Files in JavaScript with a Web Worker"
+description: "Try a large CSV export from a JavaScript data grid. Use RevoGrid Pro to format rows in a Web Worker, preserve sort and filter order, and measure responsiveness."
 excerpt: "Move CSV formatting off the main thread while retaining grid export semantics and measuring responsiveness."
-cardTitle: "Export large CSV files without blocking the UI"
+cardTitle: "Export large CSV files with a Web Worker"
 image: /blog/large-csv-export-web-worker.png
 imageAlt: "Orders grid with an active cell selection and a CSV export panel showing Web Worker batch progress."
 socialImage: /blog/large-csv-export-web-worker.png
 outline: deep
 date: 2026-12-02
+dateModified: 2026-12-05
 author: RevoGrid Team
 category: Engineering
 tags:
@@ -22,10 +23,10 @@ head:
       href: https://rv-grid.com/blog/large-csv-export-web-worker
   - - meta
     - property: og:title
-      content: "Export Large CSV Files Without Freezing the UI"
+      content: "Export Large CSV Files in JavaScript with a Web Worker"
   - - meta
     - property: og:description
-      content: "Learn how to export large JavaScript data grids to CSV with a Web Worker, bounded batches, correct row ordering and a reproducible responsiveness test."
+      content: "Try a large CSV export from a JavaScript data grid. Use RevoGrid Pro to format rows in a Web Worker, preserve sort and filter order, and measure responsiveness."
   - - meta
     - property: og:type
       content: article
@@ -34,16 +35,21 @@ head:
       content: https://rv-grid.com/blog/large-csv-export-web-worker
 ---
 
-# Export Large CSV Files Without Freezing the UI
+<script setup>
+import CsvExportExample from './large-csv-export/CsvExportExample.vue'
+</script>
+
+# Export Large CSV Files in JavaScript with a Web Worker
 
 ![Orders grid with an active cell selection and a CSV export panel showing Web Worker batch progress.](/blog/large-csv-export-web-worker.png)
 
+To export a large CSV from a JavaScript data grid, format rows in a Web Worker and send them in bounded batches. RevoGrid Pro’s `ExportCsvWorkerPlugin` exports the loaded grid data in its current sort and filter order. Virtualization reduces rendered DOM nodes. Export still has to serialize every included field.
 
-A virtualized data grid can scroll smoothly through many records while still stalling during CSV export. Virtualization reduces rendered DOM nodes; it does not reduce the number of fields that must be serialized into a file.
+## Try the CSV download
 
-To keep the interface responsive during a large client-side export, collect the intended records, serialize bounded batches in a Web Worker and assemble the result in order. Keep the main-thread work bounded, too. Merely making an export function async does not move its CPU work off the main thread.
+Sort by Amount or filter Customer to `Alpine, Inc.`. Once the grid updates, download the CSV. The grid contains 10,000 sample orders. The file follows the current view across all its loaded rows, including rows outside the viewport. Customer names include commas, quotes, and Unicode so you can inspect how the file escapes text.
 
-RevoGrid Pro's `ExportCsvWorkerPlugin` implements this pipeline for loaded grid data. This article explains when it helps, when it does not, and how to measure it without treating total export time as the only metric.
+<CsvExportExample />
 
 ## What makes a CSV export expensive?
 
@@ -61,7 +67,7 @@ Putting the serialization stage in a worker does not make the other stages free.
 
 ## A bounded export pipeline
 
-In the v4.4.3 implementation, the worker export captures the ordered row membership and column mapping from the grid stores, then creates one batch at a time.
+The worker export captures the ordered row membership and column mapping from the grid stores, then creates one batch at a time.
 
 ```text
 Visible grid store rows + ordered columns
@@ -157,6 +163,39 @@ The final Blob still lives in browser memory. This implementation is not a strea
 
 CSV quoting is also not protection against spreadsheet formula injection. If fields contain untrusted strings, define a CSV-to-spreadsheet safety policy for values starting with formula control characters. Preserve the difference between an intentional numeric negative value and a dangerous user-supplied formula-like string.
 
+## Worker versus main-thread measurements
+
+On an Apple M1 Pro with 16 GB of RAM and headless Chromium 158, we exported the same 100,000 loaded rows and eight columns through the RevoGrid Pro 4.5.1 trial build in a local docs preview. The fixture included quoted customer names, Unicode, missing values, and multiline text. We ran one warm-up per mode, then five measured runs per mode in alternating order. CPU throttling was off, and the timing ends when `exportBlob()` resolves. To trigger the plugin’s main-thread fallback, we blocked its worker script request and kept the grid data and export options identical.
+
+| Export path | Median (range) | Longest main-thread task observed |
+| --- | ---: | --- |
+| Web Worker | 242 ms (233–256 ms) | None at 50 ms or longer |
+| Batched main-thread fallback | 321 ms (316–330 ms) | None at 50 ms or longer |
+
+All 12 exports produced the same 5,397,865 bytes and SHA-256 digest. The worker finished sooner on this fixture, and both paths stayed below Chromium’s Long Tasks threshold. Batch cost, device speed, data shape, and worker startup can change the result.
+
+::: details Recreate the 100,000-row fixture
+
+Use the properties in this order with headers ID, Customer, Amount, Status, Currency, Region, Note, and Reference. Use the default comma and CRLF delimiters and set `bom: true`.
+
+```ts
+const customers = ['Alpine, Inc.', 'North "Star"', 'Élan'];
+const rows = Array.from({ length: 100_000 }, (_, i) => ({
+  id: i + 1,
+  customer: customers[i % customers.length],
+  amount: i / 100,
+  status: i % 2 ? 'Paid' : 'Pending',
+  currency: 'USD',
+  region: 'West',
+  note: i % 19 ? null : 'First line\nSecond line',
+  reference: `REF-${i}`,
+}));
+```
+
+Expected SHA-256 for the exported Blob is `42303e616b1cbf7d2fa513673d9bcb2b4243ffe8f0431e08f57c434ce4df8258`.
+
+:::
+
 ## Measure responsiveness as well as export duration
 
 A faster total export can still create an unacceptable input delay. Measure at least wall-clock export time, frame gaps, long tasks and the resulting byte length. Compare exactly the same data, export scope, headers and formatting options. Validate the output separately.
@@ -213,7 +252,7 @@ After finding the plugin as in the React example, call `measureCsv(() => exporte
 
 Use deterministic fixtures at 10,000, 100,000 and 500,000 rows, with 8 and 32 exported columns. Include quoted text, delimiters, newline characters, Unicode and missing values. Run one cold trial and at least five warm trials per configuration; report median and range, along with browser, version, machine, CPU throttling, row count and file bytes. Run again with the worker asset blocked to measure the fallback. Parse the outputs with a CSV parser and assert row count, order, field values and BOM handling.
 
-Do not infer a measured speedup from the batch size or from worker usage. The protocol above is a reproducible measurement recipe, not a published performance result.
+Validate byte parity before comparing timing. Use the same grid view and export settings when comparing the worker with its fallback.
 
 ## How this differs from synchronous export APIs
 

@@ -520,6 +520,8 @@ The modules solve different problems:
 
 `ExportExcelPlugin` imports CSV files and exports `.xlsx` workbooks. Importing an existing `.xlsx` or `.xls` workbook remains application-owned: parse it with your chosen workbook library, map the result to row objects, and assign the normalized rows to `source`.
 
+For large comma-separated downloads from the loaded grid, see [background CSV export with a Web Worker](/blog/large-csv-export-web-worker).
+
 This modular model avoids forcing every application to carry spreadsheet behavior it does not use.
 
 Explore the complete [RevoGrid Pro documentation](https://pro.rv-grid.com/guides/) or start with the [30-day Pro trial](/trial).

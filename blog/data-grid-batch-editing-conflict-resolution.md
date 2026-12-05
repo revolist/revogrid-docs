@@ -1,6 +1,6 @@
 ---
-title: "Batch Editing with Conflict Resolution: Review Original, Pending, and Server Values Before Saving"
-description: "Build a React data grid with staged edits, optimistic concurrency, three-way conflict review, revision-aware retries and atomic server commits."
+title: "React Data Grid Batch Editing with Conflict Resolution"
+description: "Stage edits in a React data grid, compare original, pending and server values, and retry a batch save against the reviewed revision with RevoGrid Pro."
 excerpt: "Compare the original, draft and authoritative server values before retrying a rejected batch."
 cardTitle: "Batch editing with three-way conflict review"
 image: /blog/data-grid-batch-editing-conflict-resolution.png
@@ -8,6 +8,7 @@ imageAlt: "Inventory grid with a conflict review comparing original, local edit,
 socialImage: /blog/data-grid-batch-editing-conflict-resolution.png
 outline: deep
 date: 2026-12-02
+dateModified: 2026-12-05
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -22,10 +23,10 @@ head:
       href: https://rv-grid.com/blog/data-grid-batch-editing-conflict-resolution
   - - meta
     - property: og:title
-      content: "Batch Editing with Conflict Resolution: Review Original, Pending, and Server Values Before Saving"
+      content: "React Data Grid Batch Editing with Conflict Resolution"
   - - meta
     - property: og:description
-      content: "Build a React data grid with staged edits, optimistic concurrency, three-way conflict review, revision-aware retries and atomic server commits."
+      content: "Stage edits in a React data grid, compare original, pending and server values, and retry a batch save against the reviewed revision with RevoGrid Pro."
   - - meta
     - property: og:type
       content: article
@@ -34,22 +35,27 @@ head:
       content: https://rv-grid.com/blog/data-grid-batch-editing-conflict-resolution
 ---
 
-# Batch Editing with Conflict Resolution: Review Original, Pending, and Server Values Before Saving
+# React Data Grid Batch Editing with Conflict Resolution
 
 ![Inventory grid with a conflict review comparing original, local edit, and server quantities.](/blog/data-grid-batch-editing-conflict-resolution.png)
 
+When a server update conflicts with a pending edit, RevoGrid Pro keeps the batch open and lets the user compare the original, pending and server values before retrying. RevoGrid Pro handles staging and conflict review. Your backend checks the expected revision, validates the requested changes and commits the batch in one transaction.
 
-A batch-editing data grid lets users stage many edits and save them together. But a save button does not solve concurrent editing. If another user has modified one of the same records, the editor needs to explain the conflict, preserve the draft and let the user review the current server values before retrying.
+## Try a concurrent update
 
-In a remote grid, use a conditional, atomic write and a three-way comparison: the value the user started from, the value they want to save, and the latest authoritative value. RevoGrid Pro's batch conflict receipt and review controls implement the client-side workflow; your backend must enforce the concurrency policy.
+[Open the live batch conflict demo](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/) and trigger a simulated update:
+
+1. Select **Start batch edit**. Double-click Notebook's **Open** status, enter **Ready**, press Enter, and select **Save**.
+2. The sample server changes Notebook to **Shipped** before checking the revision. In **Conflicts**, compare **Original** (Open), **Pending** (Ready), and **Server value** (Shipped).
+3. Choose **Use server**, select **Apply**, then select **Refresh grid** to load the server's value. To try the other path, reload the demo and repeat the edit. Choose **Keep**, select **Apply**, and select **Save** to submit against the reviewed revision.
 
 ## A conflict is different from a validation error
 
-Consider an order that was originally New when an operator loaded the page at revision 42. The operator sets it to Ready, but a warehouse service changes it to Shipped before the operator presses Save.
+Consider an order that was originally Open when an operator loaded the page at revision 42. The operator sets it to Ready, but a warehouse service changes it to Shipped before the operator presses Save.
 
 | Record | Original (revision 42) | Pending | Server (revision 43) |
 | --- | --- | --- | --- |
-| Notebook, status | New | Ready | Shipped |
+| Notebook, status | Open | Ready | Shipped |
 | Notebook, quantity | 2 | 4 | 2 |
 
 A field may be valid in isolation yet invalid in the current record state. Ready is a legitimate status, but reopening a shipped order might violate a workflow rule. The grid must not silently overwrite Shipped or discard the user's quantity edit.
@@ -143,7 +149,7 @@ Here `authoritative` is defined to contain only the fields requiring review, not
 
 ## Place the review controls in a React screen
 
-Use the [remote pagination guide](https://pro.rv-grid.com/guides/data-manage/batch-editing/) to set up the page loader and its current revision. Add `BatchEditingPlugin` to the existing remote grid; the controls use the nearest `GridControlsProvider`. This component is an integration fragment: the grid supplied as its child must already use the remote source, plugin and config shown below.
+Use the [remote batch editing guide](https://pro.rv-grid.com/guides/data-manage/remote-batch-editing/) to set up the page loader and its current revision. Add `BatchEditingPlugin` to the existing remote grid. The controls use the nearest `GridControlsProvider`. Pass the configured remote grid as the child of this panel.
 
 ```tsx
 import type { PropsWithChildren } from 'react';
@@ -181,17 +187,9 @@ Install the plugin once during setup, not on every React render. The controls ex
 
 The standard workflow keeps non-conflicting pending edits. If every draft value is replaced by the server value, use Refresh grid to fetch authoritative data. Keep the same loaded page while reviewing the rebased draft; do not stage new edits until the rebased save is finished.
 
-## Try a concurrent update
+## Test another update during conflict review
 
-Open the [remote batch conflict example](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/). Its sample server changes Notebook to Shipped while you stage Ready. The example provides a deterministic exercise without two browser sessions.
-
-1. Start a batch, set Notebook to Ready and save.
-2. Verify that the draft remains open and that all three values are shown.
-3. Choose the server value, apply the review and refresh if no pending cells remain.
-4. Repeat with Keep, apply the review and save against the reviewed revision.
-5. In your own backend test, inject another update between review and save. Verify that the second conflict does not overwrite that update.
-
-Also test timeout after commit, a duplicate operation ID, forbidden fields, missing rows, and a query change during review. Assert the database and returned revision, not just the grid's displayed value.
+In your backend test, inject a second update between review and save. Verify that the server returns another conflict and preserves the newer value. Also cover a timeout after commit, a duplicate operation ID, forbidden fields, missing rows, and a query change during review. Assert the database values and the returned revision.
 
 ## When to use batch history and when to use a server command
 

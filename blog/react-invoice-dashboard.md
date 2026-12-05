@@ -336,7 +336,7 @@ These workflows can be checked in the embedded example or in the downloadable st
 
 Replace the sample array with records from your data layer, then keep the same relationship between filters and views. For a large dataset, move filtering and aggregation to your backend and return records and summary values for the same query. If the grid shows one page of invoices, a total calculated from that page should be labeled as a page total.
 
-The grid is read-only in this example. To support edits, synchronize accepted changes with your application state while preserving stable active grid records. Recalculate the surrounding summaries from the updated values. The [React grid guide](/guide/react/) and [data loading and synchronization guide](/guide/data-sync) explain the next integration steps.
+The grid is read-only in this example. The [editable React dashboard tutorial](/blog/editable-data-grid-dashboard) shows how a committed grid edit updates application state, the chart, and the revenue total. The [React grid guide](/guide/react/) and [data loading and synchronization guide](/guide/data-sync) cover the underlying integration.
 
 For stored monetary amounts with fractional units, use the representation and rounding rules required by your application, such as integer minor units. The whole-dollar sample data here keeps the filtering example easy to inspect.
 

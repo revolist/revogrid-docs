@@ -736,6 +736,8 @@ grid.gantt = {
 
 That matters because dependency editing is not just a developer API. In project planning products, users expect to draw and update links directly in the timeline.
 
+To see how a dependency reacts to a keyboard edit, follow the [move and Undo walkthrough](/blog/gantt-keyboard-task-editing#Try-a-keyboard-task-edit).
+
 ## Auto scheduling vs manual scheduling
 
 Dependencies have different behavior depending on whether a task is automatic or manual.

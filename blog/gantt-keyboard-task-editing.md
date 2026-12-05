@@ -1,6 +1,6 @@
 ---
-title: "Operate a Gantt Chart from the Keyboard: Move, Resize, and Undo Task Changes"
-description: "Implement keyboard-first Gantt task editing in React. Move and resize tasks through the scheduling engine, preserve focus, announce changes and undo accepted operations."
+title: "Gantt Chart Keyboard Shortcuts for Task Editing"
+description: "Use keyboard shortcuts to move, resize and undo tasks in a React Gantt chart. See how each edit respects dependencies, working calendars and focus."
 excerpt: "A Gantt chart should make its scheduling commands available without requiring precise pointer gestures."
 cardTitle: "Keyboard editing for Gantt tasks"
 image: /blog/gantt-keyboard-task-editing.webp
@@ -8,6 +8,7 @@ imageAlt: "Dark Gantt chart with task dependencies, progress bars, and a violet-
 socialImage: /blog/gantt-keyboard-task-editing.webp
 outline: deep
 date: 2026-12-02
+dateModified: 2026-12-05
 author: RevoGrid Team
 category: Gantt
 tags:
@@ -22,10 +23,10 @@ head:
       href: https://rv-grid.com/blog/gantt-keyboard-task-editing
   - - meta
     - property: og:title
-      content: "Operate a Gantt Chart from the Keyboard: Move, Resize, and Undo Task Changes"
+      content: "Gantt Chart Keyboard Shortcuts for Task Editing"
   - - meta
     - property: og:description
-      content: "Implement keyboard-first Gantt task editing in React. Move and resize tasks through the scheduling engine, preserve focus, announce changes and undo accepted operations."
+      content: "Use keyboard shortcuts to move, resize and undo tasks in a React Gantt chart. See how each edit respects dependencies, working calendars and focus."
   - - meta
     - property: og:type
       content: article
@@ -34,32 +35,24 @@ head:
       content: https://rv-grid.com/blog/gantt-keyboard-task-editing
 ---
 
-# Operate a Gantt Chart from the Keyboard: Move, Resize, and Undo Task Changes
+<script setup>
+import KeyboardGanttDemo from './gantt-keyboard-task-editing/KeyboardGanttDemo.vue';
+</script>
+
+# Gantt Chart Keyboard Shortcuts for Task Editing
 
 ![Dark Gantt chart with task dependencies, progress bars, and a violet-highlighted development task.](/blog/gantt-keyboard-task-editing.webp)
 
 
-Dragging a Gantt bar is one way to express a schedule change. It should not be the only way. A keyboard user needs to select the same task, move its dates, change its duration, understand the scheduling result and undo an accepted change without reaching for a mouse.
+In RevoGrid Gantt, you can focus a task bar, move or resize it with the keyboard, and undo the change. Keyboard commands use the same scheduling and validation rules as dragging, so an edit can also move dependent tasks.
 
-A keyboard-accessible Gantt chart needs more than focusable task bars. Keyboard commands should enter the same scheduling, validation and history pipeline as pointer gestures. Otherwise a move made with an arrow key may ignore a dependency or calendar rule that a drag would have enforced.
+## Try a keyboard task edit
 
-This article uses the RevoGrid Gantt keyboard interaction available in the v4.4.3 release.
+Use Tab to reach the **Design** task bar below, then press Right once. Design starts July 15 instead of July 14 and keeps its three-day duration. Its finish-to-start dependency moves **Build** from Friday, July 17, to Monday, July 20. With the bar still focused, press Ctrl+Z (⌘+Z on macOS) to restore both starting dates.
 
-## Translate gestures into scheduling commands
+<KeyboardGanttDemo />
 
-A timeline drag starts with a pixel coordinate, but the result is a scheduling operation. The same operation should be expressible as a task identity, a proposed date or duration, and a reason for the change.
-
-| User intention | Command |
-| --- | --- |
-| Move task | Shift the task to a proposed date; preserve duration |
-| Resize right edge | Change proposed finish/duration |
-| Resize left edge | Change proposed start/duration |
-| Undo | Restore the previous accepted schedule |
-| Redo | Reapply the accepted schedule |
-
-For every command, resolve the task by ID, apply its calendar and constraints, recompute affected tasks, validate the resulting schedule, publish it and record the accepted operation. Do not implement keyboard movement by directly incrementing a CSS position or replacing a row's startDate without involving the engine.
-
-When dependencies are active, the resulting transaction can affect several tasks. History should restore that transaction's schedule changes, not merely the bar that was focused.
+For focus, status announcements and task editor checks, see the [Gantt accessibility guide and live example](https://pro.rv-grid.com/guides/gantt/production/accessibility/).
 
 ## Keyboard commands in RevoGrid Gantt
 
@@ -78,89 +71,31 @@ Summary tasks and milestones do not support endpoint resizing. Locked tasks and 
 
 The step uses the configured snap unit or the timeline precision: minute/hour precision for those scales and calendar days otherwise. At week, month, quarter and year scales a day step is seven calendar days. Working-time snapping may adjust the effective date; constraints can reject it. Test the actual schedule rather than assuming an arrow always adds exactly one day.
 
+## Translate gestures into scheduling commands
+
+A timeline drag starts with a pixel coordinate, but the result is a scheduling operation. The same operation should be expressible as a task identity, a proposed date or duration, and a reason for the change.
+
+| User intention | Command |
+| --- | --- |
+| Move task | Shift the task to a proposed date; preserve duration |
+| Resize right edge | Change proposed finish/duration |
+| Resize left edge | Change proposed start/duration |
+| Undo | Restore the previous accepted schedule |
+| Redo | Reapply the accepted schedule |
+
+For every command, resolve the task by ID, apply its calendar and constraints, recompute affected tasks, validate the resulting schedule, publish it and record the accepted operation. Do not implement keyboard movement by directly incrementing a CSS position or replacing a row's startDate without involving the engine.
+
+When dependencies are active, the resulting transaction can affect several tasks. History should restore that transaction's schedule changes, not merely the bar that was focused.
+
 ## React example: a project with a dependency
 
 Install the [React grid wrapper](/guide/react/), RevoGrid Pro and [Gantt package](https://pro.rv-grid.com/guides/gantt/introduction/installation/). The Gantt plugin in the released source ensures that Event Manager and History are installed, so a separate history stack is not needed. Use the framework controls provider to put explicit history buttons above the chart.
 
-```tsx
-import { useMemo } from 'react';
-import { RevoGrid } from '@revolist/react-datagrid';
-import {
-  GanttPlugin,
-  createDefaultTaskTableColumn,
-  type DependencyEntity,
-  type GanttPluginConfig,
-  type GanttTaskSourceRow,
-} from '@revolist/gantt';
-import {
-  GridControlsProvider,
-  HistoryControls,
-} from '@revolist/revogrid-pro/react';
-import '@revolist/revogrid-pro/styles.css';
-import '@revolist/gantt/styles.css';
-
-type Calendar = NonNullable<GanttPluginConfig['calendars']>[number];
-const plugins = [GanttPlugin];
-
-export function KeyboardGantt() {
-  const project = useMemo<GanttPluginConfig>(() => ({
-    id: 'release-plan',
-    name: 'Release plan',
-    version: '1',
-    currency: 'USD',
-    timeZone: 'UTC',
-    primaryCalendarId: 'standard',
-    updatedAt: '2026-07-14T00:00:00.000Z',
-    zoomPreset: 'day-week',
-  }), []);
-  const calendars = useMemo<Calendar[]>(() => [{
-    id: 'standard',
-    name: 'Standard',
-    timeZone: 'UTC',
-    workingDays: [1, 2, 3, 4, 5],
-    holidays: [],
-    hoursPerDay: 8,
-  }], []);
-  const tasks = useMemo<GanttTaskSourceRow[]>(() => [
-    { id: 'design', name: 'Design', startDate: '2026-07-14',
-      duration: 3, percentDone: 50, calendarId: 'standard' },
-    { id: 'build', name: 'Build', startDate: '2026-07-17',
-      duration: 5, percentDone: 0, calendarId: 'standard' },
-  ], []);
-  const dependencies = useMemo<DependencyEntity[]>(() => [{
-    id: 'design-build',
-    predecessorTaskId: 'design',
-    successorTaskId: 'build',
-    type: 'FS',
-    lagDays: 0,
-  }], []);
-  const columns = useMemo(() => [
-    createDefaultTaskTableColumn('name'),
-    createDefaultTaskTableColumn('startDate'),
-    createDefaultTaskTableColumn('duration'),
-    createDefaultTaskTableColumn('percentDone'),
-    createDefaultTaskTableColumn('predecessors'),
-  ], []);
-
-  return (
-    <GridControlsProvider>
-      <p>Focus a task bar. Arrow keys move it; Shift plus an arrow
-        adjusts finish; Alt plus Shift plus an arrow adjusts start.</p>
-      <HistoryControls />
-      <RevoGrid style={{ height: 480 }} plugins={plugins}
-        gantt={project} ganttCalendars={calendars}
-        ganttDependencies={dependencies} source={tasks}
-        columns={columns} />
-    </GridControlsProvider>
-  );
-}
-```
+<<< @/blog/gantt-keyboard-task-editing/KeyboardGantt.tsx
 
 The local project collections stay stable across normal React renders. Replacing the project or task source unnecessarily can reset interaction state and history. For a server-owned project, integrate the [application state](https://pro.rv-grid.com/guides/gantt/server-side/application-state/) and [commands](https://pro.rv-grid.com/guides/gantt/server-side/queries-and-commands/) contracts rather than assuming a local history replay persists remote changes.
 
 ## Check the schedule after every key
-
-Use the [Gantt accessibility live example](https://pro.rv-grid.com/guides/gantt/production/accessibility/) or start with the [React Gantt demo](https://demo.rv-grid.com/gantt-basic/react).
 
 For the two-task fixture above, take a snapshot of both task dates and durations before each action. First move Design right on a weekday and check whether Build must be rescheduled according to the project's dependency rules. Then resize Design's finish. The expected invariant is that the accepted result is a valid schedule for the configured calendar, not just a changed bar width.
 

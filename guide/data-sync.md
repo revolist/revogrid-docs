@@ -32,6 +32,8 @@ That looks natural in many frameworks, but it is expensive for a virtual grid. A
 
 For normal editing, keep the active `source` stable and sync only the changed value.
 
+If a React store must publish immutable snapshots, see [React Data Grid Undo and Redo After Sorting](/blog/data-grid-undo-redo-external-store) for the Pro edit and history workflow with stable record IDs. See the [editable React dashboard example](/blog/editable-data-grid-dashboard) when charts and totals also need to follow accepted edits.
+
 ## How editing works
 
 RevoGrid reads and writes the row objects in `source`.
@@ -136,6 +138,8 @@ function getResolvedValue(row, prop) {
 ```
 
 This keeps the grid data stable while your app tracks the changes separately.
+
+For versioned server saves with a review step, see [React Data Grid Batch Editing with Conflict Resolution](/blog/data-grid-batch-editing-conflict-resolution).
 
 ## Option 5: Batch external sync
 
