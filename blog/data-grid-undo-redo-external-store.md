@@ -4,8 +4,9 @@ description: "Implement undo and redo for a React data grid backed by an immutab
 excerpt: "Keep undo history attached to records, not visual row indexes, when React or a server owns the data."
 cardTitle: "Undo/redo with an external data store"
 image: /blog/data-grid-undo-redo-external-store.webp
-imageAlt: "Project allocation grid with undo and redo controls and a highlighted cell restored from 20 to 16."
+imageAlt: "Task table with undo and redo controls and a highlighted due date restored from Dec 18 to Dec 15."
 socialImage: /blog/data-grid-undo-redo-external-store.webp
+mermaidTheme: neutral
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -36,7 +37,7 @@ head:
 
 # Undo/Redo That Survives Sorting: Editing a Data Grid with an External Store
 
-![Project allocation grid with undo and redo controls and a highlighted cell restored from 20 to 16.](/blog/data-grid-undo-redo-external-store.webp)
+![Task table with undo and redo controls and a highlighted due date restored from Dec 18 to Dec 15.](/blog/data-grid-undo-redo-external-store.webp)
 
 
 Undo in a data grid should restore a record's previous value, not whatever happens to occupy its old position. That distinction becomes important as soon as the grid can sort rows and an external store can replace them. The solution is to record edits against stable record identities, replay them through the same write path as ordinary edits, and advance history only after that write succeeds.
@@ -76,6 +77,53 @@ A React component, Zustand store, Redux reducer, or backend may own the source o
 | Commit or reject an entire history replay | Application store |
 
 RevoGrid's `EventManagerPlugin` routes ordinary edits through `externalEdit.apply`. `HistoryPlugin` can use the same path for Undo and Redo. A single paste can create one history entry, even though it changes multiple records.
+
+## How editing, sorting, and undo work together
+
+This example uses `HistoryPlugin` with `externalEdit.history: true`: the grid owns the undo and redo stacks, while your application store owns the data.
+
+1. **Edit or paste.** The grid sends proposed changes through `externalEdit.apply`. The store validates and commits them, publishes the updated rows, and then confirms the results. History records the confirmed changes with their record keys, previous values, and final values.
+2. **Sort.** The grid changes the visible row order. Record keys and edit history stay the same.
+3. **Undo or redo.** The grid uses those keys to request the recorded previous values for Undo, or the confirmed final values for Redo. The store checks current values, validates the replacements, and commits the whole replay before publishing its rows and confirming success.
+
+<div class="undo-history-workflow" role="region" aria-label="Editing, sorting, and undo workflow" tabindex="0">
+
+```mermaid
+sequenceDiagram
+    participant User
+    participant Grid as Grid and history
+    participant Store as Your store
+
+    User->>Grid: Edit or paste
+    Grid->>Store: Apply proposed changes
+    Store->>Grid: Publish committed rows
+    Store-->>Grid: Confirm changed cells
+    Grid->>Grid: Record accepted edit
+
+    User->>Grid: Sort rows
+    Note over Grid: Only the view order changes
+    User->>Grid: Undo or redo
+    Grid->>Store: Replay the same row keys
+
+    alt All changes accepted
+        Store->>Grid: Publish committed rows
+        Store-->>Grid: Confirm the whole replay
+        Grid->>Grid: Move history entry
+    else Replay rejected
+        Store-->>Grid: No committed changes
+        Grid->>Grid: Keep history entry
+    end
+
+    Note over Grid: Keep the active sort
+```
+
+</div>
+
+*Scroll horizontally on narrow screens.*
+
+A successful replay returns `changed` for every candidate, and History moves the entry to the other stack. If replay is rejected, the store must keep or restore all prior values; the entry stays on its current stack. RevoGrid cannot roll back your external store.
+
+This diagram describes the loaded-row workflow used below. Both Undo and Redo preserve the active sort. For records outside the loaded view, see [what happens when the source changes](#what-happens-when-the-source-changes).
 
 ## React example: immutable allocations
 
@@ -226,3 +274,13 @@ The differentiator in this RevoGrid workflow is not undo itself. It is the expli
 For a smaller spreadsheet that owns history entirely in React, see [our Core spreadsheet tutorial](/blog/react-spreadsheet-copy-paste-validation-undo-redo). For a production allocation workflow, try [RevoGrid Pro](/trial) and the [History guide](https://pro.rv-grid.com/guides/data-manage/history/).
 
 For a broader comparison, see [RevoGrid vs AG Grid](/compare/ag-grid-alternative) and [RevoGrid vs Handsontable](/compare/handsontable-alternative).
+
+<style scoped>
+.undo-history-workflow {
+  overflow-x: auto;
+}
+
+.undo-history-workflow :deep(.mermaid) {
+  min-width: 680px;
+}
+</style>
