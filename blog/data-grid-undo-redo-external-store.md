@@ -4,7 +4,7 @@ description: "Implement undo and redo for a React data grid backed by an immutab
 excerpt: "Keep undo history attached to records, not visual row indexes, when React or a server owns the data."
 cardTitle: "Undo/redo with an external data store"
 image: /blog/data-grid-undo-redo-external-store.webp
-imageAlt: "Data grid with a highlighted cell and blue and coral undo and redo arrows."
+imageAlt: "Project allocation grid with undo and redo controls and a highlighted cell restored from 20 to 16."
 socialImage: /blog/data-grid-undo-redo-external-store.webp
 outline: deep
 date: 2026-12-02
@@ -36,7 +36,7 @@ head:
 
 # Undo/Redo That Survives Sorting: Editing a Data Grid with an External Store
 
-![Data grid with a highlighted cell and blue and coral undo and redo arrows.](/blog/data-grid-undo-redo-external-store.webp)
+![Project allocation grid with undo and redo controls and a highlighted cell restored from 20 to 16.](/blog/data-grid-undo-redo-external-store.webp)
 
 
 Undo in a data grid should restore a record's previous value, not whatever happens to occupy its old position. That distinction becomes important as soon as the grid can sort rows and an external store can replace them. The solution is to record edits against stable record identities, replay them through the same write path as ordinary edits, and advance history only after that write succeeds.
