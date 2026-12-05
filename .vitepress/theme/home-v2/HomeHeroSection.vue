@@ -16,7 +16,7 @@
           :rotating-term="hero?.rotatingTerm"
           :products="headlineProducts"
           :paused="heroFocused"
-          :active-index="hero?.film ? filmProductIndex : undefined"
+          :active-index="hero?.showcase ? showcaseProductIndex : undefined"
         />
         <p class="rg-hero-sub" v-html="heroTagline"></p>
         <div class="rg-actions">
@@ -74,33 +74,14 @@
       </div>
 
       <div class="rg-hero-preview">
-        <div class="rg-hero-visual" :class="{ 'rg-hero-visual--film': hero?.film }">
-          <video
-            v-if="hero?.film"
-            ref="film"
-            class="rg-product-film"
-            :src="filmSource"
-            :poster="filmPoster"
-            :aria-label="hero.film.label"
-            :aria-description="hero.film.description"
-            width="1920"
-            height="628"
-            muted
-            loop
-            playsinline
-            autoplay
-            preload="auto"
-            @loadedmetadata="onFilmMetadata"
-            @timeupdate="syncFilmProduct()"
-            @seeked="syncFilmProduct()"
-          >
-            {{ hero.film.description }}
-          </video>
-          <HomeHero
-            v-else-if="hero?.demoLabels && hero?.demoTabs?.length"
-            :labels="hero.demoLabels"
-            :tabs="hero.demoTabs"
-          />
+        <HomeHeroShowcase
+          v-if="hero?.showcase"
+          v-model:active-index="showcaseProductIndex"
+          :labels="hero.showcase"
+          :products="headlineProducts"
+        />
+        <div v-else-if="hero?.demoLabels && hero?.demoTabs?.length" class="rg-hero-visual">
+          <HomeHero :labels="hero.demoLabels" :tabs="hero.demoTabs" />
         </div>
       </div>
     </div>
@@ -108,13 +89,13 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useData } from 'vitepress'
-import { getFilmState, getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs'
+import { computed, defineAsyncComponent, ref } from 'vue'
+import { getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs'
 import { VPButton } from 'vitepress/theme'
 import '@revolist/ui/styles.css'
 import HomeChevron from './HomeChevron.vue'
 import HomeHeroHeadline from './hero/HomeHeroHeadline.vue'
+import HomeHeroShowcase from './hero/showcase/HomeHeroShowcase.vue'
 import { escapeHtml, linkProductMentions, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
 
 const HomeHero = defineAsyncComponent(() => import('./hero/HomeHeroDemos.vue'))
@@ -125,68 +106,12 @@ const props = defineProps<{
 
 const { linkOf } = useHomeV2Links()
 
-const { isDark } = useData()
 const headlineProducts = computed(() =>
-  props.hero?.film
-    ? getFilmProductLabels(props.hero.film.productLabels)
-    : props.hero?.rotatingProducts,
+  props.hero?.showcase
+    ? getFilmProductLabels(props.hero.showcase.products)
+    : props.hero?.rotatingProducts ?? [],
 )
-const filmSource = computed(() =>
-  linkOf(
-    isDark.value && props.hero?.film?.darkSrc ? props.hero.film.darkSrc : props.hero?.film?.src,
-  ),
-)
-const filmPoster = computed(() =>
-  linkOf(
-    isDark.value && props.hero?.film?.darkPoster
-      ? props.hero.film.darkPoster
-      : props.hero?.film?.poster,
-  ),
-)
-const film = ref<HTMLVideoElement>()
-const filmProductIndex = ref(0)
-let filmFrameId: number | undefined
-function syncFilmProduct(mediaTime?: number) {
-  const video = film.value
-  if (!video?.readyState) return
-  filmProductIndex.value = getFilmState(mediaTime ?? video.currentTime).activeIndex
-}
-function stopFilmFrames() {
-  if (filmFrameId !== undefined) film.value?.cancelVideoFrameCallback?.(filmFrameId)
-  filmFrameId = undefined
-}
-function scheduleFilmFrame() {
-  const video = film.value
-  if (!video?.requestVideoFrameCallback) return
-  filmFrameId = video.requestVideoFrameCallback((_now, metadata) => {
-    syncFilmProduct(metadata.mediaTime)
-    scheduleFilmFrame()
-  })
-}
-function startFilmFrames() {
-  stopFilmFrames()
-  scheduleFilmFrame()
-}
-onBeforeUnmount(stopFilmFrames)
-let filmPosition = 0
-watch(filmSource, () => {
-  const video = film.value
-  if (video?.readyState) filmPosition = video.currentTime
-  stopFilmFrames()
-})
-function onFilmMetadata() {
-  const video = film.value
-  if (!video) return
-  video.currentTime = Math.min(filmPosition, Math.max(0, video.duration - 0.05))
-  syncFilmProduct()
-  startFilmFrames()
-  void video.play().catch(() => {})
-}
-onMounted(() => {
-  startFilmFrames()
-  // Explicit playback keeps native autoplay visibility heuristics from pausing the film.
-  void film.value?.play().catch(() => {})
-})
+const showcaseProductIndex = ref(0)
 
 const heroFocused = ref(false)
 function onHeroFocusOut(event: FocusEvent) {
@@ -241,8 +166,66 @@ async function copyInstallCommand() {
 </script>
 
 <style lang="scss" scoped>
+.rg-hero,
+.rg-hero :deep([data-product='0']) {
+  --hero-product-fill: #e0f5eb;
+  --hero-product-ink: #087f55;
+  --hero-product-icon-detail: #14a782;
+}
+.rg-hero :deep([data-product='1']) {
+  --hero-product-fill: #ece7ff;
+  --hero-product-ink: #6245cb;
+  --hero-product-icon-detail: #a166e4;
+}
+.rg-hero :deep([data-product='2']) {
+  --hero-product-fill: #e3efff;
+  --hero-product-ink: #266fc2;
+  --hero-product-icon-detail: #0e9fb7;
+}
+.rg-hero :deep([data-product='3']) {
+  --hero-product-fill: #ffecd9;
+  --hero-product-ink: #a85513;
+  --hero-product-icon-detail: #e98536;
+}
+.rg-hero :deep([data-product='4']) {
+  --hero-product-fill: #fce4f4;
+  --hero-product-ink: #ae307d;
+  --hero-product-icon-detail: #d65b9f;
+}
+.rg-hero :deep([data-product='5']) {
+  --hero-product-fill: #e1f2fa;
+  --hero-product-ink: #176a91;
+  --hero-product-icon-detail: #15a69d;
+}
+
+.rg-hero :deep([data-product]) {
+  --hero-selection-fill: var(--hero-product-fill);
+  --hero-selection-ink: var(--hero-product-ink);
+}
+.dark .rg-hero :deep([data-product]) {
+  --hero-selection-fill: color-mix(in srgb, var(--hero-product-fill) 12%, #17191d);
+  --hero-selection-ink: color-mix(in srgb, var(--hero-product-ink) 55%, #f0f3f8);
+}
+
 .rg-hero {
+  position: relative;
+  isolation: isolate;
   padding: 56px 0 28px;
+}
+
+.rg-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgb(15 23 42 / 16%) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(to top, #000, transparent);
+}
+
+.dark .rg-hero::before {
+  background-image: radial-gradient(circle, rgb(255 255 255 / 16%) 1.2px, transparent 1.2px);
 }
 
 .rg-hero-grid {
@@ -308,6 +291,8 @@ async function copyInstallCommand() {
 
 .rg-hero-preview {
   min-width: 0;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .rg-framework img {
@@ -320,18 +305,6 @@ async function copyInstallCommand() {
   border: 1px solid var(--vp-c-divider);
   border-radius: 14px;
   background: transparent;
-}
-.rg-hero-visual--film {
-  padding: 0;
-  border-radius: 20px;
-  overflow: hidden;
-  background: var(--vp-c-bg);
-}
-.rg-product-film {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 480 / 157;
 }
 .rg-hero :deep(a:not(.rv-btn):not(.VPButton):focus-visible) {
   outline: 2px solid var(--vp-c-brand-1);
@@ -347,13 +320,6 @@ async function copyInstallCommand() {
 @media (max-width: 640px) {
   .rg-hero-sub :deep(.rg-hero-performance) {
     display: none;
-  }
-
-  .rg-hero-visual--film {
-    width: calc(100% + 48px);
-    margin-inline: -24px;
-    border: 0;
-    border-radius: 0;
   }
 
   .rg-hero {

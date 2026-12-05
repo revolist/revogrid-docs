@@ -1,0 +1,363 @@
+.showcase-table tbody tr {
+  --entry-y: 0px;
+  animation: showcase-content-in 240ms var(--preview-ease) both;
+  animation-delay: calc(75ms + var(--entry-order) * 32ms);
+}
+
+.grid-sheet .budget-cell {
+  position: relative;
+  color: var(--preview-ink);
+  font-weight: 500;
+  isolation: isolate;
+}
+
+.budget-cell::before {
+  content: '';
+  position: absolute;
+  inset: -1px 3px 0;
+  background: color-mix(in srgb, var(--preview-accent) 6%, transparent);
+  border-inline: 1px solid var(--preview-focus);
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 95ms ease;
+}
+
+tr:first-child .budget-cell::before {
+  border-top: 1px solid var(--preview-focus);
+  border-radius: 5px 5px 0 0;
+}
+
+tr:last-child .budget-cell::before {
+  border-bottom: 1px solid var(--preview-focus);
+  border-radius: 0 0 5px 5px;
+}
+
+.grid-sheet[data-range-selected] .budget-cell::before {
+  opacity: 1;
+  transition-delay: var(--selection-delay);
+}
+.grid-sheet[data-range-selected] .budget-heading {
+  color: color-mix(in srgb, var(--preview-accent) 65%, var(--preview-ink));
+  transition: color 155ms ease;
+}
+.grid-sheet[data-range-selected] tr:last-child .budget-cell::after {
+  content: '';
+  position: absolute;
+  inset: auto 1px -2px auto;
+  width: 5px;
+  height: 5px;
+  border: 1px solid var(--preview-surface);
+  border-radius: 1px;
+  background: var(--preview-accent);
+  animation: preview-reveal 120ms 320ms both;
+}
+.grid-selection-action {
+  position: absolute;
+  inset-block-start: calc(100% + 5px);
+  inset-inline-end: 2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--hero-selection-fill);
+  color: color-mix(in srgb, var(--hero-selection-ink) 72%, var(--preview-ink));
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: preview-reveal 150ms ease 350ms both;
+}
+.grid-selection-action :is(.grid-selection-icon, .grid-selection-arrow) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  height: 15px;
+  color: var(--hero-selection-ink);
+}
+.grid-selection-action .grid-selection-icon {
+  width: 15px;
+  border-radius: 4px;
+  background: var(--preview-surface);
+}
+.grid-selection-action .grid-selection-arrow {
+  width: 12px;
+  margin-inline-start: 4px;
+}
+.grid-selection-action .fa-svg-icon :deep(svg) {
+  width: 10px;
+  height: 10px;
+  display: block;
+  fill: currentColor;
+  opacity: 1;
+}
+.grid-selection-caption,
+.grid-selection-totals,
+.grid-selection-totals > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.grid-selection-caption .fa-svg-icon {
+  flex: none;
+  width: 12px;
+  height: 12px;
+}
+.grid-sheet[data-range-selected] .grid-selection-caption .fa-svg-icon {
+  color: var(--preview-accent);
+}
+.grid-selection-totals {
+  gap: 18px;
+  white-space: nowrap;
+}
+.grid-selection-totals .grid-selection-average {
+  padding-inline-end: 18px;
+  border-inline-end: 1px solid var(--preview-line);
+  animation: preview-reveal 200ms var(--preview-ease) 355ms both;
+}
+
+.grid-sheet .progress-col .showcase-progress i,
+.pivot-progress i {
+  height: 8px;
+}
+
+@container hero-content (max-width: 860px) {
+  .grid-sheet .progress-col i {
+    display: none;
+  }
+}
+
+@container hero-content (max-width: 700px) {
+  .grid-sheet .row-index {
+    display: none;
+  }
+  .pivot-progress i {
+    display: none;
+  }
+  .grid-selection-totals .grid-selection-average {
+    display: none;
+  }
+}
+
+@container hero-content (max-width: 480px) {
+  .grid-sheet .owner-col,
+  .grid-sheet .progress-col {
+    display: none;
+  }
+
+  .pivot-sheet .showcase-table {
+    table-layout: fixed;
+    --cell-pad: 5px;
+  }
+  .pivot-sheet .showcase-table thead th {
+    white-space: normal;
+  }
+  .pivot-sheet thead th:nth-child(1) {
+    width: 31%;
+  }
+  .pivot-sheet thead th:nth-child(2) {
+    width: 17%;
+  }
+  .pivot-sheet thead th:nth-child(3) {
+    width: 23%;
+  }
+  .pivot-sheet thead th:nth-child(4) {
+    width: 29%;
+  }
+  .pivot-total {
+    white-space: nowrap;
+  }
+}
+
+.grid-sheet .showcase-table {
+  height: calc(100% - var(--rail-height) - var(--selection-action-height));
+  margin-block-end: var(--selection-action-height);
+}
+
+.project-key {
+  padding-inline-start: 8px;
+  color: var(--preview-muted);
+  font-size: 10px;
+  font-weight: 450;
+  white-space: nowrap;
+}
+.stream-col {
+  color: var(--preview-muted);
+  font-size: 12px;
+}
+.pivot-sheet {
+  --grid-row-height: 34px;
+}
+.pivot-sheet .showcase-table {
+  height: 100%;
+}
+.pivot-sheet .showcase-table :is(tbody, tfoot) td.number,
+.pivot-sheet .pivot-subrow th {
+  color: var(--preview-ink);
+  font-weight: 500;
+}
+.pivot-group {
+  background: color-mix(in srgb, var(--mark) 4%, var(--preview-surface));
+}
+.pivot-sheet .pivot-subrow th {
+  font-size: inherit;
+  padding-inline-start: calc(var(--cell-pad) + 10px);
+}
+.pivot-subrow th i {
+  display: inline-block;
+  vertical-align: 2px;
+  width: 8px;
+  height: 9px;
+  border: solid var(--preview-line);
+  border-width: 0 0 1px 1px;
+  border-end-start-radius: 3px;
+  margin-inline-end: 7px;
+}
+
+.grid-project-text small {
+  display: none;
+  color: var(--preview-muted);
+  font-size: 10px;
+  line-height: 1.25;
+  font-weight: 400;
+  margin-top: 2px;
+}
+@container hero-content (max-width: 920px) {
+  .grid-project-text small {
+    display: block;
+  }
+  .grid-sheet .stream-col,
+  .project-key {
+    display: none;
+  }
+}
+@container hero-content (max-width: 700px) {
+  .pivot-sheet {
+    --grid-row-height: 27px;
+  }
+}
+
+.grid-sheet {
+  --grid-row-height: 33px;
+  --selection-action-height: 35px;
+  position: relative;
+}
+.grid-symbol :deep(svg) {
+  fill: currentColor;
+}
+.grid-sheet th {
+  white-space: nowrap;
+}
+.grid-sheet [data-grid-edited] {
+  position: relative;
+  background-color: color-mix(in srgb, var(--preview-accent) 9%, var(--preview-surface));
+}
+.grid-sheet [data-grid-edited]::after {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  border: 1px solid var(--preview-focus);
+  border-radius: 5px;
+  pointer-events: none;
+}
+.grid-symbol {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  color: color-mix(in srgb, var(--mark) 78%, var(--preview-ink));
+  background: color-mix(in srgb, var(--mark) 12%, var(--preview-surface));
+  vertical-align: middle;
+}
+.grid-symbol .fa-svg-icon {
+  width: 12px;
+  height: 12px;
+}
+.grid-project-name {
+  gap: 9px;
+  vertical-align: middle;
+  line-height: 1.3;
+  font-weight: 500;
+}
+.grid-sheet .showcase-status {
+  min-height: 21px;
+}
+.grid-sheet .due-col {
+  color: var(--preview-muted);
+  white-space: nowrap;
+}
+.grid-cell-resolve {
+  display: inline-block;
+  --entry-opacity: 0.12;
+  --entry-y: 3px;
+  animation: showcase-content-in 320ms var(--preview-ease) both;
+  animation-delay: calc(120ms + var(--entry-order) * 45ms);
+}
+.due-col .grid-cell-resolve {
+  animation-delay: calc(310ms + var(--entry-order) * 49ms);
+}
+@container hero-content (max-width: 700px) {
+  .grid-sheet {
+    --grid-row-height: 32px;
+  }
+  .grid-sheet .due-col {
+    display: none;
+  }
+}
+@container hero-content (max-width: 480px) {
+  .grid-symbol {
+    width: 19px;
+    height: 19px;
+  }
+  .grid-symbol .fa-svg-icon {
+    width: 11px;
+    height: 11px;
+  }
+  .grid-sheet .showcase-table tbody th {
+    white-space: normal;
+  }
+  .grid-sheet .showcase-status {
+    font-size: 10px;
+    padding-inline: 5px;
+  }
+}
+
+.pivot-chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin: 0 7px 3px 1px;
+  border: solid var(--preview-muted);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.pivot-sheet .showcase-table tfoot th,
+.pivot-sheet .showcase-table tfoot td {
+  border-top: 1px solid var(--preview-line);
+  background: var(--preview-chrome);
+}
+.pivot-sheet .showcase-table tfoot td[data-cell-focused] {
+  background: var(--hero-selection-fill);
+  box-shadow: inset 0 0 0 1px var(--hero-selection-ink);
+}
+@container hero-content (max-width: 480px) {
+  .grid-project-name {
+    gap: 6px;
+  }
+  .pivot-chevron {
+    display: none;
+  }
+}
+
+@container hero-content (max-width: 480px) {
+  .grid-sheet .showcase-table tbody th {
+    padding-block: 2px;
+  }
+  .pivot-sheet .showcase-table :is(td, th):first-child {
+    padding-inline-start: 9px;
+  }
+  .pivot-sheet .showcase-table :is(td, th):last-child {
+    padding-inline-end: 9px;
+  }
+}

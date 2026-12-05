@@ -38,20 +38,87 @@ hero:
   secondaryAction:
     text: Start free trial
     link: /trial
-  film:
-    productLabels:
+  showcase:
+    description: An animated portfolio showing twelve projects in a data grid, a pivot table, budget charts, a Gantt timeline, a weekly scheduler, and a Kanban board, with an example AI conversation in each view.
+    products:
       grid: Data Grid
       pivot: Pivot
       charts: Charts
       gantt: Gantt
       scheduler: Scheduler
       kanban: Kanban
-    src: /video/revogrid-product-film-1830b8ae80c4.mp4
-    poster: /video/revogrid-product-film-1830b8ae80c4.jpg
-    darkSrc: /video/revogrid-product-film-dark-84e3ca74a4ea.mp4
-    darkPoster: /video/revogrid-product-film-dark-84e3ca74a4ea.jpg
-    label: RevoGrid — Data Grid, Pivot, Charts, Gantt, Scheduler, and Kanban
-    description: A conceptual product film showing six projects transform from a data grid into a Pivot summary, budget charts, a Gantt timeline, a weekly Scheduler, and a Kanban board. The same project colors, owners, and values connect every view.
+    symbol: Icon
+    dueDate: Due date
+    project: Project
+    projects: Projects
+    owner: Owner
+    status: Status
+    progress: Progress
+    budget: Budget
+    projectCount: '{count} projects'
+    selectedBudget: '{count} budget cells selected'
+    summarizeSelection: Summarize selection
+    average: Average
+    sum: Sum
+    workstream: Workstream
+    Platform: Platform
+    Experience: Experience
+    Operations: Operations
+    Security: Security
+    Planned: Planned
+    spent: Spent
+    remaining: Remaining
+    In progress: In progress
+    Review: Review
+    Complete: Complete
+    avgProgress: Avg. progress
+    grandTotal: Grand total
+    budgetByProject: Budget by project
+    chartCOM: Commerce
+    chartMOB: Mobile
+    chartDAT: Platform
+    chartCPT: Portal
+    chartDSY: Design
+    chartRSH: Research
+    chartBIL: Billing
+    chartACL: Access
+    chartSRH: Search
+    chartRPT: Usage
+    chartPAR: Partner
+    chartAUD: Audit
+    totalBudget: Total budget
+    budgetByStatus: Budget by status
+    timelineTicks: Apr 6|Apr 13|Apr 20|Apr 27|May 4|May 11
+    timelineWeekdays: M|T|W|T|F|S|S
+    today: Today
+    launch: Launch
+    finishDate: Finish
+    startDate: Start
+    previousStart: Previous start
+    newStart: New start
+    finishToStart: Finish-to-start
+    calendarDays: Mon 6|Tue 7|Wed 8|Thu 9|Fri 10
+    assistantTitle: AI assistant
+    assistantShortTitle: AI
+    assistantWelcome: Explore this view
+    assistantPlaceholder: Ask about this view…
+    assistantWorking: Reading this view
+    assistantGridPrompt: Sum the selected budget cells.
+    assistantGridAnswer: 'I summed the budgets for all {count} projects.'
+    gridRenamedProject: Mobile launch
+    assistantGridEditPrompt: 'Rename {project} to {name}.'
+    assistantGridEditing: Updating project name…
+    assistantGridEditAnswer: 'Renamed {project} to {name}.'
+    assistantPivotPrompt: Sum the budget by status.
+    assistantPivotAnswer: '{status} has the highest allocation.'
+    assistantChartsPrompt: How much have we spent across all projects?
+    assistantChartsAnswer: 'We’ve spent {percent} of the {budget} portfolio budget.'
+    assistantGanttPrompt: What needs to finish before Customer portal starts?
+    assistantGanttAnswer: '{predecessor} must finish before {project} can start.'
+    assistantSchedulerPrompt: What is the new time for Customer portal?
+    assistantSchedulerAnswer: '{project} starts {minutes} minutes earlier on {day}.'
+    assistantKanbanPrompt: How much work is in review?
+    assistantKanbanAnswer: '{count} projects are in review, averaging {progress} complete.'
   demoLabels:
     title: Project portfolio
     viewsLabel: Explore data views
