@@ -4,8 +4,8 @@ description: "Implement keyboard-first Gantt task editing in React. Move and res
 excerpt: "A Gantt chart should make its scheduling commands available without requiring precise pointer gestures."
 cardTitle: "Keyboard editing for Gantt tasks"
 image: /blog/gantt-keyboard-task-editing.webp
-imageAlt: "A selected Gantt task shifts to the right while keeping its duration, with arrow keys below the timeline."
-socialImage: /og-image.jpg
+imageAlt: "Dark Gantt chart with task dependencies, progress bars, and a violet-highlighted development task."
+socialImage: /blog/gantt-keyboard-task-editing.webp
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -36,7 +36,7 @@ head:
 
 # Operate a Gantt Chart from the Keyboard: Move, Resize, and Undo Task Changes
 
-![A selected Gantt task shifts to the right while keeping its duration, with arrow keys below the timeline.](/blog/gantt-keyboard-task-editing.webp)
+![Dark Gantt chart with task dependencies, progress bars, and a violet-highlighted development task.](/blog/gantt-keyboard-task-editing.webp)
 
 
 Dragging a Gantt bar is one way to express a schedule change. It should not be the only way. A keyboard user needs to select the same task, move its dates, change its duration, understand the scheduling result and undo an accepted change without reaching for a mouse.
