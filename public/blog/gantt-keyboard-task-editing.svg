@@ -1,1 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-labelledby="title description"><title id="title">Edit a Gantt task from the keyboard</title><desc id="description">Move and resize the focused task using scheduling commands.</desc><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3 L0 6 Z" fill="#17846d"/></marker></defs><rect width="960" height="540" fill="#f3f8f8"/><rect x="0" y="0" width="960" height="10" fill="#17846d"/><text x="44" y="55" font-family="system-ui, sans-serif" font-size="17" font-weight="700" fill="#17846d" text-anchor="start">REVOGRID  /  ENGINEERING</text><text x="44" y="105" font-family="system-ui, sans-serif" font-size="36" font-weight="700" fill="#142839" text-anchor="start">Edit a Gantt task from the keyboard</text><text x="44" y="139" font-family="system-ui, sans-serif" font-size="19" font-weight="500" fill="#42606c" text-anchor="start">Move and resize the focused task using scheduling commands.</text><rect x="44" y="177" width="872" height="186" rx="12" fill="#ffffff" stroke="#cbd9df" stroke-width="2"/><path d="M68 190 V343" stroke="#d7e4e6" stroke-width="2"/><text x="128" y="223" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="middle">Day 1</text><path d="M188 190 V343" stroke="#d7e4e6" stroke-width="2"/><text x="248" y="223" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="middle">Day 2</text><path d="M308 190 V343" stroke="#d7e4e6" stroke-width="2"/><text x="368" y="223" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="middle">Day 3</text><path d="M428 190 V343" stroke="#d7e4e6" stroke-width="2"/><text x="488" y="223" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="middle">Day 4</text><path d="M548 190 V343" stroke="#d7e4e6" stroke-width="2"/><text x="608" y="223" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="middle">Day 5</text><path d="M668 190 V343" stroke="#d7e4e6" stroke-width="2"/><text x="728" y="223" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="middle">Day 6</text><path d="M788 190 V343" stroke="#d7e4e6" stroke-width="2"/><text x="848" y="223" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="middle">Day 7</text><rect x="246" y="256" width="360" height="60" rx="8" fill="#e2f5ee" stroke="#17846d" stroke-width="2"/><text x="426" y="292" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#142839" text-anchor="middle">Focused task</text><rect x="246" y="253" width="9" height="66" rx="3" fill="#17846d" stroke="#17846d" stroke-width="2"/><rect x="597" y="253" width="9" height="66" rx="3" fill="#17846d" stroke="#17846d" stroke-width="2"/><path d="M607 286 L675 286" stroke="#17846d" stroke-width="3" fill="none" marker-end="url(#arrow)"/><path d="M245 286 L177 286" stroke="#17846d" stroke-width="3" fill="none" marker-end="url(#arrow)"/><rect x="44" y="395" width="272" height="83" rx="12" fill="#e2f5ee" stroke="#17846d" stroke-width="2"/><text x="62" y="426" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#142839" text-anchor="start">← / →</text><text x="62" y="453" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="start">Move task</text><rect x="344" y="395" width="272" height="83" rx="12" fill="#fff" stroke="#cbd9df" stroke-width="2"/><text x="362" y="426" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#142839" text-anchor="start">Shift + ← / →</text><text x="362" y="453" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="start">Resize finish</text><rect x="644" y="395" width="272" height="83" rx="12" fill="#fff" stroke="#cbd9df" stroke-width="2"/><text x="662" y="426" font-family="system-ui, sans-serif" font-size="22" font-weight="700" fill="#142839" text-anchor="start">Alt + Shift + ← / →</text><text x="662" y="453" font-family="system-ui, sans-serif" font-size="17" font-weight="500" fill="#42606c" text-anchor="start">Resize start</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 1648 927" role="img" aria-labelledby="title description">
+  <title id="title">Keyboard editing for Gantt tasks</title>
+  <desc id="description">A highlighted coral task moves along a mint and ivory Gantt timeline when the right arrow key is pressed.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#dcece4"/>
+      <stop offset="1" stop-color="#dfefe7"/>
+    </linearGradient>
+    <linearGradient id="task" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#12695f"/>
+      <stop offset="1" stop-color="#167467"/>
+    </linearGradient>
+    <linearGradient id="active" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fa896d"/>
+      <stop offset="1" stop-color="#f98e70"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1648" height="927" fill="url(#background)"/>
+
+  <!-- Timeline -->
+  <rect x="147" y="184" width="1349" height="516" rx="46" fill="#afd2c5"/>
+  <rect x="134" y="168" width="1349" height="516" rx="46" fill="#faf9f1"/>
+  <path d="M315 190V662 M545 190V662 M773 190V662 M1001 190V662 M1229 190V662
+           M156 312H1462 M156 423H1462 M156 535H1462"
+        fill="none" stroke="#afd0c3" stroke-width="2"/>
+
+  <!-- Scheduled tasks -->
+  <rect x="328" y="225" width="390" height="62" rx="20" fill="url(#task)"/>
+  <rect x="878" y="448" width="432" height="61" rx="20" fill="#afd2c6"/>
+  <rect x="1061" y="559" width="395" height="62" rx="20" fill="url(#task)"/>
+
+  <!-- Previous and current task positions -->
+  <rect x="560" y="336" width="302" height="64" rx="16" fill="none"
+        stroke="#f78568" stroke-width="4" stroke-dasharray="14 14" stroke-linecap="round"/>
+  <rect x="879" y="336" width="335" height="65" rx="18" fill="url(#active)"
+        stroke="#b94b37" stroke-width="4"/>
+  <path d="M748 301H883 M866 284L883 301L866 318"
+        fill="none" stroke="#103e39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Arrow keys -->
+  <rect x="1168" y="664" width="145" height="120" rx="25" fill="#afd2c5"/>
+  <rect x="1165" y="649" width="146" height="119" rx="25" fill="#faf9f1"
+        stroke="#afd2c5" stroke-width="3"/>
+  <rect x="1328" y="689" width="145" height="118" rx="25" fill="#b94b37"/>
+  <rect x="1324" y="673" width="145" height="118" rx="25" fill="url(#active)"/>
+  <g fill="none" stroke="#103e39" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M1269 707H1209 M1231 685L1209 707L1231 729"/>
+    <path d="M1366 731H1427 M1405 709L1427 731L1405 753"/>
+  </g>
+</svg>
