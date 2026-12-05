@@ -3,8 +3,8 @@ title: "Export Large CSV Files Without Freezing the UI"
 description: "Learn how to export large JavaScript data grids to CSV with a Web Worker, bounded batches, correct row ordering and a reproducible responsiveness test."
 excerpt: "Move CSV formatting off the main thread while retaining grid export semantics and measuring responsiveness."
 cardTitle: "Export large CSV files without blocking the UI"
-image: /blog/large-csv-export-web-worker.svg
-imageAlt: "Main-thread grid projection sends sequential batches to a CSV worker and collects Blob output."
+image: /blog/large-csv-export-web-worker.webp
+imageAlt: "A data grid remains scrollable while a CSV file is being prepared."
 socialImage: /og-image.jpg
 outline: deep
 date: 2026-12-02
@@ -36,7 +36,7 @@ head:
 
 # Export Large CSV Files Without Freezing the UI
 
-![Main-thread grid projection sends sequential batches to a CSV worker and collects Blob output.](/blog/large-csv-export-web-worker.svg)
+![A data grid remains scrollable while a CSV file is being prepared.](/blog/large-csv-export-web-worker.webp)
 
 
 A virtualized data grid can scroll smoothly through many records while still stalling during CSV export. Virtualization reduces rendered DOM nodes; it does not reduce the number of fields that must be serialized into a file.

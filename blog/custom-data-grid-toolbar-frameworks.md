@@ -3,8 +3,8 @@ title: "Build Custom Data Grid Toolbars with Shared State in React, Vue, and Ang
 description: "Connect custom React, Vue and Angular data grid toolbars to a scoped RevoGrid instance. Synchronize history state and handle grid replacement and cleanup."
 excerpt: "Use one scoped grid connection for framework-native controls instead of wiring each toolbar button to a global ref."
 cardTitle: "Scoped data grid toolbars in React, Vue and Angular"
-image: /blog/custom-data-grid-toolbar-frameworks.svg
-imageAlt: "Two separate providers connect their own toolbar to their own grid and history state."
+image: /blog/custom-data-grid-toolbar-frameworks.webp
+imageAlt: "Two grids with separate Undo and Redo toolbars in React, Vue, and Angular."
 socialImage: /og-image.jpg
 outline: deep
 date: 2026-12-02
@@ -36,7 +36,7 @@ head:
 
 # Build Custom Data Grid Toolbars with Shared State in React, Vue, and Angular
 
-![Two separate providers connect their own toolbar to their own grid and history state.](/blog/custom-data-grid-toolbar-frameworks.svg)
+![Two grids with separate Undo and Redo toolbars in React, Vue, and Angular.](/blog/custom-data-grid-toolbar-frameworks.webp)
 
 
 A toolbar outside a data grid needs more than a reference to the grid. Its Undo button should disable when history is empty or replaying, its Redo button should follow changes caused by keyboard shortcuts, and its actions must target the correct grid when an application renders two independent tables.
