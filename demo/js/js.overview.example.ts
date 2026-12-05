@@ -1,10 +1,10 @@
-import { defineCustomElements } from '@revolist/revogrid/loader'
+import { defineCustomElements } from '@revolist/revogrid/loader';
 // This function can be used to quickly define all RevoGrid components in a project on the custom elements registry.
-defineCustomElements()
+defineCustomElements();
 
 // #region snippet
-import { stocks } from '@/json/stock.json'
-import type { ColumnRegular } from '@revolist/revogrid'
+import { stocks } from '@/json/stock.json';
+import type { ColumnRegular } from '@revolist/revogrid';
 
 // Define columns
 const columns: ColumnRegular[] = [
@@ -26,16 +26,16 @@ const columns: ColumnRegular[] = [
     readonly: true,
     // Custom cell render
     cellTemplate(h) {
-      const barWidth = 5
-      const barSpacing = 5
-      const maxHeight = 30
-      const bars = []
+      const barWidth = 5;
+      const barSpacing = 5;
+      const maxHeight = 30;
+      const bars = [];
 
       // Draw 5 vertical bars with random heights
       for (let i = 0; i < 5; i++) {
-        const barHeight = Math.random() * maxHeight
-        const x = i * (barWidth + barSpacing)
-        const y = maxHeight - barHeight + 5
+        const barHeight = Math.random() * maxHeight;
+        const x = i * (barWidth + barSpacing);
+        const y = maxHeight - barHeight + 5;
 
         // Create the rectangle element for the bar
         const rect = h('rect', {
@@ -46,10 +46,10 @@ const columns: ColumnRegular[] = [
           height: barHeight,
           fill: 'blue',
           stroke: 'black',
-        })
+        });
 
         // Append the rectangle to the group
-        bars.push(rect)
+        bars.push(rect);
       }
       return h(
         'svg',
@@ -58,7 +58,7 @@ const columns: ColumnRegular[] = [
           height: maxHeight + 10,
         },
         h('g', {}, bars),
-      )
+      );
     },
   },
   {
@@ -73,30 +73,30 @@ const columns: ColumnRegular[] = [
     name: '% Change',
     prop: 'percent_change',
   },
-]
+];
 
 // Render grid
 function render() {
   // Create grid element
-  const grid = document.createElement('revo-grid')
-  document.getElementById('demo-overview')?.appendChild(grid)
+  const grid = document.createElement('revo-grid');
+  document.getElementById('demo-overview')?.appendChild(grid);
 
-  const items = stocks
-  grid.columns = columns
-  grid.source = items
-  grid.theme = 'compact'
+  const items = stocks;
+  grid.columns = columns;
+  grid.source = items;
+  grid.theme = 'compact';
 
   setInterval(() => {
-    grid.source = items.map(stock => {
+    grid.source = items.map((stock) => {
       return {
         ...stock,
         price: (Math.random() * 4000).toFixed(2),
         change: (Math.random() * (20 - -5) + -5).toFixed(2),
-      }
-    })
-  }, 1000)
+      };
+    });
+  }, 1000);
 }
 
 // #endregion snippet
 
-export { render }
+export { render };

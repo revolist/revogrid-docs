@@ -16,9 +16,17 @@
     </div>
 
     <div role="img" :aria-label="labels.description" class="showcase-artwork">
-      <div class="showcase-stage" aria-hidden="true" :data-showcase-view="activeView">
+      <div
+        class="showcase-stage"
+        aria-hidden="true"
+        :data-showcase-view="activeView"
+      >
         <Transition name="showcase-scene">
-          <div :key="activeView" class="showcase-scene" :data-scene="activeView">
+          <div
+            :key="activeView"
+            class="showcase-scene"
+            :data-scene="activeView"
+          >
             <ShowcaseAnalysis
               v-if="activeIndex < 3"
               :view="activeView"
@@ -57,7 +65,9 @@
         :position="position"
         :animate="true"
         :name="boardCursor ? portalProject.owner : undefined"
-        :color="boardCursor ? 'var(--hero-product-ink)' : 'var(--preview-accent)'"
+        :color="
+          boardCursor ? 'var(--hero-product-ink)' : 'var(--preview-accent)'
+        "
       />
       <span
         v-if="visible && clicked"
@@ -73,55 +83,55 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { Cursor } from '@revolist/ui/vue'
-import { FILM_VIEWS } from '../../../../../scripts/product-film/timeline.mjs'
-import ShowcaseAnalysis from './ShowcaseAnalysis.vue'
-import ShowcaseAssistant from './ShowcaseAssistant.vue'
-import ShowcasePlanning from './ShowcasePlanning.vue'
-import ShowcaseViewIcon from './ShowcaseViewIcon.vue'
-import { portalProject, type ShowcaseLabels } from './showcaseData'
-import { useShowcasePlayback } from './useShowcasePlayback'
-import { useShowcaseCursor } from './useShowcaseCursor'
+import { computed, ref, watch } from 'vue';
+import { Cursor } from '@revolist/ui/vue';
+import { FILM_VIEWS } from '../../../../../scripts/product-film/timeline.mjs';
+import ShowcaseAnalysis from './ShowcaseAnalysis.vue';
+import ShowcaseAssistant from './ShowcaseAssistant.vue';
+import ShowcasePlanning from './ShowcasePlanning.vue';
+import ShowcaseViewIcon from './ShowcaseViewIcon.vue';
+import { portalProject, type ShowcaseLabels } from './showcaseData';
+import { useShowcasePlayback } from './useShowcasePlayback';
+import { useShowcaseCursor } from './useShowcaseCursor';
 
-defineProps<{ labels: ShowcaseLabels; products: string[] }>()
-const activeIndex = defineModel<number>('activeIndex', { required: true })
-const activeView = computed(() => FILM_VIEWS[activeIndex.value].id)
+defineProps<{ labels: ShowcaseLabels; products: string[] }>();
+const activeIndex = defineModel<number>('activeIndex', { required: true });
+const activeView = computed(() => FILM_VIEWS[activeIndex.value].id);
 const tabPosition = computed(() => ({
   '--tab-index': activeIndex.value,
-}))
-const workspace = ref<HTMLElement>()
-const rangeSelected = ref(false)
-const gridEditTurn = ref(false)
-const gridEdited = ref(false)
-const pivotCellFocused = ref(false)
-const dragHolding = ref(false)
-const dragApplied = ref(false)
-const assistantPhase = ref<'idle' | 'typing' | 'understanding' | 'completed'>('idle')
-const typingProgress = ref(0)
-const { position, visible, clickCount, clicked, targetView, targetKind, cue } = useShowcaseCursor(
-  workspace,
-  activeIndex,
-)
+}));
+const workspace = ref<HTMLElement>();
+const rangeSelected = ref(false);
+const gridEditTurn = ref(false);
+const gridEdited = ref(false);
+const pivotCellFocused = ref(false);
+const dragHolding = ref(false);
+const dragApplied = ref(false);
+const assistantPhase = ref<'idle' | 'typing' | 'understanding' | 'completed'>(
+  'idle',
+);
+const typingProgress = ref(0);
+const { position, visible, clickCount, clicked, targetView, targetKind, cue } =
+  useShowcaseCursor(workspace, activeIndex);
 const boardCursor = computed(
   () =>
     activeView.value === 'kanban' &&
     targetView.value === 'kanban' &&
     (targetKind.value === 'focus' || targetKind.value === 'drop'),
-)
+);
 const reducedMotion = useShowcasePlayback(activeIndex, (action, progress) => {
-  if (action === 'range') rangeSelected.value = true
-  if (action === 'begin-grid-edit') gridEditTurn.value = true
+  if (action === 'range') rangeSelected.value = true;
+  if (action === 'begin-grid-edit') gridEditTurn.value = true;
   if (
     action === 'click' &&
     targetKind.value === 'focus' &&
     (boardCursor.value || activeView.value === 'scheduler')
   ) {
-    dragHolding.value = true
+    dragHolding.value = true;
   }
-  if (action === 'drag') dragApplied.value = true
-  if (action === 'release') dragHolding.value = false
-  cue(action)
+  if (action === 'drag') dragApplied.value = true;
+  if (action === 'release') dragHolding.value = false;
+  cue(action);
   if (
     action === 'click' &&
     clicked.value &&
@@ -129,30 +139,31 @@ const reducedMotion = useShowcasePlayback(activeIndex, (action, progress) => {
     targetView.value === 'pivot' &&
     targetKind.value === 'focus'
   ) {
-    pivotCellFocused.value = true
+    pivotCellFocused.value = true;
   }
-  if (action === 'focus-composer') assistantPhase.value = 'typing'
-  if (action === 'type') typingProgress.value = progress ?? 0
-  if (action === 'submit' || action === 'summarize') assistantPhase.value = 'understanding'
+  if (action === 'focus-composer') assistantPhase.value = 'typing';
+  if (action === 'type') typingProgress.value = progress ?? 0;
+  if (action === 'submit' || action === 'summarize')
+    assistantPhase.value = 'understanding';
   if (action === 'reply') {
-    assistantPhase.value = 'completed'
+    assistantPhase.value = 'completed';
     if (gridEditTurn.value) {
-      rangeSelected.value = false
-      gridEdited.value = true
-      cue('show-grid-edit')
+      rangeSelected.value = false;
+      gridEdited.value = true;
+      cue('show-grid-edit');
     }
   }
-})
-watch(activeView, view => {
-  pivotCellFocused.value = false
-  gridEditTurn.value = false
-  gridEdited.value = false
-  dragHolding.value = false
-  dragApplied.value = false
-  assistantPhase.value = 'idle'
-  typingProgress.value = 0
-  if (view === 'grid') rangeSelected.value = false
-})
+});
+watch(activeView, (view) => {
+  pivotCellFocused.value = false;
+  gridEditTurn.value = false;
+  gridEdited.value = false;
+  dragHolding.value = false;
+  dragApplied.value = false;
+  assistantPhase.value = 'idle';
+  typingProgress.value = 0;
+  if (view === 'grid') rangeSelected.value = false;
+});
 </script>
 
 <style src="./showcase.css"></style>

@@ -19,18 +19,26 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { formatFrameworkPricingNote } from '../../../pricing-page/prices'
-import HomeChevron from './HomeChevron.vue'
-import { linkProductMentions, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import { computed } from 'vue';
+import { formatFrameworkPricingNote } from '../../../pricing-page/prices';
+import HomeChevron from './HomeChevron.vue';
+import {
+  linkProductMentions,
+  type HomeV2Record,
+  useHomeV2Links,
+} from './homeV2Utils';
 
 const props = defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 
-const { linkOf } = useHomeV2Links()
-const descriptionHtml = computed(() => linkProductMentions(props.section?.description, linkOf))
+const { linkOf } = useHomeV2Links();
+const descriptionHtml = computed(() =>
+  linkProductMentions(props.section?.description, linkOf),
+);
 const noteText = computed(() =>
-  props.section?.pricingNote ? formatFrameworkPricingNote() : props.section?.note,
-)
+  props.section?.pricingNote
+    ? formatFrameworkPricingNote()
+    : props.section?.note,
+);
 </script>

@@ -7,7 +7,9 @@
   display: grid;
   grid-template-columns: minmax(237px, 29%) minmax(0, 1fr);
   --timeline-heading-height: var(--heading-height);
-  --task-height: calc((var(--panel-body) - var(--timeline-heading-height)) / var(--task-count));
+  --task-height: calc(
+    (var(--panel-body) - var(--timeline-heading-height)) / var(--task-count)
+  );
 }
 
 .timeline-heading {
@@ -65,7 +67,10 @@
   box-shadow: inset -1px 0 var(--preview-line);
 }
 .timeline-week > span {
-  padding-inline-start: max(0px, calc((100% / 7 - var(--weekday-label-width)) / 2));
+  padding-inline-start: max(
+    0px,
+    calc((100% / 7 - var(--weekday-label-width)) / 2)
+  );
   white-space: nowrap;
 }
 .timeline-weekdays {
@@ -83,11 +88,13 @@
 .timeline-tracks {
   position: relative;
   /* The assistant panel draws the divider at the end of the last week. */
-  background: linear-gradient(to left, var(--preview-inset) 1px, transparent 1px),
+  background:
+    linear-gradient(to left, var(--preview-inset) 1px, transparent 1px),
     repeating-linear-gradient(
       to right,
       transparent 0 calc(100% / 42 - 1px),
-      color-mix(in srgb, var(--preview-rule) 35%, transparent) calc(100% / 42 - 1px) calc(100% / 42)
+      color-mix(in srgb, var(--preview-rule) 35%, transparent)
+        calc(100% / 42 - 1px) calc(100% / 42)
     ),
     repeating-linear-gradient(
       to right,
@@ -119,8 +126,9 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: linear-gradient(var(--timeline-fill), var(--timeline-fill)) left / var(--progress)
-    100% no-repeat color-mix(in srgb, var(--mark) 28%, var(--timeline-track-surface));
+  background: linear-gradient(var(--timeline-fill), var(--timeline-fill)) left /
+    var(--progress) 100% no-repeat
+    color-mix(in srgb, var(--mark) 28%, var(--timeline-track-surface));
   border-radius: 5px;
   overflow: hidden;
   color: #171b24;
@@ -131,7 +139,9 @@
   animation:
     showcase-content-in 280ms var(--preview-ease) both,
     gantt-progress-in 360ms var(--preview-ease) both;
-  animation-delay: calc(110ms + var(--entry-order) * 35ms), calc(190ms + var(--entry-order) * 32ms);
+  animation-delay:
+    calc(110ms + var(--entry-order) * 35ms),
+    calc(190ms + var(--entry-order) * 32ms);
 }
 .timeline-bar .fa-svg-icon {
   width: 10px;
@@ -278,7 +288,8 @@
   background: color-mix(in srgb, var(--mark) 29%, var(--preview-surface));
   line-height: 1.15;
   --entry-delay: calc(110ms + var(--entry-order) * 42ms);
-  animation: showcase-content-in 280ms var(--preview-ease) var(--entry-delay) both;
+  animation: showcase-content-in 280ms var(--preview-ease) var(--entry-delay)
+    both;
 }
 .schedule-card strong {
   display: block;
@@ -401,7 +412,8 @@
 .board--holding .board-slot--moves {
   z-index: 1;
   border-radius: 9px;
-  outline: 1px dashed color-mix(in srgb, var(--hero-product-ink) 45%, transparent);
+  outline: 1px dashed
+    color-mix(in srgb, var(--hero-product-ink) 45%, transparent);
   outline-offset: -2px;
 }
 .board-card {
@@ -414,7 +426,9 @@
   background: var(--preview-surface);
   line-height: 1.2;
   box-shadow: 0 1px 2px #151c2510;
-  transform: translateY(calc(var(--shift) * (var(--card-height) + var(--card-gap))));
+  transform: translateY(
+    calc(var(--shift) * (var(--card-height) + var(--card-gap)))
+  );
   transition:
     transform var(--showcase-drag-time) var(--preview-ease),
     box-shadow 180ms ease,
@@ -477,7 +491,8 @@
   gap: 6px;
   margin: auto 3px 2px;
   padding-top: 9px;
-  border-top: 1px solid color-mix(in srgb, var(--mark) 12%, var(--preview-surface));
+  border-top: 1px solid
+    color-mix(in srgb, var(--mark) 12%, var(--preview-surface));
   color: var(--preview-muted);
   font-size: 11px;
   font-variant-numeric: tabular-nums;

@@ -12,7 +12,11 @@
         ><span
           class="rg-hero-product"
           :data-product="productIndex"
-          :style="productWidth === undefined ? undefined : { width: `${productWidth}px` }"
+          :style="
+            productWidth === undefined
+              ? undefined
+              : { width: `${productWidth}px` }
+          "
           aria-hidden="true"
         >
           <Transition
@@ -22,7 +26,7 @@
           >
             <span
               :key="productIndex"
-              :ref="el => measureProductLabel(el as HTMLElement | null)"
+              :ref="(el) => measureProductLabel(el as HTMLElement | null)"
               class="rg-hero-product-label"
               >{{ products[productIndex] }}</span
             >
@@ -35,80 +39,88 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { emphasizeText, escapeHtml } from '../homeV2Utils'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { emphasizeText, escapeHtml } from '../homeV2Utils';
 
 const props = withDefaults(
   defineProps<{
-    title?: string
-    emphasis?: string
-    rotatingTerm?: string
-    products?: string[]
-    paused?: boolean
-    activeIndex?: number
+    title?: string;
+    emphasis?: string;
+    rotatingTerm?: string;
+    products?: string[];
+    paused?: boolean;
+    activeIndex?: number;
   }>(),
   { products: () => [], paused: false },
-)
+);
 
-const heroTitle = computed(() => emphasizeText(props.title, props.emphasis))
+const heroTitle = computed(() => emphasizeText(props.title, props.emphasis));
 const titleParts = computed(() =>
-  props.rotatingTerm ? heroTitle.value.split(escapeHtml(props.rotatingTerm)) : [],
-)
-const rotatingIndex = ref(0)
+  props.rotatingTerm
+    ? heroTitle.value.split(escapeHtml(props.rotatingTerm))
+    : [],
+);
+const rotatingIndex = ref(0);
 const productIndex = computed(() =>
   props.activeIndex === undefined
     ? rotatingIndex.value
     : Math.max(0, Math.min(props.activeIndex, props.products.length - 1)),
-)
-const productWidth = ref<number>()
-const rotationPaused = ref(false)
+);
+const productWidth = ref<number>();
+const rotationPaused = ref(false);
 
 // Frontmatter/localization can replace or shorten the product list while mounted.
 watch(
   () => [props.rotatingTerm, ...props.products],
   () => {
-    rotatingIndex.value = 0
-    productWidth.value = undefined
+    rotatingIndex.value = 0;
+    productWidth.value = undefined;
   },
-)
-let productResizeObserver: ResizeObserver | undefined
-let productTimer: ReturnType<typeof setInterval> | undefined
-let motionPreference: MediaQueryList | undefined
+);
+let productResizeObserver: ResizeObserver | undefined;
+let productTimer: ReturnType<typeof setInterval> | undefined;
+let motionPreference: MediaQueryList | undefined;
 
 // Capsule width follows the visible label without coupling measurement to grid state.
 function measureProductLabel(element: HTMLElement | null) {
-  productResizeObserver?.disconnect()
-  if (!element) return
-  productWidth.value = element.getBoundingClientRect().width
+  productResizeObserver?.disconnect();
+  if (!element) return;
+  productWidth.value = element.getBoundingClientRect().width;
   productResizeObserver ??= new ResizeObserver(([entry]) => {
-    productWidth.value = entry.contentRect.width
-  })
-  productResizeObserver.observe(element)
+    productWidth.value = entry.contentRect.width;
+  });
+  productResizeObserver.observe(element);
 }
 
 function syncMotionPreference() {
-  if (productTimer) clearInterval(productTimer)
-  productTimer = undefined
-  rotatingIndex.value = 0
-  if (props.activeIndex !== undefined || motionPreference?.matches) return
+  if (productTimer) clearInterval(productTimer);
+  productTimer = undefined;
+  rotatingIndex.value = 0;
+  if (props.activeIndex !== undefined || motionPreference?.matches) return;
   productTimer = setInterval(() => {
-    if (document.hidden || rotationPaused.value || props.paused || props.products.length < 2) return
-    rotatingIndex.value = (rotatingIndex.value + 1) % props.products.length
-  }, 3000)
+    if (
+      document.hidden ||
+      rotationPaused.value ||
+      props.paused ||
+      props.products.length < 2
+    )
+      return;
+    rotatingIndex.value = (rotatingIndex.value + 1) % props.products.length;
+  }, 3000);
 }
 
-watch(() => props.activeIndex, syncMotionPreference)
+watch(() => props.activeIndex, syncMotionPreference);
 
 onMounted(() => {
-  motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
-  motionPreference.addEventListener('change', syncMotionPreference)
-  syncMotionPreference()
-})
+  motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  motionPreference.addEventListener('change', syncMotionPreference);
+  syncMotionPreference();
+});
 onBeforeUnmount(() => {
-  if (productTimer) clearInterval(productTimer)
-  productResizeObserver?.disconnect()
-  motionPreference?.removeEventListener('change', syncMotionPreference)
-})
+  if (productTimer) clearInterval(productTimer);
+  productResizeObserver?.disconnect();
+  motionPreference?.removeEventListener('change', syncMotionPreference);
+});
 </script>
 
 <style scoped lang="scss">

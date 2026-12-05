@@ -6,7 +6,7 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(defineProps<{ label?: string }>(), { label: 'View code' })
+withDefaults(defineProps<{ label?: string }>(), { label: 'View code' });
 </script>
 
 <style scoped>

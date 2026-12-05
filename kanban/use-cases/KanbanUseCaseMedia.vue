@@ -1,11 +1,11 @@
 <script setup lang="ts">
 const props = defineProps<{
-  title: string
-  slug: string
-  alt: string
-  caption: string
-  liveHref: string
-}>()
+  title: string;
+  slug: string;
+  alt: string;
+  caption: string;
+  liveHref: string;
+}>();
 
 const polishedImages: Record<string, string> = {
   'product-delivery': '/blog/kanban-product-development-polished.png',
@@ -14,9 +14,10 @@ const polishedImages: Record<string, string> = {
   'content-approvals': '/blog/kanban-editorial-calendar-polished.png',
   'quality-manufacturing': '/blog/kanban-manufacturing-quality-polished.png',
   'internal-workflows': '/blog/kanban-internal-workflow-polished.png',
-}
+};
 
-const imageSrc = polishedImages[props.slug] ?? `/img/kanban-use-cases/${props.slug}.webp`
+const imageSrc =
+  polishedImages[props.slug] ?? `/img/kanban-use-cases/${props.slug}.webp`;
 </script>
 
 <template>

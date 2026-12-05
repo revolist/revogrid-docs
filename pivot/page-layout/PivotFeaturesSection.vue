@@ -1,5 +1,9 @@
 <template>
-  <section v-if="features.items.length" :id="features.id" class="features-section">
+  <section
+    v-if="features.items.length"
+    :id="features.id"
+    class="features-section"
+  >
     <div class="container">
       <div class="section-head">
         <div class="section-tag">{{ features.kicker }}</div>
@@ -15,16 +19,16 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import ProFeatureGrid from '../../pro/ProFeatureGrid.vue'
-import type { PivotLandingPage } from './types'
+import { computed } from 'vue';
+import ProFeatureGrid from '../../pro/ProFeatureGrid.vue';
+import type { PivotLandingPage } from './types';
 
 const props = defineProps<{
-  features: PivotLandingPage['features']
-}>()
+  features: PivotLandingPage['features'];
+}>();
 
 const featureCards = computed(() =>
-  props.features.items.map(feature => ({
+  props.features.items.map((feature) => ({
     ...feature,
     media: feature.media?.src,
     mediaAlt: feature.media?.alt,
@@ -33,5 +37,5 @@ const featureCards = computed(() =>
     mediaFit: feature.media ? ('contain' as const) : undefined,
     mediaPosition: feature.media?.position,
   })),
-)
+);
 </script>

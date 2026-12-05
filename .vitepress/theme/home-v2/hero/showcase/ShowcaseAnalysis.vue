@@ -27,13 +27,19 @@
           <th
             scope="row"
             :data-showcase-edit="row === mobileProject ? 'grid' : undefined"
-            :data-grid-edited="row === mobileProject && gridEdited ? 'true' : undefined"
+            :data-grid-edited="
+              row === mobileProject && gridEdited ? 'true' : undefined
+            "
           >
             <span class="showcase-project grid-project-name">
-              <span class="grid-symbol"><FontAwesomeSvgIcon :name="projectIcons[row.id]" /></span>
+              <span class="grid-symbol"
+                ><FontAwesomeSvgIcon :name="projectIcons[row.id]"
+              /></span>
               <span class="grid-project-text"
                 ><span>{{
-                  row === mobileProject && gridEdited ? labels.gridRenamedProject : row.name
+                  row === mobileProject && gridEdited
+                    ? labels.gridRenamedProject
+                    : row.name
                 }}</span
                 ><small>{{ labels[row.stream] }}</small></span
               >
@@ -43,21 +49,30 @@
           <td class="stream-col">{{ labels[row.stream] }}</td>
           <td class="owner-col">
             <span class="showcase-owner"
-              ><img :src="row.photo" alt="" width="22" height="22" />{{ row.owner }}</span
+              ><img :src="row.photo" alt="" width="22" height="22" />{{
+                row.owner
+              }}</span
             >
           </td>
           <td class="status-col">
-            <ShowcaseStatus :group="groupFor(row)" :label="labels[row.status]" />
+            <ShowcaseStatus
+              :group="groupFor(row)"
+              :label="labels[row.status]"
+            />
           </td>
           <td class="progress-col">
             <span class="showcase-progress"
-              ><i :style="{ '--progress': row.progress + '%' }" />{{ percent(row.progress) }}</span
+              ><i :style="{ '--progress': row.progress + '%' }" />{{
+                percent(row.progress)
+              }}</span
             >
           </td>
           <td
             class="number budget-cell"
             :data-showcase-focus="index === 0 ? 'grid' : undefined"
-            :data-showcase-range="index === projects.length - 1 ? 'grid' : undefined"
+            :data-showcase-range="
+              index === projects.length - 1 ? 'grid' : undefined
+            "
             :style="{ '--selection-delay': index * 29 + 'ms' }"
           >
             <span class="grid-cell-resolve">{{ money(row.budget) }}</span>
@@ -68,11 +83,16 @@
             >
               <FontAwesomeSvgIcon name="grid" class="grid-selection-icon" />
               {{ labels.summarizeSelection }}
-              <FontAwesomeSvgIcon name="arrowRight" class="grid-selection-arrow" />
+              <FontAwesomeSvgIcon
+                name="arrowRight"
+                class="grid-selection-arrow"
+              />
             </span>
           </td>
           <td class="due-col">
-            <span class="grid-cell-resolve">{{ dateAt(row.start + row.duration - 1) }}</span>
+            <span class="grid-cell-resolve">{{
+              dateAt(row.start + row.duration - 1)
+            }}</span>
           </td>
         </tr>
       </tbody>
@@ -107,7 +127,10 @@
       </thead>
       <tbody>
         <template v-for="(group, index) in groups" :key="group.status">
-          <tr class="pivot-group" :style="{ '--mark': group.color, '--entry-order': index }">
+          <tr
+            class="pivot-group"
+            :style="{ '--mark': group.color, '--entry-order': index }"
+          >
             <th scope="row">
               <i class="pivot-chevron" aria-hidden="true" />
               <ShowcaseStatus
@@ -119,7 +142,9 @@
             <td class="number">{{ group.members.length }}</td>
             <td class="number">
               <span class="showcase-progress pivot-progress">
-                <i :style="{ '--progress': group.progress + '%' }" />{{ percent(group.progress) }}
+                <i :style="{ '--progress': group.progress + '%' }" />{{
+                  percent(group.progress)
+                }}
               </span>
             </td>
             <td class="number">
@@ -160,7 +185,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed } from 'vue';
 import {
   groupFor,
   groups,
@@ -169,24 +194,26 @@ import {
   portfolioTotals,
   useShowcaseFormatting,
   type ShowcaseLabels,
-} from './showcaseData'
+} from './showcaseData';
 
-import FontAwesomeSvgIcon from '../../FontAwesomeSvgIcon.vue'
-import ShowcaseBudget from './ShowcaseBudget.vue'
-import ShowcaseStatus from './ShowcaseStatus.vue'
+import FontAwesomeSvgIcon from '../../FontAwesomeSvgIcon.vue';
+import ShowcaseBudget from './ShowcaseBudget.vue';
+import ShowcaseStatus from './ShowcaseStatus.vue';
 
 const props = defineProps<{
-  view: string
-  labels: ShowcaseLabels
-  rangeSelected: boolean
-  gridEdited: boolean
-  pivotCellFocused: boolean
-}>()
-const { money, percent, dateAt } = useShowcaseFormatting()
+  view: string;
+  labels: ShowcaseLabels;
+  rangeSelected: boolean;
+  gridEdited: boolean;
+  pivotCellFocused: boolean;
+}>();
+const { money, percent, dateAt } = useShowcaseFormatting();
 const rangeCaption = computed(() => {
-  const label = props.rangeSelected ? props.labels.selectedBudget : props.labels.projectCount
-  return label.replace('{count}', String(projects.length))
-})
+  const label = props.rangeSelected
+    ? props.labels.selectedBudget
+    : props.labels.projectCount;
+  return label.replace('{count}', String(projects.length));
+});
 const projectIcons: Record<string, string> = {
   COM: 'code',
   MOB: 'app',
@@ -200,7 +227,7 @@ const projectIcons: Record<string, string> = {
   RPT: 'chartColumn',
   PAR: 'links',
   AUD: 'listCheck',
-}
+};
 </script>
 
 <style scoped src="./analysis.css"></style>

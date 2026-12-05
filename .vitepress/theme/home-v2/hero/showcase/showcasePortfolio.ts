@@ -1,7 +1,10 @@
-import { rows, type FilmProject } from '../../../../../scripts/product-film/data.mjs'
+import {
+  rows,
+  type FilmProject,
+} from '../../../../../scripts/product-film/data.mjs';
 
-type Workstream = 'Platform' | 'Experience' | 'Operations' | 'Security'
-type ShowcaseProject = FilmProject & { stream: Workstream; spent: number }
+type Workstream = 'Platform' | 'Experience' | 'Operations' | 'Security';
+type ShowcaseProject = FilmProject & { stream: Workstream; spent: number };
 
 const originalStreams: Workstream[] = [
   'Platform',
@@ -10,9 +13,16 @@ const originalStreams: Workstream[] = [
   'Experience',
   'Experience',
   'Operations',
-]
-const originalSpend = [118, 68, 226, 52, 61, 92]
-const originalColors = ['#7a61f5', '#ff852e', '#0099ee', '#ef2ad6', '#00adae', '#f2b600']
+];
+const originalSpend = [118, 68, 226, 52, 61, 92];
+const originalColors = [
+  '#7a61f5',
+  '#ff852e',
+  '#0099ee',
+  '#ef2ad6',
+  '#00adae',
+  '#f2b600',
+];
 
 const additions: ShowcaseProject[] = [
   {
@@ -117,7 +127,7 @@ const additions: ShowcaseProject[] = [
     hour: 13,
     hours: 2,
   },
-]
+];
 
 export const portfolio: ShowcaseProject[] = [
   ...rows.map((row, i) => ({
@@ -127,7 +137,7 @@ export const portfolio: ShowcaseProject[] = [
     color: originalColors[i],
   })),
   ...additions,
-]
+];
 
 export function aggregate(members: ShowcaseProject[]) {
   return {
@@ -135,12 +145,18 @@ export function aggregate(members: ShowcaseProject[]) {
     budget: members.reduce((sum, project) => sum + project.budget, 0),
     spent: members.reduce((sum, project) => sum + project.spent, 0),
     progress: Math.round(
-      members.reduce((sum, project) => sum + project.progress, 0) / members.length,
+      members.reduce((sum, project) => sum + project.progress, 0) /
+        members.length,
     ),
-  }
+  };
 }
 
-export const workstreams: Workstream[] = ['Platform', 'Experience', 'Operations', 'Security']
+export const workstreams: Workstream[] = [
+  'Platform',
+  'Experience',
+  'Operations',
+  'Security',
+];
 
 export const groups = [
   ['Planned', '#79869b', 'planned'],
@@ -151,16 +167,17 @@ export const groups = [
   status,
   color,
   marker,
-  ...aggregate(portfolio.filter(project => project.status === status)),
-  workstreams: workstreams.flatMap(stream => {
+  ...aggregate(portfolio.filter((project) => project.status === status)),
+  workstreams: workstreams.flatMap((stream) => {
     const members = portfolio.filter(
-      project => project.status === status && project.stream === stream,
-    )
-    return members.length ? [{ stream, ...aggregate(members) }] : []
+      (project) => project.status === status && project.stream === stream,
+    );
+    return members.length ? [{ stream, ...aggregate(members) }] : [];
   }),
-}))
+}));
 
-export const portfolioTotals = aggregate(portfolio)
-export const portfolioSpendPercent = (portfolioTotals.spent / portfolioTotals.budget) * 100
+export const portfolioTotals = aggregate(portfolio);
+export const portfolioSpendPercent =
+  (portfolioTotals.spent / portfolioTotals.budget) * 100;
 
-export const portalStartAdjustment = -0.5
+export const portalStartAdjustment = -0.5;

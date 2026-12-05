@@ -3,20 +3,20 @@
   <button @click="onBtn">Finish edit</button>
 </template>
 <script lang="ts" setup>
-import { type EditorType, dispatchByEvent } from '@revolist/vue3-datagrid'
+import { type EditorType, dispatchByEvent } from '@revolist/vue3-datagrid';
 
 type MyType = EditorType & {
-  close: () => void
-}
-const props = defineProps<MyType>()
+  close: () => void;
+};
+const props = defineProps<MyType>();
 
 const onBtn = (e: MouseEvent) => {
   // create and dispatch event
-  dispatchByEvent(e, 'cell', { row: props.model })
+  dispatchByEvent(e, 'cell', { row: props.model });
 
-  e.stopPropagation()
+  e.stopPropagation();
   if (typeof props.close === 'function') {
-    ;(props.close as () => void)()
+    (props.close as () => void)();
   }
-}
+};
 </script>

@@ -503,7 +503,8 @@
       .portable-surface-label {
         margin: 0;
       }
-      .portable-fallback[data-portable-surface='report'] > .portable-block-stack,
+      .portable-fallback[data-portable-surface='report']
+        > .portable-block-stack,
       .portable-fallback[data-portable-surface='report'] > .portable-filter-bar,
       .portable-fallback[data-portable-surface='report'] > .portable-notice {
         width: 100%;
@@ -940,7 +941,8 @@
       .portable-source-query-data {
         display: none !important;
       }
-      html:not([data-portable-source-tooltips-ready]) .portable-source-tooltip-content {
+      html:not([data-portable-source-tooltips-ready])
+        .portable-source-tooltip-content {
         position: absolute;
         top: auto;
         right: auto;
@@ -1006,7 +1008,8 @@
           opacity: 0;
           visibility: hidden;
         }
-        .portable-source-tooltip:focus-visible > .portable-source-tooltip-content,
+        .portable-source-tooltip:focus-visible
+          > .portable-source-tooltip-content,
         [data-portable-source-host]:focus-visible
           > .portable-inline-source
           > .portable-source-tooltip-content {
@@ -1034,7 +1037,10 @@
         max-height: min(
           40dvh,
           280px,
-          calc(100dvh - var(--portable-safe-area-top) - var(--portable-safe-area-bottom) - 32px)
+          calc(
+            100dvh - var(--portable-safe-area-top) -
+              var(--portable-safe-area-bottom) - 32px
+          )
         );
         padding: 14px 16px;
         overflow-y: auto;
@@ -1055,15 +1061,18 @@
         max-height: var(--portable-source-tooltip-mobile-max-height);
       }
       @media screen and (max-width: 600px) {
-        html:not([data-portable-source-tooltips-ready]) .portable-table-scroll:focus-within {
+        html:not([data-portable-source-tooltips-ready])
+          .portable-table-scroll:focus-within {
           overflow: visible;
         }
-        html:not([data-portable-source-tooltips-ready]) td.portable-table-source-cell:focus-within {
+        html:not([data-portable-source-tooltips-ready])
+          td.portable-table-source-cell:focus-within {
           overflow: visible !important;
         }
         .portable-source-tooltip:hover > .portable-source-tooltip-content,
         .portable-source-tooltip:focus > .portable-source-tooltip-content,
-        .portable-source-tooltip:focus-within > .portable-source-tooltip-content,
+        .portable-source-tooltip:focus-within
+          > .portable-source-tooltip-content,
         [data-portable-source-host]:hover
           > .portable-inline-source
           > .portable-source-tooltip-content,
@@ -1102,7 +1111,10 @@
           max-height: min(
             40dvh,
             280px,
-            calc(100dvh - var(--portable-safe-area-top) - var(--portable-safe-area-bottom) - 32px)
+            calc(
+              100dvh - var(--portable-safe-area-top) -
+                var(--portable-safe-area-bottom) - 32px
+            )
           );
           padding: 14px 16px;
           overflow-y: auto;
@@ -1286,12 +1298,14 @@
           <p class="portable-surface-label">Data Analytics report</p>
           <h1>AG Grid Search Conversion Audit</h1>
           <p class="portable-description">
-            A focused diagnosis of Google Search click-through performance for RevoGrid&#39;s AG
-            Grid alternative page.
+            A focused diagnosis of Google Search click-through performance for
+            RevoGrid&#39;s AG Grid alternative page.
           </p>
         </div>
         <div class="portable-page-meta">
-          <time datetime="2026-08-12T17:45:00+01:00">Aug 12, 2026, 4:45 PM UTC</time>
+          <time datetime="2026-08-12T17:45:00+01:00"
+            >Aug 12, 2026, 4:45 PM UTC</time
+          >
         </div>
       </header>
       <div class="portable-block-stack">
@@ -1305,29 +1319,35 @@
             <h2>Executive Summary</h2>
             <ul>
               <li>
-                <strong>Yes, there is a meaningful CTR opportunity.</strong> The page generated 44
-                clicks from 4,473 impressions, a 0.98% click-through rate. At the same impression
-                volume, 1.5% CTR would produce about 67 clicks (+23), while 2.0% would produce about
-                89 (+45). These are scenarios, not forecasts.
+                <strong>Yes, there is a meaningful CTR opportunity.</strong> The
+                page generated 44 clicks from 4,473 impressions, a 0.98%
+                click-through rate. At the same impression volume, 1.5% CTR
+                would produce about 67 clicks (+23), while 2.0% would produce
+                about 89 (+45). These are scenarios, not forecasts.
               </li>
               <li>
-                <strong>The clearest signal is intent, not volume.</strong> “ag grid open source
-                alternatives” reached 11.5% CTR, while the generic plural query reached 2.9% and
-                eight of the ten visible queries produced no clicks. This pattern suggests that a
-                concrete differentiator—MIT-licensed core—earns attention, while the generic
-                comparison promise is not distinctive enough.
+                <strong>The clearest signal is intent, not volume.</strong> “ag
+                grid open source alternatives” reached 11.5% CTR, while the
+                generic plural query reached 2.9% and eight of the ten visible
+                queries produced no clicks. This pattern suggests that a
+                concrete differentiator—MIT-licensed core—earns attention, while
+                the generic comparison promise is not distinctive enough.
               </li>
               <li>
-                <strong>The search result and landing page undersell the useful difference.</strong>
-                The indexed title is awkward, the description reads as a feature list, and the first
-                screen leads research-stage visitors to “Request Pro Trial” or “Buy Pro” before
-                offering a demo or a fast answer.
+                <strong
+                  >The search result and landing page undersell the useful
+                  difference.</strong
+                >
+                The indexed title is awkward, the description reads as a feature
+                list, and the first screen leads research-stage visitors to
+                “Request Pro Trial” or “Buy Pro” before offering a demo or a
+                fast answer.
               </li>
               <li>
-                <strong>Average position is the key missing control.</strong> Position, device,
-                country, and date range were not visible in the screenshots. The first measurement
-                step is to export those fields so ranking effects are separated from snippet
-                effects.
+                <strong>Average position is the key missing control.</strong>
+                Position, device, country, and date range were not visible in
+                the screenshots. The first measurement step is to export those
+                fields so ranking effects are separated from snippet effects.
               </li>
             </ul>
           </section>
@@ -1341,15 +1361,18 @@
           <section class="portable-markdown">
             <h2>Clear, open-source intent earns the clicks</h2>
             <p>
-              The visible query sample covers 454 impressions and 7 clicks. It is only 10.1% of the
-              page&#39;s impressions, so it should not be treated as the whole distribution. Within
-              that sample, however, the contrast is sharp: the open-source query converts much
-              better than the page average, while broad or brand-adjacent queries do not.
+              The visible query sample covers 454 impressions and 7 clicks. It
+              is only 10.1% of the page&#39;s impressions, so it should not be
+              treated as the whole distribution. Within that sample, however,
+              the contrast is sharp: the open-source query converts much better
+              than the page average, while broad or brand-adjacent queries do
+              not.
             </p>
             <p>
-              <strong>So what:</strong> make the MIT core and the exact comparison outcome visible
-              in the title, description, H1, and first paragraph. Do not lead with a generic list of
-              advanced features.
+              <strong>So what:</strong> make the MIT core and the exact
+              comparison outcome visible in the title, description, H1, and
+              first paragraph. Do not lead with a generic list of advanced
+              features.
             </p>
           </section>
         </div>
@@ -1373,21 +1396,26 @@
             <figcaption class="portable-visual-header">
               <strong>Click-through rate for the ten visible queries</strong>
             </figcaption>
-            <div class="portable-inline-source" data-source-id="gsc-screenshots">
+            <div
+              class="portable-inline-source"
+              data-source-id="gsc-screenshots"
+            >
               <div
                 class="portable-inline-source-content portable-source-tooltip-content"
                 id="portable-source-tooltip-1"
                 role="tooltip"
               >
                 <span class="portable-source-tooltip-heading" aria-hidden="true"
-                  >Source for Click-through rate for the ten visible queries</span
+                  >Source for Click-through rate for the ten visible
+                  queries</span
                 ><strong
-                  >Source: Google Search Console screenshots supplied by the user on August 12,
-                  2026</strong
+                  >Source: Google Search Console screenshots supplied by the
+                  user on August 12, 2026</strong
                 ><span class="portable-source-meta">Table: transcribed</span>
                 <p class="portable-source-description-data">
-                  Reconstructs the ten visible query rows transcribed from the supplied Search
-                  Console screenshot and calculates CTR and page-share fields.
+                  Reconstructs the ten visible query rows transcribed from the
+                  supplied Search Console screenshot and calculates CTR and
+                  page-share fields.
                 </p>
                 <pre
                   class="portable-source-query-data"
@@ -5338,8 +5366,12 @@
                       <th scope="col" class="portable-table-number">CTR</th>
                       <th scope="col">Full query</th>
                       <th scope="col" class="portable-table-number">Clicks</th>
-                      <th scope="col" class="portable-table-number">Impressions</th>
-                      <th scope="col" class="portable-table-number">Page impression share</th>
+                      <th scope="col" class="portable-table-number">
+                        Impressions
+                      </th>
+                      <th scope="col" class="portable-table-number">
+                        Page impression share
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
@@ -5387,9 +5419,10 @@
                       <td>Research data-grid libraries…</td>
                       <td class="portable-table-number">0%</td>
                       <td>
-                        research data grid libraries with an excel-like user experience. compare the
-                        available options in terms of licensing, pricing, support, documentation,
-                        and customization capabilities
+                        research data grid libraries with an excel-like user
+                        experience. compare the available options in terms of
+                        licensing, pricing, support, documentation, and
+                        customization capabilities
                       </td>
                       <td class="portable-table-number">0</td>
                       <td class="portable-table-number">36</td>
@@ -5423,8 +5456,9 @@
                       <td>Need inline-editing options…</td>
                       <td class="portable-table-number">0%</td>
                       <td>
-                        i need to do a research because i need to find a data grid component that
-                        supports inline editing. can you give me the best options
+                        i need to do a research because i need to find a data
+                        grid component that supports inline editing. can you
+                        give me the best options
                       </td>
                       <td class="portable-table-number">0</td>
                       <td class="portable-table-number">25</td>
@@ -5443,20 +5477,25 @@
           data-layout="full"
         >
           <section class="portable-markdown">
-            <h2>The plural query expects a list; the page offers one vendor comparison</h2>
+            <h2>
+              The plural query expects a list; the page offers one vendor
+              comparison
+            </h2>
             <p>
-              Searchers using “AG Grid alternatives” are usually choosing among several products.
-              The current page is a long RevoGrid-versus-AG-Grid comparison. Current competing
-              results explicitly promise lists, pricing, free options, or use cases, which makes
-              their value easier to understand before the click.
+              Searchers using “AG Grid alternatives” are usually choosing among
+              several products. The current page is a long
+              RevoGrid-versus-AG-Grid comparison. Current competing results
+              explicitly promise lists, pricing, free options, or use cases,
+              which makes their value easier to understand before the click.
             </p>
             <p>
               Keep this URL focused on the singular and brand-comparison intent:
-              <strong>AG Grid alternative</strong>, <strong>RevoGrid vs AG Grid</strong>, licensing,
-              migration, and framework fit. If plural/open-source impressions remain substantial
-              after the snippet test, create a separate multi-vendor page for
-              <strong>AG Grid alternatives</strong> and link the two pages with clearly distinct
-              intent.
+              <strong>AG Grid alternative</strong>,
+              <strong>RevoGrid vs AG Grid</strong>, licensing, migration, and
+              framework fit. If plural/open-source impressions remain
+              substantial after the snippet test, create a separate multi-vendor
+              page for <strong>AG Grid alternatives</strong> and link the two
+              pages with clearly distinct intent.
             </p>
           </section>
         </div>
@@ -5473,17 +5512,21 @@
             <p><strong>Recommended meta description</strong></p>
             <p>
               <code
-                >Compare AG Grid and RevoGrid on licensing, pricing, performance, editing, framework
-                support, and advanced features. Try RevoGrid’s MIT-licensed core.</code
+                >Compare AG Grid and RevoGrid on licensing, pricing,
+                performance, editing, framework support, and advanced features.
+                Try RevoGrid’s MIT-licensed core.</code
               >
             </p>
             <p><strong>Recommended H1</strong></p>
-            <p><code>RevoGrid vs AG Grid: A Practical AG Grid Alternative</code></p>
             <p>
-              This is concise, names both products, matches the comparison intent, and puts the
-              open-source differentiator in the result pitch. Google may still generate a
-              query-specific snippet from on-page text, so the first paragraph must reinforce the
-              same promise.
+              <code>RevoGrid vs AG Grid: A Practical AG Grid Alternative</code>
+            </p>
+            <p>
+              This is concise, names both products, matches the comparison
+              intent, and puts the open-source differentiator in the result
+              pitch. Google may still generate a query-specific snippet from
+              on-page text, so the first paragraph must reinforce the same
+              promise.
             </p>
           </section>
         </div>
@@ -5494,35 +5537,44 @@
           data-layout="full"
         >
           <section class="portable-markdown">
-            <h2>Let research-stage visitors prove value before asking them to buy</h2>
+            <h2>
+              Let research-stage visitors prove value before asking them to buy
+            </h2>
             <p>
-              The first screen currently explains both products in abstract language and then offers
-              only <code>Request Pro Trial</code> and <code>Buy Pro</code>. Replace that sequence
-              with a faster decision path:
+              The first screen currently explains both products in abstract
+              language and then offers only <code>Request Pro Trial</code> and
+              <code>Buy Pro</code>. Replace that sequence with a faster decision
+              path:
             </p>
             <ol>
               <li>
                 Lead with three concrete proof points: <code>MIT core</code>,
-                <code>React/Vue/Angular/Svelte</code>, and <code>no deployment counting</code>.
+                <code>React/Vue/Angular/Svelte</code>, and
+                <code>no deployment counting</code>.
               </li>
-              <li>Put the short comparison table immediately after a two-sentence answer.</li>
+              <li>
+                Put the short comparison table immediately after a two-sentence
+                answer.
+              </li>
               <li>
                 Use <code>Try the live demo</code> as the primary CTA and
                 <code>View migration guide</code> as the secondary CTA.
               </li>
               <li>
-                Move <code>Request Pro Trial</code> and <code>Buy Pro</code> below the comparison
-                proof, for visitors who have qualified themselves.
+                Move <code>Request Pro Trial</code> and
+                <code>Buy Pro</code> below the comparison proof, for visitors
+                who have qualified themselves.
               </li>
               <li>
                 Add direct jump links for <code>Open-source</code>,
-                <code>Pricing &amp; licensing</code>, <code>Feature comparison</code>, and
-                <code>Migration</code>.
+                <code>Pricing &amp; licensing</code>,
+                <code>Feature comparison</code>, and <code>Migration</code>.
               </li>
             </ol>
             <p>
-              This will not directly force a Google click, but it aligns the page text Google may
-              use for snippets and improves the post-click path.
+              This will not directly force a Google click, but it aligns the
+              page text Google may use for snippets and improves the post-click
+              path.
             </p>
           </section>
         </div>
@@ -5536,27 +5588,29 @@
             <h2>Recommended 30-day test</h2>
             <ol>
               <li>
-                In Search Console, export query, clicks, impressions, CTR, average position, device,
-                country, and date for this page. Keep the same date length for the before/after
-                comparison.
+                In Search Console, export query, clicks, impressions, CTR,
+                average position, device, country, and date for this page. Keep
+                the same date length for the before/after comparison.
               </li>
               <li>
-                Ship the title, description, H1, first-paragraph, and CTA changes together as one
-                coherent message test. Correct the Article structured-data URL so it matches
+                Ship the title, description, H1, first-paragraph, and CTA
+                changes together as one coherent message test. Correct the
+                Article structured-data URL so it matches
                 <code>/compare/ag-grid-alternative</code>.
               </li>
               <li>
-                Request re-indexing, annotate the release date, and wait for enough impressions
-                before judging.
+                Request re-indexing, annotate the release date, and wait for
+                enough impressions before judging.
               </li>
               <li>
-                Compare CTR only within similar average-position and device buckets. Track generic
-                singular, generic plural, open-source, migration, and AG Grid brand/community
-                queries separately.
+                Compare CTR only within similar average-position and device
+                buckets. Track generic singular, generic plural, open-source,
+                migration, and AG Grid brand/community queries separately.
               </li>
               <li>
-                If plural intent remains strong but underperforms, publish a genuinely multi-vendor
-                alternatives page instead of stretching this comparison page to cover both intents.
+                If plural intent remains strong but underperforms, publish a
+                genuinely multi-vendor alternatives page instead of stretching
+                this comparison page to cover both intents.
               </li>
             </ol>
           </section>
@@ -5570,12 +5624,21 @@
           <section class="portable-markdown">
             <h2>Further Questions</h2>
             <ul>
-              <li>What is the average position for the page and for each high-impression query?</li>
-              <li>Is the low CTR concentrated on mobile, a country, or a particular date range?</li>
-              <li>Which title and snippet is Google actually showing for the key queries?</li>
               <li>
-                Do visitors who arrive from open-source queries start a demo, view pricing, or
-                request a trial?
+                What is the average position for the page and for each
+                high-impression query?
+              </li>
+              <li>
+                Is the low CTR concentrated on mobile, a country, or a
+                particular date range?
+              </li>
+              <li>
+                Which title and snippet is Google actually showing for the key
+                queries?
+              </li>
+              <li>
+                Do visitors who arrive from open-source queries start a demo,
+                view pricing, or request a trial?
               </li>
             </ul>
           </section>
@@ -5589,27 +5652,34 @@
           <section class="portable-markdown">
             <h2>Caveats and Assumptions</h2>
             <p>
-              The screenshots do not show the reporting period, average position, device, country,
-              or conversion events after the click. The ten visible queries account for only 10.1%
-              of page impressions. Zero clicks on 25–52 impressions is directional, not conclusive.
-              The diagnosis therefore identifies the most plausible and actionable drivers, but it
-              does not claim that snippet changes alone caused or will fix the full gap.
+              The screenshots do not show the reporting period, average
+              position, device, country, or conversion events after the click.
+              The ten visible queries account for only 10.1% of page
+              impressions. Zero clicks on 25–52 impressions is directional, not
+              conclusive. The diagnosis therefore identifies the most plausible
+              and actionable drivers, but it does not claim that snippet changes
+              alone caused or will fix the full gap.
             </p>
           </section>
         </div>
       </div>
-      <section class="portable-sources" aria-labelledby="portable-sources-heading">
+      <section
+        class="portable-sources"
+        aria-labelledby="portable-sources-heading"
+      >
         <h2 id="portable-sources-heading">Sources</h2>
         <ol>
           <li>
             <strong
-              >Google Search Console screenshots supplied by the user on August 12, 2026</strong
+              >Google Search Console screenshots supplied by the user on August
+              12, 2026</strong
             ><span class="portable-source-meta"
               >source-data.json · SQLite · 2026-08-12T17:45:00+01:00</span
             >
             <p>
-              Reconstructs the ten visible query rows transcribed from the supplied Search Console
-              screenshot and calculates CTR and page-share fields.
+              Reconstructs the ten visible query rows transcribed from the
+              supplied Search Console screenshot and calculates CTR and
+              page-share fields.
             </p>
             <details class="portable-source-query" open>
               <summary>SQL query</summary>
@@ -5617,408 +5687,520 @@
             </details>
           </li>
           <li><strong>RevoGrid — AG Grid Alternative page</strong></li>
-          <li><strong>Google Search Central — Influencing title links</strong></li>
-          <li><strong>Google Search Central — Control snippets in search results</strong></li>
+          <li>
+            <strong>Google Search Central — Influencing title links</strong>
+          </li>
+          <li>
+            <strong
+              >Google Search Central — Control snippets in search
+              results</strong
+            >
+          </li>
         </ol>
       </section>
     </main>
     <script data-data-analytics-portable-source-tooltips="true">
-      ;(() => {
-        const RUNTIME_FLAG = '__dataAnalyticsPortableSourceTooltipsInitialized'
-        const READY_ATTRIBUTE = 'data-portable-source-tooltips-ready'
-        const OPEN_ATTRIBUTE = 'data-portable-source-tooltip-open'
-        const MOBILE_POSITIONED_ATTRIBUTE = 'data-portable-source-tooltip-mobile-positioned'
-        const MOBILE_PORTALED_ATTRIBUTE = 'data-portable-source-tooltip-mobile-portaled'
-        const HOST_SELECTOR = '[data-portable-source-host]'
-        const DISCOVERABLE_SELECTOR = '.portable-source-tooltip'
-        const CONTENT_SELECTOR = '.portable-source-tooltip-content'
+      (() => {
+        const RUNTIME_FLAG = '__dataAnalyticsPortableSourceTooltipsInitialized';
+        const READY_ATTRIBUTE = 'data-portable-source-tooltips-ready';
+        const OPEN_ATTRIBUTE = 'data-portable-source-tooltip-open';
+        const MOBILE_POSITIONED_ATTRIBUTE =
+          'data-portable-source-tooltip-mobile-positioned';
+        const MOBILE_PORTALED_ATTRIBUTE =
+          'data-portable-source-tooltip-mobile-portaled';
+        const HOST_SELECTOR = '[data-portable-source-host]';
+        const DISCOVERABLE_SELECTOR = '.portable-source-tooltip';
+        const CONTENT_SELECTOR = '.portable-source-tooltip-content';
         const INTERACTIVE_SELECTOR =
-          "a,button,input,select,textarea,summary,details,[role='button'],[contenteditable='true']"
-        const GAP = 8
-        const MOBILE_VIEWPORT_PADDING = 16
-        const MOBILE_MAX_WIDTH = 600
-        const SCROLL_DISMISS_THRESHOLD = 24
-        const VIEWPORT_PADDING = 8
-        const fallback = document.querySelector('[data-portable-fallback]')
+          "a,button,input,select,textarea,summary,details,[role='button'],[contenteditable='true']";
+        const GAP = 8;
+        const MOBILE_VIEWPORT_PADDING = 16;
+        const MOBILE_MAX_WIDTH = 600;
+        const SCROLL_DISMISS_THRESHOLD = 24;
+        const VIEWPORT_PADDING = 8;
+        const fallback = document.querySelector('[data-portable-fallback]');
 
-        if (window[RUNTIME_FLAG]) return
+        if (window[RUNTIME_FLAG]) return;
 
-        let activeHost = null
-        let activeTooltipOrigin = null
-        let mobileTrayScrollY = 0
-        let placementFrame = 0
+        let activeHost = null;
+        let activeTooltipOrigin = null;
+        let mobileTrayScrollY = 0;
+        let placementFrame = 0;
 
         function viewportBounds() {
-          const viewport = window.visualViewport
+          const viewport = window.visualViewport;
           return {
-            bottom: (viewport?.offsetTop ?? 0) + (viewport?.height ?? window.innerHeight),
+            bottom:
+              (viewport?.offsetTop ?? 0) +
+              (viewport?.height ?? window.innerHeight),
             left: viewport?.offsetLeft ?? 0,
-            right: (viewport?.offsetLeft ?? 0) + (viewport?.width ?? window.innerWidth),
+            right:
+              (viewport?.offsetLeft ?? 0) +
+              (viewport?.width ?? window.innerWidth),
             top: viewport?.offsetTop ?? 0,
-          }
+          };
         }
 
         function usesMobileTray() {
-          return (window.visualViewport?.width ?? window.innerWidth) <= MOBILE_MAX_WIDTH
+          return (
+            (window.visualViewport?.width ?? window.innerWidth) <=
+            MOBILE_MAX_WIDTH
+          );
         }
 
         function clampAxis(value, size, start, end) {
-          const minimum = start + VIEWPORT_PADDING
-          const maximum = Math.max(minimum, end - size - VIEWPORT_PADDING)
-          return Math.min(Math.max(value, minimum), maximum)
+          const minimum = start + VIEWPORT_PADDING;
+          const maximum = Math.max(minimum, end - size - VIEWPORT_PADDING);
+          return Math.min(Math.max(value, minimum), maximum);
         }
 
         function rootPixelValue(property) {
           const value = Number.parseFloat(
-            getComputedStyle(document.documentElement).getPropertyValue(property),
-          )
-          return Number.isFinite(value) ? Math.max(0, value) : 0
+            getComputedStyle(document.documentElement).getPropertyValue(
+              property,
+            ),
+          );
+          return Number.isFinite(value) ? Math.max(0, value) : 0;
         }
 
         function tooltipForHost(host) {
-          if (!(host instanceof HTMLElement)) return null
-          for (const tooltipId of String(host.getAttribute('aria-describedby') ?? '')
+          if (!(host instanceof HTMLElement)) return null;
+          for (const tooltipId of String(
+            host.getAttribute('aria-describedby') ?? '',
+          )
             .split(/\s+/u)
             .filter(Boolean)) {
-            const describedTooltip = document.getElementById(tooltipId)
+            const describedTooltip = document.getElementById(tooltipId);
             if (
               describedTooltip instanceof HTMLElement &&
               describedTooltip.matches(CONTENT_SELECTOR)
             ) {
-              return describedTooltip
+              return describedTooltip;
             }
           }
-          const direct = Array.from(host.children).find(child => child.matches(CONTENT_SELECTOR))
-          if (direct instanceof HTMLElement) return direct
-          const wrapper = Array.from(host.children).find(child =>
+          const direct = Array.from(host.children).find((child) =>
+            child.matches(CONTENT_SELECTOR),
+          );
+          if (direct instanceof HTMLElement) return direct;
+          const wrapper = Array.from(host.children).find((child) =>
             child.classList.contains('portable-inline-source'),
-          )
-          const wrapped = wrapper?.querySelector(':scope > ' + CONTENT_SELECTOR)
-          return wrapped instanceof HTMLElement ? wrapped : null
+          );
+          const wrapped = wrapper?.querySelector(
+            ':scope > ' + CONTENT_SELECTOR,
+          );
+          return wrapped instanceof HTMLElement ? wrapped : null;
         }
 
         function restoreMobileTooltip() {
-          const origin = activeTooltipOrigin
-          activeTooltipOrigin = null
-          if (!origin) return
-          const { nextSibling, parent, tooltip } = origin
-          tooltip.removeAttribute(MOBILE_PORTALED_ATTRIBUTE)
-          tooltip.removeAttribute(MOBILE_POSITIONED_ATTRIBUTE)
-          if (nextSibling?.parentNode === parent) parent.insertBefore(tooltip, nextSibling)
-          else parent.appendChild(tooltip)
+          const origin = activeTooltipOrigin;
+          activeTooltipOrigin = null;
+          if (!origin) return;
+          const { nextSibling, parent, tooltip } = origin;
+          tooltip.removeAttribute(MOBILE_PORTALED_ATTRIBUTE);
+          tooltip.removeAttribute(MOBILE_POSITIONED_ATTRIBUTE);
+          if (nextSibling?.parentNode === parent)
+            parent.insertBefore(tooltip, nextSibling);
+          else parent.appendChild(tooltip);
         }
 
         function portalMobileTooltip(host) {
-          if (!(fallback instanceof HTMLElement)) return null
-          const tooltip = tooltipForHost(host)
-          if (!(tooltip instanceof HTMLElement)) return null
-          if (activeTooltipOrigin?.tooltip === tooltip) return tooltip
-          restoreMobileTooltip()
-          const parent = tooltip.parentNode
-          if (!parent) return null
-          activeTooltipOrigin = { nextSibling: tooltip.nextSibling, parent, tooltip }
-          tooltip.setAttribute(MOBILE_PORTALED_ATTRIBUTE, 'true')
-          fallback.appendChild(tooltip)
-          return tooltip
+          if (!(fallback instanceof HTMLElement)) return null;
+          const tooltip = tooltipForHost(host);
+          if (!(tooltip instanceof HTMLElement)) return null;
+          if (activeTooltipOrigin?.tooltip === tooltip) return tooltip;
+          restoreMobileTooltip();
+          const parent = tooltip.parentNode;
+          if (!parent) return null;
+          activeTooltipOrigin = {
+            nextSibling: tooltip.nextSibling,
+            parent,
+            tooltip,
+          };
+          tooltip.setAttribute(MOBILE_PORTALED_ATTRIBUTE, 'true');
+          fallback.appendChild(tooltip);
+          return tooltip;
         }
 
         function clearMobilePlacement(host) {
-          if (!(host instanceof HTMLElement)) return
-          host.removeAttribute(MOBILE_POSITIONED_ATTRIBUTE)
-          const tooltip = tooltipForHost(host)
-          if (!(tooltip instanceof HTMLElement)) return
-          tooltip.removeAttribute(MOBILE_POSITIONED_ATTRIBUTE)
+          if (!(host instanceof HTMLElement)) return;
+          host.removeAttribute(MOBILE_POSITIONED_ATTRIBUTE);
+          const tooltip = tooltipForHost(host);
+          if (!(tooltip instanceof HTMLElement)) return;
+          tooltip.removeAttribute(MOBILE_POSITIONED_ATTRIBUTE);
           for (const property of [
             '--portable-source-tooltip-mobile-left',
             '--portable-source-tooltip-mobile-max-height',
             '--portable-source-tooltip-mobile-top',
             '--portable-source-tooltip-mobile-width',
           ]) {
-            tooltip.style.removeProperty(property)
+            tooltip.style.removeProperty(property);
           }
         }
 
         function placeMobileTray(host) {
-          const tooltip = tooltipForHost(host)
-          if (!(tooltip instanceof HTMLElement)) return
-          const viewport = viewportBounds()
-          const leftPadding = MOBILE_VIEWPORT_PADDING + rootPixelValue('--portable-safe-area-left')
+          const tooltip = tooltipForHost(host);
+          if (!(tooltip instanceof HTMLElement)) return;
+          const viewport = viewportBounds();
+          const leftPadding =
+            MOBILE_VIEWPORT_PADDING +
+            rootPixelValue('--portable-safe-area-left');
           const rightPadding =
-            MOBILE_VIEWPORT_PADDING + rootPixelValue('--portable-safe-area-right')
-          const topPadding = MOBILE_VIEWPORT_PADDING + rootPixelValue('--portable-safe-area-top')
+            MOBILE_VIEWPORT_PADDING +
+            rootPixelValue('--portable-safe-area-right');
+          const topPadding =
+            MOBILE_VIEWPORT_PADDING +
+            rootPixelValue('--portable-safe-area-top');
           const bottomPadding =
-            MOBILE_VIEWPORT_PADDING + rootPixelValue('--portable-safe-area-bottom')
-          const left = viewport.left + leftPadding
-          const right = Math.max(left + 1, viewport.right - rightPadding)
-          const topBoundary = viewport.top + topPadding
-          const bottom = Math.max(topBoundary + 1, viewport.bottom - bottomPadding)
-          const width = Math.max(1, right - left)
-          const availableHeight = Math.max(1, bottom - topBoundary)
-          const maxHeight = Math.max(1, Math.min(280, availableHeight * 0.4))
+            MOBILE_VIEWPORT_PADDING +
+            rootPixelValue('--portable-safe-area-bottom');
+          const left = viewport.left + leftPadding;
+          const right = Math.max(left + 1, viewport.right - rightPadding);
+          const topBoundary = viewport.top + topPadding;
+          const bottom = Math.max(
+            topBoundary + 1,
+            viewport.bottom - bottomPadding,
+          );
+          const width = Math.max(1, right - left);
+          const availableHeight = Math.max(1, bottom - topBoundary);
+          const maxHeight = Math.max(1, Math.min(280, availableHeight * 0.4));
 
           tooltip.style.setProperty(
             '--portable-source-tooltip-mobile-left',
             String(Math.round(left)) + 'px',
-          )
+          );
           tooltip.style.setProperty(
             '--portable-source-tooltip-mobile-max-height',
             String(Math.round(maxHeight)) + 'px',
-          )
+          );
           tooltip.style.setProperty(
             '--portable-source-tooltip-mobile-top',
             String(Math.round(topBoundary)) + 'px',
-          )
+          );
           tooltip.style.setProperty(
             '--portable-source-tooltip-mobile-width',
             String(Math.round(width)) + 'px',
-          )
-          host.setAttribute(MOBILE_POSITIONED_ATTRIBUTE, 'true')
-          tooltip.setAttribute(MOBILE_POSITIONED_ATTRIBUTE, 'true')
+          );
+          host.setAttribute(MOBILE_POSITIONED_ATTRIBUTE, 'true');
+          tooltip.setAttribute(MOBILE_POSITIONED_ATTRIBUTE, 'true');
 
-          const tooltipHeight = Math.min(tooltip.getBoundingClientRect().height, maxHeight)
-          const top = Math.max(topBoundary, bottom - tooltipHeight)
+          const tooltipHeight = Math.min(
+            tooltip.getBoundingClientRect().height,
+            maxHeight,
+          );
+          const top = Math.max(topBoundary, bottom - tooltipHeight);
           tooltip.style.setProperty(
             '--portable-source-tooltip-mobile-top',
             String(Math.round(top)) + 'px',
-          )
+          );
         }
 
         function placeTooltip(host) {
-          if (!(host instanceof HTMLElement)) return
+          if (!(host instanceof HTMLElement)) return;
           if (usesMobileTray()) {
-            placeMobileTray(host)
-            return
+            placeMobileTray(host);
+            return;
           }
-          clearMobilePlacement(host)
-          const tooltip = tooltipForHost(host)
-          if (!(tooltip instanceof HTMLElement)) return
+          clearMobilePlacement(host);
+          const tooltip = tooltipForHost(host);
+          if (!(tooltip instanceof HTMLElement)) return;
 
-          const hostRect = host.getBoundingClientRect()
-          const tooltipRect = tooltip.getBoundingClientRect()
-          if (!tooltipRect.width || !tooltipRect.height) return
-          const viewport = viewportBounds()
-          const centeredLeft = hostRect.left + (hostRect.width - tooltipRect.width) / 2
-          const aboveTop = hostRect.top - tooltipRect.height - GAP
-          const belowTop = hostRect.bottom + GAP
-          const preferredTop = aboveTop < viewport.top + VIEWPORT_PADDING ? belowTop : aboveTop
-          const left = clampAxis(centeredLeft, tooltipRect.width, viewport.left, viewport.right)
-          const top = clampAxis(preferredTop, tooltipRect.height, viewport.top, viewport.bottom)
+          const hostRect = host.getBoundingClientRect();
+          const tooltipRect = tooltip.getBoundingClientRect();
+          if (!tooltipRect.width || !tooltipRect.height) return;
+          const viewport = viewportBounds();
+          const centeredLeft =
+            hostRect.left + (hostRect.width - tooltipRect.width) / 2;
+          const aboveTop = hostRect.top - tooltipRect.height - GAP;
+          const belowTop = hostRect.bottom + GAP;
+          const preferredTop =
+            aboveTop < viewport.top + VIEWPORT_PADDING ? belowTop : aboveTop;
+          const left = clampAxis(
+            centeredLeft,
+            tooltipRect.width,
+            viewport.left,
+            viewport.right,
+          );
+          const top = clampAxis(
+            preferredTop,
+            tooltipRect.height,
+            viewport.top,
+            viewport.bottom,
+          );
 
           tooltip.style.setProperty(
             '--portable-source-tooltip-left',
             String(Math.round(left)) + 'px',
-          )
-          tooltip.style.setProperty('--portable-source-tooltip-top', String(Math.round(top)) + 'px')
+          );
+          tooltip.style.setProperty(
+            '--portable-source-tooltip-top',
+            String(Math.round(top)) + 'px',
+          );
         }
 
         function closeMobileTray({ restoreFocus = false } = {}) {
           if (placementFrame) {
-            window.cancelAnimationFrame(placementFrame)
-            placementFrame = 0
+            window.cancelAnimationFrame(placementFrame);
+            placementFrame = 0;
           }
-          const host = activeHost
+          const host = activeHost;
           if (!(host instanceof HTMLElement)) {
-            restoreMobileTooltip()
-            return
+            restoreMobileTooltip();
+            return;
           }
-          host.removeAttribute(OPEN_ATTRIBUTE)
-          clearMobilePlacement(host)
-          restoreMobileTooltip()
+          host.removeAttribute(OPEN_ATTRIBUTE);
+          clearMobilePlacement(host);
+          restoreMobileTooltip();
           if (usesMobileTray() && host.matches(DISCOVERABLE_SELECTOR))
-            host.setAttribute('aria-expanded', 'false')
-          activeHost = null
-          if (restoreFocus) host.focus({ preventScroll: true })
+            host.setAttribute('aria-expanded', 'false');
+          activeHost = null;
+          if (restoreFocus) host.focus({ preventScroll: true });
         }
 
         function openMobileTray(host) {
-          if (!(host instanceof HTMLElement) || !(tooltipForHost(host) instanceof HTMLElement))
-            return
-          if (activeHost && activeHost !== host) closeMobileTray()
-          activeHost = host
-          mobileTrayScrollY = window.scrollY
-          portalMobileTooltip(host)
-          host.setAttribute(OPEN_ATTRIBUTE, 'true')
-          if (host.matches(DISCOVERABLE_SELECTOR)) host.setAttribute('aria-expanded', 'true')
-          schedulePlacement(host)
+          if (
+            !(host instanceof HTMLElement) ||
+            !(tooltipForHost(host) instanceof HTMLElement)
+          )
+            return;
+          if (activeHost && activeHost !== host) closeMobileTray();
+          activeHost = host;
+          mobileTrayScrollY = window.scrollY;
+          portalMobileTooltip(host);
+          host.setAttribute(OPEN_ATTRIBUTE, 'true');
+          if (host.matches(DISCOVERABLE_SELECTOR))
+            host.setAttribute('aria-expanded', 'true');
+          schedulePlacement(host);
         }
 
         function toggleMobileTray(host) {
-          if (activeHost === host && host.getAttribute(OPEN_ATTRIBUTE) === 'true') closeMobileTray()
-          else openMobileTray(host)
+          if (
+            activeHost === host &&
+            host.getAttribute(OPEN_ATTRIBUTE) === 'true'
+          )
+            closeMobileTray();
+          else openMobileTray(host);
         }
 
         function syncSemantics() {
-          const isMobile = usesMobileTray()
-          document.querySelectorAll(DISCOVERABLE_SELECTOR).forEach(host => {
-            if (!(host instanceof HTMLElement)) return
+          const isMobile = usesMobileTray();
+          document.querySelectorAll(DISCOVERABLE_SELECTOR).forEach((host) => {
+            if (!(host instanceof HTMLElement)) return;
             if (isMobile) {
               if (!host.hasAttribute('role')) {
-                host.setAttribute('role', 'button')
-                host.setAttribute('data-portable-source-tooltip-runtime-role', 'true')
+                host.setAttribute('role', 'button');
+                host.setAttribute(
+                  'data-portable-source-tooltip-runtime-role',
+                  'true',
+                );
               }
               host.setAttribute(
                 'aria-expanded',
                 host.getAttribute(OPEN_ATTRIBUTE) === 'true' ? 'true' : 'false',
-              )
+              );
             } else {
-              if (host.getAttribute('data-portable-source-tooltip-runtime-role') === 'true') {
-                host.removeAttribute('role')
-                host.removeAttribute('data-portable-source-tooltip-runtime-role')
+              if (
+                host.getAttribute(
+                  'data-portable-source-tooltip-runtime-role',
+                ) === 'true'
+              ) {
+                host.removeAttribute('role');
+                host.removeAttribute(
+                  'data-portable-source-tooltip-runtime-role',
+                );
               }
-              host.removeAttribute('aria-expanded')
+              host.removeAttribute('aria-expanded');
             }
-          })
+          });
         }
 
         function schedulePlacement(host = activeHost) {
-          if (!(host instanceof HTMLElement)) return
-          activeHost = host
-          if (placementFrame) window.cancelAnimationFrame(placementFrame)
+          if (!(host instanceof HTMLElement)) return;
+          activeHost = host;
+          if (placementFrame) window.cancelAnimationFrame(placementFrame);
           placementFrame = window.requestAnimationFrame(() => {
-            placementFrame = 0
-            placeTooltip(host)
-          })
+            placementFrame = 0;
+            placeTooltip(host);
+          });
         }
 
         function eventHost(event) {
-          const target = event.target
-          if (!(target instanceof Element) || !(fallback instanceof HTMLElement)) return null
-          let host = target.closest(HOST_SELECTOR)
+          const target = event.target;
+          if (
+            !(target instanceof Element) ||
+            !(fallback instanceof HTMLElement)
+          )
+            return null;
+          let host = target.closest(HOST_SELECTOR);
           if (!(host instanceof HTMLElement) && usesMobileTray()) {
-            const cell = target.closest('td.portable-table-source-cell')
-            host = cell?.querySelector(':scope > ' + HOST_SELECTOR) ?? null
+            const cell = target.closest('td.portable-table-source-cell');
+            host = cell?.querySelector(':scope > ' + HOST_SELECTOR) ?? null;
           }
-          return host instanceof HTMLElement && fallback.contains(host) ? host : null
+          return host instanceof HTMLElement && fallback.contains(host)
+            ? host
+            : null;
         }
 
         function isNestedInteractive(target, host) {
-          if (!(target instanceof Element) || !(host instanceof HTMLElement)) return false
-          const interactive = target.closest(INTERACTIVE_SELECTOR)
+          if (!(target instanceof Element) || !(host instanceof HTMLElement))
+            return false;
+          const interactive = target.closest(INTERACTIVE_SELECTOR);
           return (
-            interactive instanceof HTMLElement && interactive !== host && host.contains(interactive)
-          )
+            interactive instanceof HTMLElement &&
+            interactive !== host &&
+            host.contains(interactive)
+          );
         }
 
         function handlePointerDown(event) {
-          if (!usesMobileTray() || !(activeHost instanceof HTMLElement)) return
-          const target = event.target
-          if (!(target instanceof Element) || target.closest(CONTENT_SELECTOR)) return
-          if (eventHost(event) === activeHost) return
-          closeMobileTray()
+          if (!usesMobileTray() || !(activeHost instanceof HTMLElement)) return;
+          const target = event.target;
+          if (!(target instanceof Element) || target.closest(CONTENT_SELECTOR))
+            return;
+          if (eventHost(event) === activeHost) return;
+          closeMobileTray();
         }
 
         function handleClick(event) {
-          if (!usesMobileTray()) return
-          const target = event.target
-          if (!(target instanceof Element)) return
-          if (!(fallback instanceof HTMLElement) || !fallback.contains(target)) {
-            closeMobileTray()
-            return
+          if (!usesMobileTray()) return;
+          const target = event.target;
+          if (!(target instanceof Element)) return;
+          if (
+            !(fallback instanceof HTMLElement) ||
+            !fallback.contains(target)
+          ) {
+            closeMobileTray();
+            return;
           }
-          if (target.closest(CONTENT_SELECTOR)) return
-          const host = eventHost(event)
+          if (target.closest(CONTENT_SELECTOR)) return;
+          const host = eventHost(event);
           if (host instanceof HTMLElement) {
-            if (isNestedInteractive(target, host)) return
-            event.preventDefault()
-            event.stopPropagation()
-            if (document.activeElement !== host) host.focus({ preventScroll: true })
-            toggleMobileTray(host)
-            return
+            if (isNestedInteractive(target, host)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (document.activeElement !== host)
+              host.focus({ preventScroll: true });
+            toggleMobileTray(host);
+            return;
           }
-          closeMobileTray()
+          closeMobileTray();
         }
 
         function handleKeydown(event) {
-          if (!usesMobileTray()) return
+          if (!usesMobileTray()) return;
           if (event.key === 'Escape') {
-            closeMobileTray({ restoreFocus: true })
-            return
+            closeMobileTray({ restoreFocus: true });
+            return;
           }
-          if (event.key !== 'Enter' && event.key !== ' ') return
-          const host = eventHost(event)
-          if (!(host instanceof HTMLElement) || isNestedInteractive(event.target, host)) return
-          event.preventDefault()
-          toggleMobileTray(host)
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          const host = eventHost(event);
+          if (
+            !(host instanceof HTMLElement) ||
+            isNestedInteractive(event.target, host)
+          )
+            return;
+          event.preventDefault();
+          toggleMobileTray(host);
         }
 
         function handleFocusIn(event) {
-          const host = eventHost(event)
-          if (!usesMobileTray()) schedulePlacement(host)
+          const host = eventHost(event);
+          if (!usesMobileTray()) schedulePlacement(host);
         }
 
         function handleScroll() {
           if (usesMobileTray()) {
             if (
               activeHost &&
-              Math.abs(window.scrollY - mobileTrayScrollY) >= SCROLL_DISMISS_THRESHOLD
+              Math.abs(window.scrollY - mobileTrayScrollY) >=
+                SCROLL_DISMISS_THRESHOLD
             )
-              closeMobileTray()
-            return
+              closeMobileTray();
+            return;
           }
-          schedulePlacement()
+          schedulePlacement();
         }
 
         function handleViewportChange() {
-          syncSemantics()
-          if (!usesMobileTray() && activeHost?.getAttribute(OPEN_ATTRIBUTE) === 'true') {
-            closeMobileTray()
-            return
+          syncSemantics();
+          if (
+            !usesMobileTray() &&
+            activeHost?.getAttribute(OPEN_ATTRIBUTE) === 'true'
+          ) {
+            closeMobileTray();
+            return;
           }
           if (usesMobileTray()) {
-            if (activeHost?.getAttribute(OPEN_ATTRIBUTE) === 'true') schedulePlacement(activeHost)
-            else activeHost = null
-            return
+            if (activeHost?.getAttribute(OPEN_ATTRIBUTE) === 'true')
+              schedulePlacement(activeHost);
+            else activeHost = null;
+            return;
           }
-          schedulePlacement()
+          schedulePlacement();
         }
 
         function setup() {
           if (!(fallback instanceof HTMLElement))
-            throw new Error('Portable fallback root is missing.')
-          syncSemantics()
+            throw new Error('Portable fallback root is missing.');
+          syncSemantics();
           document.addEventListener(
             'pointerover',
-            event => {
-              if (!usesMobileTray()) schedulePlacement(eventHost(event))
+            (event) => {
+              if (!usesMobileTray()) schedulePlacement(eventHost(event));
             },
             true,
-          )
-          document.addEventListener('pointerdown', handlePointerDown, true)
-          document.addEventListener('click', handleClick, true)
-          document.addEventListener('focusin', handleFocusIn)
-          document.addEventListener('keydown', handleKeydown)
-          document.addEventListener('scroll', handleScroll, true)
-          window.addEventListener('resize', handleViewportChange)
-          window.visualViewport?.addEventListener('resize', handleViewportChange)
-          window.visualViewport?.addEventListener('scroll', handleViewportChange)
-          window.addEventListener('beforeprint', () => closeMobileTray())
-          window.addEventListener('data-analytics-portable-reader-ready', () => closeMobileTray(), {
-            once: true,
-          })
+          );
+          document.addEventListener('pointerdown', handlePointerDown, true);
+          document.addEventListener('click', handleClick, true);
+          document.addEventListener('focusin', handleFocusIn);
+          document.addEventListener('keydown', handleKeydown);
+          document.addEventListener('scroll', handleScroll, true);
+          window.addEventListener('resize', handleViewportChange);
+          window.visualViewport?.addEventListener(
+            'resize',
+            handleViewportChange,
+          );
+          window.visualViewport?.addEventListener(
+            'scroll',
+            handleViewportChange,
+          );
+          window.addEventListener('beforeprint', () => closeMobileTray());
+          window.addEventListener(
+            'data-analytics-portable-reader-ready',
+            () => closeMobileTray(),
+            {
+              once: true,
+            },
+          );
           document.addEventListener(
             'data-analytics-portable-reader-ready',
             () => closeMobileTray(),
             { once: true },
-          )
+          );
 
           const currentHost = document.querySelector(
             HOST_SELECTOR + ':hover, ' + HOST_SELECTOR + ':focus',
-          )
+          );
           if (!usesMobileTray() && currentHost instanceof HTMLElement)
-            schedulePlacement(currentHost)
+            schedulePlacement(currentHost);
         }
 
         try {
-          setup()
-          window[RUNTIME_FLAG] = true
-          document.documentElement.setAttribute(READY_ATTRIBUTE, 'true')
+          setup();
+          window[RUNTIME_FLAG] = true;
+          document.documentElement.setAttribute(READY_ATTRIBUTE, 'true');
         } catch (error) {
-          console.warn('Portable source tooltips could not start; keeping the CSS fallback.', error)
+          console.warn(
+            'Portable source tooltips could not start; keeping the CSS fallback.',
+            error,
+          );
         }
-      })()
+      })();
     </script>
     <div id="data-analytics-portable-reader" aria-hidden="true" inert></div>
-    <template id="data-analytics-portable-artifact-payload-source" data-compression="gzip-base64">
+    <template
+      id="data-analytics-portable-artifact-payload-source"
+      data-compression="gzip-base64"
+    >
       H4sIAAAAAAACE+1c627cxpJ+lQIPsrYVzohzvwRBoKM4iXDsE0dSEpxNAqmHrBl2RHYz3c0ZzzEE
       +B02fxY4+3cfzE+yqO4mh3OTdLJY7C5gGIgxZLNZl6+qvqqm8y6Qd8HUqBLDYMWTBZobsy4wmAZM
       GT5nsQnCQJdqzmK6qLCQii7lTPA5ahNM3wVLVJpLEUw7B5cabjK6cPY1fK14AlfIVJzCuRT+QTgr
@@ -6110,7 +6292,10 @@
       sUX9g5LC5of9Mn7n5zdW3FfkxOoGhbjja/WldH8V2Z5r+8806msK5wp12vgtVYKq/u1bBvvr/r52
       xsVHX/xv++L+vwBwCea3LkQAAA==
     </template>
-    <template id="data-analytics-portable-reader-runtime-source" data-compression="gzip-base64">
+    <template
+      id="data-analytics-portable-reader-runtime-source"
+      data-compression="gzip-base64"
+    >
       H4sIAAAAAAACE+y9a3fjNrYg+v38CilTV0MeQ4pk15MyyqfiR6e665VyVdLVjseESUhCTIEKCNnl
       WOrfftfeeBCkZCfpPjNr7lp3rSqLADbeG8DGfmG/m5eZvl3wzkzPi5f/sQ8/nYLJKf2Gy29e/ken
       sz/jLIePTmd/zjXrZDOmKq7pN0s96T//pvNtmCjZnNNvrgW/WZRKf9PJSqm51PSbG5HrGc35tch4
@@ -10393,23 +10578,28 @@
       9EGQrH5+9394IAYu/6QNAA==
     </template>
     <script data-data-analytics-portable-loader="true">
-      ;(() => {
-        const RUNTIME_STYLE_ATTRIBUTE = 'data-data-analytics-portable-runtime-style'
-        const fallback = document.getElementById('data-analytics-portable-fallback')
-        const reader = document.getElementById('data-analytics-portable-reader')
+      (() => {
+        const RUNTIME_STYLE_ATTRIBUTE =
+          'data-data-analytics-portable-runtime-style';
+        const fallback = document.getElementById(
+          'data-analytics-portable-fallback',
+        );
+        const reader = document.getElementById(
+          'data-analytics-portable-reader',
+        );
         const payloadSource = document.getElementById(
           'data-analytics-portable-artifact-payload-source',
-        )
+        );
         const runtimeSource = document.getElementById(
           'data-analytics-portable-reader-runtime-source',
-        )
-        const state = document.documentElement.dataset
-        state.dataAnalyticsPortableReader = 'fallback'
+        );
+        const state = document.documentElement.dataset;
+        state.dataAnalyticsPortableReader = 'fallback';
 
-        if (fallback) fallback.classList.remove('portable-enhanced-hidden')
+        if (fallback) fallback.classList.remove('portable-enhanced-hidden');
         if (reader) {
-          reader.setAttribute('aria-hidden', 'true')
-          reader.setAttribute('inert', '')
+          reader.setAttribute('aria-hidden', 'true');
+          reader.setAttribute('inert', '');
         }
 
         if (
@@ -10418,121 +10608,148 @@
           !(payloadSource instanceof HTMLTemplateElement) ||
           !(runtimeSource instanceof HTMLTemplateElement)
         ) {
-          state.dataAnalyticsPortableReader = 'missing-runtime'
-          return
+          state.dataAnalyticsPortableReader = 'missing-runtime';
+          return;
         }
         if (typeof DecompressionStream !== 'function') {
-          state.dataAnalyticsPortableReader = 'unsupported'
-          return
+          state.dataAnalyticsPortableReader = 'unsupported';
+          return;
         }
 
         async function decompress(source) {
-          const encoded = source.content.textContent.replace(/\s/g, '')
-          const binary = atob(encoded)
-          const bytes = new Uint8Array(binary.length)
+          const encoded = source.content.textContent.replace(/\s/g, '');
+          const binary = atob(encoded);
+          const bytes = new Uint8Array(binary.length);
           for (let index = 0; index < binary.length; index += 1)
-            bytes[index] = binary.charCodeAt(index)
-          const stream = new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
-          return new Response(stream).text()
+            bytes[index] = binary.charCodeAt(index);
+          const stream = new Blob([bytes])
+            .stream()
+            .pipeThrough(new DecompressionStream('gzip'));
+          return new Response(stream).text();
         }
 
-        let revealed = false
+        let revealed = false;
         function revealReader() {
-          if (revealed) return
-          revealed = true
+          if (revealed) return;
+          revealed = true;
           requestAnimationFrame(() =>
             requestAnimationFrame(() => {
-              fallback.classList.add('portable-enhanced-hidden')
-              reader.removeAttribute('aria-hidden')
-              reader.removeAttribute('inert')
-              state.dataAnalyticsPortableReader = 'ready'
+              fallback.classList.add('portable-enhanced-hidden');
+              reader.removeAttribute('aria-hidden');
+              reader.removeAttribute('inert');
+              state.dataAnalyticsPortableReader = 'ready';
             }),
-          )
+          );
         }
-        window.addEventListener('data-analytics-portable-reader-ready', revealReader, {
-          once: true,
-        })
-        document.addEventListener('data-analytics-portable-reader-ready', revealReader, {
-          once: true,
-        })
+        window.addEventListener(
+          'data-analytics-portable-reader-ready',
+          revealReader,
+          {
+            once: true,
+          },
+        );
+        document.addEventListener(
+          'data-analytics-portable-reader-ready',
+          revealReader,
+          {
+            once: true,
+          },
+        );
 
         async function boot() {
           try {
             const [payloadText, runtimeHtml] = await Promise.all([
               decompress(payloadSource),
               decompress(runtimeSource),
-            ])
-            window['__DATA_ANALYTICS_PORTABLE_ARTIFACT__'] = JSON.parse(payloadText)
+            ]);
+            window['__DATA_ANALYTICS_PORTABLE_ARTIFACT__'] =
+              JSON.parse(payloadText);
 
-            const runtimeDocument = new DOMParser().parseFromString(runtimeHtml, 'text/html')
-            const parserError = runtimeDocument.querySelector('parsererror')
-            if (parserError) throw new Error('Portable reader runtime could not be parsed.')
-            const scripts = Array.from(runtimeDocument.querySelectorAll('script'))
-            if (scripts.some(script => script.hasAttribute('src'))) {
-              throw new Error('Portable reader runtime contains an external script.')
+            const runtimeDocument = new DOMParser().parseFromString(
+              runtimeHtml,
+              'text/html',
+            );
+            const parserError = runtimeDocument.querySelector('parsererror');
+            if (parserError)
+              throw new Error('Portable reader runtime could not be parsed.');
+            const scripts = Array.from(
+              runtimeDocument.querySelectorAll('script'),
+            );
+            if (scripts.some((script) => script.hasAttribute('src'))) {
+              throw new Error(
+                'Portable reader runtime contains an external script.',
+              );
             }
-            for (const script of scripts) script.remove()
+            for (const script of scripts) script.remove();
             for (const style of document.head.querySelectorAll(
               'style[' + RUNTIME_STYLE_ATTRIBUTE + ']',
             )) {
-              style.remove()
+              style.remove();
             }
             for (const style of runtimeDocument.querySelectorAll('style')) {
-              const runtimeStyle = document.importNode(style, true)
-              runtimeStyle.setAttribute(RUNTIME_STYLE_ATTRIBUTE, 'true')
-              document.head.append(runtimeStyle)
+              const runtimeStyle = document.importNode(style, true);
+              runtimeStyle.setAttribute(RUNTIME_STYLE_ATTRIBUTE, 'true');
+              document.head.append(runtimeStyle);
             }
             reader.replaceChildren(
-              ...Array.from(runtimeDocument.body.childNodes, node =>
+              ...Array.from(runtimeDocument.body.childNodes, (node) =>
                 document.importNode(node, true),
               ),
-            )
-            reader.dataset.portableArtifactReader = 'true'
-            state.dataAnalyticsPortableReader = 'loading'
+            );
+            reader.dataset.portableArtifactReader = 'true';
+            state.dataAnalyticsPortableReader = 'loading';
 
             for (const original of scripts) {
-              const script = document.createElement('script')
+              const script = document.createElement('script');
               for (const attribute of original.attributes)
-                script.setAttribute(attribute.name, attribute.value)
-              script.textContent = original.textContent
+                script.setAttribute(attribute.name, attribute.value);
+              script.textContent = original.textContent;
               const removeRuntimeScript = () => {
                 window.removeEventListener(
                   'data-analytics-portable-reader-ready',
                   removeRuntimeScript,
-                )
+                );
                 document.removeEventListener(
                   'data-analytics-portable-reader-ready',
                   removeRuntimeScript,
-                )
-                script.remove()
-              }
-              window.addEventListener('data-analytics-portable-reader-ready', removeRuntimeScript, {
-                once: true,
-              })
+                );
+                script.remove();
+              };
+              window.addEventListener(
+                'data-analytics-portable-reader-ready',
+                removeRuntimeScript,
+                {
+                  once: true,
+                },
+              );
               document.addEventListener(
                 'data-analytics-portable-reader-ready',
                 removeRuntimeScript,
                 { once: true },
-              )
-              script.addEventListener('load', removeRuntimeScript, { once: true })
-              script.addEventListener('error', removeRuntimeScript, { once: true })
-              document.head.append(script)
+              );
+              script.addEventListener('load', removeRuntimeScript, {
+                once: true,
+              });
+              script.addEventListener('error', removeRuntimeScript, {
+                once: true,
+              });
+              document.head.append(script);
             }
           } catch (error) {
-            state.dataAnalyticsPortableReader = 'failed'
+            state.dataAnalyticsPortableReader = 'failed';
             console.warn(
               'Portable Data Analytics reader could not start; keeping semantic fallback.',
               error,
-            )
+            );
           }
         }
 
         function scheduleBoot() {
-          requestAnimationFrame(() => window.setTimeout(() => void boot(), 0))
+          requestAnimationFrame(() => window.setTimeout(() => void boot(), 0));
         }
-        if (document.readyState === 'complete') scheduleBoot()
-        else window.addEventListener('load', scheduleBoot, { once: true })
-      })()
+        if (document.readyState === 'complete') scheduleBoot();
+        else window.addEventListener('load', scheduleBoot, { once: true });
+      })();
     </script>
   </body>
 </html>

@@ -1,38 +1,46 @@
-import { createRequire } from 'node:module'
-import { fileURLToPath, URL } from 'node:url'
-import { type DefaultTheme, defineConfig, type HeadConfig, type UserConfig } from 'vitepress'
-import svgLoader from 'vite-svg-loader'
-import { navbarEn } from './configs/navbar/index.ts'
-import { sidebarEn } from './configs/sidebar/index.ts'
-import dotenv from 'dotenv'
-import path from 'node:path'
-import { existsSync } from 'node:fs'
-import { readFile } from 'node:fs/promises'
-import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs'
-import { containerPreview } from './plugin.preview.ts'
-import AutoImport from 'unplugin-auto-import/vite'
-import Components from 'unplugin-vue-components/vite'
-import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
-import markdownItAttrs from 'markdown-it-attrs'
-import type MarkdownIt from 'markdown-it'
-import { createStructuredDataHead } from './configs/structuredData.ts'
-import { prepareBlogFrontmatter } from './configs/blogSeo.ts'
-import { resolveCommercialFaqs, type CommercialFaqKey } from '../commercial/productCatalog.ts'
-import UnoCSS from 'unocss/vite'
+import { createRequire } from 'node:module';
+import { fileURLToPath, URL } from 'node:url';
+import {
+  type DefaultTheme,
+  defineConfig,
+  type HeadConfig,
+  type UserConfig,
+} from 'vitepress';
+import svgLoader from 'vite-svg-loader';
+import { navbarEn } from './configs/navbar/index.ts';
+import { sidebarEn } from './configs/sidebar/index.ts';
+import dotenv from 'dotenv';
+import path from 'node:path';
+import { existsSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
+import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs';
+import { containerPreview } from './plugin.preview.ts';
+import AutoImport from 'unplugin-auto-import/vite';
+import Components from 'unplugin-vue-components/vite';
+import { ElementPlusResolver } from 'unplugin-vue-components/resolvers';
+import markdownItAttrs from 'markdown-it-attrs';
+import type MarkdownIt from 'markdown-it';
+import { createStructuredDataHead } from './configs/structuredData.ts';
+import { prepareBlogFrontmatter } from './configs/blogSeo.ts';
+import {
+  resolveCommercialFaqs,
+  type CommercialFaqKey,
+} from '../commercial/productCatalog.ts';
+import UnoCSS from 'unocss/vite';
 
-dotenv.config()
+dotenv.config();
 
 const ssrGlobal = globalThis as typeof globalThis & {
-  Element?: typeof Element
-  HTMLElement?: typeof HTMLElement
-}
+  Element?: typeof Element;
+  HTMLElement?: typeof HTMLElement;
+};
 
-ssrGlobal.Element ??= class Element {}
-ssrGlobal.HTMLElement ??= class HTMLElement extends ssrGlobal.Element {}
+ssrGlobal.Element ??= class Element {};
+ssrGlobal.HTMLElement ??= class HTMLElement extends ssrGlobal.Element {};
 
-const rControl = /[\u0000-\u001f]/g
-const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g
-const rCombining = /[\u0300-\u036F]/g
+const rControl = /[\u0000-\u001f]/g;
+const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g;
+const rCombining = /[\u0300-\u036F]/g;
 
 /**
  * Default slugification function
@@ -47,54 +55,80 @@ export const slugify = (str: string): string =>
     // Replace special characters
     .replace(rSpecial, '-')
     // ensure it doesn't start with a number
-    .replace(/^(\d)/, '_$1')
+    .replace(/^(\d)/, '_$1');
 
 const mermaidMarkdownPlugin = (md: MarkdownIt) => {
-  const fence = md.renderer.rules.fence?.bind(md.renderer.rules)
+  const fence = md.renderer.rules.fence?.bind(md.renderer.rules);
 
   md.renderer.rules.fence = (tokens, idx, options, env, self) => {
-    const token = tokens[idx]
-    const language = token.info.trim()
+    const token = tokens[idx];
+    const language = token.info.trim();
 
     if (language === 'mermaid' || language === 'mmd') {
-      const id = `mermaid-${idx}`
-      const graph = encodeURIComponent(token.content)
-      return `<ClientOnly><Mermaid id="${id}" graph="${graph}" /></ClientOnly>`
+      const id = `mermaid-${idx}`;
+      const graph = encodeURIComponent(token.content);
+      return `<ClientOnly><Mermaid id="${id}" graph="${graph}" /></ClientOnly>`;
     }
 
-    return fence ? fence(tokens, idx, options, env, self) : self.renderToken(tokens, idx, options)
-  }
-}
+    return fence
+      ? fence(tokens, idx, options, env, self)
+      : self.renderToken(tokens, idx, options);
+  };
+};
 
 const revogridProWorkspaceRoot = process.env.REVOGRID_PRO_WORKSPACE_ROOT
   ? path.resolve(process.env.REVOGRID_PRO_WORKSPACE_ROOT)
-  : path.resolve(import.meta.dirname, '../../..')
-const revogridDemosRoot = path.resolve(import.meta.dirname, '../revogrid-demos')
-const revogridDemoDataSuffix = '.revogrid-demo-source.ts'
-const localProPackageRoot = path.resolve(revogridProWorkspaceRoot, 'packages/pro')
-const standaloneProductNames = ['gantt', 'kanban', 'pivot', 'scheduler'] as const
+  : path.resolve(import.meta.dirname, '../../..');
+const revogridDemosRoot = path.resolve(
+  import.meta.dirname,
+  '../revogrid-demos',
+);
+const revogridDemoDataSuffix = '.revogrid-demo-source.ts';
+const localProPackageRoot = path.resolve(
+  revogridProWorkspaceRoot,
+  'packages/pro',
+);
+const standaloneProductNames = [
+  'gantt',
+  'kanban',
+  'pivot',
+  'scheduler',
+] as const;
 // Opt in when developing against an unreleased workspace; otherwise use the
 // installed package versions in both development and production.
-const useLocalProPackages = process.env.REVOGRID_USE_LOCAL_PACKAGES === '1'
-const localSchedulerRoot = path.resolve(revogridProWorkspaceRoot, 'packages/scheduler/dist')
+const useLocalProPackages = process.env.REVOGRID_USE_LOCAL_PACKAGES === '1';
+const localSchedulerRoot = path.resolve(
+  revogridProWorkspaceRoot,
+  'packages/scheduler/dist',
+);
 // In local development, use a built workspace scheduler when available. The
 // published package remains the fallback for standalone docs and site builds.
-const useLocalScheduler = useLocalProPackages || (
-  process.env.NODE_ENV !== 'production' &&
-  existsSync(path.join(localSchedulerRoot, 'scheduler.js')) &&
-  existsSync(path.join(localSchedulerRoot, 'scheduler.css'))
-)
-const localSchedulerAliases = useLocalScheduler && !useLocalProPackages
-  ? [
-      { find: /^@revolist\/scheduler\/styles\.css$/, replacement: path.join(localSchedulerRoot, 'scheduler.css') },
-      { find: /^@revolist\/scheduler$/, replacement: path.join(localSchedulerRoot, 'scheduler.js') },
-    ]
-  : []
+const useLocalScheduler =
+  useLocalProPackages ||
+  (process.env.NODE_ENV !== 'production' &&
+    existsSync(path.join(localSchedulerRoot, 'scheduler.js')) &&
+    existsSync(path.join(localSchedulerRoot, 'scheduler.css')));
+const localSchedulerAliases =
+  useLocalScheduler && !useLocalProPackages
+    ? [
+        {
+          find: /^@revolist\/scheduler\/styles\.css$/,
+          replacement: path.join(localSchedulerRoot, 'scheduler.css'),
+        },
+        {
+          find: /^@revolist\/scheduler$/,
+          replacement: path.join(localSchedulerRoot, 'scheduler.js'),
+        },
+      ]
+    : [];
 const localProPackageAliases = useLocalProPackages
   ? [
       {
         find: /^@revolist\/charts$/,
-        replacement: path.resolve(revogridProWorkspaceRoot, 'packages/charts/dist/index.js'),
+        replacement: path.resolve(
+          revogridProWorkspaceRoot,
+          'packages/charts/dist/index.js',
+        ),
       },
       {
         find: /^@revolist\/charts\/catalog$/,
@@ -111,8 +145,11 @@ const localProPackageAliases = useLocalProPackages
         find: /^@revolist\/revogrid-pro$/,
         replacement: path.resolve(localProPackageRoot, 'dist/revogrid-pro.js'),
       },
-      ...standaloneProductNames.flatMap(productName => {
-        const packageRoot = path.resolve(revogridProWorkspaceRoot, `packages/${productName}`)
+      ...standaloneProductNames.flatMap((productName) => {
+        const packageRoot = path.resolve(
+          revogridProWorkspaceRoot,
+          `packages/${productName}`,
+        );
 
         return [
           {
@@ -123,52 +160,56 @@ const localProPackageAliases = useLocalProPackages
             find: new RegExp(`^@revolist/${productName}$`),
             replacement: path.resolve(packageRoot, `dist/${productName}.js`),
           },
-        ]
+        ];
       }),
     ]
-  : []
+  : [];
 
-const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '')
+const trimTrailingSlash = (value: string): string => value.replace(/\/+$/, '');
 
-const siteUrl = trimTrailingSlash(process.env.DOCS_SITE_URL || 'https://rv-grid.com')
+const siteUrl = trimTrailingSlash(
+  process.env.DOCS_SITE_URL || 'https://rv-grid.com',
+);
 
 const siteHostname = (value: string): string | undefined => {
   try {
-    return new URL(value).hostname
+    return new URL(value).hostname;
   } catch {
-    return undefined
+    return undefined;
   }
-}
+};
 
 const truthyEnv = (value: string | undefined): boolean =>
-  value === '1' || value === 'true' || value === 'yes'
+  value === '1' || value === 'true' || value === 'yes';
 
-const archiveHostnames = new Set(['v3.rv-grid.com'])
+const archiveHostnames = new Set(['v3.rv-grid.com']);
 const isArchiveBuild =
-  truthyEnv(process.env.DOCS_ARCHIVE) || archiveHostnames.has(siteHostname(siteUrl) || '')
+  truthyEnv(process.env.DOCS_ARCHIVE) ||
+  archiveHostnames.has(siteHostname(siteUrl) || '');
 const canonicalSiteUrl = trimTrailingSlash(
-  process.env.DOCS_CANONICAL_SITE_URL || (isArchiveBuild ? 'https://rv-grid.com' : siteUrl),
-)
+  process.env.DOCS_CANONICAL_SITE_URL ||
+    (isArchiveBuild ? 'https://rv-grid.com' : siteUrl),
+);
 
 const cleanPagePath = (relativePath: string): string => {
-  const withoutExtension = relativePath.replace(/\.md$/, '')
+  const withoutExtension = relativePath.replace(/\.md$/, '');
 
   if (withoutExtension === 'index') {
-    return '/'
+    return '/';
   }
 
   if (withoutExtension.endsWith('/index')) {
-    return `/${withoutExtension.replace(/\/index$/, '/')}`
+    return `/${withoutExtension.replace(/\/index$/, '/')}`;
   }
 
-  return `/${withoutExtension}`
-}
+  return `/${withoutExtension}`;
+};
 
 const pageUrl = (relativePath: string, baseUrl = canonicalSiteUrl): string =>
-  `${baseUrl}${cleanPagePath(relativePath)}`
+  `${baseUrl}${cleanPagePath(relativePath)}`;
 
 const normalizeTitle = (title: string): string =>
-  title.endsWith(' | RevoGrid') ? title : `${title} | RevoGrid`
+  title.endsWith(' | RevoGrid') ? title : `${title} | RevoGrid`;
 
 const hasHeadEntry = (
   head: HeadConfig[] | undefined,
@@ -178,10 +219,10 @@ const hasHeadEntry = (
 ): boolean =>
   Boolean(
     head?.some(([headTag, attrs]) => {
-      if (headTag !== tag || !attrs) return false
-      return attrs[attrName] === attrValue
+      if (headTag !== tag || !attrs) return false;
+      return attrs[attrName] === attrValue;
     }),
-  )
+  );
 
 const headMetaContent = (
   head: HeadConfig[] | undefined,
@@ -189,41 +230,50 @@ const headMetaContent = (
   attrValue: string,
 ): string | undefined => {
   const entry = head?.find(([tag, attrs]) => {
-    if (tag !== 'meta' || !attrs) return false
-    return attrs[attrName] === attrValue && typeof attrs.content === 'string'
-  })
+    if (tag !== 'meta' || !attrs) return false;
+    return attrs[attrName] === attrValue && typeof attrs.content === 'string';
+  });
 
-  return entry?.[1]?.content as string | undefined
-}
+  return entry?.[1]?.content as string | undefined;
+};
 
-const archiveControlledHead = (head: HeadConfig[] | undefined): HeadConfig[] | undefined => {
+const archiveControlledHead = (
+  head: HeadConfig[] | undefined,
+): HeadConfig[] | undefined => {
   if (!isArchiveBuild || !head) {
-    return head
+    return head;
   }
 
   return head.filter(([tag, attrs]) => {
-    if (!attrs) return true
+    if (!attrs) return true;
 
-    if (tag === 'meta' && (attrs.name === 'robots' || attrs.name === 'googlebot')) {
-      return false
+    if (
+      tag === 'meta' &&
+      (attrs.name === 'robots' || attrs.name === 'googlebot')
+    ) {
+      return false;
     }
 
-    return true
-  })
-}
+    return true;
+  });
+};
 
-const require = createRequire(import.meta.url)
-let hasPdfJs = false
+const require = createRequire(import.meta.url);
+let hasPdfJs = false;
 try {
-  require.resolve('pdfjs-dist/build/pdf.mjs')
-  hasPdfJs = true
+  require.resolve('pdfjs-dist/build/pdf.mjs');
+  hasPdfJs = true;
 } catch {
   // PDF viewer support is optional.
 }
 
 const config: UserConfig<DefaultTheme.Config> = {
   // Test servers must not overwrite a running developer server's optimized dependencies.
-  cacheDir: path.resolve(import.meta.dirname, 'cache', process.env.DOCS_E2E ? 'e2e' : 'dev'),
+  cacheDir: path.resolve(
+    import.meta.dirname,
+    'cache',
+    process.env.DOCS_E2E ? 'e2e' : 'dev',
+  ),
   ...(isArchiveBuild
     ? {}
     : {
@@ -231,9 +281,10 @@ const config: UserConfig<DefaultTheme.Config> = {
           hostname: siteUrl,
           transformItems(items) {
             return items.filter(
-              item =>
-                !item.url.includes('pivot/landing') && !/^\/?(?:tests|output)\//.test(item.url),
-            )
+              (item) =>
+                !item.url.includes('pivot/landing') &&
+                !/^\/?(?:tests|output)\//.test(item.url),
+            );
           },
         },
       }),
@@ -241,13 +292,14 @@ const config: UserConfig<DefaultTheme.Config> = {
   vue: {
     template: {
       compilerOptions: {
-        isCustomElement: tag => tag === 'financial-pivot-header',
+        isCustomElement: (tag) => tag === 'financial-pivot-header',
       },
     },
   },
   title: 'RevoGrid',
   appearance: 'dark',
-  description: 'Data Grid Library on steroids for Vue, Angular, React, Svelte and JS',
+  description:
+    'Data Grid Library on steroids for Vue, Angular, React, Svelte and JS',
 
   markdown: {
     theme: {
@@ -270,20 +322,23 @@ const config: UserConfig<DefaultTheme.Config> = {
       bun: 'js',
     },
     config(md) {
-      md.use(mermaidMarkdownPlugin)
-      md.use(tabsMarkdownPlugin)
-      md.use(containerPreview)
+      md.use(mermaidMarkdownPlugin);
+      md.use(tabsMarkdownPlugin);
+      md.use(containerPreview);
       md.use(markdownItAttrs, {
         // optional, these are default options
         leftDelimiter: '{',
         rightDelimiter: '}',
         allowedAttributes: [], // empty array = all attributes are allowed
-      })
+      });
     },
   },
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
-    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+    ],
     [
       'link',
       {
@@ -293,15 +348,27 @@ const config: UserConfig<DefaultTheme.Config> = {
     ],
     ['link', { rel: 'icon', type: 'image/svg+xml', href: '/logo.svg' }],
     ['link', { rel: 'icon', type: 'image/png', href: '/logo.png' }],
-    ['meta', { property: 'og:image', content: 'https://rv-grid.com/og-image.jpg' }],
-    ['meta', { property: 'og:image:alt', content: 'RevoGrid data grid interface' }],
+    [
+      'meta',
+      { property: 'og:image', content: 'https://rv-grid.com/og-image.jpg' },
+    ],
+    [
+      'meta',
+      { property: 'og:image:alt', content: 'RevoGrid data grid interface' },
+    ],
     ['meta', { property: 'og:type', content: 'website' }],
     ['meta', { property: 'og:site_name', content: 'RevoGrid Documentation' }],
     ['meta', { property: 'og:locale', content: 'en_US' }],
 
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
-    ['meta', { name: 'twitter:image', content: 'https://rv-grid.com/og-image.jpg' }],
-    ['meta', { name: 'twitter:image:alt', content: 'RevoGrid data grid interface' }],
+    [
+      'meta',
+      { name: 'twitter:image', content: 'https://rv-grid.com/og-image.jpg' },
+    ],
+    [
+      'meta',
+      { name: 'twitter:image:alt', content: 'RevoGrid data grid interface' },
+    ],
     ['meta', { name: 'twitter:site', content: '@RevoGrid' }],
 
     [
@@ -315,74 +382,96 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     ],
   ],
   transformPageData(pageData) {
-    const frontmatter = pageData.frontmatter
-    const commercialFaqKeys = (frontmatter.commercialFaqKeys ?? []) as CommercialFaqKey[]
+    const frontmatter = pageData.frontmatter;
+    const commercialFaqKeys = (frontmatter.commercialFaqKeys ??
+      []) as CommercialFaqKey[];
     const authoredFaq = frontmatter.faq as
-      { heading?: string; items?: Array<{ q?: string; a?: string }> } | undefined
+      | { heading?: string; items?: Array<{ q?: string; a?: string }> }
+      | undefined;
     const nestedFaq = (
       frontmatter.ganttLanding as
-        { faq?: { items?: Array<{ q?: string; a?: string }> } } | undefined
-    )?.faq
-    const generatedFaqs = resolveCommercialFaqs(commercialFaqKeys)
-    const baseItems = authoredFaq?.items ?? nestedFaq?.items ?? []
-    const generatedQuestions = new Set(generatedFaqs.map(item => item.q))
+        | { faq?: { items?: Array<{ q?: string; a?: string }> } }
+        | undefined
+    )?.faq;
+    const generatedFaqs = resolveCommercialFaqs(commercialFaqKeys);
+    const baseItems = authoredFaq?.items ?? nestedFaq?.items ?? [];
+    const generatedQuestions = new Set(generatedFaqs.map((item) => item.q));
 
     if (generatedFaqs.length || baseItems.length) {
       frontmatter.faq = {
         ...authoredFaq,
         items: [
-          ...baseItems.filter(item => !item.q || !generatedQuestions.has(item.q)),
+          ...baseItems.filter(
+            (item) => !item.q || !generatedQuestions.has(item.q),
+          ),
           ...generatedFaqs,
         ],
-      }
+      };
     }
 
-    prepareBlogFrontmatter(frontmatter, pageData.relativePath, canonicalSiteUrl)
+    prepareBlogFrontmatter(
+      frontmatter,
+      pageData.relativePath,
+      canonicalSiteUrl,
+    );
 
     if (!isArchiveBuild) {
-      return
+      return;
     }
 
-    frontmatter.head = archiveControlledHead(frontmatter.head as HeadConfig[] | undefined)
+    frontmatter.head = archiveControlledHead(
+      frontmatter.head as HeadConfig[] | undefined,
+    );
   },
   transformHead({ pageData, siteData }) {
-    const frontmatter = pageData.frontmatter
-    const head = frontmatter.head as HeadConfig[] | undefined
-    const title = normalizeTitle(frontmatter.title || pageData.title || siteData.title)
+    const frontmatter = pageData.frontmatter;
+    const head = frontmatter.head as HeadConfig[] | undefined;
+    const title = normalizeTitle(
+      frontmatter.title || pageData.title || siteData.title,
+    );
     const description =
       frontmatter.description ||
       headMetaContent(head, 'name', 'description') ||
-      siteData.description
-    const url = pageUrl(pageData.relativePath)
-    const dynamicHead: HeadConfig[] = []
+      siteData.description;
+    const url = pageUrl(pageData.relativePath);
+    const dynamicHead: HeadConfig[] = [];
 
     if (!hasHeadEntry(head, 'link', 'rel', 'canonical')) {
-      dynamicHead.push(['link', { rel: 'canonical', href: url }])
+      dynamicHead.push(['link', { rel: 'canonical', href: url }]);
     }
 
     if (!hasHeadEntry(head, 'meta', 'property', 'og:title')) {
-      dynamicHead.push(['meta', { property: 'og:title', content: title }])
+      dynamicHead.push(['meta', { property: 'og:title', content: title }]);
     }
 
     if (!hasHeadEntry(head, 'meta', 'property', 'og:description')) {
-      dynamicHead.push(['meta', { property: 'og:description', content: description }])
+      dynamicHead.push([
+        'meta',
+        { property: 'og:description', content: description },
+      ]);
     }
 
     if (!hasHeadEntry(head, 'meta', 'property', 'og:url')) {
-      dynamicHead.push(['meta', { property: 'og:url', content: url }])
+      dynamicHead.push(['meta', { property: 'og:url', content: url }]);
     }
 
     if (!hasHeadEntry(head, 'meta', 'name', 'twitter:title')) {
-      dynamicHead.push(['meta', { name: 'twitter:title', content: title }])
+      dynamicHead.push(['meta', { name: 'twitter:title', content: title }]);
     }
 
     if (!hasHeadEntry(head, 'meta', 'name', 'twitter:description')) {
-      dynamicHead.push(['meta', { name: 'twitter:description', content: description }])
+      dynamicHead.push([
+        'meta',
+        { name: 'twitter:description', content: description },
+      ]);
     }
 
     if (isArchiveBuild) {
-      dynamicHead.push(['meta', { name: 'robots', content: 'noindex,follow' }])
-      dynamicHead.push(['meta', { name: 'googlebot', content: 'noindex,follow' }])
+      dynamicHead.push(['meta', { name: 'robots', content: 'noindex,follow' }]);
+      dynamicHead.push([
+        'meta',
+        { name: 'googlebot', content: 'noindex,follow' },
+      ]);
     }
 
     dynamicHead.push(
@@ -390,11 +479,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         siteUrl: canonicalSiteUrl,
         relativePath: pageData.relativePath,
         title,
-        faq: frontmatter.faq as { items?: Array<{ q?: string; a?: string }> } | undefined,
+        faq: frontmatter.faq as
+          | { items?: Array<{ q?: string; a?: string }> }
+          | undefined,
       }),
-    )
+    );
 
-    return dynamicHead
+    return dynamicHead;
   },
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
@@ -527,20 +618,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         name: 'revogrid-published-ai-agent',
         enforce: 'pre',
         resolveId(source, importer) {
-          if (useLocalProPackages || !importer) return null
+          if (useLocalProPackages || !importer) return null;
           if (
             source === '@revolist/revogrid-pro' &&
-            importer.startsWith(path.join(revogridDemosRoot, 'pro-ai-agent') + path.sep)
+            importer.startsWith(
+              path.join(revogridDemosRoot, 'pro-ai-agent') + path.sep,
+            )
           ) {
-            return this.resolve('@revolist/rv-pro-trial', importer, { skipSelf: true })
+            return this.resolve('@revolist/rv-pro-trial', importer, {
+              skipSelf: true,
+            });
           }
           if (
             source === '@revolist/revogrid-pro/styles.css' &&
             importer.includes('/demo/ai-agent.md')
           ) {
-            return this.resolve('@revolist/rv-pro-trial/styles.css', importer, { skipSelf: true })
+            return this.resolve('@revolist/rv-pro-trial/styles.css', importer, {
+              skipSelf: true,
+            });
           }
-          return null
+          return null;
         },
       },
       {
@@ -549,29 +646,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         name: 'revogrid-demo-data-source',
         enforce: 'pre',
         resolveId(source, importer) {
-          if (!source.endsWith('.data') && !source.endsWith('.data.ts')) return null
+          if (!source.endsWith('.data') && !source.endsWith('.data.ts'))
+            return null;
 
-          let resolvedSourcePath: string | null = null
+          let resolvedSourcePath: string | null = null;
           if (source.startsWith('@revogrid-demos/')) {
             resolvedSourcePath = path.resolve(
               revogridDemosRoot,
               source.slice('@revogrid-demos/'.length),
-            )
+            );
           } else if (source.startsWith(revogridDemosRoot)) {
-            resolvedSourcePath = source
+            resolvedSourcePath = source;
           } else if (importer?.startsWith(revogridDemosRoot)) {
-            resolvedSourcePath = path.resolve(path.dirname(importer), source)
+            resolvedSourcePath = path.resolve(path.dirname(importer), source);
           }
 
-          const sourcePath = resolvedSourcePath?.replace(/\.ts$/, '')
-          return sourcePath ? `${sourcePath}${revogridDemoDataSuffix}` : null
+          const sourcePath = resolvedSourcePath?.replace(/\.ts$/, '');
+          return sourcePath ? `${sourcePath}${revogridDemoDataSuffix}` : null;
         },
         async load(id) {
-          if (!id.endsWith(revogridDemoDataSuffix)) return null
+          if (!id.endsWith(revogridDemoDataSuffix)) return null;
 
-          const sourcePath = `${id.slice(0, -revogridDemoDataSuffix.length)}.ts`
-          this.addWatchFile(sourcePath)
-          return readFile(sourcePath, 'utf8')
+          const sourcePath = `${id.slice(0, -revogridDemoDataSuffix.length)}.ts`;
+          this.addWatchFile(sourcePath);
+          return readFile(sourcePath, 'utf8');
         },
       },
       {
@@ -584,7 +682,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T7JNJDXW"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->`,
-          )
+          );
         },
       },
       AutoImport({
@@ -647,7 +745,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               '@revolist/scheduler',
             ],
           }
-        : useLocalScheduler ? { exclude: ['@revolist/scheduler'] } : {}),
+        : useLocalScheduler
+          ? { exclude: ['@revolist/scheduler'] }
+          : {}),
     },
     resolve: {
       // Nested demos must share the host grid and UI runtimes. UI bundles its
@@ -661,7 +761,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         'react',
         'react-dom',
       ],
-      extensions: ['.mjs', '.js', '.mts', '.ts', '.jsx', '.tsx', '.json', '.svg'],
+      extensions: [
+        '.mjs',
+        '.js',
+        '.mts',
+        '.ts',
+        '.jsx',
+        '.tsx',
+        '.json',
+        '.svg',
+      ],
       alias: [
         {
           find: '@revogrid-demos',
@@ -669,11 +778,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         },
         {
           find: /^.*\/VPImage\.vue$/,
-          replacement: fileURLToPath(new URL('./theme/VPImage.vue', import.meta.url)),
+          replacement: fileURLToPath(
+            new URL('./theme/VPImage.vue', import.meta.url),
+          ),
         },
         {
           find: /^.*\/VPFooter\.vue$/,
-          replacement: fileURLToPath(new URL('./theme/VPFooter.vue', import.meta.url)),
+          replacement: fileURLToPath(
+            new URL('./theme/VPFooter.vue', import.meta.url),
+          ),
         },
         {
           find: '@/',
@@ -734,7 +847,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         'guide/column/cell.template.md',
       ],
   ignoreDeadLinks: true,
-}
+};
 
 // https://vitepress.dev/reference/site-config
-export default defineConfig(config)
+export default defineConfig(config);

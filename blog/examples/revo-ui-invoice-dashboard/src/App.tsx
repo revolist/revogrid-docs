@@ -1,78 +1,128 @@
-import { useEffect, useMemo, useState } from 'react'
-import { AreaChart, Badge, Button, SegmentedSwitch, Switch, TextInput } from '@revolist/ui/react'
-import { RevoGrid, type ColumnRegular } from '@revolist/react-datagrid'
+import { useEffect, useMemo, useState } from 'react';
+import {
+  AreaChart,
+  Badge,
+  Button,
+  SegmentedSwitch,
+  Switch,
+  TextInput,
+} from '@revolist/ui/react';
+import { RevoGrid, type ColumnRegular } from '@revolist/react-datagrid';
 
-type Status = 'Pending' | 'Paid' | 'Overdue'
-type StatusFilter = 'All' | Status
+type Status = 'Pending' | 'Paid' | 'Overdue';
+type StatusFilter = 'All' | Status;
 type Invoice = {
-  id: string
-  client: string
-  status: Status
-  amount: number
-  due: string
-}
+  id: string;
+  client: string;
+  status: Status;
+  amount: number;
+  due: string;
+};
 
 // Sample data stays immutable. All views derive from the same filtered rows.
 const invoices: Invoice[] = [
-  { id: 'INV-1001', client: 'Acme Labs', status: 'Pending', amount: 2400, due: '2026-11-12' },
-  { id: 'INV-1002', client: 'Orbit Design', status: 'Paid', amount: 1850, due: '2026-11-03' },
-  { id: 'INV-1003', client: 'Forma Studio', status: 'Overdue', amount: 3200, due: '2026-11-01' },
-  { id: 'INV-1004', client: 'Acme Labs', status: 'Paid', amount: 1200, due: '2026-11-05' },
-  { id: 'INV-1005', client: 'Northstar', status: 'Pending', amount: 2750, due: '2026-11-18' },
-  { id: 'INV-1006', client: 'Orbit Design', status: 'Overdue', amount: 950, due: '2026-11-02' },
-]
-const statuses: Status[] = ['Pending', 'Paid', 'Overdue']
-const statusOptions = ['All', ...statuses].map(value => ({ value, label: value }))
+  {
+    id: 'INV-1001',
+    client: 'Acme Labs',
+    status: 'Pending',
+    amount: 2400,
+    due: '2026-11-12',
+  },
+  {
+    id: 'INV-1002',
+    client: 'Orbit Design',
+    status: 'Paid',
+    amount: 1850,
+    due: '2026-11-03',
+  },
+  {
+    id: 'INV-1003',
+    client: 'Forma Studio',
+    status: 'Overdue',
+    amount: 3200,
+    due: '2026-11-01',
+  },
+  {
+    id: 'INV-1004',
+    client: 'Acme Labs',
+    status: 'Paid',
+    amount: 1200,
+    due: '2026-11-05',
+  },
+  {
+    id: 'INV-1005',
+    client: 'Northstar',
+    status: 'Pending',
+    amount: 2750,
+    due: '2026-11-18',
+  },
+  {
+    id: 'INV-1006',
+    client: 'Orbit Design',
+    status: 'Overdue',
+    amount: 950,
+    due: '2026-11-02',
+  },
+];
+const statuses: Status[] = ['Pending', 'Paid', 'Overdue'];
+const statusOptions = ['All', ...statuses].map((value) => ({
+  value,
+  label: value,
+}));
 const columns: ColumnRegular[] = [
   { prop: 'id', name: 'Invoice', size: 140 },
   { prop: 'client', name: 'Client', size: 230 },
   { prop: 'status', name: 'Status', size: 130 },
   { prop: 'due', name: 'Due date', size: 150 },
   { prop: 'amount', name: 'Amount (USD)', size: 150 },
-]
+];
 const money = (value: number) =>
   new Intl.NumberFormat('en-US', {
     style: 'currency',
     currency: 'USD',
     maximumFractionDigits: 0,
-  }).format(value)
+  }).format(value);
 
 export default function App() {
-  const [query, setQuery] = useState('')
-  const [status, setStatus] = useState<StatusFilter>('All')
-  const [dark, setDark] = useState(false)
+  const [query, setQuery] = useState('');
+  const [status, setStatus] = useState<StatusFilter>('All');
+  const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-  }, [dark])
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+  }, [dark]);
 
-  const search = query.trim().toLowerCase()
+  const search = query.trim().toLowerCase();
   const visible = useMemo(
     () =>
       invoices.filter(
-        invoice =>
+        (invoice) =>
           (status === 'All' || invoice.status === status) &&
           `${invoice.id} ${invoice.client}`.toLowerCase().includes(search),
       ),
     [search, status],
-  )
-  const total = visible.reduce((sum, invoice) => sum + invoice.amount, 0)
+  );
+  const total = visible.reduce((sum, invoice) => sum + invoice.amount, 0);
   // Keep a stable date axis so filtered and empty results remain comparable.
-  const chartData = [...new Set(invoices.map(invoice => invoice.due))].sort().map(date => {
-    const value = visible
-      .filter(invoice => invoice.due === date)
-      .reduce((sum, invoice) => sum + invoice.amount, 0)
-    return {
-      key: `Nov ${date.slice(-2)}`,
-      value,
-      tooltip: { title: date, details: [money(value)] },
-    }
-  })
+  const chartData = [...new Set(invoices.map((invoice) => invoice.due))]
+    .sort()
+    .map((date) => {
+      const value = visible
+        .filter((invoice) => invoice.due === date)
+        .reduce((sum, invoice) => sum + invoice.amount, 0);
+      return {
+        key: `Nov ${date.slice(-2)}`,
+        value,
+        tooltip: { title: date, details: [money(value)] },
+      };
+    });
 
   const outstanding = visible
-    .filter(invoice => invoice.status !== 'Paid')
-    .reduce((sum, invoice) => sum + invoice.amount, 0)
-  const overdueCount = visible.filter(invoice => invoice.status === 'Overdue').length
+    .filter((invoice) => invoice.status !== 'Paid')
+    .reduce((sum, invoice) => sum + invoice.amount, 0);
+  const overdueCount = visible.filter(
+    (invoice) => invoice.status === 'Overdue',
+  ).length;
 
   return (
     <main className="dashboard rv-ui">
@@ -80,7 +130,9 @@ export default function App() {
         <div>
           <p className="eyebrow">FINANCE / ACCOUNTS RECEIVABLE</p>
           <h1>Invoice overview</h1>
-          <p className="intro">A clear picture of what is paid, pending, and needs attention.</p>
+          <p className="intro">
+            A clear picture of what is paid, pending, and needs attention.
+          </p>
         </div>
         <Switch label="Dark theme" checked={dark} onChange={setDark} />
       </header>
@@ -145,13 +197,13 @@ export default function App() {
             role="radiogroup"
             options={statusOptions}
             value={status}
-            onChange={value => setStatus(value as StatusFilter)}
+            onChange={(value) => setStatus(value as StatusFilter)}
           />
           <Button
             variant="secondary"
             onClick={() => {
-              setQuery('')
-              setStatus('All')
+              setQuery('');
+              setStatus('All');
             }}
           >
             Reset filters
@@ -163,7 +215,9 @@ export default function App() {
           </strong>{' '}
           · Total value <strong>{money(total)}</strong>
         </p>
-        {visible.length === 0 && <p className="empty-state">No invoices match these filters.</p>}
+        {visible.length === 0 && (
+          <p className="empty-state">No invoices match these filters.</p>
+        )}
         <RevoGrid
           aria-label="Invoice details"
           columns={columns}
@@ -173,7 +227,9 @@ export default function App() {
           style={{ height: '260px', width: '100%' }}
         />
       </section>
-      <p className="footnote">Illustrative sample data · Status values are stored explicitly.</p>
+      <p className="footnote">
+        Illustrative sample data · Status values are stored explicitly.
+      </p>
     </main>
-  )
+  );
 }

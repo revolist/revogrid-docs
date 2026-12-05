@@ -5,7 +5,7 @@
 </template>
 
 <script>
-import RevoGrid from '@revolist/vue3-datagrid'
+import RevoGrid from '@revolist/vue3-datagrid';
 export default {
   name: 'App',
   components: {
@@ -20,7 +20,7 @@ export default {
           details: 'Item 1',
         },
       ],
-    }
+    };
   },
-}
+};
 </script>

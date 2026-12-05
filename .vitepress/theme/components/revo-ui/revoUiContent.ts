@@ -7,41 +7,47 @@ export type RevoUiProduct =
   | 'kanban'
   | 'scheduler'
   | 'event-scheduler'
-  | 'excel'
+  | 'excel';
 
 export interface RevoUiPreviewCopy {
-  revenue: string
-  revenueChart: string
-  period: string
-  threeMonths: string
-  sixMonths: string
-  recurring: string
-  oneTime: string
-  invoices: string
-  outstanding: string
-  selectInvoice: string
-  pending: string
-  paid: string
-  selection: string
-  markPaid: string
-  settled: string
-  caption: string
+  revenue: string;
+  revenueChart: string;
+  period: string;
+  threeMonths: string;
+  sixMonths: string;
+  recurring: string;
+  oneTime: string;
+  invoices: string;
+  outstanding: string;
+  selectInvoice: string;
+  pending: string;
+  paid: string;
+  selection: string;
+  markPaid: string;
+  settled: string;
+  caption: string;
 }
 export interface RevoUiSectionContent {
-  eyebrow: string
-  title: string
-  description: string
-  license: string
-  frameworks: string
-  explore: string
-  github: string
-  preview: RevoUiPreviewCopy
+  eyebrow: string;
+  title: string;
+  description: string;
+  license: string;
+  frameworks: string;
+  explore: string;
+  github: string;
+  preview: RevoUiPreviewCopy;
 }
-export type RevoUiSectionOverrides = Omit<Partial<RevoUiSectionContent>, 'preview'> & {
-  preview?: Partial<RevoUiPreviewCopy>
-}
+export type RevoUiSectionOverrides = Omit<
+  Partial<RevoUiSectionContent>,
+  'preview'
+> & {
+  preview?: Partial<RevoUiPreviewCopy>;
+};
 
-const descriptions: Record<Exclude<RevoUiProduct, 'event-scheduler'>, string> = {
+const descriptions: Record<
+  Exclude<RevoUiProduct, 'event-scheduler'>,
+  string
+> = {
   grid: 'Give your data grid a complete interface. Build search bars, editing forms and settings panels with the same components used across RevoGrid.',
   pro: 'Bring the polish of RevoGrid Pro to the rest of your app. Compose filter panels, action menus and edit dialogs with one shared component library.',
   pivot:
@@ -56,7 +62,7 @@ const descriptions: Record<Exclude<RevoUiProduct, 'event-scheduler'>, string> = 
     'Turn a calendar into a complete booking experience. Add date pickers, resource selectors and clear confirmation dialogs with Revo UI.',
   excel:
     'Take the same care with the interface around your spreadsheet. Build editing forms, toolbars and settings panels with Revo UI.',
-}
+};
 const defaults: RevoUiSectionContent = {
   eyebrow: 'Revo UI · Component library',
   title: 'Build the interface around your data.',
@@ -83,7 +89,7 @@ const defaults: RevoUiSectionContent = {
     settled: 'Invoices marked as paid in this example: {count}.',
     caption: 'Charts and bulk actions. Real components, working together.',
   },
-}
+};
 
 /** Product context and optional page translations share one presentation contract. */
 export function getRevoUiContent(
@@ -92,8 +98,9 @@ export function getRevoUiContent(
 ): RevoUiSectionContent {
   return {
     ...defaults,
-    description: descriptions[product === 'event-scheduler' ? 'scheduler' : product],
+    description:
+      descriptions[product === 'event-scheduler' ? 'scheduler' : product],
     ...overrides,
     preview: { ...defaults.preview, ...overrides.preview },
-  }
+  };
 }

@@ -6,21 +6,23 @@
     aria-label="Comparison actions"
   >
     <a class="rg-btn" :href="primaryLink">{{ primaryLabel }}</a>
-    <a class="rg-btn rg-btn-secondary" :href="secondaryHref">{{ secondaryLabel }}</a>
+    <a class="rg-btn rg-btn-secondary" :href="secondaryHref">{{
+      secondaryLabel
+    }}</a>
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { useRoute } from 'vitepress'
+import { computed } from 'vue';
+import { useRoute } from 'vitepress';
 
 const props = withDefaults(
   defineProps<{
-    inline?: boolean
-    primaryHref?: string
-    primaryLabel?: string
-    secondaryHref?: string
-    secondaryLabel?: string
+    inline?: boolean;
+    primaryHref?: string;
+    primaryLabel?: string;
+    secondaryHref?: string;
+    secondaryLabel?: string;
   }>(),
   {
     primaryHref: '/trial',
@@ -28,20 +30,23 @@ const props = withDefaults(
     secondaryHref: '/pricing#pro-advanced',
     secondaryLabel: 'Buy Pro',
   },
-)
+);
 
-const route = useRoute()
+const route = useRoute();
 const primaryLink = computed(() => {
-  const target = new URL(props.primaryHref, 'https://rv-grid.com')
+  const target = new URL(props.primaryHref, 'https://rv-grid.com');
   if (target.origin !== 'https://rv-grid.com' || target.pathname !== '/trial') {
-    return props.primaryHref
+    return props.primaryHref;
   }
-  if (!target.searchParams.has('source') && route.path.startsWith('/compare/')) {
-    const comparison = route.path.slice('/compare/'.length).replace(/\/$/, '')
-    target.searchParams.set('source', comparison || 'comparisons')
+  if (
+    !target.searchParams.has('source') &&
+    route.path.startsWith('/compare/')
+  ) {
+    const comparison = route.path.slice('/compare/'.length).replace(/\/$/, '');
+    target.searchParams.set('source', comparison || 'comparisons');
   }
-  return `${target.pathname}${target.search}${target.hash}`
-})
+  return `${target.pathname}${target.search}${target.hash}`;
+});
 </script>
 
 <style scoped>

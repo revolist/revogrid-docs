@@ -1,5 +1,5 @@
-import { defineConfig } from 'unocss'
-import { presetWind3 } from '@unocss/preset-wind3'
+import { defineConfig } from 'unocss';
+import { presetWind3 } from '@unocss/preset-wind3';
 
 export default defineConfig({
   presets: [
@@ -14,7 +14,8 @@ export default defineConfig({
   ],
   shortcuts: {
     // Pro's shared _ui.scss owns button variants; utility copies override plugin styles.
-    'rv-switch-label': 'inline-flex items-center gap-2 cursor-pointer select-none text-sm',
+    'rv-switch-label':
+      'inline-flex items-center gap-2 cursor-pointer select-none text-sm',
     'rv-switch-track':
       'relative inline-flex items-center flex-shrink-0 w-9 h-5 rounded-full bg-[var(--rv-ui-switch-track-off)] transition-[background-color] duration-200',
     'rv-switch-thumb':
@@ -41,4 +42,4 @@ export default defineConfig({
       '../../packages/enterprise/plugins/**/*.{html,js,ts,jsx,tsx,vue}',
     ],
   },
-})
+});

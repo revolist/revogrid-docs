@@ -1,5 +1,9 @@
 <template>
-  <section id="matrix" class="excel-story-section" aria-labelledby="matrix-title">
+  <section
+    id="matrix"
+    class="excel-story-section"
+    aria-labelledby="matrix-title"
+  >
     <div class="excel-container">
       <div class="excel-story-heading">
         <div>
@@ -30,8 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import type { ExcelLandingContent } from './excelLandingContent'
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['capability'] }>()
+defineProps<{ content: ExcelLandingContent['capability'] }>();
 </script>

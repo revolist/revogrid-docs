@@ -1,24 +1,30 @@
 <template>
   <div class="benchmark-live-demo">
     <HRDemo v-if="shouldRender" />
-    <div v-else-if="!isAutomated" class="benchmark-live-demo__loading" role="status">
+    <div
+      v-else-if="!isAutomated"
+      class="benchmark-live-demo__loading"
+      role="status"
+    >
       Loading the interactive benchmark…
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent, onMounted, ref } from 'vue'
+import { defineAsyncComponent, onMounted, ref } from 'vue';
 
-const HRDemo = defineAsyncComponent(() => import('@revogrid-demos/core-free/src/hr.vue'))
-const shouldRender = ref(false)
-const isAutomated = ref(false)
+const HRDemo = defineAsyncComponent(
+  () => import('@revogrid-demos/core-free/src/hr.vue'),
+);
+const shouldRender = ref(false);
+const isAutomated = ref(false);
 
 onMounted(() => {
-  const searchParams = new URLSearchParams(window.location.search)
-  isAutomated.value = searchParams.has('automated')
-  shouldRender.value = !isAutomated.value
-})
+  const searchParams = new URLSearchParams(window.location.search);
+  isAutomated.value = searchParams.has('automated');
+  shouldRender.value = !isAutomated.value;
+});
 </script>
 
 <style scoped>

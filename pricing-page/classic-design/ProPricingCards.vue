@@ -1,29 +1,51 @@
 <template>
   <div
-    :class="['pricing-grid', `pricing-grid--${variant}`, { 'with-enterprise': includeEnterprise }]"
+    :class="[
+      'pricing-grid',
+      `pricing-grid--${variant}`,
+      { 'with-enterprise': includeEnterprise },
+    ]"
   >
     <div class="price-card">
       <div class="card-label subtle">Pro Lite</div>
       <div class="card-name">Pro Lite</div>
       <div class="card-tagline">
-        For teams building production data apps that need advanced column types and export.
+        For teams building production data apps that need advanced column types
+        and export.
       </div>
       <div class="card-price-row">
         <span class="price-currency">$</span>
         <span class="price-num">{{ lightUsdYr }}</span>
-        <span v-if="lightCompareAtUsdYr" class="price-compare">${{ lightCompareAtUsdYr }}</span>
-        <span v-if="lightPromotion" class="price-discount">{{ lightPromotion.discountLabel }}</span>
+        <span v-if="lightCompareAtUsdYr" class="price-compare"
+          >${{ lightCompareAtUsdYr }}</span
+        >
+        <span v-if="lightPromotion" class="price-discount">{{
+          lightPromotion.discountLabel
+        }}</span>
         <span class="price-period">/ year</span>
       </div>
-      <div v-if="lightPromotion" class="price-promo">{{ lightPromotion.label }} discount</div>
+      <div v-if="lightPromotion" class="price-promo">
+        {{ lightPromotion.label }} discount
+      </div>
       <div class="price-note">1 developer seat · 1 app usage</div>
-      <a :href="lightPrice.link" class="card-cta ghost" @click="handleStripeClientReferenceClick"
+      <a
+        :href="lightPrice.link"
+        class="card-cta ghost"
+        @click="handleStripeClientReferenceClick"
         >Start Pro Lite</a
       >
       <div class="card-divider"></div>
       <ul class="card-features">
-        <li v-for="feature in PRO_LIGHT_FEATURES" :key="feature" class="card-feature">
-          <VPImage class="feat-icon check" :image="{ src: 'check.svg' }" aria-hidden="true" />
+        <li
+          v-for="feature in PRO_LIGHT_FEATURES"
+          :key="feature"
+          class="card-feature"
+        >
+          <VPImage
+            class="feat-icon check"
+            :image="{ src: 'check.svg' }"
+            aria-hidden="true"
+          />
           <span>{{ feature }}</span>
         </li>
       </ul>
@@ -46,8 +68,12 @@
         }}</span>
         <span class="price-period">/ year</span>
       </div>
-      <div v-if="advancedPromotion" class="price-promo">{{ advancedPromotion.label }} discount</div>
-      <div class="price-note">1 developer seat · Unlimited production usage</div>
+      <div v-if="advancedPromotion" class="price-promo">
+        {{ advancedPromotion.label }} discount
+      </div>
+      <div class="price-note">
+        1 developer seat · Unlimited production usage
+      </div>
       <a
         :href="advancedPrice.link"
         class="card-cta primary"
@@ -56,8 +82,16 @@
       >
       <div class="card-divider"></div>
       <ul class="card-features">
-        <li v-for="feature in PRO_ADV_FEATURES" :key="feature" class="card-feature">
-          <VPImage class="feat-icon check" :image="{ src: 'check.svg' }" aria-hidden="true" />
+        <li
+          v-for="feature in PRO_ADV_FEATURES"
+          :key="feature"
+          class="card-feature"
+        >
+          <VPImage
+            class="feat-icon check"
+            :image="{ src: 'check.svg' }"
+            aria-hidden="true"
+          />
           <span>{{ feature }}</span>
         </li>
       </ul>
@@ -67,17 +101,28 @@
       <div class="card-label purple">Enterprise</div>
       <div class="card-name">Enterprise</div>
       <div class="card-tagline">
-        For large teams that need custom contracts, SLA support, and dedicated engineering.
+        For large teams that need custom contracts, SLA support, and dedicated
+        engineering.
       </div>
       <div class="card-price-row">
         <span class="price-num">&nbsp;</span>
       </div>
       <div class="price-note">&nbsp;</div>
-      <a href="mailto:contact@revolist.eu" class="card-cta ghost-purple">Contact Sales</a>
+      <a href="mailto:contact@revolist.eu" class="card-cta ghost-purple"
+        >Contact Sales</a
+      >
       <div class="card-divider"></div>
       <ul class="card-features">
-        <li v-for="feature in ENTERPRISE_FEATURES" :key="feature" class="card-feature">
-          <VPImage class="feat-icon ent" :image="{ src: 'check.svg' }" aria-hidden="true" />
+        <li
+          v-for="feature in ENTERPRISE_FEATURES"
+          :key="feature"
+          class="card-feature"
+        >
+          <VPImage
+            class="feat-icon ent"
+            :image="{ src: 'check.svg' }"
+            aria-hidden="true"
+          />
           <span>{{ feature }}</span>
         </li>
       </ul>
@@ -86,30 +131,34 @@
 </template>
 
 <script lang="ts" setup>
-import VPImage from '../../.vitepress/theme/VPImage.vue'
-import { resolvePlanPrice } from '../prices'
-import { handleStripeClientReferenceClick } from '../stripeClientReference'
-import { ENTERPRISE_FEATURES, PRO_ADV_FEATURES, PRO_LIGHT_FEATURES } from './pricingPlans'
+import VPImage from '../../.vitepress/theme/VPImage.vue';
+import { resolvePlanPrice } from '../prices';
+import { handleStripeClientReferenceClick } from '../stripeClientReference';
+import {
+  ENTERPRISE_FEATURES,
+  PRO_ADV_FEATURES,
+  PRO_LIGHT_FEATURES,
+} from './pricingPlans';
 
 withDefaults(
   defineProps<{
-    includeEnterprise?: boolean
-    variant?: 'pricing' | 'tiers'
+    includeEnterprise?: boolean;
+    variant?: 'pricing' | 'tiers';
   }>(),
   {
     includeEnterprise: false,
     variant: 'tiers',
   },
-)
+);
 
-const lightPrice = resolvePlanPrice('light')
-const advancedPrice = resolvePlanPrice('advanced')
-const lightUsdYr = lightPrice.year
-const lightCompareAtUsdYr = lightPrice.compareAtYear
-const lightPromotion = lightPrice.promotion
-const advUsdYr = advancedPrice.year
-const advancedCompareAtUsdYr = advancedPrice.compareAtYear
-const advancedPromotion = advancedPrice.promotion
+const lightPrice = resolvePlanPrice('light');
+const advancedPrice = resolvePlanPrice('advanced');
+const lightUsdYr = lightPrice.year;
+const lightCompareAtUsdYr = lightPrice.compareAtYear;
+const lightPromotion = lightPrice.promotion;
+const advUsdYr = advancedPrice.year;
+const advancedCompareAtUsdYr = advancedPrice.compareAtYear;
+const advancedPromotion = advancedPrice.promotion;
 </script>
 
 <style lang="scss" scoped>
@@ -158,7 +207,11 @@ const advancedPromotion = advancedPrice.promotion
 
   &.featured {
     border-color: var(--vp-c-brand-2);
-    background: linear-gradient(145deg, var(--vp-c-brand-soft), var(--vp-c-bg-soft));
+    background: linear-gradient(
+      145deg,
+      var(--vp-c-brand-soft),
+      var(--vp-c-bg-soft)
+    );
   }
 }
 
@@ -187,8 +240,13 @@ const advancedPromotion = advancedPrice.promotion
   }
 
   &.purple {
-    background: color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 15%, transparent);
-    border: 1px solid color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 30%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--purple, oklch(0.65 0.22 290)) 15%,
+      transparent
+    );
+    border: 1px solid
+      color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 30%, transparent);
     color: oklch(0.75 0.18 290);
   }
 }
@@ -307,10 +365,15 @@ const advancedPromotion = advancedPrice.promotion
 
   &.ghost-purple {
     background: none;
-    border: 1px solid color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 40%, transparent);
+    border: 1px solid
+      color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 40%, transparent);
 
     &:hover {
-      background: color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 8%, transparent);
+      background: color-mix(
+        in srgb,
+        var(--purple, oklch(0.65 0.22 290)) 8%,
+        transparent
+      );
     }
   }
 }
@@ -353,7 +416,11 @@ const advancedPromotion = advancedPrice.promotion
 }
 
 .enterprise-tile {
-  border-color: color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 30%, transparent);
+  border-color: color-mix(
+    in srgb,
+    var(--purple, oklch(0.65 0.22 290)) 30%,
+    transparent
+  );
   background: linear-gradient(
     145deg,
     color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 6%, transparent),
@@ -361,7 +428,11 @@ const advancedPromotion = advancedPrice.promotion
   );
 
   &:hover {
-    border-color: color-mix(in srgb, var(--purple, oklch(0.65 0.22 290)) 50%, transparent);
+    border-color: color-mix(
+      in srgb,
+      var(--purple, oklch(0.65 0.22 290)) 50%,
+      transparent
+    );
   }
 }
 </style>

@@ -2,7 +2,9 @@
   <section class="feature-stats">
     <div class="container">
       <p class="eyebrow">Why RevoGrid</p>
-      <h2 class="section-title">Everything a production<br />data grid needs.</h2>
+      <h2 class="section-title">
+        Everything a production<br />data grid needs.
+      </h2>
       <div class="cols">
         <a class="col" v-for="f in features" :key="f.title" :href="f.href">
           <div class="col-icon">{{ f.icon }}</div>
@@ -22,10 +24,10 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue'
-import { useHomeLink } from '../useHomeLink'
+import { computed } from 'vue';
+import { useHomeLink } from '../useHomeLink';
 
-const { homeLink } = useHomeLink()
+const { homeLink } = useHomeLink();
 
 const FEATURES = [
   {
@@ -35,7 +37,12 @@ const FEATURES = [
     desc: 'Virtual DOM rendering, row virtualization, and lazy column loading keep the UI fluid — even with half a million rows.',
     stat: '500K',
     statLabel: 'rows at 60fps',
-    tags: ['Virtual scroll', 'Lazy load', 'Column virtualization', 'Batch render'],
+    tags: [
+      'Virtual scroll',
+      'Lazy load',
+      'Column virtualization',
+      'Batch render',
+    ],
   },
   {
     icon: '🧩',
@@ -55,14 +62,14 @@ const FEATURES = [
     statLabel: 'framework targets',
     tags: ['React', 'Vue', 'Angular', 'Svelte', 'Vanilla JS'],
   },
-]
+];
 
 const features = computed(() =>
-  FEATURES.map(feature => ({
+  FEATURES.map((feature) => ({
     ...feature,
     href: homeLink(feature.href),
   })),
-)
+);
 </script>
 
 <style lang="scss" scoped>

@@ -5,9 +5,10 @@ import './styles.css';
 import App from './App';
 import UiQuickStart from './UiQuickStart';
 
-const Example = new URLSearchParams(location.search).get('example') === 'quick-start'
-  ? UiQuickStart
-  : App;
+const Example =
+  new URLSearchParams(location.search).get('example') === 'quick-start'
+    ? UiQuickStart
+    : App;
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

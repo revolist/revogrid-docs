@@ -4,7 +4,8 @@ export const ADVANCED_GRID_SHOWCASES = [
     id: 'campaign-performance',
     slug: 'ads-analytics',
     title: 'Ads Analytics',
-    description: 'Explore acquisition and paid media performance across campaigns.',
+    description:
+      'Explore acquisition and paid media performance across campaigns.',
     directory: 'campaigns',
     source: 'campaigns.ts',
   },
@@ -27,7 +28,8 @@ export const ADVANCED_GRID_SHOWCASES = [
   {
     id: 'project-budget',
     title: 'Project Budget Tracker',
-    description: 'Track project budgets, actuals, forecasts, and remaining work.',
+    description:
+      'Track project budgets, actuals, forecasts, and remaining work.',
     directory: 'budget',
     source: 'budget.ts',
   },
@@ -35,7 +37,8 @@ export const ADVANCED_GRID_SHOWCASES = [
     id: 'service-visits',
     slug: 'visit-planner',
     title: 'Visit Planner',
-    description: 'Plan contractor coverage across a rolling facilities schedule.',
+    description:
+      'Plan contractor coverage across a rolling facilities schedule.',
     directory: 'visits',
     source: 'visits.ts',
   },
@@ -74,7 +77,8 @@ export const ADVANCED_GRID_SHOWCASES = [
     id: 'scale-up-index',
     slug: 'growth-explorer',
     title: 'Growth Explorer',
-    description: 'Explore company growth rankings and screen businesses by region.',
+    description:
+      'Explore company growth rankings and screen businesses by region.',
     directory: 'scale-ups',
     source: 'scale-ups.ts',
   },
@@ -89,10 +93,12 @@ export const ADVANCED_GRID_SHOWCASES = [
     id: 'patient-cohorts',
     slug: 'patient-access',
     title: 'Patient Access',
-    description: 'Explore care navigation signals for referral and appointment planning.',
+    description:
+      'Explore care navigation signals for referral and appointment planning.',
     directory: 'patient-cohorts',
     source: 'patient-cohorts.ts',
   },
-] as const
+] as const;
 
-export type AdvancedGridShowcaseId = (typeof ADVANCED_GRID_SHOWCASES)[number]['id']
+export type AdvancedGridShowcaseId =
+  (typeof ADVANCED_GRID_SHOWCASES)[number]['id'];

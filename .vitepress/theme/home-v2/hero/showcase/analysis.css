@@ -250,7 +250,11 @@ tr:last-child .budget-cell::before {
 }
 .grid-sheet [data-grid-edited] {
   position: relative;
-  background-color: color-mix(in srgb, var(--preview-accent) 9%, var(--preview-surface));
+  background-color: color-mix(
+    in srgb,
+    var(--preview-accent) 9%,
+    var(--preview-surface)
+  );
 }
 .grid-sheet [data-grid-edited]::after {
   content: '';

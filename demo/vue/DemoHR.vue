@@ -49,7 +49,9 @@
         >
           <span
             >Render Time:
-            <code>{{ renderTime ? `${renderTime.toFixed(2)} ms` : 'N/A' }}</code></span
+            <code>{{
+              renderTime ? `${renderTime.toFixed(2)} ms` : 'N/A'
+            }}</code></span
           >
         </el-tooltip>
         <el-tooltip
@@ -88,22 +90,22 @@
   </ClientOnly>
 </template>
 <script lang="ts" setup>
-import { computed, onMounted, ref } from 'vue'
-import { useData } from 'vitepress'
+import { computed, onMounted, ref } from 'vue';
+import { useData } from 'vitepress';
 import VGrid, {
   BasePlugin,
   type ColumnGrouping,
   type ColumnRegular,
   type PluginProviders,
-} from '@revolist/vue3-datagrid'
+} from '@revolist/vue3-datagrid';
 
-import { ElSelectV2 } from 'element-plus'
-import 'element-plus/es/components/select-v2/style/css'
-import 'element-plus/theme-chalk/dark/css-vars.css'
-import { getHRData } from './demoHR.api'
-import type { OptionType } from 'element-plus/es/components/select-v2/src/select.types.mjs'
+import { ElSelectV2 } from 'element-plus';
+import 'element-plus/es/components/select-v2/style/css';
+import 'element-plus/theme-chalk/dark/css-vars.css';
+import { getHRData } from './demoHR.api';
+import type { OptionType } from 'element-plus/es/components/select-v2/src/select.types.mjs';
 
-import { usePerformance } from './usePerformance'
+import { usePerformance } from './usePerformance';
 
 const {
   renderTime,
@@ -112,44 +114,44 @@ const {
   measureRenderTime,
   measureScrollFPS,
   startMemoryMonitor,
-} = usePerformance()
+} = usePerformance();
 
-const { isDark } = useData()
+const { isDark } = useData();
 function generateHeader(index: number) {
-  const asciiFirstLetter = 65
-  const lettersCount = 26
-  let div = index + 1
-  let label = ''
-  let pos
+  const asciiFirstLetter = 65;
+  const lettersCount = 26;
+  let div = index + 1;
+  let label = '';
+  let pos;
   while (div > 0) {
-    pos = (div - 1) % lettersCount
-    label = String.fromCharCode(asciiFirstLetter + pos) + label
-    div = parseInt(((div - pos) / lettersCount).toString(), 10)
+    pos = (div - 1) % lettersCount;
+    label = String.fromCharCode(asciiFirstLetter + pos) + label;
+    div = parseInt(((div - pos) / lettersCount).toString(), 10);
   }
-  return label
+  return label;
 }
 
-const selectLoading = ref(false)
+const selectLoading = ref(false);
 
-let size = ref(0)
+let size = ref(0);
 const currentSourceSize = computed({
   get() {
-    return size.value
+    return size.value;
   },
   set(value) {
-    selectLoading.value = true
-    size.value = value
+    selectLoading.value = true;
+    size.value = value;
     getHRData(value).then(
-      async data => {
-        gridData.value = data
-        selectLoading.value = false
+      async (data) => {
+        gridData.value = data;
+        selectLoading.value = false;
       },
       () => {
-        selectLoading.value = false
+        selectLoading.value = false;
       },
-    )
+    );
   },
-})
+});
 
 const options: OptionType[] = [
   { value: 0, label: '100 rows, 100 columns 🔋️️️' },
@@ -158,34 +160,34 @@ const options: OptionType[] = [
   { value: 3, label: '100,000 rows, 100 columns 🚀' },
   { value: 4, label: '200,000 rows, 100 columns 💥' },
   { value: 5, label: '400,000 rows, 100 columns 💥' },
-]
+];
 
-const gridColumnTypes = ref<{ [name: string]: any }>({})
-const gridColumns = ref<(ColumnGrouping | ColumnRegular)[]>([])
-const gridData = ref<any>([])
-const colsNumber = 100
+const gridColumnTypes = ref<{ [name: string]: any }>({});
+const gridColumns = ref<(ColumnGrouping | ColumnRegular)[]>([]);
+const gridData = ref<any>([]);
+const colsNumber = 100;
 const plugins = [
   class Plugin extends BasePlugin {
     constructor(r: HTMLRevoGridElement, p: PluginProviders) {
-      super(r, p)
-      this.addEventListener('rowdragstart', e => {
-        e.detail.text = e.detail.model['name']
-      })
+      super(r, p);
+      this.addEventListener('rowdragstart', (e) => {
+        e.detail.text = e.detail.model['name'];
+      });
     }
   },
-]
+];
 
 function getColorByAge(age: number): string {
   if (age <= 12) {
-    return 'lightblue'
+    return 'lightblue';
   } else if (age >= 13 && age <= 19) {
-    return 'green'
+    return 'green';
   } else if (age >= 20 && age <= 35) {
-    return 'orange'
+    return 'orange';
   } else if (age >= 36 && age <= 60) {
-    return 'purple'
+    return 'purple';
   } else {
-    return 'grey'
+    return 'grey';
   }
 }
 
@@ -194,17 +196,17 @@ onMounted(async () => {
     date: new (await import('@revolist/revogrid-column-date')).default(),
     number: new (await import('@revolist/revogrid-column-numeral')).default(),
     select: new (await import('@revolist/revogrid-column-select')).default(),
-  }
-  gridData.value = []
+  };
+  gridData.value = [];
 
   // @ts-ignore
-  const { people } = await import('@/json/people.json')
+  const { people } = await import('@/json/people.json');
   const dropdownSource = Object.keys(
     people.reduce((r: Record<string, string>, p: Record<string, any>) => {
-      r[p.company] = p.company
-      return r
+      r[p.company] = p.company;
+      return r;
     }, {}),
-  )
+  );
   const columns: (ColumnGrouping | ColumnRegular)[] = [
     {
       name: 'Name group',
@@ -265,7 +267,7 @@ onMounted(async () => {
                 },
               }),
               props.value,
-            ]
+            ];
           },
         },
         {
@@ -294,7 +296,15 @@ onMounted(async () => {
             ),
 
           columnType: 'select',
-          source: ['blue', 'green', 'brown', 'dimgrey', 'dodgerblue', 'deeppink', 'maroon'],
+          source: [
+            'blue',
+            'green',
+            'brown',
+            'dimgrey',
+            'dodgerblue',
+            'deeppink',
+            'maroon',
+          ],
         },
       ] as ColumnRegular[],
     },
@@ -304,28 +314,28 @@ onMounted(async () => {
       columnType: 'date',
       size: 150,
     },
-  ]
+  ];
 
   for (let j = 0; j < colsNumber; j++) {
     columns.push({
       name: generateHeader(j),
       prop: j,
       columnType: 'number',
-    })
+    });
   }
-  gridColumns.value = columns
-  setData(currentSourceSize.value)
+  gridColumns.value = columns;
+  setData(currentSourceSize.value);
 
-  measureRenderTime('revo-grid')
-  measureScrollFPS('revo-grid')
-  startMemoryMonitor()
-})
+  measureRenderTime('revo-grid');
+  measureScrollFPS('revo-grid');
+  startMemoryMonitor();
+});
 
 const setData = async (mode: number) => {
-  selectLoading.value = true
-  gridData.value = await getHRData(mode)
-  selectLoading.value = false
-}
+  selectLoading.value = true;
+  gridData.value = await getHRData(mode);
+  selectLoading.value = false;
+};
 </script>
 
 <style lang="scss" scoped>

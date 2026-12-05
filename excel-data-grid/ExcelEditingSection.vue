@@ -1,5 +1,9 @@
 <template>
-  <section id="editing" class="excel-story-section" aria-labelledby="editing-title">
+  <section
+    id="editing"
+    class="excel-story-section"
+    aria-labelledby="editing-title"
+  >
     <div class="excel-container">
       <div class="excel-story-heading">
         <div>
@@ -51,19 +55,22 @@
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ColumnDropdown } from '@revolist/revogrid-pro'
-import ExcelHighlightedCode from './ExcelHighlightedCode.vue'
-import ExcelRevoGrid from './ExcelRevoGrid.vue'
-import { excelBoldFormat, excelMonoRightFormat } from './excelFormattingPlugins'
-import type { ExcelLandingContent } from './excelLandingContent'
+import { ref } from 'vue';
+import { ColumnDropdown } from '@revolist/revogrid-pro';
+import ExcelHighlightedCode from './ExcelHighlightedCode.vue';
+import ExcelRevoGrid from './ExcelRevoGrid.vue';
+import {
+  excelBoldFormat,
+  excelMonoRightFormat,
+} from './excelFormattingPlugins';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-const props = defineProps<{ content: ExcelLandingContent['editing'] }>()
+const props = defineProps<{ content: ExcelLandingContent['editing'] }>();
 
 const eventCode = `grid.addEventListener('beforeedit',
-  event => validate(event.detail))`
-const editingContextMenu = {}
-const editingColumnTypes = { statusDropdown: ColumnDropdown }
+  event => validate(event.detail))`;
+const editingContextMenu = {};
+const editingColumnTypes = { statusDropdown: ColumnDropdown };
 
 const editingRows = ref([
   {
@@ -122,11 +129,21 @@ const editingRows = ref([
     delivery: '2026-09-12',
     status: 'Confirmed',
   },
-])
+]);
 const editingColumns = [
-  { name: 'Supplier', prop: 'supplier', size: 188, dataGridFormat: excelBoldFormat },
+  {
+    name: 'Supplier',
+    prop: 'supplier',
+    size: 188,
+    dataGridFormat: excelBoldFormat,
+  },
   { name: 'SKU', prop: 'sku', size: 108 },
-  { name: 'Unit cost', prop: 'cost', size: 92, dataGridFormat: excelMonoRightFormat },
+  {
+    name: 'Unit cost',
+    prop: 'cost',
+    size: 92,
+    dataGridFormat: excelMonoRightFormat,
+  },
   { name: 'Qty', prop: 'qty', size: 88, dataGridFormat: excelMonoRightFormat },
   { name: 'Delivery', prop: 'delivery', size: 112 },
   {
@@ -136,9 +153,10 @@ const editingColumns = [
     columnType: 'statusDropdown',
     source: ['Confirmed', 'Pending', 'Delayed'],
   },
-]
-const editMessage = ref(props.content.eventDetail)
+];
+const editMessage = ref(props.content.eventDetail);
 function onEdit() {
-  editMessage.value = 'Edit committed. The source and lifecycle event now contain the new value.'
+  editMessage.value =
+    'Edit committed. The source and lifecycle event now contain the new value.';
 }
 </script>

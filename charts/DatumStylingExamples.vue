@@ -1,9 +1,15 @@
 <template>
-  <section class="datum-styling-examples" aria-labelledby="datum-styling-heading">
-    <h2 id="datum-styling-heading">Give a moment in your data its own style.</h2>
+  <section
+    class="datum-styling-examples"
+    aria-labelledby="datum-styling-heading"
+  >
+    <h2 id="datum-styling-heading">
+      Give a moment in your data its own style.
+    </h2>
     <p>
-      Highlight a decline, a recovery or an unusual observation with authored segment and datum
-      styles. The values and source identities stay the same. Toggle the styles to compare.
+      Highlight a decline, a recovery or an unusual observation with authored
+      segment and datum styles. The values and source identities stay the same.
+      Toggle the styles to compare.
     </p>
     <label class="style-switch"
       ><input v-model="enabled" type="checkbox" /> Show authored styles</label
@@ -12,24 +18,35 @@
       <article>
         <h3>A dashed decline. A gradient recovery.</h3>
         <p>
-          A diamond marks March; directed segment rules style February → March and March → April.
+          A diamond marks March; directed segment rules style February → March
+          and March → April.
         </p>
-        <div class="styling-canvas"><LiveChart type="line" eager :example="lineExample" /></div>
-        <ChartsCodeExample label="View line styling code"><DatumLineSource /></ChartsCodeExample>
+        <div class="styling-canvas">
+          <LiveChart type="line" eager :example="lineExample" />
+        </div>
+        <ChartsCodeExample label="View line styling code"
+          ><DatumLineSource
+        /></ChartsCodeExample>
       </article>
       <article>
         <h3>One observation, a different finish.</h3>
-        <p>March uses a diagonal pattern; June uses a gradient. Every bar retains its raw value.</p>
+        <p>
+          March uses a diagonal pattern; June uses a gradient. Every bar retains
+          its raw value.
+        </p>
         <div class="styling-canvas">
           <LiveChart type="groupedColumn" eager :example="barExample" />
         </div>
-        <ChartsCodeExample label="View column styling code"><DatumBarSource /></ChartsCodeExample>
+        <ChartsCodeExample label="View column styling code"
+          ><DatumBarSource
+        /></ChartsCodeExample>
       </article>
     </div>
     <p class="styling-note">
-      Rules use actual dataset IDs and are saved with the chart. Segment rules apply to line and
-      area outlines; marker policies apply to supported line and scatter glyphs. Custom datum
-      encoding uses individual SVG marks, with an explicit fallback from batched SVG or WebGL.
+      Rules use actual dataset IDs and are saved with the chart. Segment rules
+      apply to line and area outlines; marker policies apply to supported line
+      and scatter glyphs. Custom datum encoding uses individual SVG marks, with
+      an explicit fallback from batched SVG or WebGL.
       <a href="https://pro.rv-grid.com/guides/charts/tools/datum-styling/"
         >Explore styling options</a
       >.
@@ -38,22 +55,26 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
-import { createChartDataset, type ChartOptions, type ChartDatumEncoding } from '@revolist/charts'
-import LiveChart from './LiveChart.vue'
-import ChartsCodeExample from './ChartsCodeExample.vue'
-import DatumLineSource from '../.vitepress/theme/components/charts/DatumLineSource.md'
-import DatumBarSource from '../.vitepress/theme/components/charts/DatumBarSource.md'
+import { computed, ref } from 'vue';
+import {
+  createChartDataset,
+  type ChartOptions,
+  type ChartDatumEncoding,
+} from '@revolist/charts';
+import LiveChart from './LiveChart.vue';
+import ChartsCodeExample from './ChartsCodeExample.vue';
+import DatumLineSource from '../.vitepress/theme/components/charts/DatumLineSource.md';
+import DatumBarSource from '../.vitepress/theme/components/charts/DatumBarSource.md';
 
-const enabled = ref(true)
+const enabled = ref(true);
 const dataset = createChartDataset(
   [40, 65, 50, 82, 75, 105].map((revenue, index) => ({
     month: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'][index],
     revenue,
   })),
   { category: { field: 'month' }, series: [{ field: 'revenue' }] },
-)
-const ids = dataset.categories.map(category => category.id)
+);
+const ids = dataset.categories.map((category) => category.id);
 const recovery = {
   type: 'linearGradient' as const,
   direction: 'horizontal' as const,
@@ -61,10 +82,15 @@ const recovery = {
     { offset: 0, color: '#0f766e' },
     { offset: 1, color: '#22c55e' },
   ],
-}
+};
 const lineEncoding: ChartDatumEncoding = {
   style: { stroke: '#6647f0', strokeWidth: 3, marker: 'circle', markerSize: 5 },
-  datums: [{ categoryId: ids[2], style: { marker: 'diamond', markerSize: 9, fill: '#c2410c' } }],
+  datums: [
+    {
+      categoryId: ids[2],
+      style: { marker: 'diamond', markerSize: 9, fill: '#c2410c' },
+    },
+  ],
   segments: [
     {
       from: ids[1],
@@ -73,13 +99,18 @@ const lineEncoding: ChartDatumEncoding = {
     },
     { from: ids[2], to: ids[3], style: { stroke: recovery, strokeWidth: 5 } },
   ],
-}
+};
 const barEncoding: ChartDatumEncoding = {
   datums: [
     {
       categoryId: ids[2],
       style: {
-        fill: { type: 'pattern', pattern: 'diagonal', color: '#7c3aed', size: 8 },
+        fill: {
+          type: 'pattern',
+          pattern: 'diagonal',
+          color: '#7c3aed',
+          size: 8,
+        },
         stroke: '#7c3aed',
         strokeWidth: 2,
       },
@@ -97,7 +128,7 @@ const barEncoding: ChartDatumEncoding = {
       },
     },
   ],
-}
+};
 function example(
   encoding: ChartDatumEncoding,
 ): Pick<ChartOptions, 'dataset' | 'seriesOverrides' | 'axes' | 'presentation'> {
@@ -106,10 +137,10 @@ function example(
     axes: { y: { min: 0, max: 120 } },
     presentation: { legendPosition: 'none' },
     seriesOverrides: enabled.value ? { revenue: { encoding } } : {},
-  }
+  };
 }
-const lineExample = computed(() => example(lineEncoding))
-const barExample = computed(() => example(barEncoding))
+const lineExample = computed(() => example(lineEncoding));
+const barExample = computed(() => example(barEncoding));
 </script>
 
 <style scoped>

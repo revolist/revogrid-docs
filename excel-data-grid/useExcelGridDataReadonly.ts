@@ -1,4 +1,4 @@
-const connectedGrids = new WeakSet<HTMLRevoGridElement>()
+const connectedGrids = new WeakSet<HTMLRevoGridElement>();
 
 /**
  * Block value-changing grid lifecycles without setting RevoGrid's global
@@ -9,18 +9,18 @@ export function useExcelGridDataReadonly(
   isEnabled: () => boolean,
 ) {
   const preventDataMutation = (event: Event) => {
-    if (isEnabled()) event.preventDefault()
-  }
+    if (isEnabled()) event.preventDefault();
+  };
 
   const connectDataReadonly = () => {
-    const grid = getGridElement()
-    if (!grid || connectedGrids.has(grid)) return
-    connectedGrids.add(grid)
-    grid.addEventListener('beforeeditstart', preventDataMutation)
-    grid.addEventListener('beforeedit', preventDataMutation)
-    grid.addEventListener('beforeautofill', preventDataMutation)
-    grid.addEventListener('beforepasteapply', preventDataMutation)
-  }
+    const grid = getGridElement();
+    if (!grid || connectedGrids.has(grid)) return;
+    connectedGrids.add(grid);
+    grid.addEventListener('beforeeditstart', preventDataMutation);
+    grid.addEventListener('beforeedit', preventDataMutation);
+    grid.addEventListener('beforeautofill', preventDataMutation);
+    grid.addEventListener('beforepasteapply', preventDataMutation);
+  };
 
-  return { connectDataReadonly }
+  return { connectDataReadonly };
 }

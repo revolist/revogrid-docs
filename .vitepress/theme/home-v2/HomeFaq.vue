@@ -21,25 +21,29 @@
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
-import HomeSectionHeader from './HomeSectionHeader.vue'
-import { linkProductMentions, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import { ref } from 'vue';
+import HomeSectionHeader from './HomeSectionHeader.vue';
+import {
+  linkProductMentions,
+  type HomeV2Record,
+  useHomeV2Links,
+} from './homeV2Utils';
 
 defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 
-const openFaqs = ref<Record<number, boolean>>({ 0: true })
-const { linkOf } = useHomeV2Links()
+const openFaqs = ref<Record<number, boolean>>({ 0: true });
+const { linkOf } = useHomeV2Links();
 
 function answerHtml(answer?: string) {
-  return linkProductMentions(answer, linkOf)
+  return linkProductMentions(answer, linkOf);
 }
 
 function toggleFaq(index: number) {
   openFaqs.value = {
     ...openFaqs.value,
     [index]: !openFaqs.value[index],
-  }
+  };
 }
 </script>

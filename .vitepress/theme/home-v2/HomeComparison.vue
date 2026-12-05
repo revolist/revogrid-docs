@@ -40,14 +40,19 @@
 </template>
 
 <script lang="ts" setup>
-import HomeSectionHeader from './HomeSectionHeader.vue'
-import { comparisonClass, comparisonText, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import HomeSectionHeader from './HomeSectionHeader.vue';
+import {
+  comparisonClass,
+  comparisonText,
+  type HomeV2Record,
+  useHomeV2Links,
+} from './homeV2Utils';
 
-const { linkOf } = useHomeV2Links()
+const { linkOf } = useHomeV2Links();
 
 defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 </script>
 <style lang="scss" scoped>
 .rg-comparison-wrap {

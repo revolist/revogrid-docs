@@ -19,50 +19,59 @@
 </template>
 
 <script lang="ts" setup>
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
-import RevoGrid from '@revolist/vue3-datagrid'
-import { GanttPlugin } from '@revolist/gantt'
-import { assignments, calendars, columns, ganttConfig, resources, tasks } from './ganttPreviewData'
-import type { GanttLandingPage } from './ganttLanding'
-import ProductPreviewFrame from './ProductPreviewFrame.vue'
-import '@revolist/gantt/styles.css'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue';
+import RevoGrid from '@revolist/vue3-datagrid';
+import { GanttPlugin } from '@revolist/gantt';
+import {
+  assignments,
+  calendars,
+  columns,
+  ganttConfig,
+  resources,
+  tasks,
+} from './ganttPreviewData';
+import type { GanttLandingPage } from './ganttLanding';
+import ProductPreviewFrame from './ProductPreviewFrame.vue';
+import '@revolist/gantt/styles.css';
 
 defineProps<{
-  preview: GanttLandingPage['preview']
-  isDark: boolean
-}>()
+  preview: GanttLandingPage['preview'];
+  isDark: boolean;
+}>();
 
-const plugins = ref([GanttPlugin])
+const plugins = ref([GanttPlugin]);
 const gridRef = ref<
-  (InstanceType<typeof RevoGrid> & { $el?: HTMLRevoGridElement }) | HTMLRevoGridElement | null
->(null)
-let applyFrame = 0
+  | (InstanceType<typeof RevoGrid> & { $el?: HTMLRevoGridElement })
+  | HTMLRevoGridElement
+  | null
+>(null);
+let applyFrame = 0;
 
 function getGridEl(): HTMLRevoGridElement | null {
-  const refValue = gridRef.value
-  if (!refValue) return null
-  return '$el' in refValue ? (refValue.$el ?? null) : refValue
+  const refValue = gridRef.value;
+  if (!refValue) return null;
+  return '$el' in refValue ? (refValue.$el ?? null) : refValue;
 }
 
 function applyGanttProperties() {
-  const grid = getGridEl()
-  if (!grid) return
+  const grid = getGridEl();
+  if (!grid) return;
 
-  grid.ganttCalendars = calendars
-  grid.ganttDependencies = []
-  grid.ganttResources = resources
-  grid.ganttAssignments = assignments
-  grid.gantt = ganttConfig
+  grid.ganttCalendars = calendars;
+  grid.ganttDependencies = [];
+  grid.ganttResources = resources;
+  grid.ganttAssignments = assignments;
+  grid.gantt = ganttConfig;
 }
 
 onMounted(async () => {
-  await nextTick()
-  applyFrame = requestAnimationFrame(applyGanttProperties)
-})
+  await nextTick();
+  applyFrame = requestAnimationFrame(applyGanttProperties);
+});
 
 onBeforeUnmount(() => {
-  cancelAnimationFrame(applyFrame)
-})
+  cancelAnimationFrame(applyFrame);
+});
 </script>
 
 <style lang="scss" scoped>

@@ -5,12 +5,12 @@
   </div>
 </template>
 <script setup lang="ts">
-import '@revolist/ui/styles.css'
-import RevoUiRevenue from './RevoUiRevenue.vue'
-import RevoUiInvoices from './RevoUiInvoices.vue'
-import type { RevoUiPreviewCopy } from './revoUiContent'
+import '@revolist/ui/styles.css';
+import RevoUiRevenue from './RevoUiRevenue.vue';
+import RevoUiInvoices from './RevoUiInvoices.vue';
+import type { RevoUiPreviewCopy } from './revoUiContent';
 
-defineProps<{ copy: RevoUiPreviewCopy }>()
+defineProps<{ copy: RevoUiPreviewCopy }>();
 </script>
 <style scoped>
 .revo-ui-preview {

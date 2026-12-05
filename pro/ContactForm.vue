@@ -13,38 +13,42 @@
         Tell us about your product, team, or licensing question.
       </p>
     </header>
-    <TrialRequestForm submit-label="Submit" request-type="contact" @submit="handleSubmit" />
+    <TrialRequestForm
+      submit-label="Submit"
+      request-type="contact"
+      @submit="handleSubmit"
+    />
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
-import ModalDialog from '../.vitepress/theme/ModalDialog.vue'
-import TrialRequestForm from './TrialRequestForm.vue'
+import ModalDialog from '../.vitepress/theme/ModalDialog.vue';
+import TrialRequestForm from './TrialRequestForm.vue';
 
 type ContactRequestPayload = {
-  fullName: string
-  companyName: string
-  businessEmail: string
-  applicationInfo: string
-  consent: boolean
-  requestType: 'contact' | 'trial'
-  requestLabel: string
-}
+  fullName: string;
+  companyName: string;
+  businessEmail: string;
+  applicationInfo: string;
+  consent: boolean;
+  requestType: 'contact' | 'trial';
+  requestLabel: string;
+};
 
 defineProps<{
-  isVisible: boolean
-}>()
+  isVisible: boolean;
+}>();
 
 const emit = defineEmits<{
-  (event: 'close'): void
-  (event: 'submit', formData: ContactRequestPayload): void
-}>()
+  (event: 'close'): void;
+  (event: 'submit', formData: ContactRequestPayload): void;
+}>();
 
-const closeModal = () => emit('close')
+const closeModal = () => emit('close');
 
 const handleSubmit = (formData: ContactRequestPayload) => {
-  emit('submit', formData)
-}
+  emit('submit', formData);
+};
 </script>
 
 <style lang="scss" scoped>

@@ -12,11 +12,15 @@
             </div>
             <div v-if="plan.price" class="plan-price">
               <div>
-                <span class="price-value">${{ plan.priceYear ?? plan.price * 12 }}</span>
+                <span class="price-value"
+                  >${{ plan.priceYear ?? plan.price * 12 }}</span
+                >
                 <span v-if="plan.compareAtPriceYear" class="price-compare">
                   ${{ plan.compareAtPriceYear }}
                 </span>
-                <span v-if="plan.compareAtPriceYear" class="price-discount"> 25% off </span>
+                <span v-if="plan.compareAtPriceYear" class="price-discount">
+                  25% off
+                </span>
                 / year
               </div>
               <div class="summary">
@@ -45,7 +49,9 @@
         <template v-for="(group, groupIndex) in features" :key="groupIndex">
           <tr class="group-header" @click="toggleGroup(groupIndex)">
             <td>
-              <span v-if="expandedGroups[groupIndex]" class="expand-icon">▼</span>
+              <span v-if="expandedGroups[groupIndex]" class="expand-icon"
+                >▼</span
+              >
               <span v-else class="expand-icon">▶</span>
               <h5>{{ group.name }}</h5>
             </td>
@@ -82,7 +88,9 @@
                     v-if="feature.link"
                     class="rg-btn rg-btn-secondary feature-action-link docs-preview"
                     :href="feature.link"
-                    :target="isExternalHref(feature.link) ? '_blank' : undefined"
+                    :target="
+                      isExternalHref(feature.link) ? '_blank' : undefined
+                    "
                     :rel="isExternalHref(feature.link) ? 'noopener' : undefined"
                     title="Documentation"
                   >
@@ -133,66 +141,74 @@
     </table>
   </div>
   <ElDialog v-model="dialogVisible" width="600">
-    <video class="video" :src="videoUrl" loop muted playsinline autoplay></video>
+    <video
+      class="video"
+      :src="videoUrl"
+      loop
+      muted
+      playsinline
+      autoplay
+    ></video>
   </ElDialog>
 </template>
 
 <script lang="ts" setup>
-import { ref } from 'vue'
-import VPImage from '../.vitepress/theme/VPImage.vue'
-import { handleStripeClientReferenceClick } from '../pricing-page/stripeClientReference'
-import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue'
+import { ref } from 'vue';
+import VPImage from '../.vitepress/theme/VPImage.vue';
+import { handleStripeClientReferenceClick } from '../pricing-page/stripeClientReference';
+import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue';
 
-import { ElDialog } from 'element-plus'
-import 'element-plus/es/components/dialog/style/css'
-import 'element-plus/theme-chalk/dark/css-vars.css'
-const dialogVisible = ref(false)
-const videoUrl = ref('')
+import { ElDialog } from 'element-plus';
+import 'element-plus/es/components/dialog/style/css';
+import 'element-plus/theme-chalk/dark/css-vars.css';
+const dialogVisible = ref(false);
+const videoUrl = ref('');
 
 // Props
 interface Plan {
-  name: string
-  price?: number
-  priceYear?: number
-  compareAtPriceYear?: number
-  details?: string[]
-  billingSummary?: string
-  buttonText?: string
-  link?: string
-  ai?: boolean
-  buttonTheme?: 'alt'
+  name: string;
+  price?: number;
+  priceYear?: number;
+  compareAtPriceYear?: number;
+  details?: string[];
+  billingSummary?: string;
+  buttonText?: string;
+  link?: string;
+  ai?: boolean;
+  buttonTheme?: 'alt';
 }
 
 interface Feature {
-  name: string
-  supported: string[]
-  nesting: number
-  parent?: string
-  collapsible?: boolean
-  expanded?: boolean
-  children?: Feature[]
-  link?: string
-  demoUrl?: string
-  video?: string
-  beta?: boolean
+  name: string;
+  supported: string[];
+  nesting: number;
+  parent?: string;
+  collapsible?: boolean;
+  expanded?: boolean;
+  children?: Feature[];
+  link?: string;
+  demoUrl?: string;
+  video?: string;
+  beta?: boolean;
 }
 
 interface FeatureGroup {
-  name: string
-  expanded: boolean
-  features: Feature[]
+  name: string;
+  expanded: boolean;
+  features: Feature[];
 }
 
 const props = defineProps<{
-  plans: Plan[]
-  features: FeatureGroup[]
-}>()
+  plans: Plan[];
+  features: FeatureGroup[];
+}>();
 
 // State
-const expandedGroups = ref<{ [key: number]: boolean }>({})
-const expandedFeatures = ref<Record<string, boolean>>({})
+const expandedGroups = ref<{ [key: number]: boolean }>({});
+const expandedFeatures = ref<Record<string, boolean>>({});
 
-const getFeatureKey = (groupName: string, featureName: string) => `${groupName}::${featureName}`
+const getFeatureKey = (groupName: string, featureName: string) =>
+  `${groupName}::${featureName}`;
 
 const slugify = (value: string) =>
   value
@@ -200,57 +216,59 @@ const slugify = (value: string) =>
     .toLowerCase()
     .replace(/&/g, 'and')
     .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+    .replace(/^-|-$/g, '');
 
 const featureId = (group: FeatureGroup, feature: Feature) => {
-  const baseId = `${slugify(group.name)}-${slugify(feature.name)}`
+  const baseId = `${slugify(group.name)}-${slugify(feature.name)}`;
   const duplicateIndex = group.features
-    .filter(candidate => candidate.name === feature.name)
-    .indexOf(feature)
+    .filter((candidate) => candidate.name === feature.name)
+    .indexOf(feature);
 
-  return duplicateIndex > 0 ? `${baseId}-${duplicateIndex + 1}` : baseId
-}
+  return duplicateIndex > 0 ? `${baseId}-${duplicateIndex + 1}` : baseId;
+};
 
 // Initialize expanded state based on props
 props.features.forEach((group, index) => {
-  expandedGroups.value[index] = group.expanded
-  group.features.forEach(feature => {
+  expandedGroups.value[index] = group.expanded;
+  group.features.forEach((feature) => {
     if (feature.collapsible) {
-      expandedFeatures.value[getFeatureKey(group.name, feature.name)] = Boolean(feature.expanded)
+      expandedFeatures.value[getFeatureKey(group.name, feature.name)] = Boolean(
+        feature.expanded,
+      );
     }
-  })
-})
+  });
+});
 
 // Methods
 const toggleGroup = (index: number) => {
-  expandedGroups.value[index] = !expandedGroups.value[index]
-}
+  expandedGroups.value[index] = !expandedGroups.value[index];
+};
 
 const isFeatureExpanded = (groupName: string, featureName: string) => {
-  return expandedFeatures.value[getFeatureKey(groupName, featureName)] ?? true
-}
+  return expandedFeatures.value[getFeatureKey(groupName, featureName)] ?? true;
+};
 
 const toggleFeature = (groupName: string, featureName: string) => {
-  const key = getFeatureKey(groupName, featureName)
-  expandedFeatures.value[key] = !isFeatureExpanded(groupName, featureName)
-}
+  const key = getFeatureKey(groupName, featureName);
+  expandedFeatures.value[key] = !isFeatureExpanded(groupName, featureName);
+};
 
 const visibleFeatures = (group: FeatureGroup) => {
-  return group.features.filter(feature => {
-    if (!feature.parent) return true
-    return isFeatureExpanded(group.name, feature.parent)
-  })
-}
+  return group.features.filter((feature) => {
+    if (!feature.parent) return true;
+    return isFeatureExpanded(group.name, feature.parent);
+  });
+};
 
 const hasFeatureActions = (feature: Feature) =>
-  Boolean(feature.link || feature.demoUrl || feature.video)
+  Boolean(feature.link || feature.demoUrl || feature.video);
 
-const isExternalHref = (href: string) => /^https?:\/\//.test(href)
+const isExternalHref = (href: string) => /^https?:\/\//.test(href);
 
 const openPreview = (video: string) => {
-  videoUrl.value = video
-  dialogVisible.value = true
-}
+  videoUrl.value = video;
+  dialogVisible.value = true;
+};
 </script>
 
 <style lang="scss" scoped>

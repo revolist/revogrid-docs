@@ -1,15 +1,20 @@
-import type { DefaultTheme } from 'vitepress'
-import { getDemoBadge, getPlan, type DemoId, type PlanId } from '../../../commercial/productCatalog.ts'
+import type { DefaultTheme } from 'vitepress';
+import {
+  getDemoBadge,
+  getPlan,
+  type DemoId,
+  type PlanId,
+} from '../../../commercial/productCatalog.ts';
 
 const demoSidebarText = (demoId: DemoId, label?: string) => {
-  const demo = getDemoBadge(demoId)
-  return label ?? demo.label
-}
+  const demo = getDemoBadge(demoId);
+  return label ?? demo.label;
+};
 
 const demoSidebarGroupText = (label: string, planId: PlanId) => {
-  const plan = getPlan(planId)
-  return `<span class="demo-sidebar-group-label"><span>${label}</span><span class="demo-sidebar-badge demo-sidebar-badge--${plan.badgeClass}" title="${plan.name}" aria-hidden="true">${plan.badge}</span></span>`
-}
+  const plan = getPlan(planId);
+  return `<span class="demo-sidebar-group-label"><span>${label}</span><span class="demo-sidebar-badge demo-sidebar-badge--${plan.badgeClass}" title="${plan.name}" aria-hidden="true">${plan.badge}</span></span>`;
+};
 
 export const sidebarReactEn: DefaultTheme.SidebarItem[] = [
   {
@@ -36,7 +41,7 @@ export const sidebarReactEn: DefaultTheme.SidebarItem[] = [
     text: 'Tree view',
     link: '/guide/demos/react/react-tree',
   },
-]
+];
 
 export const sidebarAngularEn: DefaultTheme.SidebarItem[] = [
   {
@@ -79,7 +84,7 @@ export const sidebarAngularEn: DefaultTheme.SidebarItem[] = [
     text: 'Tree view',
     link: '/guide/demos/angular/angular-tree',
   },
-]
+];
 export const sidebarVue3En: DefaultTheme.SidebarItem[] = [
   {
     text: 'Getting Started Composition API',
@@ -109,7 +114,7 @@ export const sidebarVue3En: DefaultTheme.SidebarItem[] = [
     text: 'Tree view',
     link: '/guide/demos/vue/vue-tree',
   },
-]
+];
 
 export const sidebarVue2En: DefaultTheme.SidebarItem[] = [
   {
@@ -140,7 +145,7 @@ export const sidebarVue2En: DefaultTheme.SidebarItem[] = [
     text: 'Checkbox list with Select All',
     link: '/guide/demos/vue/vue2.select',
   },
-]
+];
 
 export const sidebarJavaScriptDemosEn: DefaultTheme.SidebarItem[] = [
   {
@@ -171,7 +176,7 @@ export const sidebarJavaScriptDemosEn: DefaultTheme.SidebarItem[] = [
     text: 'Hierarchical Tree',
     link: '/guide/demos/jsx/jsx-tree',
   },
-]
+];
 
 export const sidebarGuideDemosEn: DefaultTheme.SidebarItem[] = [
   {
@@ -219,7 +224,7 @@ export const sidebarGuideDemosEn: DefaultTheme.SidebarItem[] = [
       },
     ],
   },
-]
+];
 
 export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
   {
@@ -298,11 +303,26 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
             text: demoSidebarText('pivot', 'Pivot table'),
             link: '/demo/pivot',
           },
-          { text: demoSidebarText('pivot-charts', 'Charts dashboard'), link: '/demo/pivot-charts' },
-          { text: demoSidebarText('pivot-financial', 'Financial analysis'), link: '/demo/pivot-financial' },
-          { text: demoSidebarText('pivot-operations', 'Ticket investigation'), link: '/demo/pivot-operations' },
-          { text: demoSidebarText('pivot-import', 'Pivot your data'), link: '/demo/pivot-import' },
-          { text: demoSidebarText('pivot-scale', 'Pivot at scale'), link: '/demo/pivot-scale' },
+          {
+            text: demoSidebarText('pivot-charts', 'Charts dashboard'),
+            link: '/demo/pivot-charts',
+          },
+          {
+            text: demoSidebarText('pivot-financial', 'Financial analysis'),
+            link: '/demo/pivot-financial',
+          },
+          {
+            text: demoSidebarText('pivot-operations', 'Ticket investigation'),
+            link: '/demo/pivot-operations',
+          },
+          {
+            text: demoSidebarText('pivot-import', 'Pivot your data'),
+            link: '/demo/pivot-import',
+          },
+          {
+            text: demoSidebarText('pivot-scale', 'Pivot at scale'),
+            link: '/demo/pivot-scale',
+          },
         ],
       },
       {
@@ -318,7 +338,10 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
             link: '/demo/gantt-big-data',
           },
           {
-            text: demoSidebarText('gantt-horizontal-big-data', '20-year timeline'),
+            text: demoSidebarText(
+              'gantt-horizontal-big-data',
+              '20-year timeline',
+            ),
             link: '/demo/gantt-horizontal-big-data',
           },
         ],
@@ -365,4 +388,4 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
       },
     ],
   },
-]
+];

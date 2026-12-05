@@ -1,6 +1,10 @@
 <template>
   <div id="hero-demos" class="hero-demos">
-    <HeroDemoTabs v-model:active="active" :tabs="tabs" :label="labels.viewsLabel" />
+    <HeroDemoTabs
+      v-model:active="active"
+      :tabs="tabs"
+      :label="labels.viewsLabel"
+    />
     <div
       :id="`hero-panel-${active}`"
       class="hero-demo-panel"
@@ -49,24 +53,32 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed, defineAsyncComponent, h, ref, watch } from 'vue'
-import type { FilterAst } from '@revolist/revogrid-pro'
-import type { HomeV2Record } from '../homeV2Utils'
-import { getAnalyticsExperimentVariant, trackSiteAnalytics } from '../../siteAnalytics'
-import type { HeroEdit, HeroView as View } from './portfolio'
-import { useHeroPortfolio } from './useHeroPortfolio'
-import HeroDemoTabs from './HeroDemoTabs.vue'
-import HeroDemoFooter from './HeroDemoFooter.vue'
+import { computed, defineAsyncComponent, h, ref, watch } from 'vue';
+import type { FilterAst } from '@revolist/revogrid-pro';
+import type { HomeV2Record } from '../homeV2Utils';
+import {
+  getAnalyticsExperimentVariant,
+  trackSiteAnalytics,
+} from '../../siteAnalytics';
+import type { HeroEdit, HeroView as View } from './portfolio';
+import { useHeroPortfolio } from './useHeroPortfolio';
+import HeroDemoTabs from './HeroDemoTabs.vue';
+import HeroDemoFooter from './HeroDemoFooter.vue';
 
-const props = defineProps<{ labels: HomeV2Record; tabs: HomeV2Record[] }>()
+const props = defineProps<{ labels: HomeV2Record; tabs: HomeV2Record[] }>();
 const HeroView = defineAsyncComponent({
   loader: () => import('./HomeHeroDemoView.vue'),
   loadingComponent: {
-    render: () => h('p', { class: 'hero-demo-loading', role: 'status' }, props.labels.loading),
+    render: () =>
+      h(
+        'p',
+        { class: 'hero-demo-loading', role: 'status' },
+        props.labels.loading,
+      ),
   },
   delay: 0,
-})
-const portfolio = useHeroPortfolio()
+});
+const portfolio = useHeroPortfolio();
 const {
   projects,
   dependencies,
@@ -76,9 +88,11 @@ const {
   largeOnly,
   rememberVisibleIds,
   clearFilters,
-} = portfolio
-const active = ref<View>('grid')
-const activeTab = computed(() => props.tabs.find(tab => tab.id === active.value) ?? {})
+} = portfolio;
+const active = ref<View>('grid');
+const activeTab = computed(
+  () => props.tabs.find((tab) => tab.id === active.value) ?? {},
+);
 
 function trackDemo(event: string, action: string) {
   trackSiteAnalytics(
@@ -90,23 +104,25 @@ function trackDemo(event: string, action: string) {
       placement: 'hero',
       action_id: action,
       experiment_variant:
-        typeof window === 'undefined' ? undefined : getAnalyticsExperimentVariant(window.location),
+        typeof window === 'undefined'
+          ? undefined
+          : getAnalyticsExperimentVariant(window.location),
     },
     `${event}:home-hero:${active.value}:${action}`,
-  )
+  );
 }
-watch(active, () => trackDemo('hero_demo_view', 'switch_view'))
+watch(active, () => trackDemo('hero_demo_view', 'switch_view'));
 function rememberFilter(ast: FilterAst | undefined) {
-  portfolio.rememberFilter(ast)
-  trackDemo('hero_demo_interaction', 'filter')
+  portfolio.rememberFilter(ast);
+  trackDemo('hero_demo_interaction', 'filter');
 }
 function applyEdit(detail: HeroEdit) {
-  portfolio.applyEdit(detail)
-  trackDemo('hero_demo_interaction', 'edit')
+  portfolio.applyEdit(detail);
+  trackDemo('hero_demo_interaction', 'edit');
 }
 function toggleBudgetFilter() {
-  portfolio.toggleBudgetFilter()
-  trackDemo('hero_demo_interaction', 'budget_filter')
+  portfolio.toggleBudgetFilter();
+  trackDemo('hero_demo_interaction', 'budget_filter');
 }
 </script>
 <style scoped>

@@ -35,12 +35,12 @@
 </template>
 
 <script lang="ts" setup>
-import type { GanttLandingPage } from './ganttLanding'
+import type { GanttLandingPage } from './ganttLanding';
 
 defineProps<{
-  integrations: GanttLandingPage['integrations']
-  resolveLink: (href: string) => string
-}>()
+  integrations: GanttLandingPage['integrations'];
+  resolveLink: (href: string) => string;
+}>();
 </script>
 
 <style lang="scss" scoped>

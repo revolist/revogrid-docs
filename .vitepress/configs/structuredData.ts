@@ -1,57 +1,61 @@
-import type { HeadConfig } from 'vitepress'
+import type { HeadConfig } from 'vitepress';
 import {
   getPlan,
   getProduct,
   getProductOfferPlanIds,
   resolvePlanPrice,
   type ProductId,
-} from '../../commercial/productCatalog.ts'
+} from '../../commercial/productCatalog.ts';
 
-type JsonLdData = Record<string, unknown>
+type JsonLdData = Record<string, unknown>;
 
 interface FaqItem {
-  q?: string
-  a?: string
+  q?: string;
+  a?: string;
 }
 
 interface StructuredDataHeadOptions {
-  siteUrl: string
-  relativePath: string
-  title: string
+  siteUrl: string;
+  relativePath: string;
+  title: string;
   faq?: {
-    items?: FaqItem[]
-  }
+    items?: FaqItem[];
+  };
 }
 
 const cleanPagePath = (relativePath: string): string => {
-  const withoutExtension = relativePath.replace(/\.md$/, '')
+  const withoutExtension = relativePath.replace(/\.md$/, '');
 
   if (withoutExtension === 'index') {
-    return '/'
+    return '/';
   }
 
   if (withoutExtension.endsWith('/index')) {
-    return `/${withoutExtension.replace(/\/index$/, '/')}`
+    return `/${withoutExtension.replace(/\/index$/, '/')}`;
   }
 
-  return `/${withoutExtension}`
-}
+  return `/${withoutExtension}`;
+};
 
 const jsonLdScript = (id: string, data: JsonLdData): HeadConfig => [
   'script',
   { type: 'application/ld+json', id },
   JSON.stringify(data),
-]
+];
 
 const humanizePathSegment = (segment: string): string =>
   segment
     .replace(/\.md$/, '')
     .replace(/[-_]+/g, ' ')
-    .replace(/\b\w/g, char => char.toUpperCase())
+    .replace(/\b\w/g, (char) => char.toUpperCase());
 
-const breadcrumbJsonLd = (siteUrl: string, relativePath: string, title: string): JsonLdData => {
-  const path = cleanPagePath(relativePath)
-  const segments = path.split('/').filter(Boolean)
+const breadcrumbJsonLd = (
+  siteUrl: string,
+  relativePath: string,
+  title: string,
+): JsonLdData => {
+  const path = cleanPagePath(relativePath);
+  const segments = path.split('/').filter(Boolean);
   const items = [
     {
       '@type': 'ListItem',
@@ -60,28 +64,32 @@ const breadcrumbJsonLd = (siteUrl: string, relativePath: string, title: string):
       item: siteUrl,
     },
     ...segments.map((segment, index) => {
-      const segmentPath = `/${segments.slice(0, index + 1).join('/')}`
-      const isCurrentPage = index === segments.length - 1
+      const segmentPath = `/${segments.slice(0, index + 1).join('/')}`;
+      const isCurrentPage = index === segments.length - 1;
 
       return {
         '@type': 'ListItem',
         position: index + 2,
-        name: isCurrentPage ? title.replace(/ \| RevoGrid$/, '') : humanizePathSegment(segment),
+        name: isCurrentPage
+          ? title.replace(/ \| RevoGrid$/, '')
+          : humanizePathSegment(segment),
         item: `${siteUrl}${segmentPath}`,
-      }
+      };
     }),
-  ]
+  ];
 
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: items,
-  }
-}
+  };
+};
 
-const structuredProductForPath = (relativePath: string): ProductId | undefined => {
+const structuredProductForPath = (
+  relativePath: string,
+): ProductId | undefined => {
   if (relativePath === 'index.md') {
-    return 'revogrid'
+    return 'revogrid';
   }
   if (
     [
@@ -91,20 +99,20 @@ const structuredProductForPath = (relativePath: string): ProductId | undefined =
       'svelte-data-grid.md',
     ].includes(relativePath)
   ) {
-    return 'revogrid'
+    return 'revogrid';
   }
-  if (relativePath === 'pivot/index.md') return 'pivot'
-  if (relativePath === 'kanban.md') return 'kanban'
-  if (relativePath === 'gantt.md') return 'gantt'
-  if (relativePath === 'jsscheduler.md') return 'event-scheduler'
-  return undefined
-}
+  if (relativePath === 'pivot/index.md') return 'pivot';
+  if (relativePath === 'kanban.md') return 'kanban';
+  if (relativePath === 'gantt.md') return 'gantt';
+  if (relativePath === 'jsscheduler.md') return 'event-scheduler';
+  return undefined;
+};
 
 const offerJsonLd = (
   siteUrl: string,
   planId: 'open-source' | 'pro-lite' | 'pro-advanced',
 ): JsonLdData => {
-  const plan = getPlan(planId)
+  const plan = getPlan(planId);
   if (planId === 'open-source') {
     return {
       '@type': 'Offer',
@@ -114,16 +122,18 @@ const offerJsonLd = (
       category: 'Free',
       url: `${siteUrl}/guide/installation`,
       availability: 'https://schema.org/InStock',
-    }
+    };
   }
 
-  const price = resolvePlanPrice(planId)
+  const price = resolvePlanPrice(planId);
   return {
     '@type': 'Offer',
     name: `RevoGrid ${plan.name}`,
     price: price.year.USD,
     priceCurrency: 'USD',
-    ...(price.promotion ? { priceValidUntil: price.promotion.priceValidUntil } : {}),
+    ...(price.promotion
+      ? { priceValidUntil: price.promotion.priceValidUntil }
+      : {}),
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
       price: price.year.USD,
@@ -132,28 +142,31 @@ const offerJsonLd = (
     },
     url: `${siteUrl}/pricing`,
     availability: 'https://schema.org/InStock',
-  }
-}
+  };
+};
 
 const softwareApplicationJsonLd = (
   siteUrl: string,
   relativePath: string,
   productId: ProductId,
 ): JsonLdData => {
-  const product = getProduct(productId)
-  const isScheduler = productId === 'scheduler' || productId === 'event-scheduler'
-  const isGantt = productId === 'gantt'
-  const isKanban = productId === 'kanban'
-  const isDedicatedProduct = isScheduler || isGantt || isKanban
+  const product = getProduct(productId);
+  const isScheduler =
+    productId === 'scheduler' || productId === 'event-scheduler';
+  const isGantt = productId === 'gantt';
+  const isKanban = productId === 'kanban';
+  const isDedicatedProduct = isScheduler || isGantt || isKanban;
   const pagePath =
     relativePath === 'index.md' && productId !== 'revogrid'
       ? product.pageUrl
-      : cleanPagePath(relativePath)
+      : cleanPagePath(relativePath);
 
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    '@id': isDedicatedProduct ? `${siteUrl}${pagePath}#software` : `${siteUrl}/#software`,
+    '@id': isDedicatedProduct
+      ? `${siteUrl}${pagePath}#software`
+      : `${siteUrl}/#software`,
     name: product.name,
     alternateName:
       productId === 'revogrid'
@@ -226,34 +239,37 @@ const softwareApplicationJsonLd = (
     softwareVersion: '4',
     offers: getProductOfferPlanIds(productId)
       .filter(
-        (planId): planId is 'open-source' | 'pro-lite' | 'pro-advanced' => planId !== 'enterprise',
+        (planId): planId is 'open-source' | 'pro-lite' | 'pro-advanced' =>
+          planId !== 'enterprise',
       )
-      .map(planId => offerJsonLd(siteUrl, planId)),
-  }
-}
+      .map((planId) => offerJsonLd(siteUrl, planId)),
+  };
+};
 
-const faqJsonLd = (faq: StructuredDataHeadOptions['faq']): JsonLdData | undefined => {
+const faqJsonLd = (
+  faq: StructuredDataHeadOptions['faq'],
+): JsonLdData | undefined => {
   const questions = faq?.items
-    ?.filter(item => item.q && item.a)
-    .map(item => ({
+    ?.filter((item) => item.q && item.a)
+    .map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: {
         '@type': 'Answer',
         text: item.a,
       },
-    }))
+    }));
 
   if (!questions?.length) {
-    return undefined
+    return undefined;
   }
 
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: questions,
-  }
-}
+  };
+};
 
 export const createStructuredDataHead = ({
   siteUrl,
@@ -261,7 +277,12 @@ export const createStructuredDataHead = ({
   title,
   faq,
 }: StructuredDataHeadOptions): HeadConfig[] => {
-  const head = [jsonLdScript('breadcrumb-json-ld', breadcrumbJsonLd(siteUrl, relativePath, title))]
+  const head = [
+    jsonLdScript(
+      'breadcrumb-json-ld',
+      breadcrumbJsonLd(siteUrl, relativePath, title),
+    ),
+  ];
 
   if (relativePath === 'charts/index.md') {
     head.push(
@@ -290,24 +311,24 @@ export const createStructuredDataHead = ({
           url: 'https://revolist.eu/',
         },
       }),
-    )
+    );
   }
 
-  const productId = structuredProductForPath(relativePath)
+  const productId = structuredProductForPath(relativePath);
   if (productId) {
     head.push(
       jsonLdScript(
         'software-application-json-ld',
         softwareApplicationJsonLd(siteUrl, relativePath, productId),
       ),
-    )
+    );
   }
 
-  const faqSchema = faqJsonLd(faq)
+  const faqSchema = faqJsonLd(faq);
 
   if (faqSchema) {
-    head.push(jsonLdScript('faq-json-ld', faqSchema))
+    head.push(jsonLdScript('faq-json-ld', faqSchema));
   }
 
-  return head
-}
+  return head;
+};

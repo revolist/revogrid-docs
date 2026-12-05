@@ -1,36 +1,43 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 
 withDefaults(
-  defineProps<{ src: string; poster: string; label: string; width?: number; height?: number }>(),
+  defineProps<{
+    src: string;
+    poster: string;
+    label: string;
+    width?: number;
+    height?: number;
+  }>(),
   {
     width: 1040,
     height: 904,
   },
-)
+);
 
-const video = ref<HTMLVideoElement>()
-let observer: IntersectionObserver | undefined
-let motion: MediaQueryList | undefined
+const video = ref<HTMLVideoElement>();
+let observer: IntersectionObserver | undefined;
+let motion: MediaQueryList | undefined;
 const respectMotion = () => {
-  if (motion?.matches) video.value?.pause()
-}
+  if (motion?.matches) video.value?.pause();
+};
 
 onMounted(() => {
-  motion = window.matchMedia('(prefers-reduced-motion: reduce)')
-  motion.addEventListener('change', respectMotion)
-  observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting) || motion?.matches) return
-    void video.value?.play().catch(() => {})
-    observer?.disconnect()
-  })
-  if (video.value) observer.observe(video.value)
-})
+  motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  motion.addEventListener('change', respectMotion);
+  observer = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting) || motion?.matches)
+      return;
+    void video.value?.play().catch(() => {});
+    observer?.disconnect();
+  });
+  if (video.value) observer.observe(video.value);
+});
 
 onBeforeUnmount(() => {
-  observer?.disconnect()
-  motion?.removeEventListener('change', respectMotion)
-})
+  observer?.disconnect();
+  motion?.removeEventListener('change', respectMotion);
+});
 </script>
 
 <template>

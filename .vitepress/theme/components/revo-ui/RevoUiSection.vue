@@ -1,5 +1,9 @@
 <template>
-  <section class="revo-ui-section" data-ui-library aria-labelledby="revo-ui-section-title">
+  <section
+    class="revo-ui-section"
+    data-ui-library
+    aria-labelledby="revo-ui-section-title"
+  >
     <div class="revo-ui-copy">
       <p class="revo-ui-eyebrow">{{ copy.eyebrow }}</p>
       <h2 id="revo-ui-section-title">{{ copy.title }}</h2>
@@ -7,8 +11,13 @@
       <p class="revo-ui-license">{{ copy.license }}</p>
       <p class="revo-ui-frameworks">{{ copy.frameworks }}</p>
       <div class="revo-ui-actions">
-        <AppButton href="https://ui.rv-grid.com/" variant="primary">{{ copy.explore }}</AppButton>
-        <AppButton href="https://github.com/revolist/revo-ui" variant="secondary">
+        <AppButton href="https://ui.rv-grid.com/" variant="primary">{{
+          copy.explore
+        }}</AppButton>
+        <AppButton
+          href="https://github.com/revolist/revo-ui"
+          variant="secondary"
+        >
           <GithubIcon class="revo-ui-github-icon" aria-hidden="true" />
           {{ copy.github }}
         </AppButton>
@@ -17,23 +26,27 @@
     <div class="revo-ui-demo">
       <ClientOnly>
         <RevoUiPreview :copy="copy.preview" />
-        <template #fallback><div class="revo-ui-placeholder" aria-hidden="true"></div></template>
+        <template #fallback
+          ><div class="revo-ui-placeholder" aria-hidden="true"></div
+        ></template>
       </ClientOnly>
       <p class="revo-ui-caption">{{ copy.preview.caption }}</p>
     </div>
   </section>
 </template>
 <script setup lang="ts">
-import { computed, defineAsyncComponent } from 'vue'
-import { useData } from 'vitepress'
-import AppButton from '../../AppButton.vue'
-import GithubIcon from '../../images/github.svg?component'
-import { getRevoUiContent, type RevoUiProduct } from './revoUiContent'
+import { computed, defineAsyncComponent } from 'vue';
+import { useData } from 'vitepress';
+import AppButton from '../../AppButton.vue';
+import GithubIcon from '../../images/github.svg?component';
+import { getRevoUiContent, type RevoUiProduct } from './revoUiContent';
 
-const props = defineProps<{ product: RevoUiProduct }>()
-const { frontmatter } = useData()
-const copy = computed(() => getRevoUiContent(props.product, frontmatter.value.revoUiSection))
-const RevoUiPreview = defineAsyncComponent(() => import('./RevoUiPreview.vue'))
+const props = defineProps<{ product: RevoUiProduct }>();
+const { frontmatter } = useData();
+const copy = computed(() =>
+  getRevoUiContent(props.product, frontmatter.value.revoUiSection),
+);
+const RevoUiPreview = defineAsyncComponent(() => import('./RevoUiPreview.vue'));
 </script>
 <style scoped>
 .revo-ui-section {

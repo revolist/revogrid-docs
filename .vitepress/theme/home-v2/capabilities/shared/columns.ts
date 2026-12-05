@@ -1,10 +1,15 @@
-import type { ColumnRegular } from '@revolist/revogrid'
-import { avatarWithTextRenderer, badgeRenderer, heatmapRenderer } from '@revolist/revogrid-pro'
-import { heatmapOptions, statusBadgeStyles } from './presentation'
+import type { ColumnRegular } from '@revolist/revogrid';
+import {
+  avatarWithTextRenderer,
+  badgeRenderer,
+  heatmapRenderer,
+} from '@revolist/revogrid-pro';
+import { heatmapOptions, statusBadgeStyles } from './presentation';
 
 const syncedBadgeStyle = {
   display: 'inline-block',
-  backgroundColor: 'color-mix(in srgb, var(--badge-cell-value-background-color) 60%, transparent)',
+  backgroundColor:
+    'color-mix(in srgb, var(--badge-cell-value-background-color) 60%, transparent)',
   color: 'var(--badge-cell-value-color, inherit)',
   padding: '4px 8px',
   borderRadius: '12px',
@@ -14,26 +19,28 @@ const syncedBadgeStyle = {
   textAlign: 'center',
   whiteSpace: 'nowrap',
   lineHeight: '14px',
-} as const
+} as const;
 
 function titleCaseNormalizedLabel(value: unknown) {
-  const label = String(value ?? '').trim()
-  if (!label || label !== label.toLocaleLowerCase()) return label
+  const label = String(value ?? '').trim();
+  if (!label || label !== label.toLocaleLowerCase()) return label;
 
   return label.replace(
     /(^|\s)(\p{L})/gu,
-    (_match, separator: string, letter: string) => `${separator}${letter.toLocaleUpperCase()}`,
-  )
+    (_match, separator: string, letter: string) =>
+      `${separator}${letter.toLocaleUpperCase()}`,
+  );
 }
 
 function canonicalStatusLabel(value: unknown) {
   const normalized = String(value ?? '')
     .trim()
-    .toLocaleLowerCase()
+    .toLocaleLowerCase();
   return (
-    Object.keys(statusBadgeStyles).find(label => label.toLocaleLowerCase() === normalized) ??
-    String(value ?? '')
-  )
+    Object.keys(statusBadgeStyles).find(
+      (label) => label.toLocaleLowerCase() === normalized,
+    ) ?? String(value ?? '')
+  );
 }
 
 export const statusBadgeCellTemplate: ColumnRegular['cellTemplate'] = (
@@ -45,7 +52,7 @@ export const statusBadgeCellTemplate: ColumnRegular['cellTemplate'] = (
     tag: string,
     data: Record<string, unknown>,
     children: unknown,
-  ) => unknown
+  ) => unknown;
   const syncedCreateElement = ((
     tag: string,
     data: Record<string, unknown> = {},
@@ -61,9 +68,9 @@ export const statusBadgeCellTemplate: ColumnRegular['cellTemplate'] = (
         },
       },
       children,
-    )) as typeof h
+    )) as typeof h;
 
-  const canonicalValue = canonicalStatusLabel(props.value)
+  const canonicalValue = canonicalStatusLabel(props.value);
   return badgeRenderer?.(
     syncedCreateElement,
     {
@@ -75,15 +82,21 @@ export const statusBadgeCellTemplate: ColumnRegular['cellTemplate'] = (
       },
     },
     additionalData,
-  )
-}
+  );
+};
 
-export const ownerCellTemplate: ColumnRegular['cellTemplate'] = (h, props, additionalData) => {
-  const { column, model, value } = props
-  const rawLabelValue = column.avatarLabelProp ? model[column.avatarLabelProp] : value
-  const labelValue = titleCaseNormalizedLabel(rawLabelValue)
+export const ownerCellTemplate: ColumnRegular['cellTemplate'] = (
+  h,
+  props,
+  additionalData,
+) => {
+  const { column, model, value } = props;
+  const rawLabelValue = column.avatarLabelProp
+    ? model[column.avatarLabelProp]
+    : value;
+  const labelValue = titleCaseNormalizedLabel(rawLabelValue);
 
-  if (!String(labelValue ?? '').trim()) return ''
+  if (!String(labelValue ?? '').trim()) return '';
 
   return avatarWithTextRenderer(
     h,
@@ -92,12 +105,14 @@ export const ownerCellTemplate: ColumnRegular['cellTemplate'] = (h, props, addit
       value: labelValue,
       model: {
         ...model,
-        ...(column.avatarLabelProp ? { [column.avatarLabelProp]: labelValue } : {}),
+        ...(column.avatarLabelProp
+          ? { [column.avatarLabelProp]: labelValue }
+          : {}),
       },
     },
     additionalData,
-  )
-}
+  );
+};
 
 export const percentageHeatmapCellTemplate: ColumnRegular['cellTemplate'] = (
   h,
@@ -108,7 +123,7 @@ export const percentageHeatmapCellTemplate: ColumnRegular['cellTemplate'] = (
     ((tag, data) => h(tag, data, `${props.value}%`)) as typeof h,
     props,
     additionalData,
-  )
+  );
 
 export const ownerColumn: ColumnRegular = {
   name: 'Owner',
@@ -118,7 +133,7 @@ export const ownerColumn: ColumnRegular = {
   avatarIndexProp: 'ownerIndex',
   avatarLabelProp: 'owner',
   avatarSize: 20,
-}
+};
 
 export const growthColumn: ColumnRegular = {
   name: 'Growth %',
@@ -126,7 +141,7 @@ export const growthColumn: ColumnRegular = {
   sortable: true,
   cellTemplate: percentageHeatmapCellTemplate,
   ...heatmapOptions,
-}
+};
 
 export const statusColumn: ColumnRegular = {
   name: 'Status',
@@ -134,4 +149,4 @@ export const statusColumn: ColumnRegular = {
   sortable: true,
   cellTemplate: statusBadgeCellTemplate,
   badgeStyles: statusBadgeStyles,
-}
+};

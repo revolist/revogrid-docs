@@ -1,20 +1,22 @@
-import { useHomeLink } from '../useHomeLink'
+import { useHomeLink } from '../useHomeLink';
 
-export type HomeV2Record = Record<string, any>
+export type HomeV2Record = Record<string, any>;
 
 export function useHomeV2Links() {
-  const { homeLink } = useHomeLink()
+  const { homeLink } = useHomeLink();
 
   const linkOf = (href?: string) => {
-    if (!href) return '#'
-    if (/^(https?:|mailto:|#)/.test(href)) return href
-    return homeLink(href)
-  }
+    if (!href) return '#';
+    if (/^(https?:|mailto:|#)/.test(href)) return href;
+    return homeLink(href);
+  };
 
-  const targetOf = (href?: string) => (href && /^https?:/.test(href) ? '_blank' : undefined)
-  const relOf = (href?: string) => (href && /^https?:/.test(href) ? 'noopener' : undefined)
+  const targetOf = (href?: string) =>
+    href && /^https?:/.test(href) ? '_blank' : undefined;
+  const relOf = (href?: string) =>
+    href && /^https?:/.test(href) ? 'noopener' : undefined;
 
-  return { linkOf, targetOf, relOf }
+  return { linkOf, targetOf, relOf };
 }
 
 export function escapeHtml(value: string) {
@@ -22,26 +24,36 @@ export function escapeHtml(value: string) {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
+    .replace(/"/g, '&quot;');
 }
 
 export function emphasizeText(value: string | undefined, emphasis?: string) {
-  const text = value ?? ''
-  if (!emphasis || !text.includes(emphasis)) return escapeHtml(text)
+  const text = value ?? '';
+  if (!emphasis || !text.includes(emphasis)) return escapeHtml(text);
 
-  return escapeHtml(text).replace(escapeHtml(emphasis), `<em>${escapeHtml(emphasis)}</em>`)
+  return escapeHtml(text).replace(
+    escapeHtml(emphasis),
+    `<em>${escapeHtml(emphasis)}</em>`,
+  );
 }
 
-export function linkProductMentions(value: string | undefined, linkOf: (href?: string) => string) {
-  if (!value) return ''
+export function linkProductMentions(
+  value: string | undefined,
+  linkOf: (href?: string) => string,
+) {
+  if (!value) return '';
 
   return escapeHtml(value).replace(
     /\b(Pivot Grid|Gantt Chart|Switch to Pro|Go Pro|Pivot|Gantt|pivot|gantt)\b/g,
-    label => {
-      const href = /pivot/i.test(label) ? '/pivot' : /gantt/i.test(label) ? '/gantt' : '/pro'
-      return `<a class="rg-product-link" href="${escapeHtml(linkOf(href))}">${label}</a>`
+    (label) => {
+      const href = /pivot/i.test(label)
+        ? '/pivot'
+        : /gantt/i.test(label)
+          ? '/gantt'
+          : '/pro';
+      return `<a class="rg-product-link" href="${escapeHtml(linkOf(href))}">${label}</a>`;
     },
-  )
+  );
 }
 
 export function iconText(icon: string) {
@@ -60,8 +72,8 @@ export function iconText(icon: string) {
     factory: 'ERP',
     trend: '/\\',
     calendar: 'Cal',
-  }
-  return map[icon] ?? icon
+  };
+  return map[icon] ?? icon;
 }
 
 export function comparisonText(value: string) {
@@ -76,15 +88,19 @@ export function comparisonText(value: string) {
     minutes: 'Minutes',
     days: 'Days',
     weeks: 'Weeks',
-  }
-  return map[value] ?? value
+  };
+  return map[value] ?? value;
 }
 
 export function comparisonClass(value: string, index: number) {
   return {
     highlight: index === 2,
     check: value === 'yes' || value === 'yesPro' || value === 'minutes',
-    cross: value === 'no' || value === 'noSales' || value === 'weeks' || value === 'complex',
+    cross:
+      value === 'no' ||
+      value === 'noSales' ||
+      value === 'weeks' ||
+      value === 'complex',
     partial: value === 'partial' || value === 'days' || value === 'na',
-  }
+  };
 }

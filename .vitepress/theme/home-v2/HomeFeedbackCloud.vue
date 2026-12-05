@@ -1,5 +1,9 @@
 <template>
-  <section id="feedback" class="rg-feedback rg-section-soft" aria-labelledby="rg-feedback-title">
+  <section
+    id="feedback"
+    class="rg-feedback rg-section-soft"
+    aria-labelledby="rg-feedback-title"
+  >
     <div class="rg-container">
       <header class="rg-feedback-heading">
         <p class="rg-feedback-label">{{ section?.label }}</p>
@@ -7,7 +11,11 @@
         <p class="rg-feedback-description">{{ section?.description }}</p>
       </header>
 
-      <div class="rg-feedback-cloud" role="list" aria-label="RevoGrid user feedback">
+      <div
+        class="rg-feedback-cloud"
+        role="list"
+        aria-label="RevoGrid user feedback"
+      >
         <blockquote
           v-for="item in section?.items"
           :key="`${item.source}-${item.quote}`"
@@ -41,11 +49,11 @@
 </template>
 
 <script lang="ts" setup>
-import type { HomeV2Record } from './homeV2Utils'
+import type { HomeV2Record } from './homeV2Utils';
 
 defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 </script>
 
 <style lang="scss" scoped>
@@ -99,7 +107,8 @@ defineProps<{
   min-height: 168px;
   margin: 0;
   padding: clamp(20px, 2.4vw, 28px);
-  border: 1px solid color-mix(in srgb, var(--feedback-tint) 24%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--feedback-tint) 24%, var(--rg-border));
   border-radius: 20px;
   background:
     radial-gradient(
@@ -112,7 +121,8 @@ defineProps<{
   flex-direction: column;
   justify-content: space-between;
   gap: 24px;
-  box-shadow: 0 18px 50px color-mix(in srgb, var(--feedback-tint) 6%, transparent);
+  box-shadow: 0 18px 50px
+    color-mix(in srgb, var(--feedback-tint) 6%, transparent);
 }
 
 .rg-feedback-card--featured,
@@ -179,7 +189,8 @@ defineProps<{
 
 .rg-feedback-source {
   flex: 0 0 auto;
-  border: 1px solid color-mix(in srgb, var(--feedback-tint) 24%, var(--rg-border));
+  border: 1px solid
+    color-mix(in srgb, var(--feedback-tint) 24%, var(--rg-border));
   border-radius: 999px;
   padding: 4px 9px;
   color: var(--rg-text-2);

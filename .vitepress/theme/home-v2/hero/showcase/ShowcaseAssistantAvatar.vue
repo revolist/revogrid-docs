@@ -25,7 +25,7 @@ const dots = [
   { x: 12, y: 10, size: 8, drift: 4 },
   { x: -21, y: 11, size: 4, drift: 2.5 },
   { x: 1, y: 19, size: 4, drift: 3 },
-]
+];
 </script>
 
 <style scoped>
@@ -50,7 +50,8 @@ const dots = [
   background: var(--hero-product-icon-detail);
 }
 .showcase-assistant-avatar i:nth-child(5) {
-  box-shadow: 0 0 10px 1px color-mix(in srgb, var(--hero-product-icon-detail) 23%, transparent);
+  box-shadow: 0 0 10px 1px
+    color-mix(in srgb, var(--hero-product-icon-detail) 23%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   .showcase-assistant-avatar {
@@ -59,7 +60,8 @@ const dots = [
   .showcase-assistant-avatar i {
     animation:
       assistant-dot-drift var(--avatar-cycle) linear var(--dot-delay) infinite,
-      assistant-dot-pulse var(--avatar-cycle) ease-in-out var(--dot-delay) infinite;
+      assistant-dot-pulse var(--avatar-cycle) ease-in-out var(--dot-delay)
+        infinite;
   }
   .showcase-assistant-avatar i:nth-child(even) {
     animation-direction: reverse, normal;

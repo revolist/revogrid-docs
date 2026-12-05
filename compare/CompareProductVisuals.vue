@@ -1,5 +1,9 @@
 <template>
-  <section :id="id" class="compare-product-visuals" :aria-labelledby="headingId">
+  <section
+    :id="id"
+    class="compare-product-visuals"
+    :aria-labelledby="headingId"
+  >
     <div class="compare-product-visuals__heading">
       <p>{{ eyebrow }}</p>
       <h2 :id="headingId">{{ heading }}</h2>
@@ -7,7 +11,11 @@
     </div>
 
     <div class="compare-product-visuals__grid">
-      <figure v-for="product in products" :key="product.name" class="compare-product-visuals__card">
+      <figure
+        v-for="product in products"
+        :key="product.name"
+        class="compare-product-visuals__card"
+      >
         <div class="compare-product-visuals__label">
           <strong>{{ product.name }}</strong>
           <span>{{ product.badge }}</span>
@@ -49,26 +57,26 @@
 
 <script lang="ts" setup>
 interface ComparisonProductVisual {
-  name: string
-  badge: string
-  src: string
-  alt: string
-  width: number
-  height: number
-  caption: string
-  href: string
-  action: string
-  external?: boolean
+  name: string;
+  badge: string;
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+  href: string;
+  action: string;
+  external?: boolean;
 }
 
 const props = withDefaults(
   defineProps<{
-    id?: string
-    eyebrow?: string
-    heading: string
-    description?: string
-    note?: string
-    products: ComparisonProductVisual[]
+    id?: string;
+    eyebrow?: string;
+    heading: string;
+    description?: string;
+    note?: string;
+    products: ComparisonProductVisual[];
   }>(),
   {
     id: 'compare-product-visuals',
@@ -76,9 +84,9 @@ const props = withDefaults(
     description: undefined,
     note: 'These are product snapshots, not like-for-like benchmarks. Feature availability can vary by tier and configuration.',
   },
-)
+);
 
-const headingId = `${props.id}-heading`
+const headingId = `${props.id}-heading`;
 </script>
 
 <style scoped>

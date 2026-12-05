@@ -1,5 +1,5 @@
-import { defineConfig } from '@playwright/test'
-import docsConfig from './playwright.docs.config'
+import { defineConfig } from '@playwright/test';
+import docsConfig from './playwright.docs.config';
 
 export default defineConfig(docsConfig, {
   testMatch: 'property-booking-scroll.spec.ts',
@@ -15,4 +15,4 @@ export default defineConfig(docsConfig, {
     },
     { name: 'webkit', use: { browserName: 'webkit' } },
   ],
-})
+});

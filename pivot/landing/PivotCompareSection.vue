@@ -3,8 +3,8 @@
     <div class="section-label">Compare</div>
     <h2>How RevoGrid Pivot <span>stacks up</span></h2>
     <p class="section-copy">
-      Compared against AG Grid Enterprise and generic pivot libraries on architecture, flexibility,
-      and pricing.
+      Compared against AG Grid Enterprise and generic pivot libraries on
+      architecture, flexibility, and pricing.
     </p>
     <div class="compare-wrap">
       <table class="compare-table">
@@ -30,5 +30,5 @@
 </template>
 
 <script lang="ts" setup>
-import { COMPARE } from './pivotLandingData'
+import { COMPARE } from './pivotLandingData';
 </script>

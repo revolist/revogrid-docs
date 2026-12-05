@@ -18,23 +18,23 @@
 </template>
 
 <script setup lang="ts">
-import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue'
-import { computed, onMounted, ref } from 'vue'
-import { useData } from 'vitepress'
-import ProAiSection from './landing/ProAiSection.vue'
-import ProCatalogSection from './landing/ProCatalogSection.vue'
-import ProFeatureHighlights from './landing/ProFeatureHighlights.vue'
-import ProFinalCta from './landing/ProFinalCta.vue'
-import ProHeroSection from './landing/ProHeroSection.vue'
-import ProServerSideSection from './landing/ProServerSideSection.vue'
-import ProTrustSection from './landing/ProTrustSection.vue'
-import ProUseCasesSection from './landing/ProUseCasesSection.vue'
+import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue';
+import { computed, onMounted, ref } from 'vue';
+import { useData } from 'vitepress';
+import ProAiSection from './landing/ProAiSection.vue';
+import ProCatalogSection from './landing/ProCatalogSection.vue';
+import ProFeatureHighlights from './landing/ProFeatureHighlights.vue';
+import ProFinalCta from './landing/ProFinalCta.vue';
+import ProHeroSection from './landing/ProHeroSection.vue';
+import ProServerSideSection from './landing/ProServerSideSection.vue';
+import ProTrustSection from './landing/ProTrustSection.vue';
+import ProUseCasesSection from './landing/ProUseCasesSection.vue';
 import {
   getCatalogProFeatures,
   getPlan,
   getProduct,
   PRODUCT_CATALOG,
-} from '../commercial/productCatalog'
+} from '../commercial/productCatalog';
 
 const FA_ICONS: Record<string, string> = {
   'Data Management':
@@ -63,44 +63,46 @@ const FA_ICONS: Record<string, string> = {
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512" fill="currentColor"><path d="M392.8 1.2c-17-4.9-34.7 5-39.6 22l-128 448c-4.9 17 5 34.7 22 39.6s34.7-5 39.6-22l128-448c4.9-17-5-34.7-22-39.6zm80.6 120.1c-12.5 12.5-12.5 32.8 0 45.3L562.7 256l-89.4 89.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l112-112c12.5-12.5 12.5-32.8 0-45.3l-112-112c-12.5-12.5-32.8-12.5-45.3 0zm-306.7 0c-12.5-12.5-32.8-12.5-45.3 0l-112 112c-12.5 12.5-12.5 32.8 0 45.3l112 112c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256l89.4-89.4c12.5-12.5 12.5-32.8 0-45.3z"/></svg>',
   'Pro Advanced Modules':
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="currentColor"><path d="M243.4 2.6l-224 96c-14 6-21.8 21-18.7 35.8S16.8 160 32 160l0 8c0 13.3 10.7 24 24 24l400 0c13.3 0 24-10.7 24-24l0-8c15.2 0 28.3-10.7 31.3-25.6s-4.8-29.9-18.7-35.8l-224-96c-8-3.4-17.2-3.4-25.2 0zM128 224l-64 0 0 196.3c-.6 .3-1.2 .7-1.8 1.1l-48 32c-11.7 7.8-17 22.4-12.9 35.9S17.9 512 32 512l448 0c14.1 0 26.5-9.2 30.6-22.7s-1.1-28.1-12.9-35.9l-48-32c-.6-.4-1.2-.7-1.8-1.1L448 224l-64 0 0 192-40 0 0-192-64 0 0 192-48 0 0-192-64 0 0 192-40 0 0-192zM256 64a32 32 0 1 1 0 64 32 32 0 1 1 0-64z"/></svg>',
-}
+};
 
-type ProPage = Record<string, any>
-const featuresPro = getCatalogProFeatures()
-type ProFeature = (typeof featuresPro)[number]
+type ProPage = Record<string, any>;
+const featuresPro = getCatalogProFeatures();
+type ProFeature = (typeof featuresPro)[number];
 type CatalogGroup = {
-  rawLabel: string
-  label: string
-  icon: string
+  rawLabel: string;
+  label: string;
+  icon: string;
   features: Array<{
-    title: string
-    description?: string
-    thumbnail?: string
-    videoUrl?: string
-    demoUrl?: string
-  }>
-}
+    title: string;
+    description?: string;
+    thumbnail?: string;
+    videoUrl?: string;
+    demoUrl?: string;
+  }>;
+};
 
-const { frontmatter } = useData()
+const { frontmatter } = useData();
 const page = computed(() => {
-  const raw = frontmatter.value.proPage as ProPage
+  const raw = frontmatter.value.proPage as ProPage;
   const productByType: Record<string, 'pivot' | 'gantt' | undefined> = {
     pivot: 'pivot',
     gantt: 'gantt',
-  }
+  };
   return {
     ...raw,
     features: {
       ...raw.features,
       items: (raw.features?.items ?? []).map((item: Record<string, any>) => {
-        const productId = productByType[item.type]
-        const planId = productId ? getProduct(productId).minimumPlan : 'pro-lite'
-        const status = productId ? getProduct(productId).status : 'stable'
+        const productId = productByType[item.type];
+        const planId = productId
+          ? getProduct(productId).minimumPlan
+          : 'pro-lite';
+        const status = productId ? getProduct(productId).status : 'stable';
         return {
           ...item,
           tier: getPlan(planId).name,
           status,
-        }
+        };
       }),
     },
     cta: {
@@ -114,53 +116,60 @@ const page = computed(() => {
       },
       note: 'Royalty-free - No deployment fee - 30-day public npm trial',
     },
-  }
-})
-const rootEl = ref<HTMLElement | null>(null)
-const PRO_FEATURE_COUNT = featuresPro.length
-const PRO_CATEGORY_COUNT = new Set(featuresPro.map(feature => feature.group || 'Other')).size
+  };
+});
+const rootEl = ref<HTMLElement | null>(null);
+const PRO_FEATURE_COUNT = featuresPro.length;
+const PRO_CATEGORY_COUNT = new Set(
+  featuresPro.map((feature) => feature.group || 'Other'),
+).size;
 
 const trustItems = computed(() => {
   const sourceValues: Record<string, string> = {
     featureCount: String(PRO_FEATURE_COUNT),
     categoryCount: String(PRO_CATEGORY_COUNT),
-  }
+  };
 
   return (page.value.trust || []).map((item: Record<string, any>) => {
-    const value = item.valueSource ? sourceValues[item.valueSource] : item.value
+    const value = item.valueSource
+      ? sourceValues[item.valueSource]
+      : item.value;
     const description = String(item.description || '').replace(
       /\{(featureCount|categoryCount)\}/g,
       (_, key) => sourceValues[key],
-    )
+    );
 
     return {
       ...item,
       value,
       description,
-    }
-  })
-})
+    };
+  });
+});
 
 const featureDescription = (description?: string) =>
   description
     ?.replace(/<[^>]+>/g, ' ')
     .replace(/`/g, '')
     .replace(/\s+/g, ' ')
-    .trim()
+    .trim();
 
 const catalogGroups = computed(() => {
-  const config = page.value.catalog
+  const config = page.value.catalog;
   const groups = featuresPro.reduce(
     (acc, feature: ProFeature) => {
-      const rawLabel = feature.group || 'Other'
+      const rawLabel = feature.group || 'Other';
 
       if (!acc[rawLabel]) {
         acc[rawLabel] = {
           rawLabel,
           label: config.groupLabels?.[rawLabel] || rawLabel,
-          icon: FA_ICONS[rawLabel] || config.groupIcons?.[rawLabel] || config.defaultIcon,
+          icon:
+            FA_ICONS[rawLabel] ||
+            config.groupIcons?.[rawLabel] ||
+            config.defaultIcon,
           features: [],
-        }
+        };
       }
 
       acc[rawLabel].features.push({
@@ -168,53 +177,57 @@ const catalogGroups = computed(() => {
         description: featureDescription(feature.description),
         thumbnail: feature.thumbnail,
         videoUrl: feature.videoUrl,
-      })
+      });
 
-      return acc
+      return acc;
     },
     {} as Record<string, CatalogGroup>,
-  )
+  );
 
-  const groupOrder = Object.keys(config.groupIcons || {})
-  const orderByLabel = new Map(groupOrder.map((label, index) => [label, index]))
+  const groupOrder = Object.keys(config.groupIcons || {});
+  const orderByLabel = new Map(
+    groupOrder.map((label, index) => [label, index]),
+  );
 
   return Object.values(groups).sort((a, b) => {
-    const aOrder = orderByLabel.get(a.rawLabel) ?? Number.MAX_SAFE_INTEGER
-    const bOrder = orderByLabel.get(b.rawLabel) ?? Number.MAX_SAFE_INTEGER
+    const aOrder = orderByLabel.get(a.rawLabel) ?? Number.MAX_SAFE_INTEGER;
+    const bOrder = orderByLabel.get(b.rawLabel) ?? Number.MAX_SAFE_INTEGER;
 
-    return aOrder - bOrder
-  })
-})
+    return aOrder - bOrder;
+  });
+});
 
 onMounted(() => {
-  const root = rootEl.value
-  if (!root) return
+  const root = rootEl.value;
+  if (!root) return;
 
-  const revealEls = Array.from(root.querySelectorAll<HTMLElement>('.reveal'))
-  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  const revealEls = Array.from(root.querySelectorAll<HTMLElement>('.reveal'));
+  const prefersReducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
 
   if (!('IntersectionObserver' in window) || prefersReducedMotion) {
-    revealEls.forEach(el => el.classList.add('in'))
-    return
+    revealEls.forEach((el) => el.classList.add('in'));
+    return;
   }
 
   const observer = new IntersectionObserver(
-    entries => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
 
-        entry.target.classList.add('in')
-        observer.unobserve(entry.target)
-      })
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      });
     },
     { threshold: 0.12 },
-  )
+  );
 
   revealEls.forEach((el, index) => {
-    el.style.transitionDelay = `${index * 0.06}s`
-    observer.observe(el)
-  })
-})
+    el.style.transitionDelay = `${index * 0.06}s`;
+    observer.observe(el);
+  });
+});
 </script>
 
 <style lang="scss">

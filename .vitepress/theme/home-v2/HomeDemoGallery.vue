@@ -27,16 +27,16 @@
 </template>
 
 <script lang="ts" setup>
-import DemoPreview from './DemoPreview.vue'
-import HomeChevron from './HomeChevron.vue'
-import HomeSectionHeader from './HomeSectionHeader.vue'
-import { type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import DemoPreview from './DemoPreview.vue';
+import HomeChevron from './HomeChevron.vue';
+import HomeSectionHeader from './HomeSectionHeader.vue';
+import { type HomeV2Record, useHomeV2Links } from './homeV2Utils';
 
 defineProps<{
-  section?: HomeV2Record
-}>()
+  section?: HomeV2Record;
+}>();
 
-const { linkOf } = useHomeV2Links()
+const { linkOf } = useHomeV2Links();
 </script>
 
 <style lang="scss" scoped>

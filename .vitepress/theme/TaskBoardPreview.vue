@@ -18,31 +18,38 @@
       </div>
       <div ref="actions" class="workbench-header-host-actions" />
     </header>
-    <div ref="workspace" class="demo-shell__body task-board__workspace"><ProjectTable /></div>
+    <div ref="workspace" class="demo-shell__body task-board__workspace">
+      <ProjectTable />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent, onMounted, ref } from 'vue'
-import plusIcon from '@fortawesome/fontawesome-free/svgs/solid/plus.svg?raw'
-import '@revogrid-demos/composables/demo-palette.scss'
-import '@revogrid-demos/pro-advanced-grids/src/styles/workbench.scss'
+import { defineAsyncComponent, onMounted, ref } from 'vue';
+import plusIcon from '@fortawesome/fontawesome-free/svgs/solid/plus.svg?raw';
+import '@revogrid-demos/composables/demo-palette.scss';
+import '@revogrid-demos/pro-advanced-grids/src/styles/workbench.scss';
 const ProjectTable = defineAsyncComponent(
   () => import('@revogrid-demos/pro-project-table/src/project-table.vue'),
-)
-defineProps<{ title: string }>()
+);
+defineProps<{ title: string }>();
 const emit = defineEmits<{
-  headerSlotsReady: [slots: { titleSuffix: HTMLElement; actions: HTMLElement }]
-}>()
-const titleSuffix = ref<HTMLElement>()
-const actions = ref<HTMLElement>()
-const workspace = ref<HTMLElement>()
+  headerSlotsReady: [slots: { titleSuffix: HTMLElement; actions: HTMLElement }];
+}>();
+const titleSuffix = ref<HTMLElement>();
+const actions = ref<HTMLElement>();
+const workspace = ref<HTMLElement>();
 onMounted(() => {
   if (titleSuffix.value && actions.value)
-    emit('headerSlotsReady', { titleSuffix: titleSuffix.value, actions: actions.value })
-})
+    emit('headerSlotsReady', {
+      titleSuffix: titleSuffix.value,
+      actions: actions.value,
+    });
+});
 function addProject() {
-  workspace.value?.querySelector<HTMLButtonElement>('[data-toolbar-action="new"]')?.click()
+  workspace.value
+    ?.querySelector<HTMLButtonElement>('[data-toolbar-action="new"]')
+    ?.click();
 }
 </script>
 
@@ -70,7 +77,8 @@ function addProject() {
   color: inherit;
   border-color: transparent;
 }
-.task-board__workspace :deep(.project-grid-toolbar [data-toolbar-action='new']) {
+.task-board__workspace
+  :deep(.project-grid-toolbar [data-toolbar-action='new']) {
   display: none;
 }
 </style>

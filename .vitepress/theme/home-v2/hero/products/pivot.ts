@@ -1,8 +1,8 @@
-import { PivotPlugin } from '@revolist/pivot'
-import { ColumnStretchPlugin } from '@revolist/revogrid-pro'
-import '@revolist/pivot/styles.css'
-import type { HeroProductModule } from './types'
-import { createPivotBudgetRenderer, pivotProgressRenderer } from './pivotCells'
+import { PivotPlugin } from '@revolist/pivot';
+import { ColumnStretchPlugin } from '@revolist/revogrid-pro';
+import '@revolist/pivot/styles.css';
+import type { HeroProductModule } from './types';
+import { createPivotBudgetRenderer, pivotProgressRenderer } from './pivotCells';
 
 export default {
   plugins: [PivotPlugin, ColumnStretchPlugin],
@@ -13,10 +13,19 @@ export default {
       groupAggregations: true,
       values: [
         { prop: 'budget', aggregator: 'sum', name: labels.budget },
-        { prop: 'percentDone', aggregator: 'avg', name: labels.averageProgress },
+        {
+          prop: 'percentDone',
+          aggregator: 'avg',
+          name: labels.averageProgress,
+        },
       ],
       dimensions: [
-        { prop: 'workflowStatus', name: labels.status, size: 260, minSize: 220 },
+        {
+          prop: 'workflowStatus',
+          name: labels.status,
+          size: 260,
+          minSize: 220,
+        },
         { prop: 'name', name: labels.project, size: 260, minSize: 220 },
         { prop: 'owner', name: labels.owner, size: 260, minSize: 220 },
         {
@@ -29,7 +38,9 @@ export default {
             style: { textAlign: 'right', fontVariantNumeric: 'tabular-nums' },
           }),
           columnProperties: () => ({ class: 'hero-budget-header' }),
-          cellTemplate: createPivotBudgetRenderer(rows.reduce((sum, row) => sum + row.budget, 0)),
+          cellTemplate: createPivotBudgetRenderer(
+            rows.reduce((sum, row) => sum + row.budget, 0),
+          ),
         },
         {
           prop: 'percentDone',
@@ -47,4 +58,4 @@ export default {
       hasConfigurator: false,
     },
   }),
-} satisfies HeroProductModule
+} satisfies HeroProductModule;

@@ -1,4 +1,4 @@
-import type { CellTemplate, ColumnRegular } from '@revolist/revogrid'
+import type { CellTemplate, ColumnRegular } from '@revolist/revogrid';
 import {
   AdvanceFilterPlugin,
   DATA_GRID_BUILT_IN_ADVANCED_FORMATS,
@@ -9,38 +9,58 @@ import {
   formatDataGridValue,
   heatmapRenderer,
   type DataGridFormattingPresetState,
-} from '@revolist/revogrid-pro'
-import { customerRows, ownerOptions, statusOptions } from '../../shared/customerData'
-import { ownerColumn, statusColumn } from '../../shared/columns'
-import { defineCapabilityExample } from '../../shared/defineExample'
-import { createFilterConfig } from '../../shared/filterConfig'
-import { heatmapOptions } from '../../shared/presentation'
-import type { CustomerRow } from '../../types'
+} from '@revolist/revogrid-pro';
+import {
+  customerRows,
+  ownerOptions,
+  statusOptions,
+} from '../../shared/customerData';
+import { ownerColumn, statusColumn } from '../../shared/columns';
+import { defineCapabilityExample } from '../../shared/defineExample';
+import { createFilterConfig } from '../../shared/filterConfig';
+import { heatmapOptions } from '../../shared/presentation';
+import type { CustomerRow } from '../../types';
 
-const controlRows: CustomerRow[] = customerRows.map(row => ({
+const controlRows: CustomerRow[] = customerRows.map((row) => ({
   ...row,
   growth: row.growth / 100,
-}))
+}));
 
 const controlHeatmapOptions = {
   ...heatmapOptions,
   minValue: heatmapOptions.minValue / 100,
   midValue: heatmapOptions.midValue / 100,
   maxValue: heatmapOptions.maxValue / 100,
-}
+};
 
-const growthPercentFormat = { kind: 'preset', preset: 'percent', decimalPlaces: 1 } as const
-const builtInHeatmap = DATA_GRID_BUILT_IN_ADVANCED_FORMATS.find(({ id }) => id === 'heatmap')!
+const growthPercentFormat = {
+  kind: 'preset',
+  preset: 'percent',
+  decimalPlaces: 1,
+} as const;
+const builtInHeatmap = DATA_GRID_BUILT_IN_ADVANCED_FORMATS.find(
+  ({ id }) => id === 'heatmap',
+)!;
 const percentageHeatmapRenderer: CellTemplate = (h, props, additionalData) =>
   heatmapRenderer!(
     ((tag, data) =>
-      h(tag, data, formatDataGridValue(props.value, growthPercentFormat))) as typeof h,
+      h(
+        tag,
+        data,
+        formatDataGridValue(props.value, growthPercentFormat),
+      )) as typeof h,
     props,
     additionalData,
-  )
+  );
 
 export const controlColumns: ColumnRegular[] = [
-  { name: 'Customer', prop: 'company', size: 164, sortable: true, filter: 'string' },
+  {
+    name: 'Customer',
+    prop: 'company',
+    size: 164,
+    sortable: true,
+    filter: 'string',
+  },
   {
     ...ownerColumn,
     size: 156,
@@ -68,7 +88,7 @@ export const controlColumns: ColumnRegular[] = [
     syncCellTemplate: true,
     filter: [FIlTER_SELECTION],
   },
-]
+];
 
 const formattingConfig: DataGridFormattingPresetState = {
   columns: [
@@ -80,7 +100,7 @@ const formattingConfig: DataGridFormattingPresetState = {
       },
     },
   ],
-}
+};
 
 export const controlExample = defineCapabilityExample({
   id: 'control',
@@ -98,18 +118,23 @@ const formatting = { columns: [{ column: 2,
   source: controlRows,
   columns: controlColumns,
   plugins: [AdvanceFilterPlugin, FilterHeaderPlugin, DataGridContextMenuPlugin],
-  filter: createFilterConfig({ applyGrowthFilter: true, syncCellTemplate: true }),
+  filter: createFilterConfig({
+    applyGrowthFilter: true,
+    syncCellTemplate: true,
+  }),
   formatting: formattingConfig,
   contextMenu: {
     formatting: {
       advancedFormats: {
-        customFormats: [{ ...builtInHeatmap, cellTemplate: percentageHeatmapRenderer }],
+        customFormats: [
+          { ...builtInHeatmap, cellTemplate: percentageHeatmapRenderer },
+        ],
       },
     },
   },
   canMoveColumns: true,
   rowSize: 32,
   height: 224,
-  theme: isDark => (isDark ? 'darkCompact' : 'compact'),
+  theme: (isDark) => (isDark ? 'darkCompact' : 'compact'),
   syncFilterColumns: true,
-})
+});

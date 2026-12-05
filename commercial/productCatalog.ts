@@ -1,17 +1,38 @@
-import { ADVANCED_GRID_SHOWCASES, type AdvancedGridShowcaseId } from './advancedGridShowcases.ts'
-import { stripeLinkWithClientReferenceId } from '../pricing-page/stripeClientReference.ts'
-import { featuresPro as proFeatureMarketing } from '../pro/features.pro.ts'
+import {
+  ADVANCED_GRID_SHOWCASES,
+  type AdvancedGridShowcaseId,
+} from './advancedGridShowcases.ts';
+import { stripeLinkWithClientReferenceId } from '../pricing-page/stripeClientReference.ts';
+import { featuresPro as proFeatureMarketing } from '../pro/features.pro.ts';
 
-export type Currency = 'EUR' | 'USD'
-export type PlanId = 'open-source' | 'pro-lite' | 'pro-advanced' | 'enterprise'
-export type PurchasablePlanId = 'pro-lite' | 'pro-advanced'
-export type FeatureStatus = 'stable' | 'beta' | 'preview'
-export type SupportLevel = 'community' | 'self-service' | 'priority' | 'dedicated'
-export type ApplicationLimit = 'unlimited-mit' | 'one-product' | 'unlimited-products' | 'custom'
-export type SourceAccess = 'public-source' | 'typed-private-packages' | 'original-private-source'
-export type TrialDeliveryMethod = 'none' | 'public-npm' | 'sales-assisted'
-export type ProductId = 'revogrid' | 'pivot' | 'kanban' | 'gantt' | 'scheduler' | 'event-scheduler'
-export type DemoId = AdvancedGridShowcaseId
+export type Currency = 'EUR' | 'USD';
+export type PlanId = 'open-source' | 'pro-lite' | 'pro-advanced' | 'enterprise';
+export type PurchasablePlanId = 'pro-lite' | 'pro-advanced';
+export type FeatureStatus = 'stable' | 'beta' | 'preview';
+export type SupportLevel =
+  | 'community'
+  | 'self-service'
+  | 'priority'
+  | 'dedicated';
+export type ApplicationLimit =
+  | 'unlimited-mit'
+  | 'one-product'
+  | 'unlimited-products'
+  | 'custom';
+export type SourceAccess =
+  | 'public-source'
+  | 'typed-private-packages'
+  | 'original-private-source';
+export type TrialDeliveryMethod = 'none' | 'public-npm' | 'sales-assisted';
+export type ProductId =
+  | 'revogrid'
+  | 'pivot'
+  | 'kanban'
+  | 'gantt'
+  | 'scheduler'
+  | 'event-scheduler';
+export type DemoId =
+  | AdvancedGridShowcaseId
   | 'grid-at-scale'
   | 'ai-agent'
   | 'project-portfolio'
@@ -40,7 +61,7 @@ export type DemoId = AdvancedGridShowcaseId
   | 'property-booking'
   | 'calendar'
   | 'scheduler-basic'
-  | 'planning'
+  | 'planning';
 export type CommercialFaqKey =
   | 'developer-licenses'
   | 'deployment-fees'
@@ -50,112 +71,112 @@ export type CommercialFaqKey =
   | 'source-access'
   | 'application-limits'
   | 'license-term'
-  | 'application-rights'
+  | 'application-rights';
 
-export type PriceTimestamp = Date | number | string
+export type PriceTimestamp = Date | number | string;
 
 export interface PeriodPrices {
-  EUR: number
-  USD: number
+  EUR: number;
+  USD: number;
 }
 
 export interface CatalogPromotion {
-  id: 'summer-sale-2026'
-  planId: PurchasablePlanId
-  startsAt: string
-  expiresAt: string
-  cutoffAt: string
-  year: Partial<PeriodPrices>
-  buyUrl: string
-  label: string
-  title: string
-  description: string
-  badge: string
-  discountLabel: string
-  priceValidUntil: string
+  id: 'summer-sale-2026';
+  planId: PurchasablePlanId;
+  startsAt: string;
+  expiresAt: string;
+  cutoffAt: string;
+  year: Partial<PeriodPrices>;
+  buyUrl: string;
+  label: string;
+  title: string;
+  description: string;
+  badge: string;
+  discountLabel: string;
+  priceValidUntil: string;
 }
 
 export interface CatalogTrial {
-  available: boolean
-  durationDays?: number
-  delivery: TrialDeliveryMethod
-  requestUrl?: string
-  boilerplateUrl?: string
-  note?: string
+  available: boolean;
+  durationDays?: number;
+  delivery: TrialDeliveryMethod;
+  requestUrl?: string;
+  boilerplateUrl?: string;
+  note?: string;
 }
 
 export interface CatalogPlan {
-  id: PlanId
-  name: string
-  shortName: string
-  badge: string
-  badgeClass: string
-  yearlyPrice: PeriodPrices | 'custom'
-  buyUrl?: string
-  minimumPlan?: PlanId
-  support: SupportLevel
-  applicationLimit: ApplicationLimit
-  sourceAccess: SourceAccess
-  trial: CatalogTrial
-  billingSummary: string
-  actionLabel: string
-  pricingHighlights: ReadonlyArray<{ text: string; link?: string }>
+  id: PlanId;
+  name: string;
+  shortName: string;
+  badge: string;
+  badgeClass: string;
+  yearlyPrice: PeriodPrices | 'custom';
+  buyUrl?: string;
+  minimumPlan?: PlanId;
+  support: SupportLevel;
+  applicationLimit: ApplicationLimit;
+  sourceAccess: SourceAccess;
+  trial: CatalogTrial;
+  billingSummary: string;
+  actionLabel: string;
+  pricingHighlights: ReadonlyArray<{ text: string; link?: string }>;
 }
 
 export interface CatalogFeatureDefinition {
-  id: string
-  title: string
-  minimumPlan: PlanId
-  status: FeatureStatus
-  docsUrl?: string
-  demoUrl?: string
+  id: string;
+  title: string;
+  minimumPlan: PlanId;
+  status: FeatureStatus;
+  docsUrl?: string;
+  demoUrl?: string;
 }
 
 export interface CatalogProduct {
-  id: ProductId
-  name: string
-  minimumPlan: PlanId
-  status: FeatureStatus
-  featureId?: string
-  pageUrl: string
-  demoUrl?: string
-  trialUrl?: string
-  buyUrl?: string
+  id: ProductId;
+  name: string;
+  minimumPlan: PlanId;
+  status: FeatureStatus;
+  featureId?: string;
+  pageUrl: string;
+  demoUrl?: string;
+  trialUrl?: string;
+  buyUrl?: string;
 }
 
 export interface CatalogDemo {
-  id: DemoId
-  title: string
-  planId: PlanId
-  status: FeatureStatus
-  pageUrl: string
+  id: DemoId;
+  title: string;
+  planId: PlanId;
+  status: FeatureStatus;
+  pageUrl: string;
 }
 
 export interface ResolvedPromotion {
-  id: CatalogPromotion['id']
-  label: string
-  title: string
-  description: string
-  badge: string
-  discountLabel: string
-  expiresAt: string
-  priceValidUntil: string
+  id: CatalogPromotion['id'];
+  label: string;
+  title: string;
+  description: string;
+  badge: string;
+  discountLabel: string;
+  expiresAt: string;
+  priceValidUntil: string;
 }
 
 export interface ResolvedPlanPrice {
-  month: PeriodPrices
-  year: PeriodPrices
-  compareAtYear?: Partial<PeriodPrices>
-  link: string
-  promotion?: ResolvedPromotion
+  month: PeriodPrices;
+  year: PeriodPrices;
+  compareAtYear?: Partial<PeriodPrices>;
+  link: string;
+  promotion?: ResolvedPromotion;
 }
 
-const TRIAL_REQUEST_URL = '/trial'
-const TRIAL_BOILERPLATE_URL = 'https://github.com/revolist/revogrid-pro-trial'
-const CONTACT_SALES_URL = 'mailto:contact@revolist.eu'
-const OPEN_SOURCE_GITHUB_URL = 'https://github.com/revolist/revogrid'
-const OPEN_SOURCE_NPM_URL = 'https://www.npmjs.com/package/@revolist/revogrid'
-const PRO_FEATURES_URL = '/pro/'
+const TRIAL_REQUEST_URL = '/trial';
+const TRIAL_BOILERPLATE_URL = 'https://github.com/revolist/revogrid-pro-trial';
+const CONTACT_SALES_URL = 'mailto:contact@revolist.eu';
+const OPEN_SOURCE_GITHUB_URL = 'https://github.com/revolist/revogrid';
+const OPEN_SOURCE_NPM_URL = 'https://www.npmjs.com/package/@revolist/revogrid';
+const PRO_FEATURES_URL = '/pro/';
 
 const plans = {
   'open-source': {
@@ -261,10 +282,10 @@ const plans = {
       { text: 'Custom commercial terms and product scope' },
     ],
   },
-} as const satisfies Record<PlanId, CatalogPlan>
+} as const satisfies Record<PlanId, CatalogPlan>;
 
-export const SUMMER_SALE_EXPIRES_AT = '2026-08-31T23:59:59Z'
-export const SUMMER_SALE_CUTOFF = '2026-09-01T00:00:00Z'
+export const SUMMER_SALE_EXPIRES_AT = '2026-08-31T23:59:59Z';
+export const SUMMER_SALE_CUTOFF = '2026-09-01T00:00:00Z';
 
 const promotions: CatalogPromotion[] = [
   {
@@ -297,14 +318,19 @@ const promotions: CatalogPromotion[] = [
     discountLabel: '25% off',
     priceValidUntil: '2026-08-31',
   },
-]
+];
 
 const featureFacts = [
   ['hierarchical-data-view', 'Hierarchical Data View', 'pro-lite', 'stable'],
   ['row-transpose', 'Row Transpose', 'pro-lite', 'stable'],
   ['merge-cells', 'Merge Cells', 'pro-lite', 'stable'],
   ['auto-merge', 'Auto Merge', 'pro-lite', 'stable'],
-  ['column-drill-down', 'Column Collapse & Expand (Drill Down)', 'pro-lite', 'stable'],
+  [
+    'column-drill-down',
+    'Column Collapse & Expand (Drill Down)',
+    'pro-lite',
+    'stable',
+  ],
   ['column-hide', 'Column Hide', 'pro-lite', 'stable'],
   ['column-group-reorder', 'Column Group Reorder', 'pro-lite', 'stable'],
   ['audit-trail-history', 'Audit Trail History', 'pro-lite', 'stable'],
@@ -317,9 +343,24 @@ const featureFacts = [
   ['server-side-grouping', 'Server-side Grouping', 'pro-lite', 'stable'],
   ['formula', 'Formula', 'pro-lite', 'stable'],
   ['grouping-aggregation', 'Grouping Aggregation', 'pro-lite', 'stable'],
-  ['advanced-selection-filtering', 'Advanced Selection Filtering', 'pro-lite', 'stable'],
-  ['selection-filter-cascade', 'Selection Filter Cascade', 'pro-lite', 'stable'],
-  ['advanced-slider-filtering', 'Advanced Slider Filtering', 'pro-lite', 'stable'],
+  [
+    'advanced-selection-filtering',
+    'Advanced Selection Filtering',
+    'pro-lite',
+    'stable',
+  ],
+  [
+    'selection-filter-cascade',
+    'Selection Filter Cascade',
+    'pro-lite',
+    'stable',
+  ],
+  [
+    'advanced-slider-filtering',
+    'Advanced Slider Filtering',
+    'pro-lite',
+    'stable',
+  ],
   ['header-input-filtering', 'Header Input Filtering', 'pro-lite', 'stable'],
   ['date-filter', 'Date Filter', 'pro-lite', 'stable'],
   ['column-stretch', 'Column Stretch', 'pro-lite', 'stable'],
@@ -336,11 +377,21 @@ const featureFacts = [
   ['cell-flash', 'Cell Flash', 'pro-lite', 'stable'],
   ['context-menu', 'Context Menu', 'pro-lite', 'stable'],
   ['tooltip', 'Tooltip', 'pro-lite', 'stable'],
-  ['row-grouping-drag-drop', 'Row Grouping Drag and Drop', 'pro-lite', 'stable'],
+  [
+    'row-grouping-drag-drop',
+    'Row Grouping Drag and Drop',
+    'pro-lite',
+    'stable',
+  ],
   ['row-auto-size', 'Row Auto Size', 'pro-lite', 'stable'],
   ['row-odd-styling', 'Row Odd Styling', 'pro-lite', 'stable'],
   ['row-custom-heading', 'Row Custom Heading', 'pro-lite', 'stable'],
-  ['row-advanced-drag-drop', 'Row Advanced Drag and Drop', 'pro-lite', 'stable'],
+  [
+    'row-advanced-drag-drop',
+    'Row Advanced Drag and Drop',
+    'pro-lite',
+    'stable',
+  ],
   ['row-checkbox-selection', 'Row Checkbox Selection', 'pro-lite', 'stable'],
   ['column-selection', 'Column Selection', 'pro-lite', 'stable'],
   ['next-line-focus', 'Next Line Focus (WCAG)', 'pro-lite', 'stable'],
@@ -358,11 +409,15 @@ const featureFacts = [
   ['gantt', 'Gantt Charts', 'pro-advanced', 'stable'],
   ['event-scheduler', 'Scheduler JS', 'pro-advanced', 'stable'],
   ['collaborative-editing', 'Collaborative Editing', 'pro-lite', 'beta'],
-] as const satisfies ReadonlyArray<readonly [string, string, PlanId, FeatureStatus]>
+] as const satisfies ReadonlyArray<
+  readonly [string, string, PlanId, FeatureStatus]
+>;
 
 const features: CatalogFeatureDefinition[] = featureFacts.map(
   ([id, title, minimumPlan, status]) => {
-    const marketing = proFeatureMarketing.find(feature => feature.title === title)
+    const marketing = proFeatureMarketing.find(
+      (feature) => feature.title === title,
+    );
     return {
       id,
       title,
@@ -370,9 +425,9 @@ const features: CatalogFeatureDefinition[] = featureFacts.map(
       status,
       docsUrl: marketing?.link || marketing?.sponsor,
       demoUrl: marketing?.demoUrl,
-    }
+    };
   },
-)
+);
 
 features.push({
   id: 'revogrid-mcp',
@@ -380,7 +435,7 @@ features.push({
   minimumPlan: 'pro-lite',
   status: 'beta',
   docsUrl: '/guide/mcp',
-})
+});
 
 const products = {
   revogrid: {
@@ -448,14 +503,20 @@ const products = {
     trialUrl: TRIAL_REQUEST_URL,
     buyUrl: '/pricing',
   },
-} as const satisfies Record<ProductId, CatalogProduct>
+} as const satisfies Record<ProductId, CatalogProduct>;
 
 const advancedGridDemos = Object.fromEntries(
-  ADVANCED_GRID_SHOWCASES.map((showcase) => [showcase.id, {
-    id: showcase.id, title: showcase.title, planId: 'pro-lite', status: 'stable',
-    pageUrl: `/demo/${'slug' in showcase ? showcase.slug : showcase.id}`,
-  }]),
-) as { [Id in AdvancedGridShowcaseId]: CatalogDemo & { id: Id } }
+  ADVANCED_GRID_SHOWCASES.map((showcase) => [
+    showcase.id,
+    {
+      id: showcase.id,
+      title: showcase.title,
+      planId: 'pro-lite',
+      status: 'stable',
+      pageUrl: `/demo/${'slug' in showcase ? showcase.slug : showcase.id}`,
+    },
+  ]),
+) as { [Id in AdvancedGridShowcaseId]: CatalogDemo & { id: Id } };
 
 const demos = {
   ...advancedGridDemos,
@@ -550,11 +611,41 @@ const demos = {
     status: 'stable',
     pageUrl: '/demo/pivot',
   },
-  'pivot-charts': { id: 'pivot-charts', title: 'Pivot Charts Dashboard', planId: 'pro-advanced', status: 'stable', pageUrl: '/demo/pivot-charts' },
-  'pivot-financial': { id: 'pivot-financial', title: 'Pivot Financial Analysis', planId: 'pro-advanced', status: 'stable', pageUrl: '/demo/pivot-financial' },
-  'pivot-operations': { id: 'pivot-operations', title: 'Pivot Operations Investigation', planId: 'pro-advanced', status: 'stable', pageUrl: '/demo/pivot-operations' },
-  'pivot-import': { id: 'pivot-import', title: 'Pivot Your Data', planId: 'pro-advanced', status: 'stable', pageUrl: '/demo/pivot-import' },
-  'pivot-scale': { id: 'pivot-scale', title: 'Pivot at Scale', planId: 'pro-advanced', status: 'stable', pageUrl: '/demo/pivot-scale' },
+  'pivot-charts': {
+    id: 'pivot-charts',
+    title: 'Pivot Charts Dashboard',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/pivot-charts',
+  },
+  'pivot-financial': {
+    id: 'pivot-financial',
+    title: 'Pivot Financial Analysis',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/pivot-financial',
+  },
+  'pivot-operations': {
+    id: 'pivot-operations',
+    title: 'Pivot Operations Investigation',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/pivot-operations',
+  },
+  'pivot-import': {
+    id: 'pivot-import',
+    title: 'Pivot Your Data',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/pivot-import',
+  },
+  'pivot-scale': {
+    id: 'pivot-scale',
+    title: 'Pivot at Scale',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/pivot-scale',
+  },
   gantt: {
     id: 'gantt',
     title: 'Gantt Chart JS',
@@ -632,7 +723,7 @@ const demos = {
     status: 'stable',
     pageUrl: '/demo/',
   },
-} as const satisfies Record<DemoId, CatalogDemo>
+} as const satisfies Record<DemoId, CatalogDemo>;
 
 export const PRODUCT_CATALOG = {
   plans,
@@ -649,67 +740,76 @@ export const PRODUCT_CATALOG = {
     openSourceNpm: OPEN_SOURCE_NPM_URL,
     proFeatures: PRO_FEATURES_URL,
   },
-} as const
+} as const;
 
 const asTimestamp = (at: PriceTimestamp): number => {
-  const value = at instanceof Date ? at.getTime() : new Date(at).getTime()
-  return Number.isFinite(value) ? value : Number.POSITIVE_INFINITY
-}
+  const value = at instanceof Date ? at.getTime() : new Date(at).getTime();
+  return Number.isFinite(value) ? value : Number.POSITIVE_INFINITY;
+};
 
 const monthlyPrices = (year: PeriodPrices): PeriodPrices => ({
   EUR: Math.round(year.EUR / 12),
   USD: Math.round(year.USD / 12),
-})
+});
 
-export const getPlan = (planId: PlanId): CatalogPlan => PRODUCT_CATALOG.plans[planId]
+export const getPlan = (planId: PlanId): CatalogPlan =>
+  PRODUCT_CATALOG.plans[planId];
 export const getProduct = (productId: ProductId): CatalogProduct =>
-  PRODUCT_CATALOG.products[productId]
-export const getFeature = (featureId: string): CatalogFeatureDefinition | undefined =>
-  PRODUCT_CATALOG.features.find(feature => feature.id === featureId)
+  PRODUCT_CATALOG.products[productId];
+export const getFeature = (
+  featureId: string,
+): CatalogFeatureDefinition | undefined =>
+  PRODUCT_CATALOG.features.find((feature) => feature.id === featureId);
 
 export const getPlanChain = (planId: PlanId): PlanId[] => {
-  const chain: PlanId[] = []
-  let current: PlanId | undefined = planId
+  const chain: PlanId[] = [];
+  let current: PlanId | undefined = planId;
   while (current) {
-    chain.unshift(current)
-    current = getPlan(current).minimumPlan
+    chain.unshift(current);
+    current = getPlan(current).minimumPlan;
   }
-  return chain
-}
+  return chain;
+};
 
-export const planIncludesFeature = (planId: PlanId, featureId: string): boolean => {
-  const feature = getFeature(featureId)
-  return Boolean(feature && getPlanChain(planId).includes(feature.minimumPlan))
-}
+export const planIncludesFeature = (
+  planId: PlanId,
+  featureId: string,
+): boolean => {
+  const feature = getFeature(featureId);
+  return Boolean(feature && getPlanChain(planId).includes(feature.minimumPlan));
+};
 
 export const resolvePlanPrice = (
   planId: PurchasablePlanId,
   at: PriceTimestamp = new Date(),
 ): ResolvedPlanPrice => {
-  const plan = PRODUCT_CATALOG.plans[planId]
-  const baseYear = plan.yearlyPrice as PeriodPrices
-  const timestamp = asTimestamp(at)
+  const plan = PRODUCT_CATALOG.plans[planId];
+  const baseYear = plan.yearlyPrice as PeriodPrices;
+  const timestamp = asTimestamp(at);
   const promotion = PRODUCT_CATALOG.promotions.find(
-    candidate =>
+    (candidate) =>
       candidate.planId === planId &&
       timestamp >= asTimestamp(candidate.startsAt) &&
       timestamp < asTimestamp(candidate.cutoffAt),
-  )
+  );
 
   if (!promotion) {
     return {
       month: monthlyPrices(baseYear),
       year: { ...baseYear },
       link: stripeLinkWithClientReferenceId(plan.buyUrl!),
-    }
+    };
   }
 
-  const year = { ...baseYear, ...promotion.year }
+  const year = { ...baseYear, ...promotion.year };
   return {
     month: monthlyPrices(year),
     year,
     compareAtYear: Object.fromEntries(
-      Object.keys(promotion.year).map(currency => [currency, baseYear[currency as Currency]]),
+      Object.keys(promotion.year).map((currency) => [
+        currency,
+        baseYear[currency as Currency],
+      ]),
     ),
     link: stripeLinkWithClientReferenceId(promotion.buyUrl),
     promotion: {
@@ -722,47 +822,55 @@ export const resolvePlanPrice = (
       expiresAt: promotion.expiresAt,
       priceValidUntil: promotion.priceValidUntil,
     },
-  }
-}
+  };
+};
 
-export const formatFrameworkPricingNote = (at: PriceTimestamp = new Date()): string => {
-  const lightPrice = resolvePlanPrice('pro-lite', at)
-  const advancedPrice = resolvePlanPrice('pro-advanced', at)
+export const formatFrameworkPricingNote = (
+  at: PriceTimestamp = new Date(),
+): string => {
+  const lightPrice = resolvePlanPrice('pro-lite', at);
+  const advancedPrice = resolvePlanPrice('pro-advanced', at);
   const lightPriceCopy = lightPrice.compareAtYear?.USD
     ? `$${lightPrice.year.USD}/year sale ($${lightPrice.compareAtYear.USD} regular)`
-    : `$${lightPrice.year.USD}/year`
+    : `$${lightPrice.year.USD}/year`;
   const advancedPriceCopy = advancedPrice.compareAtYear?.USD
     ? `$${advancedPrice.year.USD}/year sale ($${advancedPrice.compareAtYear.USD} regular)`
-    : `$${advancedPrice.year.USD}/year`
+    : `$${advancedPrice.year.USD}/year`;
 
-  return `Open-source core. ${plans['pro-lite'].name}: ${lightPriceCopy}. ${plans['pro-advanced'].name}: ${advancedPriceCopy}. Per-developer licensing. No deployment counting.`
-}
+  return `Open-source core. ${plans['pro-lite'].name}: ${lightPriceCopy}. ${plans['pro-advanced'].name}: ${advancedPriceCopy}. Per-developer licensing. No deployment counting.`;
+};
 
 export const getCatalogProFeatures = () =>
-  proFeatureMarketing.map(feature => {
-    const facts = PRODUCT_CATALOG.features.find(candidate => candidate.title === feature.title)
-    if (!facts) throw new Error(`Missing catalog feature facts for "${feature.title}"`)
+  proFeatureMarketing.map((feature) => {
+    const facts = PRODUCT_CATALOG.features.find(
+      (candidate) => candidate.title === feature.title,
+    );
+    if (!facts)
+      throw new Error(`Missing catalog feature facts for "${feature.title}"`);
     return {
       ...feature,
       ...facts,
       beta: facts.status === 'beta',
       preview: facts.status === 'preview',
-    }
-  })
+    };
+  });
 
 export const getDemoBadge = (demoId: DemoId) => {
-  const demo = PRODUCT_CATALOG.demos[demoId]
-  const plan = PRODUCT_CATALOG.plans[demo.planId]
+  const demo = PRODUCT_CATALOG.demos[demoId];
+  const plan = PRODUCT_CATALOG.plans[demo.planId];
   return {
     label: demo.title,
     badge: plan.badge,
     className: plan.badgeClass,
     title: plan.name,
     status: demo.status,
-  }
-}
+  };
+};
 
-export const commercialFaqs: Record<CommercialFaqKey, { q: string; a: string }> = {
+export const commercialFaqs: Record<
+  CommercialFaqKey,
+  { q: string; a: string }
+> = {
   'developer-licenses': {
     q: 'How many developer licenses do I need?',
     a: 'License the maximum number of developers contributing front-end changes to projects using RevoGrid Pro during the same calendar day. People who only execute the front end for testing and do not contribute front-end changes do not need a license.',
@@ -799,47 +907,49 @@ export const commercialFaqs: Record<CommercialFaqKey, { q: string; a: string }> 
     q: 'How many applications can I build?',
     a: 'Application scope is governed by the <a href="/pro/policies/license">license agreement</a>. Contact sales for a written scope confirmation for your organization.',
   },
-}
+};
 
 export const resolveCommercialFaqs = (keys: CommercialFaqKey[] = []) =>
-  keys.map(key => commercialFaqs[key])
+  keys.map((key) => commercialFaqs[key]);
 
 export const getProductOfferPlanIds = (productId: ProductId): PlanId[] => {
-  const product = getProduct(productId)
-  if (product.minimumPlan === 'open-source') return ['open-source', 'pro-lite', 'pro-advanced']
-  return [product.minimumPlan]
-}
+  const product = getProduct(productId);
+  if (product.minimumPlan === 'open-source')
+    return ['open-source', 'pro-lite', 'pro-advanced'];
+  return [product.minimumPlan];
+};
 
 export const applicationLimitLabel: Record<ApplicationLimit, string> = {
   'unlimited-mit': 'Unlimited applications under MIT terms',
   'one-product': '1 product/app',
   'unlimited-products': 'Unlimited product usage',
   custom: 'Custom product scope',
-}
+};
 
 export const sourceAccessLabel: Record<SourceAccess, string> = {
   'public-source': 'Public MIT source repository',
   'typed-private-packages': 'Typed Pro packages via private npm',
   'original-private-source': 'Private npm plus original source repository',
-}
+};
 
 export const supportLevelLabel: Record<SupportLevel, string> = {
   community: 'Community support',
   'self-service': 'Documentation and self-service support',
   priority: 'Priority support',
   dedicated: 'Dedicated support',
-}
+};
 
 export const getPricingDifferenceRows = () => {
-  const included = { kind: 'included' as const }
-  const excluded = { kind: 'not-included' as const }
+  const included = { kind: 'included' as const };
+  const excluded = { kind: 'not-included' as const };
 
   return [
     {
       feature: {
         text: 'Advanced grid features',
         href: '/pro',
-        description: 'Editing, filtering, grouping, validation, export, and workflows',
+        description:
+          'Editing, filtering, grouping, validation, export, and workflows',
         icon: 'grid',
       },
       lite: included,
@@ -882,13 +992,13 @@ export const getPricingDifferenceRows = () => {
       advanced: excluded,
       enterprise: included,
     },
-  ]
-}
+  ];
+};
 
 export const getPricingEvaluationFacts = () => {
-  const openSource = getPlan('open-source')
-  const advanced = getPlan('pro-advanced')
-  const trialDays = advanced.trial.durationDays!
+  const openSource = getPlan('open-source');
+  const advanced = getPlan('pro-advanced');
+  const trialDays = advanced.trial.durationDays!;
 
   return {
     options: [
@@ -920,27 +1030,27 @@ export const getPricingEvaluationFacts = () => {
         recommended: true,
       },
     ],
-  }
-}
+  };
+};
 
 export interface CatalogFeatureTableItem {
-  name: string
-  planIds: PlanId[]
-  nesting: number
-  parent?: string
-  collapsible?: boolean
-  expanded?: boolean
-  link?: string
-  featureId?: string
+  name: string;
+  planIds: PlanId[];
+  nesting: number;
+  parent?: string;
+  collapsible?: boolean;
+  expanded?: boolean;
+  link?: string;
+  featureId?: string;
 }
 
 export interface CatalogFeatureTableGroup {
-  name: string
-  expanded: boolean
-  features: CatalogFeatureTableItem[]
+  name: string;
+  expanded: boolean;
+  features: CatalogFeatureTableItem[];
 }
 
-const allPublishedPlans: PlanId[] = ['open-source', 'pro-lite', 'pro-advanced']
+const allPublishedPlans: PlanId[] = ['open-source', 'pro-lite', 'pro-advanced'];
 
 export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
   {
@@ -1003,7 +1113,12 @@ export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
         nesting: 2,
         link: '/guide/column/order',
       },
-      { name: 'Column Pinning', planIds: allPublishedPlans, nesting: 2, link: '/guide/column/pin' },
+      {
+        name: 'Column Pinning',
+        planIds: allPublishedPlans,
+        nesting: 2,
+        link: '/guide/column/pin',
+      },
       { name: 'Selection Features', planIds: allPublishedPlans, nesting: 1 },
       { name: 'Cell Range Selection', planIds: allPublishedPlans, nesting: 2 },
       { name: 'Fill Handle', planIds: allPublishedPlans, nesting: 2 },
@@ -1032,9 +1147,24 @@ export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
         nesting: 2,
         link: '/guide/overview#VNode-Reactive-DOM',
       },
-      { name: 'Basic Sorting', planIds: allPublishedPlans, nesting: 2, link: '/guide/sorting' },
-      { name: 'Theme Support', planIds: allPublishedPlans, nesting: 2, link: '/guide/theme' },
-      { name: 'Plugin System', planIds: allPublishedPlans, nesting: 2, link: '/guide/plugin/' },
+      {
+        name: 'Basic Sorting',
+        planIds: allPublishedPlans,
+        nesting: 2,
+        link: '/guide/sorting',
+      },
+      {
+        name: 'Theme Support',
+        planIds: allPublishedPlans,
+        nesting: 2,
+        link: '/guide/theme',
+      },
+      {
+        name: 'Plugin System',
+        planIds: allPublishedPlans,
+        nesting: 2,
+        link: '/guide/plugin/',
+      },
       {
         name: 'Trimmed Rows',
         planIds: allPublishedPlans,
@@ -1061,19 +1191,28 @@ export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
     name: 'Advanced Support',
     expanded: true,
     features: [
-      { name: 'AI Agent Support', planIds: ['pro-advanced'], nesting: 1, link: '/pro/ai' },
+      {
+        name: 'AI Agent Support',
+        planIds: ['pro-advanced'],
+        nesting: 1,
+        link: '/pro/ai',
+      },
       {
         name: 'RevoGrid MCP - AI-Native Grid Intelligence',
         planIds: ['pro-lite', 'pro-advanced'],
         nesting: 1,
         featureId: 'revogrid-mcp',
       },
-      { name: 'Private GitHub repository access', planIds: ['pro-advanced'], nesting: 1 },
+      {
+        name: 'Private GitHub repository access',
+        planIds: ['pro-advanced'],
+        nesting: 1,
+      },
       { name: 'Support via GitHub', planIds: ['pro-advanced'], nesting: 1 },
       { name: 'Support via Email', planIds: ['pro-advanced'], nesting: 1 },
     ],
   },
-]
+];
 
 export const chartFeatureTableItems: CatalogFeatureTableItem[] = [
   {
@@ -1095,10 +1234,10 @@ export const chartFeatureTableItems: CatalogFeatureTableItem[] = [
     'Change',
     'Thumbs',
     'Pie Chart',
-  ].map(name => ({
+  ].map((name) => ({
     name,
     planIds: ['pro-lite', 'pro-advanced'] as PlanId[],
     nesting: 2,
     parent: 'Charts',
   })),
-]
+];

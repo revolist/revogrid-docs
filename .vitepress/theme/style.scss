@@ -84,7 +84,11 @@ html:has(.demo-page-class) {
 .demo-page-class {
   --demo-sidebar-width: 276px;
   --demo-focus-color: var(--vp-c-brand-1);
-  --demo-focus-ring: color-mix(in srgb, var(--demo-focus-color) 22%, transparent);
+  --demo-focus-ring: color-mix(
+    in srgb,
+    var(--demo-focus-color) 22%,
+    transparent
+  );
   --vp-sidebar-width: var(--demo-sidebar-width);
 }
 
@@ -179,7 +183,11 @@ html:has(.demo-page-class) {
   // VitePress widens this title region at 1440px to align ordinary docs with
   // their centered content. Demo pages own a fixed sidebar, so keep the outer
   // title region and its logo on the sidebar's 32px content inset instead.
-  body:has(.demo-page-class) .VPNavBar.has-sidebar > .wrapper > .container > .title {
+  body:has(.demo-page-class)
+    .VPNavBar.has-sidebar
+    > .wrapper
+    > .container
+    > .title {
     position: absolute;
     left: 0;
     min-width: 0;
@@ -211,14 +219,26 @@ html:has(.demo-page-class) {
 
 :root {
   --vp-home-hero-name-color: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #20d58e 30%, #16c47f);
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #20d58e 30%,
+    #16c47f
+  );
 
   --vp-home-hero-image-background-image: transparent;
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #20d58e 30%, #16c47f);
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #20d58e 30%,
+    #16c47f
+  );
 }
 
 :root:not(.dark) {
-  --vp-home-hero-name-background: -webkit-linear-gradient(120deg, #20d58e 10%, #16c47f);
+  --vp-home-hero-name-background: -webkit-linear-gradient(
+    120deg,
+    #20d58e 10%,
+    #16c47f
+  );
   --vp-c-bg-soft: #f6f6fc;
   --vp-button-alt-border: var(--vp-c-black);
   --vp-button-alt-bg: var(--vp-c-black);
@@ -233,9 +253,10 @@ html:has(.demo-page-class) {
 
 :root {
   --vp-font-family-base:
-    Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    'Helvetica Neue', Helvetica, Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji',
-    'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    Poppins, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Helvetica, Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
   --revo-grid-font-family: var(--vp-font-family-base);
   --vp-custom-block-tip-border: transparent;
   --vp-custom-block-tip-text: var(--vp-c-text-1);
@@ -646,7 +667,11 @@ header.VPFeatures {
   .demo-page-wrapper .demo-container {
     max-width: 1240px;
     width: calc(
-      100vw - ((100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) + 32px * 4)
+      100vw -
+        (
+          (100vw - var(--vp-layout-max-width)) / 2 + var(--vp-sidebar-width) +
+            32px * 4
+        )
     );
   }
 
@@ -794,14 +819,22 @@ revo-grid:not(.skip-style) {
 :is(body, .workbench, .forecast)
   revo-grid
   revogr-edit
-  > input:not([type='checkbox'], [type='range'], [type='hidden']):focus-visible {
+  > input:not(
+    [type='checkbox'],
+    [type='range'],
+    [type='hidden']
+  ):focus-visible {
   @include editor-frame.cell-editor-frame;
   box-shadow: none;
 }
 
 /* Fixed demo notifications must clear the sticky documentation navigation. */
-body:has(.demo-page-class) .rv-toaster[data-position^='top-']:not(dialog .rv-toaster) {
-  inset-block-start: max(calc(var(--vp-nav-height, 64px) + 16px), env(safe-area-inset-top));
+body:has(.demo-page-class)
+  .rv-toaster[data-position^='top-']:not(dialog .rv-toaster) {
+  inset-block-start: max(
+    calc(var(--vp-nav-height, 64px) + 16px),
+    env(safe-area-inset-top)
+  );
 }
 
 // The date editor is inline in a cell, even when another demo supplies a
@@ -812,7 +845,9 @@ revo-grid revogr-edit .revo-float.revo-date-editor {
 }
 
 // Center the count with the title and disclosure icon in the configurator.
-.rv-configurator-available-fields > .rv-configurator-summary .rv-disclosure-summary__label {
+.rv-configurator-available-fields
+  > .rv-configurator-summary
+  .rv-disclosure-summary__label {
   display: inline-flex;
   align-items: center;
 }

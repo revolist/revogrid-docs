@@ -10,8 +10,8 @@
 </template>
 
 <script>
-import { useData } from 'vitepress'
-import RevoGrid from '@revolist/vue3-datagrid'
+import { useData } from 'vitepress';
+import RevoGrid from '@revolist/vue3-datagrid';
 export default {
   name: 'App',
   components: {
@@ -30,7 +30,7 @@ export default {
         },
       ],
       isDark: useData().isDark,
-    }
+    };
   },
-}
+};
 </script>

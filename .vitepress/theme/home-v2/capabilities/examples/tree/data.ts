@@ -1,4 +1,4 @@
-import type { CustomerRow } from '../../types'
+import type { CustomerRow } from '../../types';
 
 export const treeRows: CustomerRow[] = [
   {
@@ -46,4 +46,4 @@ export const treeRows: CustomerRow[] = [
     growth: -9,
     health: 'At risk',
   },
-]
+];

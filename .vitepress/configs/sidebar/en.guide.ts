@@ -1,13 +1,13 @@
-import type { DefaultTheme } from 'vitepress'
-import { sidebarProEn, withProBadges } from './pro-navigation.ts'
-import { mergeGridSidebar } from './merge-grid-sidebar.ts'
+import type { DefaultTheme } from 'vitepress';
+import { sidebarProEn, withProBadges } from './pro-navigation.ts';
+import { mergeGridSidebar } from './merge-grid-sidebar.ts';
 import {
   sidebarAngularEn,
   sidebarJavaScriptDemosEn,
   sidebarReactEn,
   sidebarVue2En,
   sidebarVue3En,
-} from './en.demo.ts'
+} from './en.demo.ts';
 
 // {
 //     text: 'Pro',
@@ -327,9 +327,9 @@ const coreGridSidebar: DefaultTheme.SidebarItem[] = [
       },
     ],
   },
-]
+];
 
-const dataGrid = sidebarProEn.find(section => section.text === 'Data Grid')
+const dataGrid = sidebarProEn.find((section) => section.text === 'Data Grid');
 
 export const sidebarGuideEn: DefaultTheme.SidebarItem[] = withProBadges([
   {
@@ -342,7 +342,7 @@ export const sidebarGuideEn: DefaultTheme.SidebarItem[] = withProBadges([
       }),
     ],
   },
-  ...sidebarProEn.filter(section => section !== dataGrid),
+  ...sidebarProEn.filter((section) => section !== dataGrid),
   {
     text: 'Frameworks',
     items: [
@@ -548,4 +548,4 @@ export const sidebarGuideEn: DefaultTheme.SidebarItem[] = withProBadges([
     text: 'Security',
     link: '/guide/security',
   },
-])
+]);

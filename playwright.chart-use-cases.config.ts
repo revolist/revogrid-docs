@@ -1,6 +1,6 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test';
 
-const port = Number(process.env.CHART_STORIES_PORT || 49291)
+const port = Number(process.env.CHART_STORIES_PORT || 49291);
 export default defineConfig({
   testDir: './tests/e2e/docs',
   testMatch: 'chart-use-cases.spec.ts',
@@ -16,10 +16,17 @@ export default defineConfig({
     screenshot: 'only-on-failure',
   },
   projects: [
-    { name: 'desktop', use: { viewport: { width: 1280, height: 900 }, colorScheme: 'light' } },
+    {
+      name: 'desktop',
+      use: { viewport: { width: 1280, height: 900 }, colorScheme: 'light' },
+    },
     {
       name: 'mobile',
-      use: { ...devices['iPhone 13'], defaultBrowserType: 'chromium', colorScheme: 'dark' },
+      use: {
+        ...devices['iPhone 13'],
+        defaultBrowserType: 'chromium',
+        colorScheme: 'dark',
+      },
     },
   ],
   webServer: {
@@ -28,4 +35,4 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 120_000,
   },
-})
+});

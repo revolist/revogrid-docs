@@ -1,13 +1,13 @@
-import type { ColumnRegular } from '@revolist/revogrid'
+import type { ColumnRegular } from '@revolist/revogrid';
 import {
   DataGridFormattingPlugin,
   FormulaPlugin,
   HistoryPlugin,
   MultiRangeSelectionPlugin,
-} from '@revolist/revogrid-pro'
-import { defineCapabilityExample } from '../../shared/defineExample'
-import { spreadsheetRows } from './data'
-import { spreadsheetFormatting } from './formatting'
+} from '@revolist/revogrid-pro';
+import { defineCapabilityExample } from '../../shared/defineExample';
+import { spreadsheetRows } from './data';
+import { spreadsheetFormatting } from './formatting';
 
 export const editingColumns: ColumnRegular[] = [
   { name: 'A', prop: 'item', size: 176 },
@@ -21,7 +21,7 @@ export const editingColumns: ColumnRegular[] = [
       style: { fontWeight: '700', textAlign: 'right' },
     }),
   },
-]
+];
 
 export const editingExample = defineCapabilityExample({
   id: 'editing',
@@ -60,7 +60,12 @@ const formatting = {
 />`,
   source: spreadsheetRows,
   columns: editingColumns,
-  plugins: [FormulaPlugin, HistoryPlugin, MultiRangeSelectionPlugin, DataGridFormattingPlugin],
+  plugins: [
+    FormulaPlugin,
+    HistoryPlugin,
+    MultiRangeSelectionPlugin,
+    DataGridFormattingPlugin,
+  ],
   eventManager: { applyEventsToSource: true },
   formatting: spreadsheetFormatting,
   contextMenu: {},
@@ -69,4 +74,4 @@ const formatting = {
   height: 224,
   surface: 'spreadsheet',
   theme: () => 'default',
-})
+});

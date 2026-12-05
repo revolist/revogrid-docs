@@ -4,22 +4,30 @@
       <div class="excel-story-heading excel-story-heading--dark">
         <div>
           <span class="excel-section-index">{{ content.index }}</span>
-          <h2 id="scale-title">{{ content.title }}<br />{{ content.titleLine }}</h2>
+          <h2 id="scale-title">
+            {{ content.title }}<br />{{ content.titleLine }}
+          </h2>
         </div>
         <p>{{ content.description }}</p>
       </div>
 
       <div class="excel-scale-layout">
-        <div class="excel-grid-card excel-grid-card--dark excel-grid-card--scale">
+        <div
+          class="excel-grid-card excel-grid-card--dark excel-grid-card--scale"
+        >
           <div class="excel-grid-card__bar">
             <div class="excel-scale-status">
               <strong>● active</strong>
               <span
-                >transactions · {{ scaleRows.length.toLocaleString('en-US') }} rows ×
+                >transactions ·
+                {{ scaleRows.length.toLocaleString('en-US') }} rows ×
                 {{ scaleColumns.length }} columns</span
               >
             </div>
-            <span>DOM nodes: {{ scaleStats.domNodes.toLocaleString('en-US') }}</span>
+            <span
+              >DOM nodes:
+              {{ scaleStats.domNodes.toLocaleString('en-US') }}</span
+            >
           </div>
           <ExcelRevoGrid
             class="excel-live-grid--scale"
@@ -49,27 +57,42 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, reactive, shallowRef } from 'vue'
-import ExcelRevoGrid from './ExcelRevoGrid.vue'
-import { excelDecimalFormat, excelNumberFormat } from './excelFormattingPlugins'
-import type { ExcelLandingContent } from './excelLandingContent'
+import { onMounted, reactive, shallowRef } from 'vue';
+import ExcelRevoGrid from './ExcelRevoGrid.vue';
+import {
+  excelDecimalFormat,
+  excelNumberFormat,
+} from './excelFormattingPlugins';
+import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['scale'] }>()
+defineProps<{ content: ExcelLandingContent['scale'] }>();
 
-const scaleRows = shallowRef<Record<string, unknown>[]>([])
-const scaleStats = reactive({ domNodes: 0 })
+const scaleRows = shallowRef<Record<string, unknown>[]>([]);
+const scaleStats = reactive({ domNodes: 0 });
 const scaleColumns = [
-  { name: 'Row', prop: 'row', size: 88, readonly: true, dataGridFormat: excelNumberFormat },
+  {
+    name: 'Row',
+    prop: 'row',
+    size: 88,
+    readonly: true,
+    dataGridFormat: excelNumberFormat,
+  },
   { name: 'Txn ID', prop: 'id', size: 120, readonly: true },
   { name: 'Counterparty', prop: 'counterparty', size: 188, readonly: true },
-  { name: 'Amount', prop: 'amount', size: 130, readonly: true, dataGridFormat: excelDecimalFormat },
+  {
+    name: 'Amount',
+    prop: 'amount',
+    size: 130,
+    readonly: true,
+    dataGridFormat: excelDecimalFormat,
+  },
   { name: 'Currency', prop: 'currency', size: 110, readonly: true },
   { name: 'Book', prop: 'book', size: 96, readonly: true },
   { name: 'Settled', prop: 'settled', size: 110, readonly: true },
-]
+];
 
 function onScaleStats(stats: { domNodes: number }) {
-  scaleStats.domNodes = stats.domNodes
+  scaleStats.domNodes = stats.domNodes;
 }
 
 onMounted(() => {
@@ -82,9 +105,9 @@ onMounted(() => {
     'Hyperion Fund',
     'Cormorant AM',
     'Fenwick Partners',
-  ]
-  const currencies = ['EUR', 'GBP', 'CHF', 'USD', 'SEK']
-  const books = ['FX-EU', 'RATES', 'EQ-CASH', 'CREDIT']
+  ];
+  const currencies = ['EUR', 'GBP', 'CHF', 'USD', 'SEK'];
+  const books = ['FX-EU', 'RATES', 'EQ-CASH', 'CREDIT'];
   scaleRows.value = Array.from({ length: 50000 }, (_, index) => ({
     row: 148201 + index,
     id: `TX-${904118 + index * 7}`,
@@ -93,6 +116,6 @@ onMounted(() => {
     currency: currencies[index % currencies.length],
     book: books[index % books.length],
     settled: `2026-0${6 + (index % 3)}-${String(4 + (index % 24)).padStart(2, '0')}`,
-  }))
-})
+  }));
+});
 </script>

@@ -17,20 +17,23 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-import '@revogrid-demos/composables/demo-palette.scss'
-import '@revogrid-demos/pro-advanced-grids/src/styles/workbench.scss'
+import { onMounted, ref } from 'vue';
+import '@revogrid-demos/composables/demo-palette.scss';
+import '@revogrid-demos/pro-advanced-grids/src/styles/workbench.scss';
 
-defineProps<{ title: string; description: string }>()
+defineProps<{ title: string; description: string }>();
 const emit = defineEmits<{
-  headerSlotsReady: [slots: { titleSuffix: HTMLElement; actions: HTMLElement }]
-}>()
-const titleSuffix = ref<HTMLElement>()
-const actions = ref<HTMLElement>()
+  headerSlotsReady: [slots: { titleSuffix: HTMLElement; actions: HTMLElement }];
+}>();
+const titleSuffix = ref<HTMLElement>();
+const actions = ref<HTMLElement>();
 onMounted(() => {
   if (titleSuffix.value && actions.value)
-    emit('headerSlotsReady', { titleSuffix: titleSuffix.value, actions: actions.value })
-})
+    emit('headerSlotsReady', {
+      titleSuffix: titleSuffix.value,
+      actions: actions.value,
+    });
+});
 </script>
 
 <style scoped>
@@ -41,7 +44,9 @@ onMounted(() => {
   min-height: 0;
   margin-top: 0;
 }
-.embedded-shell .workbench-heading:has(.workbench-header-host-actions) > .embedded-shell__title {
+.embedded-shell
+  .workbench-heading:has(.workbench-header-host-actions)
+  > .embedded-shell__title {
   flex: 1 1 0;
   min-width: 0;
 }
@@ -50,7 +55,14 @@ onMounted(() => {
   min-height: 0;
 }
 .embedded-shell__body
-  :deep(:is(.tree-toolbar, .infinity-toolbar, .portfolio-toolbar, .order-explorer__toolbar)) {
+  :deep(
+    :is(
+      .tree-toolbar,
+      .infinity-toolbar,
+      .portfolio-toolbar,
+      .order-explorer__toolbar
+    )
+  ) {
   padding: 8px 16px;
 }
 .embedded-shell__body :deep(.order-explorer) {

@@ -19,26 +19,26 @@
 </template>
 
 <script lang="ts" setup>
-import RevoUiSection from './components/revo-ui/RevoUiSection.vue'
-import { computed } from 'vue'
-import { useData } from 'vitepress'
-import HomeAdvancedModules from './home-v2/HomeAdvancedModules.vue'
-import HomeAudienceStrip from './home-v2/HomeAudienceStrip.vue'
-import HomeCapabilities from './home-v2/HomeCapabilities.vue'
-import HomeComparison from './home-v2/HomeComparison.vue'
-import HomeDemoGallery from './home-v2/HomeDemoGallery.vue'
-import HomeDeveloperSection from './home-v2/HomeDeveloperSection.vue'
-import HomeFaq from './home-v2/HomeFaq.vue'
-import HomeFeedbackCloud from './home-v2/HomeFeedbackCloud.vue'
-import HomeFinalCta from './home-v2/HomeFinalCta.vue'
-import HomeHeroSection from './home-v2/HomeHeroSection.vue'
-import HomeStatsTrust from './home-v2/HomeStatsTrust.vue'
-import HomeUseCases from './home-v2/HomeUseCases.vue'
+import RevoUiSection from './components/revo-ui/RevoUiSection.vue';
+import { computed } from 'vue';
+import { useData } from 'vitepress';
+import HomeAdvancedModules from './home-v2/HomeAdvancedModules.vue';
+import HomeAudienceStrip from './home-v2/HomeAudienceStrip.vue';
+import HomeCapabilities from './home-v2/HomeCapabilities.vue';
+import HomeComparison from './home-v2/HomeComparison.vue';
+import HomeDemoGallery from './home-v2/HomeDemoGallery.vue';
+import HomeDeveloperSection from './home-v2/HomeDeveloperSection.vue';
+import HomeFaq from './home-v2/HomeFaq.vue';
+import HomeFeedbackCloud from './home-v2/HomeFeedbackCloud.vue';
+import HomeFinalCta from './home-v2/HomeFinalCta.vue';
+import HomeHeroSection from './home-v2/HomeHeroSection.vue';
+import HomeStatsTrust from './home-v2/HomeStatsTrust.vue';
+import HomeUseCases from './home-v2/HomeUseCases.vue';
 
-type AnyRecord = Record<string, any>
+type AnyRecord = Record<string, any>;
 
-const { frontmatter } = useData()
-const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord)
+const { frontmatter } = useData();
+const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 </script>
 
 <style lang="scss">

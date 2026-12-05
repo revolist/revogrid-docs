@@ -5,7 +5,7 @@ export const FREE_FEATURES = [
   'React, Vue, Angular, Svelte, JS',
   'Community support (GitHub)',
   'Basic sorting & filtering',
-]
+];
 
 export const PRO_LIGHT_FEATURES = [
   'Everything in Free',
@@ -19,7 +19,7 @@ export const PRO_LIGHT_FEATURES = [
   'One product / app',
   'Unlimited deployments',
   'Priority bug fix queue',
-]
+];
 
 export const PRO_ADV_FEATURES = [
   'Everything in Pro Lite',
@@ -31,7 +31,7 @@ export const PRO_ADV_FEATURES = [
   'Direct engineering support',
   'Team discounts 3+ seats',
   'Roadmap influence',
-]
+];
 
 export const ENTERPRISE_FEATURES = [
   'Everything in Pro Advanced',
@@ -42,4 +42,4 @@ export const ENTERPRISE_FEATURES = [
   'Flexible licensing for contractor-based development teams',
   'Enterprise integration guidance',
   'Roadmap collaboration',
-]
+];

@@ -117,10 +117,15 @@
 }
 .chart-remaining {
   flex: calc(1 - var(--spent-share));
-  background: color-mix(in srgb, var(--series-color) 30%, var(--preview-surface));
+  background: color-mix(
+    in srgb,
+    var(--series-color) 30%,
+    var(--preview-surface)
+  );
 }
 .chart-bar--highlighted .chart-spent {
-  background: repeating-linear-gradient(135deg, #fff5 0 2px, transparent 2px 6px),
+  background:
+    repeating-linear-gradient(135deg, #fff5 0 2px, transparent 2px 6px),
     var(--series-color);
 }
 
@@ -243,7 +248,9 @@
     background: none;
   }
   .chart-column {
-    grid-template: 'project track value' 1fr / minmax(100px, 35%) minmax(0, 1fr) 42px;
+    grid-template:
+      'project track value' 1fr / minmax(100px, 35%) minmax(0, 1fr)
+      42px;
     align-items: center;
     border-top: 1px solid var(--preview-rule);
   }

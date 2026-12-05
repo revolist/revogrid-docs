@@ -55,19 +55,32 @@
         </div>
         <div v-if="hero?.installCommand" class="rg-hero-install">
           <code>{{ hero.installCommand }}</code>
-          <VPButton tag="button" theme="alt" type="button" @click="copyInstallCommand">
+          <VPButton
+            tag="button"
+            theme="alt"
+            type="button"
+            @click="copyInstallCommand"
+          >
             {{ installCopied ? 'copied' : 'copy' }}
           </VPButton>
         </div>
         <div v-else-if="hero?.frameworks?.length" class="rg-frameworks">
-          <span class="rg-frameworks-label">{{ hero?.frameworksLabel ?? 'Works with' }}</span>
+          <span class="rg-frameworks-label">{{
+            hero?.frameworksLabel ?? 'Works with'
+          }}</span>
           <a
             v-for="fw in hero?.frameworks"
             :key="fw.name"
             class="rg-framework"
             :href="linkOf(fw.link)"
           >
-            <img v-if="fw.icon" :src="linkOf(fw.icon)" alt="" width="18" height="18" />
+            <img
+              v-if="fw.icon"
+              :src="linkOf(fw.icon)"
+              alt=""
+              width="18"
+              height="18"
+            />
             {{ fw.name }}
           </a>
         </div>
@@ -80,7 +93,10 @@
           :labels="hero.showcase"
           :products="headlineProducts"
         />
-        <div v-else-if="hero?.demoLabels && hero?.demoTabs?.length" class="rg-hero-visual">
+        <div
+          v-else-if="hero?.demoLabels && hero?.demoTabs?.length"
+          class="rg-hero-visual"
+        >
           <HomeHero :labels="hero.demoLabels" :tabs="hero.demoTabs" />
         </div>
       </div>
@@ -89,78 +105,83 @@
 </template>
 
 <script lang="ts" setup>
-import { computed, defineAsyncComponent, ref } from 'vue'
-import { getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs'
-import { VPButton } from 'vitepress/theme'
-import '@revolist/ui/styles.css'
-import HomeChevron from './HomeChevron.vue'
-import HomeHeroHeadline from './hero/HomeHeroHeadline.vue'
-import HomeHeroShowcase from './hero/showcase/HomeHeroShowcase.vue'
-import { escapeHtml, linkProductMentions, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
+import { computed, defineAsyncComponent, ref } from 'vue';
+import { getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs';
+import { VPButton } from 'vitepress/theme';
+import '@revolist/ui/styles.css';
+import HomeChevron from './HomeChevron.vue';
+import HomeHeroHeadline from './hero/HomeHeroHeadline.vue';
+import HomeHeroShowcase from './hero/showcase/HomeHeroShowcase.vue';
+import {
+  escapeHtml,
+  linkProductMentions,
+  type HomeV2Record,
+  useHomeV2Links,
+} from './homeV2Utils';
 
-const HomeHero = defineAsyncComponent(() => import('./hero/HomeHeroDemos.vue'))
+const HomeHero = defineAsyncComponent(() => import('./hero/HomeHeroDemos.vue'));
 
 const props = defineProps<{
-  hero?: HomeV2Record
-}>()
+  hero?: HomeV2Record;
+}>();
 
-const { linkOf } = useHomeV2Links()
+const { linkOf } = useHomeV2Links();
 
 const headlineProducts = computed(() =>
   props.hero?.showcase
     ? getFilmProductLabels(props.hero.showcase.products)
-    : props.hero?.rotatingProducts ?? [],
-)
-const showcaseProductIndex = ref(0)
+    : (props.hero?.rotatingProducts ?? []),
+);
+const showcaseProductIndex = ref(0);
 
-const heroFocused = ref(false)
+const heroFocused = ref(false);
 function onHeroFocusOut(event: FocusEvent) {
   heroFocused.value =
     !!event.relatedTarget &&
-    (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node)
+    (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node);
 }
 
-const performanceClaim = '60fps, 3x less memory.'
+const performanceClaim = '60fps, 3x less memory.';
 const heroTagline = computed(() => {
-  const tagline = linkProductMentions(props.hero?.tagline, linkOf)
-  const label = escapeHtml(performanceClaim)
-  const href = escapeHtml(linkOf('/benchmarks'))
+  const tagline = linkProductMentions(props.hero?.tagline, linkOf);
+  const label = escapeHtml(performanceClaim);
+  const href = escapeHtml(linkOf('/benchmarks'));
 
-  const claimIndex = tagline.indexOf(label)
-  if (claimIndex < 0) return tagline
+  const claimIndex = tagline.indexOf(label);
+  if (claimIndex < 0) return tagline;
 
-  return `<span class="rg-hero-performance">${tagline.slice(0, claimIndex)}<a class="rg-product-link" href="${href}">${label}</a><br></span>${tagline.slice(claimIndex + label.length).trimStart()}`
-})
-const installCopied = ref(false)
+  return `<span class="rg-hero-performance">${tagline.slice(0, claimIndex)}<a class="rg-product-link" href="${href}">${label}</a><br></span>${tagline.slice(claimIndex + label.length).trimStart()}`;
+});
+const installCopied = ref(false);
 
 async function copyInstallCommand() {
-  if (typeof window === 'undefined') return
+  if (typeof window === 'undefined') return;
 
-  const command = String(props.hero?.installCommand ?? '')
-  if (!command) return
+  const command = String(props.hero?.installCommand ?? '');
+  if (!command) return;
 
   try {
     if (navigator.clipboard?.writeText) {
-      await navigator.clipboard.writeText(command)
+      await navigator.clipboard.writeText(command);
     } else {
-      const textarea = document.createElement('textarea')
-      textarea.value = command
-      textarea.setAttribute('readonly', '')
-      textarea.style.position = 'fixed'
-      textarea.style.left = '-9999px'
-      textarea.style.top = '0'
-      document.body.appendChild(textarea)
-      textarea.select()
-      document.execCommand('copy')
-      document.body.removeChild(textarea)
+      const textarea = document.createElement('textarea');
+      textarea.value = command;
+      textarea.setAttribute('readonly', '');
+      textarea.style.position = 'fixed';
+      textarea.style.left = '-9999px';
+      textarea.style.top = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
     }
 
-    installCopied.value = true
+    installCopied.value = true;
     window.setTimeout(() => {
-      installCopied.value = false
-    }, 1400)
+      installCopied.value = false;
+    }, 1400);
   } catch (error) {
-    console.warn('Unable to copy install command', error)
+    console.warn('Unable to copy install command', error);
   }
 }
 </script>
@@ -203,8 +224,16 @@ async function copyInstallCommand() {
   --hero-selection-ink: var(--hero-product-ink);
 }
 .dark .rg-hero :deep([data-product]) {
-  --hero-selection-fill: color-mix(in srgb, var(--hero-product-fill) 12%, #17191d);
-  --hero-selection-ink: color-mix(in srgb, var(--hero-product-ink) 55%, #f0f3f8);
+  --hero-selection-fill: color-mix(
+    in srgb,
+    var(--hero-product-fill) 12%,
+    #17191d
+  );
+  --hero-selection-ink: color-mix(
+    in srgb,
+    var(--hero-product-ink) 55%,
+    #f0f3f8
+  );
 }
 
 .rg-hero {
@@ -219,13 +248,21 @@ async function copyInstallCommand() {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background-image: radial-gradient(circle, rgb(15 23 42 / 16%) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(
+    circle,
+    rgb(15 23 42 / 16%) 1.2px,
+    transparent 1.2px
+  );
   background-size: 24px 24px;
   mask-image: linear-gradient(to top, #000, transparent);
 }
 
 .dark .rg-hero::before {
-  background-image: radial-gradient(circle, rgb(255 255 255 / 16%) 1.2px, transparent 1.2px);
+  background-image: radial-gradient(
+    circle,
+    rgb(255 255 255 / 16%) 1.2px,
+    transparent 1.2px
+  );
 }
 
 .rg-hero-grid {

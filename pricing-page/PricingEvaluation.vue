@@ -34,15 +34,15 @@
 </template>
 
 <script lang="ts" setup>
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
-import { usePricingLinks } from './home-design/pricingDesignUtils'
-import type { PricingEvaluationData } from './types'
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import { usePricingLinks } from './home-design/pricingDesignUtils';
+import type { PricingEvaluationData } from './types';
 
 defineProps<{
-  evaluation: PricingEvaluationData
-}>()
+  evaluation: PricingEvaluationData;
+}>();
 
-const { linkOf } = usePricingLinks()
+const { linkOf } = usePricingLinks();
 </script>
 
 <style lang="scss" scoped>

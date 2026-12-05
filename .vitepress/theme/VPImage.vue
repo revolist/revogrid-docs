@@ -1,30 +1,30 @@
 <script setup lang="ts">
-import type { DefaultTheme } from 'vitepress/theme'
-import { withBase } from 'vitepress'
-import { computed } from 'vue'
-import VPIcon from './VPIcon.vue'
+import type { DefaultTheme } from 'vitepress/theme';
+import { withBase } from 'vitepress';
+import { computed } from 'vue';
+import VPIcon from './VPIcon.vue';
 
 const props = defineProps<{
-  image: DefaultTheme.ThemeableImage
-  alt?: string
-}>()
+  image: DefaultTheme.ThemeableImage;
+  alt?: string;
+}>();
 
-defineOptions({ inheritAttrs: false })
+defineOptions({ inheritAttrs: false });
 function isSVGFilename(filename) {
-  const pattern = /\.svg$/i
-  return pattern.test(filename)
+  const pattern = /\.svg$/i;
+  return pattern.test(filename);
 }
 
 const src = computed(() => {
   if (typeof props.image === 'string') {
-    return props.image
+    return props.image;
   } else if ('src' in props.image) {
-    return props.image.src
+    return props.image.src;
   }
-  return ''
-})
+  return '';
+});
 
-const svg = computed(() => isSVGFilename(src.value))
+const svg = computed(() => isSVGFilename(src.value));
 </script>
 
 <template>
@@ -38,8 +38,18 @@ const svg = computed(() => isSVGFilename(src.value))
       :alt="alt ?? (typeof image === 'string' ? '' : image.alt || '')"
     />
     <template v-else>
-      <VPImage class="dark" :image="image.dark" :alt="image.alt" v-bind="$attrs" />
-      <VPImage class="light" :image="image.light" :alt="image.alt" v-bind="$attrs" />
+      <VPImage
+        class="dark"
+        :image="image.dark"
+        :alt="image.alt"
+        v-bind="$attrs"
+      />
+      <VPImage
+        class="light"
+        :image="image.light"
+        :alt="image.alt"
+        v-bind="$attrs"
+      />
     </template>
   </template>
 </template>

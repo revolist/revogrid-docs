@@ -2,7 +2,11 @@
   --preview-surface: #ffffff;
   --timeline-track-surface: var(--preview-surface);
   --spent-color: #0099ee;
-  --remaining-color: color-mix(in srgb, var(--spent-color) 30%, var(--preview-surface));
+  --remaining-color: color-mix(
+    in srgb,
+    var(--spent-color) 30%,
+    var(--preview-surface)
+  );
   --preview-chrome: #f7f8f9;
   --preview-inset: #fafbfc;
   --preview-ink: #252932;
@@ -10,9 +14,17 @@
   --preview-line: #e4e6e9;
   --preview-rule: #f0f1f3;
   --preview-accent: var(--vp-c-brand-1);
-  --preview-accent-surface: color-mix(in srgb, var(--preview-accent) 11%, var(--preview-surface));
+  --preview-accent-surface: color-mix(
+    in srgb,
+    var(--preview-accent) 11%,
+    var(--preview-surface)
+  );
   --preview-ease: cubic-bezier(0.2, 0.72, 0.2, 1);
-  --preview-focus: color-mix(in srgb, var(--preview-accent) 62%, var(--preview-line));
+  --preview-focus: color-mix(
+    in srgb,
+    var(--preview-accent) 62%,
+    var(--preview-line)
+  );
   --stage-height: 598px;
   --showcase-drag-time: 640ms;
   --rail-height: 42px;
@@ -112,7 +124,11 @@
   height: 17px;
 }
 .dark .showcase-tabs > span:not([data-active]) .showcase-view-icon {
-  --tab-icon-primary: color-mix(in srgb, var(--hero-product-ink) 65%, var(--preview-ink));
+  --tab-icon-primary: color-mix(
+    in srgb,
+    var(--hero-product-ink) 65%,
+    var(--preview-ink)
+  );
 }
 .showcase-tab--active .showcase-view-icon {
   --tab-icon-primary: currentColor;
@@ -282,7 +298,11 @@
   rotate: 45deg;
 }
 .showcase-status--solid {
-  --badge-fill: color-mix(in srgb, var(--preview-muted) 12%, var(--preview-surface));
+  --badge-fill: color-mix(
+    in srgb,
+    var(--preview-muted) 12%,
+    var(--preview-surface)
+  );
   min-height: 23px;
   padding-inline: 8px;
   gap: 6px;
@@ -292,10 +312,10 @@
   font-weight: 500;
 }
 .showcase-status--solid:is(
-    [data-status='started'],
-    [data-status='review'],
-    [data-status='complete']
-  ) {
+  [data-status='started'],
+  [data-status='review'],
+  [data-status='complete']
+) {
   color: #fff;
 }
 .showcase-status--solid[data-status='started'] {

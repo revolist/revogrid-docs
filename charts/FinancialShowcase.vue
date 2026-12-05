@@ -22,7 +22,8 @@
         </div>
         <footer class="performance-footer">
           <div>
-            <span>Operating profit</span><strong>{{ money(operatingProfit) }}</strong>
+            <span>Operating profit</span
+            ><strong>{{ money(operatingProfit) }}</strong>
           </div>
           <div>
             <span>Operating margin</span><strong>{{ operatingMargin }}%</strong>
@@ -36,17 +37,23 @@
           <h2>Where revenue comes from.</h2>
         </header>
         <figure class="mix-figure" aria-labelledby="mix-ring-key mix-insight">
-          <div class="mix-chart"><LiveChart type="donut" :example="mix" eager /></div>
+          <div class="mix-chart">
+            <LiveChart type="donut" :example="mix" eager />
+          </div>
           <figcaption id="mix-ring-key" class="ring-key">
-            <span><i class="outer-ring" aria-hidden="true"></i>Outer · actual</span
-            ><span><i class="inner-ring" aria-hidden="true"></i>Inner · plan</span>
+            <span
+              ><i class="outer-ring" aria-hidden="true"></i>Outer · actual</span
+            ><span
+              ><i class="inner-ring" aria-hidden="true"></i>Inner · plan</span
+            >
           </figcaption>
           <div id="mix-insight" class="mix-insight">
             <span class="insight-anchor" aria-hidden="true">1</span>
             <p>
               <strong>Enterprise mix is expanding.</strong
               ><span
-                >{{ enterpriseMix.share }}% of revenue, up {{ enterpriseMix.mixDelta }} pp from the
+                >{{ enterpriseMix.share }}% of revenue, up
+                {{ enterpriseMix.mixDelta }} pp from the
                 {{ enterpriseMix.plannedShare }}% plan.</span
               >
             </p>
@@ -62,7 +69,8 @@
           <LiveChart type="groupedColumn" :example="regional" eager />
         </div>
         <div class="mobile-axis region-axis" aria-hidden="true">
-          <span>N. Am.</span><span>Europe</span><span>APAC</span><span>Other</span>
+          <span>N. Am.</span><span>Europe</span><span>APAC</span
+          ><span>Other</span>
         </div>
         <footer class="regional-footer">
           <span>Revenue variance</span>
@@ -77,7 +85,7 @@
   </div>
 </template>
 <script setup lang="ts">
-import LiveChart from './LiveChart.vue'
+import LiveChart from './LiveChart.vue';
 import {
   performance,
   mix,
@@ -87,7 +95,7 @@ import {
   enterpriseMix,
   operatingProfit,
   operatingMargin,
-} from './financial-showcase'
+} from './financial-showcase';
 </script>
 <style scoped lang="scss">
 .financial-showcase {

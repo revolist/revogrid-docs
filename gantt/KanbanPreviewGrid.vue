@@ -10,19 +10,20 @@
 </template>
 
 <script lang="ts" setup>
-import '@revolist/revogrid-pro/styles.css'
-import '@revolist/kanban/styles.css'
-import { defineAsyncComponent } from 'vue'
-import type { GanttLandingPage } from './ganttLanding'
-import ProductPreviewFrame from './ProductPreviewFrame.vue'
+import '@revolist/revogrid-pro/styles.css';
+import '@revolist/kanban/styles.css';
+import { defineAsyncComponent } from 'vue';
+import type { GanttLandingPage } from './ganttLanding';
+import ProductPreviewFrame from './ProductPreviewFrame.vue';
 
 defineProps<{
-  preview: GanttLandingPage['preview']
-}>()
+  preview: GanttLandingPage['preview'];
+}>();
 
 const KanbanShowcase = defineAsyncComponent(
-  () => import('@revogrid-demos/pro-advanced-kanban/src/examples/showcase/kanban.vue'),
-)
+  () =>
+    import('@revogrid-demos/pro-advanced-kanban/src/examples/showcase/kanban.vue'),
+);
 </script>
 
 <style lang="scss" scoped>

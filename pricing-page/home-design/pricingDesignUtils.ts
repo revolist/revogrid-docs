@@ -1,16 +1,18 @@
-import { useHomeLink } from '../../.vitepress/theme/useHomeLink'
+import { useHomeLink } from '../../.vitepress/theme/useHomeLink';
 
 export function usePricingLinks() {
-  const { homeLink } = useHomeLink()
+  const { homeLink } = useHomeLink();
 
   const linkOf = (href?: string) => {
-    if (!href) return '#'
-    if (/^(https?:|mailto:|#)/.test(href)) return href
-    return homeLink(href)
-  }
+    if (!href) return '#';
+    if (/^(https?:|mailto:|#)/.test(href)) return href;
+    return homeLink(href);
+  };
 
-  const targetOf = (href?: string) => (href && /^https?:/.test(href) ? '_blank' : undefined)
-  const relOf = (href?: string) => (href && /^https?:/.test(href) ? 'noopener' : undefined)
+  const targetOf = (href?: string) =>
+    href && /^https?:/.test(href) ? '_blank' : undefined;
+  const relOf = (href?: string) =>
+    href && /^https?:/.test(href) ? 'noopener' : undefined;
 
-  return { linkOf, targetOf, relOf }
+  return { linkOf, targetOf, relOf };
 }

@@ -2,16 +2,23 @@
   <section class="hero">
     <div class="pro-container hero-grid">
       <div class="hero-copy">
-        <span class="eyebrow"><span class="dot"></span>{{ page.hero.badge }}</span>
+        <span class="eyebrow"
+          ><span class="dot"></span>{{ page.hero.badge }}</span
+        >
         <h1>
           {{ page.hero.title.prefix }}
           <em>{{ page.hero.title.highlight }}</em
           >,
           {{ page.hero.title.suffix }}
         </h1>
-        <p class="lead">{{ page.hero.subtitle }}<br />{{ page.hero.subtitleNote }}</p>
+        <p class="lead">
+          {{ page.hero.subtitle }}<br />{{ page.hero.subtitleNote }}
+        </p>
         <div class="hero-cta">
-          <a :href="page.hero.actions.primary.href" class="pro-btn pro-btn-primary pro-btn-lg">
+          <a
+            :href="page.hero.actions.primary.href"
+            class="pro-btn pro-btn-primary pro-btn-lg"
+          >
             {{ page.hero.actions.primary.label }}
             <span>{{ page.hero.actions.primary.detail }}</span>
           </a>
@@ -35,14 +42,20 @@
       </div>
 
       <div class="showcase" aria-label="RevoGrid Pro data grid preview">
-        <img src="/img/pro-demo.png" alt="RevoGrid Pro demo" class="pro-demo-img" />
+        <img
+          src="/img/pro-demo.png"
+          alt="RevoGrid Pro demo"
+          class="pro-demo-img"
+        />
       </div>
     </div>
 
     <div v-if="demoOpen" class="demo-modal" role="dialog" aria-modal="true">
       <div class="demo-modal-overlay" @click="closeDemo" />
       <div class="demo-modal-box">
-        <button class="demo-modal-close" aria-label="Close" @click="closeDemo">✕</button>
+        <button class="demo-modal-close" aria-label="Close" @click="closeDemo">
+          ✕
+        </button>
         <div class="demo-modal-video">
           <video
             ref="videoEl"
@@ -56,7 +69,10 @@
             @timeupdate="onTimeUpdate"
           />
           <div class="demo-modal-progress">
-            <div class="demo-modal-progress-bar" :style="{ width: progressPct + '%' }" />
+            <div
+              class="demo-modal-progress-bar"
+              :style="{ width: progressPct + '%' }"
+            />
           </div>
         </div>
         <div class="demo-modal-tabs">
@@ -77,11 +93,11 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { nextTick, onMounted, onUnmounted, ref, watch } from 'vue';
 
 defineProps<{
-  page: Record<string, any>
-}>()
+  page: Record<string, any>;
+}>();
 
 const demos = [
   { src: '/video/pivot.mp4', label: 'Pivot Table & Reporting' },
@@ -90,58 +106,58 @@ const demos = [
   { src: '/video/al-demo.mp4', label: 'Audit History' },
   { src: '/video/kanban-demo.mp4', label: 'Kanban' },
   { src: '/video/event-scheduler.mp4', label: 'Scheduler' },
-]
+];
 
-const demoOpen = ref(false)
-const currentIndex = ref(0)
-const videoEl = ref<HTMLVideoElement | null>(null)
-const progressPct = ref(0)
+const demoOpen = ref(false);
+const currentIndex = ref(0);
+const videoEl = ref<HTMLVideoElement | null>(null);
+const progressPct = ref(0);
 
-const currentDemo = ref(demos[0])
+const currentDemo = ref(demos[0]);
 
 function openDemo() {
-  currentIndex.value = 0
-  currentDemo.value = demos[0]
-  progressPct.value = 0
-  demoOpen.value = true
-  document.body.style.overflow = 'hidden'
+  currentIndex.value = 0;
+  currentDemo.value = demos[0];
+  progressPct.value = 0;
+  demoOpen.value = true;
+  document.body.style.overflow = 'hidden';
 }
 
 function closeDemo() {
-  demoOpen.value = false
-  document.body.style.overflow = ''
-  progressPct.value = 0
+  demoOpen.value = false;
+  document.body.style.overflow = '';
+  progressPct.value = 0;
 }
 
 function selectDemo(i: number) {
-  currentIndex.value = i
-  currentDemo.value = demos[i]
-  progressPct.value = 0
+  currentIndex.value = i;
+  currentDemo.value = demos[i];
+  progressPct.value = 0;
 }
 
 function nextDemo() {
-  const next = (currentIndex.value + 1) % demos.length
-  selectDemo(next)
+  const next = (currentIndex.value + 1) % demos.length;
+  selectDemo(next);
 }
 
 function onTimeUpdate() {
-  const v = videoEl.value
-  if (!v || !v.duration) return
-  progressPct.value = (v.currentTime / v.duration) * 100
+  const v = videoEl.value;
+  if (!v || !v.duration) return;
+  progressPct.value = (v.currentTime / v.duration) * 100;
 }
 
 watch(currentDemo, async () => {
-  progressPct.value = 0
-  await nextTick()
-  videoEl.value?.play().catch(() => {})
-})
+  progressPct.value = 0;
+  await nextTick();
+  videoEl.value?.play().catch(() => {});
+});
 
 function onKeydown(e: KeyboardEvent) {
-  if (e.key === 'Escape') closeDemo()
+  if (e.key === 'Escape') closeDemo();
 }
 
-onMounted(() => document.addEventListener('keydown', onKeydown))
-onUnmounted(() => document.removeEventListener('keydown', onKeydown))
+onMounted(() => document.addEventListener('keydown', onKeydown));
+onUnmounted(() => document.removeEventListener('keydown', onKeydown));
 </script>
 
 <style scoped>

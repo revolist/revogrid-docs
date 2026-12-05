@@ -41,21 +41,28 @@
               <i class="chart-remaining" />
             </div>
             <span class="chart-value">{{ shortMoney(project.budget) }}</span>
-            <div v-if="project === featured" class="showcase-popover chart-tooltip">
+            <div
+              v-if="project === featured"
+              class="showcase-popover chart-tooltip"
+            >
               <strong><i class="showcase-dot" />{{ project.name }}</strong>
               <span
                 >{{ labels.spent }} <b>{{ money(project.spent) }}</b></span
               >
               <span
-                >{{ labels.remaining }} <b>{{ money(project.budget - project.spent) }}</b></span
+                >{{ labels.remaining }}
+                <b>{{ money(project.budget - project.spent) }}</b></span
               >
             </div>
           </div>
           <span class="chart-label">
             <span class="chart-name"
-              >{{ project.name }}<small>{{ labels[project.stream] }}</small></span
+              >{{ project.name
+              }}<small>{{ labels[project.stream] }}</small></span
             >
-            <span class="chart-short-name">{{ labels['chart' + project.id] ?? project.id }}</span>
+            <span class="chart-short-name">{{
+              labels['chart' + project.id] ?? project.id
+            }}</span>
             <span class="chart-id">{{ project.id }}</span>
           </span>
         </div>
@@ -80,21 +87,24 @@ import {
   portfolioTotals,
   useShowcaseFormatting,
   type ShowcaseLabels,
-} from './showcaseData'
-import { workstreams } from './showcasePortfolio'
+} from './showcaseData';
+import { workstreams } from './showcasePortfolio';
 
-defineProps<{ labels: ShowcaseLabels }>()
-const { money, shortMoney } = useShowcaseFormatting()
-const chartGroups = workstreams.map(stream => ({
+defineProps<{ labels: ShowcaseLabels }>();
+const { money, shortMoney } = useShowcaseFormatting();
+const chartGroups = workstreams.map((stream) => ({
   stream,
-  members: projects.filter(project => project.stream === stream),
-}))
-const chartProjects = chartGroups.flatMap(group => group.members)
-const tickStep = 50 // Portfolio budgets are expressed in thousands of dollars.
-const intervals = Math.ceil(featured.budget / tickStep)
-const maxBudget = intervals * tickStep
-const tickGap = 100 / intervals
-const ticks = Array.from({ length: intervals + 1 }, (_, i) => maxBudget - i * tickStep)
+  members: projects.filter((project) => project.stream === stream),
+}));
+const chartProjects = chartGroups.flatMap((group) => group.members);
+const tickStep = 50; // Portfolio budgets are expressed in thousands of dollars.
+const intervals = Math.ceil(featured.budget / tickStep);
+const maxBudget = intervals * tickStep;
+const tickGap = 100 / intervals;
+const ticks = Array.from(
+  { length: intervals + 1 },
+  (_, i) => maxBudget - i * tickStep,
+);
 </script>
 
 <style scoped src="./budget.css"></style>

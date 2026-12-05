@@ -18,20 +18,22 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import type { ColumnDataSchemaModel } from '@revolist/vue3-datagrid'
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue'
+import { computed } from 'vue';
+import type { ColumnDataSchemaModel } from '@revolist/vue3-datagrid';
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 
 interface TreeCellModel {
-  id: string
-  label: string
-  depth: number
-  hasChildren: boolean
-  expanded: boolean
+  id: string;
+  label: string;
+  depth: number;
+  hasChildren: boolean;
+  expanded: boolean;
 }
 
-const props = defineProps<ColumnDataSchemaModel & { model: TreeCellModel }>()
-const indentStyle = computed(() => ({ paddingLeft: `${10 + props.model.depth * 18}px` }))
+const props = defineProps<ColumnDataSchemaModel & { model: TreeCellModel }>();
+const indentStyle = computed(() => ({
+  paddingLeft: `${10 + props.model.depth * 18}px`,
+}));
 
 function toggleBranch(event: MouseEvent) {
   event.currentTarget?.dispatchEvent(
@@ -40,7 +42,7 @@ function toggleBranch(event: MouseEvent) {
       composed: true,
       detail: { id: props.model.id },
     }),
-  )
+  );
 }
 </script>
 
