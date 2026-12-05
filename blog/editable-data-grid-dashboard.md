@@ -3,9 +3,9 @@ title: "Build an Editable Dashboard Where Charts, KPIs, and Cell Visuals Follow 
 description: "Build a React dashboard that derives charts, KPI totals and cell indicators from committed data grid edits, filters and sorting."
 excerpt: "Connect editable records, charts and application-owned KPI calculations without maintaining three independent datasets."
 cardTitle: "An editable grid as a dashboard data source"
-image: /blog/editable-data-grid-dashboard.webp
-imageAlt: "Revenue dashboard with twelve accounts, a committed cell edit, summary metrics, and a compact trend chart."
-socialImage: /blog/editable-data-grid-dashboard.webp
+image: /blog/editable-data-grid-dashboard.png
+imageAlt: "Editable sales grid with progress indicators, a linked revenue bar chart, and a $600 total."
+socialImage: /blog/editable-data-grid-dashboard.png
 outline: deep
 date: 2026-12-02
 author: RevoGrid Team
@@ -36,7 +36,7 @@ head:
 
 # Build an Editable Dashboard Where Charts, KPIs, and Cell Visuals Follow Grid Changes
 
-![Revenue dashboard with twelve accounts, a committed cell edit, summary metrics, and a compact trend chart.](/blog/editable-data-grid-dashboard.webp)
+![Editable sales grid with progress indicators, a linked revenue bar chart, and a $600 total.](/blog/editable-data-grid-dashboard.png)
 
 
 An editable dashboard has a harder consistency problem than a reporting dashboard. After an operator changes an order's revenue, the row, revenue chart and total should describe the same committed data. If a filter removes a record, both the chart and the KPI must use the same definition of the visible dataset.
