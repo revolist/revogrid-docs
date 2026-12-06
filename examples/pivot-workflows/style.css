@@ -1,0 +1,33 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #17243b;
+  background: #f5f7fb;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1080px;
+  margin: 3rem auto;
+  padding: 0 1.5rem;
+}
+h1 {
+  letter-spacing: -0.03em;
+}
+select {
+  padding: 0.5rem;
+  margin-left: 0.5rem;
+}
+revo-grid {
+  display: block;
+  height: 340px;
+  margin: 1rem 0;
+  background: white;
+}
+pre {
+  overflow: auto;
+  padding: 1rem;
+  background: #e8edf5;
+  border-radius: 0.5rem;
+}

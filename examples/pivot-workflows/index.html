@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SQL-backed RevoGrid Pivot</title>
+  </head>
+  <body>
+    <main>
+      <h1>Sales by region and quarter</h1>
+      <p>
+        One region per page. The pinned totals always include all matching
+        regions.
+      </p>
+      <label
+        >Sales channel
+        <select id="channel">
+          <option value="">All channels</option>
+          <option>Online</option>
+          <option>Direct</option>
+        </select></label
+      >
+      <p id="status" role="status">Loading…</p>
+      <revo-grid id="sales"></revo-grid>
+      <details>
+        <summary>Latest analytical response</summary>
+        <pre id="response"></pre>
+      </details>
+    </main>
+    <script type="module" src="/client.js"></script>
+  </body>
+</html>

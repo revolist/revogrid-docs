@@ -1,0 +1,24 @@
+{
+  "name": "revogrid-pivot-workflows",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "build": "vite build",
+    "calculations": "node calculations.mjs",
+    "headless": "node headless.mjs",
+    "verify:sql": "node --test sql-pivot.test.mjs"
+  },
+  "dependencies": {
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.5.2",
+    "@revolist/revogrid": "4.32.5",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.5.2"
+  },
+  "devDependencies": {
+    "sass": "1.99.0",
+    "vite": "8.3.5"
+  }
+}

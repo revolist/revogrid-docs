@@ -1,0 +1,55 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #17233f;
+  background: #f5f7fb;
+}
+body {
+  margin: 0;
+}
+main {
+  max-width: 1200px;
+  margin: 32px auto;
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+}
+nav,
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 18px 0;
+  align-items: center;
+}
+button {
+  cursor: pointer;
+  border: 1px solid #b5c3dd;
+  background: #edf2ff;
+  color: #16356b;
+  padding: 9px 14px;
+  border-radius: 6px;
+  font: inherit;
+}
+button:focus-visible {
+  outline: 3px solid #5378df;
+  outline-offset: 3px;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-top: 20px;
+}
+th,
+td {
+  padding: 10px;
+  text-align: left;
+  border-bottom: 1px solid #dfe5f0;
+}
+label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+revo-grid {
+  width: 100%;
+}

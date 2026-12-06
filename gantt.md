@@ -360,6 +360,14 @@ ganttLanding:
     title: Gantt articles and comparison pages
     description: Continue from the Gantt landing page into implementation guides, scheduling context, and product comparisons.
     sections:
+      - title: Practical Gantt tutorials
+        items:
+          - label: Import Microsoft Project XML and MPP
+            href: /blog/react-gantt-microsoft-project-import
+          - label: Resolve resource overallocation
+            href: /blog/javascript-gantt-resource-leveling
+          - label: Holidays, split shifts and working calendars
+            href: /blog/javascript-gantt-working-calendars
       - title: Gantt articles
         items:
           - label: Benefits of an Embedded Gantt Chart

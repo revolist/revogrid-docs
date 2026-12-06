@@ -179,6 +179,9 @@ export function createBlogPost(
     readingTime: `${minutes} min read`,
     featured: Boolean(frontmatter.featured),
     demoUrl: frontmatter.demoUrl as string | undefined,
+    publicationOrder: Number.isFinite(frontmatter.publicationOrder)
+      ? Number(frontmatter.publicationOrder)
+      : Number.MAX_SAFE_INTEGER,
   };
 }
 export type BlogPost = ReturnType<typeof createBlogPost>;

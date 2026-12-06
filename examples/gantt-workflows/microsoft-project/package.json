@@ -1,0 +1,32 @@
+{
+  "name": "revogrid-gantt-microsoft-project-example",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 49309",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "@revolist/gantt": "4.5.2",
+    "@revolist/revogrid-gantt-msp": "file:./vendor/revolist-revogrid-gantt-msp.tgz",
+    "@revolist/react-datagrid": "4.32.5",
+    "@revolist/revogrid": "4.32.5",
+    "@revolist/revogrid-pro": "4.5.2",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "overrides": {
+    "@revolist/gantt": "$@revolist/gantt",
+    "@revolist/revogrid-pro": "$@revolist/revogrid-pro"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "typescript": "5.9.3",
+    "vite": "8.3.5"
+  }
+}

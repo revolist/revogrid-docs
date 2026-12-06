@@ -13,6 +13,7 @@ export default createContentLoader(
         .sort(
           (a, b) =>
             (b.date || '').localeCompare(a.date || '') ||
+            a.publicationOrder - b.publicationOrder ||
             a.title.localeCompare(b.title),
         );
     },
