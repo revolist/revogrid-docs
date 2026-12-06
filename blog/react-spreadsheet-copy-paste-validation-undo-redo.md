@@ -1,5 +1,5 @@
 ---
-title: 'Build a React Spreadsheet: Copy/Paste, Validation & Undo/Redo'
+title: 'Build a React Spreadsheet with Paste, Validation and Undo'
 description: Build an Excel-like React spreadsheet with RevoGrid. Paste rows from Excel, validate inventory data, undo edits,
   and save changes.
 outline: deep

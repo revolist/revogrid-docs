@@ -1,3 +1,7 @@
+---
+description: See a RevoGrid cell renderer example for React versions before React 18. Build a component and use an adapter to mount it inside a data grid cell.
+---
+
 # Cell as React component
 
 RevoGrid provide a way to render react elements inside of cells.

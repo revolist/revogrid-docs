@@ -1,3 +1,7 @@
+---
+description: Review RevoGrid accessibility guidance for data tables, including keyboard navigation, screen reader semantics and testing your grid against WCAG criteria.
+---
+
 # Accessibility in Data Grids
 
 RevoGrid is committed to making data grids accessible to everyone, following international accessibility standards and best practices for Data Tables.

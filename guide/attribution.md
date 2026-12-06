@@ -1,3 +1,7 @@
+---
+description: Learn when RevoGrid asks you to keep the attribution, how attribution works in personal and commercial projects, and how to support the open-source library.
+---
+
 # Considering Removing the Attribution? 🤔
 
 If you’re thinking about removing the attribution, we’d first like to mention:

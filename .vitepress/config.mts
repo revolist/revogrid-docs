@@ -22,6 +22,7 @@ import markdownItAttrs from 'markdown-it-attrs';
 import type MarkdownIt from 'markdown-it';
 import { createStructuredDataHead } from './configs/structuredData.ts';
 import { prepareBlogFrontmatter } from './configs/blogSeo.ts';
+import { guideDescriptions } from './configs/guideDescriptions.ts';
 import {
   resolveCommercialFaqs,
   type CommercialFaqKey,
@@ -325,6 +326,7 @@ const config: UserConfig<DefaultTheme.Config> = {
       md.use(mermaidMarkdownPlugin);
       md.use(tabsMarkdownPlugin);
       md.use(containerPreview);
+      md.use(guideDescriptions);
       md.use(markdownItAttrs, {
         // optional, these are default options
         leftDelimiter: '{',

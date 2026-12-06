@@ -1,6 +1,6 @@
 ---
 title: Row Grouping in Data Grid
-description: Learn how to configure row grouping in RevoGrid using TypeScript. Easily group rows based on specific properties for better data organization and visualization.
+description: Group RevoGrid rows by one or more data properties. Configure grouping in TypeScript, control group expansion and render group rows in the grid.
 head:
   - - meta
     - name: keywords

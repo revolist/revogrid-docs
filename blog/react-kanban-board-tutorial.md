@@ -1,5 +1,5 @@
 ---
-title: "React Kanban Board Tutorial: Build a Drag-and-Drop Board with TypeScript"
+title: "Build a Drag-and-Drop React Kanban Board"
 description: "Build a React Kanban board with shipped TypeScript APIs, drag-and-drop, a packaged card editor, WIP limits, and local storage."
 outline: deep
 faq:

@@ -1,6 +1,6 @@
 ---
 title: Data Grid Cell Configuration
-description: Set up Cell Configuration in Data Grid.
+description: Configure RevoGrid cells for rendering, editing and styling. Find the column options that control cell templates, editor behavior and cell properties.
 head:
   - - meta
     - name: keywords

@@ -1,3 +1,7 @@
+---
+description: Look up RevoGrid properties, events and methods for editing, filtering, selection, sizing and data updates. Find the TypeScript signatures and event payloads.
+---
+
 # RevoGrid API Reference
 
 <!-- Auto Generated Below -->

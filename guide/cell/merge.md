@@ -1,6 +1,6 @@
 ---
 title: Data Grid Cell Merge
-description: Merge cells in Data Grid.
+description: Combine adjacent data grid cells with RevoGrid Pro cell merging. Learn how to configure merged ranges and use them in a spreadsheet-style grid layout.
 head:
   - - meta
     - name: keywords

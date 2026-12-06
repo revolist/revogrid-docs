@@ -1,3 +1,7 @@
+---
+description: Set a default row height with rowSize, give individual data grid rows a different height with rowDefinitions, and use both options together in RevoGrid.
+---
+
 # Row Height
 
 Row height customization allows you to fine-tune the appearance of your data grid, ensuring that it fits your specific design and usability requirements. Whether you need to set a uniform row height across the entire grid or adjust the height of individual rows.

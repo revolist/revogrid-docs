@@ -1,6 +1,6 @@
 ---
 title: Pivot Financial Analysis Demo
-description: Compare profit, contribution, running totals, year-over-year change, and ranking.
+description: Explore a financial report in RevoGrid Pivot. Compare profit and contribution, track running totals and year-over-year change, and rank the results.
 pageClass: demo-page-class no-x-padding no-top-padding no-bottom-padding
 layout: doc
 aside: false

@@ -1,6 +1,6 @@
 ---
 title: Svelte Data Grid
-description: Build fast, scalable Svelte Data Grid with support for virtual rows and columns.
+description: Install RevoGrid in Svelte 5, configure a virtualized data grid and use the working example. See how to load the grid on the client in a SvelteKit app.
 head:
   - - meta
     - name: keywords

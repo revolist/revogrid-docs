@@ -1,3 +1,7 @@
+---
+description: Enable column resizing in RevoGrid and configure column widths. Set per-column sizing limits and let users resize columns with their header handles.
+---
+
  # Column resize and width
 
 Column resize is straighforward: set `resize` property to `true`.

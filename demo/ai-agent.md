@@ -1,6 +1,6 @@
 ---
 title: AI Agent Demo
-description: Ask questions about grid data and apply filters, sorting, and other actions from the assistant.
+description: Try the RevoGrid AI assistant with an interactive data grid. Ask questions about the records and use the assistant to filter, sort or explore the data.
 pageClass: demo-page-class no-x-padding no-top-padding no-bottom-padding
 layout: doc
 aside: false

@@ -1,3 +1,7 @@
+---
+description: Size RevoGrid columns to their content with autoSizeColumn. Configure which columns resize, when width recalculates and how to tune text measurement.
+---
+
 # Autosize feature
 
 Autosize is aiming to provide intuitive functionality of content dependent entities. Meanwhile some limitations applied.

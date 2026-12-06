@@ -1,3 +1,7 @@
+---
+description: Provide data rows to RevoGrid and configure how the grid displays and manages them. Discover row sizing, ordering, pinning and other row options.
+---
+
 # Data & Rows in Data Grids
 
 <!--@include: ../parts/_row.md-->

@@ -1,5 +1,5 @@
 ---
-title: "Best JavaScript Kanban Board Libraries in 2026: Developer Comparison"
+title: "Best JavaScript Kanban Board Libraries in 2026"
 description: "Compare the best JavaScript Kanban board libraries in 2026 for React, Vue, Angular, performance, swimlanes, WIP limits, accessibility, and pricing."
 outline: deep
 date: 2026-08-07

@@ -1,6 +1,6 @@
 ---
 title: Pivot Charts Dashboard Demo
-description: Explore linked charts and a Pivot report on synthetic USD sales data.
+description: Explore a RevoGrid Pivot report with charts linked to synthetic USD sales data. Change the analysis in the dashboard and see how the linked views respond.
 pageClass: demo-page-class no-x-padding no-top-padding no-bottom-padding
 layout: doc
 aside: false

@@ -1,3 +1,7 @@
+---
+description: Compare RevoGrid Community, Pro and Pro Advanced licenses. See what the MIT license covers, which features require a commercial plan and how to start a trial.
+---
+
 # Licensing
 
 RevoGrid is an open-core, MIT-licensed Data Grid library. Purchase a [commercial license](/pro) for advanced features and support.

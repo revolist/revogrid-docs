@@ -1,6 +1,6 @@
 ---
 title: Dash Core API Reference
-description: Find the RevoGrid Core API documentation that applies to the Plotly Dash wrapper.
+description: Find the RevoGrid component properties, events, methods and TypeScript types behind the Plotly Dash wrapper, including the browser-only APIs and Python limits.
 ---
 
 # RevoGrid API reference
