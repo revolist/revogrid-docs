@@ -294,6 +294,19 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },
+  'construction-operations': {
+    docsUrl: '/gantt',
+    verificationOptions: [
+      { code: 'own_project_data', label: 'Try it with my own project data' },
+      {
+        code: 'dependencies_scheduling',
+        label: 'Check dependencies and scheduling logic',
+      },
+      { code: 'app_integration', label: 'See an integration example' },
+      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+    ],
+  },
   kanban: {
     docsUrl: '/pro/',
     verificationOptions: [

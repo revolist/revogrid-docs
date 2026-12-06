@@ -361,6 +361,17 @@ const DEMO_PAGE_CONTENT = {
       { label: 'Undo / redo', source: 'HistoryPlugin' },
     ],
   },
+  'construction-operations': {
+    title: 'Construction Operations',
+    description:
+      'Drill down from the company master schedule into project Gantt charts, two-week look-ahead plans, and crew schedules.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-construction-operations',
+    featureBadges: [
+      { label: 'Project Gantt', source: 'GanttPlugin' },
+      { label: 'Crew scheduling', source: 'EventSchedulerPlugin' },
+    ],
+  },
   'gantt-big-data': {
     title: 'Large Dataset Gantt Demo',
     description: '10,000 virtualized Gantt tasks and 19,796 dependencies.',

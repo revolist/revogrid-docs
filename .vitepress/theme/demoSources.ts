@@ -529,6 +529,7 @@ const demoSourceFile = (path: string) =>
         '../../revogrid-demos/pro-advanced-pivot/demo-host.scss',
         '../../revogrid-demos/pro-advanced-pivot/src/**/*.{ts,scss}',
         '../../revogrid-demos/pro-advanced-gantt/src/**/*.{ts,scss}',
+        '../../revogrid-demos/pro-construction-operations/src/**/*.{ts,tsx,vue,scss}',
         '../../revogrid-demos/pro-advanced-kanban/src/**/*.ts',
         '../../revogrid-demos/pro-advanced-scheduler/src/**/*.{ts,scss}',
         '!**/node_modules/**',
@@ -2130,11 +2131,35 @@ const advancedGridSources = Object.fromEntries(
   Record<DemoSourceFramework, DemoSourceEntry>
 >;
 
+const constructionSourceEntry = (
+  framework: DemoSourceFramework,
+  label: string,
+  ...files: string[]
+): DemoSourceEntry => ({
+  label,
+  command: `pnpm --dir revogrid-demos/pro-construction-operations dev:${framework}`,
+  documentationUrl: '/gantt/',
+  files: [...files, 'shared/grid.ts', 'assets/styles.scss'].map((file) =>
+    demoSourceFile(`pro-construction-operations/src/${file}`),
+  ),
+});
+
 export const DEMO_SOURCE_REGISTRY: Record<
   DemoId,
   Record<DemoSourceFramework, DemoSourceEntry>
 > = {
   ...advancedGridSources,
+  'construction-operations': {
+    vue: constructionSourceEntry('vue', 'Vue', 'App.vue'),
+    ts: constructionSourceEntry(
+      'ts',
+      'JavaScript',
+      'vanilla.ts',
+      'workspace.ts',
+    ),
+    react: constructionSourceEntry('react', 'React', 'react.tsx'),
+    angular: constructionSourceEntry('angular', 'Angular', 'angular.ts'),
+  },
   'scheduler-basic': basicSchedulerSources,
   calendar: calendarSources,
   'property-booking': {

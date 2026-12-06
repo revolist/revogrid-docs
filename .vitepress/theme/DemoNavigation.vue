@@ -272,6 +272,12 @@ const featureGroups = [
         'chartColumn',
       ),
       createItem(
+        'construction-operations',
+        'Construction Operations',
+        PRODUCT_CATALOG.demos['construction-operations'].pageUrl,
+        'gantt',
+      ),
+      createItem(
         'property-booking',
         'Property booking',
         '/demo/property-booking',
@@ -431,6 +437,7 @@ function showcaseSection(id: DemoId) {
     id === 'reliability-index'
   )
     return 'Pivot & Charts';
+  if (id === 'construction-operations') return 'Gantt';
   if (id === 'property-booking' || id === 'event-scheduler') return 'Scheduler';
   return 'Data Grid';
 }

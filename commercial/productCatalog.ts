@@ -54,6 +54,7 @@ export type DemoId =
   | 'gantt'
   | 'gantt-big-data'
   | 'gantt-horizontal-big-data'
+  | 'construction-operations'
   | 'kanban'
   | 'kanban-performance'
   | 'kanban-server-loading'
@@ -666,6 +667,13 @@ const demos = {
     planId: 'pro-advanced',
     status: 'stable',
     pageUrl: '/demo/gantt-horizontal-big-data',
+  },
+  'construction-operations': {
+    id: 'construction-operations',
+    title: 'Construction Operations',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/construction-operations',
   },
   kanban: {
     id: 'kanban',
