@@ -31,6 +31,9 @@ const PropertyBooking = defineAsyncComponent(() =>
 <DemoPageLayout demo-id="property-booking" embedded-header v-slot="{ setHeaderSlots, title, description }">
   <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots">
     <template #leading><button class="rv-btn rv-btn-primary demo-shell__add" type="button" aria-label="New booking" title="New booking" @click="addBooking" v-html="plusIcon" /></template>
+    <template #header-controls>
+      <a class="rv-btn" href="https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/#conflict-outcomes" target="_blank" rel="noopener">Booking rules</a>
+    </template>
   <div ref="booking" class="demo-main-widget">
     <PropertyBooking />
   </div>

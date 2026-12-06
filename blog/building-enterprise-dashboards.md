@@ -4,6 +4,7 @@ title: Building Powerful Enterprise Dashboards
 description: "Design enterprise dashboards with JavaScript data grids using practical patterns for UX, performance, security, analytics, and operational workflows."
 category: Dashboards
 date: 2026-06-20
+dateModified: 2026-12-06
 tags:
   - Data Grid
   - JavaScript
@@ -33,6 +34,27 @@ For the controls around these data views, explore [Revo UI components and framew
 
 ![RevoGrid enterprise data grid dashboard preview](/blog/v2-demo.png)
 
+## Three dashboard examples you can try
+
+Each example starts with a decision, then connects the numbers on screen to the records behind them.
+
+### Invoice dashboard: decide what to follow up on
+
+![Invoice dashboard with outstanding value, a due-date chart, and an invoice grid](/blog/enterprise-dashboard-invoices.webp)
+
+Search for a customer or select **Overdue**. The invoice count, outstanding value, chart, and grid use the same filtered records, so you can see which invoices need follow-up and how much is outstanding. [Try the invoice dashboard](/blog/react-invoice-dashboard#Try-the-invoice-dashboard).
+
+### Editable sales dashboard: see whether a correction clears the target
+
+![Editable sales grid with a revenue chart, target indicators, and a $600 total](/blog/editable-data-grid-dashboard.webp)
+
+Change Alpha’s revenue from $120 to $180. The grid marks the order as above its $150 target, the chart bar grows, and the total rises from $540 to $600. [Try the editable sales dashboard](/blog/editable-data-grid-dashboard#Try-the-editable-dashboard).
+
+### Pivot dashboard: find which product categories drive sales
+
+![Pivot Charts dashboard with retail sales charts and a linked report](/blog/enterprise-dashboard-pivot.webp)
+
+Switch from **Countries** to **Categories**, then filter by year or brand. Compare the charts and check the linked Pivot report for the exact totals behind them. [Open the Pivot Charts dashboard](/demo/pivot-charts).
 
 ## The dashboard mistake most teams make
 

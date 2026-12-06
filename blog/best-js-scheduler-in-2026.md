@@ -2,6 +2,7 @@
 title: Best JavaScript Scheduler Libraries in 2026
 description: Compare JavaScript resource scheduler and event calendar libraries for staff shifts, bookings, availability, recurring events, and frontend integration.
 date: 2026-05-01
+dateModified: 2026-12-06
 category: Scheduler
 tags:
   - Scheduler
@@ -78,6 +79,12 @@ Two working examples show different scheduling needs:
 
 - [Staff shift scheduling](/demo/event-scheduler?source=best-js-scheduler-in-2026): resource columns, calendar views, shift markers, locked events, and an event table.
 - [Property booking](/demo/property-booking?source=best-js-scheduler-in-2026): nightly reservations, overlap checks, guest capacity, and daily occupancy totals.
+
+### How to prevent overlapping bookings
+
+Treat each property as its own resource. For a double-booking test, try to save a reservation that overlaps an existing stay at the same property. The demo uses `scope: 'same-resource'` and `overlap: 'error'` to reject that edit. Its `blocked-time` rule also rejects reservations during maintenance windows. See the [Scheduler conflict rules and outcomes](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/#conflict-outcomes).
+
+Use [custom event prevention](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/#custom-event-prevention) for rules specific to your application, such as a guest limit. Recheck availability when you save on the server so simultaneous bookings from different users are handled there too.
 
 RevoGrid Scheduler is a commercial product included in Pro Advanced. Review the [current pricing](/pricing), [30-day Pro trial](/trial?source=best-js-scheduler-in-2026), and [Scheduler introduction](https://pro.rv-grid.com/guides/event-scheduler/introduction) before choosing a plan.
 

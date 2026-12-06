@@ -51,6 +51,17 @@ Typical applications include:
 
 Use Gantt when task hierarchy, duration, dependencies, and delivery impact lead the workflow. When the primary interaction is assigning people, rooms, equipment, or crews into calendar time slots, compare the [JavaScript Scheduler and resource timeline](/jsscheduler) instead.
 
+## Worked example: find and resolve a capacity conflict
+
+In the Pace Capacity demo, the solution architect and Test Lab A each have 100% capacity. For each period when assignments overlap, add their allocation units and divide by the resource’s capacity. The excess is the amount the planner needs to reassign, reschedule, or cover with additional capacity.
+
+| Resource | Overlapping work | Load against capacity | One way to resolve it |
+| --- | --- | --- | --- |
+| Solution architect | Atlas blueprint at 100% and Northstar solution design at 50%, August 24–September 4 | `(100% + 50%) ÷ 100% = 150%`, or 50 percentage points over capacity | Delegate the Northstar design work that can be handled by another qualified architect. |
+| Test Lab A | Atlas release validation at 100% and Northstar integration validation at 75%, September 28–October 2 | `(100% + 75%) ÷ 100% = 175%`, or 75 percentage points over capacity | Keep the Atlas window and move the Northstar booking to a free window or another suitable lab. |
+
+Open the [live Pace Capacity plan](https://gantt.rv-grid.com/?use-case=industry-resource-planning) and find the highlighted load in each resource row. Before saving a change, check the resource calendar, task dependencies, release readiness, and the customer handoff date.
+
 ## Capacity is more than a colored warning
 
 Define the unit of capacity, working calendar, part-time availability, assignment demand, and what an overload means before showing a percentage. A 100% label might mean a full working calendar, the share available to project work, a crew's shift, or a machine's usable time. Without that shared definition, a precise-looking warning can create blame instead of clarity.
