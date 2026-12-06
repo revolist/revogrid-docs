@@ -471,7 +471,11 @@ const pivotSupportingFiles = [
 ] as const;
 
 const ganttShowcaseSupportingFiles = [
-  'pro-advanced-gantt/src/examples/showcase/showcase-toolbar.ts',
+  'pro-advanced-gantt/src/examples/showcase/gantt-showcase-mount.ts',
+  'pro-advanced-gantt/src/examples/showcase/gantt-showcase-state.ts',
+  'pro-advanced-gantt/src/examples/showcase/gantt-showcase-config.ts',
+  'pro-advanced-gantt/src/examples/showcase/gantt-showcase-appearance.ts',
+  'pro-advanced-gantt/src/examples/showcase/gantt-showcase-toolbar.ts',
   'pro-advanced-gantt/src/examples/showcase/data/gantt-project-data.ts',
   'pro-advanced-gantt/src/examples/showcase/data/gantt-project-base-data.ts',
   'pro-advanced-gantt/src/examples/showcase/data/gantt-showcase-data.ts',
@@ -480,11 +484,13 @@ const ganttShowcaseSupportingFiles = [
   'pro-advanced-gantt/src/examples/showcase/data/gantt-showcase-columns.scss',
   'pro-advanced-gantt/src/examples/showcase/data/gantt-showcase-icons.ts',
   'pro-advanced-gantt/src/theme.ts',
+  'pro-advanced-gantt/src/mobile-gantt-panel.ts',
 ] as const;
 
 const ganttBigDataSupportingFiles = [
   'pro-advanced-gantt/src/examples/big-data/gantt-big-data-data.ts',
   'pro-advanced-gantt/src/theme.ts',
+  'pro-advanced-gantt/src/mobile-gantt-panel.ts',
 ] as const;
 
 const kanbanShowcaseSupportingFiles = [
@@ -529,9 +535,12 @@ const demoSourceFile = (path: string) =>
         '../../revogrid-demos/pro-advanced-pivot/demo-host.scss',
         '../../revogrid-demos/pro-advanced-pivot/src/**/*.{ts,scss}',
         '../../revogrid-demos/pro-advanced-gantt/src/**/*.{ts,scss}',
+        '../../revogrid-demos/pro-advanced-gantt/src/examples/{showcase,big-data,horizontal-big-data}/*.{vue,tsx}',
         '../../revogrid-demos/pro-construction-operations/src/**/*.{ts,tsx,vue,scss}',
         '../../revogrid-demos/pro-advanced-kanban/src/**/*.ts',
+        '../../revogrid-demos/pro-advanced-kanban/src/examples/{showcase,performance,server-loading}/*.{vue,tsx,scss}',
         '../../revogrid-demos/pro-advanced-scheduler/src/**/*.{ts,scss}',
+        '../../revogrid-demos/pro-advanced-scheduler/src/scheduler.{vue,react.tsx}',
         '!**/node_modules/**',
       ],
       { query: '?raw', import: 'default' },
@@ -757,7 +766,6 @@ const advancedGridSources = Object.fromEntries(
         `${base}/examples/budget/budget-schedule.ts`,
         `${base}/examples/budget/budget-sort.ts`,
         `${base}/shared/ui-calendar-field.ts`,
-        `${base}/shared/styles/ui-calendar-field.scss`,
       );
     if (id === 'service-visits')
       shared.push(
@@ -1244,7 +1252,6 @@ const advancedGridSources = Object.fromEntries(
                               `${base}/examples/visits/styles/visit-framework.scss`,
                               `${base}/shared/workbench-values.ts`,
                               `${base}/shared/ui-calendar-field.ts`,
-                              `${base}/shared/styles/ui-calendar-field.scss`,
                               'pro-category-forecast/src/advanced-column-menu.ts',
                               'composables/row-action.ts',
                               'composables/useRandomData.ts',
@@ -1292,7 +1299,6 @@ const advancedGridSources = Object.fromEntries(
                                   `${base}/shared/segmented-bar.ts`,
                                   `${base}/shared/person-option.ts`,
                                   `${base}/shared/ui-calendar-field.ts`,
-                                  `${base}/shared/styles/ui-calendar-field.scss`,
                                   'composables/detail-panel.ts',
                                   'composables/demo-colors.ts',
                                   'composables/demo-portraits.ts',
@@ -1636,7 +1642,6 @@ const advancedGridSources = Object.fromEntries(
                               `${base}/examples/visits/styles/visit-framework.scss`,
                               `${base}/shared/workbench-values.ts`,
                               `${base}/shared/ui-calendar-field.ts`,
-                              `${base}/shared/styles/ui-calendar-field.scss`,
                               'pro-category-forecast/src/advanced-column-menu.ts',
                               'composables/row-action.ts',
                               'composables/useRandomData.ts',
@@ -1685,7 +1690,6 @@ const advancedGridSources = Object.fromEntries(
                                   `${base}/shared/segmented-bar.ts`,
                                   `${base}/shared/person-option.ts`,
                                   `${base}/shared/ui-calendar-field.ts`,
-                                  `${base}/shared/styles/ui-calendar-field.scss`,
                                   'composables/detail-panel.ts',
                                   'composables/demo-colors.ts',
                                   'composables/demo-portraits.ts',
@@ -2028,7 +2032,6 @@ const advancedGridSources = Object.fromEntries(
                               `${base}/examples/visits/styles/visit-framework.scss`,
                               `${base}/shared/workbench-values.ts`,
                               `${base}/shared/ui-calendar-field.ts`,
-                              `${base}/shared/styles/ui-calendar-field.scss`,
                               'pro-category-forecast/src/advanced-column-menu.ts',
                               'composables/row-action.ts',
                               'composables/useRandomData.ts',
@@ -2078,7 +2081,6 @@ const advancedGridSources = Object.fromEntries(
                                   `${base}/shared/segmented-bar.ts`,
                                   `${base}/shared/person-option.ts`,
                                   `${base}/shared/ui-calendar-field.ts`,
-                                  `${base}/shared/styles/ui-calendar-field.scss`,
                                   'composables/detail-panel.ts',
                                   'composables/demo-colors.ts',
                                   'composables/demo-portraits.ts',
@@ -2144,11 +2146,96 @@ const constructionSourceEntry = (
   ),
 });
 
+const productExampleSources = (
+  product: 'gantt' | 'kanban' | 'scheduler',
+  documentationUrl: string,
+  entry: string,
+  supportingFiles: readonly string[],
+): Record<DemoSourceFramework, DemoSourceEntry> => {
+  const directory = `pro-advanced-${product}`;
+  const source = `${directory}/src/${entry}`;
+  const files = supportFiles(supportingFiles);
+  const frameworkEntry = (
+    framework: DemoSourceFramework,
+    label: string,
+    extension: string,
+  ): DemoSourceEntry => ({
+    label,
+    command: `pnpm --dir revogrid-demos/${directory} dev:${framework}`,
+    documentationUrl,
+    files: [demoSourceFile(`${source}.${extension}`), ...files],
+  });
+
+  return {
+    vue: frameworkEntry('vue', 'Vue', 'vue'),
+    ts: frameworkEntry('ts', 'JavaScript', 'ts'),
+    react: frameworkEntry('react', 'React', 'react.tsx'),
+    angular: frameworkEntry('angular', 'Angular', 'angular.ts'),
+  };
+};
+
 export const DEMO_SOURCE_REGISTRY: Record<
   DemoId,
   Record<DemoSourceFramework, DemoSourceEntry>
 > = {
   ...advancedGridSources,
+  gantt: productExampleSources('gantt', '/gantt/', 'examples/showcase/gantt', [
+    'pro-advanced-gantt/src/examples/showcase/gantt.scss',
+    ...ganttShowcaseSupportingFiles,
+  ]),
+  'gantt-big-data': productExampleSources(
+    'gantt',
+    '/gantt/',
+    'examples/big-data/gantt-big-data',
+    [
+      'pro-advanced-gantt/src/examples/big-data/gantt-big-data.scss',
+      ...ganttBigDataSupportingFiles,
+    ],
+  ),
+  'gantt-horizontal-big-data': productExampleSources(
+    'gantt',
+    '/gantt/',
+    'examples/horizontal-big-data/gantt-horizontal-big-data',
+    [
+      'pro-advanced-gantt/src/examples/horizontal-big-data/gantt-horizontal-big-data.scss',
+      'pro-advanced-gantt/src/examples/horizontal-big-data/gantt-horizontal-big-data-data.ts',
+      'pro-advanced-gantt/src/theme.ts',
+      'pro-advanced-gantt/src/mobile-gantt-panel.ts',
+    ],
+  ),
+  kanban: productExampleSources(
+    'kanban',
+    '/kanban/',
+    'examples/showcase/kanban',
+    [
+      'pro-advanced-kanban/src/examples/showcase/kanban.scss',
+      ...kanbanShowcaseSupportingFiles,
+    ],
+  ),
+  'kanban-performance': productExampleSources(
+    'kanban',
+    '/kanban/',
+    'examples/performance/kanban-board',
+    [
+      'pro-advanced-kanban/src/examples/performance/kanban-board.scss',
+      ...kanbanPerformanceSupportingFiles,
+    ],
+  ),
+  'kanban-server-loading': productExampleSources(
+    'kanban',
+    '/kanban/',
+    'examples/server-loading/kanban-server-loading',
+    [
+      'pro-advanced-kanban/src/examples/server-loading/kanban-server-loading.scss',
+      ...kanbanServerLoadingSupportingFiles,
+    ],
+  ),
+  'event-scheduler': productExampleSources(
+    'scheduler',
+    '/jsscheduler',
+    'scheduler',
+    schedulerSupportingFiles,
+  ),
   'construction-operations': {
     vue: constructionSourceEntry('vue', 'Vue', 'App.vue'),
     ts: constructionSourceEntry(

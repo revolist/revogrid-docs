@@ -24,7 +24,13 @@ test('registers four real framework entries for every docs demo', () => {
         entry.files.length >= 1,
         `${demoId}/${framework} needs an entry file`,
       );
-      assert.match(entry.command, new RegExp(`dev(?::${framework})?$`));
+      const previewFramework = framework === 'ts' ? 'javascript' : framework;
+      assert.match(
+        entry.command,
+        new RegExp(
+          `\\bdev(?::${framework})?(?: --open '/previews/[a-z0-9-]+/${previewFramework}/')?$`,
+        ),
+      );
       assert.match(entry.documentationUrl, /^\//);
     }
   }
