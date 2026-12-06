@@ -7,7 +7,7 @@ image: /blog/gantt-resource.png
 imageAlt: 'RevoGrid Gantt resource planning view.'
 socialImage: /blog/gantt-resource.png
 outline: deep
-date: 2026-12-06
+date: 2026-12-02
 publicationOrder: 5
 dateModified: 2026-12-06
 author: RevoGrid Team

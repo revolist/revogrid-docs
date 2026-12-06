@@ -7,7 +7,7 @@ image: /blog/gantt-msp.png
 imageAlt: 'Microsoft Project and Gantt planning illustration.'
 socialImage: /blog/gantt-msp.png
 outline: deep
-date: 2026-12-06
+date: 2026-12-03
 publicationOrder: 4
 dateModified: 2026-12-06
 author: RevoGrid Team

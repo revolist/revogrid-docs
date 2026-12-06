@@ -6,7 +6,7 @@ cardTitle: "AI reports and approved grid edits"
 image: /blog/revogrid-pro-4/ai-assistant-v2.png
 imageAlt: "RevoGrid AI Assistant interface alongside a data grid."
 socialImage: /blog/revogrid-pro-4/ai-assistant-v2.png
-date: 2026-12-06
+date: 2026-12-04
 author: RevoGrid Team
 category: Data Grid
 publicationOrder: 3
