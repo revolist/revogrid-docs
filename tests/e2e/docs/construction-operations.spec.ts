@@ -74,7 +74,7 @@ test('opens the Construction Operations showcase and retains its filters when ch
   await page.keyboard.press('Escape');
 
   await workspace
-    .getByRole('button', { name: 'Look-Ahead', exact: true })
+    .getByRole('tab', { name: 'Look-Ahead', exact: true })
     .click();
   await filter.click();
   await expect(
@@ -82,13 +82,19 @@ test('opens the Construction Operations showcase and retains its filters when ch
   ).toBeVisible();
   await page.keyboard.press('Escape');
   await workspace
-    .getByRole('button', { name: 'Resources', exact: true })
+    .getByRole('tab', { name: 'Resources', exact: true })
     .click();
   await expect(workspace.locator('revo-grid[theme]')).toBeVisible();
-  await workspace
-    .getByRole('navigation', { name: 'Schedule location' })
-    .getByRole('button', { name: 'Riverbank Apartments' })
-    .click();
+  const breadcrumbs = workspace.getByRole('navigation', {
+    name: 'Schedule location',
+  });
+  await expect(breadcrumbs.locator('[aria-current="location"]')).toHaveText(
+    'Riverbank Apartments',
+  );
+  await expect(
+    breadcrumbs.getByRole('button', { name: 'Riverbank Apartments' }),
+  ).toHaveCount(0);
+  await workspace.getByRole('tab', { name: 'Schedule', exact: true }).click();
   await expect(
     timeline.getByRole('tab', { name: 'Months', selected: true }),
   ).toBeVisible();
