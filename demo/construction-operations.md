@@ -44,4 +44,8 @@ watch(
   border-radius: 0;
   box-shadow: none;
 }
+/* The docs button minimum must not exceed the scheduler's stacked lanes. */
+.construction-showcase :deep(.event-scheduler-event--horizontal .event-scheduler-event__button) {
+  min-height: 0;
+}
 </style>

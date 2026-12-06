@@ -14,8 +14,8 @@
   "dependencies": {
     "@revolist/react-datagrid": "4.32.5",
     "@revolist/revogrid": "4.32.5",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.5.2",
-    "@revolist/scheduler": "npm:@revolist/scheduler-trial@4.5.2",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.6.2",
+    "@revolist/scheduler": "npm:@revolist/scheduler-trial@4.6.2",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

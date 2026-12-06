@@ -15,8 +15,8 @@ importers:
         specifier: 4.32.5
         version: 4.32.5
       '@revolist/ui':
-        specifier: 4.5.1
-        version: 4.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
+        specifier: 4.6.2
+        version: 4.6.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)
       next:
         specifier: 16.4.6
         version: 16.4.6(@types/node@24.10.1)(react-dom@19.2.7(react@19.2.7))(react@19.2.7)(sass@1.99.0)
@@ -327,8 +327,8 @@ packages:
   '@revolist/revogrid@4.32.5':
     resolution: {integrity: sha512-+ldJ+e8kg80UDIvP1GaUaDfpZfdrSK6T730Q5dh68jOGRwXtcfLc1EfBUQX7juQmWjHQGXwL45/I8SZurUKB+g==}
 
-  '@revolist/ui@4.5.1':
-    resolution: {integrity: sha512-IvMer71VVTbah4lbseOjODKdK8DLRza8imWEoJO7aHfVYEUShLjeOJY1oyUaLPi3JLWEk4X6DjpkWWGNzc1hbw==}
+  '@revolist/ui@4.6.2':
+    resolution: {integrity: sha512-Q3iWbpeqKxyXD/+ZwoFJ8yBd3eAChv8jDXkMBVNmO4O4DcL9PxgGgpuT0xvjm+j9HSp/k27e1RtzZNCalLyalA==}
     peerDependencies:
       '@angular/core': '>=20'
       pdfjs-dist: ^6.4.299
@@ -703,7 +703,7 @@ snapshots:
 
   '@revolist/revogrid@4.32.5': {}
 
-  '@revolist/ui@4.5.1(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
+  '@revolist/ui@4.6.2(react-dom@19.2.7(react@19.2.7))(react@19.2.7)':
     optionalDependencies:
       react: 19.2.7
       react-dom: 19.2.7(react@19.2.7)

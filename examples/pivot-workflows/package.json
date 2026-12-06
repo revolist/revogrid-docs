@@ -13,9 +13,9 @@
     "verify:sql": "node --test sql-pivot.test.mjs"
   },
   "dependencies": {
-    "@revolist/pivot": "npm:@revolist/pivot-trial@4.5.2",
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.6.2",
     "@revolist/revogrid": "4.32.5",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.5.2"
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.6.2"
   },
   "devDependencies": {
     "sass": "1.99.0",
