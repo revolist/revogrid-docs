@@ -7,7 +7,7 @@ image: /blog/gantt-abstract.png
 imageAlt: 'Gantt timeline with task bars and dependency connections.'
 socialImage: /blog/gantt-abstract.png
 outline: deep
-date: 2026-12-06
+date: 2026-11-28
 publicationOrder: 9
 dateModified: 2026-12-06
 author: RevoGrid Team

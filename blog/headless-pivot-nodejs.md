@@ -3,7 +3,7 @@ title: "Headless Pivot in Node.js for CSV and XLSX Exports"
 description: "Run RevoGrid Pivot in Node.js, inspect a committed analytical model and export CSV, XLSX and HTML through the headless controller."
 excerpt: "Use the Pivot engine for report jobs and custom analytics interfaces without mounting a data grid."
 cardTitle: "Run Pivot reports without a browser"
-date: 2026-12-06
+date: 2026-11-27
 author: RevoGrid Team
 category: Pivot
 publicationOrder: 10

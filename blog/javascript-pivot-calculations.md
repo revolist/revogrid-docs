@@ -3,7 +3,7 @@ title: "JavaScript Pivot Calculations and Weighted Averages"
 description: "Calculate weighted averages, percentage shares, period changes and running totals with RevoGrid Pivot. Verify every result against a small sales fixture."
 excerpt: "A weighted grand total must come from the original numerator and denominator, not an average of visible averages."
 cardTitle: "Weighted averages and running totals"
-date: 2026-12-06
+date: 2026-12-01
 author: RevoGrid Team
 category: Pivot
 publicationOrder: 6

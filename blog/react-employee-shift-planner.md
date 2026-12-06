@@ -7,7 +7,7 @@ image: /img/event-scheduler.png
 imageAlt: 'RevoGrid Scheduler with resource rows and event blocks on a timeline.'
 socialImage: /img/event-scheduler.png
 outline: deep
-date: 2026-12-06
+date: 2026-11-30
 publicationOrder: 7
 author: RevoGrid Team
 category: Scheduler
