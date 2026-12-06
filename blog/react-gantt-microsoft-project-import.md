@@ -3,9 +3,9 @@ title: "Import Microsoft Project XML and MPP into React Gantt"
 description: 'Import Microsoft Project XML or MPP14 into RevoGrid Gantt, review conversion warnings, edit tasks, and export XML. Understand the fields that do not round-trip.'
 excerpt: 'Treat a Project import as a conversion to review. Preserve the supported schedule data, expose what is lost, and export the edited schedule as XML.'
 cardTitle: 'Import Microsoft Project into React'
-image: /blog/gantt-msp.png
-imageAlt: 'Microsoft Project and Gantt planning illustration.'
-socialImage: /blog/gantt-msp.png
+image: /blog/tutorial-covers/react-gantt-microsoft-project-import.webp
+imageAlt: "A project file flows into a Gantt chart with task dependencies and out as an XML file."
+socialImage: /blog/tutorial-covers/react-gantt-microsoft-project-import.webp
 outline: deep
 date: 2026-12-03
 publicationOrder: 4
@@ -35,6 +35,8 @@ head:
 The optional Microsoft Project adapter for [RevoGrid Gantt](/gantt) imports Project XML and native MPP14 files. It exports Project XML. Review the conversion warnings before applying an import, especially if the schedule relies on custom calendars or resource assignments.
 
 In the React example, you can preview the sample XML, apply it, edit a task, and export a fresh XML file from the updated schedule. **Native MPP export is unsupported.**
+
+![A project file flows into a Gantt chart with task dependencies and out as an XML file.](/blog/tutorial-covers/react-gantt-microsoft-project-import.webp)
 
 ## Try the sample Microsoft Project import
 

@@ -12,8 +12,8 @@ tags:
   - SQL
   - Server Side
   - Pagination
-image: /img/react-pivot-table-large-datasets.webp
-imageAlt: "RevoGrid Pivot interface with grouped analytical columns and totals."
+image: /blog/tutorial-covers/server-side-javascript-pivot-sql.webp
+imageAlt: "A database feeds a paginated Pivot table with a highlighted grand-total row."
 outline: deep
 mermaidTheme: neutral
 head:
@@ -27,6 +27,8 @@ head:
 A sales Pivot table shows 600 for North on page one. The grand total should still be 1,400, even when only one region is visible. To keep it correct, calculate totals from the entire filtered dataset in SQL, then fetch the requested page of aggregate rows.
 
 This Node.js and SQLite example connects RevoGrid Pivot to `/api/pivot/load`. SQLite groups sales by region and quarter, applies the sales-channel filter, and sends the cells and axis metadata that Pivot uses to build the grid.
+
+![A database feeds a paginated Pivot table with a highlighted grand-total row.](/blog/tutorial-covers/server-side-javascript-pivot-sql.webp)
 
 [JavaScript Pivot product](/pivot/javascript-pivot-table) · [Server-side feature guide](https://pro.rv-grid.com/guides/pivot/server-side/server-side/) · [Live pagination demo](https://pro.rv-grid.com/guides/pivot/server-side/pagination/#live-row-paging) · [Complete example source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
 
