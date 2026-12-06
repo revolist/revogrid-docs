@@ -1,5 +1,5 @@
 ---
-title: 'Resource Leveling in a JavaScript Gantt: Resolve Overallocated Tasks'
+title: "JavaScript Gantt Resource Leveling for Overallocated Tasks"
 description: 'Resolve competing resource assignments with RevoGrid Gantt. Build a React example with capacity, priority, protected tasks, and delay-based leveling.'
 excerpt: 'Two valid task dates can still produce an impossible resource plan. Make the conflict visible, calculate a proposed schedule, and inspect what moved.'
 cardTitle: 'Resolve resource overallocation'
@@ -29,15 +29,15 @@ head:
       content: https://rv-grid.com/blog/javascript-gantt-resource-leveling
 ---
 
-# Resource Leveling in a JavaScript Gantt: Resolve Overallocated Tasks
+# Resolve overallocated tasks with JavaScript Gantt resource leveling
 
-[RevoGrid Gantt](/gantt) can detect resource overallocation and delay eligible tasks until capacity becomes available. Its automatic leveling is deterministic: fixed tasks are considered first, followed by higher-priority tasks. This tutorial builds a small React plan where one engineer is assigned to two tasks at the same time, then shows exactly which dates change.
+Sam is scheduled to commission a machine and write handover notes on the same two days. Both tasks need all of Sam’s time. [RevoGrid Gantt](/gantt) can flag the overload and delay the lower-priority task until Sam is free.
 
-Leveling changes the proposed project schedule. Your application still decides who may accept that proposal and how to save it. The engine does not reserve a person in your company's other projects or coordinate concurrent writes to a database.
+The React example shows the dates in warning and automatic modes. It also shows how protecting the handover task changes which task moves. Your application can review the proposed schedule before saving it.
 
 ## Run the example
 
-The [complete React example](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) pins RevoGrid core and its React wrapper to `4.32.5`, Gantt and Pro trial packages to `4.5.2`, and React to `19.2.7`.
+The [React example](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) uses pinned Gantt and Pro trial packages.
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -50,7 +50,7 @@ Open the address printed by Vite and choose **Resource leveling**. **Verify expe
 
 For a larger editable project, open the [resource planning demo](https://demo.rv-grid.com/gantt-resource-planning/react) and the [resource leveling documentation](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/).
 
-## Start with a conflict you can calculate
+## Set up two tasks that need the same engineer
 
 Sam has `allocationCapacity: 100`. Both assignments request `allocationUnits: 100`. Each task requires 16 hours, or two eight-hour working days, starting Monday, July 13, 2026. There are no dependencies and no holidays in this fixture.
 
@@ -143,7 +143,7 @@ For an approval workflow, keep the original snapshot, calculate the candidate, a
 
 The [React component](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/src/Leveling.tsx) keeps scenario inputs stable between renders and changes them only when the user chooses a policy. It uses ordinary React rendering and the RevoGrid React wrapper.
 
-## Know when delay-based leveling is insufficient
+## Check for overloads that leveling leaves unresolved
 
 The current engine delays tasks; it does not split a task automatically, add people, reduce assignment units, or optimize the whole portfolio for minimum finish date. Automatic shifts apply to forward scheduling from the project start. Project-finish scheduling remains warning-only for resource leveling.
 

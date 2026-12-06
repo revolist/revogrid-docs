@@ -1,5 +1,5 @@
 ---
-title: 'Import Microsoft Project Files into a React Gantt Chart: XML, MPP, and Conversion Limits'
+title: "Import Microsoft Project XML and MPP into React Gantt"
 description: 'Import Microsoft Project XML or MPP14 into RevoGrid Gantt, review conversion warnings, edit tasks, and export XML. Understand the fields that do not round-trip.'
 excerpt: 'Treat a Project import as a conversion to review. Preserve the supported schedule data, expose what is lost, and export the edited schedule as XML.'
 cardTitle: 'Import Microsoft Project into React'
@@ -30,21 +30,21 @@ head:
       content: https://rv-grid.com/blog/react-gantt-microsoft-project-import
 ---
 
-# Import Microsoft Project Files into a React Gantt Chart: XML, MPP, and Conversion Limits
+# Import Microsoft Project XML and MPP into a React Gantt chart
 
-[RevoGrid Gantt](/gantt) has an optional Microsoft Project adapter that imports Project XML and native MPP14 files into an editable JavaScript project model. It exports Microsoft Project XML. **Native MPP export is not supported**, and an import does not preserve every Microsoft Project field or scheduling setting.
+The optional Microsoft Project adapter for [RevoGrid Gantt](/gantt) imports Project XML and native MPP14 files. It exports Project XML. Review the conversion warnings before applying an import, especially if the schedule relies on custom calendars or resource assignments.
 
-This React workflow parses a file into a preview, displays conversion warnings, waits for **Apply**, and then opens the imported tasks in Gantt. After editing, it prepares XML from the current effective schedule and displays export warnings before download. This makes conversion losses visible before the application replaces a project or sends a file to somebody else.
+In the React example, you can preview the sample XML, apply it, edit a task, and export a fresh XML file from the updated schedule. **Native MPP export is unsupported.**
 
-## Try the workflow and inspect the companion
+## Try the sample Microsoft Project import
 
 The [hosted Microsoft Project demo](https://demo.rv-grid.com/gantt-microsoft-project/react) runs conversion locally in the browser. Use its sample XML to inspect an import, edit the schedule, and export XML without setting up a backend.
 
-The [React companion source](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows/microsoft-project) adds an explicit import review and Apply/Cancel step. Its grid dependencies are pinned to RevoGrid `4.32.5`, Gantt/Pro `4.5.2`, and React `19.2.7`. The adapter integration is checked against the `v4.5.2` RevoGrid Pro source.
+The [React example](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows/microsoft-project) includes the import preview and the **Apply** and **Cancel** controls.
 
 The converter is separate from the public Gantt trial package. The companion's [setup instructions](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/microsoft-project/README.md) use the optional adapter built from that release's licensed source; they do not assume a public trial package exists for it. Configure access according to the [Gantt installation guide](https://pro.rv-grid.com/guides/gantt/introduction/installation/).
 
-## Know the format boundary before accepting a file
+## Which Microsoft Project formats can you import and export?
 
 | Input or output       | Current support   | Application response                                |
 | --------------------- | ----------------- | --------------------------------------------------- |
@@ -103,7 +103,7 @@ First preview the sample and cancel: no active project should be replaced. Previ
 
 This fixture demonstrates XML conversion. It is not evidence that every Microsoft Project MPP14 producer, every custom field, or a complex production schedule will round-trip correctly. Use representative customer files before making a migration commitment.
 
-## Understand which fields survive
+## Which fields survive the conversion?
 
 The current adapter has a narrower scope than the complete Microsoft Project model:
 

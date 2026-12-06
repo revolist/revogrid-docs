@@ -1,5 +1,5 @@
 ---
-title: 'Build a React Resource Booking Calendar That Prevents Double Booking'
+title: "React Resource Booking Calendar That Prevents Double Booking"
 description: 'Build a React room and equipment scheduler with overlap blocking, working hours, maintenance windows and a transactional SQLite booking endpoint.'
 excerpt: 'Validate bookings in the timeline and commit them atomically when two users reserve the same resource.'
 cardTitle: 'React resource booking without double booking'
@@ -24,9 +24,6 @@ head:
     - property: og:type
       content: article
   - - meta
-    - property: og:title
-      content: 'Build a React Resource Booking Calendar That Prevents Double Booking'
-  - - meta
     - property: og:description
       content: 'Room and equipment timelines, blocking rules and a transactional booking API with RevoGrid Scheduler.'
   - - meta
@@ -34,15 +31,15 @@ head:
       content: https://rv-grid.com/blog/react-resource-booking-calendar
 ---
 
-# Build a React Resource Booking Calendar That Prevents Double Booking
+# Build a React resource booking calendar that prevents double booking
 
-[RevoGrid Scheduler](/jsscheduler) provides a React resource timeline with event editing, overlap checks and availability rules. To prevent two different users from reserving the same room, connect those client checks to a backend that validates and saves each booking in one transaction.
+Two people can open the same room calendar, see a free slot, and try to book it at the same time. To prevent a double booking, check availability and save the reservation in a single database transaction.
 
-This tutorial includes a complete React application and Node/SQLite endpoint. It models Room A, Room B and a portable projector, opening hours from 08:00 to 18:00, and a maintenance closure. The browser gives immediate feedback; the database decides which reservation is accepted.
+This example combines a [RevoGrid Scheduler](/jsscheduler) timeline with a Node.js and SQLite API. The calendar gives immediate feedback for overlaps, closed hours and maintenance. The API makes the final booking decision.
 
 ## Run the booking example
 
-The [complete example source](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) pins Scheduler and Pro trial **4.5.2**, RevoGrid and its React wrapper **4.32.5**, and React **18.3.1**. Use Node **24.13 or later** for the built-in SQLite module.
+The [example source](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) includes the React app and API. Use Node 24.13 or later for its built-in SQLite module.
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -193,7 +190,7 @@ The runnable app uses `remote.commands`, with an application endpoint returning 
 
 Scheduler owns pending presentation and rejection rollback. The app supplies HTTP calls, revision selection and receipt lookup. A lost response remains unknown until recovery; it is not evidence that the room is available again. See the [API, optimistic updates and recovery tutorial](/blog/javascript-scheduler-api-optimistic-updates) for the complete client flow.
 
-## Verify the race, not just the drag interaction
+## Test two bookings for the same room
 
 Run `pnpm test`. The automated example test submits overlapping bookings concurrently through two HTTP clients and asserts **one accepted receipt, one rejected receipt and one stored reservation**. Other checks cover adjacent bookings, maintenance, closed hours, stale edits, receipt persistence and a response lost after commit.
 

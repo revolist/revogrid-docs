@@ -1,6 +1,6 @@
 ---
-title: "Add an AI Assistant to RevoGrid: Reports and Approved Edits"
-description: "Add natural-language filtering, Pivot report changes and approved grid edits with RevoGrid AI Assistant. Run a pinned starter with a server-owned action policy."
+title: "Add a RevoGrid AI Assistant with Approved Edits"
+description: "Add natural-language filtering, Pivot report changes and approved grid edits with RevoGrid AI Assistant. Try report previews and edit approval in a runnable example."
 excerpt: "Translate a request into a supported operation, preview data and report changes, and let the user Apply or Cancel."
 cardTitle: "AI reports and approved grid edits"
 image: /blog/revogrid-pro-4/ai-assistant-v2.png
@@ -27,11 +27,11 @@ head:
       content: article
 ---
 
-# Add an AI Assistant to RevoGrid: Natural-Language Reports and Approved Edits
+# Add an AI Assistant to RevoGrid with report previews and approved edits
 
-**RevoGrid Pro's AI Assistant connects natural-language requests to filtering, native Pivot report configuration, and approved data edits.** Your interpreter proposes a supported operation; the installed grid or product executes it. Data and report changes open a preview with Apply and Cancel. Your application supplies the interpretation endpoint, chooses the permitted operations, and owns authentication and persistence.
+Use [RevoGrid AI Assistant](https://pro.rv-grid.com/guides/ai-view-assistant/) to show European orders, summarize revenue by region, or change the amount on order 101. The filter runs immediately. The Pivot layout change and order edit open a preview with **Apply** and **Cancel**.
 
-This tutorial builds three workflows: filter orders to Europe, summarize revenue by region, and change one order's amount after approval. The [AI Assistant overview](https://pro.rv-grid.com/guides/ai-view-assistant/) explains the product integration. Here, we connect it to a small runnable service and make the expected results explicit.
+The example uses a small HTTP service to turn each request into a supported grid operation. It starts with scripted responses so you can test the previews without model credentials. Your application decides which operations to expose and handles authentication and persistence.
 
 ![RevoGrid AI Assistant interface alongside a data grid.](/blog/revogrid-pro-4/ai-assistant-v2.png)
 
@@ -46,9 +46,9 @@ npm ci
 npm run dev
 ```
 
-Open `http://127.0.0.1:5178`. Use Node 24.13 or newer. The starter pins Core **4.32.5**, Pro and Pivot trial **4.5.2**, TypeScript **5.9.3**, and Vite **8.3.5**. Its `.npmrc` selects the public trial registry and its lockfile fixes the dependency graph. Use [licensed packages](https://pro.rv-grid.com/guides/installation/) for production; trial obfuscation also makes trial bundles unsuitable as production-size benchmarks.
+Use Node 24.13 or later and open `http://127.0.0.1:5178`. The starter installs pinned packages from the public trial registry. For production, follow the [licensed installation guide](https://pro.rv-grid.com/guides/installation/).
 
-The default **scripted mode recognizes only the displayed suggestions**. It checks the complete HTTP → validation → native UI path without model credentials. It does not interpret arbitrary natural language. The optional live mode is described below.
+In scripted mode, select one of the suggestions shown in the UI. The service returns a preset response so you can see exactly what the grid filters, previews or applies.
 
 | Request | What to do | Expected result |
 | --- | --- | --- |
@@ -218,4 +218,4 @@ Run `npm test` and `npm run build` in the starter. The tests exercise the server
 - Stop a pending interpretation. The browser forwards cancellation through the request.
 - Stop the local server. An HTTP failure must appear as an error, without a completed data change.
 
-For more operations, open the [live AI Assistant demos](https://pro.rv-grid.com/guides/ai-view-assistant/) and [RevoGrid Pro product page](/pro/). The useful integration boundary stays the same: the interpreter proposes, the user approves data changes, and the existing grid or product owner executes the supported operation.
+Try additional operations in the [live AI Assistant demos](https://pro.rv-grid.com/guides/ai-view-assistant/).

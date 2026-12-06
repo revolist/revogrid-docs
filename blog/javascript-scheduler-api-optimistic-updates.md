@@ -1,5 +1,5 @@
 ---
-title: 'Connect a JavaScript Scheduler to Your API: Range Loading, Optimistic Updates, and Rollback'
+title: "JavaScript Scheduler API with Optimistic Updates"
 description: 'Load RevoGrid Scheduler events by visible date range and resource, persist optimistic edits, roll back rejected saves, and recover writes after a lost response.'
 excerpt: 'Build a real range-loading API and distinguish a rejected save from a write whose response never arrived.'
 cardTitle: 'Scheduler APIs, optimistic edits and recovery'
@@ -24,9 +24,6 @@ head:
     - property: og:type
       content: article
   - - meta
-    - property: og:title
-      content: 'Connect a JavaScript Scheduler to Your API'
-  - - meta
     - property: og:description
       content: 'Visible-range loading, optimistic updates, rejection rollback and lost-response recovery with RevoGrid Scheduler.'
   - - meta
@@ -34,15 +31,15 @@ head:
       content: https://rv-grid.com/blog/javascript-scheduler-api-optimistic-updates
 ---
 
-# Connect a JavaScript Scheduler to Your API: Range Loading, Optimistic Updates, and Rollback
+# Connect a JavaScript Scheduler to an API with optimistic updates and rollback
 
-[RevoGrid Scheduler](/jsscheduler) loads events through visible-range callbacks and can coordinate pending edits, canonical server results and rejection rollback. The application supplies the HTTP endpoints, authorization and storage. For a response lost after the server commits, use command receipts so the scheduler can preserve the pending proposal and recover the real outcome.
+You move a workshop to 11:00. The server saves it, but the reply never reaches the browser. The safest next step is to look up that operation’s receipt. A confirmed rejection rolls the edit back. A missing reply leaves it pending until the client can recover the outcome.
 
-This tutorial's working example uses React for the screen, but the Scheduler configuration and HTTP protocol are the same in JavaScript, Vue and Angular. It covers three distinct operations: read the visible schedule, save a proposed edit, and look up a previously submitted write.
+This example connects [RevoGrid Scheduler](/jsscheduler) to a local API that loads the visible date range and saves edits with receipts. The screen uses React. The remote configuration and HTTP protocol also apply to JavaScript, Vue and Angular.
 
 ## Run the API example
 
-The [source and server](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) pin Scheduler/Pro trial **4.5.2**, core/React wrapper **4.32.5** and React **18.3.1**. Node **24.13 or later** is required for SQLite.
+The [example app and API](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) use Node 24.13 or later for SQLite.
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -51,7 +48,7 @@ pnpm install --ignore-scripts
 pnpm dev
 ```
 
-Open `http://127.0.0.1:49313/?example=remote`. The app uses a real local API, not a delayed promise pretending to be a server. Select **Reset demo** before each scenario.
+Open `http://127.0.0.1:49313/?example=remote`. The app sends requests to a local SQLite-backed API. Select **Reset demo** before each scenario.
 
 | Action                                                            | Expected result                                                             |
 | ----------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -102,7 +99,7 @@ Filtering only on `start_ms >= requested_start` loses events that started earlie
 
 The resource list and availability use separate `loadResources` and `loadAvailability` hooks. For larger datasets, implement cursor/resource paging and the other [remote loaders](https://pro.rv-grid.com/guides/event-scheduler/remote-data/) rather than returning every resource. Map filters to an explicit backend schema and enforce authorization before querying.
 
-## Choose one save coordinator
+## Choose how the Scheduler saves edits
 
 Loading and saving are independently configurable. Choose one persistence path for each edit:
 

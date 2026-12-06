@@ -1,5 +1,5 @@
 ---
-title: 'Working Calendars in a JavaScript Gantt: Holidays, Split Shifts, and Exceptions'
+title: "JavaScript Gantt Working Calendars and Holidays"
 description: 'Build a RevoGrid Gantt calendar with inherited working weeks, split shifts, holidays, recurring exceptions, and a calendar editor. Verify changed task dates.'
 excerpt: 'A seven-hour task can cross lunch, a short Monday, and a holiday. Model working time explicitly and verify the resulting finish.'
 cardTitle: 'Schedule around working calendars'
@@ -29,15 +29,15 @@ head:
       content: https://rv-grid.com/blog/javascript-gantt-working-calendars
 ---
 
-# Working Calendars in a JavaScript Gantt: Holidays, Split Shifts, and Exceptions
+# Schedule holidays and split shifts with JavaScript Gantt working calendars
 
-[RevoGrid Gantt](/gantt) schedules tasks against working calendars with inherited weeks, split working hours, holidays, and recurring exceptions. Its calendar editor lets users preview a draft and apply it as one validated calendar change. This tutorial follows a seven-hour task through a short Monday and then closes Tuesday to show the resulting finish date.
+A seven-hour task starts at 10:00 on a short Monday. The team can work five hours before closing, so the task finishes at 11:00 Tuesday. If Tuesday is a holiday, the same work finishes at 11:00 Wednesday.
 
-A calendar is scheduling data. Shading weekends on a timeline alone does not make task durations skip them. Enable working-time scheduling and assign the intended calendar to each task or resource.
+[RevoGrid Gantt](/gantt) calculates those dates from the task’s working calendar. This example sets up a shared workweek, overrides Monday’s hours for one team, and adds a holiday that the team inherits.
 
-## Run a small, reproducible calendar example
+## Run the working calendar example
 
-The [React companion](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) pins Gantt and Pro trial packages to `4.5.2`, RevoGrid core and React wrapper to `4.32.5`, and React to `19.2.7`.
+The [React example](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) uses pinned Gantt and Pro trial packages.
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -67,7 +67,7 @@ The standard week runs Monday–Friday, with two working intervals: 09:00–12:0
 
 The example's `workingDays: []` on the child is intentional: it inherits the base week. It does not describe an independently empty calendar. Removing its base reference without supplying a usable local week would change the meaning and can fail validation.
 
-## Separate duration storage from available hours
+## Schedule a seven-hour task across working intervals
 
 The task has `duration: 7` and `durationUnit: 'hour'`. In a `ProjectSnapshot`, numeric durations are canonical hours. `hoursPerDay: 8` is a conversion setting; it does not force the support team to work eight hours every Monday.
 

@@ -1,5 +1,5 @@
 ---
-title: "Build a Server-Side JavaScript Pivot Table with SQL"
+title: "Server-Side JavaScript Pivot Table with SQL"
 description: "Connect RevoGrid Pivot to a working SQLite endpoint. Generate columns, filter source facts and page aggregate groups while preserving full-report totals."
 excerpt: "Let SQL aggregate the report and send only its requested analytical window to the browser."
 cardTitle: "A server-side Pivot backed by SQL"
@@ -22,11 +22,11 @@ head:
       href: https://rv-grid.com/blog/server-side-javascript-pivot-sql
 ---
 
-# Build a Server-Side JavaScript Pivot Table with SQL, Filtering, and Pagination
+# Build a server-side JavaScript Pivot table with SQL
 
-**RevoGrid Pivot can display a database-backed analytical report without downloading every source record.** Configure its server engine, implement the application's `/api/pivot/load` endpoint, and return aggregated cells with row and column metadata. SQL calculates the report; Pivot turns the response into the interactive grid.
+A sales Pivot table shows 600 for North on page one. The grand total should still be 1,400, even when only one region is visible. To keep it correct, calculate totals from the entire filtered dataset in SQL, then fetch the requested page of aggregate rows.
 
-This tutorial builds a small, runnable sales report using Node.js and SQLite. It demonstrates generated quarter columns, a sales-channel filter, one region per page, and a grand total that stays correct when the user changes pages. The example deliberately supports one report shape so its SQL and failure behavior are easy to inspect.
+This Node.js and SQLite example connects RevoGrid Pivot to `/api/pivot/load`. SQLite groups sales by region and quarter, applies the sales-channel filter, and sends the cells and axis metadata that Pivot uses to build the grid.
 
 [JavaScript Pivot product](/pivot/javascript-pivot-table) · [Server-side feature guide](https://pro.rv-grid.com/guides/pivot/server-side/server-side/) · [Live pagination demo](https://pro.rv-grid.com/guides/pivot/server-side/pagination/#live-row-paging) · [Complete example source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
 
@@ -42,7 +42,7 @@ npm run dev
 
 Open `http://127.0.0.1:49315`. The example starts its HTTP endpoint and Vite frontend together. It creates an in-memory database containing synthetic data, so restarting restores the fixture. The documentation website links the source; it does not host this SQL service.
 
-The lockfile pins the official Pivot and Pro trial packages to **4.5.2**, Core to **4.32.5**, and Vite to **8.3.5**. The executable checks use **Node 24.22.3**; the package requires Node 24.13 or later for its runtime. Its `.npmrc` points the RevoGrid scope at the public trial registry. No token is required. Licensed applications replace the trial aliases with their licensed packages following the [installation guide](https://pro.rv-grid.com/guides/installation/). Trial restrictions remain active.
+Use Node 24.13 or later. The example installs pinned packages from the public trial registry without an npm token. To use the example in a licensed application, replace the trial dependencies as shown in the [installation guide](https://pro.rv-grid.com/guides/installation/).
 
 ## What should the report show?
 
@@ -59,7 +59,7 @@ With a page size of one, the first page contains North and the second contains S
 
 Choose **Online** in the sales-channel selector. North becomes 500, South 400 and West 50. The whole-report totals become **250 for Q1, 700 for Q2, and 950 overall**. Filtering changes the underlying facts; pagination only changes which region is returned.
 
-## Divide responsibilities at the analytical boundary
+## What Pivot and the SQL endpoint each handle
 
 | Responsibility | Owner |
 | --- | --- |
@@ -217,9 +217,9 @@ Pivot sends the selection as a source predicate, and the backend applies it befo
 
 For a broader implementation, start with the [SQL backend guidance](https://pro.rv-grid.com/guides/pivot/server-side/connect-olap-backend/) and [backend acceptance guidance](https://pro.rv-grid.com/guides/pivot/server-side/backend-validation/). Define whether global totals include groups hidden by an aggregate filter, and test that rule separately from ordinary source filters.
 
-## What this example establishes—and its limits
+## Test the report and plan for larger datasets
 
-The executable checks verify the full-scope totals across pages, the Online filter, an independently paged total column, tenant isolation, and rejection of unsupported inputs. A Chromium 158 browser check also clicked the native Next page button, selected Online, and verified the grid rows and pinned totals after each action. No browser page errors occurred in that check.
+Run `npm run verify:sql` to check the totals across pages, channel filtering, tenant isolation and rejected requests. In the browser, click **Next** and check that the pinned total stays at 1,400. Then select **Online** and check that it drops to 950.
 
 This is a bounded integration example, not a warehouse implementation. It supports at most 1,000 row members and 20 quarter members and uses small aggregate queries per requested coordinate. For a large database, replace that strategy with set-based aggregation and database-side member pagination while preserving the same response contract. Benchmark your actual indexes, fact distribution and query plan.
 

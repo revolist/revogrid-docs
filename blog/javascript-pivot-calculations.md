@@ -1,5 +1,5 @@
 ---
-title: "JavaScript Pivot Calculations with Correct Grand Totals"
+title: "JavaScript Pivot Calculations and Weighted Averages"
 description: "Calculate weighted averages, percentage shares, period changes and running totals with RevoGrid Pivot. Verify every result against a small sales fixture."
 excerpt: "A weighted grand total must come from the original numerator and denominator, not an average of visible averages."
 cardTitle: "Weighted averages and running totals"
@@ -21,11 +21,11 @@ head:
       href: https://rv-grid.com/blog/javascript-pivot-calculations
 ---
 
-# JavaScript Pivot Calculations: Weighted Averages, Percentages, and Running Totals
+# Calculate weighted averages, percentages and running totals in JavaScript Pivot
 
-**RevoGrid Pivot supports formula measures, percentage calculations and ordered running totals.** The difficult part is choosing the correct inputs and denominator at every analytical level. A grand-total price should describe all units sold, even when regions contain different numbers of orders.
+The four orders in this example bring in 250 across 12 units. The average selling price per unit is about 20.83. To get that number at every level of a Pivot table, divide total revenue by total quantity after grouping the rows.
 
-This tutorial executes a four-order sales report through the real Pivot controller and checks the numerical results. The example prepares two weighted-average input columns in application code, then lets Pivot aggregate them and divide the results at each coordinate. It also demonstrates revenue shares, quarter-over-quarter percentage change and cumulative revenue.
+In RevoGrid Pivot, a formula measure divides two aggregate sums. The same report also shows each region’s share of revenue. A second view orders the quarters so you can calculate running revenue and compare each quarter with the previous one.
 
 [Pivot product](/pivot/javascript-pivot-table) · [Calculated values and live example](https://pro.rv-grid.com/guides/pivot/concepts/calculations/) · [Percentage examples](https://pro.rv-grid.com/guides/pivot/concepts/percentages/) · [Runnable source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
 
@@ -38,9 +38,9 @@ npm ci
 npm run calculations
 ```
 
-The package pins the official Pivot trial to **4.5.2** and Core to **4.32.5**. The assertions were executed with **Node 24.22.3**. The program imports `@revolist/pivot/headless`, so it needs no browser or database. It prints results and throws if an expected value changes. The same calculation concepts apply when Pivot renders a grid.
+Use Node 24.13 or later. The script runs the report with `@revolist/pivot/headless` and prints the results. It stops with an error if a calculation differs from the expected value.
 
-The runnable report uses **portable report version 1** with validated physical inputs. That is a report schema version, not the npm package version. It keeps application preparation separate from Pivot's built-in aggregate and calculation stages.
+The example uses a V1 report. The app prepares two numeric fields, and Pivot uses them to calculate the weighted price.
 
 ## Start with a fixture small enough to calculate by hand
 
@@ -188,13 +188,12 @@ Sequence calculations require an intentional analytical order. The fixture suppl
 
 The [aggregation documentation](https://pro.rv-grid.com/guides/pivot/concepts/aggregations/) also exposes `createPivotWeightedAverage({ id, valueFieldId, weightFieldId })`. It constructs paired derived fields and formula dependencies for a **V2 local report**. It is not a SQL expression generator, and a server adapter must implement its own equivalent calculation contract.
 
-The runnable recipe here intentionally uses application-prepared physical columns and V1 formulas. During verification, the public trial packages 4.5.1 and 4.5.2 failed the minimal V2 controller execution with `Cannot read properties of undefined (reading '2')`. The V1 calculation and export workflows passed. Therefore this tutorial does not label the V2 helper path as tested on those trial releases or assume a licensed build behaves identically.
+Use the V1 formula above if you are following this example with the public trial. The V2 helper failed in trial versions 4.5.1 and 4.5.2 with `Cannot read properties of undefined (reading '2')`. Test the V2 helper with the package you plan to deploy before choosing it.
 
-Other boundaries also matter:
+Three checks to make when you adapt the report:
 
-- JavaScript floating-point output is approximate. Formatting to two decimals does not make the arithmetic decimal-exact. The checks use a tolerance for ratios.
-- The example validates its input numbers before Pivot sees them. It does not establish a general policy for coercing arbitrary text, missing fields or mixed currencies.
-- A formula over aggregate sums and a derived expression evaluated for each source record solve different problems. Decide which stage owns each calculation.
-- A remote engine needs explicit calculation support. Moving this report to a server is not accomplished by changing a mode flag alone.
+- Use a tolerance when comparing JavaScript floating-point ratios in tests. Choose a decimal arithmetic policy if the report needs exact currency calculations.
+- Validate missing values, numeric text, and currencies before preparing the inputs.
+- For a server-backed report, implement the equivalent calculations on the backend, including the grand total.
 
 Use [the SQL Pivot tutorial](/blog/server-side-javascript-pivot-sql) when the database should own aggregation. Use [headless Pivot in Node.js](/blog/headless-pivot-nodejs) when the application needs report files or a custom interface without a grid element.

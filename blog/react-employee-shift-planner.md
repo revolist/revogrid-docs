@@ -1,5 +1,5 @@
 ---
-title: 'Build an Employee Shift Planner in React with Availability and Coverage Gaps'
+title: "React Employee Shift Planner with Availability and Coverage"
 description: 'Build a React employee scheduler with recurring shift templates, time off and required-versus-assigned staffing. Calculate coverage over precise time intervals.'
 excerpt: 'Plan weekly shifts, reject work during time off, and expose an afternoon staffing gap that a whole-day count would miss.'
 cardTitle: 'React employee shifts and coverage gaps'
@@ -24,9 +24,6 @@ head:
     - property: og:type
       content: article
   - - meta
-    - property: og:title
-      content: 'Build an Employee Shift Planner in React with Availability and Coverage Gaps'
-  - - meta
     - property: og:description
       content: 'Weekly shifts, reusable templates, time off and interval-based staffing coverage with RevoGrid Scheduler.'
   - - meta
@@ -34,15 +31,15 @@ head:
       content: https://rv-grid.com/blog/react-employee-shift-planner
 ---
 
-# Build an Employee Shift Planner in React with Availability and Coverage Gaps
+# Build a React employee shift planner that finds coverage gaps
 
-[RevoGrid Scheduler](/jsscheduler) can show employees on resource rows, create shifts from templates, prevent assignments during time off, and compare assigned resource capacity with staffing requirements. Your application defines which employees qualify and how demand should be divided into time intervals.
+Tuesday needs two people on support from 09:00 to 17:00. Bruno works the full shift, Clara leaves at 13:00, and Ana is on leave. The team is one person short for the last four hours.
 
-This React example answers a specific operational question: **do we have two support people available throughout Tuesday?** Bruno works 09:00–17:00, Clara works 09:00–13:00, and Ana is on leave. Counting two employees somewhere in the day would hide the afternoon gap.
+This React example uses [RevoGrid Scheduler](/jsscheduler) to show each employee’s shifts, block assignments during time off, and create shifts from templates. To show the afternoon shortage, split the staffing requirement at 13:00 and check coverage in each interval.
 
 ## Run and inspect the staffing example
 
-The [complete React example](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) pins Scheduler and Pro trial **4.5.2**, RevoGrid and its React wrapper **4.32.5**, and React **18.3.1**. With Node **24.13 or later**:
+Clone the [React example](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) and run it with Node 24.13 or later.
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -194,12 +191,12 @@ scheduler.createRecurringEvents({
 
 The result is three 09:00–13:00 shifts on Monday, Wednesday and Friday. Tuesday is deliberately excluded. The [template and recurrence helpers](https://pro.rv-grid.com/guides/event-scheduler/templates-recurrence/) use the same permission and validation flow as interactive editing. They create events with recurrence metadata; the application still decides how to present series edits, exceptions and durable storage. The documented recurrence rule supports daily and weekly patterns, not an unrestricted calendar recurrence language.
 
-## Keep the planner's limits explicit
+## Check who counts toward coverage
 
 This example stores shift edits in React memory. Reopening the page restores the fixture. Add the [remote persistence workflow](/blog/javascript-scheduler-api-optimistic-updates) when managers need shared, durable schedules, and repeat leave, qualification and overlap checks in the backend.
 
 Coverage describes the schedule supplied to the component. It does not automatically optimize a roster, enforce labor rules, validate every professional qualification or turn a missing-capacity result into an assigned shift. Those policies belong in your application or scheduling service.
 
-For a concrete next step, change Clara's shift to end at 12:30 and verify that the split requirements expose the gap from 12:30. Add a cancelled shift and verify it contributes nothing. These checks are more useful than counting the total number of colored bars in a week.
+End Clara’s shift at 12:30 and check that the shortage starts at 12:30. Add a cancelled shift over the gap and check that the shortage stays at one person.
 
 Explore [RevoGrid Scheduler](/jsscheduler), the [live Scheduler examples](/demo/event-scheduler), and [resource booking](/blog/react-resource-booking-calendar) for the separate problem of reserving a room or piece of equipment without collisions.
