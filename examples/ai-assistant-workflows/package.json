@@ -1,0 +1,26 @@
+{
+  "name": "revogrid-ai-assistant-workflows",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "build": "tsc --noEmit && vite build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@revolist/revogrid": "4.32.5",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.5.2",
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.5.2",
+    "@revolist/ui": "4.5.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.1",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "sass": "1.99.0"
+  }
+}

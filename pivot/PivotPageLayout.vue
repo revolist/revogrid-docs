@@ -14,6 +14,34 @@
 
     <PivotUseCases v-if="page.useCases.enabled" />
 
+    <section
+      class="container pivot-tutorials"
+      aria-labelledby="pivot-tutorials-title"
+    >
+      <h2 id="pivot-tutorials-title">Build a reporting workflow</h2>
+      <p>
+        Run complete examples with SQL, verified calculations, and headless
+        exports.
+      </p>
+      <ul>
+        <li>
+          <a :href="resolvePivotLink('/blog/server-side-javascript-pivot-sql')"
+            >Server-side Pivot with SQL, filters and pagination</a
+          >
+        </li>
+        <li>
+          <a :href="resolvePivotLink('/blog/javascript-pivot-calculations')"
+            >Weighted averages, percentages and running totals</a
+          >
+        </li>
+        <li>
+          <a :href="resolvePivotLink('/blog/headless-pivot-nodejs')"
+            >Aggregate and export a Pivot report in Node.js</a
+          >
+        </li>
+      </ul>
+    </section>
+
     <ProAdvancedCallout
       v-if="page.advancedCallout"
       :title="page.advancedCallout.title"
@@ -58,3 +86,24 @@ const { page, pageStyle, resolvePivotLink } = usePivotPage();
 </script>
 
 <style lang="scss" src="./page-layout/pivot-page-layout.scss"></style>
+
+<style scoped>
+.pivot-tutorials {
+  padding-top: 48px;
+  padding-bottom: 48px;
+}
+.pivot-tutorials p {
+  margin-top: 16px;
+}
+.pivot-tutorials ul {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+  padding-left: 20px;
+}
+.pivot-tutorials a {
+  color: var(--pivot-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+</style>

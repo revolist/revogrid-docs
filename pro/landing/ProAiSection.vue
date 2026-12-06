@@ -35,6 +35,11 @@
           {{ page.ai.title.suffix }} <em>{{ page.ai.title.highlight }}</em>
         </h2>
         <p>{{ page.ai.description }}</p>
+        <p>
+          <a href="/blog/revogrid-ai-assistant-approved-edits">
+            Build an in-app AI Assistant with report previews and approved edits
+          </a>
+        </p>
         <div class="ai-facts">
           <div v-for="fact in page.ai.facts" :key="fact.text" class="ai-fact">
             <span class="icon" v-html="AI_ICONS[fact.icon] ?? fact.icon"></span>

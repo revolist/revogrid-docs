@@ -251,6 +251,14 @@ ganttLanding:
     title: From the live demo to your application.
     description: Explore the examples, then use the guides to configure views, editing, scheduling rules, and data loading.
     sections:
+      - title: Build a complete workflow
+        items:
+          - label: React resource booking without double booking
+            href: /blog/react-resource-booking-calendar
+          - label: Employee shifts and coverage gaps
+            href: /blog/react-employee-shift-planner
+          - label: Range loading, optimistic saves and recovery
+            href: /blog/javascript-scheduler-api-optimistic-updates
       - title: Explore the examples
         items:
           - label: Staff shift scheduling demo

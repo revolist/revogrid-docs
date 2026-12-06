@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RevoGrid AI Assistant: reports and approved edits</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">RevoGrid / AI Assistant</p>
+        <h1>Review a proposal before changing data</h1>
+        <p id="mode" role="status">Connecting to the interpretation service…</p>
+        <p>
+          These are two independent local examples. Reload to restore their
+          fixtures.
+        </p>
+      </header>
+      <section aria-labelledby="orders-title">
+        <h2 id="orders-title">Orders: filter, preview, approve</h2>
+        <p>
+          “Only Europe” shows orders 101 and 103. “Set order 101 amount to 1500”
+          waits for approval.
+        </p>
+        <div id="orders-assistant" class="assistant"></div>
+        <div id="orders-grid"></div>
+      </section>
+      <section aria-labelledby="pivot-title">
+        <h2 id="pivot-title">Report: total amount by region</h2>
+        <p>
+          Remove the Year axis through the assistant. Europe totals 300; Asia
+          totals 700.
+        </p>
+        <div id="pivot-assistant" class="assistant"></div>
+        <div id="pivot-grid"></div>
+      </section>
+      <p id="error" role="alert"></p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

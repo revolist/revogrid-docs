@@ -27,6 +27,41 @@ const curatedPages = [
   { text: 'RevoGrid Scheduler', link: '/jsscheduler' },
 ];
 
+// Practical tutorials stay separate from the normalized API documentation export.
+const tutorialPages = [
+  [
+    'Server-side JavaScript Pivot with SQL, filtering and pagination',
+    'server-side-javascript-pivot-sql',
+  ],
+  [
+    'React resource booking and simultaneous booking validation',
+    'react-resource-booking-calendar',
+  ],
+  [
+    'AI Assistant reports and approved edits',
+    'revogrid-ai-assistant-approved-edits',
+  ],
+  [
+    'Microsoft Project XML and MPP import into React Gantt',
+    'react-gantt-microsoft-project-import',
+  ],
+  ['JavaScript Gantt resource leveling', 'javascript-gantt-resource-leveling'],
+  [
+    'Pivot weighted averages, percentages and running totals',
+    'javascript-pivot-calculations',
+  ],
+  ['React employee shifts and coverage gaps', 'react-employee-shift-planner'],
+  [
+    'Scheduler range loading, optimistic updates and recovery',
+    'javascript-scheduler-api-optimistic-updates',
+  ],
+  [
+    'Gantt working calendars, holidays and split shifts',
+    'javascript-gantt-working-calendars',
+  ],
+  ['Headless Pivot aggregation and export in Node.js', 'headless-pivot-nodejs'],
+];
+
 const excludedSourcePatterns = [
   /^blog\//,
   /^compare\//,
@@ -499,6 +534,15 @@ function buildLlmsIndex(pages) {
 
     lines.push('');
   }
+
+  lines.push('## Practical Product Tutorials', '');
+  for (const [title, slug] of tutorialPages) {
+    if (!existsSync(path.join(rootDir, 'blog', `${slug}.md`))) {
+      throw new Error(`Missing tutorial source: ${slug}`);
+    }
+    lines.push(`- [${title}](${siteUrl}/blog/${slug})`);
+  }
+  lines.push('');
 
   return `${lines
     .join('\n')

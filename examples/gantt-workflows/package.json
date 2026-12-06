@@ -1,0 +1,30 @@
+{
+  "name": "revogrid-gantt-workflows",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.3"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 49308",
+    "typecheck": "tsc --noEmit",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@revolist/gantt": "npm:@revolist/gantt-trial@4.5.2",
+    "@revolist/react-datagrid": "4.32.5",
+    "@revolist/revogrid": "4.32.5",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.5.2",
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "happy-dom": "21.0.4",
+    "typescript": "5.9.3",
+    "vite": "8.3.5",
+    "vitest": "5.0.4"
+  }
+}
