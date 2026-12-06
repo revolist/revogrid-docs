@@ -469,15 +469,17 @@
     font-size: 12px;
   }
 }
-@container hero-preview (max-width: 540px) {
-  .showcase-stage {
-    height: clamp(360px, 48svh, 440px);
-  }
+@media (max-width: 640px) {
   .showcase-scene {
     overflow: auto;
   }
   .showcase-scene > .showcase-panel {
     height: var(--stage-height);
+  }
+}
+@container hero-preview (max-width: 540px) {
+  .showcase-stage {
+    height: clamp(360px, 48svh, 440px);
   }
   .showcase-view-rail {
     padding: 7px 8px;

@@ -623,7 +623,7 @@
     font-size: 0;
   }
 }
-@container hero-content (max-width: 540px) {
+@media (max-width: 640px) {
   .showcase-scene > .board {
     height: 100%;
   }
@@ -633,6 +633,24 @@
     grid-auto-columns: minmax(140px, 44%);
     grid-auto-flow: column;
     overflow-x: auto;
+  }
+  .board-lane {
+    --card-height: 82px;
+    --card-gap: 7px;
+  }
+  .board-card {
+    align-content: center;
+    row-gap: 4px;
+    padding: 9px 10px;
+  }
+  .board-meta {
+    gap: 3px;
+  }
+  .board-due {
+    gap: 4px;
+  }
+  .board-budget {
+    padding-inline-start: 3px;
   }
 }
 @container hero-content (max-width: 360px) {

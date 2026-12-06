@@ -366,6 +366,10 @@ async function copyInstallCommand() {
     padding-top: 56px;
   }
 
+  .rg-hero:has(.rg-hero-showcase) {
+    padding-bottom: 0;
+  }
+
   .rg-hero-sub {
     font-size: 16px;
   }

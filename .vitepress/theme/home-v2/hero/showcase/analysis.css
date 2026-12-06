@@ -345,6 +345,16 @@ tr:last-child .budget-cell::before {
   background: var(--hero-selection-fill);
   box-shadow: inset 0 0 0 1px var(--hero-selection-ink);
 }
+@media (max-width: 640px) {
+  .showcase-panel:is(.grid-sheet, .pivot-sheet) {
+    --grid-row-height: 44px;
+    height: max-content;
+    min-height: 100%;
+  }
+  :is(.grid-sheet, .pivot-sheet) .showcase-table {
+    height: auto;
+  }
+}
 @container hero-content (max-width: 480px) {
   .grid-project-name {
     gap: 6px;
