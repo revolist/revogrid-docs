@@ -2,6 +2,7 @@
 title: What Is a Pivot Table?
 description: Learn what pivot tables are, how rows, columns, values, filters, and aggregations work, and how RevoGrid Pivot supports embedded analytics in web apps.
 date: 2026-05-25
+dateModified: 2026-12-06
 author: RevoGrid Team
 category: Pivot
 tags:
@@ -47,6 +48,8 @@ A pivot table lets you reshape the same data into a summary:
 | Americas | 1550 | 0 | 1550 |
 | EMEA | 0 | 700 | 700 |
 | APAC | 0 | 980 | 980 |
+
+**Try this example.** [Download the four sales rows (CSV)](/blog/pivot-table-example.csv) and open them in the [Pivot import demo](/demo/pivot-import). Choose **Create pivot** to start with a sum of revenue by region. Open **Fields** and add **Product** to **Columns** to split each region’s total by product. The Americas total is **1,550**.
 
 Nothing about the source data changed. The pivot changed the view.
 
