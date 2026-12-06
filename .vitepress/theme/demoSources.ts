@@ -2156,9 +2156,13 @@ const constructionSourceEntry = (
   label,
   command: `pnpm --dir revogrid-demos/pro-construction-operations dev:${framework}`,
   documentationUrl: '/gantt/',
-  files: [...files, 'shared/grid.ts', 'assets/styles.scss'].map((file) =>
-    demoSourceFile(`pro-construction-operations/src/${file}`),
-  ),
+  files: [
+    ...files,
+    'shared/grid.ts',
+    'shared/columns.ts',
+    'shared/data/duration.ts',
+    'assets/styles.scss',
+  ].map((file) => demoSourceFile(`pro-construction-operations/src/${file}`)),
 });
 
 const productExampleSources = (
@@ -2258,6 +2262,7 @@ export const DEMO_SOURCE_REGISTRY: Record<
       'JavaScript',
       'vanilla.ts',
       'workspace.ts',
+      'shared/filters.ts',
     ),
     react: constructionSourceEntry('react', 'React', 'react.tsx'),
     angular: constructionSourceEntry('angular', 'Angular', 'angular.ts'),

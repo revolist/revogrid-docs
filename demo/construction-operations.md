@@ -12,6 +12,7 @@ editLink: false
 
 <script setup lang="ts">
 import { ref, watch } from 'vue';
+import EmbeddedShowcaseShell from '../.vitepress/theme/EmbeddedShowcaseShell.vue';
 import '@revolist/gantt/styles.css';
 import '@revolist/scheduler/styles.css';
 import { mountConstructionFabricationWorkspace } from '@revogrid-demos/pro-construction-operations/src/workspace';
@@ -27,13 +28,20 @@ watch(
 );
 </script>
 
-<DemoPageLayout demo-id="construction-operations">
-  <div ref="workspace" class="construction-showcase"></div>
+<DemoPageLayout demo-id="construction-operations" embedded-header v-slot="{ setHeaderSlots, title, description }">
+  <EmbeddedShowcaseShell class="embedded-showcase" :title="title" :description="description" @header-slots-ready="setHeaderSlots">
+    <div ref="workspace" class="construction-showcase"></div>
+  </EmbeddedShowcaseShell>
 </DemoPageLayout>
 
 <style scoped>
-.construction-showcase,
+.construction-showcase {
+  height: 100%;
+}
 .construction-showcase :deep(.construction-fabrication) {
   height: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 </style>
