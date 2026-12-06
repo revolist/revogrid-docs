@@ -152,7 +152,7 @@ test('keeps JavaScript Scheduler products on the canonical landing experience', 
   assert.equal(scheduler.demoUrl, '/demo/event-scheduler');
   assert.match(
     schedulerLanding,
-    /^title: "JavaScript Scheduler & Event Calendar \| RevoGrid Scheduler"$/m,
+    /^title: ['\x22]JavaScript Scheduler & Resource Calendar \| RevoGrid['\x22]$/m,
   );
   assert.match(schedulerLanding, /^titleTemplate: false$/m);
   assert.match(schedulerLanding, /^\s+catalogProductId: event-scheduler$/m);
@@ -160,7 +160,7 @@ test('keeps JavaScript Scheduler products on the canonical landing experience', 
   assert.match(schedulerLanding, /^\s+eyebrow: RevoGrid Scheduler$/m);
   assert.match(
     schedulerLanding,
-    /^\s+title: 'RevoGrid Scheduler: JavaScript Scheduler for your product\.'$/m,
+    /^\s+title: JavaScript Scheduler for people, resources, and bookings\.$/m,
   );
   assert.match(schedulerLanding, /^\s+href: \/demo\/event-scheduler$/m);
   assert.match(
@@ -223,7 +223,7 @@ test('generates commercial FAQs, demo badges, and pricing view facts', () => {
   assert.doesNotMatch(trialFaq.a, /approved private npm|request.*access/i);
   assert.match(
     planDifferenceFaq.a,
-    /Pro Advanced adds priority support, unlimited product usage/,
+    /Pro Advanced adds priority support, original private source repository access/,
   );
   assert.deepEqual(pivotBadge, {
     label: 'Pivot Table Demo',
@@ -254,7 +254,11 @@ test('generates commercial FAQs, demo badges, and pricing view facts', () => {
   assert.equal(differences.at(-1)?.enterprise.kind, 'included');
 });
 
-test('generates route-aware structured-data offers', () => {
+test('generates route-aware structured-data offers', ({ mock }) => {
+  mock.timers.enable({
+    apis: ['Date'],
+    now: new Date('2026-08-31T23:59:59.999Z'),
+  });
   const head = createStructuredDataHead({
     siteUrl: 'https://rv-grid.com',
     relativePath: 'pivot/index.md',
@@ -321,6 +325,19 @@ test('generates route-aware structured-data offers', () => {
     ),
     [{ price: 375, currency: 'USD' }],
   );
+
+  mock.timers.setTime(Date.parse(SUMMER_SALE_CUTOFF));
+  const regularPriceEntry = createStructuredDataHead({
+    siteUrl: 'https://rv-grid.com',
+    relativePath: 'pivot/index.md',
+    title: 'RevoGrid Pivot',
+  }).find(([, attrs]) => attrs?.id === 'software-application-json-ld');
+
+  assert.ok(regularPriceEntry);
+  const regularOffer = JSON.parse(String(regularPriceEntry[2])).offers[0];
+  assert.equal(regularOffer.price, 499);
+  assert.equal(regularOffer.priceCurrency, 'USD');
+  assert.equal(regularOffer.priceValidUntil, undefined);
 });
 
 test('classifies RevoGrid Scheduler as a JavaScript Scheduler in structured data', () => {

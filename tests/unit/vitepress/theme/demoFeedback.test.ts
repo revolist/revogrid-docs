@@ -594,18 +594,25 @@ test('keeps typed verification choices centralized for all catalog demos', () =>
   for (const [demoId, config] of Object.entries(DEMO_FEEDBACK_DEMO_CONFIG)) {
     assert.equal(
       config.verificationOptions.length,
-      5,
+      demoId === 'property-booking' ? 3 : 5,
       `${demoId} must stay short`,
     );
     assert.equal(
       new Set(config.verificationOptions.map(({ code }) => code)).size,
       config.verificationOptions.length,
     );
-    assert.ok(
-      config.verificationOptions.some(
-        ({ code }) => code === 'core_pro_differences',
-      ),
-    );
+    if (demoId === 'property-booking') {
+      assert.deepEqual(
+        config.verificationOptions.map(({ code }) => code),
+        ['own_event_data', 'app_integration', 'pricing_licensing'],
+      );
+    } else {
+      assert.ok(
+        config.verificationOptions.some(
+          ({ code }) => code === 'core_pro_differences',
+        ),
+      );
+    }
     assert.ok(
       config.verificationOptions.some(
         ({ code }) => code === 'pricing_licensing',

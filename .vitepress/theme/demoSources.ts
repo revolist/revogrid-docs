@@ -89,6 +89,21 @@ const planningDataFiles = [
       (module) => module.default,
     ),
   ),
+  planningDataFile('fields.ts', () =>
+    import('../../revogrid-demos/pro-advanced-planning/src/data/fields.ts?raw').then(
+      (module) => module.default,
+    ),
+  ),
+  planningDataFile('filter-state.ts', () =>
+    import('../../revogrid-demos/pro-advanced-planning/src/data/filter-state.ts?raw').then(
+      (module) => module.default,
+    ),
+  ),
+  planningDataFile('gantt-source.ts', () =>
+    import('../../revogrid-demos/pro-advanced-planning/src/data/gantt-source.ts?raw').then(
+      (module) => module.default,
+    ),
+  ),
   planningDataFile('workspace.plugin.ts', () =>
     import('../../revogrid-demos/pro-advanced-planning/src/data/workspace.plugin.ts?raw').then(
       (module) => module.default,

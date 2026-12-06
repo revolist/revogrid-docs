@@ -399,7 +399,7 @@ test('describes the requested Scheduler capabilities without filter or history b
 test('keeps Code for source inspection and routes GitHub to the planning README', () => {
   assert.match(
     demoPageLayoutSource,
-    /<FontAwesomeSvgIcon name="github" \/><span v-if="!embeddedHeader">GitHub<\/span>/,
+    /<FontAwesomeSvgIcon name="github"\s*\/>\s*<span v-if="!embeddedHeader"\s*>\s*GitHub\s*<\/span\s*>/,
   );
   assert.match(
     demoPageLayoutSource,

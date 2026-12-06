@@ -1,4 +1,8 @@
 import {
+  ADVANCED_GRID_SHOWCASES,
+  type AdvancedGridShowcaseId,
+} from '../../commercial/advancedGridShowcases';
+import {
   PRODUCT_CATALOG,
   getPlan,
   type CatalogDemo,
@@ -76,23 +80,43 @@ export const DEMO_FEEDBACK_ROW_VOLUME_OPTIONS = [
   { code: 'not_sure', label: 'Not sure yet' },
 ] as const;
 
+const gridVerification = {
+  docsUrl: '/guide/',
+  verificationOptions: [
+    {
+      code: 'performance_data_volume',
+      label: 'Try it with my own data volume',
+    },
+    {
+      code: 'operations_under_load',
+      label: 'Check editing, filtering and grouping',
+    },
+    { code: 'framework_integration', label: 'See an integration example' },
+    { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+    { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+  ],
+} as const;
+const pivotVerification = {
+  docsUrl: '/pivot/',
+  verificationOptions: [
+    { code: 'own_data', label: 'Try Pivot with my own data' },
+    {
+      code: 'custom_aggregations_totals',
+      label: 'Check custom aggregations and totals',
+    },
+    { code: 'app_integration', label: 'See an integration example' },
+    { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+    { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+  ],
+} as const;
+
+const showcaseVerification = Object.fromEntries(
+  ADVANCED_GRID_SHOWCASES.map(({ id }) => [id, gridVerification]),
+) as Record<AdvancedGridShowcaseId, typeof gridVerification>;
+
 export const DEMO_FEEDBACK_DEMO_CONFIG = {
-  'grid-at-scale': {
-    docsUrl: '/guide/',
-    verificationOptions: [
-      {
-        code: 'performance_data_volume',
-        label: 'Try it with my own data volume',
-      },
-      {
-        code: 'operations_under_load',
-        label: 'Check editing, filtering and grouping',
-      },
-      { code: 'framework_integration', label: 'See an integration example' },
-      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
-      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
-    ],
-  },
+  ...showcaseVerification,
+  'grid-at-scale': gridVerification,
   'ai-agent': {
     docsUrl: '/guide/',
     verificationOptions: [
@@ -239,19 +263,12 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },
-  pivot: {
-    docsUrl: '/pivot/',
-    verificationOptions: [
-      { code: 'own_data', label: 'Try Pivot with my own data' },
-      {
-        code: 'custom_aggregations_totals',
-        label: 'Check custom aggregations and totals',
-      },
-      { code: 'app_integration', label: 'See an integration example' },
-      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
-      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
-    ],
-  },
+  pivot: pivotVerification,
+  'pivot-charts': pivotVerification,
+  'pivot-financial': pivotVerification,
+  'pivot-import': pivotVerification,
+  'pivot-operations': pivotVerification,
+  'pivot-scale': pivotVerification,
   gantt: {
     docsUrl: '/gantt',
     verificationOptions: [
@@ -448,25 +465,18 @@ export type DemoFeedbackNotFitReason =
 export type DemoFeedbackRowVolume =
   (typeof DEMO_FEEDBACK_ROW_VOLUME_OPTIONS)[number]['code'];
 export type DemoFeedbackVerificationCode = {
-  [K in DemoId]: (typeof DEMO_FEEDBACK_DEMO_CONFIG)[K]['verificationOptions'][number]['code'];
+  [
+    K in DemoId
+  ]: (typeof DEMO_FEEDBACK_DEMO_CONFIG)[K]['verificationOptions'][number]['code'];
 }[DemoId];
 export type DemoFeedbackOptionQuestionId =
-  | 'verification'
-  | 'row_volume'
-  | 'not_fit';
+  'verification' | 'row_volume' | 'not_fit';
 export type DemoFeedbackTextQuestionId = 'not_fit_follow_up';
 export type DemoFeedbackTextLengthBucket = '1_50' | '51_100' | '101_200';
 export type DemoFeedbackBranch =
-  | 'ready'
-  | 'needs_information'
-  | 'comparing'
-  | 'not_fit'
-  | 'complete';
+  'ready' | 'needs_information' | 'comparing' | 'not_fit' | 'complete';
 export type DemoFeedbackFlowStep =
-  | 'ready'
-  | 'needs_information'
-  | 'not_fit'
-  | 'confirmation';
+  'ready' | 'needs_information' | 'not_fit' | 'confirmation';
 export type DemoFeedbackNextAction =
   | 'start_pro_trial'
   | 'use_open_source'
@@ -545,8 +555,7 @@ export interface DemoFeedbackSessionState {
 
 export type DemoFeedbackPromptOutcome = 'dismissed' | 'submitted';
 export type DemoFeedbackStoredPromptOutcome =
-  | 'shown'
-  | DemoFeedbackPromptOutcome;
+  'shown' | DemoFeedbackPromptOutcome;
 export type DemoFeedbackCooldownPolicy =
   | 'first_dismissal_1d'
   | 'second_dismissal_7d'

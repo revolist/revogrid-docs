@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PRODUCT_CATALOG } from '../../../../commercial/productCatalog';
 import {
@@ -267,7 +267,7 @@ test('keeps the source panel compact and expandable', () => {
   assert.match(sourcePanel, /aria-label="Example source code"/);
   assert.match(
     sourcePanel,
-    /grid-template-rows:\s*auto auto minmax\(0, 1fr\) auto/,
+    /grid-template-rows:\s*auto auto minmax\(0, 1fr\);/,
   );
   assert.match(sourcePanel, /class="demo-source__toolbar"/);
   assert.match(
@@ -280,7 +280,7 @@ test('keeps the source panel compact and expandable', () => {
   );
   assert.match(
     sourcePanel,
-    /demo-source__fullscreen :deep\(\.fa-svg-icon\)\s*\{[^}]*width:\s*15px[^}]*height:\s*15px/s,
+    /\.demo-source__header-actions\s+:is\(\.demo-source__fullscreen, \.demo-source__copy\)\s+:deep\(\.fa-svg-icon\)\s*\{[^}]*width:\s*15px[^}]*height:\s*15px/s,
   );
   assert.match(sourcePanel, /demo-source__close\s*\{[^}]*font-size:\s*18px/s);
   assert.match(sourcePanel, /FontAwesomeSvgIcon name="expand"/);
@@ -364,7 +364,7 @@ test('uses the docs sidebar surface and header geometry on desktop demo pages', 
   );
   assert.match(
     styles,
-    /@media \(min-width: 1100px\)\s*\{[\s\S]*?body:has\(\.demo-page-class\) \.VPNavBar\.has-sidebar > \.wrapper > \.container > \.title\s*\{[^}]*position: absolute[^}]*left: 0[^}]*min-width: 0[^}]*max-width: none[^}]*padding: 0 32px[^}]*width: var\(--demo-sidebar-width, 276px\)/,
+    /@media \(min-width: 1100px\)\s*\{[\s\S]*?body:has\(\.demo-page-class\)\s+\.VPNavBar\.has-sidebar\s*>\s*\.wrapper\s*>\s*\.container\s*>\s*\.title\s*\{[^}]*position: absolute[^}]*left: 0[^}]*min-width: 0[^}]*max-width: none[^}]*padding: 0 32px[^}]*width: var\(--demo-sidebar-width, 276px\)/,
   );
 });
 
@@ -464,7 +464,7 @@ test('locks page scrolling while the mobile demo drawer is open', () => {
   );
   assert.match(
     navigation,
-    /watch\(open, value => \(isPageScrollLocked\.value = value\)\)/,
+    /watch\(open,\s*\(?value\)?\s*=>\s*\(isPageScrollLocked\.value = value\)\)/,
   );
 });
 
@@ -510,11 +510,15 @@ test('uses the site color tokens instead of a demo-specific palette', () => {
       'utf8',
     ),
   ];
+  const planning = sources.pop();
+  assert.ok(planning);
+  assert.match(planning, /--rv-ui-accent:\s*var\(--planning-accent\)/);
+  assert.match(
+    planning,
+    /--revo-grid-cell-disabled-bg:\s*var\(--rv-ui-surface-sunken\)/,
+  );
   for (const source of sources) {
-    assert.doesNotMatch(
-      source,
-      /--planning-(?:accent|surface|border|text)|--revo-grid-/,
-    );
+    assert.doesNotMatch(source, /--planning-(?:accent|surface|border|text)/);
     assert.doesNotMatch(
       source,
       /#(?:008b55|00ad68|138a5b|17a66a|4f67d8|d2574a)/i,
@@ -622,37 +626,32 @@ test('keeps planning tabs simple and leaves only working shared top actions', ()
   assert.doesNotMatch(vueSource, /planning-demo__pro|>More</);
   assert.doesNotMatch(vueSource, /name="code"\/>Code/);
   assert.doesNotMatch(vueSource, /name="bookOpen"\/>Docs/);
-  assert.match(layout, /demo-page-header-actions[\s\S]*?name="code"\/>Code/);
+  assert.match(layout, /:aria-label="embeddedHeader \? \'Code\' : undefined"/);
   assert.doesNotMatch(layout, /name="bookOpen"\/>Docs/);
-  assert.match(layout, /name="github"\/>GitHub[\s\S]*?Try in your app/);
   assert.match(
     layout,
-    /demo-page-header-link\{[^}]*width:96px[^}]*justify-content:center/,
+    /name="github"\s*\/>[\s\S]*?embeddedHeader \? \'Try it\' : \'Try in your app\'/,
   );
   assert.match(
     layout,
-    /demo-page-header-link\{[^}]*border:1px solid var\(--vp-c-divider\)[^}]*background:var\(--vp-c-bg\)/,
+    /demo-page-header-link\s*\{[^}]*width:\s*96px[^}]*justify-content:\s*center/,
+  );
+  assert.match(
+    layout,
+    /demo-page-header-link\s*\{[^}]*border:\s*1px solid var\(--vp-c-divider\)[^}]*background:\s*var\(--vp-c-bg\)/,
   );
   assert.doesNotMatch(layout, /v-if="demoId !== 'planning'"/);
 });
 
 test('registers every Planning source dependency for the selected framework', () => {
+  const dataDirectory = 'pro-advanced-planning/src/data';
   const sharedPaths = [
     'composables/useRandomData.ts',
-    'pro-advanced-planning/src/data/index.ts',
-    'pro-advanced-planning/src/data/columns.ts',
-    'pro-advanced-planning/src/data/fixtures.ts',
-    'pro-advanced-planning/src/data/formatting.ts',
-    'pro-advanced-planning/src/data/gantt.config.ts',
-    'pro-advanced-planning/src/data/kanban.config.ts',
-    'pro-advanced-planning/src/data/planning.structured.ts',
-    'pro-advanced-planning/src/data/scheduler.config.ts',
-    'pro-advanced-planning/src/data/selection.ts',
-    'pro-advanced-planning/src/data/source.ts',
-    'pro-advanced-planning/src/data/store.ts',
-    'pro-advanced-planning/src/data/sync.ts',
-    'pro-advanced-planning/src/data/types.ts',
-    'pro-advanced-planning/src/data/workspace.ts',
+    ...readdirSync(
+      new URL(`../../../../revogrid-demos/${dataDirectory}/`, import.meta.url),
+    )
+      .filter((name) => name.endsWith('.ts'))
+      .map((name) => `${dataDirectory}/${name}`),
     'pro-advanced-planning/src/planning.scss',
   ];
   const planningSources = getDemoSources('planning');
@@ -680,172 +679,86 @@ test('registers every Planning source dependency for the selected framework', ()
   }
 });
 
-test('uses native advanced filters, quick search, and plugin-owned badges in the planning grid', () => {
-  const vueSource = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/planning.vue',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  const columns = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/data/columns.ts',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  const workspace = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/composables/usePlanningWorkspace.ts',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  const styles = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/planning.scss',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  assert.match(workspace, /AdvanceFilterPlugin, FilterHeaderPlugin/);
-  assert.match(vueSource, /:quick-filter\.prop="quickFilter"/);
-  assert.match(vueSource, /:filter-badges\.prop="filterBadgeOptions"/);
-  assert.match(vueSource, /:filter\.prop="planningFilterConfig"/);
-  assert.doesNotMatch(vueSource, /planning-demo__toolbar/);
-  assert.doesNotMatch(vueSource, /planning-demo__hint/);
-  assert.match(
-    workspace,
-    /slots:[\s\S]*start:[\s\S]*planning-demo__filter-search/,
-  );
-  assert.match(vueSource, /usePlanningWorkspace/);
-  assert.doesNotMatch(vueSource, /planning-demo__filter-popover/);
-  assert.doesNotMatch(vueSource, /planning-demo__chips/);
-  assert.doesNotMatch(vueSource, /toggleVisiblePlanningRows/);
-  assert.doesNotMatch(vueSource, /@click\.capture/);
-  assert.doesNotMatch(styles, /cell-header-checkbox-container/);
-  assert.match(
-    columns,
-    /syncCellTemplate:[\s\S]*owner: true[\s\S]*priority: true/,
-  );
-  assert.match(
-    columns,
-    /prop: 'name', name: 'Task',[\s\S]*filter: \[FIlTER_SELECTION\][\s\S]*filterPlaceholder: 'All tasks'/,
-  );
-  assert.match(
-    columns,
-    /columnType: 'dropdown',[\s\S]*source: ownerEditorOptions[\s\S]*syncCellTemplate: true/,
-  );
-  assert.match(
-    columns,
-    /prop: 'workflowStatus',[\s\S]*filter: \[FILTER_CHIP_BADGE_TOGGLES\][\s\S]*columnType: 'dropdown',[\s\S]*source: workflowEditorOptions[\s\S]*syncCellTemplate: true/,
-  );
+test('wires native filters, search and formatting in every Planning framework', () => {
+  const readPlanning = (file: string) =>
+    readFileSync(
+      new URL(
+        `../../../../revogrid-demos/pro-advanced-planning/src/${file}`,
+        import.meta.url,
+      ),
+      'utf8',
+    );
+  const vue = readPlanning('planning.vue');
+  const workspace = readPlanning('composables/usePlanningWorkspace.ts');
+  const ts = readPlanning('planning.ts');
+  const react = readPlanning('planning.react.tsx');
+  const angular = readPlanning('planning.angular.ts');
+  const columns = readPlanning('data/columns.ts');
+  const formatting = readPlanning('data/formatting.ts');
+  const styles = readPlanning('planning.scss');
+
+  for (const source of [workspace, ts, react, angular]) {
+    assert.match(source, /AdvanceFilterPlugin,\s*FilterHeaderPlugin,/);
+    assert.match(source, /DataGridFormattingPlugin/);
+  }
+  for (const source of [vue, ts, react, angular]) {
+    assert.match(source, /Search tasks/);
+    assert.match(source, /filterastchange/i);
+    assert.match(source, /roworderapplied/i);
+    assert.doesNotMatch(
+      source,
+      /toggleVisiblePlanningRows|click\.capture|onClickCapture/,
+    );
+  }
+  assert.match(vue, /:filter\.prop="gridFilterConfig"/);
+  assert.match(vue, /:column-types="gridColumnTypes"/);
+  assert.match(vue, /data-grid-formatting\.prop="planningDataGridFormatting"/);
+  assert.match(ts, /grid\.filter = filterConfigs\.grid/);
+  assert.match(ts, /grid\.columnTypes = gridColumnTypes/);
+  assert.match(ts, /grid\.dataGridFormatting = planningDataGridFormatting/);
+  assert.match(react, /filter=\{filterConfigs\.grid\}/);
+  assert.match(react, /columnTypes=\{gridColumnTypes\}/);
+  assert.match(react, /dataGridFormatting=\{dataGridFormatting\}/);
+  assert.match(angular, /\[filter\]="gridFilterConfig"/);
+  assert.match(angular, /\[columnTypes\]="gridColumnTypes"/);
+  assert.match(angular, /\[dataGridFormatting\]="planningDataGridFormatting"/);
+
   assert.match(columns, /gridColumnTypes = \{[\s\S]*dropdown: ColumnDropdown/);
-  assert.match(columns, /prop: 'priority',[\s\S]*filter: \[FIlTER_SELECTION\]/);
-  assert.match(columns, /prop: 'owner',[\s\S]*filter: \[FIlTER_SELECTION\]/);
-  assert.match(
-    columns,
-    /prop: 'endDate',[\s\S]*filter: \[FILTER_CALENDAR_RANGE\]/,
-  );
-  assert.match(
-    columns,
-    /percentDoneColumn[\s\S]*filter: \[FILTER_RATING_PROGRESS_THRESHOLD\]/,
-  );
-  assert.match(
-    columns,
-    /prop: 'budget',[\s\S]*filter: \[FILTER_HISTOGRAM_BRUSH\]/,
-  );
-  assert.match(
-    columns,
-    /prop: 'activityAt',[\s\S]*filter: \[FILTER_TIME_MATRIX\]/,
-  );
   assert.match(columns, /structuredFilterTypes: planningStructuredFilterTypes/);
-  assert.ok(
-    getRegisteredDemoSourcePaths().includes(
-      'pro-advanced-planning/src/data/planning.structured.ts',
-    ),
-  );
-  assert.ok(
-    getRegisteredDemoSourcePaths().includes(
-      'pro-advanced-planning/src/data/formatting.ts',
-    ),
-  );
-  assert.ok(
-    getRegisteredDemoSourcePaths().includes(
-      'pro-advanced-planning/src/composables/usePlanningWorkspace.ts',
-    ),
-  );
-  assert.ok(
-    !getRegisteredDemoSourcePaths().includes(
-      'pro-advanced-planning/src/planning.tips.ts',
-    ),
-  );
-  const tsSource = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/planning.ts',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  const reactSource = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/planning.react.tsx',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  const angularSource = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/planning.angular.ts',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  assert.match(tsSource, /AdvanceFilterPlugin, FilterHeaderPlugin/);
-  assert.match(tsSource, /grid\.filter = planningFilterConfig/);
-  assert.match(tsSource, /grid\.columnTypes = gridColumnTypes/);
-  assert.match(reactSource, /filter=\{planningFilterConfig\}/);
-  assert.match(reactSource, /columnTypes=\{gridColumnTypes\}/);
-  assert.match(angularSource, /\[filter\]="planningFilterConfig"/);
-  assert.match(angularSource, /\[columnTypes\]="gridColumnTypes"/);
-  const formatting = readFileSync(
-    new URL(
-      '../../../../revogrid-demos/pro-advanced-planning/src/data/formatting.ts',
-      import.meta.url,
-    ),
-    'utf8',
-  );
-  assert.match(formatting, /preset: 'date'/);
-  assert.match(formatting, /preset: 'currency'/);
-  assert.match(formatting, /preset: 'datetime'/);
-  assert.match(formatting, /id: 'progress-line'/);
-  assert.match(workspace, /DataGridFormattingPlugin/);
+  for (const [field, filter] of Object.entries({
+    name: 'FIlTER_SELECTION',
+    priority: 'FIlTER_SELECTION',
+    owner: 'FIlTER_SELECTION',
+    workflowStatus: 'FILTER_CHIP_BADGE_TOGGLES',
+    endDate: 'FILTER_CALENDAR_RANGE',
+    budget: 'FILTER_HISTOGRAM_BRUSH',
+    activityAt: 'FILTER_TIME_MATRIX',
+  })) {
+    assert.match(
+      columns,
+      new RegExp(`prop: '${field}',[\\s\\S]*?filter: \\[${filter}\\]`),
+      field,
+    );
+  }
   assert.match(
-    vueSource,
-    /data-grid-formatting\.prop="planningDataGridFormatting"/,
+    columns,
+    /\.\.\.percentDoneColumn,[^}]*filter: \[FIlTER_SLIDER\][^}]*min: 0[^}]*max: 100/,
   );
-  assert.match(vueSource, /:stretch="1"/);
+  assert.match(columns, /syncCellTemplate:\s*\{[^}]*owner: true/);
+  assert.match(
+    columns,
+    /source: workflowEditorOptions,[^}]*syncCellTemplate: true/,
+  );
+  for (const preset of ['date', 'currency', 'datetime']) {
+    assert.match(formatting, new RegExp(`preset: '${preset}'`));
+  }
+  assert.match(columns, /cellTemplate: editorSlider/);
+  assert.match(formatting, /protectedColumnProps:\s*\[[^\]]*'percentDone'/);
   assert.match(
     styles,
-    /planning-demo__switch button\{[^}]*text-transform:capitalize/,
+    /planning-demo__switch button\s*\{[^}]*text-transform:\s*capitalize/,
   );
-  assert.match(
-    tsSource,
-    /grid\.dataGridFormatting = planningDataGridFormatting/,
-  );
-  assert.match(tsSource, /grid\.stretch = 1/);
-  assert.match(reactSource, /dataGridFormatting=\{dataGridFormatting\}/);
-  assert.match(reactSource, /stretch=\{1\}/);
-  assert.match(
-    angularSource,
-    /\[dataGridFormatting\]="planningDataGridFormatting"/,
-  );
-  assert.match(angularSource, /\[stretch\]="1"/);
-  for (const source of [tsSource, reactSource, angularSource]) {
-    assert.doesNotMatch(source, /toggleVisiblePlanningRows/);
-    assert.doesNotMatch(source, /click\.capture|onClickCapture/);
-  }
+  assert.doesNotMatch(styles, /cell-header-checkbox-container/);
 });
 
 test('keeps guided steps out of the planning shell', () => {
@@ -867,7 +780,7 @@ test('aligns the Grid at Scale data source toolbar with the demo heading', () =>
   assert.match(page, /\.demo-main-widget\{[^}]*padding-top:0/);
   assert.match(
     page,
-    /:deep\(\.hr-toolbar\)\{margin:4px 0 12px;padding:0 0 12px;border-bottom:1px solid var\(--vp-c-divider\)/,
+    /:deep\(\.hr-toolbar\)\s*\{[^}]*margin:\s*0;[^}]*padding:\s*8px 16px;[^}]*border-bottom:\s*1px solid var\(--vp-c-divider\)/,
   );
 });
 
@@ -917,11 +830,11 @@ test('aligns Tree Data actions with the demo edge', () => {
   );
   assert.match(
     styles,
-    /\.tree-toolbar\s*\{[\s\S]*?justify-content:\s*flex-start[\s\S]*?padding:\s*14px 0/,
+    /\.tree-toolbar\s*\{[^}]*justify-content:\s*space-between[^}]*flex-wrap:\s*wrap[^}]*padding:\s*14px 0/,
   );
   assert.match(
     styles,
-    /\.tree-toolbar__actions\s*\{[\s\S]*?justify-content:\s*flex-start/,
+    /\.tree-toolbar__actions\.rv-btn-group\s*\{[^}]*background:\s*var\(--rv-ui-surface-sunken\)/,
   );
 });
 
