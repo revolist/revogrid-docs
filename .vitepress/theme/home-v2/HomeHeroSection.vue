@@ -90,6 +90,7 @@
         <HomeHeroShowcase
           v-if="hero?.showcase"
           v-model:active-index="showcaseProductIndex"
+          class="rg-hero-showcase"
           :labels="hero.showcase"
           :products="headlineProducts"
         />
@@ -266,6 +267,8 @@ async function copyInstallCommand() {
 }
 
 .rg-hero-grid {
+  --hero-gutter: 24px;
+  padding-inline: var(--hero-gutter);
   grid-template-columns: minmax(0, 1fr);
   gap: 36px;
 }
@@ -381,6 +384,12 @@ async function copyInstallCommand() {
   }
   .rg-framework {
     font-size: 11px;
+  }
+
+  .rg-hero-showcase {
+    margin-inline: calc(-1 * var(--hero-gutter));
+    border-inline: 0;
+    border-radius: 0;
   }
 }
 </style>

@@ -382,6 +382,42 @@ test('Data Grid summarizes the selection and then types and applies a rename', a
   ).toBeVisible();
 });
 
+test('mobile playback keeps the data and AI conversation at the top', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.install();
+  await page.goto('/');
+
+  const stage = page.locator('.showcase-stage');
+  const assistant = page.locator('.showcase-assistant');
+  const chat = assistant.locator('.rv-ai-chat-viewport');
+  const grid = stage.locator('[data-scene="grid"]');
+  await expect(grid.getByText('Commerce API')).toBeVisible();
+  await pausePlaybackClock(page);
+  await page.clock.runFor(2800);
+
+  await expect(assistant.locator('.rv-ai-result-metrics')).toBeVisible();
+  await expect(grid).toHaveJSProperty('scrollTop', 0);
+  await expect(chat).toHaveJSProperty('scrollTop', 0);
+
+  await page.clock.runFor(5450);
+  await expect(stage).toHaveAttribute('data-showcase-view', 'pivot');
+  await page.clock.runFor(4850);
+
+  const pivot = stage.locator('[data-scene="pivot"]');
+  await expect(
+    assistant.getByText('Budget by status', { exact: true }),
+  ).toBeVisible();
+  await expect(pivot).toHaveJSProperty('scrollTop', 0);
+  await expect(chat).toHaveJSProperty('scrollTop', 0);
+  expect(
+    await chat.evaluate(
+      ({ clientHeight, scrollHeight }) => scrollHeight - clientHeight,
+    ),
+  ).toBeLessThanOrEqual(1);
+});
+
 test('switching themes preserves the current scene and its playback position', async ({
   page,
 }) => {

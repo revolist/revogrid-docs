@@ -29,19 +29,6 @@ function targetSelector(view: string, kind: CursorTarget) {
   return `[data-showcase-${kind}="${view}"]`;
 }
 
-function revealTarget(target: HTMLElement, topPadding: number) {
-  const scene = target.closest<HTMLElement>('.showcase-scene');
-  if (!scene || scene.scrollHeight <= scene.clientHeight) return;
-
-  const viewport = scene.getBoundingClientRect();
-  const targetBounds = target.getBoundingClientRect();
-  if (targetBounds.bottom > viewport.bottom) {
-    scene.scrollTop += targetBounds.bottom - viewport.bottom + 72;
-  } else if (targetBounds.top < viewport.top) {
-    scene.scrollTop -= viewport.top - targetBounds.top + topPadding;
-  }
-}
-
 export function useShowcaseCursor(
   host: Ref<HTMLElement | undefined>,
   index: Ref<number>,
@@ -67,16 +54,22 @@ export function useShowcaseCursor(
       visible.value = false;
       return;
     }
-    revealTarget(target, kind === 'edit' ? 88 : 16);
-    const bounds = workspace.getBoundingClientRect();
     const hit = target.getBoundingClientRect();
+    const y = hit.top + hit.height * 0.5;
+    const scene = target.closest('.showcase-scene')?.getBoundingClientRect();
+    if (scene && (y < scene.top || y >= scene.bottom)) {
+      visible.value = false;
+      return;
+    }
+
+    const bounds = workspace.getBoundingClientRect();
     const resizeTarget =
       view === 'scheduler' && (kind === 'focus' || kind === 'drop');
     const anchor = resizeTarget ? 0.5 : horizontalAnchor[kind];
     const x = kind === 'composer' ? 16 : hit.width * anchor;
     position.value = {
       x: hit.left - bounds.left - workspace.clientLeft + x,
-      y: hit.top - bounds.top - workspace.clientTop + hit.height * 0.5,
+      y: y - bounds.top - workspace.clientTop,
     };
     targetKind.value = kind;
     targetView.value = view;
