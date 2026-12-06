@@ -41,7 +41,7 @@ head:
         "publisher": { "@type": "Organization", "name": "RevoGrid", "url": "https://rv-grid.com/" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rv-grid.com/blog/datagrid" },
         "datePublished": "2025-03-18",
-        "dateModified": "2026-09-22"
+        "dateModified": "2026-12-06"
       }
 ---
 
@@ -59,7 +59,16 @@ Try editing a task, clicking **Due** to sort it, or selecting cells with the arr
 
 <QuickStartCdnExample />
 
-[Try the live demo](/demo/) · [Build it with JavaScript](/guide/)
+[Explore more live demos](/demo/)
+
+## Build a data grid in your framework
+
+Start with editable rows and columns, then add sorting, filtering, or custom editors as your app needs them.
+
+- [JavaScript and TypeScript quickstart](/guide/) for a Web Component you can load from a package or CDN.
+- [React quickstart](/guide/react/) for typed `columns` and `source` props and a ref to the grid instance.
+- [Vue 3 quickstart](/guide/vue3/) for Composition API and Options API examples.
+- [Angular quickstart](/guide/angular/) for standalone components and NgModule-based apps.
 
 <a id="html-tables-vs-data-grids"></a>
 ## Data Grid vs Data Table
