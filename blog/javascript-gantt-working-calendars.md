@@ -3,9 +3,9 @@ title: "JavaScript Gantt Working Calendars and Holidays"
 description: 'Build a RevoGrid Gantt calendar with inherited working weeks, split shifts, holidays, recurring exceptions, and a calendar editor. Verify changed task dates.'
 excerpt: 'A seven-hour task can cross lunch, a short Monday, and a holiday. Model working time explicitly and verify the resulting finish.'
 cardTitle: 'Schedule around working calendars'
-image: /blog/gantt-abstract.png
-imageAlt: 'Gantt timeline with task bars and dependency connections.'
-socialImage: /blog/gantt-abstract.png
+image: /blog/tutorial-covers/javascript-gantt-working-calendars.webp
+imageAlt: "A task ribbon pauses for a holiday and a lunch break before reaching a milestone."
+socialImage: /blog/tutorial-covers/javascript-gantt-working-calendars.webp
 outline: deep
 date: 2026-11-28
 publicationOrder: 9
@@ -34,6 +34,8 @@ head:
 A seven-hour task starts at 10:00 on a short Monday. The team can work five hours before closing, so the task finishes at 11:00 Tuesday. If Tuesday is a holiday, the same work finishes at 11:00 Wednesday.
 
 [RevoGrid Gantt](/gantt) calculates those dates from the task’s working calendar. This example sets up a shared workweek, overrides Monday’s hours for one team, and adds a holiday that the team inherits.
+
+![A task ribbon pauses for a holiday and a lunch break before reaching a milestone.](/blog/tutorial-covers/javascript-gantt-working-calendars.webp)
 
 ## Run the working calendar example
 

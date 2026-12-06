@@ -3,9 +3,9 @@ title: "JavaScript Scheduler API with Optimistic Updates"
 description: 'Load RevoGrid Scheduler events by visible date range and resource, persist optimistic edits, roll back rejected saves, and recover writes after a lost response.'
 excerpt: 'Build a real range-loading API and distinguish a rejected save from a write whose response never arrived.'
 cardTitle: 'Scheduler APIs, optimistic edits and recovery'
-image: /img/event-scheduler.png
-imageAlt: 'RevoGrid Scheduler with resource rows and event blocks on a timeline.'
-socialImage: /img/event-scheduler.png
+image: /blog/tutorial-covers/javascript-scheduler-api-optimistic-updates.webp
+imageAlt: "A booking moves to a new slot on a schedule and connects to a confirmed server receipt."
+socialImage: /blog/tutorial-covers/javascript-scheduler-api-optimistic-updates.webp
 outline: deep
 date: 2026-11-29
 publicationOrder: 8
@@ -36,6 +36,8 @@ head:
 You move a workshop to 11:00. The server saves it, but the reply never reaches the browser. The safest next step is to look up that operation’s receipt. A confirmed rejection rolls the edit back. A missing reply leaves it pending until the client can recover the outcome.
 
 This example connects [RevoGrid Scheduler](/jsscheduler) to a local API that loads the visible date range and saves edits with receipts. The screen uses React. The remote configuration and HTTP protocol also apply to JavaScript, Vue and Angular.
+
+![A booking moves to a new slot on a schedule and connects to a confirmed server receipt.](/blog/tutorial-covers/javascript-scheduler-api-optimistic-updates.webp)
 
 ## Run the API example
 

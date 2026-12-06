@@ -3,9 +3,9 @@ title: "React Resource Booking Calendar That Prevents Double Booking"
 description: 'Build a React room and equipment scheduler with overlap blocking, working hours, maintenance windows and a transactional SQLite booking endpoint.'
 excerpt: 'Validate bookings in the timeline and commit them atomically when two users reserve the same resource.'
 cardTitle: 'React resource booking without double booking'
-image: /img/event-scheduler.png
-imageAlt: 'RevoGrid Scheduler with resource rows and event blocks on a timeline.'
-socialImage: /img/event-scheduler.png
+image: /blog/tutorial-covers/react-resource-booking-calendar.webp
+imageAlt: "A booking timeline shows an accepted reservation and an overlapping request marked as rejected."
+socialImage: /blog/tutorial-covers/react-resource-booking-calendar.webp
 outline: deep
 date: 2026-12-05
 publicationOrder: 2
@@ -36,6 +36,8 @@ head:
 Two people can open the same room calendar, see a free slot, and try to book it at the same time. To prevent a double booking, check availability and save the reservation in a single database transaction.
 
 This example combines a [RevoGrid Scheduler](/jsscheduler) timeline with a Node.js and SQLite API. The calendar gives immediate feedback for overlaps, closed hours and maintenance. The API makes the final booking decision.
+
+![A booking timeline shows an accepted reservation and an overlapping request marked as rejected.](/blog/tutorial-covers/react-resource-booking-calendar.webp)
 
 ## Run the booking example
 

@@ -12,8 +12,8 @@ tags:
   - Node.js
   - Headless
   - Export
-image: /img/react-pivot-table-large-datasets.webp
-imageAlt: "RevoGrid Pivot interface illustrating the analytical report available through its headless controller."
+image: /blog/tutorial-covers/headless-pivot-nodejs.webp
+imageAlt: "A terminal runs a Pivot report and sends the results to table, spreadsheet and webpage files."
 outline: deep
 head:
   - - link
@@ -26,6 +26,8 @@ head:
 Use `createPivotController` from `@revolist/pivot/headless` to run a Pivot report directly in Node.js. Pass in a report definition and the source records, call `refresh()`, then read the result or export it to CSV, XLSX or HTML.
 
 The example groups four orders by region and writes the report files to disk. The same controller works in a background job or behind a custom interface. Your application supplies the data and handles permissions and delivery.
+
+![A terminal runs a Pivot report and sends the results to table, spreadsheet and webpage files.](/blog/tutorial-covers/headless-pivot-nodejs.webp)
 
 [Pivot product](/pivot/javascript-pivot-table) · [Headless feature guide](https://pro.rv-grid.com/guides/pivot/headless/) · [Controller reference and live example](https://pro.rv-grid.com/guides/pivot/concepts/headless-controller/) · [Complete executable source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
 

@@ -3,9 +3,9 @@ title: "React Employee Shift Planner with Availability and Coverage"
 description: 'Build a React employee scheduler with recurring shift templates, time off and required-versus-assigned staffing. Calculate coverage over precise time intervals.'
 excerpt: 'Plan weekly shifts, reject work during time off, and expose an afternoon staffing gap that a whole-day count would miss.'
 cardTitle: 'React employee shifts and coverage gaps'
-image: /img/event-scheduler.png
-imageAlt: 'RevoGrid Scheduler with resource rows and event blocks on a timeline.'
-socialImage: /img/event-scheduler.png
+image: /blog/tutorial-covers/react-employee-shift-planner.webp
+imageAlt: "A staff timeline shows four shift lanes and a hatched gap in staffing coverage."
+socialImage: /blog/tutorial-covers/react-employee-shift-planner.webp
 outline: deep
 date: 2026-11-30
 publicationOrder: 7
@@ -36,6 +36,8 @@ head:
 Tuesday needs two people on support from 09:00 to 17:00. Bruno works the full shift, Clara leaves at 13:00, and Ana is on leave. The team is one person short for the last four hours.
 
 This React example uses [RevoGrid Scheduler](/jsscheduler) to show each employee’s shifts, block assignments during time off, and create shifts from templates. To show the afternoon shortage, split the staffing requirement at 13:00 and check coverage in each interval.
+
+![A staff timeline shows four shift lanes and a hatched gap in staffing coverage.](/blog/tutorial-covers/react-employee-shift-planner.webp)
 
 ## Run and inspect the staffing example
 

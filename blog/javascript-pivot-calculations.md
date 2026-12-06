@@ -12,8 +12,8 @@ tags:
   - Calculations
   - Analytics
   - JavaScript
-image: /img/react-pivot-table-large-datasets.webp
-imageAlt: "RevoGrid Pivot analytics interface with grouped measures and totals."
+image: /blog/tutorial-covers/javascript-pivot-calculations.webp
+imageAlt: "A Pivot table with a highlighted total row sits beside a grouped bar chart and a calculation strip."
 outline: deep
 head:
   - - link
@@ -26,6 +26,8 @@ head:
 The four orders in this example bring in 250 across 12 units. The average selling price per unit is about 20.83. To get that number at every level of a Pivot table, divide total revenue by total quantity after grouping the rows.
 
 In RevoGrid Pivot, a formula measure divides two aggregate sums. The same report also shows each region’s share of revenue. A second view orders the quarters so you can calculate running revenue and compare each quarter with the previous one.
+
+![A Pivot table with a highlighted total row sits beside a grouped bar chart and a calculation strip.](/blog/tutorial-covers/javascript-pivot-calculations.webp)
 
 [Pivot product](/pivot/javascript-pivot-table) · [Calculated values and live example](https://pro.rv-grid.com/guides/pivot/concepts/calculations/) · [Percentage examples](https://pro.rv-grid.com/guides/pivot/concepts/percentages/) · [Runnable source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
 

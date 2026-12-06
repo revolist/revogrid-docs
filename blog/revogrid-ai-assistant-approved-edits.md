@@ -3,9 +3,9 @@ title: "Add a RevoGrid AI Assistant with Approved Edits"
 description: "Add natural-language filtering, Pivot report changes and approved grid edits with RevoGrid AI Assistant. Try report previews and edit approval in a runnable example."
 excerpt: "Translate a request into a supported operation, preview data and report changes, and let the user Apply or Cancel."
 cardTitle: "AI reports and approved grid edits"
-image: /blog/revogrid-pro-4/ai-assistant-v2.png
-imageAlt: "RevoGrid AI Assistant interface alongside a data grid."
-socialImage: /blog/revogrid-pro-4/ai-assistant-v2.png
+image: /blog/tutorial-covers/revogrid-ai-assistant-approved-edits.webp
+imageAlt: "A selected grid cell connects to an AI edit preview with apply and cancel controls."
+socialImage: /blog/tutorial-covers/revogrid-ai-assistant-approved-edits.webp
 date: 2026-12-04
 author: RevoGrid Team
 category: Data Grid
@@ -33,7 +33,7 @@ Use [RevoGrid AI Assistant](https://pro.rv-grid.com/guides/ai-view-assistant/) t
 
 The example uses a small HTTP service to turn each request into a supported grid operation. It starts with scripted responses so you can test the previews without model credentials. Your application decides which operations to expose and handles authentication and persistence.
 
-![RevoGrid AI Assistant interface alongside a data grid.](/blog/revogrid-pro-4/ai-assistant-v2.png)
+![A selected grid cell connects to an AI edit preview with apply and cancel controls.](/blog/tutorial-covers/revogrid-ai-assistant-approved-edits.webp)
 
 ## Run the complete example
 
@@ -49,6 +49,8 @@ npm run dev
 Use Node 24.13 or later and open `http://127.0.0.1:5178`. The starter installs pinned packages from the public trial registry. For production, follow the [licensed installation guide](https://pro.rv-grid.com/guides/installation/).
 
 In scripted mode, select one of the suggestions shown in the UI. The service returns a preset response so you can see exactly what the grid filters, previews or applies.
+
+![RevoGrid AI Assistant interface alongside a data grid.](/blog/revogrid-pro-4/ai-assistant-v2.png)
 
 | Request | What to do | Expected result |
 | --- | --- | --- |

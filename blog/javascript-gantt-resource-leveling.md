@@ -3,9 +3,9 @@ title: "JavaScript Gantt Resource Leveling for Overallocated Tasks"
 description: 'Resolve competing resource assignments with RevoGrid Gantt. Build a React example with capacity, priority, protected tasks, and delay-based leveling.'
 excerpt: 'Two valid task dates can still produce an impossible resource plan. Make the conflict visible, calculate a proposed schedule, and inspect what moved.'
 cardTitle: 'Resolve resource overallocation'
-image: /blog/gantt-resource.png
-imageAlt: 'RevoGrid Gantt resource planning view.'
-socialImage: /blog/gantt-resource.png
+image: /blog/tutorial-covers/javascript-gantt-resource-leveling.webp
+imageAlt: "Two Gantt task lanes show a conflicting assignment moved to a later slot."
+socialImage: /blog/tutorial-covers/javascript-gantt-resource-leveling.webp
 outline: deep
 date: 2026-12-02
 publicationOrder: 5
@@ -34,6 +34,8 @@ head:
 Sam is scheduled to commission a machine and write handover notes on the same two days. Both tasks need all of Sam’s time. [RevoGrid Gantt](/gantt) can flag the overload and delay the lower-priority task until Sam is free.
 
 The React example shows the dates in warning and automatic modes. It also shows how protecting the handover task changes which task moves. Your application can review the proposed schedule before saving it.
+
+![Two Gantt task lanes show a conflicting assignment moved to a later slot.](/blog/tutorial-covers/javascript-gantt-resource-leveling.webp)
 
 ## Run the example
 
