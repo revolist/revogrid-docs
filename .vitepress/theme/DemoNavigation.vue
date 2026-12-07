@@ -278,6 +278,13 @@ const featureGroups = [
         'gantt',
       ),
       createItem(
+        'studio-launch-planner',
+        'Studio Launch Planner',
+        '/demo/studio-launch-planner',
+        'calendarDays',
+        ['Scheduler', 'Timeline', 'Projects'],
+      ),
+      createItem(
         'property-booking',
         'Property booking',
         '/demo/property-booking',
@@ -438,7 +445,12 @@ function showcaseSection(id: DemoId) {
   )
     return 'Pivot & Charts';
   if (id === 'construction-operations') return 'Gantt';
-  if (id === 'property-booking' || id === 'event-scheduler') return 'Scheduler';
+  if (
+    id === 'studio-launch-planner' ||
+    id === 'property-booking' ||
+    id === 'event-scheduler'
+  )
+    return 'Scheduler';
   return 'Data Grid';
 }
 const queryValue = computed(() => query.value.trim().toLowerCase());

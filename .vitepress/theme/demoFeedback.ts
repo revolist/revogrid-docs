@@ -360,6 +360,14 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },
+  'studio-launch-planner': {
+    docsUrl: '/jsscheduler',
+    verificationOptions: [
+      { code: 'own_event_data', label: 'Try it with my own event data' },
+      { code: 'app_integration', label: 'See an integration example' },
+      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+    ],
+  },
   'property-booking': {
     docsUrl: '/jsscheduler',
     verificationOptions: [

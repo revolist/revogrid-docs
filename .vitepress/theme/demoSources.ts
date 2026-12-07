@@ -2269,6 +2269,456 @@ export const DEMO_SOURCE_REGISTRY: Record<
   },
   'scheduler-basic': basicSchedulerSources,
   calendar: calendarSources,
+  'studio-launch-planner': {
+    vue: {
+      label: 'Vue',
+      command: 'pnpm dev',
+      documentationUrl: '/jsscheduler',
+      files: [
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimeline.vue',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimeline.vue?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/README.md',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/README.md?raw').then(
+              (module) => module.default,
+            ),
+        ),
+      ],
+    },
+    ts: {
+      label: 'JavaScript',
+      command: 'pnpm dev',
+      documentationUrl: '/jsscheduler',
+      files: [
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimeline.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimeline.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/README.md',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/README.md?raw').then(
+              (module) => module.default,
+            ),
+        ),
+      ],
+    },
+    react: {
+      label: 'React',
+      command: 'pnpm dev',
+      documentationUrl: '/jsscheduler',
+      files: [
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimeline.tsx',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimeline.tsx?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/README.md',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/README.md?raw').then(
+              (module) => module.default,
+            ),
+        ),
+      ],
+    },
+    angular: {
+      label: 'Angular',
+      command: 'pnpm dev',
+      documentationUrl: '/jsscheduler',
+      files: [
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimelineAngular.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/ProjectTimelineAngular.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/demo.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/data.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assignments.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/calendar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/labels.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/movement.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/team-filter.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/toolbar.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/viewport.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/assets.ts?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/styles.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/cards.scss?raw').then(
+              (module) => module.default,
+            ),
+        ),
+        sourceFile(
+          'pro-advanced-scheduler/src/examples/studio-launch-planner/README.md',
+          () =>
+            import('../../revogrid-demos/pro-advanced-scheduler/src/examples/studio-launch-planner/README.md?raw').then(
+              (module) => module.default,
+            ),
+        ),
+      ],
+    },
+  },
   'property-booking': {
     vue: {
       label: 'Vue',

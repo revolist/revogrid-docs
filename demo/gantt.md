@@ -1,7 +1,7 @@
 ---
 title: JavaScript Gantt Chart Demo – RevoGrid Gantt
 description: Try RevoGrid Gantt with editable tasks, dependencies, milestones, drag-and-resize scheduling, resources, calendars, and critical path.
-pageClass: demo-page-class no-x-padding no-top-padding no-bottom-padding
+pageClass: gantt-demo-page demo-page-class no-x-padding no-top-padding no-bottom-padding
 layout: doc
 aside: false
 footer: false
@@ -41,4 +41,30 @@ const GanttShowcase = defineAsyncComponent(() =>
   border-radius: 0;
 }
 .demo-main-widget :deep(.gantt-showcase-controls) { padding: 8px 16px; }
+</style>
+
+<style lang="scss">
+// The popup is portaled to the body. Pass its viewport height down to the shared options scroller.
+body:has(.gantt-demo-page) .gantt-toolbar-view-popup {
+  .gantt-toolbar__view-content:has(.gantt-toolbar__columns[open]),
+  .gantt-toolbar__columns[open],
+  .gantt-toolbar__column-options {
+    min-height: 0;
+  }
+
+  .gantt-toolbar__columns[open],
+  .gantt-toolbar__column-options {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .gantt-toolbar__columns[open]::details-content {
+    display: contents;
+  }
+
+  .gantt-toolbar__columns .gantt-toolbar__column-options {
+    max-height: none;
+    overflow: visible;
+  }
+}
 </style>

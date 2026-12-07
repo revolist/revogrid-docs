@@ -60,6 +60,7 @@ export type DemoId =
   | 'kanban-server-loading'
   | 'event-scheduler'
   | 'property-booking'
+  | 'studio-launch-planner'
   | 'calendar'
   | 'scheduler-basic'
   | 'planning';
@@ -716,6 +717,13 @@ const demos = {
     planId: 'pro-advanced',
     status: 'stable',
     pageUrl: '/demo/calendar',
+  },
+  'studio-launch-planner': {
+    id: 'studio-launch-planner',
+    title: 'Studio Launch Planner',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/studio-launch-planner',
   },
   'property-booking': {
     id: 'property-booking',

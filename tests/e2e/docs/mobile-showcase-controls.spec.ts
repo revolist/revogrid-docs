@@ -290,6 +290,30 @@ for (const path of ['gantt', 'gantt-horizontal-big-data']) {
   });
 }
 
+test('Gantt Columns can scroll to the last option on mobile', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 720 });
+  await page.goto('/demo/gantt');
+  await page.getByRole('button', { name: 'View', exact: true }).click();
+  const menu = page.getByRole('dialog', { name: 'Gantt view settings' });
+  await menu.getByText('Columns', { exact: true }).click();
+  const lastOption = menu.getByRole('option').last();
+  await expect(lastOption).not.toBeInViewport({ ratio: 1 });
+  await menu.getByRole('option', { name: 'Name', exact: true }).hover();
+  await page.mouse.wheel(0, 1000);
+  await expect(lastOption).toBeInViewport({ ratio: 1 });
+  await expect(
+    menu.getByRole('textbox', { name: 'Search columns' }),
+  ).toBeInViewport({ ratio: 1 });
+  const selected = await lastOption.getAttribute('aria-selected');
+  await lastOption.click();
+  await expect(lastOption).toHaveAttribute(
+    'aria-selected',
+    selected === 'true' ? 'false' : 'true',
+  );
+});
+
 test('Project Workspace Gantt leaves mobile space for task names', async ({
   page,
 }) => {

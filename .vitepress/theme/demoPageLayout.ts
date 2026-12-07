@@ -486,6 +486,18 @@ const DEMO_PAGE_CONTENT = {
       { label: 'Remote status', source: 'KanbanPlugin getRemoteState' },
     ],
   },
+  'studio-launch-planner': {
+    title: 'Studio Launch Planner',
+    description:
+      'Plan a studio launch across a team timeline, filter assignments, and manage events.',
+    implementationUrl:
+      'https://github.com/revolist/scheduler/tree/main/src/examples/studio-launch-planner',
+    featureBadges: [
+      { label: 'Resource timeline', source: 'EventSchedulerPlugin' },
+      { label: 'Day, week and month', source: 'Scheduler timeline views' },
+      { label: 'Team filters', source: 'Scheduler resources' },
+    ],
+  },
   'property-booking': {
     title: 'Property Booking Demo',
     description:
