@@ -14,10 +14,10 @@
     "seed": "node server/seed.ts"
   },
   "dependencies": {
-    "@revolist/pivot": "npm:@revolist/pivot-trial@4.6.2",
-    "@revolist/revogrid": "4.32.5",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.6.2",
-    "@revolist/ui": "4.6.2"
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.6.3",
+    "@revolist/revogrid": "4.32.6",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.6.3",
+    "@revolist/ui": "4.6.3"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

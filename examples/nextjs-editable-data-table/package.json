@@ -19,7 +19,7 @@
     "react-dom": "19.2.7",
     "@revolist/react-datagrid": "4.32.5",
     "@revolist/revogrid": "4.32.5",
-    "@revolist/ui": "4.6.2"
+    "@revolist/ui": "4.6.3"
   },
   "devDependencies": {
     "typescript": "5.9.3",
