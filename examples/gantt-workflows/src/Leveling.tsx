@@ -3,7 +3,14 @@ import { createSchedulerEngine, type GanttPluginConfig } from '@revolist/gantt';
 import { createLevelingProject } from './projects';
 import { ScenarioGrid } from './ScenarioGrid';
 
-export function Leveling() {
+export function Leveling({
+  theme = 'compact',
+  headingLevel = 2,
+}: {
+  theme?: string;
+  headingLevel?: 2 | 3;
+} = {}) {
+  const Heading = headingLevel === 3 ? 'h3' : 'h2';
   const [auto, setAuto] = useState(false);
   const [protect, setProtect] = useState(false);
   const [resources, setResources] = useState(false);
@@ -35,7 +42,7 @@ export function Leveling() {
   );
   return (
     <section>
-      <h2>One engineer, two tasks</h2>
+      <Heading>One engineer, two tasks</Heading>
       <p>
         Each task requires 100% of Sam's 100% capacity for two working days.
       </p>
@@ -65,7 +72,7 @@ export function Leveling() {
           Show resource load
         </label>
       </div>
-      <ScenarioGrid project={project} config={config} />
+      <ScenarioGrid project={project} config={config} theme={theme} />
       <table>
         <thead>
           <tr>

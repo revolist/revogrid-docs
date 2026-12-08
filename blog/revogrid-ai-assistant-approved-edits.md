@@ -7,7 +7,7 @@ image: /blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg
 imageAlt: "RevoGrid AI Assistant previewing an order amount change from 100 to 1,250."
 socialImage: /blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg
 date: 2026-12-04
-dateModified: 2026-12-07
+dateModified: 2026-12-08
 author: RevoGrid Team
 category: Data Grid
 publicationOrder: 3
@@ -28,38 +28,36 @@ head:
 ---
 
 <script setup>
-import DemoWidgetFrame from '../.vitepress/theme/DemoWidgetFrame.vue';
+import AiApprovalDemo from './revogrid-ai-assistant-approved-edits/AiApprovalDemo.vue';
 </script>
 
 # Add an AI assistant to a JavaScript data grid
 
-An order amount needs changing from 100 to 1,250. Before applying the edit, the person using your app should see which order will change and what value will replace it. A chat response saying "Done" leaves too much to guess.
+An order amount needs changing from 1,200 to 1,500. Before applying the edit, the person using your app should see which order will change and what value will replace it. A chat response saying "Done" leaves too much to guess.
 
 This tutorial connects [RevoGrid AI Assistant](https://pro.rv-grid.com/guides/ai-view-assistant/) to an [editable JavaScript data grid](/excel-data-grid) and a separate [Pivot report](/pivot/javascript-pivot-table). People can filter orders, preview a correction, and change how a report groups its numbers. RevoGrid handles the grid interaction and approval UI; your backend translates requests into the operations your app supports.
 
 ![RevoGrid AI Assistant previewing an order amount change from 100 to 1,250.](/blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg)
 
+*The full AI Assistant demo reviewing order ORD-0001. The smaller example below uses four sample orders.*
+
 ## Try the AI data grid in your browser
 
 Try a filter and an edit in the live grid:
 
-1. Choose **Only Europe**. The assistant filters the view immediately.
-2. Type `Set the amount of ORD-0001 to 1250` into the assistant and send it. The preview proposes changing that order's amount from **100** to **1,250**.
-3. Choose **Cancel changes** and check that the amount is still 100.
-4. Send `Set the amount of ORD-0001 to 1250` again, then choose **Apply changes**. The amount becomes 1,250.
+1. Choose **Only Europe**. Orders **101** and **103** remain visible.
+2. Choose **Set order 101 amount to 1500**. The preview shows the current amount, **1,200**, and the proposed amount, **1,500**.
+3. Choose **Cancel changes**. Order 101 keeps its original amount.
+4. Submit the same request again, then choose **Apply changes**. Order 101 becomes 1,500; order 103 stays at 2,400.
+5. Choose **Undo** above the grid to restore 1,200, then **Redo** to reapply 1,500. **Reset example** restores all four orders and clears the conversation and edit history.
 
-<DemoWidgetFrame
-  demo="ai-view-assistant"
-  framework="ts"
-  :initial-height="640"
-  title="Live RevoGrid AI Assistant: filtering and edit approval"
-/>
+<AiApprovalDemo />
 
-[Open the full AI Assistant demo](https://demo.rv-grid.com/demo.html?demo=ai-view-assistant&framework=ts) to try these requests and explore the framework examples. The local starter below uses scripted responses by default, so you can reproduce its examples without model credentials. Connect its optional model adapter when you want to interpret other wording.
+This example runs directly in the article. Its interpreter recognizes the three displayed requests and returns predefined responses; it makes no model calls. The grid, approval preview and undo history use the real RevoGrid plugins. [View the inline example source](https://github.com/revolist/revogrid-docs/tree/main/blog/revogrid-ai-assistant-approved-edits), or [open the full AI Assistant demo](https://demo.rv-grid.com/demo.html?demo=ai-view-assistant&framework=ts) to explore more operations.
 
 ## Run the complete example
 
-The [starter source](https://github.com/revolist/revogrid-docs/tree/main/examples/ai-assistant-workflows) contains two small examples: **Orders**, for filtering and editing records, and **Report**, for changing a Pivot layout.
+The [starter source](https://github.com/revolist/revogrid-docs/tree/main/examples/ai-assistant-workflows) adds an HTTP interpretation service and a second example: **Orders** uses the same four records as the inline demo, while **Report** has its own data for changing a Pivot layout. The service uses scripted responses by default and includes an optional model adapter for other wording.
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git

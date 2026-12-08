@@ -4,7 +4,7 @@ description: "Build a server-side JavaScript Pivot table with RevoGrid and SQLit
 excerpt: "Build a sales report that pages through regions without losing the full-report totals. Includes a working JavaScript and SQLite example."
 cardTitle: "A server-side Pivot backed by SQL"
 date: 2026-12-06
-dateModified: 2026-12-07
+dateModified: 2026-12-08
 author: RevoGrid Team
 category: Pivot
 publicationOrder: 1
@@ -23,6 +23,10 @@ head:
       href: https://rv-grid.com/blog/server-side-javascript-pivot-sql
 ---
 
+<script setup>
+import SalesPivotExample from './server-side-javascript-pivot-sql/SalesPivotExample.vue';
+</script>
+
 # Build a server-side JavaScript Pivot table with SQL
 
 A sales report shows 600 for the North region. On the next page, South also shows 600. The grand total should stay at 1,400 on both pages because it includes West as well. If the total changes as you click **Next**, the application is adding up the current page instead of the full report.
@@ -31,27 +35,21 @@ This tutorial connects [RevoGrid Pivot for JavaScript](/pivot/javascript-pivot-t
 
 ![RevoGrid Pivot showing North, Jane and John, quarterly sales and a grand total of 303.](/blog/product-screenshots/server-side-javascript-pivot-sql.jpg)
 
-*The live remote Pivot demo: North totals 111, and the full report totals 303. The SQLite walkthrough below uses a separate sales dataset.*
+*RevoGrid's remote Pivot demo, shown with a separate dataset: North totals 111, and the full report totals 303.*
 
-## Try server-side Pivot paging
+## Try paging and filtering the sales report
 
-Expand the **2024** column group to show **Q1** and **Q2**. The first page shows **North**, **Jane** and **John**; North totals **111**. Click **Next** to see South. The pinned grand total should remain **303** on both pages. Click **Previous** to return.
+The inline example uses the same seven sales records as the SQL walkthrough. It calculates responses in your browser, so you can try the report without starting a database.
 
-<iframe
-  src="https://demo.rv-grid.com/pivot-remote/ts?theme=light"
-  title="RevoGrid remote Pivot with grouped sales, pagination and grand totals"
-  width="100%"
-  height="620"
-  loading="lazy"
-  style="display:block;border:1px solid var(--vp-c-divider);border-radius:12px;"
-  allowfullscreen
-></iframe>
+1. North starts at **600**. Use **Next** to show South; the pinned grand total should stay at **1,400**.
+2. Choose **Online** in **Sales channel**. The report returns to North, now **500**, and the full-report total becomes **950**.
+3. Move between pages, then choose **All channels** to restore the original report.
 
-[Open the live Pivot example](https://demo.rv-grid.com/pivot-remote/ts) · [Inspect the paging request](https://pro.rv-grid.com/guides/pivot/server-side/pagination/#live-row-paging)
+<SalesPivotExample />
 
-On a narrow screen, scroll the report horizontally or open the live example above for more room.
+The grid uses `PivotPlugin`, `PaginationPlugin` and `HttpPivotRemoteStore`; only the HTTP response is simulated here. The [pagination guide](https://pro.rv-grid.com/guides/pivot/server-side/pagination/#live-row-paging) explains the request sent for each page.
 
-This demo uses RevoGrid's remote Pivot API with an in-browser simulation of the server response. The SQLite example below runs a real HTTP endpoint and uses a separate, smaller dataset so you can check each total by hand.
+Run the companion below to replace that browser calculation with a real Node.js HTTP endpoint and SQLite queries.
 
 ## Run the SQL example
 

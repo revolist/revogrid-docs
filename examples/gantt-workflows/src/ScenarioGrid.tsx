@@ -5,7 +5,7 @@ import {
   type GanttPluginConfig,
   type ProjectSnapshot,
 } from '@revolist/gantt';
-import { useMemo, type ComponentProps, type RefObject } from 'react';
+import { useMemo, type ComponentProps } from 'react';
 
 const columns = [
   createDefaultTaskTableColumn('name'),
@@ -19,11 +19,13 @@ export function ScenarioGrid({
   project,
   config,
   gridRef,
+  theme = 'compact',
   plugins = defaultPlugins,
 }: {
   project: ProjectSnapshot;
   config?: Partial<GanttPluginConfig>;
-  gridRef?: RefObject<HTMLRevoGridElement | null>;
+  gridRef?: ComponentProps<typeof RevoGrid>['ref'];
+  theme?: string;
   plugins?: ComponentProps<typeof RevoGrid>['plugins'];
 }) {
   const rows = useMemo(
@@ -57,6 +59,7 @@ export function ScenarioGrid({
   return (
     <RevoGrid
       ref={gridRef}
+      theme={theme}
       style={{ height: 360 }}
       plugins={plugins}
       columns={columns}
