@@ -1,13 +1,14 @@
 ---
 title: "React Resource Booking Calendar That Prevents Double Booking"
-description: 'Build a React room and equipment scheduler with overlap blocking, working hours, maintenance windows and a transactional SQLite booking endpoint.'
-excerpt: 'Validate bookings in the timeline and commit them atomically when two users reserve the same resource.'
+description: 'Build a React resource booking calendar with RevoGrid Scheduler. Block overlaps and maintenance, then prevent concurrent bookings with a SQLite API.'
+excerpt: 'Let people reserve rooms and equipment, catch conflicts as they edit, and handle two bookings for the same slot. Includes a React and SQLite example.'
 cardTitle: 'React resource booking without double booking'
-image: /blog/tutorial-covers/react-resource-booking-calendar.webp
-imageAlt: "A booking timeline shows an accepted reservation and an overlapping request marked as rejected."
-socialImage: /blog/tutorial-covers/react-resource-booking-calendar.webp
+image: /blog/product-screenshots/react-resource-booking-calendar.jpg
+imageAlt: "RevoGrid Scheduler showing Cedar Cabin and seven other properties with nightly reservations."
+socialImage: /blog/product-screenshots/react-resource-booking-calendar.jpg
 outline: deep
 date: 2026-12-05
+dateModified: 2026-12-07
 publicationOrder: 2
 author: RevoGrid Team
 category: Scheduler
@@ -33,15 +34,41 @@ head:
 
 # Build a React resource booking calendar that prevents double booking
 
-Two people can open the same room calendar, see a free slot, and try to book it at the same time. To prevent a double booking, check availability and save the reservation in a single database transaction.
+Two people can open the same room calendar, see a free slot, and try to book it at the same time. Preventing a double booking means checking availability and reserving the slot atomically, so only one request can succeed.
 
-This example combines a [RevoGrid Scheduler](/jsscheduler) timeline with a Node.js and SQLite API. The calendar gives immediate feedback for overlaps, closed hours and maintenance. The API makes the final booking decision.
+We'll build a React room and equipment calendar with [RevoGrid Scheduler](/jsscheduler), then connect it to a Node.js and SQLite API. The timeline catches overlaps, closed hours and maintenance as someone edits a booking. The database handles the race when two people reserve the same free slot.
 
-![A booking timeline shows an accepted reservation and an overlapping request marked as rejected.](/blog/tutorial-covers/react-resource-booking-calendar.webp)
+![RevoGrid Scheduler showing Cedar Cabin and seven other properties with nightly reservations.](/blog/product-screenshots/react-resource-booking-calendar.jpg)
+
+*The live property-booking example uses nightly stays. The room-booking app below uses hourly reservations.*
+
+## Try the React booking calendar
+
+The live React example starts with two adjacent stays in **Cedar Cabin**. Try changing the second one:
+
+1. Double-click **Alex Chen**, booked from **22 to 25 October 2026**.
+2. Change **Check-in** to **2026-10-21**, keep checkout at **2026-10-25**, and choose **Save booking**. The calendar rejects the overlap with **Morgan family**.
+3. Restore **Check-in** to **2026-10-22** and save again. The booking is accepted because it starts on the previous guest's checkout date.
+
+<iframe
+  src="https://demo.rv-grid.com/property-booking/react?theme=light"
+  title="React resource booking calendar with overlap and maintenance checks"
+  width="100%"
+  height="720"
+  loading="lazy"
+  style="display:block;border:1px solid var(--vp-c-divider);border-radius:12px;"
+  allowfullscreen
+></iframe>
+
+[Open the live React booking example](https://demo.rv-grid.com/property-booking/react)
+
+On a narrow screen, scroll the timeline horizontally or open the full example above.
+
+The embedded demo keeps reservations in memory. The room-booking app below uses hourly slots and a SQLite API so you can test what happens when two users reserve the same resource.
 
 ## Run the booking example
 
-The [example source](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) includes the React app and API. Use Node 24.13 or later for its built-in SQLite module.
+The [complete example](https://github.com/revolist/revogrid-docs/tree/main/examples/scheduler-workflows) includes the React app, API and concurrency tests. Use Node 24.13 or later for its built-in SQLite module:
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -52,7 +79,7 @@ pnpm dev
 
 Open `http://127.0.0.1:49313/?example=booking`. The package's `.npmrc` selects the public trial registry; no npm token is needed. The trial is an evaluation build. See [trial installation and limitations](/trial) before choosing packages for production.
 
-The application starts a real HTTP server, creates `.data/bookings.sqlite`, and seeds these records:
+The app starts the API, creates `.data/bookings.sqlite`, and adds this sample schedule:
 
 | Resource           | Booking or exception     | Monday 8 June 2026, UTC |
 | ------------------ | ------------------------ | ----------------------- |
@@ -61,11 +88,11 @@ The application starts a real HTTP server, creates `.data/bookings.sqlite`, and 
 | Room B             | Interview                | 11:00–12:00             |
 | Portable projector | Available                | 08:00–18:00             |
 
-Drag the workshop to 11:00–13:00: it should save. Drag it into maintenance: it should be rejected locally. A new Room B booking starting at 12:00 is valid because the interview ends at 12:00. Select **Reset demo** to restore the fixture.
+Drag the workshop to 11:00–13:00: it should save. Drag it into maintenance: it should be rejected locally. A new Room B booking starting at 12:00 is valid because the interview ends at 12:00. Select **Reset demo** to restore the starting schedule.
 
 ## Keep resources and bookings separate
 
-The resource list describes what can be reserved. The normal RevoGrid `source` holds event records, with stable IDs and start/end instants. In remote mode the loaders supply those records; generated timeline rows are internal projection data.
+Resources are the rooms and equipment people can reserve. Bookings are separate records with a resource ID, a start time and an end time. RevoGrid's `source` holds these event records; in the remote example, loaders fetch them from the API.
 
 ```ts
 const resources = [
@@ -83,11 +110,11 @@ const booking = {
 };
 ```
 
-Use one resource per reservation for this example. Reserving a room and projector together is a different transaction: both resources must be checked and reserved atomically. Setting `allowMultiResourceAssignment: false` makes the example's UI match its single-resource endpoint.
+Each reservation in this example uses one resource, so the UI sets `allowMultiResourceAssignment: false`. To reserve a room and projector together, extend the server transaction to check and reserve both before committing either.
 
 ## Block overlaps, closed hours and maintenance
 
-Use dated `working` availability for opening hours and a `blocked` interval for maintenance. The full fixture generates one opening interval for each day of the example week.
+Use `working` availability entries for opening hours and a `blocked` interval for maintenance. The sample creates an opening interval for each day; Monday looks like this:
 
 ```ts
 const availability = [
@@ -124,9 +151,9 @@ const conflicts = {
 } as const;
 ```
 
-An error rule rejects the mutation before updating `source`. **`nonWorkingTime` alone only shades the timeline**; it does not enforce booking policy. Use [availability](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/availability/) or named [calendars](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/calendars/) as the scheduling input, with [conflict rules](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/conflicts/) controlling acceptance.
+An `error` rule rejects the edit before it changes `source`. Configure hours through [availability](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/availability/) or named [calendars](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/calendars/), then use [conflict rules](https://pro.rv-grid.com/guides/event-scheduler/scheduling-rules/conflicts/) to block invalid bookings. `nonWorkingTime` only shades closed hours; shading alone does not stop someone booking them.
 
-The React screen mounts the actual wrapper:
+Mount the Scheduler through the React grid wrapper:
 
 ```tsx
 <RevoGrid
@@ -138,13 +165,13 @@ The React screen mounts the actual wrapper:
 />
 ```
 
-`plugins`, `emptyColumns` and `config` keep stable references. `config.remote` loads events, resources and availability. The remote screen omits the React `source` prop so rerendering a status message does not reassign an empty source over the remotely loaded canonical events. The example includes a small declaration file extending the wrapper's JSX properties with Scheduler's published element types; it adds no new runtime API.
+Keep `plugins`, `emptyColumns` and `config` stable between React renders. `config.remote` loads the events, resources and availability, so this component leaves out the `source` prop. Passing an empty `source` on a later render could replace the bookings that the remote loader just fetched.
 
-## Make the server own the final reservation
+## Save the booking and check availability in one transaction
 
-Two browsers can both see an empty slot. A separate availability request followed by an insert still leaves a race between those operations. The example's `server/store.ts` takes a SQLite write transaction **before** checking overlaps, then saves the booking and its operation receipt before committing.
+Checking availability and saving in separate requests leaves a gap: another user can book the room after your check. In `server/store.ts`, the example starts a SQLite write transaction **before** checking overlaps. It saves the booking and a receipt for the operation in the same transaction.
 
-The overlap query uses half-open intervals: `[start, end)`. Its bound values are the proposed room ID, booking ID, end instant and start instant.
+Treat bookings as half-open intervals: `[start, end)`. A booking ending at 12:00 then leaves the room free for one starting at 12:00. Bind the room ID, booking ID, proposed end time and proposed start time to this query:
 
 ```sql
 SELECT id
@@ -154,24 +181,24 @@ WHERE resource_id = ? AND id <> ?
 LIMIT 1;
 ```
 
-That condition allows adjacent bookings. It also detects a long existing reservation that begins before the proposed reservation and ends after it.
+The strict comparisons allow adjacent bookings. They also catch a reservation that completely contains the proposed interval.
 
 The complete transaction performs these steps:
 
-1. `BEGIN IMMEDIATE` acquires the database write transaction.
-2. Look up the operation ID. Return its durable receipt for an identical retry; reject reuse with a different payload.
-3. Validate the resource, interval, opening hours and maintenance window.
-4. For an edit, compare the expected revision with the stored booking revision.
-5. Check every stored booking for the resource, including records absent from the browser's loaded range.
-6. Save the canonical booking and the correlated receipt, then commit.
+1. Start a write transaction with `BEGIN IMMEDIATE`.
+2. Look up the operation ID. If this is an identical retry, return its saved receipt. Reject the ID if it was already used for a different request.
+3. Check the resource, interval, opening hours and maintenance window.
+4. For an edit, compare the submitted revision with the stored revision.
+5. Check for overlaps against all stored bookings for that resource, including bookings the browser has not loaded.
+6. Save the booking and its receipt, then commit.
 
-[SQLite's transaction documentation](https://www.sqlite.org/lang_transaction.html) explains why an immediate write transaction prevents another writer from passing the same check concurrently. This sample serializes writes to one database; a production database needs an equivalent constraint, locking or serializable transaction design appropriate to its workload.
+[SQLite allows one write transaction at a time](https://www.sqlite.org/lang_transaction.html). Starting it before the check prevents two writers from both approving the same interval. If you use another database, choose the constraint, locking or transaction isolation that provides the same guarantee.
 
-The server accepts only create, edit, move and resize for one booking. It rejects bulk requests and unknown resources. It returns a canonical event containing the next revision rather than trusting a browser-supplied revision.
+The sample endpoint supports creating, editing, moving and resizing one booking at a time. It rejects bulk requests and unknown resources, and assigns the next revision itself.
 
 ## Connect acceptance and rejection to the timeline
 
-The runnable app uses `remote.commands`, with an application endpoint returning a correlated receipt:
+The app sends saves through `remote.commands`. The endpoint returns the operation ID, result, new revision and saved booking:
 
 ```ts
 // Example accepted response from this application's endpoint.
@@ -190,14 +217,14 @@ The runnable app uses `remote.commands`, with an application endpoint returning 
 }
 ```
 
-Scheduler owns pending presentation and rejection rollback. The app supplies HTTP calls, revision selection and receipt lookup. A lost response remains unknown until recovery; it is not evidence that the room is available again. See the [API, optimistic updates and recovery tutorial](/blog/javascript-scheduler-api-optimistic-updates) for the complete client flow.
+Scheduler shows pending changes and rolls back a rejected edit. The application supplies the HTTP calls and retrieves receipts. If a response is lost, the server may already have saved the booking: look up the receipt before treating that slot as available again. The [scheduler API and recovery tutorial](/blog/javascript-scheduler-api-optimistic-updates) walks through that client flow.
 
 ## Test two bookings for the same room
 
-Run `pnpm test`. The automated example test submits overlapping bookings concurrently through two HTTP clients and asserts **one accepted receipt, one rejected receipt and one stored reservation**. Other checks cover adjacent bookings, maintenance, closed hours, stale edits, receipt persistence and a response lost after commit.
+Run `pnpm test` to submit overlapping reservations through two HTTP clients at the same time. The expected result is **one accepted receipt, one rejected receipt and one stored reservation**. The tests also cover adjacent bookings, maintenance, closed hours, stale revisions, saved receipts and a response lost after the booking was committed.
 
 For a manual check, open two tabs, create different bookings for the same free Room B interval, and reload both. Only the server-accepted reservation should remain. A browser's overlap rules only know the records it has loaded.
 
-The demo is deliberately a single-tenant, loopback-only application without login. Before deployment, derive tenant and permission scope from authenticated server state, authorize each resource and operation, and scope database keys and receipts accordingly. The library does not provide those backend services. UTC keeps this fixture reproducible; an office calendar should use its named time zone and define daylight-saving behavior explicitly.
+The local app uses one company's data and has no login. Before deployment, add authentication and check which resources each user may book. Keep bookings and receipts scoped to that company. The example uses UTC; for a real office calendar, choose its named time zone and define what happens when daylight-saving changes shorten or extend a day.
 
-Continue with the [Scheduler product page](/jsscheduler), [live Scheduler demos](/demo/event-scheduler), [remote saving contract](https://pro.rv-grid.com/guides/event-scheduler/server-side/mutations/), or the [employee shift planner](/blog/react-employee-shift-planner) when the main question is staffing coverage.
+For more booking views, explore the [RevoGrid Scheduler demos](/demo/event-scheduler) and [remote saving documentation](https://pro.rv-grid.com/guides/event-scheduler/server-side/mutations/). If you are scheduling people rather than reserving rooms, the [React employee shift planner](/blog/react-employee-shift-planner) adds staffing coverage and time-off checks.

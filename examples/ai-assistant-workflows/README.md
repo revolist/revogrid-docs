@@ -13,7 +13,7 @@ npm run dev
 
 Open http://127.0.0.1:5178. The local server supplies both Vite and the interpretation endpoints. A static `vite preview` server alone cannot provide those endpoints.
 
-The starter pins RevoGrid 4.32.5 and Pro/Pivot trial 4.5.2. The `.npmrc` selects the public trial registry; the package aliases keep application imports identical to licensed product imports. Trial obfuscation affects bundle size and build time. Use licensed packages for production and performance measurements.
+The starter pins RevoGrid 4.32.6 and Pro/Pivot trial 4.6.3. The `.npmrc` selects the public trial registry; the package aliases keep application imports identical to licensed product imports. Trial obfuscation affects bundle size and build time. Use licensed packages for production and performance measurements.
 
 ## Reproduce the workflow
 
@@ -48,4 +48,4 @@ This example binds to loopback and has no user login or database. It rejects for
 
 Built-in data actions are intended for compatible local grid ownership. A server page is not the whole dataset. Use application-owned prepared actions for remote writes, and authorized backend analytics for complete remote totals.
 
-The trial 4.5.2 native Pivot analytical read failed during browser verification with `Cannot read properties of undefined (reading '2')`. Report configuration, rendering and approval passed. The starter therefore sets `readRows: false` and does not advertise `pivot.read`. This does not establish whether a licensed build has the same issue.
+The example sets `readRows: false` and does not advertise `pivot.read`; it demonstrates report configuration and edit approval. Historical verification with trial 4.5.2 found an analytical-read error (`Cannot read properties of undefined (reading '2')`) while report configuration and rendering passed. That observation does not describe the currently pinned 4.6.3 build. Verify analytical reads with the package you deploy before enabling them.
