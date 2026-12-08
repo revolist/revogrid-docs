@@ -13,7 +13,7 @@ You Data Grid can render large local datasets efficiently, but in production oft
 
 This guide describes an application-owned server-side data layer around RevoGrid. It does not add a new grid API. The grid still receives rows through `source`, columns through `columns`, and user intent through events. Your app owns the remote query, cache, loading state, error state, and persistence.
 
-If your data controller exposes a row subscription, use the [external store binding](/guide/external-data) to connect it when the grid is ready. For Pro loaders and the Supabase connector, see [Server data queries](https://pro.rv-grid.com/guides/server-data-queries/).
+If your store lets components subscribe to row changes, see [Connect RevoGrid to an external store](/guide/external-data). For the Pro loaders and the Supabase connector, see [Server data queries](https://pro.rv-grid.com/guides/server-data-queries/).
 
 ::: info Use this pattern when
 

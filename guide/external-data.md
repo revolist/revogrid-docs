@@ -1,25 +1,17 @@
 ---
 title: Connect RevoGrid to an external store
-description: Use GridControlsProvider and GridControl to connect a ready RevoGrid instance to application-owned data in React, Vue 3, or Angular.
+description: Show rows from an external store and keep them up to date in RevoGrid for React, Vue 3, or Angular.
 ---
 
 # Connect RevoGrid to an external store
 
-Use the grid's `source` prop or input when your framework already exposes the rows as reactive state. When an external store, observable, or SDK provides an imperative subscription, use `GridControlsProvider` and `GridControl` to attach that subscription to the grid when it is ready.
+If your rows are already in React state, a Vue ref, or an Angular signal, bind them to `source`. If your store exposes a `subscribe()` method, use `GridControl` to read the current rows and listen for changes once the grid is ready.
 
-The components are included in the open-source framework wrappers:
+Import `GridControlsProvider` and `GridControl` from the same package as your grid. Both are included in the React, Vue 3, and Angular wrappers.
 
-| Framework | Import from                  |
-| --------- | ---------------------------- |
-| React     | `@revolist/react-datagrid`   |
-| Vue 3     | `@revolist/vue3-datagrid`    |
-| Angular   | `@revolist/angular-datagrid` |
+## Read rows from the store
 
-Place the grid and the binding inside the same provider. Each provider connects one grid. Use a separate provider for each independent grid.
-
-## Bind a row subscription
-
-This read-only example sets the initial rows and updates the grid when the store publishes a new dataset. The store implements `getRows()` for the current snapshot and `subscribe(listener)` to return an unsubscribe function. Connect your application's store using this interface.
+The example shows a read-only list of names. The grid reads the initial rows with `getRows()` and reads them again whenever the store calls its listener. The return value from `subscribe()` tells the grid how to stop listening.
 
 ```ts
 // row-binding.ts
@@ -36,19 +28,19 @@ export const columns = [{ prop: 'name', name: 'Name' }];
 
 export function bindRows(store: RowStore): GridControlMount {
   return (_host, grid, signal) => {
-    const publish = () => {
+    const updateGrid = () => {
       if (!signal.aborted) {
         grid.source = [...store.getRows()];
       }
     };
 
-    publish();
-    return store.subscribe(publish);
+    updateGrid();
+    return store.subscribe(updateGrid);
   };
 }
 ```
 
-Use your application's `RowStore` implementation or start with this in-memory store. Call `replaceRows()` when your application receives a new snapshot.
+Use your own store or copy this small one to try the example.
 
 ```ts
 // row-store.ts
@@ -75,7 +67,9 @@ export function replaceRows(nextRows: typeof rows) {
 }
 ```
 
-Keep the mount callback stable so re-rendering leaves the subscription in place.
+## Connect the grid
+
+Put the grid and `GridControl` inside the same `GridControlsProvider`. If the page has several grids, give each grid its own provider. The examples create `mountRows` once so rendering the component again keeps the existing subscription.
 
 ::: code-group
 
@@ -154,10 +148,14 @@ export class StoreGrid {
 
 :::
 
-## Connection lifecycle
+Once the grid displays Anna, call `replaceRows([{ id: 2, name: 'Ben' }])` from your app. The grid should now show Ben.
 
-- `GridControl` calls `mount(host, grid, signal)` when the scoped grid is ready. Return a cleanup function to release subscriptions when the grid is removed or replaced, the control unmounts, or its mount callback changes. Pass the supplied signal to async work such as `fetch`.
-- To connect a control outside the provider, pass a ready grid element through its `grid` input. An omitted or `undefined` input uses the nearest provider, and `null` disconnects the control.
-- For a custom framework component, use `useGridControls()` in React or Vue 3, or inject `GridControlsScope` in Angular. React returns the grid or `null`, Vue returns a computed ref, and Angular exposes `grid` and `subscribe()`.
+## When the grid goes away
 
-Use this binding for dataset-level changes. For incremental edits, see [Data source loading and syncing](/guide/data-sync) and the [Pro example for editing an external store with undo and redo](/blog/data-grid-undo-redo-external-store). For remote paging, sorting, and filtering, see [Server-side data](/guide/server-side-data).
+`GridControl` calls `mount(host, grid, signal)` once the grid is ready. The example returns the store's unsubscribe function. `GridControl` calls it when the grid is removed or replaced, when the control unmounts, or when the mount callback changes. If your callback also starts a request, pass `signal` to `fetch` so the request stops when the connection closes.
+
+To connect a control outside the provider, pass the ready grid element as its `grid` input. Leave `grid` undefined to use the nearest provider, or pass `null` to disconnect.
+
+If you're writing a component that needs to read the current grid, use `useGridControls()` in React or Vue 3. React returns the grid or `null`, and Vue returns a computed ref. In Angular, inject `GridControlsScope` and use its `grid` and `subscribe()` members.
+
+Assigning `source` replaces the row list. For individual cell edits, see [Data source loading and syncing](/guide/data-sync) or the [Pro example with undo and redo](/blog/data-grid-undo-redo-external-store). For loading pages of rows from an API, see [Server-side data](/guide/server-side-data).

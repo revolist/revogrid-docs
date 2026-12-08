@@ -15,7 +15,7 @@ When you work with any JS Data Grid or complex component, most of the time the f
 
 Once that is clear, integration becomes much easier.
 
-For an imperative store or observable that publishes row snapshots, see [Connect RevoGrid to an external store](/guide/external-data) for the React, Vue 3, and Angular wrapper components.
+If your store uses a `subscribe()` method to report row changes, see how to [connect it to RevoGrid](/guide/external-data) in React, Vue 3, or Angular.
 
 ## Start with ownership
 
