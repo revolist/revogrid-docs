@@ -1,15 +1,15 @@
 ---
 title: "Import Microsoft Project XML and MPP into React Gantt"
-description: 'Import Microsoft Project XML or MPP14 into RevoGrid Gantt, review conversion warnings, edit tasks, and export XML. Understand the fields that do not round-trip.'
-excerpt: 'Treat a Project import as a conversion to review. Preserve the supported schedule data, expose what is lost, and export the edited schedule as XML.'
+description: 'Import Microsoft Project XML and MPP14 into a React Gantt chart with RevoGrid. Try the live demo, review supported fields, edit tasks, and export XML.'
+excerpt: 'Bring an existing Microsoft Project schedule into your React app. Try the import, edit a task, and export XML with the supported fields intact.'
 cardTitle: 'Import Microsoft Project into React'
-image: /blog/tutorial-covers/react-gantt-microsoft-project-import.webp
-imageAlt: "A project file flows into a Gantt chart with task dependencies and out as an XML file."
-socialImage: /blog/tutorial-covers/react-gantt-microsoft-project-import.webp
+image: /blog/product-screenshots/react-gantt-microsoft-project-import.jpg
+imageAlt: 'Microsoft Project sample in RevoGrid Gantt, with editable tasks, progress, and a linked timeline.'
+socialImage: /blog/product-screenshots/react-gantt-microsoft-project-import.jpg
 outline: deep
 date: 2026-12-03
 publicationOrder: 4
-dateModified: 2026-12-06
+dateModified: 2026-12-07
 author: RevoGrid Team
 category: Gantt
 tags:
@@ -30,21 +30,35 @@ head:
       content: https://rv-grid.com/blog/react-gantt-microsoft-project-import
 ---
 
+<script setup>
+import DemoWidgetFrame from '../.vitepress/theme/DemoWidgetFrame.vue';
+</script>
+
 # Import Microsoft Project XML and MPP into a React Gantt chart
 
-The optional Microsoft Project adapter for [RevoGrid Gantt](/gantt) imports Project XML and native MPP14 files. It exports Project XML. Review the conversion warnings before applying an import, especially if the schedule relies on custom calendars or resource assignments.
+If a customer has already built a schedule in Microsoft Project, asking them to enter every task again is a poor start. A file import lets them bring that work into your React app and continue editing it there.
 
-In the React example, you can preview the sample XML, apply it, edit a task, and export a fresh XML file from the updated schedule. **Native MPP export is unsupported.**
+[RevoGrid Gantt](/gantt) has an optional Microsoft Project adapter that reads Project XML and native MPP14 files. It turns the supported schedule data into an editable task grid and timeline, then exports the updated project as XML. The main integration decisions are what to show before replacing the current schedule and how to explain fields that the converter cannot preserve.
 
-![A project file flows into a Gantt chart with task dependencies and out as an XML file.](/blog/tutorial-covers/react-gantt-microsoft-project-import.webp)
+![Microsoft Project sample in RevoGrid Gantt, with editable tasks, progress, and a linked timeline.](/blog/product-screenshots/react-gantt-microsoft-project-import.jpg)
 
-## Try the sample Microsoft Project import
+*The Microsoft Project demo after importing the sample XML. Task details and the Gantt timeline share the same schedule.*
 
-The [hosted Microsoft Project demo](https://demo.rv-grid.com/gantt-microsoft-project/react) runs conversion locally in the browser. Use its sample XML to inspect an import, edit the schedule, and export XML without setting up a backend.
+## Try Microsoft Project import and XML export
 
-The [React example](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows/microsoft-project) includes the import preview and the **Apply** and **Cancel** controls.
+The live React demo runs conversion in your browser. You can try it with the included XML sample before choosing a file of your own.
 
-The converter is separate from the public Gantt trial package. The companion's [setup instructions](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/microsoft-project/README.md) use the optional adapter built from that release's licensed source; they do not assume a public trial package exists for it. Configure access according to the [Gantt installation guide](https://pro.rv-grid.com/guides/gantt/introduction/installation/).
+1. Choose **Import sample XML** to load the website-launch schedule.
+2. Edit a task name or its progress in the grid.
+3. Choose **Export current XML** and inspect the downloaded file for your change.
+
+<DemoWidgetFrame demo="gantt-microsoft-project" framework="react" :initial-height="640" title="Import Microsoft Project XML and edit the schedule in RevoGrid Gantt" />
+
+[Open the Microsoft Project demo in a full window](https://demo.rv-grid.com/gantt-microsoft-project/react).
+
+This demo applies an import immediately. The [companion React app](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows/microsoft-project) adds a preview with **Apply** and **Cancel**, which is useful when an import would replace an existing plan. **Exports use XML; native MPP export is unsupported.**
+
+To run the companion, follow its [setup instructions](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/microsoft-project/README.md). It uses the optional adapter built from licensed RevoGrid Pro source. The adapter is separate from the public Gantt trial package; the [Gantt installation guide](https://pro.rv-grid.com/guides/gantt/introduction/installation/) covers package access.
 
 ## Which Microsoft Project formats can you import and export?
 
@@ -56,15 +70,15 @@ The converter is separate from the public Gantt trial package. The companion's [
 | Encrypted MPP         | Unsupported       | Show `encrypted-mpp-not-supported`                  |
 | Native `.mpp` export  | Unsupported       | Offer XML export                                    |
 
-The file importer inspects the compound-document signature for native MPP rather than relying only on `.mpp` in the filename. A browser `File` supplies both `text()` and `arrayBuffer()`. A custom file-like object needs binary access for MPP; XML-only adapters can supply `name` and `text()`.
+The importer detects native MPP from its compound-document signature. A browser `File` already supplies the `text()` and `arrayBuffer()` methods it needs. If you provide a custom file-like object, include binary access for MPP; XML-only input can use `name` and `text()`.
 
-An invalid native file produces `invalid-mpp`; invalid XML and an XML project without importable tasks have their own errors. Catch these errors and leave the current project intact. Do not silently interpret an unsupported file as an empty replacement project.
+An invalid native file produces `invalid-mpp`. Invalid XML and XML without importable tasks also raise errors. Show the error beside the file picker and keep the current project open so the user can try another file.
 
 The [Microsoft Project format reference](https://pro.rv-grid.com/guides/gantt/features/microsoft-project/) documents this support matrix.
 
 ## Parse first, then let the user apply
 
-Use the framework-neutral converter for a review step:
+Use the standalone converter to prepare a preview without changing the displayed schedule:
 
 ```ts
 import { importMicrosoftProjectFile } from '@revolist/revogrid-gantt-msp';
@@ -75,21 +89,21 @@ const result = await importMicrosoftProjectFile(file, {
   timeZone: 'UTC',
 });
 
-// Store this in application preview state. Do not replace grid.source yet.
+// Let the user review the result before replacing the current schedule.
 setPreview(result);
 ```
 
-The result contains a `ProjectSnapshot` and structured warnings. Display the warnings beside task/dependency counts and an explicit Apply/Cancel choice. The complete React component also handles rejected files and prevents an older asynchronous parse from replacing a newer preview.
+The result contains a `ProjectSnapshot` and structured warnings. Show the task and dependency counts, the warnings, and an Apply/Cancel choice. The complete React component handles rejected files and keeps the preview tied to the most recently selected file, even if an earlier parse finishes later.
 
-`GanttMspImportPlugin.importFile()` is useful when immediate application is wanted: it converts the file and applies the project. It is not a preview-only method. For the workflow in this article, the standalone converter gives the application control over when replacement happens.
+`GanttMspImportPlugin.importFile()` converts and applies in one call. Use that method when immediate replacement fits the interface; use the standalone converter when the user needs a review step.
 
 On Apply, the companion passes the imported tasks through the React grid wrapper. It maps `progressPercent` to the task-row `percentDone` field and supplies `ganttDependencies`, `ganttCalendars`, `ganttResources`, `ganttAssignments`, and `ganttBaselines`. The project is mounted with a new React key when a replacement is accepted; ordinary renders retain its state.
 
-See the complete [ImportProject.tsx](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/microsoft-project/src/ImportProject.tsx), including both review panels. The application owns the replacement decision, file retention, server authorization, and persistence. The converter owns format parsing and the supported mappings.
+Both review panels are in [ImportProject.tsx](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/microsoft-project/src/ImportProject.tsx). Conversion stays local in this example. Add your application's save flow after the user accepts the imported schedule.
 
-## Verify the sample before trying a customer file
+## Walk through the React companion
 
-The companion includes a small authored XML fixture. Its expected import result is:
+The companion uses a separate machine-rollout sample so you can check a small, predictable schedule:
 
 | Check               | Expected result                                                                  |
 | ------------------- | -------------------------------------------------------------------------------- |
@@ -97,17 +111,17 @@ The companion includes a small authored XML fixture. Its expected import result 
 | Dependencies        | Two finish-to-start links                                                        |
 | Calendars           | One generated Monday–Friday calendar                                             |
 | Baselines           | The first baseline for the handover task                                         |
-| Commission duration | 16 canonical hours                                                               |
+| Commission duration | 16 hours                                                                         |
 | Commission progress | 50%                                                                              |
 | Import warning      | `default-calendar-created`                                                       |
 
 First preview the sample and cancel: no active project should be replaced. Preview it again and apply. Change **Commission machine** to **Commission line A**, then prepare and download XML. The exported task name should contain the edit. Reimport that XML to compare the supported fields.
 
-This fixture demonstrates XML conversion. It is not evidence that every Microsoft Project MPP14 producer, every custom field, or a complex production schedule will round-trip correctly. Use representative customer files before making a migration commitment.
+Once that works, try a representative customer file and compare it with the original project. The small XML sample covers this workflow; a production schedule may depend on fields listed below.
 
 ## Which fields survive the conversion?
 
-The current adapter has a narrower scope than the complete Microsoft Project model:
+Here is what the current adapter retains from each format:
 
 | Data                                       | XML import                               | Native MPP14 import             |
 | ------------------------------------------ | ---------------------------------------- | ------------------------------- |
@@ -122,23 +136,23 @@ The current adapter has a narrower scope than the complete Microsoft Project mod
 | Microsoft Project working calendars        | Replaced by a standard calendar          | Replaced by a standard calendar |
 | Resources and assignments                  | Not imported by this adapter             | Omitted                         |
 
-XML is therefore not a lossless workaround for resource or calendar preservation. Native MPP returns `unsupported-fields` for its intentional omissions, while XML warns that a default calendar was created. **The warning array is not a complete field-by-field compatibility report.** Consult the mapping table even when there are few warnings.
+Both formats need separate handling for resources and calendars. Native MPP returns `unsupported-fields` for its omissions; XML warns when a default calendar is created. The warnings describe conversion decisions, but do not list every unsupported field. Use the table when deciding whether a customer's schedule can be migrated.
 
-The adapter works with a date-based schedule mapping. Do not promise preservation of every original intraday timestamp, custom field, constraint, cost, scheduling option, or Microsoft Project calculation merely because tasks appear in the grid. Review the [scheduling compatibility guide](https://pro.rv-grid.com/guides/gantt/scheduling/compatibility/) separately from file-format support.
+The mapping is date-based. Intraday timestamps, custom fields, constraints, costs, and scheduling options also need comparison with the source file. File conversion and schedule calculation have separate rules; the [scheduling compatibility guide](https://pro.rv-grid.com/guides/gantt/scheduling/compatibility/) explains the latter.
 
-## Rebuild calendars and assignments before trusting a schedule
+## Restore the working calendar and resource assignments
 
-A synthetic Monday–Friday calendar may give different effective dates from a source project with holidays, night shifts, or separate resource calendars. The companion enables `excludeHolidaysFromDuration: true`, so the active calendar participates in scheduling after Apply.
+A generated Monday–Friday calendar can move the finish date of a project that originally used holidays, night shifts, or separate resource calendars. The companion enables `excludeHolidaysFromDuration: true`, so its active calendar affects scheduling after Apply.
 
-For a real migration, collect the original calendar definitions separately, recreate them, assign their IDs to tasks/resources, and compare the recalculated schedule. Import or reconcile resources and assignments through application data rather than assuming they arrived from the Project file. Compare milestones, task durations, progress, dependency relationships, and the final project finish against the source.
+For a migration, recreate the original calendars and assign their IDs to tasks and resources. Bring resources and assignments in through your application data. Then compare milestones, durations, progress, dependencies, and the project finish with Microsoft Project.
 
-The [working-calendar tutorial](/blog/javascript-gantt-working-calendars) shows inherited weeks and exceptions. [Resource leveling](/blog/javascript-gantt-resource-leveling) becomes meaningful only after the actual resources, capacities, and assignments are present.
+The [working-calendar tutorial](/blog/javascript-gantt-working-calendars) shows inherited weeks and exceptions. Once the actual resources and assignments are in place, [resource leveling](/blog/javascript-gantt-resource-leveling) can help resolve capacity conflicts.
 
 ## Export the effective schedule after editing
 
-Keep the imported snapshot separate from the current runtime state. Exporting the original `result.project` after a user edits the grid would produce stale dates or names.
+After an edit, export the current schedule. Reusing the original `result.project` would put the old task names and dates back into the file.
 
-The companion finds the current `GanttPlugin` and gets its project collections. It uses a temporary `captureBaseline()` result to overlay effective scheduled dates, durations, and progress on those collections. This capture does not add a persisted baseline; it supplies canonical-hour values after scheduling and summary rollup.
+The companion reads the project collections from the active `GanttPlugin`. A temporary `captureBaseline()` supplies the effective dates, durations in hours, and progress after scheduling and summary rollup. This capture does not add a saved baseline to the project.
 
 <<< @/examples/gantt-workflows/microsoft-project/src/currentSchedule.ts
 
@@ -154,8 +168,8 @@ const exported = exportMicrosoftProjectXml(current);
 setExported(exported);
 ```
 
-XML export remaps task IDs to numeric Project UIDs when necessary. It does not export resources, assignments, non-default calendars, or dependency lag; only the first baseline is considered. The resulting XML should be validated in the target application before it becomes a contractual schedule or the sole backup of a project.
+XML export remaps task IDs to numeric Project UIDs when needed. It omits resources, assignments, non-default calendars, and dependency lag, and considers only the first baseline. Open the exported XML in the target application and check those supported fields against the edited schedule.
 
-Use the complete JSON project snapshot for your application's own persistence. XML is an interchange format with an explicit mapping boundary. Server saves still need authorization, revision checks, and recovery for failed requests; local conversion does not implement those behaviors.
+Keep the complete JSON project snapshot for your application's own saves. Use XML for exchanging the supported schedule data with Microsoft Project, and apply your normal authorization and revision checks when saving to a server.
 
-The [format reference and live demo](https://pro.rv-grid.com/guides/gantt/features/microsoft-project/), [React Gantt integration](/gantt/react-gantt-component), and [Gantt product page](/gantt) provide the next steps for trying the workflow with your data.
+To add the editable timeline to an existing app, follow the [React Gantt integration guide](/gantt/react-gantt-component). Keep the [Microsoft Project format reference](https://pro.rv-grid.com/guides/gantt/features/microsoft-project/) beside your migration sample as you decide which fields to import, rebuild, or leave out.

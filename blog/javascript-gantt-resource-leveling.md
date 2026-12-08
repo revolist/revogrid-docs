@@ -1,15 +1,15 @@
 ---
 title: "JavaScript Gantt Resource Leveling for Overallocated Tasks"
-description: 'Resolve competing resource assignments with RevoGrid Gantt. Build a React example with capacity, priority, protected tasks, and delay-based leveling.'
-excerpt: 'Two valid task dates can still produce an impossible resource plan. Make the conflict visible, calculate a proposed schedule, and inspect what moved.'
-cardTitle: 'Resolve resource overallocation'
-image: /blog/tutorial-covers/javascript-gantt-resource-leveling.webp
-imageAlt: "Two Gantt task lanes show a conflicting assignment moved to a later slot."
-socialImage: /blog/tutorial-covers/javascript-gantt-resource-leveling.webp
+description: 'Resolve resource overallocation in a JavaScript Gantt chart with RevoGrid. Try resource planning, then build React controls for priorities and automatic leveling.'
+excerpt: 'Two tasks need the same engineer on the same day. See the conflict, choose which work can move, and review the revised schedule in RevoGrid Gantt.'
+cardTitle: 'Resolve Gantt resource overallocation'
+image: /blog/product-screenshots/javascript-gantt-resource-leveling.jpg
+imageAlt: 'RevoGrid Gantt resource load view showing Alex Morgan at 200% load against 100% capacity.'
+socialImage: /blog/product-screenshots/javascript-gantt-resource-leveling.jpg
 outline: deep
 date: 2026-12-02
 publicationOrder: 5
-dateModified: 2026-12-06
+dateModified: 2026-12-07
 author: RevoGrid Team
 category: Gantt
 tags:
@@ -29,17 +29,37 @@ head:
       content: https://rv-grid.com/blog/javascript-gantt-resource-leveling
 ---
 
+<script setup>
+import DemoWidgetFrame from '../.vitepress/theme/DemoWidgetFrame.vue';
+</script>
+
 # Resolve overallocated tasks with JavaScript Gantt resource leveling
 
-Sam is scheduled to commission a machine and write handover notes on the same two days. Both tasks need all of Sam’s time. [RevoGrid Gantt](/gantt) can flag the overload and delay the lower-priority task until Sam is free.
+Sam is scheduled to commission a machine and write handover notes on the same two days. Both tasks need all of Sam's time. Their dates look reasonable on separate rows, but together they require twice the capacity available.
 
-The React example shows the dates in warning and automatic modes. It also shows how protecting the handover task changes which task moves. Your application can review the proposed schedule before saving it.
+Resource leveling resolves this kind of overallocation by moving work to a time when the resource is free. [RevoGrid Gantt](/gantt) can report the conflict or delay eligible tasks automatically, using task priority and protection rules to decide what moves. This React example shows both modes and the resulting dates.
 
-![Two Gantt task lanes show a conflicting assignment moved to a later slot.](/blog/tutorial-covers/javascript-gantt-resource-leveling.webp)
+![RevoGrid Gantt resource load view showing Alex Morgan at 200% load against 100% capacity.](/blog/product-screenshots/javascript-gantt-resource-leveling.jpg)
 
-## Run the example
+*The resource planning demo groups assignments by resource so you can compare planned work with available capacity.*
 
-The [React example](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) uses pinned Gantt and Pro trial packages.
+## Try the live resource planning view
+
+The live demo uses a larger project with several resources. In **Resource load**, the red periods show assignments that exceed capacity. Try changing the leveling policy and check what remains unresolved:
+
+1. In **Warn** mode, compare Alex Morgan's 200% load with his 100% capacity.
+2. Choose **Auto level**. Alex's peak load drops to 100%, while Ravi still has work above his 50% capacity.
+3. Switch to **Task view** to inspect the task dates after leveling.
+
+The two-task React example below isolates why the engine chooses one task to move.
+
+<DemoWidgetFrame demo="gantt-resource-planning" framework="react" :initial-height="640" title="Explore assignments and resource capacity in RevoGrid Gantt" />
+
+[Open resource planning in a full window](https://demo.rv-grid.com/gantt-resource-planning/react) · [Resource leveling API guide](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/)
+
+## Run the two-task React example
+
+The [companion app](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) isolates Sam's two assignments. It uses pinned Gantt and Pro trial packages:
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -48,26 +68,31 @@ npm ci
 npm run dev
 ```
 
-Open the address printed by Vite and choose **Resource leveling**. **Verify expected dates** executes the public scheduling engine against the fixture, including the protected-task case. The trial is an evaluation build; see [trial limitations](/trial) before using its bundle size or startup time as production measurements.
+Open the address printed by Vite and choose **Resource leveling**. Try these changes in order:
 
-For a larger editable project, open the [resource planning demo](https://demo.rv-grid.com/gantt-resource-planning/react) and the [resource leveling documentation](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/).
+1. Leave **Auto-level** off. Both tasks occupy July 13–14, and allocation warnings report the overlap.
+2. Turn on **Auto-level**. The handover notes move to July 15–16.
+3. Select **Protect handover notes**. The notes stay on July 13–14, so commissioning moves instead.
+4. Select **Show resource load** to inspect Sam's assignments against capacity.
+
+The **Verify expected dates** button checks these scheduling results. The trial is intended for evaluation; see [trial limitations](/trial) when assessing its bundle size or startup time.
 
 ## Set up two tasks that need the same engineer
 
-Sam has `allocationCapacity: 100`. Both assignments request `allocationUnits: 100`. Each task requires 16 hours, or two eight-hour working days, starting Monday, July 13, 2026. There are no dependencies and no holidays in this fixture.
+Sam has `allocationCapacity: 100`. Both assignments request `allocationUnits: 100`. Each task requires 16 hours, or two eight-hour working days, starting Monday, July 13, 2026. There are no dependencies and no holidays in this sample.
 
 | Task                 | Priority | Initial dates | Sam's allocation |
 | -------------------- | -------: | ------------- | ---------------: |
 | Commission machine   |      900 | July 13–14    |             100% |
 | Write handover notes |      100 | July 13–14    |             100% |
 
-The two assignments require 200% of Sam's 100% capacity on both dates. A dependency-valid project can therefore still be impossible to staff. Dependencies describe the order of work; resource capacity describes whether the people or equipment can perform it.
+The two assignments require 200% of Sam's 100% capacity on both dates. Dependencies describe the order of work. Capacity adds a different question: can the assigned person or machine do that work at the proposed time?
 
-The fixture uses the public `ProjectSnapshot` shape. Its numeric task `duration` values are canonical **hours**. Use explicit units when accepting user input; avoid interpreting the same bare number as hours in one layer and days in another.
+The sample uses `ProjectSnapshot`, whose numeric task `duration` values are in **hours**. Each task has a duration of 16, which the standard calendar turns into two working days.
 
 <<< @/examples/gantt-workflows/src/projects.ts#leveling-project
 
-The helper functions and the standard Monday–Friday calendar are included in the companion's `projects.ts`. Assignments have their own stable IDs and reference task and resource IDs. A resource name is display data and should not be used as the relationship key.
+The helper functions and Monday–Friday calendar are in the companion's `projects.ts`. Each assignment has its own ID and points to a task ID and resource ID. Keeping these relationships separate from display names lets you rename Sam without losing the assignments.
 
 ## Report the conflict before changing dates
 
@@ -80,9 +105,9 @@ const scheduling = {
 };
 ```
 
-Pass this object as `gantt.scheduling`. Warning mode leaves the authored dates in place and reports `resource-overallocation` conflicts. The example's table also calls `createSchedulerEngine().recalculate(project, scheduling)`, so the proposed dates and diagnostic codes are visible independently of the timeline.
+Pass this object as `gantt.scheduling`. Warning mode reports `resource-overallocation` without moving tasks to resolve it. The example's table calls `createSchedulerEngine().recalculate(project, scheduling)` to show the calculated dates and conflict counts beneath the timeline.
 
-Keep invalid-data `issues` separate from scheduling `conflicts`. A missing resource reference is a malformed plan. Two valid assignments exceeding capacity are a scheduling conflict. A `resource-leveling-adjustment` is an explanation of a change, rather than evidence that the final plan remains overallocated.
+Handle `issues` and `conflicts` separately in your interface. An issue such as a missing resource reference needs a data correction. An overallocation conflict needs a scheduling decision. Later, `resource-leveling-adjustment` will explain a task move; it does not mean that task is still overallocated.
 
 See the exact data contracts in [resources and assignments](https://pro.rv-grid.com/guides/gantt/resources/resources-and-assignments/).
 
@@ -102,7 +127,7 @@ const unresolved = result.conflicts.filter(
 );
 ```
 
-`createSchedulerEngine` is exported by `@revolist/gantt`. The same options work through the grid's `gantt.scheduling` configuration. For the fixture, enabling **Auto-level** produces:
+The same options work through the grid's `gantt.scheduling` configuration. In this example, **Auto-level** produces:
 
 | Task                 | Before     | After      | Why                                            |
 | -------------------- | ---------- | ---------- | ---------------------------------------------- |
@@ -111,7 +136,7 @@ const unresolved = result.conflicts.filter(
 
 Sam now has one assignment per working day. The lower-priority task receives a `resource-leveling-adjustment` diagnostic and a two-calendar-day `levelingDelayDays` value. The duration of each task remains two working days.
 
-This example deliberately allows the project finish to move. With `resourceLevelingWithinSlack: true`, the engine limits movement to the task's calculated slack before leveling. A conflict can remain when that slack is insufficient. Inspect the result instead of treating the option as a promise to solve every overload.
+This setting allows the project finish to move. If the finish date has to stay fixed, try `resourceLevelingWithinSlack: true`: movement is limited to the task's calculated slack before leveling. An overload remains when there is too little slack to make room, so check the returned conflicts in either mode.
 
 ## Protect a task without raising its priority
 
@@ -122,13 +147,13 @@ Set `canLevel: false` when a task must stay fixed for resource leveling. In the 
 | Write handover notes | July 13–14                  |
 | Commission machine   | July 15–16                  |
 
-The fixed task is placed before the priority ordering. Raising Commission's priority does not override the protection. `canLevel: false` controls the leveling pass; it is different from `locked`, which controls packaged task editing.
+Protected tasks reserve their dates before the engine applies priority ordering. Raising Commission's priority therefore won't move the protected notes task. Use `canLevel` for this scheduling policy and `locked` for control over task editing.
 
 Automatic leveling also excludes manual tasks, summary tasks, inactive tasks, tasks carrying actual start/finish dates, and tasks with `must-start-on` or `must-finish-on` constraints. These exclusions can leave an overload unresolved. The [leveling guide](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/) lists the supported controls.
 
 ## Show capacity and explain the change
 
-The **Show resource load** switch uses the Gantt resource-planning projection:
+The companion's **Show resource load** switch configures the resource view:
 
 ```ts
 const resourcePlanning = {
@@ -139,18 +164,18 @@ const resourcePlanning = {
 };
 ```
 
-The projection switches the grid to resource rows and displays allocation against capacity. It does not create assignments or change capacity. Keep the task view available so users can inspect which task caused a load segment.
+The grid then shows resource rows with allocation against capacity. The underlying assignments stay the same. Keep a way back to the task view so a planner can identify the work behind each occupied period.
 
-For an approval workflow, keep the original snapshot, calculate the candidate, and show a table of changed task IDs, dates, and diagnostic messages. Persist the complete accepted change with a server revision check. If another planner changed the project, reload and recalculate before accepting it; otherwise a correct local calculation may overwrite a newer assignment.
+If a planner needs to approve date changes, retain the original snapshot and compare it with the calculated result. Show which tasks moved, their previous and proposed dates, and the reason for each move. Save the accepted result with a project revision check; if another planner has changed the assignments, reload and recalculate first.
 
-The [React component](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/src/Leveling.tsx) keeps scenario inputs stable between renders and changes them only when the user chooses a policy. It uses ordinary React rendering and the RevoGrid React wrapper.
+The complete [Leveling.tsx component](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/src/Leveling.tsx) shows how the controls, calculated results, and RevoGrid React wrapper fit together. Its changes stay in memory, leaving the save workflow to your app.
 
-## Check for overloads that leveling leaves unresolved
+## When automatic leveling cannot resolve an overload
 
-The current engine delays tasks; it does not split a task automatically, add people, reduce assignment units, or optimize the whole portfolio for minimum finish date. Automatic shifts apply to forward scheduling from the project start. Project-finish scheduling remains warning-only for resource leveling.
+The current engine resolves conflicts by delaying eligible tasks. It does not split tasks automatically, add people, reduce assignment units, or search for the shortest possible portfolio schedule. Automatic shifts apply when scheduling forward from the project start; project-finish scheduling reports resource warnings only.
 
-Resource load and this leveling pass use date-level allocation. Do not use the example as a minute-by-minute room-reservation lock. For resource reservations, use a Scheduler workflow with authoritative overlap validation on the server.
+This leveling pass uses allocation by date. For bookings with precise start and end times, use a [Scheduler resource-booking workflow](/blog/react-resource-booking-calendar) and validate overlaps on the server.
 
-After leveling, check remaining allocation warnings, dependencies, constraints, deadlines, and the project finish. A task may have several resources, and moving it can affect its successors. A successful calculation and a visually separated pair of bars are not sufficient acceptance criteria for a larger plan.
+After leveling, review remaining allocation warnings and the effect on dependencies, deadlines, and the project finish. Moving a task that uses several resources can solve one person's overload while changing the dates of work elsewhere in the plan.
 
-Use the [working-calendar tutorial](/blog/javascript-gantt-working-calendars) when staff availability differs by weekday or holiday. If the starting plan comes from Microsoft Project, review [import conversion limits](/blog/react-gantt-microsoft-project-import) before relying on imported resource data. The [Gantt scheduling overview](https://pro.rv-grid.com/guides/gantt/scheduling/overview/) connects these policies to the full scheduling model.
+For availability that varies by weekday or holiday, continue with the [working-calendar tutorial](/blog/javascript-gantt-working-calendars). If your plan starts in Microsoft Project, check the [import mapping](/blog/react-gantt-microsoft-project-import) and supply the resource assignments separately before leveling.

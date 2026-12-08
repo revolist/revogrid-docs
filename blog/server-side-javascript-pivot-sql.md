@@ -1,9 +1,10 @@
 ---
 title: "Server-Side JavaScript Pivot Table with SQL"
-description: "Connect RevoGrid Pivot to a working SQLite endpoint. Generate columns, filter source facts and page aggregate groups while preserving full-report totals."
-excerpt: "Let SQL aggregate the report and send only its requested analytical window to the browser."
+description: "Build a server-side JavaScript Pivot table with RevoGrid and SQLite. Filter sales, page grouped rows and keep grand totals correct across pages."
+excerpt: "Build a sales report that pages through regions without losing the full-report totals. Includes a working JavaScript and SQLite example."
 cardTitle: "A server-side Pivot backed by SQL"
 date: 2026-12-06
+dateModified: 2026-12-07
 author: RevoGrid Team
 category: Pivot
 publicationOrder: 1
@@ -12,10 +13,10 @@ tags:
   - SQL
   - Server Side
   - Pagination
-image: /blog/tutorial-covers/server-side-javascript-pivot-sql.webp
-imageAlt: "A database feeds a paginated Pivot table with a highlighted grand-total row."
+image: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
+imageAlt: "RevoGrid Pivot showing North, Jane and John, quarterly sales and a grand total of 303."
+socialImage: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
 outline: deep
-mermaidTheme: neutral
 head:
   - - link
     - rel: canonical
@@ -24,31 +25,53 @@ head:
 
 # Build a server-side JavaScript Pivot table with SQL
 
-A sales Pivot table shows 600 for North on page one. The grand total should still be 1,400, even when only one region is visible. To keep it correct, calculate totals from the entire filtered dataset in SQL, then fetch the requested page of aggregate rows.
+A sales report shows 600 for the North region. On the next page, South also shows 600. The grand total should stay at 1,400 on both pages because it includes West as well. If the total changes as you click **Next**, the application is adding up the current page instead of the full report.
 
-This Node.js and SQLite example connects RevoGrid Pivot to `/api/pivot/load`. SQLite groups sales by region and quarter, applies the sales-channel filter, and sends the cells and axis metadata that Pivot uses to build the grid.
+This tutorial connects [RevoGrid Pivot for JavaScript](/pivot/javascript-pivot-table) to a Node.js and SQLite endpoint. SQL groups sales by region and quarter, filters them by sales channel, and calculates totals before selecting a page. The browser receives the report cells and the row and column information it needs to display them.
 
-![A database feeds a paginated Pivot table with a highlighted grand-total row.](/blog/tutorial-covers/server-side-javascript-pivot-sql.webp)
+![RevoGrid Pivot showing North, Jane and John, quarterly sales and a grand total of 303.](/blog/product-screenshots/server-side-javascript-pivot-sql.jpg)
 
-[JavaScript Pivot product](/pivot/javascript-pivot-table) · [Server-side feature guide](https://pro.rv-grid.com/guides/pivot/server-side/server-side/) · [Live pagination demo](https://pro.rv-grid.com/guides/pivot/server-side/pagination/#live-row-paging) · [Complete example source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
+*The live remote Pivot demo: North totals 111, and the full report totals 303. The SQLite walkthrough below uses a separate sales dataset.*
+
+## Try server-side Pivot paging
+
+Expand the **2024** column group to show **Q1** and **Q2**. The first page shows **North**, **Jane** and **John**; North totals **111**. Click **Next** to see South. The pinned grand total should remain **303** on both pages. Click **Previous** to return.
+
+<iframe
+  src="https://demo.rv-grid.com/pivot-remote/ts?theme=light"
+  title="RevoGrid remote Pivot with grouped sales, pagination and grand totals"
+  width="100%"
+  height="620"
+  loading="lazy"
+  style="display:block;border:1px solid var(--vp-c-divider);border-radius:12px;"
+  allowfullscreen
+></iframe>
+
+[Open the live Pivot example](https://demo.rv-grid.com/pivot-remote/ts) · [Inspect the paging request](https://pro.rv-grid.com/guides/pivot/server-side/pagination/#live-row-paging)
+
+On a narrow screen, scroll the report horizontally or open the live example above for more room.
+
+This demo uses RevoGrid's remote Pivot API with an in-browser simulation of the server response. The SQLite example below runs a real HTTP endpoint and uses a separate, smaller dataset so you can check each total by hand.
 
 ## Run the SQL example
 
-Clone `revolist/revogrid-docs`, open `examples/pivot-workflows`, and run:
+The [complete example](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows) includes the frontend, SQL queries and tests. Use Node 24.13 or later, then run:
 
 ```bash
+git clone https://github.com/revolist/revogrid-docs.git
+cd revogrid-docs/examples/pivot-workflows
 npm ci
 npm run verify:sql
 npm run dev
 ```
 
-Open `http://127.0.0.1:49315`. The example starts its HTTP endpoint and Vite frontend together. It creates an in-memory database containing synthetic data, so restarting restores the fixture. The documentation website links the source; it does not host this SQL service.
+Open `http://127.0.0.1:49315`. One command starts the API and frontend. The SQLite database runs in memory and resets to the sample data when you restart the server.
 
-Use Node 24.13 or later. The example installs pinned packages from the public trial registry without an npm token. To use the example in a licensed application, replace the trial dependencies as shown in the [installation guide](https://pro.rv-grid.com/guides/installation/).
+The dependencies come from the public trial registry; you do not need an npm token. For production, follow the [licensed installation guide](https://pro.rv-grid.com/guides/installation/) and review the [trial limitations](/trial).
 
 ## What should the report show?
 
-The authorized fixture contains seven sales facts. A separate tenant has an additional record worth 9,999; it must affect neither the report nor the available quarter columns.
+The sample company has seven sales records. Another company has a record worth 9,999 in the same database. That extra record helps test that each company sees only its own figures and quarter columns.
 
 | Region | 2026-Q1 | 2026-Q2 | Region total |
 | --- | ---: | ---: | ---: |
@@ -66,25 +89,13 @@ Choose **Online** in the sales-channel selector. North becomes 500, South 400 an
 | Responsibility | Owner |
 | --- | --- |
 | Render generated columns and aggregate cells | RevoGrid Pivot |
-| Translate page changes into analytical row windows | Pivot with `PaginationPlugin` |
+| Turn page changes into requests for grouped rows | Pivot with `PaginationPlugin` |
 | Send the Pivot request over HTTP | `HttpPivotRemoteStore` |
 | Authenticate, select the tenant and authorize fields | Application backend |
-| Execute SQL, define null semantics and calculate totals | Application backend |
-| Return truthful axis counts and a consistent result | Application backend |
+| Run SQL, decide how to handle missing values and calculate totals | Application backend |
+| Return the row and column counts for the filtered report | Application backend |
 
-The [remote API contract](https://pro.rv-grid.com/guides/pivot/server-side/remote-api-reference/) is an analytical request format. It is not a database driver and does not make an arbitrary SQL endpoint secure.
-
-```mermaid
-flowchart TD
-  A["Pivot report and page"] --> B["Validate request and access"]
-  B --> C["Authorized, filtered facts"]
-  C --> D["Aggregate region and quarter"]
-  C --> E["Calculate full-scope totals"]
-  D --> F["Select requested axis window"]
-  F --> G["Return cells and axis metadata"]
-  E --> G
-  G --> H["Pivot renders the result"]
-```
+`HttpPivotRemoteStore` connects the grid to your HTTP endpoint. You write the SQL and access checks on the server. The [server-side Pivot guide](https://pro.rv-grid.com/guides/pivot/server-side/server-side/) explains the connection, and the [request and response reference](https://pro.rv-grid.com/guides/pivot/server-side/remote-api-reference/) defines the data exchanged.
 
 ## Connect the browser to the endpoint
 
@@ -125,17 +136,17 @@ grid.pivot = {
 };
 ```
 
-`aggregationSemantics: 'server'` records the execution requirement. It does not promise that SQL and local JavaScript aggregators share identical null, count or precision rules.
+`aggregationSemantics: 'server'` keeps this report on the server calculation path. Your SQL still determines how nulls, counts and decimal precision work.
 
-The starter also supplies a restrictive capability profile: `sum` over `sales`, one `region` row field, and one `quarter` column field. It disables unsupported authoring actions. Those declarations help the UI; the server still validates every request independently.
+The full `client.js` also declares the supported report options: a sum of `sales`, rows grouped by `region`, and columns grouped by `quarter`. This keeps the UI aligned with the SQL this example implements. The server checks the same limits on every request.
 
-Use the direct `grid.pagination` property. A raw-row pagination loader would bypass the analytical contract. Pivot needs the aggregate row count and generated column paths, not a page of transactions to aggregate locally.
+Configure paging through `grid.pagination`. Pivot needs a page of already grouped results, the total group count and the column paths. Loading a page of raw transactions first would produce partial aggregates and incorrect totals.
 
-## Validate a narrow report before executing SQL
+## Validate the report before running SQL
 
-`sql-pivot.mjs` accepts only the configured view and registry version, the fixed axes, and the `revenue` measure. It validates offsets and limits, rejects hierarchy expansion, and accepts only known channel values. Requests for another field, an average, a calculation or an aggregate filter fail explicitly.
+`sql-pivot.mjs` checks the report ID, field version, row and column fields, and `revenue` measure. It bounds page offsets and sizes and accepts only known sales channels. An unsupported request, such as an average or a different grouping field, receives an error.
 
-The SQL table and identifiers are application constants. Filter values are parameters:
+Keep table and column names in server code. Pass filter values as SQL parameters:
 
 ```js
 const channelPredicate = selected.length
@@ -152,15 +163,11 @@ const regions = db.prepare(`
 `).all(...parameters);
 ```
 
-In the runnable source, `tenantId` is a separate argument to `loadPivot`, not a field taken from request JSON. The HTTP demo supplies a fixed synthetic tenant because it has no login. A production route must derive that argument from verified authentication and the user's access rules. Supplying a `tenantId` property in the request is rejected.
+The server passes `tenantId` to `loadPivot` separately from the request body. This local example uses a fixed sample company and has no login; a deployed application must get that company ID from the authenticated session. The endpoint rejects a `tenantId` supplied by the browser and limits request bodies to 16 KiB.
 
-The route also bounds the JSON request to 16 KiB. This makes the example's input surface explicit; production deployments still need their own authentication, request deadlines, database limits and monitoring.
+## Build quarter columns from the SQL result
 
-## Generate columns from database members
-
-SQL selects the distinct quarters from the same authorized, filtered scope. Each result becomes a column path such as `['2026-Q1']`. A requested grand-total column is represented by an empty path with the explicit `grandTotal` kind.
-
-The response carries both paths and their meanings:
+Query distinct quarters using the same company and channel filters as the sales totals. Each quarter becomes a column path such as `['2026-Q1']`. The grand-total column has an empty path and a `grandTotal` kind:
 
 ```json
 {
@@ -176,13 +183,13 @@ The response carries both paths and their meanings:
 }
 ```
 
-Pivot generates headers from this metadata. The browser does not contain a hardcoded list of quarter columns. An inaccessible tenant's `2099-Q9` must never appear in that list.
+Pivot builds its headers from this response. Adding a quarter to the company's sales data can therefore add a report column without changing frontend code. The other company's test quarter, `2099-Q9`, must never appear.
 
-The row window and column window are independent. Changing the native page controls changes `viewport.rowAxis.offset`; it does not advance through the quarter axis. A wider report needs a separate application policy for requesting further column windows.
+Rows and columns have separate windows. The page controls change `viewport.rowAxis.offset`, moving between regions. If a report has more quarter columns than the requested column window allows, your application also needs a way to request those columns.
 
-## Calculate totals from the complete filtered scope
+## Keep grand totals independent of the current page
 
-The fixture runs its member reads and aggregate reads in one database transaction. A cell query adds its row and quarter predicates to the authorized source predicate:
+The example reads the report members and totals in one database transaction. For a single cell, the SQL includes its region and quarter:
 
 ```sql
 SELECT SUM(sales) AS revenue
@@ -190,7 +197,7 @@ FROM sales
 WHERE tenant = ? AND region = ? AND quarter = ?;
 ```
 
-The grand-total query deliberately omits the row-page restriction:
+For the grand total, keep the company filter and leave out the region and quarter:
 
 ```sql
 SELECT SUM(sales) AS revenue
@@ -198,11 +205,11 @@ FROM sales
 WHERE tenant = ?;
 ```
 
-When a channel filter is selected, both queries receive the same additional parameterized channel predicate. Column totals add the quarter predicate but still include every matching region. No total is obtained by adding the visible page's cells.
+When the reader selects a sales channel, both queries receive the same channel filter. Each quarter total also filters by quarter while including every matching region. This is what keeps the total correct as the reader moves between pages.
 
-The response uses `data` for the requested row groups and `summary` for the pinned total cells. Each cell has `__rowPath`, `__columnPath`, coordinate kinds and the stable measure result ID `revenue`. Pivot maps those semantic coordinates into generated grid properties.
+Return the requested row groups in `data` and the pinned total cells in `summary`. Each cell identifies its row path, column path, coordinate kinds and measure ID (`revenue`). Pivot uses those coordinates to put each value in the right cell.
 
-SQL `SUM` returns `null` for an empty group in this example. The backend preserves that value. A business rule that displays a missing combination as zero should be an explicit policy, particularly when adding averages or distinct counts later.
+This example preserves SQL's `null` result for an empty group. Decide whether a missing combination should display as blank or zero before extending the report to averages or distinct counts.
 
 ## Filter facts, then change pages
 
@@ -215,16 +222,16 @@ grid.pivot = {
 };
 ```
 
-Pivot sends the selection as a source predicate, and the backend applies it before aggregation. This is different from SQL `HAVING`, which selects already aggregated groups. The starter rejects `having` because it does not implement that contract; it never silently ignores it.
+The backend applies this channel selection before aggregating sales. Filtering a finished aggregate, such as “regions with revenue above 500,” can use SQL `HAVING` and needs a separate decision about which groups contribute to totals. This example rejects `having` requests because it does not implement that feature.
 
-For a broader implementation, start with the [SQL backend guidance](https://pro.rv-grid.com/guides/pivot/server-side/connect-olap-backend/) and [backend acceptance guidance](https://pro.rv-grid.com/guides/pivot/server-side/backend-validation/). Define whether global totals include groups hidden by an aggregate filter, and test that rule separately from ordinary source filters.
+The [SQL backend guide](https://pro.rv-grid.com/guides/pivot/server-side/connect-olap-backend/) and [backend validation guide](https://pro.rv-grid.com/guides/pivot/server-side/backend-validation/) cover extending the endpoint beyond this fixed report.
 
 ## Test the report and plan for larger datasets
 
 Run `npm run verify:sql` to check the totals across pages, channel filtering, tenant isolation and rejected requests. In the browser, click **Next** and check that the pinned total stays at 1,400. Then select **Online** and check that it drops to 950.
 
-This is a bounded integration example, not a warehouse implementation. It supports at most 1,000 row members and 20 quarter members and uses small aggregate queries per requested coordinate. For a large database, replace that strategy with set-based aggregation and database-side member pagination while preserving the same response contract. Benchmark your actual indexes, fact distribution and query plan.
+The sample keeps the SQL easy to follow: it allows up to 1,000 regions and 20 quarters and runs a small aggregate query for each requested cell. For a large sales database, batch those calculations into set-based queries and page the distinct members in SQL. Check the query plan and indexes against your actual data.
 
-It does not implement hierarchy expansion, subtotals, calculated remote measures, drillthrough, arbitrary sorting, aggregate filters or complete report export. Exporting the currently loaded window is different from exporting every matching group; use the [complete server export contract](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) when that is required.
+This endpoint covers paging, channel filtering and grand totals. Hierarchies, subtotals, calculated measures, drillthrough, arbitrary sorting and aggregate filters need additional backend work. To export all matching groups, implement [complete server export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/); exporting the loaded window would include only the current page.
 
 For local calculations, continue with [weighted averages, percentages and running totals](/blog/javascript-pivot-calculations). For an application that needs analytical output without a grid, see [headless Pivot in Node.js](/blog/headless-pivot-nodejs).
