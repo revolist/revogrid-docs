@@ -8,7 +8,7 @@ imageAlt: "RevoGrid Scheduler showing Cedar Cabin and seven other properties wit
 socialImage: /blog/product-screenshots/react-resource-booking-calendar.jpg
 outline: deep
 date: 2026-12-05
-dateModified: 2026-12-07
+dateModified: 2026-12-08
 publicationOrder: 2
 author: RevoGrid Team
 category: Scheduler
@@ -32,6 +32,10 @@ head:
       content: https://rv-grid.com/blog/react-resource-booking-calendar
 ---
 
+<script setup>
+import BookingCalendarDemo from './react-resource-booking-calendar/BookingCalendarDemo.vue';
+</script>
+
 # Build a React resource booking calendar that prevents double booking
 
 Two people can open the same room calendar, see a free slot, and try to book it at the same time. Preventing a double booking means checking availability and reserving the slot atomically, so only one request can succeed.
@@ -40,31 +44,24 @@ We'll build a React room and equipment calendar with [RevoGrid Scheduler](/jssch
 
 ![RevoGrid Scheduler showing Cedar Cabin and seven other properties with nightly reservations.](/blog/product-screenshots/react-resource-booking-calendar.jpg)
 
-*The live property-booking example uses nightly stays. The room-booking app below uses hourly reservations.*
+*RevoGrid Scheduler in the [property-booking example](https://demo.rv-grid.com/property-booking/react), which uses nightly stays. The interactive room calendar below uses hourly reservations.*
 
 ## Try the React booking calendar
 
-The live React example starts with two adjacent stays in **Cedar Cabin**. Try changing the second one:
+The calendar below uses the same rooms, bookings and maintenance window as the SQLite example. Start with **Reset example**, then try these changes:
 
-1. Double-click **Alex Chen**, booked from **22 to 25 October 2026**.
-2. Change **Check-in** to **2026-10-21**, keep checkout at **2026-10-25**, and choose **Save booking**. The calendar rejects the overlap with **Morgan family**.
-3. Restore **Check-in** to **2026-10-22** and save again. The booking is accepted because it starts on the previous guest's checkout date.
+1. Choose **Move workshop to 11:00**. Room A's workshop moves to 11:00–13:00.
+2. Choose **Try maintenance at 13:00**. The move is rejected, and the workshop stays at 11:00–13:00.
+3. Choose **Try an overlap in Room B**. Moving the workshop to 11:30 would overlap the interview, so it is rejected.
+4. Choose **Book Room B at 12:00**. The new meeting is accepted because the interview ends at 12:00.
 
-<iframe
-  src="https://demo.rv-grid.com/property-booking/react?theme=light"
-  title="React resource booking calendar with overlap and maintenance checks"
-  width="100%"
-  height="720"
-  loading="lazy"
-  style="display:block;border:1px solid var(--vp-c-divider);border-radius:12px;"
-  allowfullscreen
-></iframe>
+<BookingCalendarDemo />
 
-[Open the live React booking example](https://demo.rv-grid.com/property-booking/react)
+You can also drag, resize or double-click a booking. The table beneath the timeline shows the accepted records, so you can check that a rejected edit left the schedule unchanged. On a narrow screen, scroll the timeline horizontally to reach later times.
 
-On a narrow screen, scroll the timeline horizontally or open the full example above.
+[Read the inline React example](https://github.com/revolist/revogrid-docs/tree/main/blog/react-resource-booking-calendar).
 
-The embedded demo keeps reservations in memory. The room-booking app below uses hourly slots and a SQLite API so you can test what happens when two users reserve the same resource.
+This example checks conflicts against the records loaded in your browser and keeps changes in memory. To prevent two different users from reserving the same slot, run the SQLite companion below: its API makes the final booking decision in a database transaction.
 
 ## Run the booking example
 

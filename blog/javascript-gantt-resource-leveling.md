@@ -9,7 +9,7 @@ socialImage: /blog/product-screenshots/javascript-gantt-resource-leveling.jpg
 outline: deep
 date: 2026-12-02
 publicationOrder: 5
-dateModified: 2026-12-07
+dateModified: 2026-12-08
 author: RevoGrid Team
 category: Gantt
 tags:
@@ -30,7 +30,7 @@ head:
 ---
 
 <script setup>
-import DemoWidgetFrame from '../.vitepress/theme/DemoWidgetFrame.vue';
+import ResourceLevelingDemo from './javascript-gantt-resource-leveling/ResourceLevelingDemo.vue';
 </script>
 
 # Resolve overallocated tasks with JavaScript Gantt resource leveling
@@ -41,25 +41,26 @@ Resource leveling resolves this kind of overallocation by moving work to a time 
 
 ![RevoGrid Gantt resource load view showing Alex Morgan at 200% load against 100% capacity.](/blog/product-screenshots/javascript-gantt-resource-leveling.jpg)
 
-*The resource planning demo groups assignments by resource so you can compare planned work with available capacity.*
+*The larger resource planning demo groups assignments by resource. The example below uses two tasks and one engineer so you can see exactly which dates change.*
 
-## Try the live resource planning view
+## Try resource leveling in this article
 
-The live demo uses a larger project with several resources. In **Resource load**, the red periods show assignments that exceed capacity. Try changing the leveling policy and check what remains unresolved:
+This example runs the same React component as the companion app, directly in the page. It starts with both tasks assigned to Sam on July 13–14:
 
-1. In **Warn** mode, compare Alex Morgan's 200% load with his 100% capacity.
-2. Choose **Auto level**. Alex's peak load drops to 100%, while Ravi still has work above his 50% capacity.
-3. Switch to **Task view** to inspect the task dates after leveling.
+1. Leave **Auto-level** off and check the allocation warnings beneath the grid.
+2. Turn on **Auto-level**. The handover notes move to July 15–16; commissioning stays on July 13–14.
+3. Select **Protect handover notes**. The notes keep their original dates, so commissioning moves instead.
+4. Select **Show resource load** to compare Sam's assignments with capacity.
 
-The two-task React example below isolates why the engine chooses one task to move.
+<ResourceLevelingDemo />
 
-<DemoWidgetFrame demo="gantt-resource-planning" framework="react" :initial-height="640" title="Explore assignments and resource capacity in RevoGrid Gantt" />
+The table beneath the timeline shows calculated dates and leveling delays. These changes stay in this browser session; the example does not save a project.
 
-[Open resource planning in a full window](https://demo.rv-grid.com/gantt-resource-planning/react) · [Resource leveling API guide](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/)
+[Explore the larger resource planning demo](https://demo.rv-grid.com/gantt-resource-planning/react) · [Resource leveling API guide](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/)
 
 ## Run the two-task React example
 
-The [companion app](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) isolates Sam's two assignments. It uses pinned Gantt and Pro trial packages:
+The [companion app](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) contains this same component and fixture, plus a working-calendar example. It uses pinned Gantt and Pro trial packages:
 
 ```sh
 git clone https://github.com/revolist/revogrid-docs.git
@@ -68,14 +69,7 @@ npm ci
 npm run dev
 ```
 
-Open the address printed by Vite and choose **Resource leveling**. Try these changes in order:
-
-1. Leave **Auto-level** off. Both tasks occupy July 13–14, and allocation warnings report the overlap.
-2. Turn on **Auto-level**. The handover notes move to July 15–16.
-3. Select **Protect handover notes**. The notes stay on July 13–14, so commissioning moves instead.
-4. Select **Show resource load** to inspect Sam's assignments against capacity.
-
-The **Verify expected dates** button checks these scheduling results. The trial is intended for evaluation; see [trial limitations](/trial) when assessing its bundle size or startup time.
+Open the address printed by Vite and choose **Resource leveling**. The **Verify expected dates** button checks the documented scheduling results. The trial is intended for evaluation; see [trial limitations](/trial) when assessing its bundle size or startup time.
 
 ## Set up two tasks that need the same engineer
 
