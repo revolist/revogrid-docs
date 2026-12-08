@@ -104,6 +104,7 @@ Angular applications typically listen to the same RevoGrid lifecycle events as o
 
 ## Related guides
 
+- [Connect RevoGrid to an external store](/guide/external-data)
 - [Programmatic Grid Control](/guide/programmatic-control)
 - [Advanced Configuration](/guide/advanced-configuration)
 - [Event Patterns and Lifecycles](/guide/events-guide)

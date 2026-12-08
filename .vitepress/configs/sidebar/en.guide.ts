@@ -40,6 +40,10 @@ const coreGridSidebar: DefaultTheme.SidebarItem[] = [
         link: '/guide/data-sync',
       },
       {
+        text: 'Connect an External Store',
+        link: '/guide/external-data',
+      },
+      {
         text: 'State Persistence',
         link: '/guide/state-persistence',
       },

@@ -15,6 +15,8 @@ When you work with any JS Data Grid or complex component, most of the time the f
 
 Once that is clear, integration becomes much easier.
 
+For an imperative store or observable that publishes row snapshots, see [Connect RevoGrid to an external store](/guide/external-data) for the React, Vue 3, and Angular wrapper components.
+
 ## Start with ownership
 
 | Approach | What it means | Use it when |

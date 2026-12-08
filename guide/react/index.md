@@ -93,6 +93,7 @@ RevoGrid depends on browser APIs, so server-rendered React environments should l
 
 ## Related guides
 
+- [Connect RevoGrid to an external store](/guide/external-data)
 - [Programmatic Grid Control](/guide/programmatic-control)
 - [Advanced Configuration](/guide/advanced-configuration)
 - [Grid Performance and Virtualization](/guide/performance)
