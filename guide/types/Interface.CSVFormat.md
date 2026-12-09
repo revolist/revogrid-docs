@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.5](README.md) / CSVFormat
+[RevoGrid Documentation v4.33.0](README.md) / CSVFormat
 
 # Interface: CSVFormat
 
@@ -10,10 +10,10 @@
 
 | Property | Type | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ |
-| `bom` | `boolean` | - | [src/plugins/export/types.ts:23](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/types.ts#L23) |
-| `columnDelimiter` | `string` | - | [src/plugins/export/types.ts:24](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/types.ts#L24) |
-| `encoding` | `string` | [`FormatterOptions`](Interface.FormatterOptions.md).`encoding` | [src/plugins/export/types.ts:13](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/types.ts#L13) |
-| `fileKind` | `"csv"` | - | [src/plugins/export/types.ts:22](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/types.ts#L22) |
-| `filename?` | `string` | - | [src/plugins/export/types.ts:26](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/types.ts#L26) |
-| `mime` | `string` | [`FormatterOptions`](Interface.FormatterOptions.md).`mime` | [src/plugins/export/types.ts:12](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/types.ts#L12) |
-| `rowDelimiter` | `string` | - | [src/plugins/export/types.ts:25](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/types.ts#L25) |
+| `bom` | `boolean` | - | [src/plugins/export/types.ts:23](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/types.ts#L23) |
+| `columnDelimiter` | `string` | - | [src/plugins/export/types.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/types.ts#L24) |
+| `encoding` | `string` | [`FormatterOptions`](Interface.FormatterOptions.md).`encoding` | [src/plugins/export/types.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/types.ts#L13) |
+| `fileKind` | `"csv"` | - | [src/plugins/export/types.ts:22](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/types.ts#L22) |
+| `filename?` | `string` | - | [src/plugins/export/types.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/types.ts#L26) |
+| `mime` | `string` | [`FormatterOptions`](Interface.FormatterOptions.md).`mime` | [src/plugins/export/types.ts:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/types.ts#L12) |
+| `rowDelimiter` | `string` | - | [src/plugins/export/types.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/types.ts#L25) |

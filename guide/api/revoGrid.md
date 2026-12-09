@@ -1,8 +1,3 @@
----
-description: Look up RevoGrid properties, events and methods for editing, filtering, selection, sizing and data updates. Find the TypeScript signatures and event payloads.
----
-
-# RevoGrid API Reference
 
 <!-- Auto Generated Below -->
 
@@ -50,7 +45,7 @@ All complex property types such as `ColumnRegular`, `ColumnProp`, `ColumnDataSch
 | `noHorizontalScrollTransfer` | `no-horizontal-scroll-transfer` | Prevents horizontal scroll state from being mirrored across viewport sections.                                                                                                                                                                                                                                  | `boolean`                                                                                                                                                                                                                     | `false`     |
 | `pinnedBottomSource`         | --                              | Pinned bottom Source: {[T in ColumnProp]: any} - defines pinned bottom rows data source.                                                                                                                                                                                                                        | `DataType[]`                                                                                                                                                                                                                  | `[]`        |
 | `pinnedTopSource`            | --                              | Pinned top Source: {[T in ColumnProp]: any} - defines pinned top rows data source.                                                                                                                                                                                                                              | `DataType[]`                                                                                                                                                                                                                  | `[]`        |
-| `plugins`                    | --                              | Custom grid plugins. Can be added or removed at runtime. Every plugin should be inherited from BasePlugin class.  For more details check [Plugin guide](https://rv-grid.com/guide/plugin/)                                                                                                                      | `(typeof BasePlugin)[]`                                                                                                                                                                                                       | `[]`        |
+| `plugins`                    | --                              | Custom grid plugins. Can be added or removed at runtime. Each plugin is either a class extending BasePlugin or a definition created with `definePlugin`.  For more details check [Plugin guide](https://rv-grid.com/guide/plugin/)                                                                              | `GridPlugin[]`                                                                                                                                                                                                                | `[]`        |
 | `range`                      | `range`                         | When true, user can select a cell range. Required for range-based clipboard fill.                                                                                                                                                                                                                               | `boolean`                                                                                                                                                                                                                     | `false`     |
 | `readonly`                   | `readonly`                      | When true, grid in read only mode.                                                                                                                                                                                                                                                                              | `boolean`                                                                                                                                                                                                                     | `false`     |
 | `registerVNode`              | --                              | Register new virtual node inside of grid. Used for additional items creation such as plugin elements. Should be set before grid render inside of plugins. Can return VNode result of h() function or a function that returns VNode. Function can be used for performance improvement and additional renders.    | `(VNode \| ((c: ExtraNodeFuncConfig) => VNode))[]`                                                                                                                                                                            | `[]`        |
@@ -208,15 +203,16 @@ Type: `Promise<FocusedData | null>`
 
 
 
-### `getPlugin<T extends PluginBaseComponent>(plugin: string | (new (...args: any[]) => T)) => Promise<T | undefined>`
+### `getPlugin<T extends object = PluginBaseComponent>(plugin: string | (new (...args: any[]) => T) | FunctionalPlugin<T>) => Promise<T | undefined>`
 
 Get an active plugin by constructor or case-insensitive stable name.
+For a `definePlugin` definition, resolves to the API its setup returned.
 
 #### Parameters
 
-| Name     | Type                                    | Description |
-| -------- | --------------------------------------- | ----------- |
-| `plugin` | `string \| (new (...args: any[]) => T)` |             |
+| Name     | Type                                                           | Description |
+| -------- | -------------------------------------------------------------- | ----------- |
+| `plugin` | `string \| FunctionalPlugin<T> \| (new (...args: any[]) => T)` |             |
 
 #### Returns
 

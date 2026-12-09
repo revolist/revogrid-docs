@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.32.5](README.md) / CSVFormatter
+[RevoGrid Documentation v4.33.0](README.md) / CSVFormatter
 
 # Type Alias: CSVFormatter()
 
@@ -19,4 +19,4 @@ type CSVFormatter: (options: Partial<CSVFormat>, data: DataInput) => string;
 
 ## Defined in
 
-[src/plugins/export/csv.ts:15](https://github.com/revolist/revogrid/blob/b7ca1aa5eefc0ce088e8b1f02aa575df92496059/src/plugins/export/csv.ts#L15)
+[src/plugins/export/csv.ts:15](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/csv.ts#L15)
