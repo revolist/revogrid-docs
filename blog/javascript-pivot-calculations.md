@@ -1,11 +1,12 @@
 ---
-title: "JavaScript Pivot Calculations and Weighted Averages"
-description: "Calculate weighted averages, percentage shares, period changes and running totals with RevoGrid Pivot. Verify every result against a small sales fixture."
-excerpt: "A weighted grand total must come from the original numerator and denominator, not an average of visible averages."
+title: "JavaScript Pivot Calculations: Weighted Averages and Running Totals"
+description: "Change an order in a live JavaScript Pivot table to see how weighted averages, revenue share, running totals and quarter-over-quarter growth are calculated."
+excerpt: "Four orders have an average price of $20 per order line and $20.83 per unit. Change the quantity and see how the regional and quarterly reports respond."
 cardTitle: "Weighted averages and running totals"
 date: 2026-12-01
 author: RevoGrid Team
 category: Pivot
+dateModified: 2026-12-09
 publicationOrder: 6
 tags:
   - Pivot Table
@@ -13,7 +14,7 @@ tags:
   - Analytics
   - JavaScript
 image: /blog/tutorial-covers/javascript-pivot-calculations.webp
-imageAlt: "A Pivot table with a highlighted total row sits beside a grouped bar chart and a calculation strip."
+imageAlt: "The regional sales report shows $250 in revenue and a weighted price of $20.83 per unit."
 outline: deep
 head:
   - - link
@@ -21,30 +22,23 @@ head:
       href: https://rv-grid.com/blog/javascript-pivot-calculations
 ---
 
-# Calculate weighted averages, percentages and running totals in JavaScript Pivot
+<script setup>
+import CalculationReport from './javascript-pivot-calculations/CalculationReport.vue'
+</script>
 
-The four orders in this example bring in 250 across 12 units. The average selling price per unit is about 20.83. To get that number at every level of a Pivot table, divide total revenue by total quantity after grouping the rows.
+# Weighted averages and running totals in a JavaScript pivot table
 
-In RevoGrid Pivot, a formula measure divides two aggregate sums. The same report also shows each region’s share of revenue. A second view orders the quarters so you can calculate running revenue and compare each quarter with the previous one.
+Four orders have unit prices of $10, $20, $20 and $30. Average the four prices and you get $20. The four orders brought in $250 for 12 units, though, so the average selling price was **$20.83 per unit**. The larger orders account for the difference.
 
-![A Pivot table with a highlighted total row sits beside a grouped bar chart and a calculation strip.](/blog/tutorial-covers/javascript-pivot-calculations.webp)
+## Change an order and compare the results
 
-[Pivot product](/pivot/javascript-pivot-table) · [Calculated values and live example](https://pro.rv-grid.com/guides/pivot/concepts/calculations/) · [Percentage examples](https://pro.rv-grid.com/guides/pivot/concepts/percentages/) · [Runnable source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
+The report starts with two units on the $30 order. Change it to six. South earns another $120, bringing total revenue to $370 across 16 units. The overall price per unit rises to **$23.13**. Switch to **By quarter** to see how those same four extra units narrow the second quarter’s revenue decline.
 
-## Run the numerical example
+<CalculationReport />
 
-From `examples/pivot-workflows` in the documentation repository:
+The report runs RevoGrid Pivot in your browser. The tables and arithmetic below use the original two-unit order. Choose **2 units** to follow along.
 
-```bash
-npm ci
-npm run calculations
-```
-
-Use Node 24.13 or later. The script runs the report with `@revolist/pivot/headless` and prints the results. It stops with an error if a calculation differs from the expected value.
-
-The example uses a V1 report. The app prepares two numeric fields, and Pivot uses them to calculate the weighted price.
-
-## Start with a fixture small enough to calculate by hand
+## How order quantity changes the average selling price
 
 | Region | Quarter | Unit price | Quantity | Revenue |
 | --- | --- | ---: | ---: | ---: |
@@ -53,7 +47,7 @@ The example uses a V1 report. The app prepares two numeric fields, and Pivot use
 | South | 2026-Q1 | 20 | 6 | 120 |
 | South | 2026-Q2 | 30 | 2 | 60 |
 
-North contains one order; South contains three. The report's expected results are:
+North sold one unit. South sold eleven. Grouping by region gives each unit the same weight in the final row.
 
 | Region | Revenue | Share of revenue | Eligible quantity | Weighted unit price |
 | --- | ---: | ---: | ---: | ---: |
@@ -63,7 +57,7 @@ North contains one order; South contains three. The report's expected results ar
 
 The grand-total weighted price is `250 / 12`. Averaging the regional prices gives `(10 + 240 / 11) / 2`, or approximately **15.9091**. Averaging the four order prices gives **20**. Both answer different questions from “what was the average selling price per unit?”
 
-## Prepare paired numerator and denominator inputs
+## Handle missing prices and quantities
 
 For each fact, the application creates:
 
@@ -87,7 +81,7 @@ Pairing matters. If an order has a missing price and quantity 100, including tho
 
 If returns use negative quantities in your application, define their financial meaning before changing the validation. A zero denominator has no weighted average; display the resulting missing value rather than inventing a price of zero.
 
-## Divide aggregates at the current Pivot coordinate
+## Calculate weighted price for each region and the grand total
 
 Register the materialized columns as physical fields and give every measure a stable ID:
 
@@ -123,9 +117,9 @@ const measures = [
 ];
 ```
 
-The formula references **measure IDs**, not source properties or generated column names. At North, it divides 10 by 1. At South, it divides 240 by 11. At the grand total, it divides 250 by 12. It never averages the already calculated regional prices.
+The formula references **measure IDs**, not source properties or generated column names. At North, it divides 10 by 1. At South, it divides 240 by 11. At the grand total, it divides 250 by 12. Each of those three prices comes from the orders included in that row.
 
-The helper measures remain part of the analytical report. The example's custom printed table chooses which outputs to display; it does not delete formula dependencies from the report. When building a custom presentation, retain the supporting measures and choose the visible output deliberately.
+Keep both helper measures in the report even if the screen only shows the final price. Pivot needs their IDs to evaluate the division.
 
 Formula references read underlying aggregate values by default. If a formula should consume another measure's calculated percentage instead, use `referenceValues: 'calculated'` and test that interpretation. The [analytical semantics guide](https://pro.rv-grid.com/guides/pivot/concepts/analytical-semantics/) explains these two stages and the treatment of missing comparisons.
 
@@ -145,7 +139,7 @@ Revenue share requires no application division:
 
 The numeric results are **0.04** and **0.96**. A percentage formatter displays them as 4% and 96%; it does not change the stored numbers. Multiplying by 100 and then applying a percentage formatter would display the wrong values.
 
-The denominator should follow the intended source scope. Filtering source facts changes that scope. Merely hiding a total row or showing a subset of the analytical result is not a reason to sum visible rows and invent a new denominator. Verify the [percentage behavior](https://pro.rv-grid.com/guides/pivot/concepts/percentages/) that matches your report layout.
+Which sales count toward the denominator? Filter the source to South before running the report and South contributes 100% of the remaining revenue. Hide the grand-total row in the original report and South still contributes 96% of the same $250. [Percentage calculations in Pivot](https://pro.rv-grid.com/guides/pivot/concepts/percentages/)
 
 ## Calculate running revenue and change from the previous quarter
 
@@ -186,16 +180,18 @@ The second percentage is `(60 - 190) / 190`. Q1's comparison is `null`, not a de
 
 Sequence calculations require an intentional analytical order. The fixture supplies Q1 before Q2 with unambiguous period keys and asserts the resulting sequence. Localized display labels such as “January” and “February,” or a user's presentation sort, are not a substitute for defining the business calendar. Supply and verify the desired ordering when adapting the report to months, fiscal periods or multiple years.
 
-## The weighted-average helper and current limits
+## Run the calculations in Node.js
 
-The [aggregation documentation](https://pro.rv-grid.com/guides/pivot/concepts/aggregations/) also exposes `createPivotWeightedAverage({ id, valueFieldId, weightFieldId })`. It constructs paired derived fields and formula dependencies for a **V2 local report**. It is not a SQL expression generator, and a server adapter must implement its own equivalent calculation contract.
+The [runnable example](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows) uses the same V1 reports as the interactive table. With Node 24.13 or later, run these commands from the documentation repository:
 
-Use the V1 formula above if you are following this example with the public trial. The V2 helper failed in trial versions 4.5.1 and 4.5.2 with `Cannot read properties of undefined (reading '2')`. Test the V2 helper with the package you plan to deploy before choosing it.
+```bash
+cd examples/pivot-workflows
+npm ci
+npm run calculations
+```
 
-Three checks to make when you adapt the report:
+The script checks each regional share, the weighted grand total, both quarterly comparisons and the order with a missing price. It compares unrounded ratios within a small tolerance. Keep display rounding at the end of the calculation. For accounting reports, choose a currency and decimal precision before combining orders.
 
-- Use a tolerance when comparing JavaScript floating-point ratios in tests. Choose a decimal arithmetic policy if the report needs exact currency calculations.
-- Validate missing values, numeric text, and currencies before preparing the inputs.
-- For a server-backed report, implement the equivalent calculations on the backend, including the grand total.
+For a new V2 local report, the [weighted-average helper](https://pro.rv-grid.com/guides/pivot/concepts/aggregations/) can build the paired fields and formula dependencies for you. If the database supplies your totals, divide the sum of eligible amounts by the sum of eligible quantities in the query, including at the grand total.
 
 Use [the SQL Pivot tutorial](/blog/server-side-javascript-pivot-sql) when the database should own aggregation. Use [headless Pivot in Node.js](/blog/headless-pivot-nodejs) when the application needs report files or a custom interface without a grid element.

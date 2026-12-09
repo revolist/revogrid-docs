@@ -1,9 +1,10 @@
 ---
-title: "Headless Pivot in Node.js for CSV and XLSX Exports"
-description: "Run RevoGrid Pivot in Node.js, inspect a committed analytical model and export CSV, XLSX and HTML through the headless controller."
-excerpt: "Use the Pivot engine for report jobs and custom analytics interfaces without mounting a data grid."
+title: "Export a Pivot Table to CSV and Excel in Node.js"
+description: "Build a headless Pivot table in Node.js, calculate regional sales, and export CSV, Excel or HTML. Try the report and download its output in the article."
+excerpt: "Four orders become a regional sales report. Run the same calculation in a Node job, a downloadable workbook, and a custom report preview."
 cardTitle: "Run Pivot reports without a browser"
 date: 2026-11-27
+dateModified: 2026-12-09
 author: RevoGrid Team
 category: Pivot
 publicationOrder: 10
@@ -13,7 +14,7 @@ tags:
   - Headless
   - Export
 image: /blog/tutorial-covers/headless-pivot-nodejs.webp
-imageAlt: "A terminal runs a Pivot report and sends the results to table, spreadsheet and webpage files."
+imageAlt: "Regional sales export showing four source orders, sales of 70.00 and an average order of 17.50."
 outline: deep
 head:
   - - link
@@ -21,26 +22,36 @@ head:
       href: https://rv-grid.com/blog/headless-pivot-nodejs
 ---
 
-# Run a headless Pivot report in Node.js and export the results
+<script setup>
+import ReportExport from './headless-pivot-nodejs/ReportExport.vue'
+</script>
 
-Use `createPivotController` from `@revolist/pivot/headless` to run a Pivot report directly in Node.js. Pass in a report definition and the source records, call `refresh()`, then read the result or export it to CSV, XLSX or HTML.
+# Export a Pivot table to CSV and Excel in Node.js
 
-The example groups four orders by region and writes the report files to disk. The same controller works in a background job or behind a custom interface. Your application supplies the data and handles permissions and delivery.
+The sales team wants the same regional totals in its dashboard and its Friday spreadsheet. If you calculate them twice, one small decision can change the answer. North has one order worth 10. South has three worth 20 each. Give both regions equal weight and you get an average order of 15. Read all four orders and you get 17.50.
 
-![A terminal runs a Pivot report and sends the results to table, spreadsheet and webpage files.](/blog/tutorial-covers/headless-pivot-nodejs.webp)
+A headless Pivot controller lets both outputs use the same calculation. It groups the orders, calculates the grand total, and exposes a result you can render as a table or write to a file. Here’s the report you’ll build.
 
-[Pivot product](/pivot/javascript-pivot-table) · [Headless feature guide](https://pro.rv-grid.com/guides/pivot/headless/) · [Controller reference and live example](https://pro.rv-grid.com/guides/pivot/concepts/headless-controller/) · [Complete executable source](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows)
+![Regional sales export showing four source orders, sales of 70.00 and an average order of 17.50.](/blog/tutorial-covers/headless-pivot-nodejs.webp)
+
+## Try the report and download a file
+
+Choose **South** to run the report on three orders. The sales total becomes 60 and the average becomes 20. Download the workbook, switch back to **All regions**, and download a CSV. Both files include the grand total from the run you selected.
+
+<ReportExport />
+
+The preview runs the headless controller in your browser. The Node job below uses the same report definition and orders, then writes the output to disk. Select **JSON** to inspect the saved report layout, or **HTML** for a table you can print.
 
 ## Run a complete reporting job
 
-From `examples/pivot-workflows` in the documentation repository:
+Clone the [documentation repository](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows) and run the job with Node 24.13 or later:
 
 ```bash
+git clone https://github.com/revolist/revogrid-docs.git
+cd revogrid-docs/examples/pivot-workflows
 npm ci
 npm run headless
 ```
-
-Use Node 24.13 or later. The example runs with the pinned trial packages and needs only the supplied sales records.
 
 The program creates four files in its local `output` directory:
 
@@ -51,7 +62,7 @@ The program creates four files in its local `output` directory:
 | `sales.html` | An HTML table suitable for a host print workflow |
 | `report.json` | The portable report definition for later restoration |
 
-The example's public trial aliases keep trial restrictions enabled. For licensed deployment, follow the [installation instructions](https://pro.rv-grid.com/guides/installation/) and replace the aliases. Access to a headless import does not change the product's commercial license.
+The companion project pins the trial packages. For a licensed deployment, replace those aliases using the [installation guide](https://pro.rv-grid.com/guides/installation/).
 
 ## Define a report independently of the interface
 
@@ -90,7 +101,7 @@ const report = {
 
 `version: 1` refers to the portable report schema. The report stores the layout and measure definitions, and the caller supplies the source records.
 
-The execution pin records that this report uses local aggregation. Restoring a saved layout should not silently move it onto a different backend with different count, null or precision semantics.
+`aggregationSemantics: 'local'` records where the aggregation runs. If you later move the report to SQL, check how the database handles counts, missing values, and numeric precision before comparing the two outputs.
 
 ## Execute first, then inspect the committed model
 
@@ -124,7 +135,7 @@ The body contains North and South. The grand total belongs to `pinnedBottomSourc
 
 All four orders count toward the grand-total average, so the result is `70 / 4 = 17.5`. Averaging the two regional averages would give 15 because it would give North and South equal weight. The example checks for 17.5 before writing the exports.
 
-The fixture intentionally contains finite numbers. It does not rely on implicit conversion of user-entered strings or missing values. If an application accepts those inputs, validate them or define an explicit numeric policy before aggregation.
+All four order amounts are numbers. If you also accept blank amounts, decide whether a blank represents an unknown price or a zero-value order before passing the records to Pivot. That choice changes the denominator.
 
 ## Use the generated columns to read values
 
@@ -148,9 +159,9 @@ await writeFile('output/sales.html', controller.buildPrintTable());
 await writeFile('output/report.json', controller.exportReportJson());
 ```
 
-CSV is returned as text; XLSX is returned as a byte array. File creation is ordinary Node application code. The controller does not choose a filesystem path or upload files on your behalf.
+CSV is returned as text; XLSX is returned as a byte array. Pass the CSV string straight to `writeFile` and write the XLSX bytes without a text encoding. Keep these calls inside the successful refresh branch, before the controller is disposed.
 
-The local export contains both regions and the grand total. For a remote, paged report, the loaded window may represent only part of the result. Calling the ordinary visible export methods is not proof of complete server export. Use the separate [complete server report contract](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) when all filtered groups must be included.
+The local export contains both regions and the grand total. For a remote, paged report, the browser may hold only the first page. Exporting that view can silently leave other regions out of the workbook. Use the separate [complete server report contract](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) when all filtered groups must be included.
 
 ## Handle a failed report refresh
 
@@ -199,8 +210,6 @@ If a report comes from an untrusted user, apply your field and operation policy 
 | An interactive RevoGrid Pivot already on a page | Existing Pivot plugin and its authoring controller |
 | A warehouse report over data that should remain in the database | Server adapter and backend aggregation |
 
-Headless means the workflow does not require the grid element. It does not promise a smaller dependency footprint: the headless subpath shares runtime modules with the package. Local execution still needs the source data in the Node process; it is not automatically a streaming aggregation engine or SQL pushdown layer.
-
-This example uses a local V1 report. See the [calculation tutorial](/blog/javascript-pivot-calculations#The-weighted-average-helper-and-current-limits) for the V2 trial compatibility issue.
+The Node job can run on a schedule without opening a browser. It still loads the source orders into process memory. If the orders already live in a warehouse and exceed the worker’s memory budget, group them in the database and return the aggregated rows.
 
 For weighted measures and sequence calculations, continue with [the numerical calculation walkthrough](/blog/javascript-pivot-calculations). For database-owned calculations, use [the working SQL Pivot endpoint](/blog/server-side-javascript-pivot-sql).

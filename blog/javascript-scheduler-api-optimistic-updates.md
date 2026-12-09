@@ -1,14 +1,15 @@
 ---
-title: "JavaScript Scheduler API with Optimistic Updates"
+title: "JavaScript Scheduler API: Optimistic Updates and Rollback"
 description: 'Load RevoGrid Scheduler events by visible date range and resource, persist optimistic edits, roll back rejected saves, and recover writes after a lost response.'
-excerpt: 'Build a real range-loading API and distinguish a rejected save from a write whose response never arrived.'
+excerpt: 'Move a room booking, lose the server’s reply, and recover the saved time using the operation receipt.'
 cardTitle: 'Scheduler APIs, optimistic edits and recovery'
 image: /blog/tutorial-covers/javascript-scheduler-api-optimistic-updates.webp
-imageAlt: "A booking moves to a new slot on a schedule and connects to a confirmed server receipt."
+imageAlt: "Room A’s workshop and Room B’s interview at 11:00, with an accepted receipt confirming the workshop move."
 socialImage: /blog/tutorial-covers/javascript-scheduler-api-optimistic-updates.webp
 outline: deep
 date: 2026-11-29
 publicationOrder: 8
+dateModified: 2026-12-09
 author: RevoGrid Team
 category: Scheduler
 tags:
@@ -31,13 +32,25 @@ head:
       content: https://rv-grid.com/blog/javascript-scheduler-api-optimistic-updates
 ---
 
-# Connect a JavaScript Scheduler to an API with optimistic updates and rollback
+<script setup>
+import BookingReceipts from './javascript-scheduler-api-optimistic-updates/BookingReceipts.vue'
+</script>
 
-You move a workshop to 11:00. The server saves it, but the reply never reaches the browser. The safest next step is to look up that operation’s receipt. A confirmed rejection rolls the edit back. A missing reply leaves it pending until the client can recover the outcome.
+# Save JavaScript Scheduler edits with optimistic updates and rollback
 
-This example connects [RevoGrid Scheduler](/jsscheduler) to a local API that loads the visible date range and saves edits with receipts. The screen uses React. The remote configuration and HTTP protocol also apply to JavaScript, Vue and Angular.
+A customer asks to move a workshop from 09:00 to 11:00. You move the booking, its bar jumps two hours, and then the connection drops. Can you promise the customer the room? Only if you know whether the server saved the change.
 
-![A booking moves to a new slot on a schedule and connects to a confirmed server receipt.](/blog/tutorial-covers/javascript-scheduler-api-optimistic-updates.webp)
+[RevoGrid Scheduler](/jsscheduler) can show a proposed move immediately. A rejected save sends the bar back. A lost reply leaves a different question open: did the server commit before the connection closed? Giving each move an operation ID lets the client look up the answer without booking the room twice.
+
+![Room A’s workshop and Room B’s interview at 11:00, with an accepted receipt confirming the workshop move.](/blog/tutorial-covers/javascript-scheduler-api-optimistic-updates.webp)
+
+## Try a rejected move and a lost reply
+
+Choose **Reject move** and move the workshop. Watch the proposed time, then compare it with the stored start when the rejection arrives. Next choose **Save, then lose reply**. The stored time changes, but the client has to **Look up receipt** before it can confirm the move.
+
+<BookingReceipts />
+
+The timeline runs the Scheduler command protocol. The API callbacks keep bookings and receipts in this page’s memory so you can control exactly when the reply goes missing. The companion app below makes the same round trip over HTTP and keeps receipts in SQLite.
 
 ## Run the API example
 
@@ -139,7 +152,7 @@ Read `query` settings control cache freshness and refetch behavior. They do not 
 
 Suppose the server saves 11:00–13:00, then the connection closes before the response reaches the browser. Automatically restoring 09:00–11:00 would make the screen disagree with the database. Retrying with a new operation ID could apply a write twice.
 
-The legacy `commitMutation` callback treats a thrown error as rejection. The receipt-based `remote.commands` path distinguishes the outcomes:
+The `commitMutation` callback treats a thrown error as rejection. The receipt-based `remote.commands` path distinguishes the outcomes:
 
 ```mermaid
 stateDiagram-v2
@@ -213,5 +226,3 @@ During a manual drag, inspect both the visible position and the server's event d
 This example recovers unknown commands while the mounted scheduler still owns them. Recovery after a browser reload or destroyed view needs an application-owned persisted command ledger; the plugin's in-memory request list is insufficient. Shared read caches should also be scoped to the same dataset, schema, tenant and authorization boundary.
 
 The local server intentionally has no login and accepts one resource per event. Before deploying a backend, add authenticated scope, per-resource authorization, request/receipt schema checks and domain-specific rules. For the booking transaction itself, continue with [preventing double booking](/blog/react-resource-booking-calendar). For staffing demand, see the [React shift planner](/blog/react-employee-shift-planner).
-
-Explore [RevoGrid Scheduler](/jsscheduler), the [live demos](/demo/event-scheduler), and the [complete remote-data guide](https://pro.rv-grid.com/guides/event-scheduler/remote-data/).

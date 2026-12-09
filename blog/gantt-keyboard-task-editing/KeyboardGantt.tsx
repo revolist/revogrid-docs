@@ -17,7 +17,7 @@ import '@revolist/gantt/styles.css';
 type Calendar = NonNullable<GanttPluginConfig['calendars']>[number];
 const plugins = [GanttPlugin];
 
-export function KeyboardGantt() {
+export function KeyboardGantt({ dark = false }: { dark?: boolean }) {
   const project = useMemo<GanttPluginConfig>(
     () => ({
       id: 'release-plan',
@@ -27,7 +27,26 @@ export function KeyboardGantt() {
       timeZone: 'UTC',
       primaryCalendarId: 'standard',
       updatedAt: '2026-07-14T00:00:00.000Z',
-      zoomPreset: 'day-week',
+      zoom: {
+        defaultLevelId: 'release-days',
+        levels: [
+          {
+            id: 'release-days',
+            tickUnit: 'day',
+            tickWidth: 27,
+            headerRows: [
+              { id: 'month', unit: 'month' },
+              {
+                id: 'day',
+                unit: 'day',
+                formatter: (date) => date.slice(8, 10),
+              },
+            ],
+          },
+        ],
+      },
+      timelineRange: { startDate: '2026-07-14', endDate: '2026-07-25' },
+      initialTimelineWidth: (width) => width - (width < 560 ? 134 : 246),
       snap: { unit: 'day', workingTime: true },
       scheduling: { excludeHolidaysFromDuration: true },
     }),
@@ -81,9 +100,8 @@ export function KeyboardGantt() {
   );
   const columns = useMemo(
     () => [
-      createDefaultTaskTableColumn('name'),
-      createDefaultTaskTableColumn('startDate'),
-      createDefaultTaskTableColumn('duration'),
+      { ...createDefaultTaskTableColumn('name'), size: 134 },
+      { ...createDefaultTaskTableColumn('startDate'), size: 112 },
     ],
     [],
   );
@@ -100,7 +118,8 @@ export function KeyboardGantt() {
     <GridControlsProvider>
       <HistoryControls />
       <RevoGrid
-        style={{ height: 250 }}
+        style={{ height: 144 }}
+        theme={dark ? 'darkCompact' : 'compact'}
         plugins={plugins}
         {...ganttProps}
         source={tasks}

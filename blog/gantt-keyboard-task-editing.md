@@ -1,14 +1,14 @@
 ---
-title: "Keyboard Shortcuts for Editing Gantt Tasks"
-description: "Move, resize and undo tasks with keyboard shortcuts in RevoGrid Gantt. See how each edit follows dependencies and working calendars."
-excerpt: "A Gantt chart should make its scheduling commands available without requiring precise pointer gestures."
-cardTitle: "Keyboard editing for Gantt tasks"
+title: "Gantt Chart Keyboard Shortcuts for Moving and Resizing Tasks"
+description: "Try keyboard task editing in a React Gantt chart. Move a task, resize either end, and undo a change that pushes its successor past a weekend."
+excerpt: "Design slips by one day. Build slips by three. Make the edit in a live Gantt chart and see how a dependency carries the change across a weekend."
+cardTitle: "Edit Gantt tasks with the keyboard"
 image: /blog/gantt-keyboard-task-editing.webp
-imageAlt: "Dark Gantt chart with task dependencies, progress bars, and a violet-highlighted development task."
+imageAlt: "July release schedule before and after a keyboard edit. Design moves from Tuesday to Wednesday and Build moves from Friday to Monday."
 socialImage: /blog/gantt-keyboard-task-editing.webp
 outline: deep
 date: 2026-12-02
-dateModified: 2026-12-05
+dateModified: 2026-12-09
 author: RevoGrid Team
 category: Gantt
 tags:
@@ -22,12 +22,6 @@ head:
     - rel: canonical
       href: https://rv-grid.com/blog/gantt-keyboard-task-editing
   - - meta
-    - property: og:title
-      content: "Gantt Chart Keyboard Shortcuts for Task Editing"
-  - - meta
-    - property: og:description
-      content: "Use keyboard shortcuts to move, resize and undo tasks in a React Gantt chart. See how each edit respects dependencies, working calendars and focus."
-  - - meta
     - property: og:type
       content: article
   - - meta
@@ -39,95 +33,54 @@ head:
 import KeyboardGanttDemo from './gantt-keyboard-task-editing/KeyboardGanttDemo.vue';
 </script>
 
-# Gantt Chart Keyboard Shortcuts for Task Editing
+# Move and resize Gantt tasks with keyboard shortcuts
 
-![Dark Gantt chart with task dependencies, progress bars, and a violet-highlighted development task.](/blog/gantt-keyboard-task-editing.webp)
+Design needs three working days. It starts on Tuesday, July 14, and Build can begin on Friday. Move Design one day to the right and its finish lands on Friday. With the weekend closed, Build now has to wait until Monday.
 
+You can make that change with a single arrow key in [RevoGrid Gantt](/gantt). The task table, bars and dependency all reflect the new dates. Undo restores both tasks together.
 
-In RevoGrid Gantt, you can focus a task bar, move or resize it with the keyboard, and undo the change. Keyboard commands use the same scheduling and validation rules as dragging, so an edit can also move dependent tasks.
+## Try moving a task across a weekend
 
-## Try a keyboard task edit
-
-Use Tab to reach the **Design** task bar below, then press Right once. Design starts July 15 instead of July 14 and keeps its three-day duration. Its finish-to-start dependency moves **Build** from Friday, July 17, to Monday, July 20. With the bar still focused, press Ctrl+Z (⌘+Z on macOS) to restore both starting dates.
+1. Tab to the **Design** bar in the timeline. Its focus outline tells you which task will receive the command.
+2. Press **Right** once. Design now starts Wednesday, July 15. Build starts Monday, July 20. Both keep their original durations.
+3. Choose **Undo** above the chart to return Design to July 14 and Build to July 17. **Redo** reapplies the move.
 
 <KeyboardGanttDemo />
 
-For focus, status announcements and task editor checks, see the [Gantt accessibility guide and live example](https://pro.rv-grid.com/guides/gantt/production/accessibility/).
+![July release schedule before and after a keyboard edit. Design moves from Tuesday to Wednesday and Build moves from Friday to Monday.](/blog/gantt-keyboard-task-editing.webp)
 
-## Keyboard commands in RevoGrid Gantt
+The gap between Friday and Monday comes from two settings. The finish-to-start dependency has zero lag, so Build can begin as soon as Design finishes. The project calendar makes Saturday and Sunday nonworking days. Change either setting and the same keypress can produce a different handoff. [How Gantt dependencies work](/blog/javascript-gantt-chart-dependencies) · [Configure working calendars](/blog/javascript-gantt-working-calendars)
 
-Tab into the timeline and focus an editable task bar. The following bindings are scoped to that bar, not to an arbitrary input or the whole document.
+## Keyboard shortcuts for task bars
+
+These commands apply while an editable bar has focus. In a date field or another control, the keys belong to that control.
 
 | Keys | Action |
 | --- | --- |
-| Up / Down | Focus the preceding or following available task bar in current row order |
-| Left / Right | Move the focused task |
-| Shift + Left / Right | Adjust its finish |
-| Alt + Shift + Left / Right | Adjust its start |
-| Enter / Space | Request the task editor when enabled |
-| Undo / Redo controls | Reverse or reapply an accepted change |
+| Up / Down | Focus the previous or next available task bar in row order. |
+| Left / Right | Move the task earlier or later and preserve its duration. |
+| Shift + Left / Right | Resize the task at its finish. |
+| Alt + Shift + Left / Right | Resize the task at its start. On macOS, use Option for Alt. |
+| Enter / Space | Open the task editor when enabled. |
 
-Summary tasks and milestones do not support endpoint resizing. Locked tasks and read-only projects cannot be mutated. Keyboard commands use the same scheduling, validation, cancellation and history paths as timeline interactions.
+To see the difference between moving and resizing, restore the original dates and focus Design again. Press **Shift + Right**. This time its start stays on Tuesday. Extending the finish adds work to Design and can still delay Build. Use the start-edge shortcut when the finish is the boundary you want to keep. Summary tasks and milestones have no independently resizable ends. A locked task or read-only project prevents schedule edits.
 
-The step uses the configured snap unit or the timeline precision: minute/hour precision for those scales and calendar days otherwise. At week, month, quarter and year scales a day step is seven calendar days. Working-time snapping may adjust the effective date; constraints can reject it. Test the actual schedule rather than assuming an arrow always adds exactly one day.
+Press and release the arrow for each step. The example uses a day-scale timeline and snaps to working time. With minute or hour snapping, the arrow proposes one minute or one hour. When day snapping is active on a week, month, quarter or year scale, the proposed step is seven calendar days. The task's calendar and constraints still govern which dates the scheduler accepts.
 
-## Translate gestures into scheduling commands
+## Wire up the React Gantt chart
 
-A timeline drag starts with a pixel coordinate, but the result is a scheduling operation. The same operation should be expressible as a task identity, a proposed date or duration, and a reason for the change.
-
-| User intention | Command |
-| --- | --- |
-| Move task | Shift the task to a proposed date; preserve duration |
-| Resize right edge | Change proposed finish/duration |
-| Resize left edge | Change proposed start/duration |
-| Undo | Restore the previous accepted schedule |
-| Redo | Reapply the accepted schedule |
-
-For every command, resolve the task by ID, apply its calendar and constraints, recompute affected tasks, validate the resulting schedule, publish it and record the accepted operation. Do not implement keyboard movement by directly incrementing a CSS position or replacing a row's startDate without involving the engine.
-
-When dependencies are active, the resulting transaction can affect several tasks. History should restore that transaction's schedule changes, not merely the bar that was focused.
-
-## React example: a project with a dependency
-
-Install the [React grid wrapper](/guide/react/), RevoGrid Pro and [Gantt package](https://pro.rv-grid.com/guides/gantt/introduction/installation/). The Gantt plugin in the released source ensures that Event Manager and History are installed, so a separate history stack is not needed. Use the framework controls provider to put explicit history buttons above the chart.
+Install the [React grid wrapper](/guide/react/), RevoGrid Pro and the [Gantt package](https://pro.rv-grid.com/guides/gantt/introduction/installation/). The component below is the one running in this article. Its two task rows refer to the same calendar. A separate dependency connects their IDs, so renaming a task leaves the link intact.
 
 <<< @/blog/gantt-keyboard-task-editing/KeyboardGantt.tsx
 
-The local project collections stay stable across normal React renders. Replacing the project or task source unnecessarily can reset interaction state and history. For a server-owned project, integrate the [application state](https://pro.rv-grid.com/guides/gantt/server-side/application-state/) and [commands](https://pro.rv-grid.com/guides/gantt/server-side/queries-and-commands/) contracts rather than assuming a local history replay persists remote changes.
+`GanttPlugin` installs the history support used by `HistoryControls`. Let the plugin handle the arrow key. An extra React handler that updates only the focused row can leave Build on Friday after its predecessor has moved. The memoized project and collections also keep an unrelated React render from replacing the chart's inputs during an edit.
 
-## Check the schedule after every key
+If your server owns the plan, saving an edit is a separate step. Send the proposed change through your application's command handler and apply the schedule the server accepts, including any affected successors. Give a failed save its own status message so someone using the keyboard knows whether the edit persisted. [Server-owned project state](https://pro.rv-grid.com/guides/gantt/server-side/application-state/) · [Queries and commands](https://pro.rv-grid.com/guides/gantt/server-side/queries-and-commands/)
 
-For the two-task fixture above, take a snapshot of both task dates and durations before each action. First move Design right on a weekday and check whether Build must be rescheduled according to the project's dependency rules. Then resize Design's finish. The expected invariant is that the accepted result is a valid schedule for the configured calendar, not just a changed bar width.
+## Check focus, history and announcements
 
-| Test | What to assert |
-| --- | --- |
-| Move task with Left / Right | Task ID is unchanged; accepted dates reflect snap and calendar; duration is preserved |
-| Resize finish | Start is unchanged unless scheduling rules require another result; accepted duration/finish is consistent |
-| Resize start | Finish/duration reflect the accepted edit; no invalid interval is committed |
-| Move across weekend | Calendar and configured snapping are respected |
-| Dependency cascade | Related tasks match the scheduler result |
-| Undo, then Redo | Every affected date and duration matches the corresponding captured state |
-| Locked or read-only task | No mutation and no new accepted history operation |
-| Up / Down across virtual rows | Focus follows the displayed task identity and scrolls when necessary |
-| Sort, collapse or remove a focused task | Focus stays on a valid element or recovers to an available task/grid |
-| Open and close task editor | Focus returns to the bar when it is still rendered |
+Start with the two dates in the diagram. After the move, read the dates in the task table, then undo and redo. Check the duration of both tasks each time. This catches a partial undo that restores Design but leaves Build starting on Monday.
 
-Repeat at multiple zoom levels. Test keyboard repeat as well as a single press, invalid constraints, milestones and summary tasks. Inspect the accessible name, status announcements and date fields; a screenshot alone cannot verify the result.
+Next, press **Down** from Design to reach Build, open its editor and close it. Check where focus returns before pressing the next key. On a longer plan, repeat with a task near the edge of the viewport, then with a collapsed group. A virtualized timeline recycles elements as rows scroll, so follow the task name as well as the visible focus ring.
 
-## Focus and status announcements are part of the editing contract
-
-A virtualized timeline cannot keep every task bar in the DOM. RevoGrid exposes a task-bar Tab entry in the rendered viewport, with Up and Down navigation between available tasks. It has focus recovery for several row removal, collapse and source replacement cases. Other combinations of filtering, collapsing and remote updates can still need application-level handling.
-
-The task bar exposes schedule and keyboard instructions through an accessible description. Successful Undo and Redo and interaction changes use a status region. Applications can localize the messages through `labels.interaction`, including `keyboardTaskHelp`, `keyboardTaskMoveHelp`, `keyboardTaskChanged`, `historyUndo` and `historyRedo`.
-
-Keep the focus ring visible and the task editor or an equivalent non-dragging pointer alternative available. Do not treat keyboard access as a complete accessibility compliance claim. Test supported screen readers, browser/OS combinations, zoom and forced colors. Remote save outcomes need their own announcements. Progress changes and dependency creation may require alternative table or form controls.
-
-## Compare keyboard support at the command level
-
-[Bryntum Gantt's keyboard documentation](https://bryntum.com/docs/guide/Gantt/quick-start/api/Gantt/view/Gantt) lists Gantt-specific indent and outdent commands and inherited Grid keyboard actions. [Syncfusion Gantt accessibility documentation](https://ej2.syncfusion.com/react/documentation/gantt/accessibility) describes row/cell navigation, task editing dialogs and undo/redo shortcuts. Both provide meaningful keyboard workflows.
-
-For an evaluation, distinguish navigating a Gantt chart or opening an editor from moving and resizing a focused bar directly. Test whether keyboard and pointer changes use the same scheduling and undo semantics in the versions you are evaluating. The RevoGrid workflow documented here includes those direct timeline commands; this does not establish that competing products cannot be configured to do the same.
-
-For more on the scheduling model, see [JavaScript Gantt chart dependencies](/blog/javascript-gantt-chart-dependencies) and [Gantt scheduling engine documentation](https://pro.rv-grid.com/guides/gantt/scheduling/engine/). Explore the [Gantt demo](/demo/gantt) and [Pro trial](/trial) with your own calendar and constraints.
-
-Compare scheduling and interaction features with [Bryntum Gantt](/compare/bryntum-gantt-alternative) and [Syncfusion Gantt](/compare/syncfusion-gantt-alternative).
+With a screen reader, the bar's accessible description gives dates, duration and keyboard help. Listen for the updated schedule after moving the bar and for the history announcement after undo. To translate those messages, set the project's `labels.interaction` entries, including `keyboardTaskHelp`, `keyboardTaskChanged`, `historyUndo` and `historyRedo`. [Gantt accessibility guide and live example](https://pro.rv-grid.com/guides/gantt/production/accessibility/)

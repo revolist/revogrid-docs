@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
   GanttPlugin,
   GanttCalendarEditorPlugin,
@@ -7,8 +7,44 @@ import {
 import { createCalendarProject, withTuesdayHoliday } from './projects';
 import { ScenarioGrid } from './ScenarioGrid';
 
+// The grid owns calendar edits after mounting. Rendering status text must not
+// reapply the initial calendar collection through the React wrapper.
+const CalendarGrid = memo(ScenarioGrid);
 const plugins = [GanttPlugin, GanttCalendarEditorPlugin];
+const formatFinish = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'short',
+  day: 'numeric',
+  month: 'short',
+  hour: '2-digit',
+  minute: '2-digit',
+  timeZone: 'UTC',
+});
+const formatDay = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
 const config: Partial<GanttPluginConfig> = {
+  timelineRange: { startDate: '2026-07-13', endDate: '2026-07-19' },
+  weekStartsOn: 1,
+  zoom: {
+    defaultLevelId: 'workweek',
+    levels: [
+      {
+        id: 'workweek',
+        tickUnit: 'day',
+        tickWidth: 92,
+        headerRows: [
+          {
+            id: 'day',
+            unit: 'day',
+            formatter: (date) => formatDay.format(new Date(date)),
+          },
+        ],
+      },
+    ],
+  },
+  visuals: { taskLabelPlacement: 'outside' },
   scheduling: { excludeHolidaysFromDuration: true },
   dateFormats: {
     timeZone: 'UTC',
@@ -22,12 +58,42 @@ const config: Partial<GanttPluginConfig> = {
   },
 };
 
-export function Calendars() {
+const articleConfig: Partial<GanttPluginConfig> = {
+  ...config,
+  initialCollapsedPane: 'table',
+};
+
+export function Calendars({
+  theme = 'compact',
+  embedded = false,
+}: { theme?: HTMLRevoGridElement['theme']; embedded?: boolean } = {}) {
+  const Heading = embedded ? 'h3' : 'h2';
   const gridRef = useRef<HTMLRevoGridElement>(null);
   const project = useMemo(createCalendarProject, []);
-  const [message, setMessage] = useState(
-    'Expected initial finish: Tuesday July 14 at 11:00 UTC.',
-  );
+  const [message, setMessage] = useState('');
+  const [finish, setFinish] = useState(project.tasks[0].endDate);
+  useEffect(() => {
+    const grid = gridRef.current;
+    if (!grid) return;
+    let active = true;
+    async function readFinish() {
+      const installed = await grid?.getPlugins();
+      const gantt = installed?.find((plugin) => plugin instanceof GanttPlugin);
+      const review = gantt
+        ?.getScheduledTasks()
+        .find((task) => task.id === 'support-review');
+      if (active && review) setFinish(review.endDate);
+    }
+    void readFinish();
+    grid.addEventListener('gridedit', readFinish);
+    return () => {
+      active = false;
+      grid.removeEventListener('gridedit', readFinish);
+    };
+  }, []);
+  useEffect(() => {
+    if (gridRef.current) gridRef.current.theme = theme;
+  }, [theme]);
 
   async function editCalendars() {
     try {
@@ -56,11 +122,7 @@ export function Calendars() {
       const accepted = gantt.setCalendars(
         withTuesdayHoliday(current.calendars),
       );
-      setMessage(
-        accepted
-          ? 'Holiday applied. Expected finish: Wednesday July 15 at 11:00 UTC.'
-          : 'Calendar change was rejected. The current schedule is unchanged.',
-      );
+      setMessage(accepted ? '' : 'The calendar change was rejected.');
     } catch (error) {
       setMessage(
         error instanceof Error ? error.message : 'Cannot update calendars.',
@@ -70,22 +132,25 @@ export function Calendars() {
 
   return (
     <section>
-      <h2>Seven working hours across a split shift</h2>
-      <p>
-        Monday contributes five hours (10–12 and 13–16). The last two hours fall
-        on the next working morning.
-      </p>
+      <Heading>Support review</Heading>
+      <p>7 working hours · Starts Mon 13 Jul at 10:00 UTC</p>
       <div className="controls">
         <button onClick={editCalendars}>Edit working calendars</button>
         <button onClick={addHoliday}>Close Tuesday July 14</button>
       </div>
-      <p role="status">{message}</p>
-      <ScenarioGrid
-        gridRef={gridRef}
-        project={project}
-        config={config}
-        plugins={plugins}
-      />
+      <p className="calendar-finish" role="status">
+        <span>Scheduled finish</span>{' '}
+        <strong>{formatFinish.format(new Date(finish))} UTC</strong>
+        {message && <small>{message}</small>}
+      </p>
+      <div className="calendar-project-view">
+        <CalendarGrid
+          gridRef={gridRef}
+          project={project}
+          config={embedded ? articleConfig : config}
+          plugins={plugins}
+        />
+      </div>
     </section>
   );
 }

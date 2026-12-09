@@ -36,35 +36,54 @@ const validCents = (v: unknown) =>
   Number.isSafeInteger(Number(v)) &&
   Number(v) >= 0 &&
   Number(v) <= 100_000_000;
-const columns: ColumnRegular[] = [
-  {
-    prop: 'product',
-    name: 'Product',
-    readonly: true,
-    sortable: true,
-    size: 95,
-  },
-  {
-    prop: 'revenue',
-    name: 'Revenue (cents)',
-    sortable: true,
-    size: 155,
-    validate: validCents,
-    cellTemplate: (h, { model }) =>
-      renderTargetActual(h, {
-        target: money(model.target),
-        actual: money(model.revenue),
-        detail:
-          model.revenue >= model.target ? 'At or above target' : 'Below target',
-        actualTone: model.revenue >= model.target ? 'positive' : 'warning',
-        label:
-          'Actual ' + money(model.revenue) + ', target ' + money(model.target),
-      }),
-  },
-  { prop: 'target', name: 'Target (cents)', readonly: true, size: 115 },
-];
+function dashboardColumns(width: number): ColumnRegular[] {
+  const productWidth = Math.round(width * 0.33);
+  const revenueWidth = Math.round(width * 0.37);
+  return [
+    {
+      prop: 'product',
+      name: 'Product',
+      readonly: true,
+      sortable: true,
+      size: productWidth,
+    },
+    {
+      prop: 'revenue',
+      name: 'Revenue',
+      sortable: true,
+      size: revenueWidth,
+      validate: validCents,
+      cellTemplate: (h, { model }) =>
+        renderTargetActual(h, {
+          target: money(model.target),
+          actual: money(model.revenue),
+          detail:
+            model.revenue > model.target
+              ? 'Above target'
+              : model.revenue === model.target
+                ? 'On target'
+                : 'Below target',
+          actualTone: model.revenue >= model.target ? 'positive' : 'warning',
+          label:
+            'Actual ' +
+            money(model.revenue) +
+            ', target ' +
+            money(model.target),
+        }),
+    },
+    {
+      prop: 'target',
+      name: 'Target',
+      readonly: true,
+      size: width - productWidth - revenueWidth,
+      cellTemplate: (_h, { model }) => money(model.target),
+    },
+  ];
+}
 
-export function SalesDashboard() {
+export function SalesDashboard({ dark }: { dark: boolean }) {
+  const [width, setWidth] = useState(400);
+  const columns = useMemo(() => dashboardColumns(width), [width]);
   const [rows, setRows] = useState<Sale[]>(() => [
     { id: 'a', product: 'Alpha', revenue: 12000, target: 15000 },
     { id: 'b', product: 'Bravo', revenue: 24000, target: 20000 },
@@ -110,6 +129,11 @@ export function SalesDashboard() {
     const grid = gridRef.current;
     const container = chartRef.current;
     if (!grid || !container) return;
+    const resize = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0)
+        setWidth(Math.floor(entry.contentRect.width));
+    });
+    resize.observe(grid);
     let active = true;
     const report = () => {
       if (active) setError('Dashboard could not refresh');
@@ -143,6 +167,7 @@ export function SalesDashboard() {
       onError: report,
     });
     return () => {
+      resize.disconnect();
       active = false;
       summary.destroy();
       grid.gridCharts = undefined;
@@ -151,20 +176,21 @@ export function SalesDashboard() {
 
   return (
     <>
-      <p aria-live="polite">
-        Revenue of loaded matching rows{' '}
+      <p className="dashboard-total" aria-live="polite">
+        Revenue in view{' '}
         <strong>{total === null ? 'Loading…' : money(total)}</strong>
       </p>
       {error && <p role="alert">{error}</p>}
       <div
         ref={chartRef}
         aria-label="Revenue and targets in cents"
-        style={{ width: '100%', height: 240 }}
+        style={{ width: '100%', height: width < 360 ? 322 : 240 }}
       />
       <RevoGrid
         ref={gridRef}
-        style={{ height: 229 }}
-        rowSize={62}
+        theme={dark ? 'darkCompact' : 'compact'}
+        style={{ height: 208, minHeight: 0 }}
+        rowSize={54}
         source={rows}
         columns={columns}
         plugins={plugins}

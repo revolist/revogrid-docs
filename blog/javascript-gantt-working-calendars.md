@@ -1,15 +1,15 @@
 ---
-title: "JavaScript Gantt Working Calendars and Holidays"
-description: 'Build a RevoGrid Gantt calendar with inherited working weeks, split shifts, holidays, recurring exceptions, and a calendar editor. Verify changed task dates.'
+title: "JavaScript Gantt Working Calendars: Split Shifts and Holidays"
+description: 'Try a JavaScript Gantt working calendar. Split Monday around lunch, close Tuesday for a holiday, and see how a seven-hour task moves to Wednesday.'
 excerpt: 'A seven-hour task can cross lunch, a short Monday, and a holiday. Model working time explicitly and verify the resulting finish.'
 cardTitle: 'Schedule around working calendars'
 image: /blog/tutorial-covers/javascript-gantt-working-calendars.webp
-imageAlt: "A task ribbon pauses for a holiday and a lunch break before reaching a milestone."
+imageAlt: "The working calendar editor shows the Support team’s hours and inherited July schedule."
 socialImage: /blog/tutorial-covers/javascript-gantt-working-calendars.webp
 outline: deep
 date: 2026-11-28
 publicationOrder: 9
-dateModified: 2026-12-06
+dateModified: 2026-12-09
 author: RevoGrid Team
 category: Gantt
 tags:
@@ -29,28 +29,23 @@ head:
       content: https://rv-grid.com/blog/javascript-gantt-working-calendars
 ---
 
-# Schedule holidays and split shifts with JavaScript Gantt working calendars
+<script setup>
+import WorkingCalendarDemo from './javascript-gantt-working-calendars/WorkingCalendarDemo.vue'
+</script>
 
-A seven-hour task starts at 10:00 on a short Monday. The team can work five hours before closing, so the task finishes at 11:00 Tuesday. If Tuesday is a holiday, the same work finishes at 11:00 Wednesday.
+# Schedule split shifts and holidays with JavaScript Gantt working calendars
 
-[RevoGrid Gantt](/gantt) calculates those dates from the task’s working calendar. This example sets up a shared workweek, overrides Monday’s hours for one team, and adds a holiday that the team inherits.
+The support team needs seven hours to review a release. They start at 10:00 on Monday, take an hour for lunch, and leave at 16:00. That leaves two hours for Tuesday morning. Then the office announces a Tuesday closure. What finish time should the project manager give the release team?
 
-![A task ribbon pauses for a holiday and a lunch break before reaching a milestone.](/blog/tutorial-covers/javascript-gantt-working-calendars.webp)
+In [RevoGrid Gantt](/gantt), the review keeps its seven-hour estimate. A working calendar determines which hours count toward it. The team’s short Monday and the office holiday belong to different calendars, so both rules can apply to the same task.
 
-## Run the working calendar example
+![The working calendar editor shows the Support team’s hours and inherited July schedule.](/blog/tutorial-covers/javascript-gantt-working-calendars.webp)
 
-The [React example](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) uses pinned Gantt and Pro trial packages.
+## Try the Tuesday closure
 
-```sh
-git clone https://github.com/revolist/revogrid-docs.git
-cd revogrid-docs/examples/gantt-workflows
-npm ci
-npm run dev
-```
+The **Support review** row starts on July 13 and finishes on July 14 at 11:00 UTC. Select **Close Tuesday July 14** and read the scheduled finish above the timeline. The last two hours move to Wednesday. Select **Edit working calendars** to inspect the Support team’s Monday hours and the July calendar, or **Restore original calendar** to repeat the change.
 
-Choose **Working calendars**. The project is local to the browser. The task is locked against direct editing so its seven-hour workload stays fixed while you change calendars. **Verify expected dates** runs the engine checks for the original schedule and inherited holiday.
-
-You can also try the packaged editor in the [calendar documentation's live example](https://pro.rv-grid.com/guides/gantt/scheduling/calendars/) and explore the [Gantt demo](/demo/gantt).
+<WorkingCalendarDemo />
 
 ## Define a base week and a team override
 
@@ -67,11 +62,11 @@ The standard week runs Monday–Friday, with two working intervals: 09:00–12:0
 
 `baseCalendarId` establishes inheritance. A child uses its base working week unless `inheritWorkingWeek: false` requests a local week. `weekdayWorkingHours` changes individual ISO weekdays: Monday is `1`, Sunday is `7`, and an empty interval list closes that weekday.
 
-The example's `workingDays: []` on the child is intentional: it inherits the base week. It does not describe an independently empty calendar. Removing its base reference without supplying a usable local week would change the meaning and can fail validation.
+The Support calendar leaves `workingDays` empty because the base already defines the workweek. Only its Monday hours need an override. Give an independent calendar its own working days before removing its base.
 
 ## Schedule a seven-hour task across working intervals
 
-The task has `duration: 7` and `durationUnit: 'hour'`. In a `ProjectSnapshot`, numeric durations are canonical hours. `hoursPerDay: 8` is a conversion setting; it does not force the support team to work eight hours every Monday.
+The task has `duration: 7` and `durationUnit: 'hour'`. Numeric durations in a `ProjectSnapshot` are stored in hours. With `hoursPerDay: 8`, eight working hours convert to one day for display. Monday still contributes only the hours the team actually works.
 
 Enable working-time exclusion in the Gantt configuration:
 
@@ -97,7 +92,7 @@ The [duration guide](https://pro.rv-grid.com/guides/gantt/scheduling/durations/)
 
 ## Add a holiday and inspect the new finish
 
-Click **Close Tuesday July 14**. The example adds that date to the standard calendar's `holidays` and calls the public Gantt method:
+Click **Close Tuesday July 14**. The button adds that date to the standard calendar's `holidays` and calls the public Gantt method:
 
 ```ts
 const accepted = ganttPlugin.setCalendars(nextCalendars);
@@ -107,7 +102,7 @@ if (!accepted) {
 }
 ```
 
-Here `ganttPlugin` is the installed `GanttPlugin` instance obtained from `grid.getPlugins()`. It is not the `grid.gantt` configuration object. The complete [React component](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/src/Calendars.tsx) includes instance lookup, errors, and the button handlers.
+Here `ganttPlugin` is the installed `GanttPlugin` instance obtained from `grid.getPlugins()`. The complete [React component](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/src/Calendars.tsx) includes instance lookup, errors, and the button handlers.
 
 The support calendar inherits the closure. Monday still contributes five hours, Tuesday contributes none, and Wednesday supplies the final two. The task now finishes **Wednesday, July 15, at 11:00 UTC**. No task duration or assignment changed.
 
@@ -162,6 +157,19 @@ Do not treat date-only tasks and datetime tasks as interchangeable. Date-only va
 
 Resource calendars participate in resource-capacity checks, while task calendars govern their scheduling. Do not assume every combination behaves identically to Microsoft Project. The [compatibility guide](https://pro.rv-grid.com/guides/gantt/scheduling/compatibility/) describes the current scope.
 
-Before saving a calendar change, check the affected finishes and deadlines. Reject missing base calendars, inheritance cycles, invalid dates, and unusable weeks. Long nonworking ranges also have validation limits; the [calendar reference](https://pro.rv-grid.com/guides/gantt/scheduling/calendars/) documents the traversal horizon.
+If a finish looks wrong, start with the task’s `calendarId`, follow its base calendar, and inspect the effective hours on the dates the task crosses. In this example, a Tuesday finish after the office closure is a reason to check whether the closure reached the Support calendar. A Monday finish points to a different question: did the calculation exclude lunch and the hours after 16:00?
 
-If a task now competes with another assignment, continue with [resource leveling](/blog/javascript-gantt-resource-leveling). When importing a plan, [Microsoft Project conversion](/blog/react-gantt-microsoft-project-import) needs special care because the adapter creates a default calendar instead of preserving the original Microsoft Project calendar definitions.
+## Run the React example locally
+
+Clone the [companion project](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) and start Vite:
+
+```sh
+git clone https://github.com/revolist/revogrid-docs.git
+cd revogrid-docs/examples/gantt-workflows
+npm ci
+npm run dev
+```
+
+Choose **Working calendars**. **Verify expected dates** checks the two finishes against the scheduling engine. The example uses the pinned trial packages and keeps edits in the browser.
+
+For two tasks that need the same person, [Gantt resource leveling](/blog/javascript-gantt-resource-leveling) explains which assignment can move. When the source is an imported plan, check the [Microsoft Project calendar mapping](/blog/react-gantt-microsoft-project-import) before relying on its finish dates.
