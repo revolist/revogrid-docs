@@ -7,9 +7,6 @@ head:
   - - meta
     - name: keywords
       content: AG Grid alternatives, open source AG Grid alternative, free JavaScript data grid, React data grid, RevoGrid, Tabulator, MUI X Data Grid, TanStack Table, Glide Data Grid, LyteNyte Grid
-  - - link
-    - rel: canonical
-      href: https://rv-grid.com/compare/ag-grid-alternatives/
   - - meta
     - property: og:title
       content: "Open-Source AG Grid Alternatives: 6 Options Compared"
@@ -35,7 +32,7 @@ head:
         },
         "mainEntityOfPage": {
           "@type": "WebPage",
-          "@id": "https://rv-grid.com/compare/ag-grid-alternatives/"
+          "@id": "https://rv-grid.com/compare/ag-grid-alternatives"
         },
         "datePublished": "2026-08-13",
         "dateModified": "2026-08-13"

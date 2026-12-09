@@ -20,7 +20,7 @@ test('the plural alternatives article has working evaluation paths and visual ev
   assert.match(source, /## A 45-minute evaluation plan \{#evaluation-plan\}/);
 
   const cardLinks = [
-    '/demo/',
+    '/demo/grid-at-scale',
     'https://tabulator.info/examples/6.5',
     'https://mui.com/x/react-data-grid/',
     'https://tanstack.com/table/latest',

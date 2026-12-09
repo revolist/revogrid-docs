@@ -268,6 +268,8 @@ try {
   // PDF viewer support is optional.
 }
 
+const sitemapAliases = new Set(['demo/hr', 'demo/planning', 'pro/ai']);
+
 const config: UserConfig<DefaultTheme.Config> = {
   // Test servers must not overwrite a running developer server's optimized dependencies.
   cacheDir: path.resolve(
@@ -283,6 +285,7 @@ const config: UserConfig<DefaultTheme.Config> = {
           transformItems(items) {
             return items.filter(
               (item) =>
+                !sitemapAliases.has(item.url) &&
                 !item.url.includes('pivot/landing') &&
                 !/^\/?(?:tests|output)\//.test(item.url),
             );
