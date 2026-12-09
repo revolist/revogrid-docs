@@ -18,7 +18,14 @@
           :paused="heroFocused"
           :active-index="hero?.showcase ? showcaseProductIndex : undefined"
         />
-        <p class="rg-hero-sub" v-html="heroTagline"></p>
+        <p class="rg-hero-sub">
+          <span v-if="hero?.benchmarkClaim" class="rg-hero-performance">
+            <a class="rg-product-link" :href="linkOf('/benchmarks#Results')">{{
+              hero.benchmarkClaim
+            }}</a><br />
+          </span>
+          <span v-html="linkProductMentions(hero?.tagline, linkOf)"></span>
+        </p>
         <div class="rg-actions">
           <VPButton
             size="big"
@@ -114,7 +121,6 @@ import HomeChevron from './HomeChevron.vue';
 import HomeHeroHeadline from './hero/HomeHeroHeadline.vue';
 import HomeHeroShowcase from './hero/showcase/HomeHeroShowcase.vue';
 import {
-  escapeHtml,
   linkProductMentions,
   type HomeV2Record,
   useHomeV2Links,
@@ -142,17 +148,6 @@ function onHeroFocusOut(event: FocusEvent) {
     (event.currentTarget as HTMLElement).contains(event.relatedTarget as Node);
 }
 
-const performanceClaim = '60fps, 3x less memory.';
-const heroTagline = computed(() => {
-  const tagline = linkProductMentions(props.hero?.tagline, linkOf);
-  const label = escapeHtml(performanceClaim);
-  const href = escapeHtml(linkOf('/benchmarks'));
-
-  const claimIndex = tagline.indexOf(label);
-  if (claimIndex < 0) return tagline;
-
-  return `<span class="rg-hero-performance">${tagline.slice(0, claimIndex)}<a class="rg-product-link" href="${href}">${label}</a><br></span>${tagline.slice(claimIndex + label.length).trimStart()}`;
-});
 const installCopied = ref(false);
 
 async function copyInstallCommand() {
@@ -358,7 +353,7 @@ async function copyInstallCommand() {
 }
 
 @media (max-width: 640px) {
-  .rg-hero-sub :deep(.rg-hero-performance) {
+  .rg-hero-performance {
     display: none;
   }
 

@@ -30,7 +30,8 @@ hero:
     - Gantt
     - Scheduler
     - Kanban
-  tagline: The world's fastest JavaScript data grid. 60fps, 3x less memory. Inline editing, virtual scroll, and custom cells for every major framework.
+  benchmarkClaim: Our 1M-row grid scrolled at 59 FPS (median).
+  tagline: Inline editing, virtual scroll, and custom cells for every major framework.
   primaryAction:
     text: Try live demo
     link: /demo/

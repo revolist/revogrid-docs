@@ -6,24 +6,25 @@ const homeSource = readFileSync(
   new URL('../../index.md', import.meta.url),
   'utf8',
 );
-const heroSource = readFileSync(
-  new URL(
-    '../../.vitepress/theme/home-v2/HomeHeroSection.vue',
-    import.meta.url,
+const benchmark = JSON.parse(
+  readFileSync(
+    new URL('../../public/benchmarks/result.json', import.meta.url),
+    'utf8',
   ),
-  'utf8',
 );
 
-test('homepage performance claim links to the benchmarks page', () => {
-  assert.match(
-    homeSource,
-    /The world's fastest JavaScript data grid\. 60fps, 3x less memory\./,
+test('homepage claim matches the published Chromium scrolling benchmark', () => {
+  const workload = benchmark.results.find(
+    (result) => result.rowCount === 1_000_000 && result.columnCount === 100,
   );
-  assert.match(
-    heroSource,
-    /const performanceClaim = '60fps, 3x less memory\.'/,
+  assert.ok(workload);
+  assert.match(benchmark.browser, /^Chromium /);
+  const fps = Math.round(
+    workload.statistics.scrollDisplayedFramesPerSecond.median,
   );
-  assert.match(heroSource, /linkOf\('\/benchmarks'\)/);
-  assert.match(heroSource, /class="rg-product-link"/);
-  assert.match(heroSource, /escapeHtml\(performanceClaim\)/);
+  assert.ok(
+    homeSource.includes(
+      `benchmarkClaim: Our 1M-row grid scrolled at ${fps} FPS (median).`,
+    ),
+  );
 });

@@ -6,8 +6,10 @@ for (const width of [390, 1440]) {
     await page.goto('/');
     const claim = page.locator('.rg-hero-performance');
     const benchmark = claim.getByRole('link', {
-      name: '60fps, 3x less memory.',
+      name: 'Our 1M-row grid scrolled at 59 FPS (median).',
+      includeHidden: true,
     });
+    await expect(benchmark).toHaveAttribute('href', '/benchmarks#Results');
     if (width <= 640) {
       await expect(claim).toBeHidden();
       await expect(benchmark).toBeHidden();
