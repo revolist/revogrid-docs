@@ -53,18 +53,30 @@ const dots = [
   box-shadow: 0 0 10px 1px
     color-mix(in srgb, var(--hero-product-icon-detail) 23%, transparent);
 }
-@media (prefers-reduced-motion: no-preference) {
-  .showcase-assistant-avatar {
-    animation: assistant-cluster-float var(--avatar-cycle) ease-in-out infinite;
+.showcase-assistant-avatar {
+  animation: assistant-cluster-float var(--avatar-cycle) ease-in-out infinite;
+}
+.showcase-assistant-avatar i {
+  animation:
+    assistant-dot-drift var(--avatar-cycle) linear var(--dot-delay) infinite,
+    assistant-dot-pulse var(--avatar-cycle) ease-in-out var(--dot-delay)
+      infinite;
+}
+.showcase-assistant-avatar i:nth-child(even) {
+  animation-direction: reverse, normal;
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-assistant-avatar:not([data-animate-avatar]),
+  .showcase-assistant-avatar:not([data-animate-avatar]) i {
+    animation: none;
   }
-  .showcase-assistant-avatar i {
-    animation:
-      assistant-dot-drift var(--avatar-cycle) linear var(--dot-delay) infinite,
-      assistant-dot-pulse var(--avatar-cycle) ease-in-out var(--dot-delay)
-        infinite;
-  }
-  .showcase-assistant-avatar i:nth-child(even) {
-    animation-direction: reverse, normal;
+  @layer __vitepress_base {
+    .showcase-assistant-avatar[data-animate-avatar],
+    .showcase-assistant-avatar[data-animate-avatar] i {
+      animation-duration: var(--avatar-cycle) !important;
+      animation-iteration-count: infinite !important;
+      animation-delay: var(--dot-delay, 0s) !important;
+    }
   }
 }
 @keyframes assistant-cluster-float {

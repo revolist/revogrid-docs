@@ -17,7 +17,7 @@ import {
   portalStartAdjustment,
 } from './showcasePortfolio';
 
-interface AssistantExample {
+export interface AssistantExample {
   prompt: string;
   answer: string;
   result?: AiResultContent;

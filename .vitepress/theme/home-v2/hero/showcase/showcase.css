@@ -514,9 +514,12 @@
   .showcase-click {
     display: none;
   }
-  .hero-showcase *,
+  .hero-showcase :not([data-animate-avatar], [data-animate-avatar] *),
   .hero-showcase *::before {
     animation: none !important;
+  }
+  .hero-showcase *,
+  .hero-showcase *::before {
     transition: none !important;
   }
 }

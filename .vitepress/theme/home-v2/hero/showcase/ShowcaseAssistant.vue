@@ -13,12 +13,24 @@
     "
   >
     <div class="showcase-assistant-heading">
-      <FontAwesomeSvgIcon name="star" />{{ labels.assistantTitle }}
+      <ShowcaseAssistantAvatar
+        v-if="showAvatarInHeader"
+        class="showcase-avatar-icon"
+        data-animate-avatar
+      />
+      <FontAwesomeSvgIcon v-else name="star" />{{ labels.assistantTitle }}
     </div>
     <div ref="host" class="showcase-assistant-chat" />
     <Teleport v-if="composer" :to="composer">
       <span class="showcase-composer-identity" aria-hidden="true">
-        <FontAwesomeSvgIcon name="star" />{{ labels.assistantShortTitle }}
+        <ShowcaseAssistantAvatar
+          v-if="showAvatarInHeader"
+          class="showcase-avatar-icon"
+          data-animate-avatar
+        />
+        <FontAwesomeSvgIcon v-else name="star" />{{
+          labels.assistantShortTitle
+        }}
       </span>
       <span v-if="typing" class="showcase-draft-caret">{{ draft }}<i /></span>
     </Teleport>
@@ -39,7 +51,10 @@ import {
 import { mountAiAssistant } from '@revolist/ui/ai';
 import FontAwesomeSvgIcon from '../../FontAwesomeSvgIcon.vue';
 import ShowcaseAssistantAvatar from './ShowcaseAssistantAvatar.vue';
-import { useShowcaseAssistantExample } from './showcaseAssistantExamples';
+import {
+  useShowcaseAssistantExample,
+  type AssistantExample,
+} from './showcaseAssistantExamples';
 import type { ShowcaseLabels } from './showcaseData';
 import { portfolioSpendPercent } from './showcasePortfolio';
 
@@ -49,12 +64,16 @@ const props = defineProps<{
   phase: 'idle' | 'typing' | 'understanding' | 'completed';
   typingProgress: number;
   gridEditTurn: boolean;
+  conversation?: AssistantExample;
+  showAvatarInHeader?: boolean;
 }>();
 const host = ref<HTMLElement>();
 const composer = shallowRef<HTMLElement>();
 let textarea: HTMLTextAreaElement | null | undefined;
 const getExample = useShowcaseAssistantExample(props.view, props.labels);
-const example = computed(() => getExample(props.gridEditTurn));
+const example = computed(
+  () => props.conversation ?? getExample(props.gridEditTurn),
+);
 const typing = computed(() => props.phase === 'typing');
 const characters = computed(() =>
   Array.from(
@@ -112,7 +131,12 @@ onMounted(() => {
       description: example.value.prompt,
       className: 'showcase-assistant-welcome',
       renderContent: (avatarHost) => {
-        render(h(ShowcaseAssistantAvatar), avatarHost);
+        render(
+          h(ShowcaseAssistantAvatar, {
+            'data-animate-avatar': props.showAvatarInHeader ? '' : undefined,
+          }),
+          avatarHost,
+        );
         return () => render(null, avatarHost);
       },
     },

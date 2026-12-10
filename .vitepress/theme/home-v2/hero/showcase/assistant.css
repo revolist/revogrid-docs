@@ -25,6 +25,10 @@
   font-size: 12px;
   font-weight: 400;
 }
+.showcase-avatar-icon {
+  flex: none;
+  zoom: 0.3;
+}
 .showcase-assistant-heading .fa-svg-icon {
   width: 13px;
   height: 13px;

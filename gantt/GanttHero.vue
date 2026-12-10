@@ -1,5 +1,5 @@
 <template>
-  <section class="hero">
+  <section class="hero" :class="{ 'hero--tour': preview.kind === 'tour' }">
     <div class="container hero-inner">
       <div class="hero-copy">
         <div class="eyebrow fade-up">
@@ -30,8 +30,13 @@
         </div>
       </div>
 
+      <GanttHeroTour
+        v-if="preview.enabled && preview.kind === 'tour' && preview.tour"
+        :tour="preview.tour"
+        :title="preview.title"
+      />
       <div
-        v-if="preview.enabled && preview.kind === 'image' && heroImageSrc"
+        v-else-if="preview.enabled && preview.kind === 'image' && heroImageSrc"
         class="hero-preview hero-image-wrap fade-up-3"
       >
         <img
@@ -67,6 +72,7 @@
 
 <script lang="ts" setup>
 import { computed, defineAsyncComponent } from 'vue';
+import GanttHeroTour from './GanttHeroTour.vue';
 import ProDocButton from '../pro/ProDocButton.vue';
 import type { GanttLandingPage } from './ganttLanding';
 
@@ -139,6 +145,36 @@ const heroImageAlt = computed(
 .hero {
   position: relative;
   padding: 96px 0 0;
+}
+
+.hero--tour {
+  isolation: isolate;
+  padding: 56px 0 28px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -64px;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+          circle,
+          color-mix(in srgb, var(--vp-c-text-2) 28%, transparent) 1px,
+          transparent 1.3px
+        )
+        0 0 / 24px 24px,
+      radial-gradient(ellipse at 18% 83%, #9f78ff18, transparent 48%),
+      radial-gradient(ellipse at 84% 78%, #ff8cc41a, transparent 48%);
+    mask-image:
+      linear-gradient(transparent, black 48%, black 70%, transparent),
+      linear-gradient(to right, transparent, black 9%, black 91%, transparent);
+    mask-composite: intersect;
+  }
+
+  .hero-inner {
+    gap: 36px;
+  }
 }
 
 .hero-inner {

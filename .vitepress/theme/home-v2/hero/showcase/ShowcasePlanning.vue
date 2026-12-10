@@ -1,87 +1,10 @@
 <template>
-  <div v-if="view === 'gantt'" class="showcase-panel timeline">
-    <div class="timeline-grid" :style="{ '--task-count': projects.length }">
-      <div class="timeline-projects">
-        <div class="timeline-heading timeline-people">
-          {{ labels.project }}<span>{{ labels.owner }}</span>
-        </div>
-        <div
-          v-for="row in projects"
-          :key="row.id"
-          class="timeline-label"
-          :style="{ '--mark': row.color }"
-        >
-          <span class="showcase-project"
-            ><i class="showcase-dot" />{{ row.name }}</span
-          >
-          <span class="timeline-owner showcase-owner">
-            <img :src="row.photo" alt="" width="20" height="20" />
-            {{ row.owner.split(' ')[0] }}
-          </span>
-        </div>
-      </div>
-      <div class="timeline-main">
-        <div class="timeline-heading timeline-dates">
-          <div v-for="date in timelineDates" :key="date" class="timeline-week">
-            <span>{{ date }}</span>
-            <div class="timeline-weekdays">
-              <small v-for="(day, index) in timelineWeekdays" :key="index">{{
-                day
-              }}</small>
-            </div>
-          </div>
-        </div>
-        <div ref="tracks" class="timeline-tracks">
-          <div class="today-line" :style="{ left: dayPosition(16) }">
-            <span>{{ labels.today }}</span>
-          </div>
-          <svg class="timeline-links" aria-hidden="true">
-            <g
-              v-for="route in dependencies"
-              :key="route.id"
-              :class="{ 'dependency--focus': route.focus }"
-            >
-              <path class="dependency" :d="route.path" />
-              <path :d="route.tip" />
-            </g>
-          </svg>
-          <div
-            v-for="(row, index) in projects"
-            :key="row.id"
-            class="timeline-lane"
-            :style="{ '--entry-order': index }"
-          >
-            <div
-              class="timeline-bar"
-              :style="{
-                '--mark': row.color,
-                '--start': dayPosition(row.start),
-                '--span': dayPosition(row.duration),
-                '--progress': row.progress + '%',
-              }"
-            >
-              <span
-                :data-showcase-focus="row.id === 'CPT' ? 'gantt' : undefined"
-                >{{ percent(row.progress) }}</span
-              >
-              <FontAwesomeSvgIcon v-if="row.progress === 100" name="check" />
-            </div>
-            <span
-              v-if="row.id === 'CPT'"
-              class="timeline-launch"
-              :style="{ left: dayPosition(row.start + row.duration) }"
-              ><i />{{ labels.launch }}</span
-            >
-          </div>
-          <div class="showcase-popover timeline-tooltip">
-            <strong>{{ labels.finishToStart }}</strong>
-            <span>{{ projects[0].name }} → {{ projects[3].name }}</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <ShowcaseTimeline
+    v-if="view === 'gantt'"
+    :labels="labels"
+    :rows="projects"
+    :pairs="dependencyPairs"
+  />
   <div
     v-else-if="view === 'scheduler'"
     class="showcase-panel schedule"
@@ -254,8 +177,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
-import { useElementSize } from '@vueuse/core';
+import { computed } from 'vue';
+import ShowcaseTimeline from './ShowcaseTimeline.vue';
 import FontAwesomeSvgIcon from '../../FontAwesomeSvgIcon.vue';
 import {
   portalProject,
@@ -274,12 +197,7 @@ const props = defineProps<{
   holding: boolean;
 }>();
 const { clock, dateAt, percent, money, shortMoney } = useShowcaseFormatting();
-const timelineDates = computed(() => props.labels.timelineTicks.split('|'));
-const timelineWeekdays = computed(() =>
-  props.labels.timelineWeekdays.split('|'),
-);
 const weekdays = computed(() => props.labels.calendarDays.split('|'));
-const dayPosition = (day: number) => (day / 42) * 100 + '%';
 const photos = new Map(projects.map((row) => [row.id, row.photo]));
 const agenda = projects
   .slice()
@@ -320,8 +238,6 @@ function layoutDay(day: number) {
 
 const scheduleDays = Array.from({ length: 5 }, (_, day) => layoutDay(day));
 
-const tracks = ref<HTMLElement>();
-const { width: trackWidth, height: trackHeight } = useElementSize(tracks);
 const dependencyPairs = [
   [0, 3],
   [2, 1],
@@ -329,48 +245,6 @@ const dependencyPairs = [
   [6, 9],
   [7, 11],
 ];
-
-// Wide gaps enter the successor from the left. Adjacent dates enter vertically
-// so both the curve and the arrowhead stay outside the task bar.
-const dependencies = computed(() => {
-  if (!trackWidth.value || !trackHeight.value) return [];
-  const day = trackWidth.value / 42;
-  const row = trackHeight.value / projects.length;
-  return dependencyPairs.map(([fromIndex, toIndex], index) => {
-    const from = projects[fromIndex];
-    const to = projects[toIndex];
-    const start = (from.start + from.duration) * day - 2;
-    const end = to.start * day + 2;
-    const y = (fromIndex + 0.5) * row - 0.5;
-    const targetY = (toIndex + 0.5) * row - 0.5;
-    const direction = Math.sign(targetY - y);
-    const radius = 6;
-    const dy = direction * radius;
-    const verticalEntry = end - start < 24;
-    const edge = targetY - direction * 13;
-    let path: string;
-    let tip: string;
-    if (verticalEntry) {
-      const bend = end + 8;
-      path = `M ${start} ${y} H ${bend - radius} q ${radius} 0 ${radius} ${dy} V ${edge}`;
-      tip = `M ${bend - 3} ${edge - direction * 3.5} l 3 ${direction * 3.5} l 3 ${-direction * 3.5}`;
-    } else {
-      // Use the date boundary between intervening bars. Cross horizontally
-      // in the empty half-row above the successor, clear of its label.
-      const channel = start + 2;
-      const exit = channel + 2 * radius;
-      const firstGap = y + (direction * row) / 2;
-      const lastGap = targetY - (direction * row) / 2;
-      const entry = end - 10;
-      path = `M ${start} ${y} H ${exit - radius} q ${radius} 0 ${radius} ${dy}
-        V ${firstGap - dy} q 0 ${dy} ${-radius} ${dy} q ${-radius} 0 ${-radius} ${dy}
-        V ${lastGap - dy} q 0 ${dy} ${radius} ${dy} H ${entry - radius}
-        q ${radius} 0 ${radius} ${dy} V ${targetY - dy} q 0 ${dy} ${radius} ${dy} H ${end - 1}`;
-      tip = `M ${end - 4.5} ${targetY - 3} l 3.5 3 l -3.5 3`;
-    }
-    return { id: from.id, path, tip, focus: index === 0 };
-  });
-});
 
 function boardCards(group: (typeof groups)[number]) {
   const portalIndex = group.members.findIndex(

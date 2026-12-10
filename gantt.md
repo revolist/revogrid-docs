@@ -23,51 +23,93 @@ ganttLanding:
   hero:
     eyebrow: RevoGrid Gantt
     title: JavaScript Gantt chart for large project plans
-    description: Edit tasks and reschedule dependencies in a virtualized timeline. Try the live project with 10,000 tasks and 19,796 dependencies.
+    description: Edit tasks, link dependencies, and reschedule work in an interactive Gantt chart. Explore critical paths, baselines, and milestones in the live showcase.
     actions:
-      - label: Try the 10,000-task demo
-        href: /demo/gantt-big-data
+      - label: Try the Gantt showcase
+        href: /demo/gantt
         arrow: true
       - label: Get Pro Trial
         href: /trial
         variant: secondary
-    badges:
-      - Drag to reschedule
-      - Inline assignees
-      - Progress bars
-      - Milestones
+    badges: []
   preview:
     enabled: true
-    kind: image
-    lightSrc: /img/gantt-preview.png
-    darkSrc: /img/gantt-preview.png
-    alt: RevoGrid Gantt JavaScript Gantt chart with editable task rows, assignees, progress, dependencies, and scheduling bars
-    title: gantt-planning.revogrid.ts
-    pills:
-      - label: Basic plan
-        active: true
-      - label: Assignees
+    kind: tour
+    title: Product launch
+    tour:
+      labels:
+        project: Launch plan
+        owner: Owner
+        today: Today
+        launch: Launch
+        timelineTicks: May 25|Jun 1|Jun 8|Jun 15|Jun 22|Jun 29
+        timelineWeekdays: M|T|W|T|F|S|S
+        assistantTitle: AI assistant
+        assistantShortTitle: AI
+        assistantWelcome: Plan your launch
+        assistantPlaceholder: Ask about this schedule…
+        assistantWorking: Updating the launch plan
+      summaries: [Product delivery, Launch readiness]
+      tasks: [Design, Implementation, Test fixtures, Release notes, Validation, Rollout, Copy review, Localization, Support guide, Team briefing]
+      baseline: Approved baseline
+      steps:
+        - label: Dependencies
+          prompt: Link validation to implementation, then start rollout after validation.
+          result: Two finish-to-start links added.
+        - label: Progress
+          prompt: Mark implementation 75% complete.
+          result: Implementation updated from 25% to 75%.
+        - label: Critical path
+          prompt: Which tasks determine our launch date?
+          result: Design, implementation, validation and rollout drive the launch. Release notes have slack.
+        - label: Scheduling
+          prompt: Give implementation three more days and reschedule its successors.
+          result: Validation moved three days. Launch is now June 24.
+        - label: Baseline
+          prompt: Compare the new schedule with our approved plan.
+          result: Launch moved from June 21 to June 24, three days past baseline.
   demos:
     id: live-gantt-demos
     kicker: Live demos
-    title: See complete planning workflows in action.
-    description: Explore live RevoGrid Gantt JavaScript Gantt chart examples for project planning, dependency editing, large datasets, and resource-aware scheduling.
+    title: Explore the Gantt demos
+    description: Open a project to try a planning workflow in the live chart.
     items:
       - title: Complete Gantt workspace
-        description: Edit task data, expand the hierarchy, move bars, inspect milestones, and switch critical-path and baseline overlays.
+        icon: gantt
+        accent: '#8663df'
+        description: Edit tasks, move timeline bars, and follow a release from its first task to its final milestone.
         href: /demo/gantt
         media: /video/gantt-demo.mp4
         mediaKind: video
+        poster: /img/gantt-features/workspace-poster.webp
       - title: Advanced dependencies
-        description: Create and validate FS, SS, FF, and SF links with lead/lag and scheduling diagnostics.
+        icon: links
+        accent: '#3486cf'
+        description: Link tasks, set lead or lag, and see how a change affects the next task.
         href: https://demo.rv-grid.com/gantt-dependencies-advanced/ts
         media: /blog/gantt-dependencies.png
       - title: Resource planning
-        description: Explore assignments, capacity context, workload warnings, and resource-aware planning data.
+        icon: users
+        accent: '#149c84'
+        description: Assign people to tasks and find the days when demand exceeds their capacity.
         href: https://demo.rv-grid.com/gantt-resource-planning/ts
-        media: /blog/gantt-resource.png
+        media: /img/gantt-features/resources.webp
+      - title: Critical path
+        icon: tree
+        accent: '#dd5476'
+        description: Trace the tasks that determine the finish date and see where the plan has slack.
+        href: https://demo.rv-grid.com/gantt-critical-path-analysis/ts
+        media: /img/gantt-features/critical-path.webp
+      - title: Baseline comparison
+        icon: pivot
+        accent: '#b67c22'
+        description: Compare current task bars with the approved schedule to spot shifts in start and finish dates.
+        href: https://demo.rv-grid.com/gantt-baseline/ts
+        media: /img/gantt-features/baselines.webp
       - title: 10,000-task large-data Gantt
-        description: Scroll a virtualized project with 10,000 tasks and 19,796 dependencies, then pan across its three-month timeline.
+        icon: grid
+        accent: '#6180c8'
+        description: Scroll through 10,000 tasks and 19,796 dependencies across a three-month timeline.
         href: /demo/gantt-big-data
         media: /img/gantt-preview.png
   features:
@@ -295,8 +337,8 @@ ganttLanding:
         description: Coordinate crews, phases, inspections, suppliers, and handoffs with project schedules tied to live business data.
         media: /img/gantt-use-cases/construction.webp?v=20260808-exact
         mediaAlt: Real RevoGrid Gantt construction schedule with work packages, trade crews, inspections, supplier risk, and connected site handoffs
-        href: /gantt/construction-gantt
-        cta: Explore construction planning
+        href: /demo/construction-operations
+        cta: Open the Construction Operations demo
       - title: Manufacturing
         description: Schedule jobs, machines, materials, changeovers, and dependencies while keeping planning fields editable in the grid.
         media: /img/gantt-use-cases/manufacturing.webp?v=20260808-polished

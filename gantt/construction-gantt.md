@@ -33,7 +33,7 @@ RevoGrid Gantt can place those scheduling relationships beside the operational f
   slug="construction"
   alt="Real RevoGrid Gantt construction schedule with project phases, crews, inspections, suppliers, dependencies, and a switchgear delivery risk"
   caption="Captured from the production-shaped Riverside Clinic example: phases, field crews, inspection gates, supplier commitments, and the switchgear risk stay visible in one coordination view."
-  live-href="https://gantt.rv-grid.com/?use-case=industry-construction"
+  live-href="/demo/construction-operations"
 />
 
 <GanttClusterCta />
@@ -119,4 +119,4 @@ Yes. Resources and assignments can represent people or non-human capacity, inclu
 
 ## See the planning surface
 
-Explore the full [RevoGrid Gantt overview](/gantt), open the [interactive demo](/demo/gantt), or [get the Pro trial](/trial) to evaluate a representative construction schedule.
+Explore the full [RevoGrid Gantt overview](/gantt), open the [Construction Operations demo](/demo/construction-operations), or [get the Pro trial](/trial) to evaluate a representative construction schedule.

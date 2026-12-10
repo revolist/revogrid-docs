@@ -44,7 +44,7 @@ test('presents six linked Gantt use cases with accessible visual previews', () =
   assert.doesNotMatch(useCasesSection, /^ {8}mediaKind: video$/m);
   assert.doesNotMatch(useCasesSection, /^ {8}poster:/m);
   assert.equal(useCasesSection.match(/^ {8}mediaAlt: /gm)?.length, 6);
-  assert.equal(useCasesSection.match(/^ {8}href: \/gantt\//gm)?.length, 6);
+  assert.equal(useCasesSection.match(/^ {8}href: \/gantt\//gm)?.length, 5);
   assert.equal(useCasesSection.match(/^ {8}cta: /gm)?.length, 6);
 
   const mediaPaths = [
@@ -59,6 +59,13 @@ test('presents six linked Gantt use cases with accessible visual previews', () =
       `Missing use-case preview: ${mediaPath}`,
     );
   }
+
+  assert.ok(useCasesSection.includes('href: /demo/construction-operations'));
+  assert.ok(
+    existsSync(
+      new URL('../../../demo/construction-operations.md', import.meta.url),
+    ),
+  );
 
   const articleLinks = [
     ...useCasesSection.matchAll(/^ {8}href: (\/gantt\/[^\n]+)$/gm),
@@ -80,14 +87,17 @@ test('keeps the customer use-case library separate from demo routes', () => {
   assert.match(libraryRouteSource, /<GanttUseCasesPage \/>/);
   assert.doesNotMatch(libraryRouteSource, /\/demo\//);
   assert.equal(
-    libraryPageSource.match(/image: '\/img\/gantt-use-cases\//g)?.length,
+    libraryPageSource.match(/image:\s*'\/img\/gantt-use-cases\//g)?.length,
     6,
   );
   assert.doesNotMatch(libraryPageSource, /\/video\/gantt-use-cases\//);
   assert.doesNotMatch(libraryPageSource, /<video/);
-  assert.equal(libraryPageSource.match(/\?use-case=industry-/g)?.length, 6);
+  assert.equal(libraryPageSource.match(/\?use-case=industry-/g)?.length, 5);
+  assert.ok(
+    libraryPageSource.includes("liveHref: '/demo/construction-operations'"),
+  );
   assert.doesNotMatch(libraryPageSource, /\?example=industry-/);
-  assert.match(libraryPageSource, /not conceptual mockups/);
+  assert.match(libraryPageSource, /not conceptual\s+mockups/);
   assert.match(libraryPageSource, /\/gantt\/benefits-of-gantt-chart/);
   assert.ok(
     existsSync(
@@ -154,7 +164,7 @@ test('uses only the real screenshot in every human-oriented article', () => {
     },
     construction: {
       path: './construction-gantt.md',
-      useCase: 'industry-construction',
+      liveHref: '/demo/construction-operations',
     },
     manufacturing: {
       path: './manufacturing-gantt.md',
@@ -185,12 +195,10 @@ test('uses only the real screenshot in every human-oriented article', () => {
       /import GanttUseCaseMedia from '\.\/GanttUseCaseMedia\.vue'/,
     );
     assert.match(articleSource, new RegExp(`slug="${slug}"`));
-    assert.match(
-      articleSource,
-      new RegExp(
-        `live-href="https://gantt\\.rv-grid\\.com/\\?use-case=${article.useCase}"`,
-      ),
-    );
+    const liveHref =
+      article.liveHref ??
+      `https://gantt.rv-grid.com/?use-case=${article.useCase}`;
+    assert.ok(articleSource.includes(`live-href="${liveHref}"`));
     assert.doesNotMatch(articleSource, /\/video\/gantt-use-cases\//);
     assert.doesNotMatch(articleSource, /\?example=industry-/);
     assert.doesNotMatch(

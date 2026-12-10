@@ -21,6 +21,10 @@
             :key="item.href"
             :href="resolveLandingLink(item.href)"
             class="demo-card"
+            :class="{ 'demo-card--workflow': item.icon }"
+            :style="
+              item.accent ? { '--workflow-color': item.accent } : undefined
+            "
           >
             <div class="demo-media">
               <video
@@ -35,7 +39,11 @@
               <img v-else :src="item.media" :alt="item.title" loading="lazy" />
             </div>
             <div class="demo-copy">
-              <h3>{{ item.title }}</h3>
+              <h3>
+                <span v-if="item.icon" class="demo-icon"
+                  ><FontAwesomeSvgIcon :name="item.icon" /></span
+                >{{ item.title }}
+              </h3>
               <p>{{ item.description }}</p>
               <strong>Open live demo →</strong>
             </div>
@@ -95,7 +103,11 @@
           {{ page.features.description }}
         </p>
 
-        <ProFeatureGrid :features="page.features.items" :show-icons="false" />
+        <ProFeatureGrid
+          :features="page.features.items"
+          :show-icons="false"
+          :show-demo-label="page.catalogProductId !== 'gantt'"
+        />
       </div>
     </section>
 
@@ -309,6 +321,7 @@
 </template>
 
 <script lang="ts" setup>
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue';
 import { computed } from 'vue';
 import { useData } from 'vitepress';
@@ -927,6 +940,79 @@ function resolveLandingLink(href: string) {
   strong {
     color: var(--rg-font-green);
     font-size: 13px;
+  }
+}
+.demo-grid:has(.demo-card--workflow) {
+  gap: 20px;
+  @media (min-width: 601px) and (max-width: 900px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.demo-card--workflow {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: var(--rg-bg);
+  .demo-media {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    aspect-ratio: 2.45;
+    border-bottom: 1px solid var(--rg-border);
+    background:
+      radial-gradient(
+        ellipse at 10% 12%,
+        color-mix(in srgb, var(--workflow-color) 20%, transparent),
+        transparent 80%
+      ),
+      color-mix(in srgb, var(--workflow-color) 8%, var(--rg-bg));
+  }
+  .demo-media :is(img, video) {
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    box-shadow:
+      0 1px 3px #16222e22,
+      0 6px 15px -7px #26362b55;
+  }
+  .demo-copy {
+    padding: 18px 20px;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: start;
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .demo-icon {
+    flex: none;
+    width: 28px;
+    height: 28px;
+    display: grid;
+    place-items: center;
+    color: var(--workflow-color);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--workflow-color) 13%, var(--rg-bg));
+  }
+  p {
+    min-height: 0;
+    margin-bottom: 18px;
+  }
+  strong {
+    margin-top: auto;
+    font-weight: 500;
+  }
+  &:hover,
+  &:focus-visible {
+    border-color: var(--workflow-color);
+    box-shadow: 0 6px 20px -12px var(--workflow-color);
   }
 }
 .evaluation-shell {

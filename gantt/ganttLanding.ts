@@ -28,9 +28,16 @@ export type GanttLandingPage = {
   };
   preview: {
     enabled: boolean;
-    kind?: 'gantt' | 'kanban' | 'eventScheduler' | 'image';
+    kind?: 'gantt' | 'kanban' | 'eventScheduler' | 'image' | 'tour';
     title: string;
     pills: { label: string; active?: boolean }[];
+    tour?: {
+      labels: Record<string, string>;
+      tasks: string[];
+      summaries: [string, string];
+      baseline: string;
+      steps: { label: string; prompt: string; result: string }[];
+    };
     liveLabel?: string;
     lightSrc?: string;
     darkSrc?: string;
@@ -80,6 +87,8 @@ export type GanttLandingPage = {
     title: string;
     description: string;
     items: {
+      icon?: string;
+      accent?: string;
       title: string;
       description: string;
       href: string;

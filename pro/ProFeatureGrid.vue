@@ -47,9 +47,12 @@
       </div>
 
       <div class="feature-copy">
-        <div class="feature-meta">
+        <div
+          v-if="showIcons || (showDemoLabel && feature.href)"
+          class="feature-meta"
+        >
           <div v-if="showIcons" class="feature-icon">{{ feature.icon }}</div>
-          <span v-if="feature.href" class="feature-demo-label"
+          <span v-if="showDemoLabel && feature.href" class="feature-demo-label"
             >Live example</span
           >
         </div>
@@ -99,9 +102,11 @@ const props = withDefaults(
   defineProps<{
     features: readonly ProFeatureItem[];
     showIcons?: boolean;
+    showDemoLabel?: boolean;
   }>(),
   {
     showIcons: true,
+    showDemoLabel: true,
   },
 );
 

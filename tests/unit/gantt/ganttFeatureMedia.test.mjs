@@ -87,7 +87,7 @@ test('renders optional feature media without changing the text-only contract', (
   assert.match(configSource, /featured\?: boolean/);
   assert.match(
     pageLayoutSource,
-    /<ProFeatureGrid :features="page\.features\.items" :show-icons="false" \/>/,
+    /<ProFeatureGrid\s+:features="page\.features\.items"\s+:show-icons="false"\s+:show-demo-label="page\.catalogProductId !== 'gantt'"/,
   );
 });
 

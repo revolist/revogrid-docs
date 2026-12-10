@@ -52,7 +52,7 @@ const useCases: GanttUseCase[] = [
     image: '/img/gantt-use-cases/construction.webp?v=20260808-exact',
     articleHref: '/gantt/construction-gantt',
     articleLabel: 'Read the construction guide',
-    liveHref: 'https://gantt.rv-grid.com/?use-case=industry-construction',
+    liveHref: '/demo/construction-operations',
     tone: 'construction',
   },
   {
