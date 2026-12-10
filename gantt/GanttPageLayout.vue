@@ -954,28 +954,13 @@ function resolveLandingLink(href: string) {
   border-radius: 14px;
   background: var(--rg-bg);
   .demo-media {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 18px;
-    aspect-ratio: 2.45;
+    aspect-ratio: 15 / 7;
     border-bottom: 1px solid var(--rg-border);
-    background:
-      radial-gradient(
-        ellipse at 10% 12%,
-        color-mix(in srgb, var(--workflow-color) 20%, transparent),
-        transparent 80%
-      ),
-      color-mix(in srgb, var(--workflow-color) 8%, var(--rg-bg));
   }
   .demo-media :is(img, video) {
     display: block;
-    object-fit: cover;
+    object-fit: contain;
     object-position: center;
-    border-radius: 6px;
-    box-shadow:
-      0 1px 3px #16222e22,
-      0 6px 15px -7px #26362b55;
   }
   .demo-copy {
     padding: 18px 20px;

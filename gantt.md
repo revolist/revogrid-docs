@@ -79,39 +79,39 @@ ganttLanding:
         accent: '#8663df'
         description: Edit tasks, move timeline bars, and follow a release from its first task to its final milestone.
         href: /demo/gantt
-        media: /video/gantt-demo.mp4
+        media: /video/gantt-workspace-preview.mp4
         mediaKind: video
-        poster: /img/gantt-features/workspace-poster.webp
+        poster: /img/gantt-features/previews/workspace-poster.webp
       - title: Advanced dependencies
         icon: links
         accent: '#3486cf'
         description: Link tasks, set lead or lag, and see how a change affects the next task.
         href: https://demo.rv-grid.com/gantt-dependencies-advanced/ts
-        media: /blog/gantt-dependencies.png
+        media: /img/gantt-features/previews/dependencies.webp
       - title: Resource planning
         icon: users
         accent: '#149c84'
         description: Assign people to tasks and find the days when demand exceeds their capacity.
         href: https://demo.rv-grid.com/gantt-resource-planning/ts
-        media: /img/gantt-features/resources.webp
+        media: /img/gantt-features/previews/resources.webp
       - title: Critical path
         icon: tree
         accent: '#dd5476'
         description: Trace the tasks that determine the finish date and see where the plan has slack.
         href: https://demo.rv-grid.com/gantt-critical-path-analysis/ts
-        media: /img/gantt-features/critical-path.webp
+        media: /img/gantt-features/previews/critical-path.webp
       - title: Baseline comparison
         icon: pivot
         accent: '#b67c22'
         description: Compare current task bars with the approved schedule to spot shifts in start and finish dates.
         href: https://demo.rv-grid.com/gantt-baseline/ts
-        media: /img/gantt-features/baselines.webp
+        media: /img/gantt-features/previews/baselines.webp
       - title: 10,000-task large-data Gantt
         icon: grid
         accent: '#6180c8'
         description: Scroll through 10,000 tasks and 19,796 dependencies across a three-month timeline.
         href: /demo/gantt-big-data
-        media: /img/gantt-preview.png
+        media: /img/gantt-features/previews/large-project.webp
   features:
     id: features
     kicker: Visual product tour
@@ -122,10 +122,11 @@ ganttLanding:
         title: Complete planning workspace
         description: Edit the task tree and custom columns while the synchronized timeline handles drag, resize, progress, milestones, assignments, dependencies, and zoom.
         tags: [Hierarchy, Drag and resize, Milestones]
-        media: /video/gantt-walkthrough.mp4
+        media: /video/gantt-schedule-review-preview.mp4
+        mediaAspect: 15 / 7
         mediaKind: video
-        poster: /img/gantt-features/workspace-poster.webp
-        mediaAlt: RevoGrid Gantt walkthrough showing an editable project hierarchy and synchronized timeline
+        poster: /img/gantt-features/previews/schedule-review-poster.webp
+        mediaAlt: RevoGrid Gantt walkthrough enabling baseline bars and zooming into the launch schedule
         href: https://demo.rv-grid.com/gantt-showcase/ts?theme=light
         cta: Open the full showcase
         featured: true
@@ -133,8 +134,8 @@ ganttLanding:
         title: Dependencies with lead and lag
         description: Model finish-to-start, start-to-start, finish-to-finish, and start-to-finish links, then validate and edit their lead or lag directly in the plan.
         tags: [FS / SS / FF / SF, Lead and lag, Validation]
-        media: /img/gantt-features/dependencies.webp?v=20260808-chart
-        mediaAspect: 1256 / 275
+        media: /img/gantt-features/previews/dependencies.webp
+        mediaAspect: 15 / 7
         mediaAlt: Advanced RevoGrid Gantt dependency example with multiple connector types
         href: https://demo.rv-grid.com/gantt-dependencies-advanced/ts?theme=light
         cta: Try advanced dependencies
@@ -142,8 +143,8 @@ ganttLanding:
         title: Critical path and total slack
         description: Highlight the chain that controls the finish date and expose early dates, late dates, and total slack alongside noncritical work.
         tags: [Critical path, Total slack, Schedule risk]
-        media: /img/gantt-features/critical-path.webp?v=20260808-chart
-        mediaAspect: 1256 / 275
+        media: /img/gantt-features/previews/critical-path.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt critical path analysis with critical and parallel tasks
         href: https://demo.rv-grid.com/gantt-critical-path-analysis/ts?theme=light
         cta: Inspect critical-path analysis
@@ -151,7 +152,8 @@ ganttLanding:
         title: Baselines and variance
         description: Capture an approved plan, overlay baseline bars, and compare start, finish, duration, and progress variance as the live schedule changes.
         tags: [Approved plans, Variance, Baseline bars]
-        media: /img/gantt-features/baselines.webp
+        media: /img/gantt-features/previews/baselines.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt comparing the current schedule with an approved baseline
         href: https://demo.rv-grid.com/gantt-baseline/ts?theme=light
         cta: Compare a baseline
@@ -159,8 +161,8 @@ ganttLanding:
         title: Resources, capacity, and cost
         description: Assign multiple resources, calculate assignment cost, reveal over-allocation, and switch to a capacity view with deterministic auto-leveling.
         tags: [Assignments, Capacity, Auto-leveling]
-        media: /img/gantt-features/resources.webp?v=20260808-chart
-        mediaAspect: 1256 / 230
+        media: /img/gantt-features/previews/resources.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt resource load view with capacity and over-allocation bars
         href: https://demo.rv-grid.com/gantt-resource-planning/ts?theme=light
         cta: Explore resource planning
@@ -168,8 +170,8 @@ ganttLanding:
         title: Constraints and deadlines
         description: Combine start and finish constraints with deadline markers and warnings so the schedule explains when authored dates cannot be satisfied.
         tags: [Eight constraint types, Deadlines, Diagnostics]
-        media: /img/gantt-features/constraints.webp?v=20260808-chart
-        mediaAspect: 1256 / 430
+        media: /img/gantt-features/previews/constraints.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt constraint windows, deadline markers, and warning states
         href: https://demo.rv-grid.com/gantt-constraints-deadlines/ts?theme=light
         cta: Test constraint handling
@@ -177,8 +179,8 @@ ganttLanding:
         title: Progress, actuals, and effort modes
         description: Track actual dates and remaining duration with fixed-duration, fixed-work, and fixed-units scheduling behavior.
         tags: [Actuals, Remaining work, Effort modes]
-        media: /img/gantt-features/progress-work.webp?v=20260808-chart
-        mediaAspect: 1256 / 275
+        media: /img/gantt-features/previews/progress-work.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt progress and work example with fixed scheduling modes
         href: https://demo.rv-grid.com/gantt-progress-work/ts?theme=light
         cta: Open progress and work
@@ -186,8 +188,8 @@ ganttLanding:
         title: Split-task scheduling
         description: Pause and resume work inside one task span while preserving planned working duration and dependency-aware scheduling.
         tags: [Split ranges, Working time, Dependencies]
-        media: /img/gantt-features/split-tasks.webp?v=20260808-chart
-        mediaAspect: 1256 / 270
+        media: /img/gantt-features/previews/split-tasks.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt task bars split into multiple working ranges
         href: https://demo.rv-grid.com/gantt-split-tasks/ts?theme=light
         cta: Try split tasks
@@ -195,7 +197,8 @@ ganttLanding:
         title: Production task editor
         description: Use the packaged task dialog for general fields, predecessors, resources, advanced scheduling, notes, and application-defined tabs.
         tags: [Editor schema, Assignments, Custom tabs]
-        media: /img/gantt-features/task-editor.webp
+        media: /img/gantt-features/previews/task-editor.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt task editor dialog with schedule fields and color choices
         href: https://demo.rv-grid.com/gantt-task-editor-form/ts?theme=light
         cta: Open the task editor
@@ -203,8 +206,8 @@ ganttLanding:
         title: Product controls and export
         description: Combine undo and redo, read-only or locked tasks, localized dates, custom visuals, JSON project snapshots, and grid export workflows.
         tags: [History, Permissions, JSON / Excel / CSV]
-        media: /img/gantt-features/production.png?v=20260808-chart
-        mediaAspect: 2920 / 1400
+        media: /img/gantt-features/previews/production.webp
+        mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt production patterns with read-only, localization, export, and large-project controls
         href: https://demo.rv-grid.com/gantt-production-patterns/ts?theme=light
         cta: Review production patterns
@@ -323,37 +326,37 @@ ganttLanding:
     items:
       - title: ERP
         description: Add work orders, production plans, delivery milestones, and dependency-aware timelines to enterprise resource planning screens.
-        media: /img/gantt-use-cases/erp.webp?v=20260808-polished
+        media: /img/gantt-use-cases/previews/erp.webp
         mediaAlt: Real RevoGrid Gantt ERP view with work orders, production status, linked operations, an approved baseline, and delivery commitments
         href: /gantt/erp-gantt
         cta: Explore ERP planning
       - title: PSA
         description: Plan client projects, consultants, milestones, budgets, and delivery capacity inside professional services software.
-        media: /img/gantt-use-cases/professional-services.webp?v=20260808-polished
+        media: /img/gantt-use-cases/previews/professional-services.webp
         mediaAlt: Real RevoGrid Gantt professional-services view with client engagements, consultant assignments, budget context, milestones, and capacity risk
         href: /gantt/professional-services-gantt
         cta: Explore services delivery
       - title: Construction
         description: Coordinate crews, phases, inspections, suppliers, and handoffs with project schedules tied to live business data.
-        media: /img/gantt-use-cases/construction.webp?v=20260808-exact
-        mediaAlt: Real RevoGrid Gantt construction schedule with work packages, trade crews, inspections, supplier risk, and connected site handoffs
+        media: /img/gantt-use-cases/previews/construction.webp
+        mediaAlt: Riverbank Apartments project schedule in Construction Operations with contract award, design, procurement, and fabrication phases
         href: /demo/construction-operations
         cta: Open the Construction Operations demo
       - title: Manufacturing
         description: Schedule jobs, machines, materials, changeovers, and dependencies while keeping planning fields editable in the grid.
-        media: /img/gantt-use-cases/manufacturing.webp?v=20260808-polished
+        media: /img/gantt-use-cases/previews/manufacturing.webp
         mediaAlt: Real RevoGrid Gantt manufacturing schedule with production orders, machines, material gates, changeovers, quality releases, and shipment risk
         href: /gantt/manufacturing-gantt
         cta: Explore production planning
       - title: Resource planning
         description: Assign people, teams, rooms, equipment, or production lines and expose workload context next to task dates.
-        media: /img/gantt-use-cases/resource-planning.webp?v=20260808-polished
+        media: /img/gantt-use-cases/previews/resource-planning.webp
         mediaAlt: Real RevoGrid Gantt resource-planning view with assignments, allocation units, shared facilities, workload conflicts, and release milestones
         href: /gantt/resource-planning
         cta: Explore capacity planning
       - title: Internal tools
         description: Build planning views for operations, finance, support, onboarding, marketing, and engineering workflows.
-        media: /img/gantt-use-cases/internal-tools.webp?v=20260808-polished
+        media: /img/gantt-use-cases/previews/internal-tools.webp
         mediaAlt: Real RevoGrid Gantt internal-operations plan with cross-functional owners, source systems, approvals, handoffs, and a release-readiness gate
         href: /gantt/internal-tools-gantt
         cta: Explore internal planning
