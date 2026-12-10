@@ -39,7 +39,7 @@ Select **OL-0001**, change Quantity from **12** to **15**, and press Enter to fi
 
 Try a second edit and choose **Cancel changes**. The selected row returns to its last confirmed values. Cancel affects that row only; drafts on other rows remain available.
 
-[Download the complete Next.js starter](/examples/nextjs-editable-data-table.zip). This documentation site is static; the recording and screenshots below come from the starter running locally in production mode with a real SQLite database. Run it on your machine to edit the example.
+[Download the complete Next.js starter](/downloads/nextjs-editable-data-table.zip). This documentation site is static; the recording and screenshots below come from the starter running locally in production mode with a real SQLite database. Run it on your machine to edit the example.
 
 <video controls preload="none" poster="/blog/nextjs-editable-data-table/initial.png" style="width:100%;border-radius:8px" aria-label="Edit an order line, save it to SQLite, and reload the Next.js application">
   <source src="/blog/nextjs-editable-data-table/save-reload.webm" type="video/webm" />
