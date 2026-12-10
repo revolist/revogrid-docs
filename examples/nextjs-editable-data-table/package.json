@@ -17,9 +17,9 @@
     "next": "16.4.6",
     "react": "19.2.7",
     "react-dom": "19.2.7",
-    "@revolist/react-datagrid": "4.32.5",
-    "@revolist/revogrid": "4.32.5",
-    "@revolist/ui": "4.6.3"
+    "@revolist/react-datagrid": "4.34.0",
+    "@revolist/revogrid": "4.34.0",
+    "@revolist/ui": "4.7.1"
   },
   "devDependencies": {
     "typescript": "5.9.3",

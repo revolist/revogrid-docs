@@ -12,10 +12,10 @@
     "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
-    "@revolist/react-datagrid": "4.32.6",
-    "@revolist/revogrid": "4.32.6",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.6.3",
-    "@revolist/scheduler": "npm:@revolist/scheduler-trial@4.6.3",
+    "@revolist/react-datagrid": "4.34.0",
+    "@revolist/revogrid": "4.34.0",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.7.1",
+    "@revolist/scheduler": "npm:@revolist/scheduler-trial@4.7.1",
     "react": "18.3.1",
     "react-dom": "18.3.1"
   },

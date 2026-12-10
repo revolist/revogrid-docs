@@ -10,7 +10,7 @@
     "preview": "vite preview --host 127.0.0.1"
   },
   "dependencies": {
-    "@revolist/react-datagrid": "4.32.0",
+    "@revolist/react-datagrid": "4.34.0",
     "@revolist/ui": "4.4.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"

@@ -12,10 +12,10 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
-    "@revolist/revogrid": "4.32.6",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.6.3",
-    "@revolist/pivot": "npm:@revolist/pivot-trial@4.6.3",
-    "@revolist/ui": "4.6.3"
+    "@revolist/revogrid": "4.34.0",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.7.1",
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.7.1",
+    "@revolist/ui": "4.7.1"
   },
   "devDependencies": {
     "@types/node": "24.10.1",
