@@ -1,8 +1,8 @@
 ---
 layout: revogrid-home
-title: Angular Data Grid - Fast, Editable, Virtual Scroll | RevoGrid
+title: Angular Data Grid with an MIT Core and Live Demo | RevoGrid
 titleTemplate: false
-description: RevoGrid is a high-performance Angular data grid with editable cells, virtual scrolling, and custom Angular components. Try the demo or install the package.
+description: Try RevoGrid’s Angular data grid demo and add it to a standalone component. The MIT core includes inline editing, clipboard support, and virtual scrolling.
 navbar: true
 sidebar: false
 aside: false
@@ -20,10 +20,10 @@ head:
       href: https://rv-grid.com/angular-data-grid
   - - meta
     - property: og:title
-      content: Angular Data Grid - Fast, Editable, Virtual Scroll | RevoGrid
+      content: Angular Data Grid with an MIT Core and Live Demo | RevoGrid
   - - meta
     - property: og:description
-      content: RevoGrid is a high-performance Angular data grid with editable cells, virtual scrolling, and custom Angular components. Try the demo or install the package.
+      content: Try RevoGrid’s Angular data grid demo and add it to a standalone component. The MIT core includes inline editing, clipboard support, and virtual scrolling.
   - - meta
     - property: og:url
       content: https://rv-grid.com/angular-data-grid
@@ -35,10 +35,10 @@ head:
       content: summary_large_image
 
 hero:
-  eyebrow: Angular data grid
-  title: The Angular Data Grid for complex, data-heavy apps
+  eyebrow: RevoGrid for Angular
+  title: Angular Data Grid for editable tables
   emphasis: Angular Data Grid
-  tagline: Fast virtual scrolling, inline editing, custom Angular cell renderers, and TypeScript-first APIs for dashboards, admin tools, and production SaaS.
+  tagline: Edit cells, paste ranges, and scroll large datasets with the MIT-licensed core. Use your own Angular components for custom cells and editors.
   primaryAction:
     text: Explore Angular demo
     link: /guide/demos/angular/angular-datagrid
@@ -52,7 +52,7 @@ hero:
 
 capabilities:
   label: Angular grid capabilities
-  title: Everything Angular teams need in a data grid
+  title: Editing and rendering in Angular
   description: RevoGrid keeps large Angular data surfaces fast while giving developers direct control over templates, editors, events, and standalone component setup.
   items:
     - title: Virtual scroll at scale
@@ -83,7 +83,7 @@ capabilities:
 developer:
   label: Angular quick start
   title: A working Angular grid in one component
-  description: Install the Angular package, import RevoGrid into a standalone component, then add renderers, editors, and edit events as your product grows.
+  description: In an existing Angular app, install @revolist/angular-datagrid, import RevoGrid in your component, and bind columns and rows. Double-click a price cell to edit it.
   actions:
     - text: Read Angular docs
       link: /guide/angular/
@@ -100,6 +100,7 @@ developer:
 
         @Component({
           selector: 'app-grid',
+          styles: ['revo-grid { display: block; height: 320px; }'],
           standalone: true,
           imports: [RevoGrid],
           template: `__LT__revo-grid [columns]="columns" [source]="rows"__GT____LT__/revo-grid__GT__`,
@@ -274,7 +275,6 @@ comparison:
     - [Virtualized data grid, yes, yes, yes, yes]
     - [Inline editing, yes, yes, yes, yes]
     - [Custom Angular cells, yes, yes, yes, yes]
-    - [Time to first grid, medium, minutes, medium, medium]
     - [Open-source core, no, yes, no, yes]
     - [Production SaaS licensing, enterprise, perDev, enterprise, enterprise]
     - [Advanced modules, yes, yesPro, yes, yes]
