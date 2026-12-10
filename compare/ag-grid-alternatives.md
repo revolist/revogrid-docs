@@ -35,7 +35,7 @@ head:
           "@id": "https://rv-grid.com/compare/ag-grid-alternatives"
         },
         "datePublished": "2026-08-13",
-        "dateModified": "2026-08-13"
+        "dateModified": "2026-12-10"
       }
   - - script
     - type: application/ld+json
@@ -57,15 +57,15 @@ head:
 ---
 
 <div class="oss-hero">
-  <p class="oss-kicker">Open-source shortlist · reviewed August 13, 2026</p>
+  <p class="oss-kicker">Open-source shortlist · spreadsheet features reviewed December 10, 2026</p>
 
 # Open-Source AG Grid Alternatives: 6 Options Compared
 
   <p class="oss-lead">If AG Grid's free tier stops before the spreadsheet workflow your users need, start with RevoGrid Core. Then compare it with five credible open-source options using the same real tasks—not a feature count.</p>
 
   <div class="oss-actions">
-    <a class="rg-btn" href="/trial?source=ag-grid-alternatives">Try RevoGrid Pro free</a>
-    <a class="rg-btn rg-btn-secondary" href="#open-source-capability-matrix">Compare open-source features</a>
+    <a class="rg-btn" href="#open-source-capability-matrix">Compare open-source features</a>
+    <a class="rg-btn rg-btn-secondary" href="/trial?source=ag-grid-alternatives">Try RevoGrid Pro free</a>
     <a class="rg-btn rg-btn-secondary" href="#evaluation-plan">Use the test plan</a>
   </div>
   <p>Need Pivot, Excel workflows, or server-side loading? Evaluate RevoGrid Pro for 30 days. No form, npm login, or license key required.</p>
@@ -140,15 +140,17 @@ There is no single best data grid. There is a best first candidate for a specifi
 
 This table compares the open-source package—not a trial and not the vendor's paid tier. “App-built” means the library gives you primitives or callbacks, but your product team owns the user interface and behavior.
 
-| Grid | Open-source package | Filtering | Cell range selection | Grid-aware copy + paste | Inline editing | Rendering model |
-|---|---|---|---|---|---|---|
-| **RevoGrid** | MIT | Built in | Built in; one active range | Built in; configurable | Built in | Web Component with row + column virtualization |
-| **AG Grid Community** | MIT | Built in | **Enterprise** | **Enterprise** | Built in | DOM row + column virtualization |
-| **Tabulator** | MIT | Built in; local or remote | Built in | Built in | Built in | Virtual DOM table |
-| **MUI X Community** | MIT | Built in; one criterion at a time | **Premium** | Copy available; cell-range paste is **Premium** | Built in | React DOM virtualization |
-| **TanStack Table** | MIT | Headless filtering model | App-built | App-built | App-built | No renderer; pair with a virtualizer |
-| **Glide Data Grid** | MIT | App-built | Built in, including multi-range state | Built in with opt-in data callbacks | Built in; the app persists changes | React canvas with lazy cell access |
-| **LyteNyte Grid Core** | Apache-2.0 | Column + quick filters | Built in | Built in | Built in | React row + column virtualization |
+Excel export here means writing an `.xlsx` workbook. CSV download and pasting tab-separated values into Excel are separate workflows.
+
+| Grid | Open-source package | Filtering | Cell range selection | Grid-aware copy and paste | Excel export (.xlsx) | Inline editing | Rendering model |
+|---|---|---|---|---|---|---|---|
+| **RevoGrid** | MIT | Built in | One active range in Core | [Built in](/guide/clipboard) | [Pro workbook export](https://pro.rv-grid.com/guides/excel-export) · [Core exports CSV](/guide/export.plugin) | Built in | Web Component with row + column virtualization |
+| **AG Grid Community** | MIT | Built in | [Enterprise](https://www.ag-grid.com/javascript-data-grid/cell-selection/) | [Enterprise](https://www.ag-grid.com/javascript-data-grid/clipboard/) | [Enterprise](https://www.ag-grid.com/javascript-data-grid/excel-export/) | Built in | DOM row + column virtualization |
+| **Tabulator** | MIT | Built in, local or remote | [Enable range selection](https://www.tabulator.info/docs/6.x/range/) | [Configure clipboard and range paste](https://www.tabulator.info/docs/6.x/clipboard/) | [Download module with SheetJS](https://www.tabulator.info/docs/6.x/download/) | Built in | Virtual DOM table |
+| **MUI X Community** | MIT | Built in, one criterion at a time | [Premium](https://mui.com/x/react-data-grid/cell-selection/) | Community supports copy. [Grid paste requires Premium](https://mui.com/x/react-data-grid/clipboard/). | [Premium](https://mui.com/x/react-data-grid/export/#excel-export) | Built in | React DOM virtualization |
+| **TanStack Table** | MIT | Headless filtering model | [v9 range state](https://tanstack.com/table/latest/docs/framework/react/guide/cell-selection) with app-built UI | App handles clipboard serialization, paste and edits | App supplies workbook writer | App-built | Headless, pair with a virtualizer |
+| **Glide Data Grid** | MIT | App-built | [Rectangle or multiple rectangles](https://docs.grid.glideapps.com/api/dataeditor/selection-handling) | [Enable paste and persist edits in callbacks](https://docs.grid.glideapps.com/api/dataeditor) | App supplies workbook writer | Built in, app persists changes | React canvas with lazy cell access |
+| **LyteNyte Grid Core** | Apache-2.0 | Column + quick filters | [Single or multiple ranges](https://www.1771technologies.com/docs/cell-selection) | [Wire selection, export and bulk edits](https://www.1771technologies.com/docs/export-clipboard) | [Core export data](https://github.com/1771-Technologies/lytenyte) with an [app-supplied writer such as ExcelJS](https://www.1771technologies.com/docs/export-excel) | Built in | React row + column virtualization |
 
 The boundaries above come from the current [AG Grid repository](https://github.com/ag-grid/ag-grid), [MUI X package and feature documentation](https://mui.com/x/react-data-grid/), [TanStack Table documentation](https://tanstack.com/table/latest), [Tabulator 6.5 documentation](https://www.tabulator.info/docs/6.x/), [Glide Data Grid repository and API](https://github.com/glideapps/glide-data-grid), [LyteNyte feature matrix](https://github.com/1771-Technologies/lytenyte), and RevoGrid's [Core source](https://github.com/revolist/revogrid), [filtering](/guide/filters), [clipboard](/guide/clipboard), and [performance](/guide/performance) guides.
 
@@ -189,7 +191,7 @@ Do not test copy and paste as two isolated keyboard shortcuts. Test this sequenc
   <figcaption><strong>RevoGrid Core clipboard:</strong> the capture shows a real browser clipboard paste applied to the active cell. Rectangular selection is the unit for copying and pasting tab-separated spreadsheet data.</figcaption>
 </figure>
 
-This workflow is where package boundaries become visible. AG Grid's own feature table places range selection and clipboard operations in Enterprise. MUI X Community can copy, but cell selection and multi-cell paste belong to Premium. TanStack can support the workflow only after you design and build it. Glide supports it through callbacks, so data retrieval and persistence remain explicit application responsibilities.
+This workflow is where package boundaries become visible. AG Grid's own feature table places range selection and clipboard operations in Enterprise. MUI X Community can copy, but cell selection and multi-cell paste belong to Premium. TanStack Table v9 tracks the selected rectangles. Your application reads the clipboard and applies edits. Glide supports it through callbacks, so data retrieval and persistence remain explicit application responsibilities.
 
 ### 3. Editing: the editor is only the first step
 
@@ -264,7 +266,7 @@ Watch for how your framework team will manage imperative table lifecycle and cus
 
 Choose MUI X Community when your product is already built on React and Material UI and needs a polished table with sorting, single-criterion filtering, editing, selection, and virtualization. The shared design language can remove significant UI integration work.
 
-Watch the package boundary early. Cell range selection is Premium, and the spreadsheet-style paste workflow depends on paid cell-selection capabilities. If those requirements are likely, compare the Premium cost with switching grids before the table becomes deeply embedded.
+Watch the package boundary early. Cell range selection is Premium, and grid-aware clipboard paste and Excel workbook export also require Premium. If those requirements are likely, compare the Premium cost with switching grids before the table becomes deeply embedded.
 
 **Best fit:** React applications whose grid should feel native to an existing MUI product.
 
@@ -272,7 +274,7 @@ Watch the package boundary early. Cell range selection is Premium, and the sprea
 
 Choose TanStack Table when you want a headless engine for columns, sorting, filtering, grouping, selection, pagination, and controlled state. It is well suited to teams with an established design system that want semantic HTML or a custom surface rather than a prebuilt grid.
 
-Watch the hidden scope. TanStack Table is not a spreadsheet interaction layer. Range selection, clipboard parsing, editors, keyboard grids, virtualization, export, and much of the accessibility behavior are your product's code. Pair it with [TanStack Virtual](https://tanstack.com/virtual/latest) when the rendered volume requires virtualization.
+Watch the hidden scope. TanStack Table is not a spreadsheet interaction layer. The v9 API supplies range state and selected values. Your application renders the selection, parses pasted values, applies edits, and writes workbook files. Pair it with [TanStack Virtual](https://tanstack.com/virtual/latest) when the rendered volume requires virtualization.
 
 **Best fit:** teams that deliberately want to build and own the grid experience.
 
