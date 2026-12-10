@@ -63,7 +63,7 @@ Try editing a task, clicking **Due** to sort it, or selecting cells with the arr
 
 ## Build a data grid in your framework
 
-Start with editable rows and columns, then add sorting, filtering, or custom editors as your app needs them.
+Still choosing a library? [Compare 7 JavaScript data grid libraries](/blog/best-js-datagrid-in-2026) by editing, clipboard paste, and Excel export. If you already use RevoGrid, start with the guide for your framework.
 
 - [JavaScript and TypeScript quickstart](/guide/) for a Web Component you can load from a package or CDN.
 - [React quickstart](/guide/react/) for typed `columns` and `source` props and a ref to the grid instance.
