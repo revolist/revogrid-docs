@@ -106,6 +106,28 @@ If users paste a block of cells from Excel, can the grid save those edits? If th
 
 The RevoGrid team publishes this comparison and maintains one of the seven libraries. We reviewed the linked vendor documentation on December 10, 2026. Paste here means filling multiple grid cells from the clipboard. Workbook export means downloading an Excel file that users can reopen.
 
+## What survived a 100-row spreadsheet round trip?
+
+All seven tested setups returned **100 of 100 rows with the expected values**, including a correction to the first order label. The exported cell types differed. With text columns, AG Grid wrote all 100 decimal amounts as Excel numbers. The other six setups wrote the amounts as text. All seven wrote the ISO dates as text.
+
+We started with a workbook containing numeric amounts and date-formatted cells. In Chrome, we pasted its formatted values as plain text into 100 empty rows, corrected one cell with a second paste, then downloaded and reopened each workbook with SheetJS. This tests the same clipboard input across grids. Desktop Excel can also put rich HTML on the clipboard, which this test did not exercise.
+
+| Grid and edition tested | Export setup | Matching rows | Numeric amounts | Excel dates |
+| --- | --- | ---: | ---: | ---: |
+| AG Grid Enterprise 37.0.0 | Built-in Excel export | 100/100 | 100/100 | 0/100 |
+| RevoGrid Core 4.34.0 + Pro 4.6.1 | Pro Excel export plugin | 100/100 | 0/100 | 0/100 |
+| Handsontable 18.1.3, local evaluation | ExportFile with ExcelJS | 100/100 | 0/100 | 0/100 |
+| MUI X Premium 9.19.0 | Built-in Excel export | 100/100 | 0/100 | 0/100 |
+| Tabulator 6.7.1 | Download module with SheetJS | 100/100 | 0/100 | 0/100 |
+| Slickgrid-Universal 11.2.0 | Excel export service | 100/100 | 0/100 | 0/100 |
+| Glide Data Grid 6.0.3 | Our app wrote the workbook with SheetJS | 100/100 | 0/100 | 0/100 |
+
+**Column setup changes the outcome.** We repeated the MUI X run with a numeric column, a date column, and paste parsers that converted the incoming strings. The same fixture then produced **100 numeric amounts and 100 Excel dates**. If your users need to sum amounts or filter dates in Excel, check those cell types in a downloaded workbook.
+
+We tested Handsontable 18.1.3 using its documented evaluation setting. Version 19 requires a vendor-issued trial key and was outside this run. [Handsontable 18.1 evaluation docs](https://handsontable.com/docs/18.1/javascript-data-grid/license-key/) · [Current licensing](https://handsontable.com/docs/javascript-data-grid/license-key/)
+
+[Download the input workbook](/benchmarks/spreadsheet-round-trip/orders.xlsx) · [Plain-text clipboard fixture](/benchmarks/spreadsheet-round-trip/orders.tsv) · [Raw results](/benchmarks/spreadsheet-round-trip/results.json) · [Eight exported workbooks (ZIP)](/benchmarks/spreadsheet-round-trip/exports.zip) · [Run the test locally](https://github.com/revolist/revogrid-docs/tree/main/examples/spreadsheet-round-trip)
+
 ## What makes a javascript data grid good in 2026?
 
 A serious JavaScript data grid should be judged by more than a feature checklist.

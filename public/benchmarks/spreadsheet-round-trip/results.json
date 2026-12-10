@@ -1,0 +1,86 @@
+{
+  "date": "2026-12-10",
+  "clipboard": "text/plain",
+  "runs": [
+    {
+      "name": "ag",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 100,
+      "dateCells": 0
+    },
+    {
+      "name": "glide",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    },
+    {
+      "name": "handsontable",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    },
+    {
+      "name": "mui",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    },
+    {
+      "name": "muiTyped",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 100,
+      "dateCells": 100
+    },
+    {
+      "name": "revo",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    },
+    {
+      "name": "slick",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    },
+    {
+      "name": "tabulator",
+      "browserVersion": "158.0.8127.109",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    }
+  ]
+}
