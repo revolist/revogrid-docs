@@ -18,6 +18,7 @@ const frameworks = [
   },
   {
     name: 'Angular',
+    searchTitle: 'Five Best Angular Data Grids Compared in 2026',
     landing: 'angular-data-grid',
     article: 'blog/top-5-angular-data-grid-libraries-2026',
     guide: 'guide/angular',
@@ -116,7 +117,7 @@ test('framework pages have distinct rendered search intent and valid SEO metadat
           new RegExp(`${framework.name} Data Grid`),
         );
       } else {
-        assert.equal(title, framework.articleTitle);
+        assert.equal(title, framework.searchTitle ?? framework.articleTitle);
         assert.equal(heading(source, 1)[0], framework.articleTitle);
         assert.match(heading(source, 2)[0], /comparison/i);
       }

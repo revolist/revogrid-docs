@@ -1,6 +1,6 @@
 ---
-title: JavaScript Data Grid Quick Start
-description: Learn how to install RevoGrid, render your first JavaScript data grid, and move from a basic setup to filtering, editing, and framework integrations.
+title: JavaScript Data Grid with a Live Example
+description: Try an editable JavaScript data grid, sort and filter rows, then build your own with RevoGrid in one HTML file. No framework or build step required.
 head:
   - - meta
     - name: keywords
@@ -9,16 +9,13 @@ head:
 
 # JavaScript Data Grid Quick Start
 
-RevoGrid is a high-performance [MIT-licensed](/guide/licensing) [JavaScript data grid](/) built for large datasets, fast scrolling, and spreadsheet-like interactions. It works as a Web Component, so the same core grid can be used in JavaScript, [TypeScript](/guide/ts/), [React](/guide/react/), [Angular](/guide/angular/), [Vue](/guide/vue3/), [Svelte](/guide/svelte/), and other modern frontends.
+RevoGrid is an [MIT-licensed](/guide/licensing) JavaScript data grid. Try editing a cell, sorting the Task column, or filtering by Status in the grid below.
 
 ## Quick start in 60 seconds
 
-This page is the fastest way to get a JavaScript data grid on the screen with RevoGrid. From here you can move into feature guides, framework-specific setup, and the full [API](/guide/api/revoGrid).
-
-
-For prototypes, internal tools, or plain HTML pages, load RevoGrid directly from a CDN:
-
 <QuickStartCdnExample />
+
+To build a two-column grid of your own, save this example as an HTML file and open it in a browser. It loads RevoGrid from a CDN. For an npm project, see [installation](/guide/installation).
 
 ```html
 <!DOCTYPE html>
