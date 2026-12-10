@@ -21,12 +21,12 @@ commercialFaqKeys:
 ganttLanding:
   catalogProductId: gantt
   hero:
-    eyebrow: Powerful Gantt Chart
-    title: "Fastest JavaScript Gantt Chart"
-    description: Gantt chart component for large project plans, with an editable data grid, virtualized timeline, dependencies, resources, and critical path analysis.
+    eyebrow: RevoGrid Gantt
+    title: JavaScript Gantt chart for large project plans
+    description: Edit tasks and reschedule dependencies in a virtualized timeline. Try the live project with 10,000 tasks and 19,796 dependencies.
     actions:
-      - label: View Demo
-        href: /demo/gantt
+      - label: Try the 10,000-task demo
+        href: /demo/gantt-big-data
         arrow: true
       - label: Get Pro Trial
         href: /trial
@@ -36,7 +36,6 @@ ganttLanding:
       - Inline assignees
       - Progress bars
       - Milestones
-      - 10,000-task live demo
   preview:
     enabled: true
     kind: image
@@ -170,8 +169,8 @@ ganttLanding:
   positioning:
     id: gantt-performance
     kicker: Performance at scale
-    title: A fast JavaScript Gantt chart built for large datasets.
-    description: RevoGrid Gantt uses row and column virtualization to keep browser rendering focused on the visible viewport. Test the live 10,000-task, 19,796-dependency demo, then benchmark your own hierarchy, scheduling rules, and custom cells.
+    title: Scrolling a 10,000-task Gantt chart
+    description: Our 10,000-task project with 19,796 dependencies scrolled vertically at a median of 60 FPS in the December 2026 benchmark (60 FPS cap, five runs in Chromium on an Apple M1 Pro).
     actions:
       - label: Open 10,000-task demo
         href: /demo/gantt-big-data
@@ -184,9 +183,7 @@ ganttLanding:
     items:
       - title: Two-axis virtualization
         description: Render the visible task rows and timeline columns instead of mounting the entire project surface in the DOM.
-      - title: Large-data proof you can test
-        description: Open a real browser demo with 10,000 generated tasks and 19,796 dependencies rather than relying on an unsupported scale claim.
-      - title: Fast, editable SaaS workflows
+      - title: Editable project data
         description: Keep owners, status, cost, progress, dates, and custom fields editable in the same grid-first planning workspace.
   integrations:
     id: integrations

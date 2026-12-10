@@ -23,8 +23,14 @@
       <div>
         <span>RevoGrid</span
         ><strong
-          >Core {{ result.environment.revogrid.core }} · Pro/Enterprise
-          {{ result.environment.revogrid.enterprise }}</strong
+          >Core {{ result.environment.revogrid.core }}
+          <template v-if="result.environment.revogrid.gantt">
+            · Gantt {{ result.environment.revogrid.gantt }}</template
+          >
+          <template v-else-if="result.environment.revogrid.enterprise">
+            · Pro/Enterprise
+            {{ result.environment.revogrid.enterprise }}</template
+          ></strong
         >
       </div>
     </section>
@@ -169,7 +175,7 @@ type Result = {
       os: string;
       osBuild: string;
     };
-    revogrid: { core: string; enterprise: string };
+    revogrid: { core: string; gantt?: string; enterprise?: string };
   };
   cases: BenchmarkCase[];
   aggregates: Aggregate[];

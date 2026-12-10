@@ -38,6 +38,9 @@ test('the Gantt benchmark report owns all result and media assets', () => {
     'latest.csv',
     'reference-2026-08-10.json',
     'reference-2026-08-10.csv',
+    'reference-2026-12-10.json',
+    'reference-2026-12-10.csv',
+    'dependency-update-observer.patch',
     'gantt-benchmark-reference.png',
     'gantt-benchmark-walkthrough.webm',
   ]) {

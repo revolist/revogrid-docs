@@ -18,9 +18,27 @@ import GanttBenchmarkResults from '../.vitepress/theme/GanttBenchmarkResults.vue
 
 > [10,000 editable tasks and 19,796 dependencies in a live browser demo](https://gantt.rv-grid.com/?example=big-data)
 
-This is a reproducible Gantt benchmark, not a claim that RevoGrid is universally the fastest. It measures the same deterministic workload repeatedly on one documented browser and machine, publishes every raw sample, and reports the median of five measured runs after one discarded warm-up.
+Each result is the median of five measured runs after one warm-up. The raw samples, browser version, and machine specifications are available below.
 
 [Open the interactive benchmark](https://gantt.rv-grid.com/?example=benchmark) · [Raw JSON](/benchmarks/gantt/latest.json) · [Raw CSV](/benchmarks/gantt/latest.csv) · [Dataset generator](https://github.com/revolist/gantt/blob/main/src/examples/benchmark/gantt-benchmark-data.ts) · [Playwright runner](https://github.com/revolist/gantt/blob/main/scripts/run-gantt-benchmark.mjs)
+
+## Results for 10,000 tasks and 19,796 dependencies
+
+These are five-run medians from the normal-density project. Both runs used headless Chromium 147 on an Apple M1 Pro at 1440 × 900. December used Gantt 4.7.1, Core 4.34.0, and a newer macOS build. The differences include those environment changes.
+
+| Measurement | August 10, 2026 | December 10, 2026 |
+| --- | ---: | ---: |
+| Data applied to interactive | 637 ms | 601.1 ms |
+| Vertical scrolling | 56.7 FPS | 60 FPS |
+| Horizontal scrolling | 60 FPS | 60 FPS |
+| Move preview | 157.5 ms | 174.9 ms |
+| Move release to committed paint | 634.2 ms | 455.9 ms |
+| Resize preview | 189.5 ms | 183.1 ms |
+| Resize release to committed paint | 525.9 ms | 475.8 ms |
+
+Group collapse took 29.5 ms in December versus 18.1 ms in August. Initial whole-page JavaScript heap rose from 35.6 to 66.8 MiB.
+
+Scrolling values are capped at 60 FPS. Load timing starts when the generated project is applied to the grid. The [August samples](/benchmarks/gantt/reference-2026-08-10.csv) and [December samples](/benchmarks/gantt/reference-2026-12-10.csv) include every repetition.
 
 <ClientOnly>
   <GanttBenchmarkResults />
@@ -52,13 +70,16 @@ Each case/scenario/run opens an isolated browser page. Dataset generation and na
 
 ## Run it locally
 
+Check out [the December 10 benchmark revision](https://github.com/revolist/gantt/tree/d44f6725ab9a26b565edf3fb4c0442889d8a1ee9) and save the [dependency measurement patch](/benchmarks/gantt/dependency-update-observer.patch) in the repository root. From that directory, run:
+
 ```sh
-pnpm benchmark:smoke
+git apply dependency-update-observer.patch
+pnpm install --frozen-lockfile
+pnpm exec playwright install chromium
 pnpm benchmark:run
-pnpm benchmark:results
 ```
 
-Run these commands from the [standalone Gantt repository](https://github.com/revolist/gantt). The full command records one warm-up and five measured runs for all twelve cases and writes date-stamped plus stable JSON/CSV, a reference screenshot, and a walkthrough video under `benchmarks/results/`.
+The runner writes the samples, reference screenshot, and walkthrough video under `benchmarks/results/`. The patch waits for the edited lag value in the plugin snapshot and then for paint. The August harness waited for a full-grid render event, so the two dependency-update timings use different completion signals.
 
 ## Reference image and video
 
@@ -70,6 +91,7 @@ Run these commands from the [standalone Gantt repository](https://github.com/rev
 
 ## Known limitations
 
+- A separate diagnostic run overlapped the start of the December 100-task measurements. The 1,000-, 5,000-, and 10,000-task cases ran after it finished.
 - Results describe the documented machine and exact Chromium build, not every user device.
 - The reference harness uses Vanilla TypeScript; React, Vue, and Angular wrapper overhead is excluded.
 - Chromium heap values cover the complete page and are not RevoGrid-only allocations.

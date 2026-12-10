@@ -655,6 +655,8 @@ That difference becomes more valuable as the product becomes more specialized.
 
 Vendor performance claims are difficult to compare because each demo uses different tasks, dependencies, columns, row heights, timeline ranges, and hardware.
 
+[Try the RevoGrid project with 10,000 tasks and 19,796 dependencies](/demo/gantt-big-data). Scroll the timeline, then drag a task with successors. In the December 10 benchmark, vertical scrolling reached 60 FPS (60 FPS cap), and releasing a moved task took 456 ms to show the committed change. Both are medians of five runs in headless Chromium on an M1 Pro. [Methodology and results](/benchmarks/gantt) · [Raw samples](/benchmarks/gantt/reference-2026-12-10.csv)
+
 A useful Gantt benchmark should measure more than initial rendering:
 
 1. Load the real task and dependency model.

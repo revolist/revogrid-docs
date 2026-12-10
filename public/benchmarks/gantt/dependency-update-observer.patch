@@ -1,0 +1,26 @@
+diff --git a/src/examples/benchmark/gantt-benchmark.ts b/src/examples/benchmark/gantt-benchmark.ts
+index e48b228..d84fe6d 100644
+--- a/src/examples/benchmark/gantt-benchmark.ts
++++ b/src/examples/benchmark/gantt-benchmark.ts
+@@ -331,10 +331,19 @@ function createBenchmarkController(
+           ? { ...entry, lagDays: entry.lagDays === 0 ? 1 : 0 }
+           : entry,
+       );
+-      const render = once(grid, 'aftergridrender');
++      const plugin = (await grid.getPlugins()).find(
++        (candidate): candidate is GanttPlugin => candidate instanceof GanttPlugin,
++      );
++      if (!plugin) throw new Error('Gantt plugin is missing.');
++      const expected = next[0];
+       const startedAt = performance.now();
+       grid.ganttDependencies = next;
+-      await render;
++      await waitForCondition(() => {
++        const updated = plugin.getProjectSnapshot()?.dependencies.find(
++          (entry) => entry.id === expected.id,
++        );
++        return updated?.lagDays === expected.lagDays;
++      }, 10_000);
+       await waitForPaint();
+       dataset.dependencies.splice(0, dataset.dependencies.length, ...next);
+       return {
