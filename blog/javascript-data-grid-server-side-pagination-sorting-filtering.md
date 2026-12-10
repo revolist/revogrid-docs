@@ -29,11 +29,11 @@ import CommercialFaq from '../pro/CommercialFaq.vue'
 
 With server-side pagination, the database filters and sorts the full set of matching orders before returning one page. The grid needs two things back: the rows to display and the total number of matches so it can show how many pages remain.
 
-Try it with the [TypeScript and SQLite starter](/examples/server-side-data-grid.zip). Search for **Needle** among 980 orders, then set the page size to one. The first page shows a paid order, the second shows a shipped order, and both report **two matches**. The starter uses RevoGrid Pro for the pager. The SQL and HTTP examples work independently of the grid library.
+Try it with the [TypeScript and SQLite starter](/downloads/server-side-data-grid.zip). Search for **Needle** among 980 orders, then set the page size to one. The first page shows a paid order, the second shows a shipped order, and both report **two matches**. The starter uses RevoGrid Pro for the pager. The SQL and HTTP examples work independently of the grid library.
 
 ## Run the complete client and SQL server
 
-[Download the runnable TypeScript and SQLite starter](/examples/server-side-data-grid.zip). This static documentation site does not host its database; screenshots and the recording below come from the actual local application. No full fixture is imported into the client bundle.
+[Download the runnable TypeScript and SQLite starter](/downloads/server-side-data-grid.zip). This static documentation site does not host its database; screenshots and the recording below come from the actual local application. No full fixture is imported into the client bundle.
 
 Extract the ZIP, open `server-side-data-grid`, and use **Node 24.13 or later** with pnpm:
 
@@ -299,7 +299,7 @@ If you add caching later, include offset, limit, ordered sorting, the entire fil
 
 Begin with the supplied seed and reproduce the Needle Supply search, the tied-total pages, and the February boundary filter. Then replace the schema mapping and server account selection with your application's validated fields and authorization context.
 
-[**Run the server-side data-grid example**](/examples/server-side-data-grid.zip) to inspect the complete client and backend together. Keep the [server-side reference](https://rv-grid.com/guide/server-side-data) nearby while adapting the integration, and retain the query cases as regression examples for your own data layer.
+[**Run the server-side data-grid example**](/downloads/server-side-data-grid.zip) to inspect the complete client and backend together. Keep the [server-side reference](https://rv-grid.com/guide/server-side-data) nearby while adapting the integration, and retain the query cases as regression examples for your own data layer.
 
 If users also edit these remote pages, use [batch editing with conflict resolution](/blog/data-grid-batch-editing-conflict-resolution) to stage changes, review concurrent updates, and retry against the server's current revision.
 
