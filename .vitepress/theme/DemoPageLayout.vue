@@ -1069,14 +1069,11 @@ $max-content-width: 1240px;
   margin-inline: 0;
 }
 @media (min-width: 651px) {
-  .demo-page-layout--embedded :deep(.demo-shell:is(.workbench, .forecast)) {
-    width: calc(100% - 64px);
-    max-width: 1280px;
-    margin-inline: auto;
-  }
   .demo-page-layout--embedded[data-demo-id='patient-cohorts']
     :deep(.workbench--patient-cohorts) {
     width: calc(100% - 128px);
+    max-width: 1280px;
+    margin-inline: auto;
   }
   .demo-page-layout--embedded :deep(.workbench-header-host-actions) {
     order: 10;

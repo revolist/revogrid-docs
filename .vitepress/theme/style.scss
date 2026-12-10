@@ -166,6 +166,11 @@ html:has(.demo-page-class) {
 @media (min-width: 1100px) {
   .demo-page-class .VPContent.has-sidebar {
     padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .demo-page-class .VPNavBar.has-sidebar > .wrapper > .container {
+    max-width: none;
   }
 
   body:has(.demo-page-class) .VPNavBar.has-sidebar .divider {
