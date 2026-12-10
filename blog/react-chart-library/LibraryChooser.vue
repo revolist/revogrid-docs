@@ -90,7 +90,7 @@ const libraries = [
     groups: ['reporting'],
     color: '#6554c0',
     fit: 'Start with charts, then connect configurable reports.',
-    boundary: 'Use a DOM lifecycle integration; verify wrapper availability.',
+    boundary: 'Public React component with a licensed chart engine.',
     demo: '/charts/#chart-gallery',
     action: 'Switch chart types in the live gallery.',
   },

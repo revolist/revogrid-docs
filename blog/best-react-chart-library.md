@@ -162,7 +162,7 @@ Choose a workflow to narrow the shortlist. Each card links to the detailed evalu
 | **Highcharts** | You need a commercial charting ecosystem with documented accessibility and dashboard tools. | Official [Highcharts React][highcharts-react] integration. | Commercial licensing for business use; check the products covered. |
 | **Plotly.js** | Statistical, scientific, or multidimensional analysis is central to the application. | [react-plotly.js][plotly-react]. | Plotly.js is [MIT][plotly-repo]; commercial Plotly offerings are separate. |
 | **MUI X Charts** | Your application uses Material UI, particularly with MUI's premium reporting components. | React components. | [Community is MIT; Pro and Premium are commercial][mui-licensing]. |
-| **RevoGrid Charts** | Charts need to work independently today and connect to Pivot reporting when required. | DOM-container lifecycle integration; see the wrapper availability note below. | [Commercial chart engine][revo-install]; confirm the required Pivot entitlements separately. |
+| **RevoGrid Charts** | Charts need to work independently today and connect to Pivot reporting when required. | React component from `@revolist/react-charts`. | [Commercial chart engine][revo-install]; confirm the required Pivot entitlements separately. |
 
 </details>
 
@@ -342,6 +342,29 @@ Hover or keyboard-focus chart marks to inspect Actual, Target, and Forecast valu
   </ClientOnly>
 </div>
 
+To render a monthly revenue line in React, [configure package access and install the wrapper](#React-integration-and-package-access), then use this component:
+
+```tsx
+import { RevoChart, type ChartComponentOptions } from '@revolist/react-charts';
+
+const options = {
+  chartType: 'line',
+  data: [
+    { month: 'Jan', revenue: 120 },
+    { month: 'Feb', revenue: 180 },
+    { month: 'Mar', revenue: 160 },
+  ],
+  mapping: {
+    category: { field: 'month' },
+    series: [{ field: 'revenue', label: 'Revenue' }],
+  },
+} satisfies ChartComponentOptions;
+
+export default function RevenueChart() {
+  return <RevoChart options={options} style={{ height: 320 }} />;
+}
+```
+
 [Explore more chart types in the interactive gallery](/charts/#chart-gallery), or [return to the linked report example](#try-the-reporting-workflow).
 
 ### Keep Charts and Pivot responsibilities separate
@@ -358,11 +381,15 @@ The distinction is not that other libraries cannot build this experience. MUI an
 
 ### React integration and package access
 
-The [installation guide][revo-install] documents creating a chart in a DOM container after mounting and destroying it during component cleanup. This is a usable React integration without requiring a dedicated React wrapper.
+Use React and React DOM 19.2 or compatible later 19.x releases. The React wrapper is available on public npm. Its chart engine is commercial and requires licensed read access to GitHub Packages.
 
-**Availability note:** at the review date, the [framework-components guide][revo-wrappers] describes `@revolist/react-charts` but explicitly marks the wrapper packages as not yet published. Do not build an installation plan around a public wrapper release until that status changes.
+Follow the [engine access instructions][revo-install] to configure the `@revolist` scope and package-read token in your project's `.npmrc`. Then install the public wrapper by its npm tarball URL. Its dependency brings in the matching engine from GitHub Packages.
 
-The underlying chart engine is commercial and distributed through GitHub Packages. Configure licensed package access in development and CI; do not treat the MIT license of RevoGrid's community data grid as the license for Charts or Pivot.
+```sh
+pnpm add https://registry.npmjs.org/@revolist/react-charts/-/react-charts-4.7.1.tgz
+```
+
+See the [framework guide][revo-wrappers] for registry configuration and component options.
 
 ### What remains your responsibility
 
