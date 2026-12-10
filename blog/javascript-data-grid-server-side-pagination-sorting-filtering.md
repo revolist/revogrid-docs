@@ -1,6 +1,6 @@
 ---
-title: "JavaScript Data Grid: Server-Side Pagination, Sorting, and Filtering"
-description: "Build a SQL-backed JavaScript data grid with RevoGrid Pro PaginationPlugin, scoped queries, compound filters, stable sorting, and matching totals."
+title: "Server-Side Pagination in a JavaScript Data Grid with SQLite"
+description: "Run a JavaScript data grid with a SQLite backend. See the request and response for server-side pagination, sorting, and filtering, with a matching row count."
 image: "/blog/server-side-data-grid/initial.png"
 imageAlt: "SQL-backed orders grid with scoped filters and matching page totals."
 outline: deep
@@ -27,11 +27,9 @@ import CommercialFaq from '../pro/CommercialFaq.vue'
 
 # Server-Side Pagination, Sorting, and Filtering in a JavaScript Data Grid
 
-A data grid can show ten orders while the database holds thousands. That becomes a problem when a customer searches for an order outside those ten rows. Filtering the current page cannot answer a question about the whole dataset.
+With server-side pagination, the database filters and sorts the full set of matching orders before returning one page. The grid needs two things back: the rows to display and the total number of matches so it can show how many pages remain.
 
-The solution is a clear division of work: the server selects the matching records, sorts them, and returns a page; the browser presents that result and sends the next request. The same rules must govern the matching total, the page buttons, and the rows the user sees.
-
-This guide builds that workflow around RevoGrid, plain TypeScript, and a SQL-backed orders endpoint. The query protocol is independent of React, Vue, Angular, or another application framework. You can connect a framework adapter later without changing what a filter or a page means.
+Try it with the [TypeScript and SQLite starter](/examples/server-side-data-grid.zip). Search for **Needle** among 980 orders, then set the page size to one. The first page shows a paid order, the second shows a shipped order, and both report **two matches**. The starter uses RevoGrid Pro for the pager. The SQL and HTTP examples work independently of the grid library.
 
 ## Run the complete client and SQL server
 
@@ -46,9 +44,32 @@ pnpm build
 pnpm start
 ```
 
-Open **http://127.0.0.1:49303**. The production Node server serves both the compiled Vite client and `/api/orders/query` on that origin. `pnpm dev` starts the development client and API; `pnpm test` runs the SQLite, HTTP and loader checks. The verified stack is Core **4.31.4**, Pro and Pivot trials **4.0.6**, Vite **8.3.5**, Revo UI **4.0.6**, and TypeScript **5.9.3**, tested on Node **24.22.1**. PaginationPlugin is a commercial Pro feature; the starter uses the official trial package.
+Open **http://127.0.0.1:49303** to use the grid. The same server handles `POST /api/orders/query`. Run `pnpm test` to check the database, HTTP endpoint, and loader. The starter’s lockfile pins the dependencies, including the official Pro pagination and Pivot chart trials.
 
-The download's dependency is `"@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.0.6"`, with `@revolist:registry=https://trial.rv-grid.com` in its `.npmrc`. It uses the real plugin and preserves the official trial behavior. A licensed application uses its licensed Pro package and registry configuration instead. The connected chart additionally uses `"@revolist/pivot": "npm:@revolist/pivot-trial@4.0.6"` from the same registry. No private token is included in the starter.
+### Try a paginated request
+
+With the starter running, paste this command into a second terminal. It asks for one order, sorted by total descending, across all customers or order IDs matching “Needle”.
+
+```sh
+curl -sS http://127.0.0.1:49303/api/orders/query \
+  -H 'Content-Type: application/json' \
+  -d '{"offset":0,"limit":1,"search":"Needle","sort":[{"field":"totalCents","order":"desc"}],"filter":null}'
+```
+
+```json
+{
+  "rows": [{
+    "id": "ORD-0501",
+    "customer": "Needle Supply",
+    "status": "paid",
+    "totalCents": 125000,
+    "createdAt": "2026-01-03T00:00:00.000Z"
+  }],
+  "total": 2
+}
+```
+
+Change `offset` to `1` and run it again. The row changes to `ORD-0777`, while `total` stays at `2`. Both orders have the same total, so the SQL query uses the order ID to break the tie. When a user changes a filter, reset the offset to zero before requesting the first page of the new result.
 
 The database lives in `.data/orders.sqlite`; `pnpm seed` explicitly restores the synthetic records. Server scope is fixed to demo-a and is not authentication. A deployed application must obtain authorized scope from its authenticated server context.
 
@@ -84,6 +105,16 @@ RevoGrid receives row data through `source` and column definitions through `colu
 Keep sorting and filtering authoritative on the server whenever the browser holds only a page. Otherwise, selecting “largest total first” can mean “largest among these ten rows,” while the user reasonably expects the largest matching order in the account.
 
 This article focuses on making that remote query correct. For choosing the controls that express a business question, see [advanced data-grid filtering for order and project workflows](https://rv-grid.com/blog/advanced-data-grid-filtering-ecommerce-project-management).
+
+### Which JavaScript grids support server-side processing?
+
+These three grids expose a callback for fetching rows. Your server can reuse the same SQL query, but the client adapter must translate the grid’s paging, sorting, and filtering parameters.
+
+| Grid | How the grid requests data | What the adapter returns |
+| --- | --- | --- |
+| [RevoGrid Pro remote pagination](https://pro.rv-grid.com/guides/pagination-remote/) | `pagination.loadData` receives `skip` and `take`. The starter combines them with the current search, filters, and sort order. | Resolve with `{ data: rows, total }`. |
+| [AG Grid Enterprise Server-Side Row Model](https://www.ag-grid.com/javascript-data-grid/server-side-model-datasource/) | The datasource’s `getRows(params)` receives a request with the row range, sort model, and filter model. | Call `params.success({ rowData: rows, rowCount: total })` for a known total. |
+| [MUI X Data Grid Data Source](https://mui.com/x/react-data-grid/server-side-data/) | `getRows(params)` receives pagination, sorting, and filtering models. | Resolve with `{ rows, rowCount: total }` for a known total. |
 
 ## Define a query contract your backend can explain
 
@@ -282,7 +313,7 @@ Browser checks exercise paging, Needle search beyond page one, compound filters,
 
 ![The filtered grid and connected Pivot chart show Needle Supply orders ORD-0501 and ORD-0777, with native Pro pagination.](/blog/server-side-data-grid/needle.png)
 
-The fixture was reconstructed from the retained manuscript after the original research JSON became unavailable. The published walkthrough IDs/counts are preserved; unrelated records are fresh synthetic material. SQLite's case-insensitive comparison here is deliberately bounded to ASCII fixture data. Define a collation/search policy before extending it to arbitrary languages.
+SQLite's case-insensitive comparison here is deliberately bounded to ASCII fixture data. Define a collation/search policy before extending it to arbitrary languages.
 
 For a separate row-editing workflow, see the [Next.js editable data table](/blog/nextjs-editable-data-table). Keep remote loading and conditional row saving as distinct application contracts.
 
