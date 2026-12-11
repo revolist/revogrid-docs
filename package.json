@@ -96,6 +96,7 @@
     "@revolist/gantt": "4.7.1",
     "@revolist/kanban": "4.7.1",
     "@revolist/pivot": "4.7.1",
+    "@revolist/react-charts": "https://registry.npmjs.org/@revolist/react-charts/-/react-charts-4.7.1.tgz",
     "@revolist/react-datagrid": "4.34.0",
     "@revolist/revogrid": "4.34.0",
     "@revolist/revogrid-column-date": "^3.1.0",
@@ -109,8 +110,8 @@
     "@vueuse/core": "^15.1.0",
     "lodash-es": "^4.18.1",
     "numeral": "^2.0.6",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
     "read-excel-file": "^9.0.10",
     "vue": "^3.5.46"
   },

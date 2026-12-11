@@ -4,27 +4,14 @@ import {
   PivotChartsPlugin,
   createPivotChartsRenderer,
   type PivotChartRef,
-  type PivotConfig,
 } from '@revolist/pivot';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/pivot/styles.css';
 import { sales } from './sales';
 import { salesChartCsv } from './csv';
 
-export const pivotConfig: PivotConfig = {
-  dimensions: [
-    { prop: 'region', name: 'Region' },
-    { prop: 'product', name: 'Product' },
-    { prop: 'month', name: 'Month' },
-    { prop: 'revenue', name: 'Revenue (USD)' },
-  ],
-  rows: ['region', 'product'],
-  columns: ['month'],
-  values: [{ id: 'revenue', prop: 'revenue', aggregator: 'sum' }],
-  collapsed: true,
-  groupAggregations: true,
-  totals: { grandTotal: true },
-};
+import { pivotConfig } from './pivotConfig';
+export { pivotConfig } from './pivotConfig';
 
 /** Plain JavaScript DOM integration; Vue only supplies the article's mounting container. */
 export async function mountSalesExample(host: HTMLElement) {

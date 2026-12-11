@@ -31,6 +31,13 @@ Register EVENT custom dimensions: `product_id`, `feature_group`, `interest_categ
 4. Import `gtm-purchase-interest-import.json` using Merge / Overwrite conflicting entities. The import pauses the legacy feature tag and the Ads conversion that incorrectly fired on a checkout click, replaces the two checkout tags' triggers, and adds canonical interest events. It does not create an Ads purchase conversion; verify/import the GA4 purchase conversion in Ads separately before relying on bidding.
 5. Preview new site events before publishing GTM. Confirm one begin_checkout per activation and correct Lite/Advanced IDs regardless of link text and page. Register the custom definitions and verify DebugView, then processed reports after the normal GA4 delay.
 
+## React chart comparison article
+
+For the Pivot Charts example, filter GA4 sessions to landing page `/blog/best-react-chart-library` and session source/medium `google / organic`. Use the same date range and consent coverage for both rates.
+
+- **Example interaction rate** — sessions with `demo_action` for `demo_id=react-article-pivot-charts` divided by article landing sessions. Drilling, changing the period, or exporting chart data qualifies. Following the jump link alone does not.
+- **Interaction to setup rate** — sessions with that interaction followed in the same session by `demo_implementation_open` for the same demo ID, divided by interacting sessions. The setup event measures opening the React setup guide. Use an ordered session segment so a direct setup click counts only when the reader previously interacted.
+
 ## Limits and gap checks
 
 Google requires Measurement Protocol session joins within 24 hours of session start; retries preserve the actual payment timestamp and stop at 72 hours. Older sessions are explicitly flagged `session_window_expired`. A 204 response confirms transport only, not GA4 ingestion. Blocked analytics, denied consent, copied undecorated links, cross-device purchases and existing Stripe links shared outside the site cannot be retroactively attributed. Historical unreferenced payments are not backfilled as invented users or given fabricated sources.

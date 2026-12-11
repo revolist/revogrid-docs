@@ -126,8 +126,7 @@ head:
 
 <script setup>
 import LibraryChooser from './react-chart-library/LibraryChooser.vue'
-import InteractivePivotCharts from './interactive-pivot-charts/InteractivePivotCharts.vue'
-import LiveChart from '../charts/LiveChart.vue'
+import ReactChartExample from './react-chart-library/ReactChartExample.vue'
 import CommercialFaq from '../pro/CommercialFaq.vue'
 </script>
 
@@ -166,6 +165,8 @@ Choose a workflow to narrow the shortlist. Each card links to the detailed evalu
 
 </details>
 
+**[Run the React example](#try-the-reporting-workflow)** to filter a sales Pivot table and drill into its linked Pivot Chart.
+
 For a straightforward React dashboard, we would usually evaluate **Recharts first**. For a more specialized open-source visualization toolkit, we would shortlist **Apache ECharts or Plotly.js**. For users who need to change report dimensions and inspect the data behind charts, we would compare **RevoGrid Charts with Pivot, MUI's Premium integration, and Highcharts' dashboard stack**.
 
 The sections below explain the trade-offs behind those recommendations.
@@ -192,20 +193,16 @@ The important acceptance criterion is consistency: **the chart, totals, table, a
 | Inspect source records | Show the transactions behind the selected result—not merely a table of aggregated chart points. |
 | Export the report | Distinguish an image, chart-data CSV, and a full underlying-record export. |
 
-### Try the reporting workflow {#try-the-reporting-workflow}
+### Run the React Pivot Charts example {#try-the-reporting-workflow}
 
-Use this working RevoGrid Pivot Charts example to explore the reporting tasks discussed above. It uses **18 fictional order lines in USD**; it demonstrates this integration rather than comparing the performance of seven engines.
-
-1. Choose **Explore Europe** to drill from a region into products.
-2. Turn on **February only** and inspect the chart and Pivot totals.
-3. Choose **Export chart CSV** to export plotted values. Use **All regions** to return to the top level; turn off February only to restore both months.
+The React grid and Pivot Chart share a report built from **18 fictional order lines in USD**. Select **Explore Europe** or a region bar to see revenue by product. Select **February only** to filter both views, or **Export chart CSV** to download the values at the current drill level.
 
 <ClientOnly>
-  <InteractivePivotCharts />
+  <ReactChartExample />
   <template #fallback><p>Loading the interactive sales report…</p></template>
 </ClientOnly>
 
-The example keeps chart drill navigation local to the chart, while the period filter updates the linked report. Its CSV contains the chart’s current analytical scope, including its period filter and drill path. Underlying-record inspection requires a Pivot release that supports that feature; this installed example demonstrates drilling, period filtering, and CSV export.
+The React component renders `<RevoGrid>` from `@revolist/react-datagrid` and `<PivotChart>` from `@revolist/pivot/react`. Drilling changes the chart breakdown. Filtering changes both the chart and the Pivot totals.
 
 These requirements prevent misleading feature comparisons. A synchronized tooltip is useful, but it is not cross-filtering. A click callback can initiate drill-down, but the application may still need to construct and authorize the query.
 
@@ -331,39 +328,18 @@ MUI also documents [keyboard navigation and screen-reader behavior][mui-accessib
 
 **Our recommended fit:** applications in which users need to move between a visual summary, configurable report dimensions, and more detailed analytical views.
 
-### Try a standalone chart
+### Try a standalone React chart
 
-Hover or keyboard-focus chart marks to inspect Actual, Target, and Forecast values. This is the actual RevoGrid Charts renderer with illustrative data, mounted without a grid.
+Compare actual monthly revenue with the target and forecast. Hover or focus a chart mark to inspect its value.
 
-<div class="react-standalone-chart">
-  <ClientOnly>
-    <LiveChart type="columnLine" />
-    <template #fallback><p>Loading the standalone combination chart…</p></template>
-  </ClientOnly>
-</div>
+<ClientOnly>
+  <ReactChartExample standalone />
+  <template #fallback><p>Loading the standalone React chart…</p></template>
+</ClientOnly>
 
-To render a monthly revenue line in React, [configure package access and install the wrapper](#React-integration-and-package-access), then use this component:
+To run it in your app, [configure package access and install the React wrapper](#React-integration-and-package-access). Pass your data and field mapping to `RevoChart`:
 
-```tsx
-import { RevoChart, type ChartComponentOptions } from '@revolist/react-charts';
-
-const options = {
-  chartType: 'line',
-  data: [
-    { month: 'Jan', revenue: 120 },
-    { month: 'Feb', revenue: 180 },
-    { month: 'Mar', revenue: 160 },
-  ],
-  mapping: {
-    category: { field: 'month' },
-    series: [{ field: 'revenue', label: 'Revenue' }],
-  },
-} satisfies ChartComponentOptions;
-
-export default function RevenueChart() {
-  return <RevoChart options={options} style={{ height: 320 }} />;
-}
-```
+<<< @/blog/react-chart-library/StandaloneRevenueChart.tsx
 
 [Explore more chart types in the interactive gallery](/charts/#chart-gallery), or [return to the linked report example](#try-the-reporting-workflow).
 
@@ -549,6 +525,4 @@ Our strongest reason to recommend RevoGrid is not a universal claim about render
 .react-chart-figure { margin: 24px 0 32px; }
 .react-chart-figure img { width: 100%; border-radius: 14px; }
 .react-chart-figure figcaption { margin-top: 10px; color: var(--vp-c-text-2); font-size: 12px; line-height: 1.7; }
-.react-standalone-chart { height: 380px; margin: 24px 0; padding: 12px; border: 1px solid var(--vp-c-divider); border-radius: 14px; background: var(--vp-c-bg); }
-@media (max-width: 600px) { .react-standalone-chart { height: 340px; padding: 4px; } }
 </style>

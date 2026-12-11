@@ -233,6 +233,10 @@ The captured example uses the following dataset and mounting module. The module 
 <<< @/blog/interactive-pivot-charts/sales.ts
 :::
 
+::: details Sales Pivot configuration
+<<< @/blog/interactive-pivot-charts/pivotConfig.ts
+:::
+
 ::: details Grid and chart mounting module
 <<< @/blog/interactive-pivot-charts/mount.ts
 :::
