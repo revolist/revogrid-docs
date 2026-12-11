@@ -49,7 +49,7 @@ const useCases: GanttUseCase[] = [
       'Coordinate work packages, crews, suppliers, inspections, and handoffs with a schedule connected to live project records.',
     question:
       'Will the next trade, delivery, and inspection be ready for one another?',
-    image: '/img/gantt-use-cases/construction.webp?v=20260808-exact',
+    image: '/img/gantt-use-cases/construction.webp?v=construction-operations',
     articleHref: '/gantt/construction-gantt',
     articleLabel: 'Read the construction guide',
     liveHref: '/demo/construction-operations',
@@ -102,12 +102,11 @@ const useCases: GanttUseCase[] = [
         <div>
           <a class="back-link" href="/gantt">← RevoGrid Gantt</a>
           <p class="eyebrow">Embedded planning use cases</p>
-          <h1>Put the plan where people do the work.</h1>
+          <h1>Gantt chart use cases by industry</h1>
           <p class="hero-copy">
-            These are production-shaped RevoGrid Gantt examples, not conceptual
-            mockups. Each one keeps operational context beside the timeline so
-            people can understand a constraint, discuss the tradeoff, and act
-            from a shared plan.
+            Explore six RevoGrid Gantt implementations. Each guide pairs a live
+            planning workflow with code for its task data, dependencies or
+            resource assignments.
           </p>
           <div class="hero-actions">
             <a class="button button--primary" href="#industry-use-cases"

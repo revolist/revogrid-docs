@@ -6,8 +6,12 @@
     :aria-labelledby="headingId"
   >
     <div class="commercial-faq__heading">
-      <p>FAQ</p>
-      <h2 :id="headingId">{{ faq.heading || 'Frequently asked questions' }}</h2>
+      <slot name="heading">
+        <p>FAQ</p>
+        <h2 :id="headingId">
+          {{ faq.heading || 'Frequently asked questions' }}
+        </h2>
+      </slot>
     </div>
 
     <div class="commercial-faq__list">
@@ -17,7 +21,7 @@
         class="commercial-faq__item"
         :class="{ open: openItem === index }"
       >
-        <h3>
+        <h3 :id="item.anchor || undefined">
           <button
             :id="triggerId(index)"
             type="button"
@@ -26,7 +30,7 @@
             @click="toggle(index)"
           >
             <span>{{ item.q }}</span>
-            <span class="commercial-faq__toggle" aria-hidden="true">+</span>
+            <span class="commercial-faq__toggle" aria-hidden="true"></span>
           </button>
         </h3>
         <div
@@ -35,20 +39,24 @@
           class="commercial-faq__answer"
           role="region"
           :aria-labelledby="triggerId(index)"
-          v-html="item.a"
-        ></div>
+        >
+          <slot :name="`answer-${index}`">
+            <div v-html="item.a"></div>
+          </slot>
+        </div>
       </article>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { useData } from 'vitepress';
 
 interface CommercialFaqItem {
   q: string;
-  a: string;
+  a?: string;
+  anchor?: string | null;
 }
 
 interface CommercialFaqData {
@@ -60,6 +68,7 @@ const props = withDefaults(
   defineProps<{
     data?: CommercialFaqData;
     id?: string;
+    headingAnchor?: string;
   }>(),
   {
     data: undefined,
@@ -77,12 +86,31 @@ const faq = computed(() => {
   };
 });
 const openItem = ref<number | null>(0);
-const headingId = computed(() => `${props.id}-heading`);
+const headingId = computed(() => props.headingAnchor ?? `${props.id}-heading`);
 const triggerId = (index: number) => `${props.id}-trigger-${index}`;
 const panelId = (index: number) => `${props.id}-panel-${index}`;
 const toggle = (index: number) => {
   openItem.value = openItem.value === index ? null : index;
 };
+
+function openLinkedQuestion() {
+  const hash = window.location.hash;
+  const index = faq.value.items.findIndex(
+    ({ anchor }) => anchor && `#${encodeURIComponent(anchor)}` === hash,
+  );
+  if (index >= 0) openItem.value = index;
+}
+
+onMounted(() => {
+  if (!props.headingAnchor) return;
+  openLinkedQuestion();
+  window.addEventListener('hashchange', openLinkedQuestion);
+});
+onUnmounted(() => {
+  if (props.headingAnchor) {
+    window.removeEventListener('hashchange', openLinkedQuestion);
+  }
+});
 </script>
 
 <style scoped>
@@ -104,7 +132,7 @@ const toggle = (index: number) => {
   text-transform: uppercase;
 }
 
-.commercial-faq__heading h2 {
+.commercial-faq__heading :deep(h2) {
   margin: 0;
   border: 0;
   padding: 0;
@@ -179,6 +207,10 @@ const toggle = (index: number) => {
     transform 0.2s ease;
 }
 
+.commercial-faq__toggle::before {
+  content: '+';
+}
+
 .commercial-faq__item.open .commercial-faq__toggle {
   color: var(--vp-c-brand-1);
   transform: rotate(45deg);
@@ -190,6 +222,14 @@ const toggle = (index: number) => {
   color: var(--vp-c-text-2);
   font-size: 0.96rem;
   line-height: 1.7;
+}
+
+.commercial-faq__answer :deep(> :first-child) {
+  margin-top: 0;
+}
+
+.commercial-faq__answer :deep(> :last-child) {
+  margin-bottom: 0;
 }
 
 .commercial-faq__answer :deep(a) {

@@ -7,7 +7,7 @@ defineProps<{
 }>();
 
 const mediaRevisions: Readonly<Record<string, string>> = {
-  construction: '20260808-exact',
+  construction: 'construction-operations',
   erp: '20260808-polished',
   'internal-tools': '20260808-polished',
   manufacturing: '20260808-polished',

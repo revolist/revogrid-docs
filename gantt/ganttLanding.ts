@@ -121,7 +121,12 @@ export type GanttLandingPage = {
     kicker: string;
     title: string;
     description: string;
-    items: { title: string; description: string }[];
+    items?: { title: string; description: string }[];
+    diagram?: {
+      lightSrc: string;
+      darkSrc: string;
+      alt: string;
+    };
     actions?: GanttLandingAction[];
   };
   featureComparison?: {

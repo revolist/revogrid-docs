@@ -78,7 +78,24 @@
           </div>
         </div>
 
-        <div class="positioning-grid">
+        <img
+          v-if="page.positioning.diagram"
+          class="positioning-diagram"
+          :src="
+            isDark
+              ? page.positioning.diagram.darkSrc
+              : page.positioning.diagram.lightSrc
+          "
+          :alt="page.positioning.diagram.alt"
+          width="1520"
+          height="1040"
+          loading="lazy"
+          decoding="async"
+        />
+        <div
+          v-else-if="page.positioning.items?.length"
+          class="positioning-grid"
+        >
           <article
             v-for="item in page.positioning.items"
             :key="item.title"
@@ -541,6 +558,15 @@ function resolveLandingLink(href: string) {
 
 .positioning-grid {
   grid-template-columns: 1fr;
+}
+
+.positioning-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  align-self: center;
+  border-radius: 24px;
 }
 
 .positioning-actions {

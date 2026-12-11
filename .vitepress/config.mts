@@ -23,6 +23,7 @@ import type MarkdownIt from 'markdown-it';
 import { createStructuredDataHead } from './configs/structuredData.ts';
 import { prepareBlogFrontmatter } from './configs/blogSeo.ts';
 import { guideDescriptions } from './configs/guideDescriptions.ts';
+import { articleFaq } from './configs/articleFaq.ts';
 import {
   resolveCommercialFaqs,
   type CommercialFaqKey,
@@ -336,6 +337,7 @@ const config: UserConfig<DefaultTheme.Config> = {
         rightDelimiter: '}',
         allowedAttributes: [], // empty array = all attributes are allowed
       });
+      md.use(articleFaq);
     },
   },
   head: [

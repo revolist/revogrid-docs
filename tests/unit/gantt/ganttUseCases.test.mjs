@@ -97,7 +97,7 @@ test('keeps the customer use-case library separate from demo routes', () => {
     libraryPageSource.includes("liveHref: '/demo/construction-operations'"),
   );
   assert.doesNotMatch(libraryPageSource, /\?example=industry-/);
-  assert.match(libraryPageSource, /not conceptual\s+mockups/);
+  assert.match(libraryPageSource, /<h1>Gantt chart use cases by industry<\/h1>/);
   assert.match(libraryPageSource, /\/gantt\/benefits-of-gantt-chart/);
   assert.ok(
     existsSync(

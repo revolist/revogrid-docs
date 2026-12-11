@@ -1,21 +1,21 @@
 ---
-title: Construction Gantt Chart for Field Coordination
-description: Coordinate phases, crews, inspections, suppliers, permits, and handoffs with an embedded construction Gantt connected to live project data.
+title: Construction Gantt Charts for Project and Field Scheduling
+description: See how contractors build a master schedule, plan trade handoffs, and run a two-week look-ahead. Walk through a live construction Gantt for fabrication, deliveries, installation, and crew assignments.
 outline: deep
-image: /img/gantt-use-cases/construction.webp?v=20260808-exact
-imageAlt: Real RevoGrid Gantt construction schedule with project phases, crews, inspections, suppliers, dependencies, and a switchgear delivery risk
+image: /img/gantt-use-cases/construction.webp?v=construction-operations
+imageAlt: Riverbank Apartments two-week look-ahead in RevoGrid, with fabrication and installation tasks, materials and access markers, and site constraints
 head:
   - - meta
     - name: keywords
-      content: construction Gantt chart, construction scheduling component, contractor project timeline, crew scheduling, inspection planning, construction software Gantt
+      content: construction Gantt chart, construction project scheduling, construction look-ahead schedule, contractor master schedule, pull planning, crew scheduling, trade handoffs, construction software Gantt
 faq:
   items:
-    - q: What should a construction Gantt include?
-      a: It should connect phases and activities to crews, subcontractors, dependencies, inspections, permits, supplier dates, progress, and project milestones.
-    - q: Does a Gantt replace construction project controls?
-      a: No. The Gantt is the planning and coordination surface; contracts, cost control, document management, safety, approvals, and authoritative field records remain in the systems that own them.
-    - q: How should weather and supply risks affect the plan?
-      a: Treat them as visible inputs for people to assess. Your application should define when a risk warns, proposes a change, or is allowed to update approved dates.
+    - q: What should a construction Gantt chart include?
+      a: Include construction activities, duration and calendars, trade and area, predecessor and successor links, milestones, planned and actual dates, and the approvals, deliveries, and inspections that control the work.
+    - q: How is a look-ahead schedule different from a master schedule?
+      a: The master schedule tracks the full project and its milestones. A look-ahead shows upcoming work by crew and area so the team can clear prerequisites before making weekly commitments.
+    - q: How should a construction schedule handle a late delivery?
+      a: Update the expected delivery, follow its dependencies to the next handoff, check float and the critical path against the approved baseline, and assign an owner to the recovery plan.
 ---
 
 <script setup lang="ts">
@@ -23,100 +23,94 @@ import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
 </script>
 
-# Construction Gantt for Field Coordination
+# Construction Gantt charts for project and field scheduling
 
-A construction plan becomes useful when it helps people answer the next practical question: can the right crew start, is the site ready for them, and will the inspection or delivery they depend on happen in time?
+A construction Gantt chart shows when work can start, what has to happen first, and which milestone moves when something slips. The project scheduler uses it to forecast completion. The superintendent and trade leads use a shorter look-ahead to check whether the next crew will have access, approved drawings, materials, and equipment.
 
-RevoGrid Gantt can place those scheduling relationships beside the operational fields already used in a construction application. Superintendents, project managers, coordinators, and trade partners get one shared view of dates and handoffs without turning the Gantt into the system of record for every part of the project.
+The [Construction Operations demo](/demo/construction-operations) connects those decisions. Start at the company schedule, open **Riverbank Apartments**, then switch from the full schedule to the two-week look-ahead and crew assignments.
 
 <GanttUseCaseMedia
   slug="construction"
-  alt="Real RevoGrid Gantt construction schedule with project phases, crews, inspections, suppliers, dependencies, and a switchgear delivery risk"
-  caption="Captured from the production-shaped Riverside Clinic example: phases, field crews, inspection gates, supplier commitments, and the switchgear risk stay visible in one coordination view."
+  alt="Riverbank Apartments two-week look-ahead in RevoGrid, with fabrication and installation tasks, materials and access markers, and site constraints"
+  caption="Riverbank Apartments in the live demo. The look-ahead brings workshop fabrication, on-site installation, a hoist conflict, and equipment hire into the same window."
   live-href="/demo/construction-operations"
 />
 
-<GanttClusterCta />
+## How construction teams build the schedule
 
-## The human problem is the handoff
+### Set milestones and build the project schedule
 
-Most schedule failures are not caused by a missing bar. They happen at the boundary between people: design releases a package after procurement needs it, a crew arrives before access is ready, an inspection is requested too late, or a supplier date changes without reaching the superintendent.
+Start with the dates the team has to deliver, such as site access, handover of a floor, commissioning, or substantial completion. Break the scope into phases and work packages by building, floor, zone, or trade. Give each activity an owner, a working calendar, and predecessor and successor links where the sequence requires them. The critical path method (CPM) uses that network to work out which chain of activities drives a milestone. Review the [critical path](/gantt/critical-path) and available float whenever the forecast changes.
 
-A connected Gantt gives those conversations a shared frame. The left-side grid can carry the facts people use to make a decision—crew, subcontractor, responsible lead, inspection status, material readiness, area, and constraint—while the timeline shows sequence and overlap. Dependencies make the handoff explicit instead of leaving it in meeting notes.
+Carry procurement into the same network. For long-lead equipment, schedule submittal review, approval, release, fabrication, shipment, and delivery as distinct steps if the team needs to manage them individually. Tie the delivery to the installation it enables. The U.S. federal guide specification provides a concrete example covering critical submittals, long-lead procurement, and coding by responsible party and area. Follow your project's own contract for required submissions and update cadence. [UFGS Project Schedule, sections 3.3–3.7](https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS%2001%2032%2001.00%2010.pdf#page=9)
 
-That does not mean every warning should automatically reschedule the project. A rain forecast, permit delay, or late delivery is evidence for a decision. The application should show its source and freshness, let the responsible person assess impact, and preserve the approved plan until someone with authority accepts a change.
+### Pull plan trade handoffs and make work ready
 
-## A practical field-to-site workflow
+Bring the superintendent and trade leads together and work backward from a milestone. For a floor handover, ask who accepts each area and what they need from the preceding trade. An activity such as *install interior finishes* can become a sequence by zone, with rough-in, inspection, and release linked to the finishes crew. Record each handoff with an owner and a clear completion condition.
 
-1. **Plan at a buildable level.** Start with the major phase hierarchy, then add activities at the level where a crew, subcontractor, inspection, or delivery has a clear owner. Avoid a schedule so detailed that field updates become administrative work.
-2. **Connect prerequisites.** Link access, permits, submittals, procurement, preceding trades, inspections, and commissioning steps to the work they unlock. Use milestones for zero-duration decisions or sign-offs such as “frame inspection passed.”
-3. **Publish the look-ahead.** Filter the schedule to the next two to six weeks, an area, or a trade. Let each lead see upcoming work, promised handoffs, and the few constraints that require action.
-4. **Update from the field.** Record progress, actual dates, remaining duration, and changed readiness information through the host application. Keep stable task and resource identifiers so updates return to the correct activity.
-5. **Assess change before committing it.** When a crew, inspection, permit, weather window, or delivery moves, recalculate the affected dependency chain and review the result. Compare the current forecast with the approved [baseline](/gantt/baselines) before accepting a revised commitment.
-6. **Close the loop.** Notify the people whose work changed, record the reason in the owning system, and carry the accepted dates into the next field coordination meeting.
+At the look-ahead meeting, review upcoming activities for approvals, materials, workface access, preceding work, and crew or equipment availability. Give each unresolved constraint an owner and a date by which it must clear. Trade leads use ready work to make weekly commitments, discuss exceptions in daily huddles, and review missed commitments at the end of the week. Percent Plan Complete (PPC) is the share of weekly commitments finished as promised. It measures the reliability of the weekly plan alongside physical progress on individual activities. [Lean Construction Institute’s Last Planner System](https://leanconstruction.org/lean-topics/last-planner-system/)
 
-## Useful fields beside the timeline
+### What contractors did on real projects
 
-The best columns depend on the product and project. A focused construction view commonly includes:
+- **Hoar Construction, Aston Hall HVAC renovation.** The team planned backward with Texas A&M and the design team, identified long-lead purchases with trade partners, and used an off-site warehouse to preassemble ductwork. It delivered ductwork as needed because the campus had limited staging space. That decision linked procurement, fabrication, and delivery. [Hoar’s Aston Hall case study](https://hoar.com/resources/case-studies/aston-hall-at-texas-am/)
+- **DPR Construction, Connecticut Children’s.** DPR reports that early pull planning uncovered supply-chain constraints and led to early release of steel and mechanical, electrical, and plumbing packages. During fit-out, the team divided work into zones and sequenced trades through them at a regular pace, a practice known as takt planning. [DPR’s project account](https://www.dpr.com/media/blog/lean-building-smart-in-a-complex-industry)
 
-| Field | Why people need it |
+## Walk through the Construction Operations demo
+
+1. **Start in Company Master.** Compare project-level schedules, then select **Riverbank Apartments**. The project opens its **Schedule** view with contract award, design, procurement, fabrication, installation, and closeout grouped in a work breakdown structure (WBS).
+2. **Trace the installation prerequisites.** Switch to **Weeks** for a wider timeline and expand **Design**, **Procurement**, and **Installation**. In the demo data, **Drawings approved for construction** gates both the aluminium extrusion purchase order and the start of fabrication. First-zone installation depends on materials being on site, builder-provided access, and fabrication for that zone.
+3. **Work the two-week Look-Ahead.** Open **Look-Ahead** and search for **hoist**, or filter **Work area** to **Level 1 East**. The featured window includes base plate work, a panel delivery, glass installation, and a hoist conflict during the builder’s concrete pour. Decide who will confirm another lifting window before the crew commits. Use **Next** to see how the activities change as the window advances.
+4. **Check the crew’s assignments.** Open **Resources** to see bookings for crews and hired equipment. Search for **Install Crew A** to focus on that crew’s bookings before offering a different installation date. Return to **Schedule** to see the project dependencies again.
+
+The example uses task, dependency, look-ahead, and resource data from CSV fixtures. The look-ahead keeps detailed activities linked to their parent schedule activities where applicable and displays independent constraints and logistics as their own rows. The resource timeline derives bookings from the same tasks and assignments. An accepted booking move or resize updates the underlying task in the demo. [Open Construction Operations](/demo/construction-operations)
+
+## Review a delay before publishing a new forecast
+
+Suppose the Level 1 East panel delivery slips. Update its forecast date, check which installer or inspection is waiting on it, then check crew and equipment availability before moving work. If the crew can start in a different area, verify access and predecessor work there. A local delay may consume float without moving the project finish. A change to the driving sequence may affect the next contractual or client milestone.
+
+At each formal update, agree on a **data date**, the cutoff for reporting progress. Record actual starts and finishes through that date and estimate remaining duration for work in progress. Compare the recalculated forecast with the [approved baseline](/gantt/baselines). Keep the original commitment, current forecast, and field actuals as separate values so the team can explain what moved. The federal guide specification provides an example of a formal update procedure for applicable contracts. [UFGS Project Schedule, sections 3.4.3 and 3.6](https://legacy.wbdg.org/FFC/DOD/UFGS/UFGS%2001%2032%2001.00%2010.pdf#page=17)
+
+## Connect the Gantt to your project data
+
+| Record | What the planning view needs |
 | --- | --- |
-| Phase, activity, area, or location | Keeps the schedule aligned with how work is organized on site. |
-| Crew, trade, subcontractor, and responsible lead | Makes ownership visible at the point where dates are discussed. |
-| Planned, actual, and forecast dates | Separates the approved intention from what happened and what is now expected. |
-| Progress and remaining duration | Helps the team update the forecast from evidence rather than a status color alone. |
-| Predecessors and handoff type | Explains what unlocks an activity and how a movement can propagate. |
-| Permit, submittal, inspection, and material status | Surfaces constraints that live outside the physical task sequence. |
-| Calendar, shift, and working window | Keeps date calculations consistent with the crew or project calendar. |
-| Baseline variance and critical state | Helps people distinguish ordinary resequencing from a change that may affect completion. |
+| Schedule activity | Stable activity ID, parent or WBS, project and work area, owner, duration, calendar, actual dates, and current forecast. |
+| Handoff | Predecessor and successor IDs, relationship type, and any working-time lag. Use zero-duration milestones for events such as approval or release. |
+| Readiness constraint | The affected activity, the blocked prerequisite, an owner, a clear-by date, and a source record such as a permit, submittal, or purchase order. |
+| Crew or equipment assignment | The resource and activity IDs, reservation dates, shift or working calendar, and capacity. |
+| Baseline and change | Approved dates and version, proposed forecast changes, reason, and approval decision. |
 
-RevoGrid Gantt supports task hierarchy, milestones, common dependency types, working calendars, progress, actual dates, baselines, critical-path state, resource assignments, and editable grid fields. Product-specific concepts such as RFIs, submittals, permit records, cost codes, safety holds, and delivery confirmations remain application data and workflows that you connect to the planning surface.
+Use the same activity IDs when users switch views or send updates back to the scheduling service. Store approved schedules, permits, inspection evidence, and procurement commitments in the systems that own them. Validate changes that affect locked dates or unresolved prerequisites, record who approved them, and notify the people whose work moved. Use the [resource-planning guide](/gantt/resource-planning) for assignment capacity and the [JavaScript Scheduler](/jsscheduler) for crew or equipment bookings that need a calendar view.
 
-## Coordination and authority boundaries
+Keep calendars specific to the work. Riverbank’s installation crews work Monday through Friday, while the hired scissor lift has a Monday-through-Saturday site calendar and accrues rental cost by calendar day. When testing your integration, include a real scenario such as a late delivery before a weekend. Check that the successor uses its working calendar and the equipment booking still reflects when the lift is needed.
 
-An embedded Gantt should clarify responsibility, not blur it. Before implementation, agree on four boundaries:
+## Keep look-ahead dependencies inside the selected project
 
-- **Source of truth:** decide whether the construction management platform, ERP, procurement service, document system, or scheduling backend owns each field. Do not let two systems silently overwrite the same date.
-- **Permission to change:** define who may move work, edit dependencies, confirm an inspection, replace a baseline, or accept an externally suggested delay. A read-only view can still be valuable for crews and clients.
-- **Validation:** use the host application's rules and cancellable change handling to reject an invalid move—for example, work starting before permit release or a locked contractual milestone moving without approval.
-- **Audit and communication:** RevoGrid Gantt provides planning interactions and history support, but the surrounding product remains responsible for durable audit records, approvals, notifications, comments, and conflict resolution between users or services.
+The look-ahead view filters tasks by project and period. It also checks both ends of each dependency so the timeline only draws links between visible tasks. Here is the filter used by the [Construction Operations demo](/demo/construction-operations), adapted for an existing Gantt grid.
 
-Construction-specific calculations also need a clear owner. RevoGrid can calculate calendar- and dependency-aware dates, but weather productivity models, finite crew optimization, material lead-time logic, cost forecasting, and contractual delay analysis may belong in specialized services. Feed their results into the view as transparent inputs rather than presenting an unexplained automatic answer.
+```ts
+const visibleIds = new Set(lookAheadTasks.map(task => String(task.id)))
+grid.ganttDependencies = projectDependencies.filter(link =>
+  visibleIds.has(String(link.predecessorTaskId)) &&
+  visibleIds.has(String(link.successorTaskId))
+)
+grid.source = lookAheadTasks
+```
 
-## Evaluate with a real project slice
-
-Use representative work rather than a tidy demonstration schedule. A useful evaluation includes the densest area or phase, several subcontractors, overlapping calendars, real dependency chains, inspection milestones, locked commitments, and imperfect data.
-
-- Confirm that people can find their next handoff without reading every row.
-- Test late permits, failed inspections, partial deliveries, weather interruptions, rework, and out-of-sequence progress.
-- Verify what happens when the backend rejects an edit or a newer field update arrives.
-- Compare current dates with an approved baseline and inspect the [critical path](/gantt/critical-path) after a material change.
-- Check crew and equipment overlaps in the [resource-planning view](/gantt/resource-planning) without assuming that a warning is automatic resource leveling.
-- If dispatching crews, equipment, or inspections into calendar slots is the primary workflow, compare the [JavaScript Scheduler](/jsscheduler) with the dependency-driven Gantt view.
-- Benchmark realistic row counts, hierarchy depth, custom cells, dependency density, and repeated edits on the devices used in the office and field.
-- Test keyboard access, focus visibility, non-color risk cues, long activity names, narrow screens, and read-only roles.
-- Agree on the acceptance criteria for persistence, permissions, audit history, offline behavior, and concurrent changes in the host application.
-
-The [live Gantt demo](/demo/gantt) is a good first look at the interaction model. A [trial](/trial) is the better place to test a production-shaped project, your own columns, and the integration boundaries that matter to your team.
+Open the demo’s source panel for the CSV inputs, project projection and framework bindings.
 
 ## Construction Gantt FAQ
 
-### What should a construction Gantt include?
+### What should a construction Gantt chart include?
 
-Include the activities and milestones that drive field coordination, then connect them to crews, subcontractors, dependencies, inspections, permits, supplier dates, progress, and project calendars. Keep the default view focused enough that a person can recognize the next decision.
+Include the activities, calendars, and dependencies that drive project milestones. Add the responsible trade, work area, progress, and the inspections, approvals, or deliveries that determine when the next crew can start.
 
-### Does a Gantt replace construction project controls?
+### How is a look-ahead schedule different from a master schedule?
 
-No. It visualizes and edits schedule context. Contract administration, document control, safety, cost, procurement, approvals, and authoritative field records should stay in the systems and teams responsible for them.
+The master schedule tracks the full project and its milestones. A look-ahead breaks upcoming work into activities by crew and area, then makes unresolved prerequisites visible before the weekly commitment meeting. The demo uses a two-week window. Choose a horizon that gives your team time to clear its constraints.
 
-### How should weather and supply risks affect the plan?
+### How should a construction schedule handle a late delivery?
 
-Show the risk, its source, and the activities it may affect. Let authorized users decide whether to add contingency, resequence work, or accept a date change. Automatic changes should follow explicit product rules and remain explainable.
+Record the revised delivery date, trace the dependent work, and review available float, the critical path, and the approved baseline. If the handoff will move, confirm the revised installation or inspection date with the responsible teams and record the reason.
 
-### Can crews and equipment appear in the same plan?
-
-Yes. Resources and assignments can represent people or non-human capacity, including crews and equipment. Define calendars, units, and overload rules in the application, then validate the workflow with the [resource-planning guide](/gantt/resource-planning).
-
-## See the planning surface
-
-Explore the full [RevoGrid Gantt overview](/gantt), open the [Construction Operations demo](/demo/construction-operations), or [get the Pro trial](/trial) to evaluate a representative construction schedule.
+<GanttClusterCta />

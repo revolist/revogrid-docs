@@ -33,6 +33,7 @@ import TreeDataProDemo from './TreeDataProDemo.vue';
 import RevoGridHomeLayout from './RevoGridHomeLayout.vue';
 import DemoFeedbackSurvey from './DemoFeedbackSurvey.vue';
 import InterestAnalytics from './InterestAnalytics.vue';
+import CommercialFaq from '../../pro/CommercialFaq.vue';
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client';
 
 export default {
@@ -79,5 +80,6 @@ export default {
     app.component('DemoPageLayout', DemoPageLayout);
     app.component('QuickStartCdnExample', QuickStartCdnExample);
     app.component('TreeDataProDemo', TreeDataProDemo);
+    app.component('CommercialFaq', CommercialFaq);
   },
 } satisfies Theme;

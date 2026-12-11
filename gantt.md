@@ -1,5 +1,6 @@
 ---
-title: "JavaScript Gantt Chart Component"
+title: "JavaScript Gantt Chart Component | RevoGrid Gantt"
+titleTemplate: false
 description: RevoGrid Gantt is a fast JavaScript Gantt chart for data-heavy web apps, with virtualization, dependencies, resources, critical path, and a live 10,000-task demo.
 head:
   - - meta
@@ -71,7 +72,7 @@ ganttLanding:
   demos:
     id: live-gantt-demos
     kicker: Live demos
-    title: Explore the Gantt demos
+    title: Explore the Gantt
     description: Open a project to try a planning workflow in the live chart.
     items:
       - title: Complete Gantt workspace
@@ -93,7 +94,7 @@ ganttLanding:
         accent: '#149c84'
         description: Assign people to tasks and find the days when demand exceeds their capacity.
         href: https://demo.rv-grid.com/gantt-resource-planning/ts
-        media: /img/gantt-features/previews/resources.webp
+        media: /img/gantt-features/previews/resources.webp?v=spacing
       - title: Critical path
         icon: tree
         accent: '#dd5476'
@@ -161,7 +162,7 @@ ganttLanding:
         title: Resources, capacity, and cost
         description: Assign multiple resources, calculate assignment cost, reveal over-allocation, and switch to a capacity view with deterministic auto-leveling.
         tags: [Assignments, Capacity, Auto-leveling]
-        media: /img/gantt-features/previews/resources.webp
+        media: /img/gantt-features/previews/resources.webp?v=spacing
         mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt resource load view with capacity and over-allocation bars
         href: https://demo.rv-grid.com/gantt-resource-planning/ts?theme=light
@@ -197,7 +198,7 @@ ganttLanding:
         title: Production task editor
         description: Use the packaged task dialog for general fields, predecessors, resources, advanced scheduling, notes, and application-defined tabs.
         tags: [Editor schema, Assignments, Custom tabs]
-        media: /img/gantt-features/previews/task-editor.webp
+        media: /img/gantt-features/previews/task-editor.webp?v=spacing
         mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt task editor dialog with schedule fields and color choices
         href: https://demo.rv-grid.com/gantt-task-editor-form/ts?theme=light
@@ -206,7 +207,7 @@ ganttLanding:
         title: Product controls and export
         description: Combine undo and redo, read-only or locked tasks, localized dates, custom visuals, JSON project snapshots, and grid export workflows.
         tags: [History, Permissions, JSON / Excel / CSV]
-        media: /img/gantt-features/previews/production.webp
+        media: /img/gantt-features/previews/production.webp?v=controls
         mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt production patterns with read-only, localization, export, and large-project controls
         href: https://demo.rv-grid.com/gantt-production-patterns/ts?theme=light
@@ -225,11 +226,10 @@ ganttLanding:
       - label: View methodology and results
         href: /benchmarks/gantt
         variant: secondary
-    items:
-      - title: Two-axis virtualization
-        description: Render the visible task rows and timeline columns instead of mounting the entire project surface in the DOM.
-      - title: Editable project data
-        description: Keep owners, status, cost, progress, dates, and custom fields editable in the same grid-first planning workspace.
+    diagram:
+      lightSrc: /img/gantt-features/performance-viewport.webp?v=spacing
+      darkSrc: /img/gantt-features/performance-viewport-dark.webp?v=spacing
+      alt: The Gantt viewport scrolls vertically through tasks and horizontally through dates. The highlighted rows and timeline columns are rendered, and task fields such as owner, status, and dates remain editable in the grid.
   integrations:
     id: integrations
     kicker: Integrations
@@ -324,6 +324,12 @@ ganttLanding:
       label: Explore the complete Gantt use-case library
       href: /gantt/use-cases
     items:
+      - title: Construction
+        description: Coordinate crews, phases, inspections, suppliers, and handoffs with project schedules tied to live business data.
+        media: /img/gantt-use-cases/previews/construction.webp
+        mediaAlt: Riverbank Apartments project schedule in Construction Operations with contract award, design, procurement, and fabrication phases
+        href: /demo/construction-operations
+        cta: Open the Construction Operations demo
       - title: ERP
         description: Add work orders, production plans, delivery milestones, and dependency-aware timelines to enterprise resource planning screens.
         media: /img/gantt-use-cases/previews/erp.webp
@@ -336,12 +342,6 @@ ganttLanding:
         mediaAlt: Real RevoGrid Gantt professional-services view with client engagements, consultant assignments, budget context, milestones, and capacity risk
         href: /gantt/professional-services-gantt
         cta: Explore services delivery
-      - title: Construction
-        description: Coordinate crews, phases, inspections, suppliers, and handoffs with project schedules tied to live business data.
-        media: /img/gantt-use-cases/previews/construction.webp
-        mediaAlt: Riverbank Apartments project schedule in Construction Operations with contract award, design, procurement, and fabrication phases
-        href: /demo/construction-operations
-        cta: Open the Construction Operations demo
       - title: Manufacturing
         description: Schedule jobs, machines, materials, changeovers, and dependencies while keeping planning fields editable in the grid.
         media: /img/gantt-use-cases/previews/manufacturing.webp
@@ -398,9 +398,9 @@ ganttLanding:
         variant: secondary
   linkSections:
     id: gantt-resources
-    kicker: Internal links
-    title: Gantt articles and comparison pages
-    description: Continue from the Gantt landing page into implementation guides, scheduling context, and product comparisons.
+    kicker: Gantt resources
+    title: Gantt chart examples, guides and comparisons
+    description: Find framework source code, industry schedules and worked examples of critical paths, resource assignments and baseline variance.
     sections:
       - title: Practical Gantt tutorials
         items:
@@ -418,7 +418,7 @@ ganttLanding:
             href: /blog/best-js-gantt-in-2026
           - label: How Gantt Scheduling Works
             href: /blog/how-scheduling-works
-          - label: MS Project Gantt Is Dead - What Now?
+          - label: Gantt Planning After Project Online Retirement
             href: /blog/ms-project-gantt-whats-next
           - label: JavaScript Gantt Dependencies
             href: /blog/javascript-gantt-chart-dependencies
