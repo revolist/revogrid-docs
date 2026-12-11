@@ -36,7 +36,8 @@ Register EVENT custom dimensions: `product_id`, `feature_group`, `interest_categ
 For the Pivot Charts example, filter GA4 sessions to landing page `/blog/best-react-chart-library` and session source/medium `google / organic`. Use the same date range and consent coverage for both rates.
 
 - **Example interaction rate** — sessions with `demo_action` for `demo_id=react-article-pivot-charts` divided by article landing sessions. Drilling, changing the period, or exporting chart data qualifies. Following the jump link alone does not.
-- **Interaction to setup rate** — sessions with that interaction followed in the same session by `demo_implementation_open` for the same demo ID, divided by interacting sessions. The setup event measures opening the React setup guide. Use an ordered session segment so a direct setup click counts only when the reader previously interacted.
+- **Interaction to setup rate** — sessions with that interaction followed in the same session by `demo_implementation_open` with `action_id=open_react_setup` for the same demo ID, divided by interacting sessions. Setup events sent before the source disclosure was added have no action ID. Use an ordered session segment to require an interaction before the setup click.
+- **Source and trial interest** — use `demo_implementation_open` with `action_id=view_react_source` for source opens and `demo_trial_click` with `action_id=try_pivot_charts` for clicks to the trial page.
 
 ## Limits and gap checks
 

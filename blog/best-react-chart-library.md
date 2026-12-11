@@ -128,6 +128,17 @@ head:
 import LibraryChooser from './react-chart-library/LibraryChooser.vue'
 import ReactChartExample from './react-chart-library/ReactChartExample.vue'
 import CommercialFaq from '../pro/CommercialFaq.vue'
+import { hasAnalyticsConsent } from '../.vitepress/theme/analyticsConsent'
+import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics'
+
+function trackPivotCta(event, actionId) {
+  if (!hasAnalyticsConsent(document.cookie)) return
+  trackSiteAnalytics(event, {
+    demo_id: 'react-article-pivot-charts',
+    action_id: actionId,
+    cta_location: 'below_demo',
+  })
+}
 </script>
 
 # Best React Chart Library for BI Dashboards: 7 Libraries Compared
@@ -201,6 +212,17 @@ The React grid and Pivot Chart share a report built from **18 fictional order li
   <ReactChartExample />
   <template #fallback><p>Loading the interactive sales report…</p></template>
 </ClientOnly>
+
+<p>
+  <a class="rg-btn" href="/trial?source=best-react-chart-library" @click="trackPivotCta('demo_trial_click', 'try_pivot_charts')">Try Pivot Charts free</a>
+</p>
+
+<details @toggle="$event.currentTarget.open && trackPivotCta('demo_implementation_open', 'view_react_source')">
+<summary>View React source</summary>
+
+<<< @/blog/react-chart-library/SalesPivotChart.tsx
+
+</details>
 
 The React component renders `<RevoGrid>` from `@revolist/react-datagrid` and `<PivotChart>` from `@revolist/pivot/react`. Drilling changes the chart breakdown. Filtering changes both the chart and the Pivot totals.
 

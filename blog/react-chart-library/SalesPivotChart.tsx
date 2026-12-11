@@ -56,7 +56,13 @@ export function SalesPivotChart({ dark }: { dark: boolean }) {
     if (hasAnalyticsConsent(document.cookie)) {
       trackSiteAnalytics(
         event,
-        { demo_id: 'react-article-pivot-charts' },
+        {
+          demo_id: 'react-article-pivot-charts',
+          action_id:
+            event === 'demo_implementation_open'
+              ? 'open_react_setup'
+              : undefined,
+        },
         event + ':article-pivot:' + visit.current,
       );
     }
