@@ -267,7 +267,7 @@ Use RevoGrid Gantt when you are replacing Microsoft Project-style planning with 
 
 **Build embedded project scheduling with RevoGrid Gantt.**
 
-[Explore RevoGrid Pro](/pro/) · [Compare Pro features](/pro/feature-table) · [Read the Gantt page](/gantt/)
+[Explore RevoGrid Pro](/pro/) · [Compare Pro features](/pro/feature-table) · [Read the Gantt page](/gantt)
 
 <CompareCta primary-label="Start your 30-day Pro trial" />
 
@@ -277,7 +277,7 @@ Use RevoGrid Gantt when you are replacing Microsoft Project-style planning with 
 
 - [Microsoft Planner product page](https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner)
 - [Microsoft Project plans and pricing](https://www.microsoft.com/en-us/microsoft-365/project/project-management-software)
-- [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt/)
+- [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt)
 
 ---
 

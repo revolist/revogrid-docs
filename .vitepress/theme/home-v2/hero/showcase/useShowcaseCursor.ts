@@ -32,6 +32,7 @@ function targetSelector(view: string, kind: CursorTarget) {
 export function useShowcaseCursor(
   host: Ref<HTMLElement | undefined>,
   index: Ref<number>,
+  viewAt: (i: number) => string = (i) => FILM_VIEWS[i % FILM_VIEWS.length].id,
 ) {
   const position = shallowRef<{ x: number; y: number }>();
   const visible = ref(false);
@@ -79,18 +80,15 @@ export function useShowcaseCursor(
   function cue(action: ShowcaseCue) {
     if (action === 'focus-composer' || action === 'submit') {
       // Re-measure after the composer changes size as the draft wraps.
-      move(
-        FILM_VIEWS[index.value].id,
-        action === 'submit' ? 'send' : 'composer',
-      );
+      move(viewAt(index.value), action === 'submit' ? 'send' : 'composer');
       action = 'click';
     }
     switch (action) {
       case 'focus':
-        move(FILM_VIEWS[index.value].id, 'focus');
+        move(viewAt(index.value), 'focus');
         break;
       case 'drag':
-        move(FILM_VIEWS[index.value].id, 'drop');
+        move(viewAt(index.value), 'drop');
         break;
       case 'range':
         move('grid', 'range');
@@ -102,11 +100,11 @@ export function useShowcaseCursor(
         move('grid', 'edit');
         break;
       case 'tab':
-        move(FILM_VIEWS[(index.value + 1) % FILM_VIEWS.length].id, 'tab');
+        move(viewAt(index.value + 1), 'tab');
         break;
       case 'composer':
       case 'send':
-        move(FILM_VIEWS[index.value].id, action);
+        move(viewAt(index.value), action);
         break;
       case 'summarize':
       case 'click':

@@ -54,6 +54,12 @@ Also test slower client hardware and the browsers your customers actually use. F
 
 Open the [live Gantt demo](/demo/gantt) for interaction quality, then install the [Pro Advanced trial](/trial) to profile your own project. See [critical path](/gantt/critical-path), [resource scheduling](/gantt/resource-scheduling), and the full [RevoGrid Gantt performance evidence](/gantt#gantt-performance).
 
+## Load the 10,000-task benchmark fixture
+
+The [large-project demo](/demo/gantt-big-data) generates tasks and dependencies together, attaches the calendar, then supplies the rows to the grid. Its source panel includes the deterministic data generator.
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/examples/big-data/gantt-big-data.ts
+
 ## Large-data Gantt FAQ
 
 ### Can RevoGrid Gantt handle thousands of tasks?

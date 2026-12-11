@@ -17,6 +17,7 @@ faq:
 ---
 
 <script setup lang="ts">
+import showcaseDataUrl from '../revogrid-demos/pro-advanced-gantt/src/use-cases/manufacturing/manufacturing.data.ts?url&no-inline'
 import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
 </script>
@@ -33,6 +34,38 @@ A manufacturing Gantt brings those commitments, constraints, and handoffs into o
   caption="Captured from the production-shaped Nexus MES example: production orders, machine assignments, material readiness, the CNC chain, inspection, and shipment commitments remain connected."
   live-href="https://gantt.rv-grid.com/?use-case=industry-manufacturing"
 />
+
+## Schedule the changeover before coating
+
+In the valve production schedule, protective coating needs a prepared line. Connect the two operations by task ID so a change to the setup date feeds the coating schedule.
+
+On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
+
+```ts
+grid.ganttDependencies = [{
+  id: 'line-ready-for-coating',
+  predecessorTaskId: 'coating-line-changeover',
+  successorTaskId: 'actuator-protective-coating',
+  type: 'finish-to-start',
+  lagDays: 0,
+}]
+```
+
+::: details Framework source for the manufacturing showcase
+::: code-group
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/manufacturing/manufacturing.vue [Vue]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/manufacturing/manufacturing.react.tsx [React]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/manufacturing/manufacturing.angular.ts [Angular]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/manufacturing/manufacturing.ts [TypeScript]
+
+:::
+:::
+
+<a :href="showcaseDataUrl" download="manufacturing.data.ts">Download the task data and column definitions</a> used by all four frameworks.
 
 <GanttClusterCta />
 

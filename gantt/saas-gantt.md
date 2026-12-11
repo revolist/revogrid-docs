@@ -30,6 +30,14 @@ Customers quickly ask for task hierarchy, dependencies, milestones, progress, re
 
 RevoGrid Gantt is grid-first: the task table remains a programmable data surface while the timeline adds planning behavior to the same records. That makes it suitable for vertical SaaS where the schedule must include domain fields such as client, location, cost, stage, machine, order, risk, or approval status.
 
+## Embed a release schedule in a SaaS screen
+
+Use stable release IDs as the task keys. The launch depends on completion of review, so the timeline shows the handoff even if a product manager renames either task. With RevoGrid Core and licensed Gantt packages installed, mount this TypeScript example in a browser entry point.
+
+<<< @/examples/gantt-workflows/src/release-handoff.ts
+
+The [full planning demo](/demo/gantt) includes toolbar controls and source for each framework.
+
 ## SaaS architecture and commercial fit
 
 The Web Component foundation supports React, Vue, Angular, Svelte, and vanilla JavaScript, helping multi-product teams avoid separate Gantt engines. Pro Advanced is currently licensed per contributing front-end developer, with no runtime royalties, server license, deployment counting, or end-user seats under the published plan.

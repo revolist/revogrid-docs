@@ -148,6 +148,27 @@ For example, a three-day engineering task should usually skip the weekend. A thr
 
 This difference is small in configuration, but large in business impact. Choosing the wrong model can move delivery dates by days or weeks.
 
+## Calculate the effect of a non-working day
+
+A holiday can move a finish date even when the task’s effort stays the same. In the [working calendar example](/blog/javascript-gantt-working-calendars), a seven-hour support review spans split shifts. Closing Tuesday on its parent calendar moves the finish from Tuesday to Wednesday.
+
+```ts
+import { createSchedulerEngine } from '@revolist/gantt'
+import { createCalendarProject, withTuesdayHoliday } from './projects'
+
+const engine = createSchedulerEngine()
+const project = createCalendarProject()
+const options = { excludeHolidaysFromDuration: true }
+const revised = { ...project, calendars: withTuesdayHoliday(project.calendars) }
+
+for (const plan of [project, revised]) {
+  const result = engine.recalculate(plan, options)
+  console.log(result.tasksById.get('support-review')?.endDate)
+}
+```
+
+The companion’s [project fixtures](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/src/projects.ts) define the shifts and inherited holiday.
+
 ## Dependencies: The Logic Between Tasks
 
 Dependencies describe why one piece of work affects another.

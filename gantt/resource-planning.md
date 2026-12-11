@@ -17,6 +17,7 @@ faq:
 ---
 
 <script setup lang="ts">
+import showcaseDataUrl from '../revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.data.ts?url&no-inline'
 import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
 </script>
@@ -31,6 +32,39 @@ Resource planning starts with a human question: can the people, rooms, machines,
   caption="Captured from the production-shaped Pace Capacity example: work, assignments, and timing expose a 150% architect allocation and 175% shared-lab load early enough for a human planning conversation."
   live-href="https://gantt.rv-grid.com/?use-case=industry-resource-planning"
 />
+
+## Find two reservations for the same test lab
+
+Product validation and client validation reserve the same facility. Keep one resource ID for the lab so the planner can see competing reservations when the dates overlap.
+
+On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
+
+```ts
+grid.ganttAssignments = [
+  { id: 'resource-a-product-lab', taskId: 'product-lab-validation',
+    resourceId: 'test-lab-a', allocationUnits: 1,
+    responsibility: 'Reserved validation facility' },
+  { id: 'resource-a-client-lab', taskId: 'client-lab-validation',
+    resourceId: 'test-lab-a', allocationUnits: 0.75,
+    responsibility: 'Reserved validation facility' },
+]
+```
+
+::: details Framework source for the resource planning showcase
+::: code-group
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.vue [Vue]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.react.tsx [React]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.angular.ts [Angular]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.ts [TypeScript]
+
+:::
+:::
+
+<a :href="showcaseDataUrl" download="resource-planning.data.ts">Download the task data and column definitions</a> used by all four frameworks.
 
 <GanttClusterCta />
 

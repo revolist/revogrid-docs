@@ -1,12 +1,13 @@
 <template>
   <section class="pivot-hero">
-    <div class="container hero-inner">
+    <div class="rg-container hero-inner">
       <div class="hero-copy">
         <div class="eyebrow fade-up">
           <span class="eyebrow-dot"></span>
           {{ hero.eyebrow }}
         </div>
         <h1 class="hero-title fade-up-2">
+          <template v-if="hero.titlePrefix">{{ hero.titlePrefix }} </template>
           <span
             v-if="hero.titleHighlightParts.length"
             class="hero-title-highlight"
@@ -19,6 +20,9 @@
             >
           </span>
           {{ hero.titleSuffix }}
+          <span v-if="hero.tagline" class="hero-tagline">{{
+            hero.tagline
+          }}</span>
         </h1>
         <p class="hero-sub fade-up-3">
           {{ hero.description }}
@@ -36,15 +40,18 @@
             {{ action.label }}
           </ProDocButton>
         </div>
-        <div v-if="hero.badges.length" class="hero-badges fade-up-4">
-          <span v-for="badge in hero.badges" :key="badge">{{ badge }}</span>
-        </div>
       </div>
+      <PivotHeroTour
+        v-if="hero.tour"
+        class="hero-preview fade-up-3"
+        :copy="hero.tour"
+      />
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
+import PivotHeroTour from './hero/PivotHeroTour.vue';
 import ProDocButton from '../../pro/ProDocButton.vue';
 import type { PivotLandingPage } from './types';
 

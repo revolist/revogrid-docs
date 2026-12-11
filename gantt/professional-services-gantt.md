@@ -19,6 +19,7 @@ faq:
 ---
 
 <script setup lang="ts">
+import showcaseDataUrl from '../revogrid-demos/pro-advanced-gantt/src/use-cases/professional-services/professional-services.data.ts?url&no-inline'
 import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
 </script>
@@ -33,6 +34,41 @@ Client delivery is a human coordination problem before it is a scheduling proble
   caption="Captured from the production-shaped Helio PSA example: client promises, consultant assignments, delivery phases, budget context, and an overlapping specialist decision remain visible together."
   live-href="https://gantt.rv-grid.com/?use-case=industry-professional-services"
 />
+
+## Assign a second consultant to a client phase
+
+The Meridian design phase already has a delivery owner. Add Amelia for solution assurance while retaining the existing owner assignment. Both assignments refer to the same phase.
+
+On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
+
+```ts
+grid.ganttAssignments = [
+  ...ownerAssignments,
+  {
+    id: 'psa-a-capacity-overlap',
+    taskId: 'meridian-design',
+    resourceId: 'amelia',
+    allocationUnits: 0.5,
+    responsibility: 'Solution assurance',
+  },
+]
+```
+
+::: details Framework source for the professional services showcase
+::: code-group
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/professional-services/professional-services.vue [Vue]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/professional-services/professional-services.react.tsx [React]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/professional-services/professional-services.angular.ts [Angular]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/professional-services/professional-services.ts [TypeScript]
+
+:::
+:::
+
+<a :href="showcaseDataUrl" download="professional-services.data.ts">Download the task data and column definitions</a> used by all four frameworks.
 
 <GanttClusterCta />
 

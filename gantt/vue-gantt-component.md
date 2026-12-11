@@ -48,6 +48,12 @@ That grid-first foundation gives you domain columns and spreadsheet-like editing
 
 Explore [Gantt for SaaS](/gantt/saas-gantt), [resource planning](/gantt/resource-planning), and the [large-dataset guide](/gantt/javascript-gantt-large-datasets). The [main Gantt conversion page](/gantt) lists current features, pricing, trial details, and demos.
 
+## Connect the task grid and toolbar
+
+The [planning demo](/demo/gantt) binds the task rows, dependencies and calendars to the same grid instance that the toolbar controls. Open its source panel for the shared project data, configuration and styles.
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/examples/showcase/gantt.vue
+
 ## Vue Gantt FAQ
 
 ### Does RevoGrid Gantt support Vue 3?

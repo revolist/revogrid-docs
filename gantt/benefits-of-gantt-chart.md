@@ -78,6 +78,14 @@ Dependencies make handoffs explicit. Milestones make commitments easy to find. T
 
 This is especially valuable when teams cross functions or organizations. The plan becomes a durable piece of shared context instead of knowledge that disappears when someone is unavailable.
 
+## Show a release handoff in code
+
+When a reviewer asks what a delay will affect, the connector from review to launch gives the team a specific answer. Here is the smallest version of that shared plan. With RevoGrid Core and licensed Gantt packages installed, mount this TypeScript example in a browser entry point.
+
+<<< @/examples/gantt-workflows/src/release-handoff.ts
+
+The [full planning demo](/demo/gantt) includes toolbar controls and source for each framework.
+
 ## Change becomes safer because consequences are easier to explain
 
 Plans change. A Gantt chart is valuable when it helps people explore that change, not when it pretends the original dates were certain.

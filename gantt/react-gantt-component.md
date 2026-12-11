@@ -52,6 +52,12 @@ An ordinary timeline library starts with shapes and dates. RevoGrid starts with 
 
 If your requirement is only a read-only roadmap, a smaller chart library may be simpler. If the schedule is part of a larger operational workflow, compare the full [RevoGrid Gantt feature set](/gantt), the [JavaScript Gantt large-data guide](/gantt/javascript-gantt-large-datasets), and the deeper [React build-vs-buy analysis](/blog/react-gantt-chart-component-build-vs-buy).
 
+## Connect the task grid and toolbar
+
+The [planning demo](/demo/gantt) binds the task rows, dependencies and calendars to the same grid instance that the toolbar controls. Open its source panel for the shared project data, configuration and styles.
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/examples/showcase/gantt.react.tsx
+
 ## React Gantt FAQ
 
 ### Does RevoGrid Gantt work with React?

@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -45,6 +45,8 @@ const tutorialPages = [
     'Microsoft Project XML and MPP import into React Gantt',
     'react-gantt-microsoft-project-import',
   ],
+  ['How Gantt scheduling works', 'how-scheduling-works'],
+  ['JavaScript Gantt dependency types and lag', 'javascript-gantt-chart-dependencies'],
   ['JavaScript Gantt resource leveling', 'javascript-gantt-resource-leveling'],
   [
     'Pivot weighted averages, percentages and running totals',
@@ -534,6 +536,15 @@ function buildLlmsIndex(pages) {
 
     lines.push('');
   }
+
+  lines.push('## Gantt implementation and industry guides', '');
+  for (const file of readdirSync(path.join(rootDir, 'gantt')).sort()) {
+    if (!file.endsWith('.md') || file.startsWith('_')) continue;
+    const raw = readFileSync(path.join(rootDir, 'gantt', file), 'utf8');
+    const { attrs } = parseFrontmatter(raw);
+    lines.push(`- [${attrs.title}](${siteUrl}/gantt/${file.slice(0, -3)})`);
+  }
+  lines.push('');
 
   lines.push('## Practical Product Tutorials', '');
   for (const [title, slug] of tutorialPages) {

@@ -2,36 +2,30 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
 
+const landingSource = readFileSync(
+  new URL('../../../../pivot/PivotPageLayout.vue', import.meta.url),
+  'utf8',
+);
 const demoSource = readFileSync(
-  new URL('../../../../pro/PivotDemo.vue', import.meta.url),
+  new URL('../../../../demo/pivot.md', import.meta.url),
   'utf8',
 );
 
-test('uses readable discount groups and wide Pivot columns in the hero preview', () => {
-  assert.match(demoSource, /:col-size="190"/);
-  assert.match(demoSource, /'Discount Applied': 'Discount Applied'/);
-  assert.match(demoSource, /'Discount Applied': 'No Discount'/);
-  assert.doesNotMatch(demoSource, /'Discount Applied': (?:true|false)/);
+test('the product page goes from the Pivot hero directly to the features', () => {
+  assert.match(
+    landingSource,
+    /<PivotHeroSection\b[^>]*\/>\s*<PivotFeaturesSection\b/,
+  );
+  assert.doesNotMatch(landingSource, /\bPivotDemo\b/);
 });
 
-test('keeps the Total Spend sum visible without removing discount group controls', () => {
+test('the standalone Pivot demo mounts the shared interactive workspace', () => {
   assert.match(
     demoSource,
-    /prop: 'Total Spend',[\s\S]*?aggregators: \{[\s\S]*?sum: commonAggregators\.sum/,
-  );
-  assert.match(
-    demoSource,
-    /prop: 'Average Spend',[\s\S]*?aggregators: \{[\s\S]*?avg: commonAggregators\.avg/,
-  );
-  assert.match(demoSource, /\{ prop: 'Total Spend', aggregator: 'sum' \}/);
-  assert.match(demoSource, /\{ prop: 'Average Spend', aggregator: 'avg' \}/);
-  assert.doesNotMatch(
-    demoSource,
-    /\{ prop: 'Total Spend', aggregator: 'avg' \}/,
+    /import PivotShowcase from '@revogrid-demos\/pro-advanced-pivot\/src\/pivot\.vue'/,
   );
   assert.match(
     demoSource,
-    /columnCollapse: \{\s*enabled: true,\s*collapsed: true,\s*\}/,
+    /<DemoPageLayout demo-id="pivot"[^>]*>[\s\S]*?<PivotShowcase\s*\/>/,
   );
-  assert.doesNotMatch(demoSource, /sealed: true/);
 });

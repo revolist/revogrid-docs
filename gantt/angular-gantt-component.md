@@ -48,6 +48,12 @@ RevoGrid Gantt keeps those fields on a programmable, virtualized grid foundation
 
 For adjacent buying questions, review [Gantt for ERP](/gantt/erp-gantt), [manufacturing Gantt](/gantt/manufacturing-gantt), and [resource scheduling](/gantt/resource-scheduling). Current Pro Advanced pricing and 30-day trial terms are summarized on the [main Gantt page](/gantt#gantt-pricing-trial).
 
+## Connect the task grid and toolbar
+
+The [planning demo](/demo/gantt) binds the task rows, dependencies and calendars to the same grid instance that the toolbar controls. Open its source panel for the shared project data, configuration and styles.
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/examples/showcase/gantt.angular.ts
+
 ## Angular Gantt FAQ
 
 ### Can RevoGrid Gantt be embedded in Angular?

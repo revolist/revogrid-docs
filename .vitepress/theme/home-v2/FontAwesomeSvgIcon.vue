@@ -11,6 +11,9 @@ import arrowDownIcon from '@fortawesome/fontawesome-free/svgs/solid/arrow-down.s
 import arrowRightIcon from '@fortawesome/fontawesome-free/svgs/solid/arrow-right.svg?raw';
 import arrowsLeftRightToLineIcon from '@fortawesome/fontawesome-free/svgs/solid/arrows-left-right-to-line.svg?raw';
 import caretDownIcon from '@fortawesome/fontawesome-free/svgs/solid/caret-down.svg?raw';
+import chevronDownIcon from '@fortawesome/fontawesome-free/svgs/solid/chevron-down.svg?raw';
+import chevronRightIcon from '@fortawesome/fontawesome-free/svgs/solid/chevron-right.svg?raw';
+import gripVerticalIcon from '@fortawesome/fontawesome-free/svgs/solid/grip-vertical.svg?raw';
 import caretRightIcon from '@fortawesome/fontawesome-free/svgs/solid/caret-right.svg?raw';
 import borderAllIcon from '@fortawesome/fontawesome-free/svgs/solid/border-all.svg?raw';
 import bookOpenIcon from '@fortawesome/fontawesome-free/svgs/solid/book-open.svg?raw';
@@ -68,6 +71,9 @@ const icons: Record<string, string> = {
   pivot: barsStaggeredIcon,
   caretDown: caretDownIcon,
   caretRight: caretRightIcon,
+  chevronDown: chevronDownIcon,
+  chevronRight: chevronRightIcon,
+  gripVertical: gripVerticalIcon,
   pulse: gaugeHighIcon,
   grid: borderAllIcon,
   bookOpen: bookOpenIcon,

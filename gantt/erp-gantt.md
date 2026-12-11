@@ -17,6 +17,7 @@ faq:
 ---
 
 <script setup lang="ts">
+import showcaseDataUrl from '../revogrid-demos/pro-advanced-gantt/src/use-cases/erp/erp.data.ts?url&no-inline'
 import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
 </script>
@@ -31,6 +32,44 @@ ERP planning is not a standalone project file. Dates are connected to work order
   caption="Captured from the production-shaped Northwind ERP example: work orders, shop-floor status, dependency impact, baseline variance, and the customer commitment stay in one working view."
   live-href="https://gantt.rv-grid.com/?use-case=industry-erp"
 />
+
+## Keep the work order beside its schedule
+
+The ERP showcase uses the work order number for display and the task ID for scheduling. Two steps can belong to WO-8041 and still have separate dates, predecessors and material requirements.
+
+On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
+
+```ts
+import { createDefaultTaskTableColumn } from '@revolist/gantt'
+
+grid.columns = [
+  createDefaultTaskTableColumn('name'),
+  { prop: 'orderNumber', name: 'Work order' },
+  { prop: 'workCenter', name: 'Work centre' },
+  { prop: 'material', name: 'Material' },
+]
+grid.source = [{
+  id: 'wo-8041-materials', name: 'Release bearing and seal kits',
+  orderNumber: 'WO-8041', workCenter: 'Stores', material: 'KIT-SP24',
+  startDate: '2026-08-10', endDate: '2026-08-14', percentDone: 100,
+}]
+```
+
+::: details Framework source for the ERP showcase
+::: code-group
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/erp/erp.vue [Vue]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/erp/erp.react.tsx [React]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/erp/erp.angular.ts [Angular]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/erp/erp.ts [TypeScript]
+
+:::
+:::
+
+<a :href="showcaseDataUrl" download="erp.data.ts">Download the task data and column definitions</a> used by all four frameworks.
 
 <GanttClusterCta />
 

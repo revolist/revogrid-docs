@@ -1,8 +1,8 @@
 <template>
   <aside
     class="showcase-assistant"
-    inert
-    aria-hidden="true"
+    :inert="!scrollableTranscript"
+    :aria-hidden="!scrollableTranscript || undefined"
     :data-assistant-view="view"
     :data-answer="phase === 'completed' || gridEditTurn ? 'true' : undefined"
     :data-typing="typing ? 'true' : undefined"
@@ -66,6 +66,7 @@ const props = defineProps<{
   gridEditTurn: boolean;
   conversation?: AssistantExample;
   showAvatarInHeader?: boolean;
+  scrollableTranscript?: boolean;
 }>();
 const host = ref<HTMLElement>();
 const composer = shallowRef<HTMLElement>();
@@ -151,6 +152,13 @@ onMounted(() => {
   composer.value =
     host.value.querySelector('.rv-ai-prompt-composer') ?? undefined;
   textarea = composer.value?.querySelector('textarea');
+  if (props.scrollableTranscript) {
+    // The transcript can receive focus while the scripted composer stays inert.
+    const chatComposer = composer.value?.closest<HTMLElement>(
+      '.rv-ai-chat-composer',
+    );
+    if (chatComposer) chatComposer.inert = true;
+  }
   showDraft(draft.value);
 });
 

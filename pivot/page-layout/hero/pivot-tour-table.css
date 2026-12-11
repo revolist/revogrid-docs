@@ -1,0 +1,330 @@
+.table-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  background: var(--preview-surface);
+  --pivot-under: #4f8fe6;
+  --pivot-over: #ed596c;
+  --pivot-budget-bar: #16c47f;
+}
+.table-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+.pivot-tour .showcase-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  border-collapse: separate;
+  table-layout: fixed;
+  color: var(--preview-ink);
+}
+.pivot-tour .raw-table {
+  min-width: 760px;
+}
+.pivot-tour .matrix-table {
+  height: 100%;
+}
+.pivot-tour .showcase-table :is(th, td) {
+  padding: 3px clamp(6px, 1.15vw, 14px);
+  border: 0;
+  border-bottom: 1px solid var(--preview-rule);
+  color: var(--preview-ink);
+  white-space: nowrap;
+  font-size: inherit;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.pivot-tour .showcase-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 35px;
+  background: var(--preview-surface);
+  border-bottom-color: var(--preview-line);
+  font-size: 12px;
+  font-weight: 500;
+}
+.pivot-tour .matrix-table thead th {
+  height: 46px;
+  background: var(--preview-chrome);
+  line-height: 1.25;
+}
+.matrix-table thead th small {
+  display: block;
+  color: var(--preview-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.matrix-table tr > :first-child {
+  width: 26%;
+}
+.matrix-table tr > :last-child {
+  width: 18%;
+}
+.raw-table tr > :first-child {
+  width: 24%;
+}
+.raw-table thead th:nth-last-child(2) {
+  width: 16%;
+}
+.raw-table .stream {
+  font-size: 12px;
+}
+.pivot-tour .showcase-table tbody tr {
+  background: var(--preview-surface);
+}
+.pivot-tour .showcase-table tbody th {
+  text-align: start;
+}
+.pivot-tour .matrix-table :is(th, td) {
+  height: 27px;
+}
+.pivot-tour .matrix-table tr > * + * {
+  border-inline-start: 1px solid var(--preview-rule);
+}
+.pivot-tour .matrix-table tbody td {
+  padding-inline: 5px;
+}
+.pivot-tour .matrix-table tbody th {
+  background: var(--preview-surface);
+}
+.pivot-tour .matrix-table .summary :is(th, td) {
+  background: var(--preview-inset);
+  font-weight: 500;
+}
+.pivot-tour .matrix-table .grand-total td:last-child.budget {
+  background: var(--preview-accent-surface);
+}
+.workstream-toggle,
+.stream,
+.region {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.workstream-toggle {
+  max-width: 100%;
+  min-height: 24px;
+  color: var(--preview-ink);
+  font: inherit;
+}
+.workstream-toggle:hover {
+  color: var(--preview-accent);
+}
+.workstream-toggle :deep(.fa-svg-icon) {
+  width: 9px;
+  height: 9px;
+  color: var(--preview-muted);
+}
+.stream i {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 2px;
+}
+.row-count {
+  color: var(--preview-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+.region {
+  padding-inline-start: 13px;
+  color: var(--preview-ink);
+}
+.region i {
+  width: 7px;
+  height: 7px;
+  margin-block-start: -4px;
+  border-inline-start: 1px solid var(--preview-line);
+  border-block-end: 1px solid var(--preview-line);
+  border-end-start-radius: 3px;
+}
+.budget {
+  --heat-color: #16b680;
+}
+.under {
+  --heat-color: var(--pivot-under);
+}
+.over {
+  --heat-color: var(--pivot-over);
+}
+.matrix-value {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 22px;
+  padding-inline: clamp(4px, 0.7vw, 9px);
+  border-radius: 5px;
+}
+.heat-cell {
+  background: color-mix(
+    in srgb,
+    var(--heat-color) calc(var(--heat) * var(--heat-strength, 1)),
+    var(--preview-surface)
+  );
+}
+.raw-variance:is(.over, .under) {
+  background: color-mix(in srgb, var(--heat-color) 12%, var(--preview-surface));
+}
+.spent-value,
+.total-value {
+  display: grid;
+  grid-template-columns: minmax(0, var(--track-width, 40px)) var(
+      --amount-width,
+      4.5em
+    );
+  align-items: center;
+  justify-content: end;
+  gap: clamp(4px, 0.8vw, 10px);
+}
+.spent-value {
+  --track-width: 30px;
+  gap: 7px;
+}
+.spend-track::after {
+  content: '';
+  position: absolute;
+  inset-block: -2px;
+  inset-inline-start: 77%;
+  width: 1px;
+  background: var(--preview-muted);
+}
+.spend-track.over > i {
+  background: var(--pivot-over);
+}
+.total-value {
+  min-height: 22px;
+  padding-inline: clamp(4px, 0.7vw, 9px);
+}
+.total-track {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--preview-line);
+}
+.total-track > i {
+  display: block;
+  width: var(--bar-size);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--pivot-budget-bar);
+}
+.variance-track::after {
+  content: '';
+  position: absolute;
+  inset-block: -2px;
+  inset-inline-start: 50%;
+  width: 1px;
+  background: var(--preview-muted);
+}
+.variance-track > i {
+  position: absolute;
+  inset-inline-start: 50%;
+  background: var(--pivot-over);
+}
+.variance-track.negative > i {
+  inset-inline-start: auto;
+  inset-inline-end: 50%;
+  background: var(--pivot-under);
+}
+.pivot-tour .matrix-table .answer-row th {
+  background: var(--preview-accent-surface);
+}
+.pivot-tour .matrix-table .answer-cell {
+  font-weight: 500;
+  box-shadow: inset 0 0 0 2px var(--preview-accent);
+}
+[data-table-scene='answers'] .heat-cell:not(.answer-cell) {
+  --heat-strength: 0.55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .raw-table tbody tr:nth-child(-n + 16),
+  .matrix-table tbody tr {
+    --entry-y: 0px;
+    animation: showcase-content-in 260ms var(--preview-ease)
+      calc(var(--row-entry) * 22ms) both;
+  }
+  .heat-cell {
+    animation: pivot-heat-in 420ms ease
+      calc(90ms + var(--row-entry) * 22ms + var(--column-entry) * 38ms) both;
+  }
+  .raw-table tbody tr:nth-child(-n + 16) .spend-track > i,
+  .matrix-table .total-track > i {
+    transform-origin: left center;
+    animation: pivot-grow-across 440ms var(--preview-ease)
+      calc(70ms + var(--row-entry) * 22ms) both;
+  }
+  .matrix-table .variance-track.negative > i {
+    transform-origin: right center;
+  }
+  .matrix-table .answer-cell {
+    animation: pivot-answer-pulse 600ms ease 420ms both;
+  }
+  [data-table-scene='pivot'] .grand-total td:last-child {
+    animation: pivot-answer-pulse 700ms ease 520ms;
+  }
+}
+@keyframes pivot-heat-in {
+  from {
+    background-color: var(--preview-surface);
+  }
+}
+@keyframes pivot-grow-across {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes pivot-answer-pulse {
+  50% {
+    box-shadow:
+      inset 0 0 0 2px var(--preview-accent),
+      inset 0 0 0 5px var(--preview-accent-surface);
+  }
+}
+
+@container hero-content (max-width: 610px) {
+  .row-count {
+    display: none;
+  }
+}
+@container hero-content (max-width: 480px) {
+  .pivot-tour .matrix-table {
+    min-width: 315px;
+    font-size: 10.5px;
+  }
+  .pivot-tour .matrix-table :is(th, td) {
+    padding-inline: 3px;
+  }
+  .pivot-tour .matrix-table thead th {
+    font-size: 11px;
+  }
+  .matrix-table thead th small {
+    font-size: 8px;
+  }
+  .matrix-table tr > :first-child {
+    width: 26%;
+  }
+  .matrix-table tr > :last-child {
+    width: 21%;
+  }
+  .matrix-table thead tr > :first-child {
+    white-space: normal;
+  }
+  .region {
+    padding-inline-start: 6px;
+  }
+  .matrix-value,
+  .total-value {
+    padding-inline: 2px;
+  }
+  .total-value {
+    --track-width: 18px;
+    --amount-width: 3.75em;
+    gap: 3px;
+  }
+}

@@ -41,7 +41,7 @@ const sharedGridSource = readFileSync(
 const expectedMedia = [
   '/img/pivot-features/fields-panel.png',
   '/img/pivot-feature.png',
-  '/img/pivot-features/linked-chart.png',
+  '/img/pivot-features/linked-chart-donut.png',
   '/img/pivot-preview.jpg',
   '/img/react-pivot-table-large-datasets.webp',
   '/img/pivot-features/export-state.png',

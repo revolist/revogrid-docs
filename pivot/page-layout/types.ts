@@ -1,3 +1,4 @@
+import type { TourCopy } from './hero/copy';
 export type PivotLandingAction = {
   label: string;
   href: string;
@@ -45,12 +46,11 @@ export type PivotLandingPage = {
     eyebrow: string;
     titleHighlightParts: string[];
     titleSuffix: string;
+    titlePrefix?: string;
+    tagline?: string;
+    tour?: TourCopy;
     description: string;
     actions: PivotLandingAction[];
-    badges: string[];
-  };
-  preview: {
-    enabled: boolean;
   };
   statsAriaLabel: string;
   stats: { value: string; label: string }[];

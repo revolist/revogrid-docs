@@ -42,6 +42,12 @@ There are three common product behaviors:
 
 Warning-first behavior is often safest because automatic leveling can extend the project, move milestones, or change the critical path. If you offer automatic changes, provide diagnostics, a preview, and a reliable way to undo or reject the result.
 
+## Compare two assignments against one engineer’s capacity
+
+The [resource leveling example](/blog/javascript-gantt-resource-leveling) assigns commissioning and documentation to Sam on the same dates. With automatic leveling, commissioning keeps its slot and the lower-priority documentation task moves. Toggle protection in the example to see how the result changes.
+
+<<< @/examples/gantt-workflows/src/projects.ts#leveling-project
+
 ## Resource scheduling edge cases
 
 Test part-time calendars, multiple assignments, units below or above 100%, locked dates, deadlines, task priorities, split work, shared resources across projects, and capacity changes during execution. Decide whether a resource is allowed to be overbooked and whether different resource types use different units.

@@ -1,6 +1,6 @@
 ---
-title: "MS Project Gantt Is Dead — What Now?"
-description: "Microsoft Project is changing as Project for the web moves into Planner and Project Online retires. See why teams need an embeddable Gantt and scheduler."
+title: "Gantt Planning After Microsoft Project Online Retirement"
+description: "Compare Microsoft Planner, Project desktop and embedded Gantt scheduling after Project Online retirement. Preview an existing XML or MPP schedule in code."
 date: 2026-07-07
 author: "RevoGrid Team"
 tags:
@@ -19,14 +19,14 @@ head:
       content: "Microsoft Project, Project Online retirement, Project for the web, Microsoft Planner, Gantt chart, JavaScript Gantt, RevoGrid Gantt, project scheduler"
 ---
 
-# MS Project Gantt Is Dead — What Now?
+# Gantt Planning After Microsoft Project Online Retirement
 
 ::: tip Build planning into your product
 Start with the [RevoGrid Gantt product page](/gantt) for live demos, Microsoft Project-style planning features, framework support, pricing, and trial access.
 :::
 
 
-[Microsoft states that as of August 2025](https://en.wikipedia.org/wiki/Microsoft_Project), **Project for the web** and the **Project and Roadmap apps in Teams** were retired and users transitioned to **Planner for the web** and **Planner in Teams**. Existing Project for the web work is now accessible in Planner.
+[Microsoft states that as of August 2025][planner-faq], **Project for the web** and the **Project and Roadmap apps in Teams** were retired and users transitioned to **Planner for the web** and **Planner in Teams**. Existing Project for the web work is now accessible in Planner.
 
 
 ![JavaScript Gantt chart preview showing Microsoft Project-style task planning](/blog/gantt-msp.png)
@@ -40,12 +40,12 @@ The classic workflow was familiar: open a project file, define tasks, connect de
 
 > Now that model is changing.
 
-Microsoft has moved **Project for the web** into **Microsoft Planner**, and **Project Online** has an official retirement date. The desktop Project product still exists, but the center of gravity for Microsoft cloud project management is clearly moving toward Planner.
+Microsoft has moved **Project for the web** into **Microsoft Planner**, and **Project Online** reached its September 30, 2026 retirement date. The desktop Project product still exists, but the center of gravity for Microsoft cloud project management is clearly moving toward Planner.
 
 ![Microsoft Planner project planning history](/blog/ms-planner-history.png)
 
 ::: warning
-MS Project desktop is not disappearing. But the old cloud Project experience is being folded into Planner, and Project Online is being retired. For many teams, this is the moment to rethink where project scheduling belongs.
+Project desktop remains available. Teams migrating from Project Online can evaluate Planner for collaborative work or embed a schedule in an existing business application.
 :::
 
 That creates a big question for software teams, SaaS builders, internal platform teams, ERP vendors, construction tools, manufacturing systems, and operations products:
@@ -64,18 +64,14 @@ Let’s separate the noise from the important facts.
 
 That means users who previously opened Project for the web are now expected to work through Planner endpoints and Planner experiences.
 
-### Project Online is retiring
+### When did Project Online retire?
 
-Microsoft has also announced that **Project Online is being retired**.
-
-Important dates:
+Microsoft published two dates for the transition. [Microsoft Planner FAQ][planner-faq]
 
 | Date | What happens |
 | --- | --- |
 | **October 1, 2025** | End of sale for Project Online-only SKUs for new customers |
 | **September 30, 2026** | Official Project Online retirement date |
-
-Microsoft says existing customers can continue using Project Online with full support until September 30, 2026.
 
 ### Project desktop is still alive
 
@@ -395,6 +391,23 @@ The goal is to give users the scheduling power they need inside the app where wo
 
 
 
+## Preview a Microsoft Project file before migration
+
+Pass the user-selected XML or MPP file to the converter. Review how many tasks and links were imported and surface conversion warnings before replacing the active plan.
+
+```ts
+import { importMicrosoftProjectFile } from '@revolist/revogrid-gantt-msp'
+
+async function previewSchedule(file: File) {
+  const { project, warnings } = await importMicrosoftProjectFile(file, {
+    projectId: 'migration-preview', currency: 'EUR', timeZone: 'UTC',
+  })
+  return { tasks: project.tasks.length, links: project.dependencies.length, warnings }
+}
+```
+
+The [React import walkthrough](/blog/react-gantt-microsoft-project-import) includes the file picker, preview and apply flow.
+
 ## Migration checklist for product teams
 
 If your users are coming from Microsoft Project, Project for the web, or Project Online, do not start by drawing bars.
@@ -527,7 +540,7 @@ That is the next Gantt users will actually enjoy.
 - [Bryntum Gantt][bryntum-gantt]
 - [Webix Gantt][webix-gantt]
 
-[planner-faq]: https://support.microsoft.com/en-us/office/frequently-asked-questions-about-microsoft-planner-d1a2d4e6-a4d7-408c-a48a-31caaa267de5
+[planner-faq]: https://support.microsoft.com/en-us/planner/frequently-asked-questions-about-microsoft-planner
 [planner-product]: https://www.microsoft.com/en-us/microsoft-365/planner/microsoft-planner
 [project-plans]: https://www.microsoft.com/en-us/microsoft-365/project/microsoft-project-enterprise-plans-and-pricing
 [revogrid-overview]: https://pro.rv-grid.com/guides/gantt/

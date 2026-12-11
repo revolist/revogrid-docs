@@ -43,6 +43,22 @@ Useful critical-path UX includes:
 - baseline context to show whether the project has drifted;
 - explanations when multiple critical or near-critical chains exist.
 
+## Show which tasks have zero slack
+
+In the [critical path demo](https://demo.rv-grid.com/gantt-critical-path-analysis/ts), inspect the slack column beside the highlighted bars. On a configured grid, enable the overlay and add the calculated field to the existing task columns.
+
+```ts
+import { createDefaultTaskTableColumn } from '@revolist/gantt'
+
+if (grid.gantt) {
+  grid.gantt = {
+    ...grid.gantt,
+    visuals: { ...grid.gantt.visuals, showCriticalPath: true },
+  }
+}
+grid.columns = [...grid.columns, createDefaultTaskTableColumn('totalSlackDays')]
+```
+
 ## Validate against scheduling edge cases
 
 Test summary tasks, milestones, lead/lag, non-working time, manually constrained tasks, deadlines, disconnected networks, and resource-leveling changes. Compare the calculated finish and float against a trusted planning example before relying on it for production decisions.

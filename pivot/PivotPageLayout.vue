@@ -2,8 +2,6 @@
   <div class="pivot-page" :style="pageStyle">
     <PivotHeroSection :hero="page.hero" :resolve-link="resolvePivotLink" />
 
-    <PivotDemo v-if="page.preview.enabled" :resolve-link="resolvePivotLink" />
-
     <PivotFeaturesSection :features="page.features" />
 
     <GanttIntegrations
@@ -72,7 +70,6 @@
 
 <script lang="ts" setup>
 import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue';
-import PivotDemo from '../pro/PivotDemo.vue';
 import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue';
 import ProCtaBanner from '../pro/ProCtaBanner.vue';
 import CommercialFaq from '../pro/CommercialFaq.vue';

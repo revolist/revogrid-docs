@@ -24,19 +24,21 @@ const sourceFile = (
 ): DemoSourceFile => ({
   path,
   label: path.split('/').at(-1) ?? path,
-  lang: path.endsWith('.vue')
-    ? 'vue'
-    : path.endsWith('.tsx')
-      ? 'tsx'
-      : path.endsWith('.json')
-        ? 'json'
-        : path.endsWith('.md')
-          ? 'markdown'
-          : path.endsWith('.html')
-            ? 'html'
-            : path.endsWith('.scss') || path.endsWith('.css')
-              ? 'css'
-              : 'ts',
+  lang: path.endsWith('.csv')
+    ? 'text'
+    : path.endsWith('.vue')
+      ? 'vue'
+      : path.endsWith('.tsx')
+        ? 'tsx'
+        : path.endsWith('.json')
+          ? 'json'
+          : path.endsWith('.md')
+            ? 'markdown'
+            : path.endsWith('.html')
+              ? 'html'
+              : path.endsWith('.scss') || path.endsWith('.css')
+                ? 'css'
+                : 'ts',
   load,
 });
 
@@ -491,6 +493,7 @@ const ganttShowcaseSupportingFiles = [
   'pro-advanced-gantt/src/examples/showcase/gantt-showcase-config.ts',
   'pro-advanced-gantt/src/examples/showcase/gantt-showcase-appearance.ts',
   'pro-advanced-gantt/src/examples/showcase/gantt-showcase-toolbar.ts',
+  'pro-advanced-gantt/src/examples/showcase/gantt-showcase-view-options.ts',
   'pro-advanced-gantt/src/examples/showcase/data/gantt-project-data.ts',
   'pro-advanced-gantt/src/examples/showcase/data/gantt-project-base-data.ts',
   'pro-advanced-gantt/src/examples/showcase/data/gantt-showcase-data.ts',
@@ -551,7 +554,7 @@ const demoSourceFile = (path: string) =>
         '../../revogrid-demos/pro-advanced-pivot/src/**/*.{ts,scss}',
         '../../revogrid-demos/pro-advanced-gantt/src/**/*.{ts,scss}',
         '../../revogrid-demos/pro-advanced-gantt/src/examples/{showcase,big-data,horizontal-big-data}/*.{vue,tsx}',
-        '../../revogrid-demos/pro-construction-operations/src/**/*.{ts,tsx,vue,scss}',
+        '../../revogrid-demos/pro-construction-operations/src/**/*.{ts,tsx,vue,scss,csv}',
         '../../revogrid-demos/pro-advanced-kanban/src/**/*.ts',
         '../../revogrid-demos/pro-advanced-kanban/src/examples/{showcase,performance,server-loading}/*.{vue,tsx,scss}',
         '../../revogrid-demos/pro-advanced-scheduler/src/**/*.{ts,scss}',
@@ -2155,12 +2158,20 @@ const constructionSourceEntry = (
 ): DemoSourceEntry => ({
   label,
   command: `pnpm --dir revogrid-demos/pro-construction-operations dev:${framework}`,
-  documentationUrl: '/gantt/',
+  documentationUrl: '/gantt',
   files: [
     ...files,
     'shared/grid.ts',
     'shared/columns.ts',
+    'shared/gantt/bindings.ts',
+    'shared/data/model.ts',
+    'shared/data/projections.ts',
     'shared/data/duration.ts',
+    'shared/data/csv.ts',
+    'csv/tasks.csv',
+    'csv/dependencies.csv',
+    'csv/lookahead.csv',
+    'csv/resources.csv',
     'assets/styles.scss',
   ].map((file) => demoSourceFile(`pro-construction-operations/src/${file}`)),
 });
@@ -2198,13 +2209,13 @@ export const DEMO_SOURCE_REGISTRY: Record<
   Record<DemoSourceFramework, DemoSourceEntry>
 > = {
   ...advancedGridSources,
-  gantt: productExampleSources('gantt', '/gantt/', 'examples/showcase/gantt', [
+  gantt: productExampleSources('gantt', '/gantt', 'examples/showcase/gantt', [
     'pro-advanced-gantt/src/examples/showcase/gantt.scss',
     ...ganttShowcaseSupportingFiles,
   ]),
   'gantt-big-data': productExampleSources(
     'gantt',
-    '/gantt/',
+    '/gantt',
     'examples/big-data/gantt-big-data',
     [
       'pro-advanced-gantt/src/examples/big-data/gantt-big-data.scss',
@@ -2213,7 +2224,7 @@ export const DEMO_SOURCE_REGISTRY: Record<
   ),
   'gantt-horizontal-big-data': productExampleSources(
     'gantt',
-    '/gantt/',
+    '/gantt',
     'examples/horizontal-big-data/gantt-horizontal-big-data',
     [
       'pro-advanced-gantt/src/examples/horizontal-big-data/gantt-horizontal-big-data.scss',
@@ -2997,7 +3008,7 @@ export const DEMO_SOURCE_REGISTRY: Record<
     vue: {
       label: 'Vue',
       command: 'pnpm --dir revogrid-demos/pro-advanced-planning dev:vue',
-      documentationUrl: '/gantt/',
+      documentationUrl: '/gantt',
       files: [
         sourceFile('pro-advanced-planning/src/planning.vue', () =>
           import('../../revogrid-demos/pro-advanced-planning/src/planning.vue?raw').then(
@@ -3017,7 +3028,7 @@ export const DEMO_SOURCE_REGISTRY: Record<
     ts: {
       label: 'JavaScript',
       command: 'pnpm --dir revogrid-demos/pro-advanced-planning dev:ts',
-      documentationUrl: '/gantt/',
+      documentationUrl: '/gantt',
       files: [
         sourceFile('pro-advanced-planning/src/planning.ts', () =>
           import('../../revogrid-demos/pro-advanced-planning/src/planning.ts?raw').then(
@@ -3030,7 +3041,7 @@ export const DEMO_SOURCE_REGISTRY: Record<
     react: {
       label: 'React',
       command: 'pnpm --dir revogrid-demos/pro-advanced-planning dev:react',
-      documentationUrl: '/gantt/',
+      documentationUrl: '/gantt',
       files: [
         sourceFile('pro-advanced-planning/src/planning.react.tsx', () =>
           import('../../revogrid-demos/pro-advanced-planning/src/planning.react.tsx?raw').then(
@@ -3043,7 +3054,7 @@ export const DEMO_SOURCE_REGISTRY: Record<
     angular: {
       label: 'Angular',
       command: 'pnpm --dir revogrid-demos/pro-advanced-planning dev:angular',
-      documentationUrl: '/gantt/',
+      documentationUrl: '/gantt',
       files: [
         sourceFile('pro-advanced-planning/src/planning.angular.ts', () =>
           import('../../revogrid-demos/pro-advanced-planning/src/planning.angular.ts?raw').then(

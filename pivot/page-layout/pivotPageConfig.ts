@@ -1,3 +1,4 @@
+import { defaultTourCopy } from './hero/copy.ts';
 import type { PivotLandingPage, PivotLandingPageConfig } from './types';
 
 const DEFAULT_PAGE: PivotLandingPage = {
@@ -15,32 +16,26 @@ const DEFAULT_PAGE: PivotLandingPage = {
     darkBorder: 'oklch(0.72 0.18 185 / 0.28)',
   },
   hero: {
-    eyebrow: 'RevoGrid Pivot',
-    titleHighlightParts: ['JavaScript'],
-    titleSuffix: 'Pivot Table. Bring your data into focus.',
+    eyebrow: 'JavaScript Pivot Table',
+    titlePrefix: 'Turn raw rows into',
+    titleHighlightParts: ['answers'],
+    titleSuffix: '',
+    tagline: 'with Pivot, charts and AI',
+    tour: defaultTourCopy,
     description:
-      'Give your users a report they can explore. Group and aggregate data, drill into the details, and turn results into linked charts—all inside your application.',
+      'Group and aggregate your data, turn the results into linked charts, and ask questions in plain language.',
     actions: [
       {
-        label: 'Explore the live report',
-        href: '#pivot-playground',
+        label: 'Try the Pivot demo',
+        href: '/demo/pivot',
         arrow: true,
       },
       {
-        label: 'Get Pro Trial',
+        label: 'Start free trial',
         href: 'https://rv-grid.com/trial',
         variant: 'secondary',
       },
     ],
-    badges: [
-      'Drag-and-drop dimensions',
-      'Multi-level aggregation',
-      'Linked Pivot charts',
-      'Heatmap cell rendering',
-    ],
-  },
-  preview: {
-    enabled: true,
   },
   statsAriaLabel: 'Pivot product stats',
   stats: [
@@ -194,7 +189,6 @@ export function mergePivotPageConfig(
     ...config,
     colors: { ...DEFAULT_PAGE.colors, ...config.colors },
     hero: { ...DEFAULT_PAGE.hero, ...config.hero },
-    preview: { ...DEFAULT_PAGE.preview, ...config.preview },
     features: { ...DEFAULT_PAGE.features, ...config.features },
     integrations: { ...DEFAULT_PAGE.integrations, ...config.integrations },
     useCases: { ...DEFAULT_PAGE.useCases, ...config.useCases },

@@ -19,6 +19,7 @@ faq:
 ---
 
 <script setup lang="ts">
+import showcaseDataUrl from '../revogrid-demos/pro-advanced-gantt/src/use-cases/internal-tools/internal-tools.data.ts?url&no-inline'
 import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
 </script>
@@ -35,6 +36,38 @@ An embedded Gantt gives people a common view of timing and handoffs without aski
   caption="Captured from the production-shaped Relay Ops example: authoritative source systems, owners, approvals, onboarding, and the billing gate remain part of the same release conversation."
   live-href="https://gantt.rv-grid.com/?use-case=industry-internal-tools"
 />
+
+## Connect deployment to the readiness checkpoint
+
+The release plan leaves three days between production deployment and the readiness review. Store the interval on the dependency so a revised deployment date can move the checkpoint.
+
+On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
+
+```ts
+grid.ganttDependencies = [{
+  id: 'deployment-to-readiness',
+  predecessorTaskId: 'production-deployment',
+  successorTaskId: 'customer-readiness-checkpoint',
+  type: 'finish-to-start',
+  lagDays: 3,
+}]
+```
+
+::: details Framework source for the internal tools showcase
+::: code-group
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/internal-tools/internal-tools.vue [Vue]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/internal-tools/internal-tools.react.tsx [React]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/internal-tools/internal-tools.angular.ts [Angular]
+
+<<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/internal-tools/internal-tools.ts [TypeScript]
+
+:::
+:::
+
+<a :href="showcaseDataUrl" download="internal-tools.data.ts">Download the task data and column definitions</a> used by all four frameworks.
 
 <GanttClusterCta />
 

@@ -30,6 +30,27 @@ At minimum, store planned start and finish for each task. Depending on the produ
 
 RevoGrid Gantt supports baseline data and overlays so planned bars can appear alongside current task bars. The editable grid can also expose planned dates and calculated variance as columns.
 
+## Capture an approved schedule
+
+Call this function from the approval action after the Gantt grid has loaded. Capture reads the calculated dates. Appending the snapshot makes it available to the overlay. Save it with the project to preserve it across sessions.
+
+```ts
+import { GanttPlugin } from '@revolist/gantt'
+
+async function approveBaseline(grid: HTMLRevoGridElement) {
+  if (!grid.gantt) return
+  const gantt = (await grid.getPlugins()).find(plugin => plugin instanceof GanttPlugin)
+  const snapshot = gantt?.captureBaseline({ name: 'Approved delivery plan' })
+  if (!snapshot) return
+
+  grid.ganttBaselines = [...(grid.ganttBaselines ?? []), snapshot]
+  grid.gantt = { ...grid.gantt, visuals: { ...grid.gantt?.visuals, showBaseline: true } }
+  return snapshot
+}
+```
+
+Compare the approved bars with the forecast in the [baseline demo](https://demo.rv-grid.com/gantt-baseline/ts).
+
 ## Design baseline workflows, not only baseline bars
 
 A production implementation should answer:

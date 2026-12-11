@@ -133,7 +133,7 @@ const faqItems = [
     title: 'Is RevoGrid Gantt free?',
     description: "The RevoGrid data-grid core is open source under the MIT license. Advanced Gantt functionality is part of RevoGrid's commercial offering. Review the current pricing and license terms for your team and distribution model.",
     links: [
-      { href: '/pricing/', text: 'Review pricing' },
+      { href: '/pricing', text: 'Review pricing' },
     ],
   },
 ]
@@ -232,7 +232,7 @@ Treat this table as a shortlist, not a substitute for testing. Terms and product
 
 ## 1. RevoGrid Gantt: best for data-heavy planning products
 
-[RevoGrid Gantt](/gantt/) combines a project timeline with the editable, virtualized grid foundation of RevoGrid. This is its most important architectural difference.
+[RevoGrid Gantt](/gantt) combines a project timeline with the editable, virtualized grid foundation of RevoGrid. This is its most important architectural difference.
 
 ![RevoGrid Gantt with editable task data, dependencies, milestones, and project timeline](/blog/gantt-revo.png)
 
@@ -313,7 +313,7 @@ Choose RevoGrid Gantt for:
 
 **RevoGrid Gantt is the best overall choice when the Gantt must live inside a larger editable product, not beside it.**
 
-Test that fit with your own task hierarchy: edit dates in the grid, drag a dependency-linked task, and check the resulting schedule. The [Gantt implementation guides](https://pro.rv-grid.com/guides/gantt/) explain the configuration.
+Test that fit with your own task hierarchy: edit dates in the grid, drag a dependency-linked task, and check the resulting schedule. The [Gantt implementation guides](https://pro.rv-grid.com/guides/gantt) explain the configuration.
 
 <CompareCta
   primary-href="/trial?source=best-js-gantt-in-2026"
@@ -324,9 +324,17 @@ Test that fit with your own task hierarchy: edit dates in the grid, drag a depen
 
 ---
 
+## Try a two-task RevoGrid proof of concept
+
+Use the same two dates and finish-to-start dependency when evaluating each library. Move the review task and check how the component represents the downstream launch. With RevoGrid Core and licensed Gantt packages installed, mount this TypeScript example in a browser entry point.
+
+<<< @/examples/gantt-workflows/src/release-handoff.ts
+
+The [full planning demo](/demo/gantt) includes toolbar controls and source for each framework.
+
 ## 2. Bryntum Gantt: best for a deep dedicated scheduling engine
 
-[Bryntum Gantt](https://bryntum.com/products/gantt/) is one of the most capable dedicated JavaScript Gantt products. It combines a mature scheduling engine with an editable grid, task editor, dependencies, constraints, baselines, resource assignment, critical paths, conflict handling, and extensive customization.
+[Bryntum Gantt](https://bryntum.com/products/gantt) is one of the most capable dedicated JavaScript Gantt products. It combines a mature scheduling engine with an editable grid, task editor, dependencies, constraints, baselines, resource assignment, critical paths, conflict handling, and extensive customization.
 
 ![Bryntum Gantt project plan with task hierarchy, dependencies, and progress chart](/blog/gantt-bryntum.png)
 
@@ -357,7 +365,7 @@ Bryntum is an excellent choice for enterprise planning products where advanced s
 
 Shortlist Bryntum when scheduling-engine maturity is the primary requirement. During evaluation, reproduce a calendar exception, a scheduling conflict, and a dependency change; check whether the resulting dates match your project rules.
 
-For a focused comparison, read [Bryntum Gantt Alternative: RevoGrid vs Bryntum](/compare/bryntum-gantt-alternative/).
+For a focused comparison, read [Bryntum Gantt Alternative: RevoGrid vs Bryntum](/compare/bryntum-gantt-alternative).
 
 ---
 
@@ -395,7 +403,7 @@ DHTMLX is a strong choice for teams that want a mature, recognizable Gantt compo
 
 Shortlist DHTMLX for a conventional Gantt application. Before choosing an edition, map your required scheduling, resource, baseline, and export workflows to the features included in that edition.
 
-See [DHTMLX Gantt Alternative: RevoGrid vs DHTMLX](/compare/dhtmlx-gantt-alternative/) for the detailed trade-offs.
+See [DHTMLX Gantt Alternative: RevoGrid vs DHTMLX](/compare/dhtmlx-gantt-alternative) for the detailed trade-offs.
 
 ---
 
@@ -436,7 +444,7 @@ Shortlist Syncfusion when several controls from its suite are already part of yo
 
 ## 5. Webix Gantt: best ready-made Gantt application widget
 
-[Webix Gantt](https://webix.com/gantt/) is a commercial Gantt widget built in the Webix ecosystem. It offers task hierarchy, projects, milestones, dependencies, auto-scheduling, critical path, baselines, split tasks, working calendars, resource workload, zooming, and timeline markers.
+[Webix Gantt](https://webix.com/gantt) is a commercial Gantt widget built in the Webix ecosystem. It offers task hierarchy, projects, milestones, dependencies, auto-scheduling, critical path, baselines, split tasks, working calendars, resource workload, zooming, and timeline markers.
 
 ![Webix Gantt project-management interface with task grid, dependencies, milestones, and timeline](/blog/gantt-webix.png)
 
@@ -470,7 +478,7 @@ Shortlist Webix for a ready-made project-management interface. Test your most un
 
 ## 6. Highcharts Gantt: best for visualization and reporting
 
-[Highcharts Gantt](https://www.highcharts.com/products/gantt/) extends the Highcharts ecosystem with interactive timeline charts. It supports milestones, percent-complete shading, current-day indicators, dependencies, drag-and-drop, an axis grid, exporting, and official integrations for popular frameworks.
+[Highcharts Gantt](https://www.highcharts.com/products/gantt) extends the Highcharts ecosystem with interactive timeline charts. It supports milestones, percent-complete shading, current-day indicators, dependencies, drag-and-drop, an axis grid, exporting, and official integrations for popular frameworks.
 
 ![Highcharts interactive Gantt chart with editable task bars, milestones, and dependencies](/blog/gantt-highcharts.webp)
 
@@ -773,7 +781,7 @@ Build one representative plan before choosing a library. For RevoGrid, start wit
   secondary-label="Open Gantt demo"
 />
 
-Review the [RevoGrid Gantt overview](/gantt/) and [Gantt implementation guides](https://pro.rv-grid.com/guides/gantt/) for configuration details.
+Review the [RevoGrid Gantt overview](/gantt) and [Gantt implementation guides](https://pro.rv-grid.com/guides/gantt) for configuration details.
 
 <CompareFaq
   title="Frequently asked questions"
@@ -782,23 +790,23 @@ Review the [RevoGrid Gantt overview](/gantt/) and [Gantt implementation guides](
 
 ## Related guides
 
-* [RevoGrid Gantt overview](/gantt/)
+* [RevoGrid Gantt overview](/gantt)
 * [How scheduling works in a Gantt chart](/blog/how-scheduling-works)
 * [Best JavaScript Scheduler libraries in 2026](/blog/best-js-scheduler-in-2026)
-* [DHTMLX Gantt alternative](/compare/dhtmlx-gantt-alternative/)
-* [Bryntum Gantt alternative](/compare/bryntum-gantt-alternative/)
-* [Microsoft Project Gantt alternative](/compare/microsoft-project-gantt-alternative/)
+* [DHTMLX Gantt alternative](/compare/dhtmlx-gantt-alternative)
+* [Bryntum Gantt alternative](/compare/bryntum-gantt-alternative)
+* [Microsoft Project Gantt alternative](/compare/microsoft-project-gantt-alternative)
 * [RevoGrid comparison hub](/compare/)
 
 ## Methodology and official product sources
 
 This comparison was reviewed against the vendors' public product pages and documentation in July 2026. Feature availability and commercial terms can change, so confirm final requirements directly with each vendor.
 
-* [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt/)
-* [Bryntum Gantt product page](https://bryntum.com/products/gantt/)
+* [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt)
+* [Bryntum Gantt product page](https://bryntum.com/products/gantt)
 * [DHTMLX Gantt product page](https://dhtmlx.com/docs/products/dhtmlxGantt/)
 * [Syncfusion JavaScript Gantt Chart](https://www.syncfusion.com/gantt-sdk/javascript-gantt-chart)
-* [Webix Gantt product page](https://webix.com/gantt/)
-* [Highcharts Gantt product page](https://www.highcharts.com/products/gantt/)
+* [Webix Gantt product page](https://webix.com/gantt)
+* [Highcharts Gantt product page](https://www.highcharts.com/products/gantt)
 * [AnyGantt product page](https://www.anychart.com/products/anygantt/overview/)
 * [Frappe Gantt product page](https://frappe.io/gantt)

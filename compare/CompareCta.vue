@@ -27,7 +27,7 @@ const props = withDefaults(
   {
     primaryHref: '/trial',
     primaryLabel: 'Try RevoGrid Pro free',
-    secondaryHref: '/pricing#pro-advanced',
+    secondaryHref: '/pricing',
     secondaryLabel: 'Buy Pro',
   },
 );

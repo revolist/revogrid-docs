@@ -112,25 +112,6 @@ This guide explains how to model Gantt chart dependencies in JavaScript with **f
 
 For a runnable example, open the [RevoGrid Gantt live demo](/demo/gantt) or the [advanced dependency demo](https://demo.rv-grid.com/gantt-dependencies-advanced/ts).
 
-## Target keywords for this guide
-
-This guide is optimized for developers and product teams searching for:
-
-- JavaScript Gantt dependencies
-- Gantt chart dependencies JavaScript
-- FS SS FF SF dependencies
-- JavaScript Gantt chart with dependencies
-- React Gantt dependencies
-- Vue Gantt dependencies
-- Angular Gantt dependencies
-- Svelte Gantt dependencies
-- finish-to-start dependency
-- start-to-start dependency
-- finish-to-finish dependency
-- start-to-finish dependency
-- Gantt lead lag
-- dependency validation in Gantt chart
-
 For implementation details, use the [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt/), the [dependencies guide](https://pro.rv-grid.com/guides/gantt/concepts/dependencies/), the [dependency editing guide](https://pro.rv-grid.com/guides/gantt/interaction/dependency-editing/), and the [Gantt examples](https://pro.rv-grid.com/guides/gantt/examples/).
 
 ---
@@ -736,7 +717,7 @@ grid.gantt = {
 
 That matters because dependency editing is not just a developer API. In project planning products, users expect to draw and update links directly in the timeline.
 
-To see how a dependency reacts to a keyboard edit, follow the [move and Undo walkthrough](/blog/gantt-keyboard-task-editing#Try-a-keyboard-task-edit).
+To see how a dependency reacts to a keyboard edit, follow the [move and Undo walkthrough](/blog/gantt-keyboard-task-editing#Try-moving-a-task-across-a-weekend).
 
 ## Auto scheduling vs manual scheduling
 
@@ -952,34 +933,9 @@ A two-day lag is not always two calendar days. If your users plan around working
 
 Users trust schedules when they understand why dates moved. Expose dependency warnings, cycle errors, manual task violations, constraint conflicts, and resource warnings in the UI.
 
-## Internal linking recommendations
+## Explore scheduling examples
 
-Use this article as the main feature-intent page for dependency searches. Recommended internal links:
-
-| Anchor | Target |
-| --- | --- |
-| JavaScript Gantt chart | [/gantt](/gantt) |
-| RevoGrid Gantt live demo | [/demo/gantt](/demo/gantt) |
-| RevoGrid Pro | [/pro](/pro) |
-| React data grid | [/guide/react/](/guide/react/) |
-| Vue data grid | [/guide/vue3/](/guide/vue3/) |
-| Angular data grid | [/guide/angular/](/guide/angular/) |
-| Svelte data grid | [/guide/svelte/](/guide/svelte/) |
-| Gantt documentation | [https://pro.rv-grid.com/guides/gantt/](https://pro.rv-grid.com/guides/gantt/) |
-| Gantt dependencies guide | [https://pro.rv-grid.com/guides/gantt/concepts/dependencies/](https://pro.rv-grid.com/guides/gantt/concepts/dependencies/) |
-| Dependency editing guide | [https://pro.rv-grid.com/guides/gantt/interaction/dependency-editing/](https://pro.rv-grid.com/guides/gantt/interaction/dependency-editing/) |
-| Advanced dependency demo | [https://demo.rv-grid.com/gantt-dependencies-advanced/ts](https://demo.rv-grid.com/gantt-dependencies-advanced/ts) |
-
-For comparison-led traffic, add dedicated pages such as:
-
-- `Syncfusion Gantt alternative`
-- `Bryntum Gantt alternative`
-- `DHTMLX Gantt alternative`
-- `DevExtreme Gantt alternative`
-- `Kendo UI Gantt alternative`
-- `Microsoft Project Gantt alternative`
-
-These comparison pages should link back to this dependency article whenever they discuss FS/SS/FF/SF, lead/lag, dependency validation, and interactive editing.
+Use the [critical path guide](/gantt/critical-path) to see which links control project completion. The [working calendar example](/blog/javascript-gantt-working-calendars) explains how holidays affect scheduled dates.
 
 ## FAQ
 

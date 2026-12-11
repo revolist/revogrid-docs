@@ -55,7 +55,7 @@ withDefaults(
     revoSummary:
       'RevoGrid Core and RevoGrid Pro are best understood as a fast data-grid foundation plus optional advanced workflow modules.',
     reviewedDate: 'June 4, 2026',
-    secondaryCtaHref: '/pricing#pro-advanced',
+    secondaryCtaHref: '/pricing',
     secondaryCtaLabel: 'Buy Pro',
   },
 );
