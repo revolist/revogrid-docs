@@ -95,7 +95,9 @@ Use these companion resources while you build:
 - [React Pivot Table Component](/pivot/react-pivot-table) for product capabilities, licensing, and evaluation
 - [RevoGrid Pivot documentation](https://pro.rv-grid.com/guides/pivot/)
 
+::: info Note
 RevoGrid Pivot is part of RevoGrid Pro Advanced. The open-source grid supplies the high-performance rendering foundation; the commercial Pivot package supplies the analytical model, field configuration, totals, charts, state helpers, and remote-engine contracts.
+:::
 
 <PivotFrameworkNav active="react" />
 

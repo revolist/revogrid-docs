@@ -66,7 +66,9 @@ The Support calendar leaves `workingDays` empty because the base already defines
 
 ## Schedule a seven-hour task across working intervals
 
+::: info Note
 The task has `duration: 7` and `durationUnit: 'hour'`. Numeric durations in a `ProjectSnapshot` are stored in hours. With `hoursPerDay: 8`, eight working hours convert to one day for display. Monday still contributes only the hours the team actually works.
+:::
 
 Enable working-time exclusion in the Gantt configuration:
 

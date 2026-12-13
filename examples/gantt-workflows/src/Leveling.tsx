@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
 import { createSchedulerEngine, type GanttPluginConfig } from '@revolist/gantt';
+import { SegmentedSwitch, Switch } from '@revolist/ui/react';
+import '@revolist/ui/styles.css';
 import { createLevelingProject } from './projects';
 import { ScenarioGrid } from './ScenarioGrid';
 
@@ -47,30 +49,22 @@ export function Leveling({
         Each task requires 100% of Sam's 100% capacity for two working days.
       </p>
       <div className="controls">
-        <label>
-          <input
-            type="checkbox"
-            checked={auto}
-            onChange={(event) => setAuto(event.target.checked)}
-          />{' '}
-          Auto-level
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={protect}
-            onChange={(event) => setProtect(event.target.checked)}
-          />{' '}
-          Protect handover notes
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={resources}
-            onChange={(event) => setResources(event.target.checked)}
-          />{' '}
-          Show resource load
-        </label>
+        <SegmentedSwitch
+          ariaLabel="Schedule view"
+          role="radiogroup"
+          value={resources ? 'resources' : 'tasks'}
+          options={[
+            { value: 'tasks', label: 'Tasks' },
+            { value: 'resources', label: 'Resources' },
+          ]}
+          onChange={(view) => setResources(view === 'resources')}
+        />
+        <Switch label="Auto-level" checked={auto} onChange={setAuto} />
+        <Switch
+          label="Protect handover notes"
+          checked={protect}
+          onChange={setProtect}
+        />
       </div>
       <ScenarioGrid project={project} config={config} theme={theme} />
       <table>
@@ -106,10 +100,6 @@ export function Leveling({
           ).length
         }{' '}
         leveling adjustments.
-      </p>
-      <p>
-        The table calls the same public scheduling engine with the same fixture.
-        This local example does not persist the proposal.
       </p>
     </section>
   );

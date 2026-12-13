@@ -75,24 +75,9 @@ onBeforeUnmount(() => {
 .resource-leveling-demo :deep(.controls) {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 12px 20px;
   margin: 18px 0;
-}
-
-.resource-leveling-demo :deep(label) {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  cursor: pointer;
-}
-
-.resource-leveling-demo :deep(input[type='checkbox']) {
-  accent-color: var(--vp-c-brand-1);
-}
-
-.resource-leveling-demo :deep(input:focus-visible) {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 3px;
 }
 
 .resource-leveling-demo :deep(revo-grid) {

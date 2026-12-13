@@ -43,7 +43,9 @@ head:
 
 Undo in a data grid should restore a record's previous value, not whatever happens to occupy its old position. That distinction becomes important as soon as the grid can sort rows and an external store can replace them. The solution is to record edits against stable record identities, replay them through the same write path as ordinary edits, and advance history only after that write succeeds.
 
+::: info Note
 We'll use a project allocation editor in React: an operator pastes hours into two rows, sorts the table, then reverses the paste without disturbing the sort. RevoGrid Pro provides the edit and history integration; the application remains responsible for the data and its validation.
+:::
 
 ## Try the paste, sort and undo workflow
 

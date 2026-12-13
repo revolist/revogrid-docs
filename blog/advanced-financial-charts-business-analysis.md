@@ -43,7 +43,9 @@ Revenue beats budget, but margin misses its target. Collections improve for most
 
 These questions need more than a different chart shape. They need **several series with clear roles, comparable scales, meaningful bins and useful context**. This guide shows when to combine those elements—and when to simplify them.
 
+::: info Note
 Every figure is rendered by RevoGrid Charts using fictional business data. Each section has its own interactive example: change series, bins, reporting windows or chart layout beside the explanation. Static chart links remain available.
+:::
 
 ## 1. Why are sales above plan while profitability disappoints?
 

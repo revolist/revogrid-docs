@@ -31,7 +31,9 @@ import SalesPivotExample from './server-side-javascript-pivot-sql/SalesPivotExam
 
 A sales report shows 600 for the North region. On the next page, South also shows 600. The grand total should stay at 1,400 on both pages because it includes West as well. If the total changes as you click **Next**, the application is adding up the current page instead of the full report.
 
+::: info Note
 This tutorial connects [RevoGrid Pivot for JavaScript](/pivot/javascript-pivot-table) to a Node.js and SQLite endpoint. SQL groups sales by region and quarter, filters them by sales channel, and calculates totals before selecting a page. The browser receives the report cells and the row and column information it needs to display them.
+:::
 
 ![RevoGrid Pivot showing North at 600 in sales and a grand total of 1,400 across all regions.](/blog/product-screenshots/server-side-javascript-pivot-sql.jpg)
 

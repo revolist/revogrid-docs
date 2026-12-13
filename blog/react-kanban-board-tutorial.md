@@ -88,9 +88,11 @@ Build a React board from one flat array of cards. The standalone `KanbanPlugin`
 projects those records into workflow columns and provides movement, WIP rules
 and a packaged editor. React owns the surrounding controls and the grid lifetime.
 
+::: info Note
 This example uses the **public APIs** in Kanban/Pro **4.0.1** and Core/React
 wrapper **4.29.0**. Kanban and its editor are commercial modules; the steps below
 use public trial aliases.
+:::
 
 The finished example supports visible Add/Edit/Delete actions, including the
 first card on an empty board, keyboard and pointer movement, and local storage.

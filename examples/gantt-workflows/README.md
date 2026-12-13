@@ -21,7 +21,7 @@ The local `.npmrc` selects the public trial registry. No token is needed for the
 
 ## Expected results
 
-In **Resource leveling**, both tasks initially occupy July 13–14, 2026, assigning Sam at 200% against 100% capacity. Turn on **Auto-level**: Commission machine stays on July 13–14; handover notes move to July 15–16. Protect handover notes: the protected task stays on July 13–14 and Commission moves to July 15–16. **Show resource load** changes the projection without changing assignments.
+In **Resource leveling**, both tasks initially occupy July 13–14, 2026, assigning Sam at 200% against 100% capacity. Turn on **Auto-level**: Commission machine stays on July 13–14; handover notes move to July 15–16. Protect handover notes: the protected task stays on July 13–14 and Commission moves to July 15–16. Switch between **Tasks** and **Resources** to change the projection without changing assignments.
 
 In **Working calendars**, a seven-hour task starts July 13 at 10:00 UTC. The support team's Monday provides five working hours; the remaining two finish July 14 at 11:00. Close Tuesday and the finish becomes July 15 at 11:00. The editor supports draft Save/Cancel and inheritance. The task is locked against direct editing to keep this fixture reproducible.
 

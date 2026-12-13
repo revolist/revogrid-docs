@@ -18,7 +18,9 @@
       </div>
       <div class="blog-card__content">
         <div class="blog-card__eyebrow">
-          <span>{{ featured ? 'Featured article' : post.topic }}</span
+          <span class="blog-card__topic">
+            <BlogTopicIcon :topic="post.topic" />
+            {{ featured ? 'Featured article' : post.topic }} </span
           ><span
             v-if="featured"
             class="blog-card__featured-mark"
@@ -50,6 +52,7 @@
 import { computed } from 'vue';
 import { withBase } from 'vitepress';
 import type { BlogPost } from './blog';
+import BlogTopicIcon from './BlogTopicIcon.vue';
 const props = defineProps<{ post: BlogPost; featured?: boolean }>();
 const id = computed(
   () =>
@@ -124,6 +127,11 @@ const id = computed(
   letter-spacing: 0.055em;
   text-transform: uppercase;
   color: var(--blog-accent, var(--vp-c-brand-1));
+}
+.blog-card__topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 .blog-card__content h2,
 .blog-card__content h3 {

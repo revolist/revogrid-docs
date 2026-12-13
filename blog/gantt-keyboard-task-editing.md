@@ -37,7 +37,9 @@ import KeyboardGanttDemo from './gantt-keyboard-task-editing/KeyboardGanttDemo.v
 
 Design needs three working days. It starts on Tuesday, July 14, and Build can begin on Friday. Move Design one day to the right and its finish lands on Friday. With the weekend closed, Build now has to wait until Monday.
 
+::: info Note
 You can make that change with a single arrow key in [RevoGrid Gantt](/gantt). The task table, bars and dependency all reflect the new dates. Undo restores both tasks together.
+:::
 
 ## Try moving a task across a weekend
 

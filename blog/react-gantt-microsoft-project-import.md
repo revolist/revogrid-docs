@@ -38,7 +38,9 @@ import DemoWidgetFrame from '../.vitepress/theme/DemoWidgetFrame.vue';
 
 If a customer has already built a schedule in Microsoft Project, asking them to enter every task again is a poor start. A file import lets them bring that work into your React app and continue editing it there.
 
+::: info Note
 [RevoGrid Gantt](/gantt) has an optional Microsoft Project adapter that reads Project XML and native MPP14 files. It turns the supported schedule data into an editable task grid and timeline, then exports the updated project as XML. The main integration decisions are what to show before replacing the current schedule and how to explain fields that the converter cannot preserve.
+:::
 
 ![Microsoft Project sample in RevoGrid Gantt, with editable tasks, progress, and a linked timeline.](/blog/product-screenshots/react-gantt-microsoft-project-import.jpg)
 
@@ -56,7 +58,9 @@ The live React demo runs conversion in your browser. You can try it with the inc
 
 [Open the Microsoft Project demo in a full window](https://demo.rv-grid.com/gantt-microsoft-project/react).
 
+::: info Note
 This demo applies an import immediately. The [companion React app](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows/microsoft-project) adds a preview with **Apply** and **Cancel**, which is useful when an import would replace an existing plan. **Exports use XML; native MPP export is unsupported.**
+:::
 
 To run the companion, follow its [setup instructions](https://github.com/revolist/revogrid-docs/blob/main/examples/gantt-workflows/microsoft-project/README.md). It uses the optional adapter built from licensed RevoGrid Pro source. The adapter is separate from the public Gantt trial package; the [Gantt installation guide](https://pro.rv-grid.com/guides/gantt/introduction/installation/) covers package access.
 

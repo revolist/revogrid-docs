@@ -31,7 +31,17 @@ function App() {
       <p role="status" data-testid="checks">
         {checks}
       </p>
-      {page === 'leveling' ? <Leveling /> : <Calendars />}
+      {page === 'leveling' ? (
+        <>
+          <Leveling />
+          <p>
+            The table calls the same public scheduling engine with the same
+            fixture. This local example does not persist the proposal.
+          </p>
+        </>
+      ) : (
+        <Calendars />
+      )}
     </main>
   );
 }

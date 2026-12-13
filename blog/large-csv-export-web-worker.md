@@ -159,7 +159,9 @@ The worker export uses visible grid row and column order, including pinned secti
 
 Row membership is captured at export start, but values are read as batches are processed. If the user or a remote update changes a cell during export, the file can include values from different moments. A read-only UI alone does not prevent server refreshes. If an exact snapshot is required, freeze the relevant source revision or export from a versioned immutable copy. For a full remote dataset, perform an authorized backend export against the query and a defined revision.
 
+::: info Note
 The final Blob still lives in browser memory. This implementation is not a streaming-to-disk writer or an unlimited-size export.
+:::
 
 CSV quoting is also not protection against spreadsheet formula injection. If fields contain untrusted strings, define a CSV-to-spreadsheet safety policy for values starting with formula control characters. Preserve the difference between an intentional numeric negative value and a dangerous user-supplied formula-like string.
 

@@ -37,7 +37,9 @@ import ResourceLevelingDemo from './javascript-gantt-resource-leveling/ResourceL
 
 Sam is scheduled to commission a machine and write handover notes on the same two days. Both tasks need all of Sam's time. Their dates look reasonable on separate rows, but together they require twice the capacity available.
 
+::: info Note
 Resource leveling resolves this kind of overallocation by moving work to a time when the resource is free. [RevoGrid Gantt](/gantt) can report the conflict or delay eligible tasks automatically, using task priority and protection rules to decide what moves. This React example shows both modes and the resulting dates.
+:::
 
 ![RevoGrid Gantt resource load view highlighting Sam’s overallocation on Monday and Tuesday, July 13–14.](/blog/product-screenshots/javascript-gantt-resource-leveling.jpg)
 
@@ -50,11 +52,11 @@ This example runs the same React component as the companion app, directly in the
 1. Leave **Auto-level** off and check the allocation warnings beneath the grid.
 2. Turn on **Auto-level**. The handover notes move to July 15–16; commissioning stays on July 13–14.
 3. Select **Protect handover notes**. The notes keep their original dates, so commissioning moves instead.
-4. Select **Show resource load** to compare Sam's assignments with capacity.
+4. Select **Resources** to compare Sam's assignments with capacity, or **Tasks** to return to the schedule.
 
 <ResourceLevelingDemo />
 
-The table beneath the timeline shows calculated dates and leveling delays. These changes stay in this browser session; the example does not save a project.
+The table beneath the timeline uses the same public scheduling engine to show calculated dates and leveling delays. These changes stay in this browser session; the example does not save a project.
 
 [Explore the larger resource planning demo](https://demo.rv-grid.com/gantt-resource-planning/react) · [Resource leveling API guide](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/)
 
@@ -147,7 +149,7 @@ Automatic leveling also excludes manual tasks, summary tasks, inactive tasks, ta
 
 ## Show capacity and explain the change
 
-The companion's **Show resource load** switch configures the resource view:
+Selecting **Resources** in the companion configures the resource view:
 
 ```ts
 const resourcePlanning = {

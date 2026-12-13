@@ -47,7 +47,9 @@ import CommercialFaq from '../pro/CommercialFaq.vue'
 
 A React invoice dashboard should answer two questions together: which invoices match the current filters, and what do those invoices add up to? If the grid, chart, and total use different filtering logic, a screen can show plausible numbers that disagree.
 
+::: info Note
 This tutorial builds a dashboard in which all three views use the same filtered records. We will use [Revo UI](https://ui.rv-grid.com/) for text input, status selection, badges, buttons, a theme switch, and an area chart, then [RevoGrid for React](/guide/react/) for the invoice details.
+:::
 
 The complete example includes:
 

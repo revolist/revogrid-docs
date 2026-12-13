@@ -132,7 +132,9 @@ Start with **Copy sample** in the demo, click the first **Quantity** cell, and p
 
 Then double-click a Quantity cell, enter `-1`, and press Enter. The edit is rejected with a message identifying the product and the problem. Enter a valid quantity, press Enter again, and try **Undo**, **Redo**, and **Save locally**.
 
+::: info Note
 **Save locally saves only in this browser.** It does not send inventory to a server. After saving, reload the page to check that the saved values return.
+:::
 
 <!-- Publishing: place the real walkthrough recording here after browser QA.
 Record this inventory example, not the separate Pro Excel budget workbench.

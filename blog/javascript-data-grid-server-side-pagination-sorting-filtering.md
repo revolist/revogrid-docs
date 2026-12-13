@@ -29,7 +29,9 @@ import CommercialFaq from '../pro/CommercialFaq.vue'
 
 With server-side pagination, the database filters and sorts the full set of matching orders before returning one page. The grid needs two things back: the rows to display and the total number of matches so it can show how many pages remain.
 
+::: info Note
 Try it with the [TypeScript and SQLite starter](/downloads/server-side-data-grid.zip). Search for **Needle** among 980 orders, then set the page size to one. The first page shows a paid order, the second shows a shipped order, and both report **two matches**. The starter uses RevoGrid Pro for the pager. The SQL and HTTP examples work independently of the grid library.
+:::
 
 ## Run the complete client and SQL server
 

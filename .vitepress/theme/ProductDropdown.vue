@@ -3,6 +3,7 @@ import { computed, nextTick, ref, watch } from 'vue';
 import { onClickOutside } from '@vueuse/core';
 import { useRoute, withBase } from 'vitepress';
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
+import ShowcaseViewIcon from './home-v2/hero/showcase/ShowcaseViewIcon.vue';
 import { useHomeLink } from './useHomeLink';
 
 type NavLink = { text: string; link: string; activeMatch?: string };
@@ -27,35 +28,35 @@ const frameworks = computed(() =>
 );
 const details: Record<
   string,
-  { icon: string; color: string; description: string }
+  { view: string; color: string; description: string }
 > = {
   '/excel-data-grid': {
-    icon: 'grid',
+    view: 'grid',
     color: '#16865f',
     description: 'Fast, flexible spreadsheets for your app.',
   },
   '/pivot': {
-    icon: 'pivot',
+    view: 'pivot',
     color: '#8950c5',
     description: 'Turn complex data into clear insights.',
   },
   '/charts/': {
-    icon: 'trend',
+    view: 'charts',
     color: '#3568cf',
     description: 'Bring your data to life with interactive charts.',
   },
   '/kanban': {
-    icon: 'columns',
+    view: 'kanban',
     color: '#00889c',
     description: 'Organize work and keep your team moving.',
   },
   '/gantt': {
-    icon: 'gantt',
+    view: 'gantt',
     color: '#c95112',
     description: 'Plan projects, dependencies, and timelines.',
   },
   '/jsscheduler': {
-    icon: 'calendarDays',
+    view: 'scheduler',
     color: '#bc3481',
     description: 'Schedule events, teams, and resources.',
   },
@@ -146,10 +147,13 @@ async function focusFirst() {
             :style="{ '--product-color': details[product.link]?.color }"
             @click="open = false"
           >
-            <span class="product-dropdown__icon"
-              ><FontAwesomeSvgIcon
-                :name="details[product.link]?.icon ?? 'grid'"
-            /></span>
+            <span class="product-dropdown__icon">
+              <ShowcaseViewIcon
+                v-if="details[product.link]"
+                :view="details[product.link].view"
+              />
+              <FontAwesomeSvgIcon v-else name="grid" />
+            </span>
             <span class="product-dropdown__copy">
               <span class="product-dropdown__title">{{ product.text }}</span>
               <span class="product-dropdown__description">{{
@@ -272,11 +276,12 @@ async function focusFirst() {
   border-radius: 10px;
   color: var(--product-color);
   background: color-mix(in srgb, var(--product-color) 10%, var(--vp-c-bg-elv));
-  :deep(.fa-svg-icon) {
+  :deep(.fa-svg-icon),
+  :deep(.showcase-view-icon) {
     width: 22px;
     height: 22px;
   }
-  :deep(svg) {
+  :deep(.fa-svg-icon svg) {
     fill: currentColor;
     opacity: 1;
   }

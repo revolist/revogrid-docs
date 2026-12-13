@@ -40,7 +40,9 @@ Choose **South** to run the report on three orders. The sales total becomes 60 a
 
 <ReportExport />
 
+::: info Note
 The preview runs the headless controller in your browser. The Node job below uses the same report definition and orders, then writes the output to disk. Select **JSON** to inspect the saved report layout, or **HTML** for a table you can print.
+:::
 
 ## Run a complete reporting job
 

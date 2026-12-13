@@ -16,6 +16,7 @@
     "@revolist/react-datagrid": "4.34.0",
     "@revolist/revogrid": "4.34.0",
     "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.7.1",
+    "@revolist/ui": "4.7.1",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },
@@ -26,5 +27,8 @@
     "typescript": "5.9.3",
     "vite": "8.3.5",
     "vitest": "5.0.4"
+  },
+  "optionalDependencies": {
+    "pdfjs-dist": "6.4.299"
   }
 }

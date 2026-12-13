@@ -35,7 +35,9 @@ import AiApprovalDemo from './revogrid-ai-assistant-approved-edits/AiApprovalDem
 
 An order amount needs changing from 1,200 to 1,500. Before applying the edit, the person using your app should see which order will change and what value will replace it. A chat response saying "Done" leaves too much to guess.
 
+::: info Note
 This tutorial connects [RevoGrid AI Assistant](https://pro.rv-grid.com/guides/ai-view-assistant/) to an [editable JavaScript data grid](/excel-data-grid) and a separate [Pivot report](/pivot/javascript-pivot-table). People can filter orders, preview a correction, and change how a report groups its numbers. RevoGrid handles the grid interaction and approval UI; your backend translates requests into the operations your app supports.
+:::
 
 ![RevoGrid AI Assistant showing order 101 at 1,200 and asking whether to apply a proposed amount of 1,500.](/blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg)
 

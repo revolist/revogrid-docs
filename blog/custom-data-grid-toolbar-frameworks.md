@@ -48,7 +48,9 @@ A toolbar outside a data grid needs more than a reference to the grid. Its Undo 
 
 The solution is to scope the connection to one grid, read the plugin's actual state, subscribe to state changes and dispose subscriptions when the grid instance changes. RevoGrid Pro exposes framework-native providers and accessors for that pattern in React, Vue and Angular.
 
+::: info Note
 We'll build custom history buttons in all three frameworks using the same small TypeScript adapter. You can apply the pattern to filtering, export and other plugin controls, but each plugin has its own state contract.
+:::
 
 ## Start with the built-in toolbar
 

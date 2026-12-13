@@ -6,6 +6,7 @@
 import { computed } from 'vue';
 import githubIcon from '@fortawesome/fontawesome-free/svgs/brands/github.svg?raw';
 import linkedinIcon from '@fortawesome/fontawesome-free/svgs/brands/linkedin.svg?raw';
+import circleUserIcon from '@fortawesome/fontawesome-free/svgs/regular/circle-user.svg?raw';
 import starOutlineIcon from '@fortawesome/fontawesome-free/svgs/regular/star.svg?raw';
 import arrowDownIcon from '@fortawesome/fontawesome-free/svgs/solid/arrow-down.svg?raw';
 import arrowRightIcon from '@fortawesome/fontawesome-free/svgs/solid/arrow-right.svg?raw';
@@ -17,6 +18,7 @@ import gripVerticalIcon from '@fortawesome/fontawesome-free/svgs/solid/grip-vert
 import caretRightIcon from '@fortawesome/fontawesome-free/svgs/solid/caret-right.svg?raw';
 import borderAllIcon from '@fortawesome/fontawesome-free/svgs/solid/border-all.svg?raw';
 import bookOpenIcon from '@fortawesome/fontawesome-free/svgs/solid/book-open.svg?raw';
+import bullhornIcon from '@fortawesome/fontawesome-free/svgs/solid/bullhorn.svg?raw';
 import boxesStackedIcon from '@fortawesome/fontawesome-free/svgs/solid/boxes-stacked.svg?raw';
 import buildingColumnsIcon from '@fortawesome/fontawesome-free/svgs/solid/building-columns.svg?raw';
 import calendarDaysIcon from '@fortawesome/fontawesome-free/svgs/solid/calendar-days.svg?raw';
@@ -77,6 +79,7 @@ const icons: Record<string, string> = {
   pulse: gaugeHighIcon,
   grid: borderAllIcon,
   bookOpen: bookOpenIcon,
+  bullhorn: bullhornIcon,
   edit: penToSquareIcon,
   ellipsis: ellipsisIcon,
   expand: expandIcon,
@@ -99,6 +102,7 @@ const icons: Record<string, string> = {
   check: checkIcon,
   circle: circleIcon,
   circleCheck: circleCheckIcon,
+  circleUser: circleUserIcon,
   comment: commentIcon,
   message: messageIcon,
   code: codeIcon,

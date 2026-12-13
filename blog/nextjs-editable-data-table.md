@@ -31,7 +31,9 @@ An order table becomes useful when somebody can change a quantity, correct a pri
 
 This guide builds a small order-line editor with RevoGrid and the Next.js App Router. It keeps the page shell on the server, loads the interactive grid through a client boundary, and saves one selected row at a time. A draft stays available after a failed save. A version check catches another writer’s change before it is overwritten.
 
+::: info Note
 The example uses 20 synthetic order lines. It deliberately concentrates on editing and persistence; remote pagination and filtering can be added as a separate data-loading layer.
+:::
 
 ## Try editing and saving an order line
 

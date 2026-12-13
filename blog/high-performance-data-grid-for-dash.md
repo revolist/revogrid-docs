@@ -420,7 +420,9 @@ The important values are usually:
 - `prop`: the field that changed;
 - `val`: the new value.
 
+::: info Note
 For production data, include a stable ID in every row. A row index can change after sorting or filtering, while an order ID or database ID stays stable.
+:::
 
 ### Do not send the full dataset after every edit
 

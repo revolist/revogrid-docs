@@ -199,6 +199,8 @@ Open `http://127.0.0.1:49313/?example=shifts`. Select **Try Ana during time off*
 
 ## Share a roster between managers
 
+::: info Note
 The example keeps shifts in React memory. For a shared roster, save accepted changes to your scheduling service and check leave, qualifications and overlaps again before committing. A second manager may have assigned the same employee since the first manager opened the planner. The [Scheduler API guide](/blog/javascript-scheduler-api-optimistic-updates) walks through saving an edit, handling a rejection and recovering a lost response.
+:::
 
 The examples use UTC throughout. For a desk that promises coverage from 09:00 *local time* every Tuesday, keep the desk’s time zone with the recurring rule. Resolve each occurrence in that zone before comparing shifts and demand. Test a week on either side of a daylight-saving change so the opening shift still starts at 09:00 for the team.

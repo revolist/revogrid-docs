@@ -40,7 +40,10 @@
           :pressed="selectedTopic === topic"
           :on-pressed-change="() => (selectedTopic = topic)"
         >
-          {{ topic }}
+          <span class="blog-topic-filter">
+            <BlogTopicIcon :topic="topic" />
+            {{ topic }}
+          </span>
         </UiToggleButton>
       </div>
       <p
@@ -98,6 +101,7 @@ import '@revolist/ui/styles.css';
 import { data as posts } from './posts.data';
 import { blogTopics } from './blog';
 import BlogCard from './BlogCard.vue';
+import BlogTopicIcon from './BlogTopicIcon.vue';
 const query = ref('');
 const selectedTopic = ref('All');
 const topics = computed(() => [
@@ -209,6 +213,11 @@ const reset = () => {
   gap: 8px;
   flex-wrap: wrap;
   margin: 26px 0 16px;
+}
+.blog-topic-filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 .blog-start a:focus-visible {
   outline: 3px solid var(--vp-c-brand-1);

@@ -47,7 +47,9 @@ An editable dashboard has a harder consistency problem than a reporting dashboar
 
 You can build this by treating records as the single source of truth. A grid edits those records; a chart binds to a defined grid scope; KPI calculations use the same logical rows; and cell visuals derive from the current record instead of storing a second copy of its values.
 
+::: info Note
 RevoGrid's `GridChartsPlugin` (Charts package) and `bindGridSummary` (Pro) provide these bindings. We'll use them with an editable React sales dashboard and a Pro target-versus-actual cell visual.
+:::
 
 ## Try the editable dashboard
 

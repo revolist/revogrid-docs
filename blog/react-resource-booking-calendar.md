@@ -40,7 +40,9 @@ import BookingCalendarDemo from './react-resource-booking-calendar/BookingCalend
 
 Two people can open the same room calendar, see a free slot, and try to book it at the same time. Preventing a double booking means checking availability and reserving the slot atomically, so only one request can succeed.
 
+::: info Note
 We'll build a React room and equipment calendar with [RevoGrid Scheduler](/jsscheduler), then connect it to a Node.js and SQLite API. The timeline catches overlaps, closed hours and maintenance as someone edits a booking. The database handles the race when two people reserve the same free slot.
+:::
 
 ![RevoGrid Scheduler showing a workshop in Room A, an interview in Room B, a portable projector, and Room A’s maintenance window.](/blog/product-screenshots/react-resource-booking-calendar.jpg)
 

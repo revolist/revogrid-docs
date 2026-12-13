@@ -36,7 +36,9 @@ The report starts with two units on the $30 order. Change it to six. South earns
 
 <CalculationReport />
 
+::: info Note
 The report runs RevoGrid Pivot in your browser. The tables and arithmetic below use the original two-unit order. Choose **2 units** to follow along.
+:::
 
 ## How order quantity changes the average selling price
 

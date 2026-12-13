@@ -81,7 +81,9 @@ The operation ID changes when the reviewed draft changes. If a network failure l
 
 ## Implement a conflict-aware commit in TypeScript
 
+::: info Note
 This example uses a custom HTTP endpoint. The JSON contract below is application-owned; it is not a built-in RevoGrid service. The endpoint must perform revision checks, field-level authorization, validation and updates in one database transaction. A 409 response must mean that none of the submitted writes took effect.
+:::
 
 The released Pro API is `BatchEditingConfig.commit`, which accepts the transaction and an abort signal. A conflict response is mapped to the submitted source coordinates only after identifying the conflicting server record by ID.
 

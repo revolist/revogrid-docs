@@ -2,9 +2,22 @@
   <div v-if="post" class="blog-article-meta">
     <a class="blog-article-back" :href="withBase('/blog/')">← All articles</a>
     <div class="blog-article-byline">
-      <span class="blog-article-topic">{{ post.topic }}</span
-      ><span>{{ post.author || 'Published by RevoGrid' }}</span
-      ><time v-if="post.date" :datetime="post.date">{{ post.dateLabel }}</time
+      <span class="blog-article-topic">
+        <BlogTopicIcon :topic="post.topic" />
+        {{ post.topic }}
+      </span>
+      <span class="blog-article-author">
+        <img
+          v-if="isRevoGridAuthor"
+          :src="withBase('/blog/revogrid-author.png')"
+          alt=""
+          width="20"
+          height="20"
+        />
+        <FontAwesomeSvgIcon v-else name="circleUser" />
+        {{ post.author || 'Published by RevoGrid' }}
+      </span>
+      <time v-if="post.date" :datetime="post.date">{{ post.dateLabel }}</time
       ><span>{{ post.readingTime }}</span
       ><span v-if="post.modifiedLabel"
         >Updated
@@ -22,6 +35,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useData, withBase } from 'vitepress';
+import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import BlogTopicIcon from './BlogTopicIcon.vue';
 import { data as posts } from './posts.data';
 const { page } = useData();
 const post = computed(() =>
@@ -29,6 +44,10 @@ const post = computed(() =>
     (post) => post.url === `/${page.value.relativePath.replace(/\.md$/, '')}`,
   ),
 );
+const isRevoGridAuthor = computed(() => {
+  const author = post.value?.author;
+  return !author || ['RevoGrid Team', 'RevoGrid', 'Revolist'].includes(author);
+});
 </script>
 <style>
 .blog-article-meta {
@@ -51,8 +70,19 @@ const post = computed(() =>
   color: var(--vp-c-text-2);
 }
 .blog-article-topic {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--blog-accent, var(--vp-c-brand-1));
   font-weight: 650;
+}
+.blog-article-author {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.blog-article-author img {
+  flex: 0 0 20px;
 }
 .blog-article-byline a {
   color: var(--blog-accent, var(--vp-c-brand-1));

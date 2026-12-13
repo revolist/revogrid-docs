@@ -223,6 +223,8 @@ Run `pnpm test`. Tests assert a rejected concurrent booking leaves one stored re
 
 During a manual drag, inspect both the visible position and the server's event data. Pending styling alone does not prove a save succeeded. A cancelled request likewise does not undo a write already committed by the server.
 
+::: info Note
 This example recovers unknown commands while the mounted scheduler still owns them. Recovery after a browser reload or destroyed view needs an application-owned persisted command ledger; the plugin's in-memory request list is insufficient. Shared read caches should also be scoped to the same dataset, schema, tenant and authorization boundary.
+:::
 
 The local server intentionally has no login and accepts one resource per event. Before deploying a backend, add authenticated scope, per-resource authorization, request/receipt schema checks and domain-specific rules. For the booking transaction itself, continue with [preventing double booking](/blog/react-resource-booking-calendar). For staffing demand, see the [React shift planner](/blog/react-employee-shift-planner).
