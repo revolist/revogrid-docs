@@ -202,7 +202,7 @@ assistant:
   label: RevoGrid Pro · AI assistant
   title: Put AI to work in your grid.
   description: Fill cells, render artwork, and update rows with the AI assistant. Connect your own actions and cell renderers through the assistant protocol.
-  demo: { text: Try the assistant, link: 'https://pro.rv-grid.com/guides/ai-view-assistant/#try-it-before-setting-it-up' }
+  demo: { text: Try the assistant, link: /demo/ai-agent }
   guide: { text: Explore the protocol, link: 'https://pro.rv-grid.com/guides/ai-assistant/custom-behavior/#2-add-one-application-action' }
   workspace: Marketing campaigns
   assistantName: AI assistant
