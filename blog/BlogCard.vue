@@ -17,11 +17,17 @@
         />
       </div>
       <div class="blog-card__content">
-        <div class="blog-card__eyebrow">
-          <span class="blog-card__topic">
+        <div class="blog-card__eyebrow" :data-theme="isDark ? 'dark' : 'light'">
+          <UiBadge
+            class="blog-card__topic"
+            :variant="topicColor ? 'accent' : 'neutral'"
+            shape="rounded"
+            :style="{ '--product-color': topicColor }"
+          >
             <BlogTopicIcon :topic="post.topic" />
-            {{ featured ? 'Featured article' : post.topic }} </span
-          ><span
+            {{ featured ? 'Featured article' : post.topic }}
+          </UiBadge>
+          <span
             v-if="featured"
             class="blog-card__featured-mark"
             aria-hidden="true"
@@ -50,10 +56,18 @@
 </template>
 <script setup lang="ts">
 import { computed } from 'vue';
-import { withBase } from 'vitepress';
-import type { BlogPost } from './blog';
+import { useData, withBase } from 'vitepress';
+import { VueBadge as UiBadge } from '@revolist/ui/vue-badge';
+import '@revolist/ui/styles.css';
+import { productColors } from '../.vitepress/theme/productColors';
+import { blogProductViews, type BlogPost } from './blog';
 import BlogTopicIcon from './BlogTopicIcon.vue';
 const props = defineProps<{ post: BlogPost; featured?: boolean }>();
+const { isDark } = useData();
+const topicColor = computed(() => {
+  const view = blogProductViews[props.post.topic];
+  return view && productColors[view];
+});
 const id = computed(
   () =>
     `${props.featured ? 'featured-' : ''}${props.post.url.split('/').pop()}`,
@@ -128,10 +142,27 @@ const id = computed(
   text-transform: uppercase;
   color: var(--blog-accent, var(--vp-c-brand-1));
 }
-.blog-card__topic {
-  display: inline-flex;
-  align-items: center;
+.blog-card__eyebrow .blog-card__topic.rv-badge {
+  --rv-ui-selected-bg: color-mix(
+    in srgb,
+    var(--product-color) 12%,
+    var(--vp-c-bg)
+  );
+  --rv-ui-selected-accent-fg: color-mix(
+    in srgb,
+    var(--product-color) 65%,
+    var(--vp-c-text-1)
+  );
   gap: 5px;
+  font-size: 10px;
+}
+.blog-card__topic > .showcase-view-icon {
+  width: calc(1.25em - 1px);
+  height: calc(1.25em - 1px);
+}
+.blog-card__eyebrow .blog-card__topic > .blog-updates-icon {
+  width: calc(1.05em - 1px);
+  height: calc(1.05em - 1px);
 }
 .blog-card__content h2,
 .blog-card__content h3 {

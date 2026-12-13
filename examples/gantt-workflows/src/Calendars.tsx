@@ -4,6 +4,8 @@ import {
   GanttCalendarEditorPlugin,
   type GanttPluginConfig,
 } from '@revolist/gantt';
+import { Badge, Button } from '@revolist/ui/react';
+import '@revolist/ui/styles.css';
 import { createCalendarProject, withTuesdayHoliday } from './projects';
 import { ScenarioGrid } from './ScenarioGrid';
 
@@ -134,13 +136,19 @@ export function Calendars({
     <section>
       <Heading>Support review</Heading>
       <p>7 working hours · Starts Mon 13 Jul at 10:00 UTC</p>
-      <div className="controls">
-        <button onClick={editCalendars}>Edit working calendars</button>
-        <button onClick={addHoliday}>Close Tuesday July 14</button>
+      <div className="calendar-controls">
+        <Button type="button" onClick={editCalendars}>
+          Edit working calendars
+        </Button>
+        <Button type="button" variant="primary" onClick={addHoliday}>
+          Close Tuesday July 14
+        </Button>
       </div>
       <p className="calendar-finish" role="status">
-        <span>Scheduled finish</span>{' '}
-        <strong>{formatFinish.format(new Date(finish))} UTC</strong>
+        <Badge variant="neutral">
+          Scheduled finish{' '}
+          <strong>{formatFinish.format(new Date(finish))} UTC</strong>
+        </Badge>
         {message && <small>{message}</small>}
       </p>
       <div className="calendar-project-view">

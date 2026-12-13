@@ -1,5 +1,9 @@
 <script setup>
-import { onMounted, ref, watch } from 'vue';
+import { Dropdown } from '@revolist/ui/vue';
+import { VueSegmentedSwitch as SegmentedSwitch } from '@revolist/ui/vue-segmented-switch';
+import { useData } from 'vitepress';
+import { computed, onMounted, ref, useId, watch } from 'vue';
+import '@revolist/ui/styles.css';
 import {
   periods,
   prepare,
@@ -7,6 +11,22 @@ import {
   source,
 } from '../../examples/pivot-workflows/calculation-report.mjs';
 
+const { isDark } = useData();
+const theme = computed(() => (isDark.value ? 'dark' : 'light'));
+const quantityLabelId = useId();
+const quantityOptions = [0, 2, 6, 12].map((units) => ({
+  value: units,
+  label: `${units} units`,
+}));
+const quantityConfig = computed(() => ({
+  ariaLabelledBy: quantityLabelId,
+  search: false,
+  theme: theme.value,
+}));
+const viewOptions = [
+  { value: 'region', label: 'By region' },
+  { value: 'quarter', label: 'By quarter' },
+];
 const quantity = ref(2);
 const view = ref('region');
 const result = ref(null);
@@ -86,31 +106,34 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="blog-demo-card calc-workspace" aria-label="Interactive sales Pivot report">
+  <section
+    class="blog-demo-card calc-workspace"
+    aria-label="Interactive sales Pivot report"
+    :data-theme="theme"
+  >
     <div class="calc-top">
       <div>
         <span class="calc-period">January – June 2026</span>
         <strong class="calc-title">Sales analysis</strong>
       </div>
-      <label class="calc-input"
-        >Units on the $30 order
-        <select v-model.number="quantity">
-          <option v-for="units in [0, 2, 6, 12]" :key="units" :value="units">
-            {{ units }} units
-          </option>
-        </select>
-      </label>
+      <div class="calc-input">
+        <span :id="quantityLabelId">Units on the $30 order</span>
+        <Dropdown
+          v-model="quantity"
+          class-name="rv-select"
+          :source="quantityOptions"
+          :config="quantityConfig"
+        />
+      </div>
     </div>
-    <div class="calc-tabs" role="group" aria-label="Group sales">
-      <button
-        v-for="(label, key) in { region: 'By region', quarter: 'By quarter' }"
-        :key="key"
-        type="button"
-        :aria-pressed="view === key"
-        @click="view = key"
-      >
-        {{ label }}
-      </button>
+    <div class="calc-tabs">
+      <SegmentedSwitch
+        :value="view"
+        :options="viewOptions"
+        aria-label="Group sales"
+        role="radiogroup"
+        :on-change="(value) => (view = value)"
+      />
     </div>
     <div aria-live="polite">
       <p v-if="problem">{{ problem }}</p>
@@ -139,12 +162,13 @@ onMounted(() => {
               <th scope="row">{{ row.label }}</th>
               <td>{{ row.revenue }}</td>
               <td>
-                <span
-                  class="calc-share"
-                  v-if="result.isRegion && !row.total"
-                  aria-hidden="true"
-                  ><i :style="{ width: row.share * 100 + '%' }"></i></span
-                >{{ row.second }}
+                <span v-if="result.isRegion && !row.total" class="calc-share">
+                  <span class="calc-share-track" aria-hidden="true">
+                    <i :style="{ width: row.share * 100 + '%' }"></i>
+                  </span>
+                  <span class="calc-share-value">{{ row.second }}</span>
+                </span>
+                <template v-else>{{ row.second }}</template>
               </td>
               <td>{{ row.last }}</td>
             </tr>
@@ -184,37 +208,9 @@ onMounted(() => {
   display: grid;
   gap: 3px;
 }
-.calc-input select {
-  appearance: auto;
-  font: inherit;
-  padding: 5px 8px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-}
 .calc-tabs {
   display: inline-flex;
-  gap: 3px;
   margin: 18px 0 14px;
-  padding: 3px;
-  border-radius: 7px;
-  background: var(--vp-c-bg-soft);
-}
-.calc-tabs button {
-  padding: 4px 12px;
-  font-size: 0.82rem;
-  border-radius: 5px;
-  font-weight: 600;
-}
-.calc-tabs button[aria-pressed='true'] {
-  background: var(--vp-c-bg);
-  color: var(--vp-c-brand-1);
-  box-shadow: 0 1px 3px #16203226;
-}
-.calc-workspace :is(button, select):focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
 }
 .calc-scroll {
   overflow-x: auto;
@@ -251,17 +247,23 @@ onMounted(() => {
 }
 .calc-share {
   display: inline-flex;
-  vertical-align: middle;
+  align-items: center;
+  gap: 7px;
+}
+.calc-share-track {
+  display: flex;
   width: clamp(22px, 5vw, 55px);
   height: 5px;
   background: var(--vp-c-divider);
   border-radius: 4px;
-  margin-right: 7px;
   overflow: hidden;
 }
-.calc-share i {
+.calc-share-track i {
   background: #368b83;
   border-radius: inherit;
+}
+.calc-share-value {
+  min-width: 7ch;
 }
 .calc-workspace tr.total {
   background: var(--vp-c-brand-soft);

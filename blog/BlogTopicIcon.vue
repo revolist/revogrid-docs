@@ -2,17 +2,10 @@
 import { computed } from 'vue';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import ShowcaseViewIcon from '../.vitepress/theme/home-v2/hero/showcase/ShowcaseViewIcon.vue';
+import { blogProductViews } from './blog';
 
 const props = defineProps<{ topic: string }>();
-const productViews: Readonly<Record<string, string | undefined>> = {
-  'Data Grid': 'grid',
-  Pivot: 'pivot',
-  Charts: 'charts',
-  Gantt: 'gantt',
-  Scheduler: 'scheduler',
-  Kanban: 'kanban',
-};
-const view = computed(() => productViews[props.topic]);
+const view = computed(() => blogProductViews[props.topic]);
 </script>
 
 <template>

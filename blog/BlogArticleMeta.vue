@@ -73,7 +73,7 @@ const isRevoGridAuthor = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  color: var(--blog-accent, var(--vp-c-brand-1));
+  color: var(--vp-c-text-1);
   font-weight: 650;
 }
 .blog-article-author {

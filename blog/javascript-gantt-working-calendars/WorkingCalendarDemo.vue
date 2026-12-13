@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { onMounted, onBeforeUnmount, ref, watch } from 'vue';
+import { Button as UiButton } from '@revolist/ui/vue';
 
 import { useData } from 'vitepress';
 
@@ -55,8 +56,9 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="blog-demo-card work-calendar"
+    class="blog-demo-card blog-demo-card--native-grid-border work-calendar"
     aria-label="Interactive Gantt working calendar"
+    :data-theme="isDark ? 'dark' : 'light'"
   >
     <p v-if="failed" role="alert">
       The calendar could not load. The React example below also runs locally.
@@ -64,9 +66,11 @@ onBeforeUnmount(() => {
     <div v-else ref="host">
       <p role="status">Loading the project calendar…</p>
     </div>
-    <button v-if="ready" class="reset" type="button" @click="restart">
-      Restore original calendar
-    </button>
+    <footer v-if="ready" class="calendar-footer">
+      <UiButton type="button" :on-click="restart">
+        Restore original calendar
+      </UiButton>
+    </footer>
   </section>
 </template>
 
@@ -81,37 +85,18 @@ onBeforeUnmount(() => {
   padding: 0;
   font-size: 1.15rem;
 }
-.work-calendar :deep(.controls) {
+.work-calendar :deep(.calendar-controls) {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
-.work-calendar :deep(button:not(revo-grid button)) {
-  padding: 5px 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  cursor: pointer;
-}
-.work-calendar :deep(.controls button:last-child) {
-  background: var(--vp-c-brand-3);
-  color: #10251c;
-  font-weight: 600;
-}
 .work-calendar :deep(.calendar-finish) {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 2px 12px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
   margin: 18px 0 8px;
   font-size: 0.9rem;
-}
-.work-calendar :deep(.calendar-finish span) {
-  color: var(--vp-c-text-2);
-}
-.work-calendar :deep(.calendar-finish small) {
-  flex-basis: 100%;
 }
 
 .work-calendar :deep(.calendar-project-view) {
@@ -121,9 +106,11 @@ onBeforeUnmount(() => {
   height: 116px !important;
   min-height: 0 !important;
   min-width: 0;
+  border-radius: 8px;
+  overflow: clip;
   background: var(--vp-c-bg);
 }
-.work-calendar .reset {
-  margin-top: 12px;
+.calendar-footer {
+  margin-block-start: 12px;
 }
 </style>

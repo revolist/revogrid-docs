@@ -1,9 +1,5 @@
 .staffing-board {
   container-type: inline-size;
-  background: var(--vp-c-bg);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  overflow: hidden;
   font-variant-numeric: tabular-nums;
 }
 .staffing-board__header,
@@ -22,23 +18,24 @@
 .staffing-board__header strong {
   display: block;
 }
-.staffing-board__header label,
+.staffing-board__finish,
 .staffing-board__header small {
   font-size: 13px;
   color: var(--vp-c-text-2);
 }
-.staffing-board select {
-  padding: 5px 8px;
-  margin-left: 8px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  appearance: auto;
-  font: inherit;
+.staffing-board__finish {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.staffing-board select:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
+.staffing-board__finish .rv-select {
+  width: auto;
+  min-width: 5.5rem;
+}
+.staffing-board .staffing-board__frame {
+  background: var(--vp-c-bg);
+  border-radius: 12px;
+  overflow: hidden;
 }
 .staffing-board .staffing-board__grid {
   display: block;
@@ -49,7 +46,6 @@
 .staffing-board__coverage {
   display: grid;
   gap: 5px;
-  border-top: 1px solid var(--vp-c-divider);
 }
 .staffing-board__interval {
   display: flex;

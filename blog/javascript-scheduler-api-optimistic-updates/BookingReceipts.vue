@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue';
-import { useData } from 'vitepress';
+import { computed, onMounted, onBeforeUnmount, ref, useId, watch } from 'vue';
+import { useData, withBase } from 'vitepress';
+import { Button, Dropdown } from '@revolist/ui/vue';
 import type {
   EventSchedulerConfig,
   EventSchedulerPlugin,
@@ -12,8 +13,20 @@ import {
 } from '../../examples/scheduler-workflows/shared/fixtures';
 import '@revolist/scheduler/styles.css';
 import '@revolist/revogrid-pro/styles.css';
+import '@revolist/ui/styles.css';
 
 const { isDark } = useData();
+const theme = computed(() => (isDark.value ? 'dark' : 'light'));
+const responseLabelId = useId();
+const responseOptions = [
+  { value: 'accept', label: 'Accept move' },
+  { value: 'reject', label: 'Reject move' },
+  { value: 'lose', label: 'Save, then lose reply' },
+];
+const rooms = bookingResources.slice(0, 2).map((room) => ({
+  ...room,
+  avatarUrl: withBase(`/blog/react-resource-booking-calendar/${room.id}.webp`),
+}));
 const host = ref<HTMLElement>();
 const mode = ref('accept');
 const notice = ref('Loading bookings…');
@@ -73,7 +86,7 @@ onMounted(async () => {
         rollbackOnError: true,
         refreshPolicy: 'changed-range',
         query: { retry: 0, refetchOnWindowFocus: false },
-        loadResources: () => ({ resources: bookingResources.slice(0, 2) }),
+        loadResources: () => ({ resources: rooms }),
         loadEvents: () => ({
           events: [{ ...workshop }, { ...bookingSeed[1] }],
           rangeComplete: true,
@@ -192,51 +205,65 @@ async function recover() {
 }
 </script>
 <template>
-  <section class="blog-demo-card receipt-example" aria-label="Interactive booking and receipt">
-    <div class="schedule-area">
-      <header>
-        <strong>Meeting rooms</strong><span>Mon 8 June · UTC</span>
-      </header>
+  <section
+    class="blog-demo-card blog-demo-card--padded receipt-example"
+    aria-label="Interactive booking and receipt"
+    :data-theme="theme"
+  >
+    <header class="receipt-header">
+      <strong>Meeting rooms</strong><span>Mon 8 June · UTC</span>
+    </header>
+    <div class="blog-demo-grid-frame receipt-frame">
       <div ref="host" class="schedule-grid"></div>
+      <div class="receipt-actions">
+        <div class="receipt-response">
+          <span :id="responseLabelId">API response</span>
+          <Dropdown
+            v-model="mode"
+            class-name="rv-select"
+            :source="responseOptions"
+            :config="{ ariaLabelledBy: responseLabelId, theme }"
+            :disabled="busy || unknown"
+          />
+        </div>
+        <Button v-if="unknown" type="button" size="compact" :on-click="recover">
+          Look up receipt
+        </Button>
+        <Button
+          v-else
+          type="button"
+          variant="primary"
+          size="compact"
+          :disabled="busy"
+          :on-click="move"
+        >
+          Move to {{ savedStart === '09:00' ? '11:00' : '09:00' }}
+        </Button>
+      </div>
+      <p role="status">
+        {{ notice }} <strong>Stored start · {{ savedStart }} UTC</strong>
+      </p>
     </div>
-    <div class="receipt-actions">
-      <label
-        >API response
-        <select v-model="mode" :disabled="busy || unknown">
-          <option value="accept">Accept move</option>
-          <option value="reject">Reject move</option>
-          <option value="lose">Save, then lose reply</option>
-        </select></label
-      >
-      <button v-if="unknown" type="button" @click="recover">
-        Look up receipt
-      </button>
-      <button v-else type="button" :disabled="busy" @click="move">
-        Move to {{ savedStart === '09:00' ? '11:00' : '09:00' }}
-      </button>
-    </div>
-    <p role="status">
-      {{ notice }} <strong>Stored start · {{ savedStart }} UTC</strong>
-    </p>
   </section>
 </template>
 <style scoped>
-.receipt-example {
+.receipt-example .receipt-frame {
+  background: var(--vp-c-bg);
+  border-radius: 12px;
   overflow: hidden;
 }
-.schedule-area header,
+.receipt-header,
 .receipt-actions {
   display: flex;
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
-  padding: 16px;
 }
-.schedule-area header {
+.receipt-header {
   justify-content: space-between;
-  background: var(--vp-c-bg-soft);
+  margin-bottom: 12px;
 }
-.schedule-area header span {
+.receipt-header span {
   font-size: 0.82rem;
   color: var(--vp-c-text-2);
 }
@@ -268,30 +295,25 @@ async function recover() {
   }
 }
 @container receipt-timeline (max-width: 310px) {
-  .schedule-grid :deep(.event-scheduler-event--short .event-scheduler-event__content--timeline) {
+  .schedule-grid
+    :deep(
+      .event-scheduler-event--short .event-scheduler-event__content--timeline
+    ) {
     padding-inline: 0;
     letter-spacing: -0.02em;
   }
 }
 .receipt-actions {
-  border-top: 1px solid var(--vp-c-divider);
+  padding: 16px;
 }
-.receipt-actions select,
-.receipt-actions button {
-  border: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
-  color: var(--vp-c-text-1);
-  border-radius: 6px;
-  padding: 5px 10px;
-  font: inherit;
+.receipt-response {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
 }
-.receipt-actions button {
-  color: #fff;
-  background: #087451;
-  cursor: pointer;
-}
-.receipt-actions button:disabled {
-  opacity: 0.55;
+.receipt-response :deep(.rv-select) {
+  width: auto;
 }
 .receipt-example p {
   margin: 0;
@@ -300,10 +322,5 @@ async function recover() {
 }
 .receipt-example p strong {
   display: block;
-}
-@media (max-width: 480px) {
-  .receipt-example {
-    margin-inline: -12px;
-  }
 }
 </style>

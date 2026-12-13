@@ -740,10 +740,13 @@ revo-grid > revogr-attribution {
 
 .blog-demo-card revo-grid {
   --revo-grid-background: var(--vp-c-bg);
-  background-color: var(--vp-c-bg);
+  --revo-grid-cell-disabled-bg: var(--vp-c-bg);
+  /* Compact and Material normally let the grid inherit its surrounding surface. */
+  background-color: var(--vp-c-bg) !important;
 }
 
-.blog-demo-card revo-grid:not(.blog-demo-grid-frame revo-grid),
+.blog-demo-card:where(:not(.blog-demo-card--native-grid-border))
+  revo-grid:not(.blog-demo-grid-frame revo-grid),
 .blog-demo-grid-frame {
   border: 1px solid var(--vp-c-divider);
   border-radius: 8px;

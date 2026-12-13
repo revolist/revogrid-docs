@@ -4,6 +4,7 @@ import { onClickOutside } from '@vueuse/core';
 import { useRoute, withBase } from 'vitepress';
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
 import ShowcaseViewIcon from './home-v2/hero/showcase/ShowcaseViewIcon.vue';
+import { productColors } from './productColors';
 import { useHomeLink } from './useHomeLink';
 
 type NavLink = { text: string; link: string; activeMatch?: string };
@@ -28,36 +29,30 @@ const frameworks = computed(() =>
 );
 const details: Record<
   string,
-  { view: string; color: string; description: string }
+  { view: keyof typeof productColors; description: string }
 > = {
   '/excel-data-grid': {
     view: 'grid',
-    color: '#16865f',
     description: 'Fast, flexible spreadsheets for your app.',
   },
   '/pivot': {
     view: 'pivot',
-    color: '#8950c5',
     description: 'Turn complex data into clear insights.',
   },
   '/charts/': {
     view: 'charts',
-    color: '#3568cf',
     description: 'Bring your data to life with interactive charts.',
   },
   '/kanban': {
     view: 'kanban',
-    color: '#00889c',
     description: 'Organize work and keep your team moving.',
   },
   '/gantt': {
     view: 'gantt',
-    color: '#c95112',
     description: 'Plan projects, dependencies, and timelines.',
   },
   '/jsscheduler': {
     view: 'scheduler',
-    color: '#bc3481',
     description: 'Schedule events, teams, and resources.',
   },
 };
@@ -144,7 +139,9 @@ async function focusFirst() {
             class="product-dropdown__card"
             :href="href(product.link)"
             :aria-current="active(product) ? 'page' : undefined"
-            :style="{ '--product-color': details[product.link]?.color }"
+            :style="{
+              '--product-color': productColors[details[product.link]?.view],
+            }"
             @click="open = false"
           >
             <span class="product-dropdown__icon">

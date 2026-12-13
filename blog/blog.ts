@@ -1,3 +1,5 @@
+import type { productColors } from '../.vitepress/theme/productColors';
+
 /** Shared, serializable blog metadata. Content bodies stay on the build side. */
 export type BlogFrontmatter = Record<string, any>;
 export type ArticleSchema = Record<string, any>;
@@ -11,6 +13,17 @@ export const blogTopics = [
   'Engineering',
   'Product updates',
 ] as const;
+
+export const blogProductViews: Readonly<
+  Record<string, keyof typeof productColors | undefined>
+> = {
+  'Data Grid': 'grid',
+  Pivot: 'pivot',
+  Charts: 'charts',
+  Gantt: 'gantt',
+  Scheduler: 'scheduler',
+  Kanban: 'kanban',
+};
 
 export function articleSchemas(head: any[] = []): ArticleSchema[] {
   return head.flatMap(([tag, attrs, body]) => {

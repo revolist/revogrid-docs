@@ -1,11 +1,15 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
+import { Dropdown } from '@revolist/ui/react';
 import {
   createEventSchedulerProjection,
   EventSchedulerPlugin,
   type EventSchedulerConfig,
   type EventSchedulerEventEntity,
 } from '@revolist/scheduler';
+import ava from '@revogrid-demos/pro-advanced-planning/src/assets/avatars/ava.webp';
+import leo from '@revogrid-demos/pro-advanced-planning/src/assets/avatars/leo.webp';
+import maya from '@revogrid-demos/pro-advanced-planning/src/assets/avatars/maya.webp';
 import {
   employees,
   shiftAvailability,
@@ -15,9 +19,19 @@ import {
 import { splitDemand } from '../../examples/scheduler-workflows/shared/coverage';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/scheduler/styles.css';
+import '@revolist/ui/styles.css';
 import './planner.css';
 
 const plugins = [EventSchedulerPlugin];
+const portraits: Record<string, string> = { ana: ava, bruno: leo, clara: maya };
+const staff = employees.map((employee) => ({
+  ...employee,
+  avatarUrl: portraits[employee.id],
+}));
+const finishOptions = ['12:30', '13:00', '15:00', '17:00'].map((time) => ({
+  value: time,
+  label: time,
+}));
 const config: EventSchedulerConfig = {
   view: 'resourceTimeline',
   weekStartDate: '2026-06-08',
@@ -57,6 +71,8 @@ const config: EventSchedulerConfig = {
 
 export function ShiftPlanner({ dark }: { dark: boolean }) {
   const grid = useRef<HTMLRevoGridElement>(null);
+  const finishLabelId = useId();
+  const theme = dark ? 'dark' : 'light';
   const [finish, setFinish] = useState('13:00');
   const [failed, setFailed] = useState(false);
   const events = useMemo<EventSchedulerEventEntity[]>(
@@ -81,7 +97,7 @@ export function ShiftPlanner({ dark }: { dark: boolean }) {
       createEventSchedulerProjection(
         config,
         events,
-        employees,
+        staff,
         [],
         shiftAvailability,
         intervals,
@@ -98,7 +114,7 @@ export function ShiftPlanner({ dark }: { dark: boolean }) {
       await element.componentOnReady();
       await element.getPlugins();
       if (!active) return;
-      element.eventSchedulerResources = employees;
+      element.eventSchedulerResources = staff;
       element.eventSchedulerAvailability = shiftAvailability;
       function sizeTimeline(width: number) {
         const compact = width < 540;
@@ -139,59 +155,63 @@ export function ShiftPlanner({ dark }: { dark: boolean }) {
     };
   }, []);
   return (
-    <div className="staffing-board">
+    <div className="staffing-board" data-theme={theme}>
       <div className="staffing-board__header">
         <div>
           <strong>Tuesday support roster</strong>
           <small>9 June 2026 · UTC</small>
         </div>
-        <label>
-          Clara’s finish time
-          <select
+        <div className="staffing-board__finish">
+          <span id={finishLabelId}>Clara’s finish time</span>
+          <Dropdown
+            className="rv-select"
+            source={finishOptions}
             value={finish}
-            onChange={(event) => setFinish(event.target.value)}
-          >
-            {['12:30', '13:00', '15:00', '17:00'].map((value) => (
-              <option key={value}>{value}</option>
-            ))}
-          </select>
-        </label>
+            config={{ ariaLabelledBy: finishLabelId, theme }}
+            onChange={(value) => {
+              if (typeof value === 'string') setFinish(value);
+            }}
+          />
+        </div>
       </div>
       {failed && (
         <p role="alert">
           The timeline could not load. The staffing counts below still update.
         </p>
       )}
-      <RevoGrid
-        ref={grid}
-        className="staffing-board__grid"
-        theme={dark ? 'darkCompact' : 'compact'}
-        plugins={plugins}
-        source={events}
-      />
-      <div
-        className="staffing-board__coverage"
-        aria-label="Staffing coverage"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        {coverage.map((row) => (
-          <div
-            className={
-              'staffing-board__interval' +
-              (row.missing ? ' staffing-board__interval--short' : '')
-            }
-            key={row.id}
-          >
-            <strong>
-              {row.startDateTime.slice(11, 16)}–{row.endDateTime.slice(11, 16)}
-            </strong>
-            <span>
-              {row.assigned} of {row.required} on shift
-            </span>
-            <b>{row.missing ? row.missing + ' short' : 'Covered'}</b>
-          </div>
-        ))}
+      <div className="blog-demo-grid-frame staffing-board__frame">
+        <RevoGrid
+          ref={grid}
+          className="staffing-board__grid"
+          theme={dark ? 'darkCompact' : 'compact'}
+          plugins={plugins}
+          source={events}
+        />
+        <div
+          className="staffing-board__coverage"
+          aria-label="Staffing coverage"
+          aria-live="polite"
+          aria-atomic="true"
+        >
+          {coverage.map((row) => (
+            <div
+              className={
+                'staffing-board__interval' +
+                (row.missing ? ' staffing-board__interval--short' : '')
+              }
+              key={row.id}
+            >
+              <strong>
+                {row.startDateTime.slice(11, 16)}–
+                {row.endDateTime.slice(11, 16)}
+              </strong>
+              <span>
+                {row.assigned} of {row.required} on shift
+              </span>
+              <b>{row.missing ? row.missing + ' short' : 'Covered'}</b>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   );
