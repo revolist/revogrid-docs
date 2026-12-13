@@ -252,6 +252,44 @@ test.describe('shared docs shell scenarios', () => {
     await expect(page.locator('.planning-demo')).toBeVisible();
   });
 
+  test('closing Pivot Charts source returns focus to the Code button', async ({
+    page,
+  }) => {
+    await page.goto('/demo/pivot-charts');
+    await expect(page.locator('.pivot-dashboard')).toHaveAttribute(
+      'data-chart-stage',
+      'ready',
+    );
+    const code = page.getByRole('button', { name: 'Code', exact: true });
+    const github = page
+      .locator('.demo-page-header-actions')
+      .getByRole('link', { name: 'GitHub', exact: true });
+    const panel = page.getByRole('dialog', { name: 'Example source code' });
+    const back = panel.getByRole('button', { name: 'Back to demo' });
+    const copy = panel.getByRole('button', { name: 'Copy file' });
+
+    // Activate a child of the trigger, as a click on its icon can do.
+    await code.locator('.fa-svg-icon').dispatchEvent('click');
+    await expect(copy).toBeEnabled();
+    await expect(back).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
+    await expect(code).toBeFocused();
+    await page.keyboard.press('Tab');
+    await expect(github).toBeFocused();
+
+    await page.keyboard.press('Shift+Tab');
+    await expect(code).toBeFocused();
+    await page.keyboard.press('Enter');
+    const react = panel.getByRole('tab', { name: 'React' });
+    await react.click();
+    await expect(react).toHaveAttribute('aria-selected', 'true');
+    await expect(copy).toBeEnabled();
+    await back.click();
+    await expect(panel).toBeHidden();
+    await expect(code).toBeFocused();
+  });
+
   test('SHELL-06: source copying reports both success and clipboard failure without losing the panel', async ({
     page,
     context,
