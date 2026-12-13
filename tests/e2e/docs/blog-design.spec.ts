@@ -35,6 +35,39 @@ test('blog search and topic controls compose, clear, and support the keyboard', 
     .evaluateAll((links) => links.map((link) => link.getAttribute('href')));
   expect(new Set(allLinks).size).toBe(allLinks.length);
   expect(allLinks.some((link) => link?.includes('_feature'))).toBe(false);
+
+  const monthFormat = new Intl.DateTimeFormat('en', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const monthHeadings = page.locator('.blog-month > h3');
+  const publishedDates = await page
+    .locator('.blog-grid time')
+    .evaluateAll((dates: HTMLTimeElement[]) =>
+      dates.map((date) => date.dateTime),
+    );
+  expect(publishedDates).toEqual([...publishedDates].sort().reverse());
+  const monthLabels = [
+    ...new Set(
+      publishedDates.map((date) => monthFormat.format(new Date(date))),
+    ),
+  ];
+  expect(monthLabels.length).toBeGreaterThan(1);
+  await expect(monthHeadings).toHaveText(monthLabels);
+  for (const month of monthLabels) {
+    const dates = await page
+      .getByRole('region', { name: month, exact: true })
+      .locator('time')
+      .evaluateAll((dates: HTMLTimeElement[]) =>
+        dates.map((date) => date.dateTime),
+      );
+    expect(dates.length).toBeGreaterThan(0);
+    expect(
+      dates.every((date) => monthFormat.format(new Date(date)) === month),
+    ).toBe(true);
+  }
+
   await page.getByRole('button', { name: 'Pivot', exact: true }).focus();
   await page.keyboard.press('Enter');
   await expect(
@@ -50,6 +83,7 @@ test('blog search and topic controls compose, clear, and support the keyboard', 
     .getByRole('searchbox', { name: 'Search blog articles' })
     .fill('React 350,000');
   await expect(page.locator('.blog-grid .blog-card')).toHaveCount(1);
+  await expect(monthHeadings).toHaveCount(1);
   await expect(page.locator('.blog-grid .blog-card__link')).toHaveAttribute(
     'href',
     '/blog/react-pivot-table-large-datasets',
@@ -60,6 +94,7 @@ test('blog search and topic controls compose, clear, and support the keyboard', 
   await expect(
     page.getByRole('heading', { name: 'No articles found' }),
   ).toBeVisible();
+  await expect(monthHeadings).toHaveCount(0);
   await page.getByRole('button', { name: 'Clear filters' }).click();
   await expect(
     page.getByRole('searchbox', { name: 'Search blog articles' }),

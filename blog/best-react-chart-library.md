@@ -29,7 +29,7 @@ date: '2026-10-16'
 author: RevoGrid Team
 category: Charts & Analytics
 image: /blog/react-chart-library/cover.png
-imageAlt: 'React chart library comparison: a revenue trend, regional breakdown, and connected report'
+imageAlt: 'React Pivot Chart comparing January and February revenue by region above the linked Pivot table'
 socialImage: /blog/react-chart-library/cover.png
 tags:
 - React
@@ -149,9 +149,9 @@ A useful BI dashboard connects the revenue trend, regional breakdown, and record
 
 <figure class="react-chart-figure">
   <a href="#try-the-reporting-workflow" aria-label="Jump to the interactive reporting example">
-    <img src="/blog/react-chart-library/cover.png" alt="Illustrated sales dashboard connecting a monthly revenue trend, regional bars, and a report table" width="1200" height="630" fetchpriority="high" />
+    <img src="/blog/react-chart-library/cover.png" alt="Grouped bars comparing January and February revenue in Europe, the Americas, and APAC, with exact totals in the linked Pivot table" width="1200" height="630" fetchpriority="high" />
   </a>
-  <figcaption>One reporting question, several connected views. Editorial illustration; try the real chart-and-table example below.</figcaption>
+  <figcaption>The React example compares monthly revenue by region and shows the exact totals in the linked Pivot table.</figcaption>
 </figure>
 
 ## Which React chart library should you choose?

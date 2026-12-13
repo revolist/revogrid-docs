@@ -27,17 +27,11 @@
             <BlogTopicIcon :topic="post.topic" />
             {{ featured ? 'Featured article' : post.topic }}
           </UiBadge>
-          <span
-            v-if="featured"
-            class="blog-card__featured-mark"
-            aria-hidden="true"
-            >↗</span
-          >
         </div>
         <component
-          :is="featured ? 'h2' : 'h3'"
+          :is="featured ? 'h2' : (heading ?? 'h3')"
           :id="`post-${id}`"
-          class="ignore-header"
+          class="blog-card__title ignore-header"
           >{{ post.cardTitle }}</component
         >
         <p>{{ post.excerpt }}</p>
@@ -48,7 +42,7 @@
             post.dateLabel
           }}</time>
           <span v-else>Engineering guide</span>
-          <span class="blog-card__arrow" aria-hidden="true">↗</span>
+          <span class="blog-card__arrow" aria-hidden="true">→</span>
         </div>
       </div>
     </a>
@@ -62,7 +56,11 @@ import '@revolist/ui/styles.css';
 import { productColors } from '../.vitepress/theme/productColors';
 import { blogProductViews, type BlogPost } from './blog';
 import BlogTopicIcon from './BlogTopicIcon.vue';
-const props = defineProps<{ post: BlogPost; featured?: boolean }>();
+const props = defineProps<{
+  post: BlogPost;
+  featured?: boolean;
+  heading?: 'h3' | 'h4';
+}>();
 const { isDark } = useData();
 const topicColor = computed(() => {
   const view = blogProductViews[props.post.topic];
@@ -113,15 +111,14 @@ const id = computed(
   display: flex;
   align-items: center;
   aspect-ratio: 16 / 9;
-  background: var(--vp-c-bg-soft);
-  padding: 2%;
+  background: #fff;
+  border-block-end: 1px solid var(--vp-c-divider);
   overflow: hidden;
 }
 .blog-card__media img {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  border-radius: 7px;
   margin: 0;
 }
 .blog-card__content {
@@ -135,7 +132,6 @@ const id = computed(
 }
 .blog-card__eyebrow {
   display: flex;
-  justify-content: space-between;
   align-items: center;
   font-size: 12px;
   letter-spacing: 0.055em;
@@ -164,8 +160,7 @@ const id = computed(
   width: calc(1.05em - 1px);
   height: calc(1.05em - 1px);
 }
-.blog-card__content h2,
-.blog-card__content h3 {
+.blog-card__content .blog-card__title {
   border: 0;
   padding: 0;
   margin: 0;
@@ -204,7 +199,7 @@ const id = computed(
   font-size: 14px;
 }
 .blog-card--featured {
-  background: var(--vp-c-bg-soft);
+  background: transparent;
 }
 .blog-card--featured .blog-card__link {
   display: grid;
@@ -213,6 +208,8 @@ const id = computed(
 .blog-card--featured .blog-card__media {
   aspect-ratio: auto;
   min-height: 330px;
+  border-block-end: 0;
+  border-inline-end: 1px solid var(--vp-c-divider);
 }
 .blog-card--featured .blog-card__content {
   padding: 36px;
@@ -236,6 +233,8 @@ const id = computed(
   .blog-card--featured .blog-card__media {
     min-height: 0;
     aspect-ratio: 16 / 9;
+    border-block-end: 1px solid var(--vp-c-divider);
+    border-inline-end: 0;
   }
   .blog-card--featured .blog-card__content {
     padding: 24px;

@@ -57,9 +57,24 @@
         }}{{ selectedTopic !== 'All' ? ` in ${selectedTopic}` : ''
         }}{{ query.trim() ? ` matching “${query.trim()}”` : '' }}
       </p>
-      <div v-if="visiblePosts.length" class="blog-grid">
-        <BlogCard v-for="post in visiblePosts" :key="post.url" :post="post" />
-      </div>
+      <template v-if="postGroups.length">
+        <section
+          v-for="group in postGroups"
+          :key="group.key"
+          class="blog-month"
+          :aria-labelledby="`blog-month-${group.key}`"
+        >
+          <h3 :id="`blog-month-${group.key}`">{{ group.label }}</h3>
+          <div class="blog-grid">
+            <BlogCard
+              v-for="post in group.posts"
+              :key="post.url"
+              :post="post"
+              heading="h4"
+            />
+          </div>
+        </section>
+      </template>
       <div v-else class="blog-empty">
         <h3>No articles found</h3>
         <p>
@@ -99,7 +114,7 @@ import {
 } from '@revolist/ui/vue';
 import '@revolist/ui/styles.css';
 import { data as posts } from './posts.data';
-import { blogTopics } from './blog';
+import { blogTopics, type BlogPost } from './blog';
 import BlogCard from './BlogCard.vue';
 import BlogTopicIcon from './BlogTopicIcon.vue';
 const query = ref('');
@@ -129,6 +144,32 @@ const visiblePosts = computed(() =>
     return matchesTopic && terms.every((term) => haystack.includes(term));
   }),
 );
+const monthFormat = new Intl.DateTimeFormat('en', {
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const postGroups = computed(() => {
+  const groups = new Map<
+    string,
+    { key: string; label: string; posts: BlogPost[] }
+  >();
+  // The content loader already sorts posts by publication date, newest first.
+  for (const post of visiblePosts.value) {
+    const key = post.date?.slice(0, 7) ?? 'undated';
+    let group = groups.get(key);
+    if (!group) {
+      group = {
+        key,
+        label: post.date ? monthFormat.format(new Date(post.date)) : 'Undated',
+        posts: [],
+      };
+      groups.set(key, group);
+    }
+    group.posts.push(post);
+  }
+  return [...groups.values()];
+});
 const reset = () => {
   query.value = '';
   selectedTopic.value = 'All';
@@ -228,6 +269,17 @@ const reset = () => {
   font-size: 13px;
   margin: 0 0 22px;
 }
+.blog-month + .blog-month {
+  margin-top: 72px;
+}
+.blog-month > h3 {
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 650;
+}
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -292,6 +344,9 @@ const reset = () => {
   }
   .blog-library {
     margin-top: 40px;
+  }
+  .blog-month + .blog-month {
+    margin-top: 56px;
   }
   .blog-library__heading {
     align-items: stretch;

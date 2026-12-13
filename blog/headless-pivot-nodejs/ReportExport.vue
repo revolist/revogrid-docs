@@ -1,5 +1,7 @@
 <script setup>
+import { Button as UiButton } from '@revolist/ui/vue';
 import { onMounted, onBeforeUnmount, ref } from 'vue';
+import '@revolist/ui/styles.css';
 import {
   report,
   source,
@@ -100,10 +102,13 @@ function download() {
 </script>
 
 <template>
-  <section class="blog-demo-card export-job" aria-label="Interactive sales export">
+  <section
+    class="blog-demo-card export-job"
+    aria-label="Interactive sales export"
+  >
     <div class="report-paper">
       <header>
-        <strong>Regional sales report</strong>
+        <h3>Regional sales report</h3>
         <span>{{ count }} source {{ count === 1 ? 'order' : 'orders' }}</span>
       </header>
       <table>
@@ -126,6 +131,7 @@ function download() {
     <div class="export-controls">
       <label
         >Source orders<select
+          class="rv-control"
           v-model="region"
           :disabled="loading || !controller"
           @change="refresh"
@@ -139,15 +145,20 @@ function download() {
         </select></label
       >
       <label
-        >File format<select v-model="format">
+        >File format<select class="rv-control" v-model="format">
           <option v-for="(file, key) in formats" :key="key" :value="key">
             {{ key.toUpperCase() }}
           </option>
         </select></label
       >
-      <button type="button" :disabled="loading || !!error" @click="download">
+      <UiButton
+        type="button"
+        variant="primary"
+        :disabled="loading || !!error"
+        :on-click="download"
+      >
         Download {{ formats[format].name }}
-      </button>
+      </UiButton>
     </div>
     <p v-if="loading || error" role="status">
       {{ error || 'Running report…' }}
@@ -169,11 +180,8 @@ function download() {
   justify-content: space-between;
   margin-bottom: 22px;
 }
-.report-paper header strong {
-  font:
-    600 clamp(20px, 3vw, 26px)/1.2 Georgia,
-    serif;
-  color: var(--vp-c-text-1);
+.report-paper h3 {
+  margin: 0;
 }
 .report-paper header span {
   color: var(--vp-c-text-2);
@@ -229,24 +237,6 @@ function download() {
   gap: 4px;
   font-size: 12px;
   font-weight: 600;
-}
-.export-controls select,
-.export-controls button {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  min-height: 36px;
-  padding: 5px 12px;
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-bg);
-  font-size: 14px;
-}
-.export-controls button {
-  color: white;
-  background: #087451;
-  cursor: pointer;
-}
-.export-controls button:disabled {
-  opacity: 0.55;
 }
 .export-job p {
   padding: 0 16px;

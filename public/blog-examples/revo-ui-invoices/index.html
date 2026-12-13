@@ -10,7 +10,15 @@
     <link rel="modulepreload" crossorigin href="./assets/dimension.helpers-Cln9sALu-CkdBwTOL.js">
     <link rel="modulepreload" crossorigin href="./assets/column.service-D2LurKnK-gnYb1ryh.js">
     <link rel="stylesheet" crossorigin href="./assets/index-hN-H6HmF.css">
-    <style>revo-grid > revogr-attribution { display: none; }</style>
+    <script>
+      if (window.self !== window.top) {
+        document.documentElement.setAttribute('data-embedded', '');
+      }
+    </script>
+    <style>
+      :root[data-embedded]:has(.dashboard) { background: transparent; }
+      revo-grid > revogr-attribution { display: none; }
+    </style>
   </head>
   <body>
     <div id="root"></div>

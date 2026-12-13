@@ -1,6 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description"><title id="title">Moving Design one working day</title><desc id="description">Design moves from July 14 to 15. Build moves from Friday July 17 to Monday July 20 because it depends on Design.</desc>
-<rect x="0" y="0" width="1200" height="630" rx="0" fill="#e4efed" />
-<rect x="30" y="26" width="1140" height="578" rx="18" fill="#fcfdf9" />
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-labelledby="title description"><title id="title">Moving Design one working day</title><desc id="description">Design moves from July 14 to 15. Build moves from Friday July 17 to Monday July 20 because it depends on Design.</desc>
+<rect x="0" y="0" width="1200" height="675" fill="#e4efed" />
+<rect x="30" y="26" width="1140" height="623" rx="18" fill="#fff" />
+<g transform="translate(0 22.5)">
 <text x="61" y="74" fill="#182f37" font-family="Helvetica, Arial, sans-serif" font-size="36" font-weight="700" text-anchor="start">Release schedule</text>
 <text x="61" y="111" fill="#476165" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="start">July 2026</text>
 <path d="M229 135L229 539" stroke="#cfdbdb" fill="none"/>
@@ -58,4 +59,5 @@
 <rect x="690" y="464" width="370" height="31" rx="5" fill="#37537f" />
 <text x="702" y="486" fill="#fff" font-family="Helvetica, Arial, sans-serif" font-size="16" font-weight="600" text-anchor="start">5 working days</text>
 <text x="61" y="580" fill="#1c4245" font-family="Helvetica, Arial, sans-serif" font-size="24" font-weight="500" text-anchor="start">Design ends Friday. Build takes the next working day, Monday 20 July.</text>
+</g>
 </svg>
