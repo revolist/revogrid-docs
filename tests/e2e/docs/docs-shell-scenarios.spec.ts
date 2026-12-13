@@ -230,10 +230,13 @@ test.describe('shared docs shell scenarios', () => {
   }) => {
     const { panel } = await openPlanningSource(page);
     const first = panel.getByRole('tab', { name: 'Vue' });
-    const copy = panel.getByRole('button', { name: 'Copy file' });
+    const file = panel.getByRole('combobox', { name: 'File' });
+    await expect(
+      panel.getByRole('button', { name: 'Copy file' }),
+    ).toBeEnabled();
     await first.focus();
     await page.keyboard.press('Shift+Tab');
-    await expect(copy).toBeFocused();
+    await expect(file).toBeFocused();
     await page.keyboard.press('Tab');
     await expect(first).toBeFocused();
     await page.keyboard.press('Escape');
