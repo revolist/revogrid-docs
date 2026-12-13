@@ -8,12 +8,13 @@ import { Badge, Button } from '@revolist/ui/react';
 import '@revolist/ui/styles.css';
 import { createCalendarProject, withTuesdayHoliday } from './projects';
 import { ScenarioGrid } from './ScenarioGrid';
+import './calendar-task-details.css';
 
 // The grid owns calendar edits after mounting. Rendering status text must not
 // reapply the initial calendar collection through the React wrapper.
 const CalendarGrid = memo(ScenarioGrid);
 const plugins = [GanttPlugin, GanttCalendarEditorPlugin];
-const formatFinish = new Intl.DateTimeFormat('en-GB', {
+const formatDateTime = new Intl.DateTimeFormat('en-GB', {
   weekday: 'short',
   day: 'numeric',
   month: 'short',
@@ -72,8 +73,9 @@ export function Calendars({
   const Heading = embedded ? 'h3' : 'h2';
   const gridRef = useRef<HTMLRevoGridElement>(null);
   const project = useMemo(createCalendarProject, []);
+  const task = project.tasks[0];
   const [message, setMessage] = useState('');
-  const [finish, setFinish] = useState(project.tasks[0].endDate);
+  const [finish, setFinish] = useState(task.endDate);
   useEffect(() => {
     const grid = gridRef.current;
     if (!grid) return;
@@ -135,7 +137,20 @@ export function Calendars({
   return (
     <section>
       <Heading>Support review</Heading>
-      <p>7 working hours · Starts Mon 13 Jul at 10:00 UTC</p>
+      <dl className="calendar-task-details">
+        <div>
+          <dt>Duration</dt>
+          <dd>{task.duration} working hours</dd>
+        </div>
+        <div>
+          <dt>Starts</dt>
+          <dd>
+            <time dateTime={task.startDate}>
+              {formatDateTime.format(new Date(task.startDate))} UTC
+            </time>
+          </dd>
+        </div>
+      </dl>
       <div className="calendar-controls">
         <Button type="button" onClick={editCalendars}>
           Edit working calendars
@@ -147,7 +162,7 @@ export function Calendars({
       <p className="calendar-finish" role="status">
         <Badge variant="neutral">
           Scheduled finish{' '}
-          <strong>{formatFinish.format(new Date(finish))} UTC</strong>
+          <strong>{formatDateTime.format(new Date(finish))} UTC</strong>
         </Badge>
         {message && <small>{message}</small>}
       </p>

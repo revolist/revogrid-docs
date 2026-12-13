@@ -1,0 +1,19 @@
+.calendar-task-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 10px 0 16px;
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.calendar-task-details dt {
+  margin-bottom: 2px;
+  color: var(--rv-ui-text-muted);
+  font-size: 0.75rem;
+}
+
+.calendar-task-details dd {
+  margin: 0;
+  font-weight: 600;
+}
