@@ -3,6 +3,8 @@ import {
   PivotPlugin,
   PivotChartsPlugin,
   createPivotChartsRenderer,
+  getPivotColumnMeta,
+  type PivotConfig,
   type PivotChartRef,
 } from '@revolist/pivot';
 import '@revolist/revogrid-pro/styles.css';
@@ -13,20 +15,48 @@ import { salesChartCsv } from './csv';
 import { pivotConfig } from './pivotConfig';
 export { pivotConfig } from './pivotConfig';
 
-/** Plain JavaScript DOM integration; Vue only supplies the article's mounting container. */
-export async function mountSalesExample(host: HTMLElement) {
+/** Mount the demo's grid and chart into a connected container. */
+export async function mountSalesExample(
+  host: HTMLElement,
+  {
+    initialRegion,
+    initialFebruary = false,
+    theme = 'light',
+  }: {
+    initialRegion?: string;
+    initialFebruary?: boolean;
+    theme?: 'light' | 'dark';
+  } = {},
+) {
   defineCustomElements();
   await customElements.whenDefined('revo-grid');
+  const reportConfig = (only: boolean): PivotConfig => ({
+    ...pivotConfig,
+    dimensions: pivotConfig.dimensions?.map((dimension) =>
+      dimension.prop === 'revenue'
+        ? {
+            ...dimension,
+            columnProperties: (column) =>
+              getPivotColumnMeta(column)?.kind === 'grandTotal'
+                ? { class: 'sales-grand-total-header' }
+                : undefined,
+          }
+        : dimension,
+    ),
+    filterSelections: only ? { month: ['Feb'] } : {},
+  });
+  const subtitle = (only: boolean) =>
+    only ? 'February · USD' : 'January and February · USD';
   const grid = document.createElement('revo-grid');
   grid.style.height = '225px';
-  grid.theme = 'compact';
+  grid.theme = theme === 'dark' ? 'darkCompact' : 'compact';
   grid.hideAttribution = true;
   grid.readonly = true;
   grid.resize = true;
-  grid.colSize = 240;
+  grid.colSize = 140;
   grid.setAttribute('aria-label', 'Sales Pivot table');
   grid.source = sales.map((row) => ({ ...row }));
-  grid.pivot = pivotConfig;
+  grid.pivot = reportConfig(initialFebruary);
   grid.pivotCharts = {
     renderer: createPivotChartsRenderer({
       palette: ['#4f46e5', '#0f9d8a'],
@@ -56,8 +86,7 @@ export async function mountSalesExample(host: HTMLElement) {
     opening = (async () => {
       const plugins = await grid.getPlugins();
       charts = plugins.find((plugin) => plugin instanceof PivotChartsPlugin) as
-        | PivotChartsPlugin
-        | undefined;
+        PivotChartsPlugin | undefined;
       if (!charts || disposed) return;
       chart = await charts.createChart({
         container: chartHost,
@@ -66,10 +95,14 @@ export async function mountSalesExample(host: HTMLElement) {
         totals: 'none',
         drillSyncMode: 'chart',
         underlyingRecords: true,
+        theme,
+        initialScope: initialRegion
+          ? { rowPath: [initialRegion], rowLabels: [initialRegion] }
+          : undefined,
         interaction: { mode: 'drill' },
         presentation: {
           title: 'Monthly revenue',
-          subtitle: 'January and February · USD',
+          subtitle: subtitle(initialFebruary),
           yAxisTitle: 'Revenue (USD)',
           legendPosition: 'bottom',
           dataLabels: true,
@@ -98,8 +131,7 @@ export async function mountSalesExample(host: HTMLElement) {
   // The first model can commit before getPlugins resolves; also check the current snapshot.
   const plugins = await grid.getPlugins();
   const pivot = plugins.find((plugin) => plugin instanceof PivotPlugin) as
-    | PivotPlugin
-    | undefined;
+    PivotPlugin | undefined;
   if (pivot?.getRuntimeSnapshot()?.revision) start();
   return {
     async exploreEurope() {
@@ -117,20 +149,20 @@ export async function mountSalesExample(host: HTMLElement) {
     },
     async reset() {
       await chart?.resetDrill();
-      await drilled();
+      drilled();
     },
     async showFebruary(only: boolean) {
       if (!chart) return;
-      grid.pivot = {
-        ...pivotConfig,
-        filterSelections: only ? { month: ['Feb'] } : {},
-      };
+      grid.pivot = reportConfig(only);
       await chart.update({
-        presentation: {
-          subtitle: only ? 'February · USD' : 'January and February · USD',
-        },
+        presentation: { subtitle: subtitle(only) },
       });
       await chart.resetDrill();
+    },
+    async setTheme(next: 'light' | 'dark') {
+      grid.theme = next === 'dark' ? 'darkCompact' : 'compact';
+      if (chart && chart.model.theme !== next)
+        await chart.update({ theme: next });
     },
     async exportCsv() {
       if (!chart || !charts) return;

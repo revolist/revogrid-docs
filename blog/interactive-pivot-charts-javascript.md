@@ -21,7 +21,7 @@ head:
 ---
 
 <script setup>
-import PivotChartVideo from './interactive-pivot-charts/PivotChartVideo.vue'
+import InteractivePivotCharts from './interactive-pivot-charts/InteractivePivotCharts.vue'
 </script>
 
 # Interactive Pivot Charts in JavaScript
@@ -30,14 +30,12 @@ Europe has the most revenue. That is useful to know—but the next question is u
 
 An interactive Pivot Chart keeps that investigation connected. A Pivot table groups and sums the source records; the chart presents that result visually. Users can drill into a region, inspect a product, and reach the order lines behind a bar.
 
-<figure>
-  <PivotChartVideo src="/blog/interactive-pivot-charts/overview.mp4" poster="/blog/interactive-pivot-charts/overview.png" label="Compare regional revenue, then drill into Europe and return to all regions" />
-  <figcaption>A working RevoGrid Pivot Chart and its report. All animations are recordings of the real product using the fictional sales dataset below. Use the video controls to pause or replay.</figcaption>
-</figure>
+Try the live report below. Select a Europe bar or **Explore Europe** to see its products, then select **All regions** to return to the overview.
 
-::: info Source-verified preview
-The recordings and code use the current Pivot Charts source build. Confirm your installed release supports `underlyingRecords` and chart CSV export before using those steps.
-:::
+<ClientOnly>
+  <InteractivePivotCharts label="Sales overview by region" />
+  <template #fallback><p>Loading the interactive sales report…</p></template>
+</ClientOnly>
 
 ## Start with a question, not a chart picker
 
@@ -58,7 +56,7 @@ A grouped column chart compares the two months within each region. The table ret
 
 ## Follow the sales investigation
 
-The animations follow the same running example through four states: all regions, Europe's products, one order's source records, and a February-only report. The [complete example source](#complete-example-source) below supplies the data and mounting code. For a larger live example, open the [Pivot Charts dashboard](/demo/pivot-charts), which uses a separate retail dataset.
+Each live preview starts at the step it illustrates and uses the same sales data. The [complete example source](#complete-example-source) supplies the data and mounting code. For a larger retail dataset, open the [Pivot Charts dashboard](/demo/pivot-charts).
 
 The buttons, breadcrumb text, and page layout are a small application shell. Aggregation, chart rendering, hierarchy drilling, linked refresh, the underlying-record dialog, and chart CSV export come from RevoGrid Pivot and Charts.
 
@@ -150,10 +148,13 @@ The chart uses an application-owned container with an explicit height. `linked: 
 
 Clicking a regional bar reveals the next level of the row hierarchy. The Europe scope contains chairs, desks, and lamps, split into the same two months.
 
-<figure>
-  <PivotChartVideo src="/blog/interactive-pivot-charts/europe-products.mp4" poster="/blog/interactive-pivot-charts/europe-products.png" label="Click Europe to reveal Chairs, Desks, and Lamps while the Pivot table keeps its regional layout" />
-  <figcaption>Europe's $72,000 is made up of $36,000 in chairs, $24,000 in desks, and $12,000 in lamps. The table remains at the regional level.</figcaption>
-</figure>
+This preview opens at Europe. Select **All regions**, then choose a regional bar to drill into that region. The table stays at the regional level.
+
+<ClientOnly>
+  <InteractivePivotCharts label="Revenue by product in Europe" initial-region="Europe" />
+</ClientOnly>
+
+Europe's $72,000 is made up of $36,000 in chairs, $24,000 in desks, and $12,000 in lamps.
 
 Chairs account for half of Europe's revenue. February contributes $20,000 of those chair sales. That is a much more useful explanation than simply naming the largest region.
 
@@ -181,16 +182,15 @@ Use `chart.drillUp()` to move to the parent, or `chart.resetDrill()` to return t
 
 Click or keyboard-focus Europe's February Chairs bar, then choose **View underlying records**. Hovering opens its tooltip; it does not enable the records action. The native dialog shows order `SO-102`, whose $20,000 revenue matches that bar.
 
-<figure>
-  <PivotChartVideo src="/blog/interactive-pivot-charts/source-records.mp4" poster="/blog/interactive-pivot-charts/source-records.png" :width="984" :height="348" label="Select the February Chairs bar and open its underlying order SO-102 with revenue of 20000" />
-  <figcaption>Check the aggregate against its source: Europe's February chair bar resolves to one fictional order line, SO-102.</figcaption>
-</figure>
+<ClientOnly>
+  <InteractivePivotCharts label="Source orders behind the sales chart" initial-region="Europe" />
+</ClientOnly>
 
 Here, `underlyingRecords: true` reuses Pivot's paginated drillthrough API. Built-in access requires a current linked chart without an independent chart query. For snapshots or independently queried charts, supply an explicit records provider. In server-backed applications, the server must supply authorized records; the chart cannot reconstruct them from totals.
 
 ## 5. Filter the report and keep the chart connected
 
-The example's **February only** checkbox updates the Pivot member selection:
+The example's **February only** switch updates the Pivot member selection:
 
 ```js
 grid.pivot = {
@@ -199,12 +199,13 @@ grid.pivot = {
 }
 ```
 
-Both the report and its linked chart refresh. At the regional level, the remaining values are Europe **$41,000**, Americas **$33,000**, and APAC **$23,000**. The checkbox and its handler belong to our application; the Pivot filter and linked chart update belong to the product.
+Both the report and its linked chart refresh. At the regional level, the remaining values are Europe **$41,000**, Americas **$33,000**, and APAC **$23,000**.
 
-<figure>
-  <PivotChartVideo src="/blog/interactive-pivot-charts/february-filter.mp4" poster="/blog/interactive-pivot-charts/february-filter.png" label="Toggle February only to update both the regional chart and Pivot table to 97000 dollars" />
-  <figcaption>One report filter, one consistent answer: February revenue totals $97,000.</figcaption>
-</figure>
+This preview starts with **February only** on and a grand total of **$97,000**. Turn it off to restore both months and the **$174,000** total.
+
+<ClientOnly>
+  <InteractivePivotCharts label="Sales report filtered to February" initial-february />
+</ClientOnly>
 
 For a fixed comparison, create a chart with `linked: false`. It captures the initial projected dataset and ignores subsequent Pivot changes. That snapshot is useful for comparison, but should not be presented as a live view of the current report.
 
@@ -227,7 +228,7 @@ Chart CSV contains chart data, not a dump of every source order. At a drilled le
 
 ## Complete example source
 
-The captured example uses the following dataset and mounting module. The module is TypeScript for checked public API types; the DOM integration also applies to plain JavaScript. Mount it into a connected container with `await mountSalesExample(host)`, and call the returned `destroy()` method when leaving the page. The capture component below supplies the buttons and container lifecycle.
+The live previews use the following dataset and mounting module. The module uses TypeScript for checked public API types and mounts through the DOM. Call `await mountSalesExample(host)` with a connected container, then call the returned `destroy()` method when leaving the page. The Vue shell supplies the controls and handles mounting and cleanup.
 
 ::: details Order-line dataset
 <<< @/blog/interactive-pivot-charts/sales.ts
@@ -239,6 +240,10 @@ The captured example uses the following dataset and mounting module. The module 
 
 ::: details Grid and chart mounting module
 <<< @/blog/interactive-pivot-charts/mount.ts
+:::
+
+::: details Chart CSV helper
+<<< @/blog/interactive-pivot-charts/csv.ts
 :::
 
 ::: details Example shell and lifecycle (Vue)
