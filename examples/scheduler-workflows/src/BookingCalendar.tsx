@@ -161,6 +161,7 @@ export function BookingCalendar({
         {state?.error ? ` · ${state.error}` : ''}
       </p>
       <RevoGrid
+        hideAttribution
         ref={grid}
         className="scheduler"
         theme="material"

@@ -725,6 +725,30 @@ revo-grid:not(.skip-style) {
   }
 }
 
+revo-grid > revogr-attribution {
+  display: none;
+}
+
+.blog-demo-card {
+  border-radius: 12px;
+  background-color: var(--vp-c-bg-soft);
+}
+
+.blog-demo-card--padded {
+  padding: clamp(12px, 3vw, 24px);
+}
+
+.blog-demo-card revo-grid {
+  --revo-grid-background: var(--vp-c-bg);
+  background-color: var(--vp-c-bg);
+}
+
+.blog-demo-card revo-grid:not(.blog-demo-grid-frame revo-grid),
+.blog-demo-grid-frame {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
 .plugin-tabs--content {
   revo-grid:not(.skip-style) {
     background-color: var(--vp-c-bg);

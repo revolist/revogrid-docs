@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="booking-calendar-example"
+    class="blog-demo-card booking-calendar-example"
     aria-label="Interactive room booking calendar"
   >
     <p v-if="loadError" role="alert">
@@ -56,8 +56,5 @@ onBeforeUnmount(() => {
 <style scoped>
 .booking-calendar-example {
   padding: clamp(12px, 3vw, 24px);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
 }
 </style>

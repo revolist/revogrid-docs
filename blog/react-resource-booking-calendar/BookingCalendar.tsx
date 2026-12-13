@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { withBase } from 'vitepress';
 import { RevoGrid } from '@revolist/react-datagrid';
+import { Alert, Badge, Button, ToolbarGroup } from '@revolist/ui/react';
 import {
   EventSchedulerPlugin,
   type EventSchedulerEventChangedDetail,
@@ -13,6 +15,7 @@ import {
 import { createBookingConfig } from './bookingConfig';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/scheduler/styles.css';
+import '@revolist/ui/styles.css';
 import './bookingCalendar.css';
 
 const plugins = [EventSchedulerPlugin];
@@ -73,6 +76,9 @@ export function BookingCalendar({ dark }: { dark: boolean }) {
 
         element.eventSchedulerResources = bookingResources.map((resource) => ({
           ...resource,
+          avatarUrl: withBase(
+            `/blog/react-resource-booking-calendar/${resource.id}.webp`,
+          ),
         }));
         element.eventSchedulerAvailability = bookingAvailability.map(
           (entry) => ({
@@ -156,62 +162,70 @@ export function BookingCalendar({ dark }: { dark: boolean }) {
 
   return (
     <div className="booking-demo">
-      <h3>Room and equipment booking</h3>
-      <p>
-        Monday 8 June 2026 · UTC. Open 08:00–18:00. Room A is closed for
-        maintenance from 13:00 to 15:00.
-      </p>
-      <div className="booking-demo__controls" aria-label="Try booking changes">
-        <button
+      <header className="booking-demo__header">
+        <div className="booking-demo__heading">
+          <h3>Room and equipment booking</h3>
+          <Badge variant="neutral">Mon, 8 Jun 2026 · UTC</Badge>
+        </div>
+        <p>Open 08:00–18:00. Room A maintenance: 13:00–15:00.</p>
+      </header>
+      <ToolbarGroup
+        className="booking-demo__controls"
+        label="Try booking changes"
+      >
+        <Button
           type="button"
+          variant="primary"
           disabled={!ready}
           onClick={() => moveWorkshop('room-a', '11:00', '13:00')}
         >
           Move workshop to 11:00
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           disabled={!ready}
           onClick={() => moveWorkshop('room-a', '13:00', '15:00')}
         >
           Try maintenance at 13:00
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           disabled={!ready}
           onClick={() => moveWorkshop('room-b', '11:30', '13:30')}
         >
           Try an overlap in Room B
-        </button>
-        <button
+        </Button>
+        <Button
           type="button"
           disabled={!ready || adjacentBookingExists}
           onClick={bookRoomB}
         >
           Book Room B at 12:00
-        </button>
-        <button type="button" disabled={!ready} onClick={reset}>
+        </Button>
+        <Button type="button" variant="ghost" disabled={!ready} onClick={reset}>
           Reset example
-        </button>
-      </div>
-      {loadError ? (
-        <p role="alert">{loadError} Reload the page to try again.</p>
-      ) : (
-        <p
-          role="status"
-          className={`booking-demo__notice${notice.blocked ? ' booking-demo__notice--blocked' : ''}`}
-        >
-          {notice.message}
-        </p>
-      )}
-      <RevoGrid
-        ref={gridRef}
-        className="booking-demo__timeline"
-        style={{ height: 340, width: '100%' }}
-        theme={dark ? 'darkCompact' : 'compact'}
-        plugins={plugins}
-        source={bookings}
+        </Button>
+      </ToolbarGroup>
+      <Alert
+        className="booking-demo__notice"
+        tone={loadError ? 'danger' : notice.blocked ? 'warning' : 'neutral'}
+        description={
+          loadError
+            ? `${loadError} Reload the page to try again.`
+            : notice.message
+        }
       />
+      <div className="blog-demo-grid-frame booking-demo__timeline-frame">
+        <RevoGrid
+          ref={gridRef}
+          hideAttribution
+          className="booking-demo__timeline"
+          style={{ height: 248, minHeight: 0, width: '100%' }}
+          theme={dark ? 'darkCompact' : 'compact'}
+          plugins={plugins}
+          source={bookings}
+        />
+      </div>
       <p className="booking-demo__hint">
         Drag or resize a booking, or double-click it to edit. Scroll the
         timeline horizontally to reach later times.

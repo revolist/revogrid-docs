@@ -4,7 +4,7 @@ description: 'Build a React resource booking calendar with RevoGrid Scheduler. B
 excerpt: 'Let people reserve rooms and equipment, catch conflicts as they edit, and handle two bookings for the same slot. Includes a React and SQLite example.'
 cardTitle: 'React resource booking without double booking'
 image: /blog/product-screenshots/react-resource-booking-calendar.jpg
-imageAlt: "RevoGrid Scheduler showing Cedar Cabin and seven other properties with nightly reservations."
+imageAlt: "RevoGrid Scheduler showing a workshop in Room A, an interview in Room B, a portable projector, and Room A’s maintenance window."
 socialImage: /blog/product-screenshots/react-resource-booking-calendar.jpg
 outline: deep
 date: 2026-12-05
@@ -42,9 +42,9 @@ Two people can open the same room calendar, see a free slot, and try to book it 
 
 We'll build a React room and equipment calendar with [RevoGrid Scheduler](/jsscheduler), then connect it to a Node.js and SQLite API. The timeline catches overlaps, closed hours and maintenance as someone edits a booking. The database handles the race when two people reserve the same free slot.
 
-![RevoGrid Scheduler showing Cedar Cabin and seven other properties with nightly reservations.](/blog/product-screenshots/react-resource-booking-calendar.jpg)
+![RevoGrid Scheduler showing a workshop in Room A, an interview in Room B, a portable projector, and Room A’s maintenance window.](/blog/product-screenshots/react-resource-booking-calendar.jpg)
 
-*RevoGrid Scheduler in the [property-booking example](https://demo.rv-grid.com/property-booking/react), which uses nightly stays. The interactive room calendar below uses hourly reservations.*
+*The room calendar shows two bookings and Room A’s maintenance window from 13:00 to 15:00.*
 
 ## Try the React booking calendar
 

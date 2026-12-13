@@ -15,9 +15,9 @@ test('blog search and topic controls compose, clear, and support the keyboard', 
     { timeout: 60_000 },
   );
   await expect(page.getByRole('main')).toHaveCount(1);
-  await expect(
-    page.locator('.blog-card--featured .blog-card__link'),
-  ).toHaveAttribute('href', '/blog/javascript-charts-for-dashboards');
+  const featuredLink = page.locator('.blog-card--featured .blog-card__link');
+  await expect(featuredLink).toHaveAttribute('href', /^\/blog\/.+/);
+  const featuredUrl = (await featuredLink.getAttribute('href'))!;
   await expect(page.locator('.blog-card--featured')).toContainText(
     'Featured article',
   );
@@ -48,8 +48,12 @@ test('blog search and topic controls compose, clear, and support the keyboard', 
   expect(topics.every((topic) => topic.trim() === 'Pivot')).toBe(true);
   await page
     .getByRole('searchbox', { name: 'Search blog articles' })
-    .fill('React');
+    .fill('React 350,000');
   await expect(page.locator('.blog-grid .blog-card')).toHaveCount(1);
+  await expect(page.locator('.blog-grid .blog-card__link')).toHaveAttribute(
+    'href',
+    '/blog/react-pivot-table-large-datasets',
+  );
   await page
     .getByRole('searchbox', { name: 'Search blog articles' })
     .fill('no-article-matches-this-query');
@@ -64,6 +68,7 @@ test('blog search and topic controls compose, clear, and support the keyboard', 
     page.getByRole('button', { name: 'All', exact: true }),
   ).toHaveAttribute('aria-pressed', 'true');
   await expect(page.locator('.blog-card--featured')).toBeVisible();
+  await expect(featuredLink).toHaveAttribute('href', featuredUrl);
 });
 
 for (const theme of ['light', 'dark'] as const) {

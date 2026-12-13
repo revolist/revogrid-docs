@@ -20,7 +20,7 @@
         />
         <p class="rg-hero-sub">
           <span v-if="hero?.benchmarkClaim" class="rg-hero-performance">
-            <a class="rg-product-link" :href="linkOf('/benchmarks#Results')">{{
+            <a :href="linkOf('/benchmarks#Results')">{{
               hero.benchmarkClaim
             }}</a><br />
           </span>
@@ -289,6 +289,12 @@ async function copyInstallCommand() {
   font-size: 16px;
   line-height: 1.8;
   padding: 10px 0;
+}
+
+.rg-hero-performance a {
+  color: var(--vp-c-text-1);
+  font-weight: inherit;
+  text-decoration: none;
 }
 
 .rg-actions,

@@ -55,7 +55,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="work-calendar"
+    class="blog-demo-card work-calendar"
     aria-label="Interactive Gantt working calendar"
   >
     <p v-if="failed" role="alert">
@@ -74,9 +74,6 @@ onBeforeUnmount(() => {
 .work-calendar {
   margin-block: 20px;
   padding: clamp(12px, 3vw, 22px);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
 }
 .work-calendar :deep(h3) {
   margin: 0;

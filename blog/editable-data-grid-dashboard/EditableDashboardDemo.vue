@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="editable-dashboard-demo"
+    class="blog-demo-card editable-dashboard-demo"
     aria-label="Interactive sales dashboard"
   >
     <p v-if="loadError" role="alert">The dashboard example could not load.</p>
@@ -54,9 +54,6 @@ onBeforeUnmount(() => {
 <style scoped>
 .editable-dashboard-demo {
   padding: clamp(10px, 2vw, 18px);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
 }
 .editable-dashboard-demo :deep(.dashboard-total) {
   display: flex;

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { Button as UiButton } from '@revolist/ui/vue';
+import '@revolist/ui/styles.css';
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useData } from 'vitepress';
 import type { OrdersDemoHandle } from './mountOrdersDemo';
@@ -62,33 +64,46 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section class="ai-approval-demo" aria-label="Interactive AI edit approval">
+  <section
+    class="blog-demo-card ai-approval-demo"
+    aria-label="Interactive AI edit approval"
+  >
     <p class="ai-approval-demo__note">
-      Scripted example: use the three displayed requests. No model calls or API
-      keys; changes stay in this example.
+      Choose a suggestion or type a request about the sample orders. Custom
+      requests are sent to the demo AI service. Edits stay in your browser.
     </p>
-    <div class="ai-approval-demo__toolbar">
-      <div ref="historyHost" aria-label="Order edit history" />
-      <button type="button" :disabled="loading" @click="loadExample">
-        {{ loadError ? 'Retry example' : 'Reset example' }}
-      </button>
-    </div>
-    <p v-if="loading" role="status">Loading the order example…</p>
-    <p v-if="loadError" role="alert">
-      The order example could not load. Retry or use the downloadable starter
-      below.
-    </p>
-    <div
-      v-show="!loadError"
-      class="ai-approval-demo__layout"
-      :aria-busy="loading"
-    >
-      <div ref="gridHost" class="ai-approval-demo__grid" />
-      <aside
-        ref="assistantHost"
-        class="ai-approval-demo__assistant"
-        aria-label="Scripted order assistant"
-      />
+    <div class="ai-approval-demo__workspace">
+      <div class="ai-approval-demo__toolbar">
+        <div ref="historyHost" aria-label="Order edit history" />
+        <UiButton
+          type="button"
+          size="compact"
+          :disabled="loading"
+          :on-click="loadExample"
+        >
+          {{ loadError ? 'Retry example' : 'Reset' }}
+        </UiButton>
+      </div>
+      <p v-if="loading" role="status">Loading the order example…</p>
+      <p v-if="loadError" role="alert">
+        The order example could not load. Retry or use the downloadable starter
+        below.
+      </p>
+      <div
+        v-show="!loadError"
+        class="ai-approval-demo__layout"
+        :aria-busy="loading"
+      >
+        <div
+          ref="gridHost"
+          class="blog-demo-grid-frame ai-approval-demo__grid"
+        />
+        <aside
+          ref="assistantHost"
+          class="ai-approval-demo__assistant"
+          aria-label="Order assistant"
+        />
+      </div>
     </div>
   </section>
 </template>
@@ -96,15 +111,18 @@ onBeforeUnmount(() => {
 <style scoped>
 .ai-approval-demo {
   padding: clamp(12px, 3vw, 20px);
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
 }
 
 .ai-approval-demo__note {
   margin: 0 0 12px;
   color: var(--vp-c-text-2);
   font-size: 0.875rem;
+}
+
+.ai-approval-demo__workspace {
+  padding: clamp(8px, 1.5vw, 12px);
+  border-radius: 8px;
+  background-color: var(--vp-c-bg);
 }
 
 .ai-approval-demo__toolbar {
@@ -116,34 +134,17 @@ onBeforeUnmount(() => {
   margin-bottom: 12px;
 }
 
-.ai-approval-demo__toolbar > button {
-  padding: 6px 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  cursor: pointer;
-}
-
-.ai-approval-demo__toolbar > button:disabled {
-  opacity: 0.6;
-  cursor: default;
-}
-
-.ai-approval-demo__toolbar > button:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 3px;
-}
-
 .ai-approval-demo__layout {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 
 .ai-approval-demo__grid {
   min-width: 0;
   height: 236px;
+  overflow: hidden;
+  background-color: var(--vp-c-bg);
 }
 
 .ai-approval-demo__grid :deep(revo-grid) {
@@ -163,6 +164,14 @@ onBeforeUnmount(() => {
 .ai-approval-demo__assistant :deep(.rv-ai-mounted-chat) {
   height: 100%;
   min-height: 0;
+}
+
+.ai-approval-demo__assistant :deep(.rv-ai-mounted-chat) {
+  reading-flow: flex-visual;
+}
+
+.ai-approval-demo__assistant :deep(.rv-ai-chat-composer) {
+  order: -1;
 }
 
 .ai-approval-demo__assistant :deep(.rv-ai-chat-viewport) {

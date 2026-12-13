@@ -15,7 +15,7 @@ export function createOrders() {
   ];
 }
 
-function responseFor(prompt: string): AiViewResponse {
+function presetResponseFor(prompt: string): AiViewResponse | undefined {
   switch (prompt.trim().toLowerCase()) {
     case 'only europe':
       return {
@@ -39,20 +39,27 @@ function responseFor(prompt: string): AiViewResponse {
       };
     case 'show all orders':
       return { kind: 'command', filter: { mode: 'clear' } };
-    default:
-      return {
-        kind: 'unsupported',
-        message:
-          'This scripted example recognizes the three displayed requests.',
-        suggestions: [...orderRequests],
-      };
   }
 }
 
-export const interpretOrderRequest: AiViewInterpreter = async (
-  { prompt },
-  { signal },
-) => {
-  signal.throwIfAborted();
-  return responseFor(prompt);
-};
+export function createOrderInterpreter(
+  interpretRemote: AiViewInterpreter,
+): AiViewInterpreter {
+  return async (request, context) => {
+    context.signal.throwIfAborted();
+    const preset = presetResponseFor(request.prompt);
+    if (preset) return preset;
+
+    try {
+      return await interpretRemote(request, context);
+    } catch (error) {
+      if (context.signal.aborted) throw error;
+      return {
+        kind: 'unsupported',
+        message:
+          'The AI service couldn’t complete the request. Try again or choose a suggestion below the input.',
+        suggestions: [...orderRequests],
+      };
+    }
+  };
+}

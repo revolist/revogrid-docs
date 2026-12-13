@@ -21,26 +21,27 @@
             {{ isFiltering ? 'Find your next read' : 'Latest articles' }}
           </h2>
         </div>
-        <label class="blog-search"
-          ><span class="blog-sr-only">Search blog articles</span
-          ><span aria-hidden="true">⌕</span
-          ><input v-model="query" type="search" placeholder="Search articles…"
-        /></label>
+        <UiSearchInput
+          v-model="query"
+          root-class-name="blog-search"
+          aria-label="Search blog articles"
+          placeholder="Search articles…"
+        />
       </div>
       <div
         class="blog-topics"
         role="group"
         aria-label="Filter articles by topic"
       >
-        <button
+        <UiToggleButton
           v-for="topic in topics"
           :key="topic"
           type="button"
-          :aria-pressed="selectedTopic === topic"
-          @click="selectedTopic = topic"
+          :pressed="selectedTopic === topic"
+          :on-pressed-change="() => (selectedTopic = topic)"
         >
           {{ topic }}
-        </button>
+        </UiToggleButton>
       </div>
       <p
         class="blog-result-count"
@@ -61,7 +62,7 @@
         <p>
           Try another topic or search for a framework, feature, or workflow.
         </p>
-        <button type="button" @click="reset">Clear filters</button>
+        <UiButton type="button" :on-click="reset">Clear filters</UiButton>
       </div>
     </section>
 
@@ -88,6 +89,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import { withBase } from 'vitepress';
+import {
+  Button as UiButton,
+  SearchInput as UiSearchInput,
+  ToggleButton as UiToggleButton,
+} from '@revolist/ui/vue';
+import '@revolist/ui/styles.css';
 import { data as posts } from './posts.data';
 import { blogTopics } from './blog';
 import BlogCard from './BlogCard.vue';
@@ -195,29 +202,7 @@ const reset = () => {
   letter-spacing: -0.035em;
 }
 .blog-search {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   width: 280px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 10px;
-  padding: 10px 14px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-2);
-}
-.blog-search input {
-  width: 100%;
-  min-width: 0;
-  font: inherit;
-  font-size: 14px;
-  color: var(--vp-c-text-1);
-  background: transparent;
-  border: 0;
-  outline: 0;
-}
-.blog-search:focus-within {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 3px;
 }
 .blog-topics {
   display: flex;
@@ -225,26 +210,6 @@ const reset = () => {
   flex-wrap: wrap;
   margin: 26px 0 16px;
 }
-.blog-topics button,
-.blog-empty button {
-  min-height: 40px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
-  padding: 8px 14px;
-  color: var(--vp-c-text-2);
-  background: var(--vp-c-bg);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.blog-topics button[aria-pressed='true'] {
-  background: var(--vp-c-brand-soft);
-  border-color: var(--blog-accent, var(--vp-c-brand-1));
-  color: var(--blog-accent, var(--vp-c-brand-1));
-  font-weight: 650;
-}
-.blog-topics button:focus-visible,
-.blog-empty button:focus-visible,
 .blog-start a:focus-visible {
   outline: 3px solid var(--vp-c-brand-1);
   outline-offset: 3px;
@@ -297,17 +262,6 @@ const reset = () => {
 .blog-start a > span:last-child {
   float: right;
   color: var(--blog-accent, var(--vp-c-brand-1));
-}
-.blog-sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 @media (max-width: 960px) {
   .blog-grid {

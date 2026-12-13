@@ -58,6 +58,7 @@ export function ScenarioGrid({
   >;
   return (
     <RevoGrid
+      hideAttribution
       ref={gridRef}
       theme={theme}
       style={{ height: 360 }}

@@ -49,7 +49,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="resource-leveling-demo"
+    class="blog-demo-card resource-leveling-demo"
     aria-label="Interactive Gantt resource leveling example"
   >
     <p v-if="failed" role="alert">
@@ -66,9 +66,6 @@ onBeforeUnmount(() => {
   margin: 24px 0;
   padding: clamp(12px, 3vw, 24px);
   overflow-x: auto;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg-soft);
 }
 
 .resource-leveling-demo :deep(h3:first-child) {

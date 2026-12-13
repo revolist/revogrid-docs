@@ -164,6 +164,7 @@ export function mountOrders(
     root.querySelector<T>(selector)!;
   const form = get<HTMLFormElement>('#filters');
   const grid = document.createElement('revo-grid');
+  grid.hideAttribution = true;
   const pageChart = mountPageChart(
     get('#page-chart'),
     get('#chart-count'),

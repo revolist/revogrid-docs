@@ -192,7 +192,7 @@ async function recover() {
 }
 </script>
 <template>
-  <section class="receipt-example" aria-label="Interactive booking and receipt">
+  <section class="blog-demo-card receipt-example" aria-label="Interactive booking and receipt">
     <div class="schedule-area">
       <header>
         <strong>Meeting rooms</strong><span>Mon 8 June · UTC</span>
@@ -222,10 +222,7 @@ async function recover() {
 </template>
 <style scoped>
 .receipt-example {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
   overflow: hidden;
-  background: var(--vp-c-bg);
 }
 .schedule-area header,
 .receipt-actions {

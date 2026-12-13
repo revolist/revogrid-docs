@@ -97,7 +97,9 @@ Then import components from the adapter for your framework. For example, a React
 
 ## A working React example with real components
 
-<iframe src="/blog-examples/revo-ui-invoices/index.html?example=quick-start" title="Interactive Revo UI weekly planner" width="100%" height="800" loading="lazy" style="border:0;border-radius:12px;"></iframe>
+<div class="blog-demo-card blog-demo-card--padded">
+  <iframe src="/blog-examples/revo-ui-invoices/index.html?example=quick-start" title="Interactive Revo UI weekly planner" width="100%" height="800" loading="lazy" style="border:0;border-radius:12px;"></iframe>
+</div>
 
 <a href="/blog-examples/revo-ui-invoices/index.html?example=quick-start" target="_blank" rel="noopener">Open the weekly planner in its own tab</a>.
 

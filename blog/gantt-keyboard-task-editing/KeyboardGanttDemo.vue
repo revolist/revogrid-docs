@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="keyboard-gantt-demo"
+    class="blog-demo-card keyboard-gantt-demo"
     :data-theme="isDark ? 'dark' : 'light'"
     aria-label="Interactive Gantt task editing example"
   >
@@ -56,9 +56,6 @@ onBeforeUnmount(() => {
 .keyboard-gantt-demo {
   margin: 1.5rem 0;
   padding: 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
   max-width: 100%;
   overflow-x: auto;
 }

@@ -100,7 +100,7 @@ function download() {
 </script>
 
 <template>
-  <section class="export-job" aria-label="Interactive sales export">
+  <section class="blog-demo-card export-job" aria-label="Interactive sales export">
     <div class="report-paper">
       <header>
         <strong>Regional sales report</strong>
@@ -156,10 +156,7 @@ function download() {
 </template>
 <style scoped>
 .export-job {
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 14px;
   overflow: hidden;
-  background: var(--vp-c-bg);
 }
 .report-paper {
   padding: clamp(16px, 4vw, 36px);

@@ -34,7 +34,7 @@ onBeforeUnmount(() => root?.unmount());
 
 <template>
   <p v-if="failed" role="alert">The {{ title }} example could not load.</p>
-  <div v-else ref="host">
+  <div v-else ref="host" class="blog-demo-card blog-demo-card--padded">
     <p role="status">Loading {{ title }}…</p>
   </div>
 </template>

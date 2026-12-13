@@ -14,7 +14,7 @@ tags:
   - Server Side
   - Pagination
 image: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
-imageAlt: "RevoGrid Pivot showing North, Jane and John, quarterly sales and a grand total of 303."
+imageAlt: "RevoGrid Pivot showing North at 600 in sales and a grand total of 1,400 across all regions."
 socialImage: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
 outline: deep
 head:
@@ -33,9 +33,9 @@ A sales report shows 600 for the North region. On the next page, South also show
 
 This tutorial connects [RevoGrid Pivot for JavaScript](/pivot/javascript-pivot-table) to a Node.js and SQLite endpoint. SQL groups sales by region and quarter, filters them by sales channel, and calculates totals before selecting a page. The browser receives the report cells and the row and column information it needs to display them.
 
-![RevoGrid Pivot showing North, Jane and John, quarterly sales and a grand total of 303.](/blog/product-screenshots/server-side-javascript-pivot-sql.jpg)
+![RevoGrid Pivot showing North at 600 in sales and a grand total of 1,400 across all regions.](/blog/product-screenshots/server-side-javascript-pivot-sql.jpg)
 
-*RevoGrid's remote Pivot demo, shown with a separate dataset: North totals 111, and the full report totals 303.*
+*Page one shows North’s quarterly sales. The grand total includes all three regions.*
 
 ## Try paging and filtering the sales report
 

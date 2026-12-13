@@ -4,7 +4,7 @@ description: "Build a JavaScript data grid with AI filtering, edit approval and 
 excerpt: "Let people filter orders, review proposed edits and rearrange a Pivot report with RevoGrid AI Assistant."
 cardTitle: "Add an AI assistant to a data grid"
 image: /blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg
-imageAlt: "RevoGrid AI Assistant previewing an order amount change from 100 to 1,250."
+imageAlt: "RevoGrid AI Assistant showing order 101 at 1,200 and asking whether to apply a proposed amount of 1,500."
 socialImage: /blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg
 date: 2026-12-04
 dateModified: 2026-12-08
@@ -37,9 +37,9 @@ An order amount needs changing from 1,200 to 1,500. Before applying the edit, th
 
 This tutorial connects [RevoGrid AI Assistant](https://pro.rv-grid.com/guides/ai-view-assistant/) to an [editable JavaScript data grid](/excel-data-grid) and a separate [Pivot report](/pivot/javascript-pivot-table). People can filter orders, preview a correction, and change how a report groups its numbers. RevoGrid handles the grid interaction and approval UI; your backend translates requests into the operations your app supports.
 
-![RevoGrid AI Assistant previewing an order amount change from 100 to 1,250.](/blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg)
+![RevoGrid AI Assistant showing order 101 at 1,200 and asking whether to apply a proposed amount of 1,500.](/blog/product-screenshots/revogrid-ai-assistant-approved-edits.jpg)
 
-*The full AI Assistant demo reviewing order ORD-0001. The smaller example below uses four sample orders.*
+*The approval preview compares the current and proposed amounts. Order 101 stays at 1,200 until you apply the change.*
 
 ## Try the AI data grid in your browser
 
@@ -49,11 +49,11 @@ Try a filter and an edit in the live grid:
 2. Choose **Set order 101 amount to 1500**. The preview shows the current amount, **1,200**, and the proposed amount, **1,500**.
 3. Choose **Cancel changes**. Order 101 keeps its original amount.
 4. Submit the same request again, then choose **Apply changes**. Order 101 becomes 1,500; order 103 stays at 2,400.
-5. Choose **Undo** above the grid to restore 1,200, then **Redo** to reapply 1,500. **Reset example** restores all four orders and clears the conversation and edit history.
+5. Choose **Undo** above the grid to restore 1,200, then **Redo** to reapply 1,500. **Reset** restores all four orders and clears the conversation and edit history.
 
 <AiApprovalDemo />
 
-This example runs directly in the article. Its interpreter recognizes the three displayed requests and returns predefined responses; it makes no model calls. The grid, approval preview and undo history use the real RevoGrid plugins. [View the inline example source](https://github.com/revolist/revogrid-docs/tree/main/blog/revogrid-ai-assistant-approved-edits), or [open the full AI Assistant demo](https://demo.rv-grid.com/demo.html?demo=ai-view-assistant&framework=ts) to explore more operations.
+Try typing **Show orders with an amount greater than 1,000**. The three suggestions work locally, and other requests go to the demo AI service for interpretation. The grid applies filters in your browser and asks for approval before changing order 101’s amount. [View the inline example source](https://github.com/revolist/revogrid-docs/tree/main/blog/revogrid-ai-assistant-approved-edits), or [open the full AI Assistant demo](https://demo.rv-grid.com/demo.html?demo=ai-view-assistant&framework=ts) to explore more operations.
 
 ## Run the complete example
 

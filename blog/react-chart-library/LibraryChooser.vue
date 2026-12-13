@@ -104,7 +104,7 @@ const shortlist = computed(() =>
 
 <template>
   <section
-    class="library-chooser"
+    class="blog-demo-card library-chooser"
     aria-label="Interactive React chart library shortlist"
   >
     <p class="chooser-eyebrow">START WITH YOUR WORKFLOW</p>
@@ -205,9 +205,6 @@ const shortlist = computed(() =>
 .library-chooser {
   margin: 28px 0;
   padding: 24px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 16px;
-  background: var(--vp-c-bg-soft);
 }
 .chooser-eyebrow {
   margin: 0 !important;

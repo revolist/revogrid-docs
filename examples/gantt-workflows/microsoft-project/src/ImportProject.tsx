@@ -61,6 +61,7 @@ function ImportedGrid({
   };
   return (
     <RevoGrid
+      hideAttribution
       ref={gridRef}
       style={{ height: 380 }}
       plugins={plugins}

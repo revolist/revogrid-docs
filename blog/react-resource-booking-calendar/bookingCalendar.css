@@ -1,5 +1,22 @@
-.booking-demo h3 {
-  margin-top: 0;
+.booking-demo__header {
+  margin-bottom: 12px;
+}
+
+.booking-demo__heading {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.booking-demo .booking-demo__heading h3 {
+  margin: 0;
+}
+
+.booking-demo .booking-demo__header p {
+  margin: 4px 0 0;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
 }
 
 .booking-demo__controls {
@@ -8,47 +25,31 @@
   gap: 8px;
 }
 
-.booking-demo__controls button {
-  padding: 7px 10px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-
-.booking-demo__controls button:hover:not(:disabled) {
-  border-color: var(--vp-c-brand-1);
-}
-
-.booking-demo__controls button:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 2px;
-}
-
-.booking-demo__controls button:disabled {
-  cursor: default;
-  opacity: 0.5;
-}
-
 .booking-demo__notice {
-  min-height: 48px;
-  padding: 8px 10px;
-  border-left: 3px solid var(--vp-c-brand-1);
-  background: var(--vp-c-bg);
-  font-size: 14px;
+  margin-block: 12px;
 }
 
-.booking-demo__notice--blocked {
-  border-left-color: var(--vp-c-warning-1);
+.booking-demo__timeline-frame {
+  overflow: hidden;
+  background-color: var(--vp-c-bg);
 }
 
-.booking-demo__timeline {
-  display: block;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
+.booking-demo__timeline .event-scheduler-resource-cell__avatar {
+  --avatar-cell-size: 20px;
+  flex-basis: var(--avatar-cell-size);
+}
+
+.booking-demo__timeline .event-scheduler-timeline-cell__slot--available {
+  --event-scheduler-available-bg: var(--vp-c-bg);
+}
+
+.booking-demo__timeline
+  .event-scheduler-timeline-cell__slot--availability-blocked {
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 5px,
+    color-mix(in srgb, var(--rv-ui-danger) 19%, transparent) 5px 7px
+  );
 }
 
 .booking-demo__hint {
@@ -70,6 +71,11 @@
   margin-bottom: 6px;
   text-align: left;
   font-weight: 600;
+}
+
+.booking-demo__bookings :is(th, td) {
+  background-color: var(--vp-c-bg);
+  padding-block: 6px;
 }
 
 .booking-demo__bookings td:last-child {

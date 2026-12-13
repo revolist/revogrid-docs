@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="sales-pivot-example"
+    class="blog-demo-card sales-pivot-example"
     aria-label="Interactive sales Pivot report"
   >
     <header>
@@ -127,7 +127,7 @@ onBeforeUnmount(() => {
     </p>
     <div
       ref="host"
-      class="sales-pivot-canvas"
+      class="blog-demo-grid-frame sales-pivot-canvas"
       :aria-busy="state.loading || updating"
     />
     <p class="sales-pivot-note">
@@ -141,9 +141,6 @@ onBeforeUnmount(() => {
 .sales-pivot-example {
   margin: 24px 0;
   padding: 20px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
 }
 .sales-pivot-example header {
   display: flex;
@@ -176,7 +173,7 @@ onBeforeUnmount(() => {
   padding: 6px 10px;
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
   font: inherit;
 }
@@ -196,8 +193,7 @@ onBeforeUnmount(() => {
   width: 100%;
   min-width: 0;
   min-height: 320px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
+  background: var(--vp-c-bg);
   overflow: hidden;
 }
 .sales-pivot-error {

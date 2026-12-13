@@ -34,6 +34,7 @@ function interpreter(scope: 'grid' | 'pivot'): AiViewInterpreter {
 
 async function mountOrders() {
   const grid = document.createElement('revo-grid');
+  grid.hideAttribution = true;
   grid.id = 'orders';
   grid.plugins = [AdvanceFilterPlugin, HistoryPlugin, AiAssistantPlugin];
   grid.filter = true;
@@ -113,6 +114,7 @@ async function waitForReport(pivot: PivotPlugin) {
 
 async function mountReport() {
   const grid = document.createElement('revo-grid');
+  grid.hideAttribution = true;
   grid.id = 'report';
   grid.plugins = [PivotPlugin, AiAssistantPlugin];
   grid.pivot = {

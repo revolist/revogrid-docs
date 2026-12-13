@@ -48,6 +48,7 @@ onMounted(async () => {
     <div
       v-for="{ team, rows } in grids"
       :key="team"
+      class="blog-demo-card"
       role="group"
       :aria-label="team"
     >
@@ -81,8 +82,6 @@ onMounted(async () => {
 .scoped-history-demo > div {
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
 }
 
 .scoped-history-grid {

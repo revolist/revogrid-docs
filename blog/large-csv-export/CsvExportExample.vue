@@ -70,7 +70,7 @@ async function download() {
 </script>
 
 <template>
-  <div class="csv-export-example">
+  <div class="blog-demo-card csv-export-example">
     <button
       type="button"
       class="csv-export-action"
@@ -87,8 +87,6 @@ async function download() {
 <style scoped>
 .csv-export-example {
   margin-block: 16px 24px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 8px;
   padding: 12px;
   min-width: 0;
 }

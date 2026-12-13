@@ -4,7 +4,7 @@ description: 'Resolve resource overallocation in a JavaScript Gantt chart with R
 excerpt: 'Two tasks need the same engineer on the same day. See the conflict, choose which work can move, and review the revised schedule in RevoGrid Gantt.'
 cardTitle: 'Resolve Gantt resource overallocation'
 image: /blog/product-screenshots/javascript-gantt-resource-leveling.jpg
-imageAlt: 'RevoGrid Gantt resource load view showing Alex Morgan at 200% load against 100% capacity.'
+imageAlt: 'RevoGrid Gantt resource load view highlighting Sam’s overallocation on Monday and Tuesday, July 13–14.'
 socialImage: /blog/product-screenshots/javascript-gantt-resource-leveling.jpg
 outline: deep
 date: 2026-12-02
@@ -39,9 +39,9 @@ Sam is scheduled to commission a machine and write handover notes on the same tw
 
 Resource leveling resolves this kind of overallocation by moving work to a time when the resource is free. [RevoGrid Gantt](/gantt) can report the conflict or delay eligible tasks automatically, using task priority and protection rules to decide what moves. This React example shows both modes and the resulting dates.
 
-![RevoGrid Gantt resource load view showing Alex Morgan at 200% load against 100% capacity.](/blog/product-screenshots/javascript-gantt-resource-leveling.jpg)
+![RevoGrid Gantt resource load view highlighting Sam’s overallocation on Monday and Tuesday, July 13–14.](/blog/product-screenshots/javascript-gantt-resource-leveling.jpg)
 
-*The larger resource planning demo groups assignments by resource. The example below uses two tasks and one engineer so you can see exactly which dates change.*
+*The resource load view highlights July 13–14, when Sam’s two assignments total 200% of available capacity.*
 
 ## Try resource leveling in this article
 

@@ -57,7 +57,7 @@ The question is to **work with the data** or simply read it. This guide lets you
 
 Try editing a task, clicking **Due** to sort it, or selecting cells with the arrow keys.
 
-<QuickStartCdnExample />
+<div class="blog-demo-card blog-demo-card--padded"><QuickStartCdnExample /></div>
 
 [Explore more live demos](/demo/)
 

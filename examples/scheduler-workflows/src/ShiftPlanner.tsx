@@ -182,6 +182,7 @@ export function ShiftPlanner() {
       </div>
       <p role="status">{feedback}</p>
       <RevoGrid
+        hideAttribution
         ref={grid}
         className="scheduler"
         theme="material"

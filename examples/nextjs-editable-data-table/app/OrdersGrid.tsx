@@ -421,6 +421,7 @@ export default function OrdersGrid({
       )}
       <div className="grid-wrap">
         <RevoGrid
+          hideAttribution
           ref={bindGrid}
           source={source}
           columns={columns}

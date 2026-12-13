@@ -86,7 +86,7 @@ onMounted(() => {
 </script>
 
 <template>
-  <section class="calc-workspace" aria-label="Interactive sales Pivot report">
+  <section class="blog-demo-card calc-workspace" aria-label="Interactive sales Pivot report">
     <div class="calc-top">
       <div>
         <span class="calc-period">January – June 2026</span>
@@ -159,10 +159,7 @@ onMounted(() => {
 <style scoped>
 .calc-workspace {
   margin: 22px 0;
-  border: 1px solid var(--vp-c-divider);
   padding: clamp(14px, 3vw, 28px);
-  border-radius: 14px;
-  background: var(--vp-c-bg);
   color: var(--vp-c-text-1);
 }
 .calc-top {

@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="shift-planner-example"
+    class="blog-demo-card blog-demo-card--padded shift-planner-example"
     aria-label="Interactive Tuesday shift planner"
   >
     <p v-if="loadError" role="alert">

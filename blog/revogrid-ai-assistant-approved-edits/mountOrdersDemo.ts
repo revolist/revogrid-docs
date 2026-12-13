@@ -5,14 +5,20 @@ import {
   CellValidatePlugin,
   ColumnNumber,
   HistoryPlugin,
+  createAiViewHttpInterpreter,
   defineHistoryControls,
 } from '@revolist/revogrid-pro';
 import '@revolist/revogrid-pro/styles.css';
+import { demosPortalUrl } from '../../.vitepress/configs/demoPortal';
 import {
+  createOrderInterpreter,
   createOrders,
-  interpretOrderRequest,
   orderRequests,
 } from './orderScenario';
+
+const interpretOrderRequest = createOrderInterpreter(
+  createAiViewHttpInterpreter(demosPortalUrl('/api/ai-view/interpret')),
+);
 
 type OrdersDemoHosts = {
   grid: HTMLElement;
@@ -119,7 +125,7 @@ export async function mountOrdersDemo(
           field: 'amount',
           label: 'Amount',
           valueType: 'number',
-          operators: ['equal'],
+          operators: ['equal', 'greaterThan', 'lessThan'],
         },
       ],
       dataActions: {

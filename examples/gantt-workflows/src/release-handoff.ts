@@ -5,6 +5,7 @@ import '@revolist/gantt/styles.css';
 
 defineCustomElements();
 const grid = document.createElement('revo-grid');
+grid.hideAttribution = true;
 grid.style.height = '360px';
 grid.plugins = [GanttPlugin];
 grid.columns = [createDefaultTaskTableColumn('name')];

@@ -3,6 +3,7 @@ import { ExportExcelPlugin } from '@revolist/revogrid-pro';
 import { blank, fields, host, ready } from '../shared';
 defineCustomElement();
 const grid = document.createElement('revo-grid');
+grid.hideAttribution = true;
 Object.assign(grid, {
   columns: fields.map((prop) => ({ prop, name: prop })),
   source: blank(),
