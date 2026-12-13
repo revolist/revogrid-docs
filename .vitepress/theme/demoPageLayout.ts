@@ -16,11 +16,17 @@ export interface DemoFeatureBadge {
   source: string;
 }
 
+export interface DemoArticleLink {
+  label: string;
+  href: `/blog/${string}`;
+}
+
 export interface DemoPageContent {
   title: string;
   description: string;
   implementationUrl: string;
   featureBadges: readonly DemoFeatureBadge[];
+  article?: DemoArticleLink;
 }
 
 export interface DemoPageConfig extends DemoPageContent {
@@ -167,6 +173,10 @@ const DEMO_PAGE_CONTENT = {
   },
   filtering: {
     title: 'Advanced Filtering Demo',
+    article: {
+      label: 'Advanced filtering guide',
+      href: '/blog/advanced-data-grid-filtering-ecommerce-project-management',
+    },
     description:
       'Presets, quick search, expression filters, selection cascades, date rules, and numeric sliders.',
     implementationUrl:
@@ -277,6 +287,10 @@ const DEMO_PAGE_CONTENT = {
   },
   'pivot-charts': {
     title: 'Pivot Charts Dashboard Demo',
+    article: {
+      label: 'Pivot Charts tutorial',
+      href: '/blog/interactive-pivot-charts-javascript',
+    },
     description:
       'Filter a 20,000-row synthetic sales dataset and explore three linked charts above a Pivot report.',
     implementationUrl:
@@ -445,6 +459,10 @@ const DEMO_PAGE_CONTENT = {
   },
   'kanban-performance': {
     title: '50K-Task Kanban Performance Demo',
+    article: {
+      label: '50K-task Kanban tutorial',
+      href: '/blog/virtualized-kanban-board-50000-tasks',
+    },
     description:
       'Virtualize 50K tasks across ten workflow columns and two team swimlanes.',
     implementationUrl: 'https://github.com/revolist/kanban',

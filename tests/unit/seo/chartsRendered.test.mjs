@@ -21,7 +21,7 @@ test('prerendered Charts page has one descriptive title, H1, description and can
     /<title>JavaScript Charts Library &amp; Live Demos \| RevoGrid<\/title>/,
   );
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
-  assert.match(html, /<h1[^>]*>JavaScript charts\./);
+  assert.match(html, /<h1[^>]*>\s*JavaScript charts\./);
   assert.equal(meta('description').length, 1);
   assert.match(
     content(meta('description')[0]),

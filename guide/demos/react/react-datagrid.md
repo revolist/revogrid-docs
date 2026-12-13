@@ -13,7 +13,7 @@ head:
 
 # React Data Grid Demo
 
-[Explore the React Data Grid](/react-data-grid) · [Read the React getting-started guide](/guide/react/) · [Compare the best React data grids](/blog/top-5-react-datagrid-libraries-2026) · [Review Pro pricing](/pricing)
+[Explore the React Data Grid](/react-data-grid) · [Read the React getting-started guide](/guide/react/) · [Review Pro pricing](/pricing)
 
 Use this React demo to start a RevoGrid table with virtualized rows and columns, editable cells, and high-performance rendering for large datasets.
 
@@ -28,3 +28,5 @@ Use this React demo to start a RevoGrid table with virtualized rows and columns,
 </ClientOnly>
 
 [![Edit react-revogrid-start](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/react-revogrid-start-29fm5z)
+
+If you are choosing a library, [compare React data grids](/blog/top-5-react-datagrid-libraries-2026) by features, integration and licensing.

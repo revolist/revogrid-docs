@@ -69,7 +69,7 @@ import CommercialFaq from '../pro/CommercialFaq.vue'
 
 Embed self-service Pivot analytics directly in a React product. RevoGrid Pivot gives users an Excel-familiar field workflow while your application keeps control of data, permissions, saved views, navigation, and surrounding UI.
 
-[View the live Pivot demo](https://pivot.rv-grid.com/demo/) · [Get Pro Trial](/trial) · [Read the React implementation tutorial](/blog/react-pivot-table-large-datasets)
+[View the live Pivot demo](https://pivot.rv-grid.com/demo/) · [Get Pro Trial](/trial)
 
 ![React Pivot Table Component for embedded analytics](/img/pivot-preview.jpg)
 
@@ -210,4 +210,4 @@ Use the [publicly installable trial](/trial) to validate your real dataset, brow
 
 ## Evaluate the React Pivot Table
 
-[Open the live demo](https://pivot.rv-grid.com/demo/), [clone the repository](https://github.com/revolist/pivot), or [get the Pro trial](/trial). Developers ready to implement can continue with the [large-dataset React Pivot tutorial](/blog/react-pivot-table-large-datasets).
+[Open the live demo](https://pivot.rv-grid.com/demo/), [clone the repository](https://github.com/revolist/pivot), or [get the Pro trial](/trial).

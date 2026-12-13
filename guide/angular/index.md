@@ -9,7 +9,7 @@ head:
 
 # Angular Data Grid: Installation and Getting Started
 
-[Explore the Angular Data Grid](/angular-data-grid) · [Try the Angular demo](/guide/demos/angular/angular-datagrid) · [Compare the best Angular data grids](/blog/top-5-angular-data-grid-libraries-2026) · [Review Pro pricing](/pricing)
+[Explore the Angular Data Grid](/angular-data-grid) · [Try the Angular demo](/guide/demos/angular/angular-datagrid) · [Review Pro pricing](/pricing)
 
 RevoGrid shines in Angular when you want a high-performance grid without giving up framework-native templates and editors. The Angular wrapper keeps the grid convenient to use while still exposing the same core RevoGrid API.
 
@@ -109,5 +109,7 @@ Angular applications typically listen to the same RevoGrid lifecycle events as o
 - [Advanced Configuration](/guide/advanced-configuration)
 - [Event Patterns and Lifecycles](/guide/events-guide)
 - [Grid Performance and Virtualization](/guide/performance)
+
+If you are choosing a library, [compare Angular data grids](/blog/top-5-angular-data-grid-libraries-2026) by features, integration and licensing.
 
 <!--@include: ./_examples.md-->

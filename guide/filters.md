@@ -487,6 +487,7 @@ Start with [RevoGrid Pro features](/pro/#features), or open the business demos t
 
 - [Pivot analytics demo](/pivot/)
 
+To choose between text, value, range and date filters, [compare Core and Pro filters for product catalogs and project trackers](/blog/advanced-data-grid-filtering-ecommerce-project-management).
 
 ## Related docs
 

@@ -109,6 +109,7 @@
       <DemoSourcePanel
         v-if="sourceOpen && sources"
         :sources="sources"
+        :article="config.article"
         :dark="isDark"
         :overlay="embeddedHeader"
         @close="closeSource"

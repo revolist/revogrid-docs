@@ -138,7 +138,7 @@ sequenceDiagram
 
 A successful replay returns `changed` for every candidate, and History moves the entry to the other stack. If replay is rejected, the store must keep or restore all prior values; the entry stays on its current stack. RevoGrid cannot roll back your external store.
 
-This diagram describes the loaded-row workflow used below. Both Undo and Redo preserve the active sort. For records outside the loaded view, see [what happens when the source changes](#what-happens-when-the-source-changes).
+This diagram describes the loaded-row workflow used below. Both Undo and Redo preserve the active sort. For records outside the loaded view, see [what happens when the source changes](#What-happens-when-the-source-changes-).
 
 ## React example: immutable allocations
 

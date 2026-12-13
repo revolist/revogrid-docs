@@ -123,9 +123,11 @@ An **Excel-like spreadsheet in React** gives them a more direct workflow: select
 
 In this tutorial, we will build an inventory editor with [RevoGrid’s React data grid](/guide/react/). RevoGrid handles the editable grid and clipboard interactions. Our application adds inventory rules, a small undo/redo history, and saving. The example uses **RevoGrid Core**; we will explain where Pro can replace custom implementation work.
 
-<ClientOnly>
-  <div id="react-inventory-demo" class="blog-demo-card blog-demo-card--padded"><ReactInventoryDemo /></div>
-</ClientOnly>
+<div id="react-inventory-demo">
+  <ClientOnly>
+    <div class="blog-demo-card blog-demo-card--padded"><ReactInventoryDemo /></div>
+  </ClientOnly>
+</div>
 
 
 Start with **Copy sample** in the demo, click the first **Quantity** cell, and paste with **Ctrl+V** or **Cmd+V**. The three rows update quantities and prices together.

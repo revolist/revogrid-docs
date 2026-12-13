@@ -56,7 +56,7 @@ A grouped column chart compares the two months within each region. The table ret
 
 ## Follow the sales investigation
 
-Each live preview starts at the step it illustrates and uses the same sales data. The [complete example source](#complete-example-source) supplies the data and mounting code. For a larger retail dataset, open the [Pivot Charts dashboard](/demo/pivot-charts).
+Each live preview starts at the step it illustrates and uses the same sales data. The [complete example source](#Complete-example-source) supplies the data and mounting code. For a larger retail dataset, open the [Pivot Charts dashboard](/demo/pivot-charts).
 
 The buttons, breadcrumb text, and page layout are a small application shell. Aggregation, chart rendering, hierarchy drilling, linked refresh, the underlying-record dialog, and chart CSV export come from RevoGrid Pivot and Charts.
 

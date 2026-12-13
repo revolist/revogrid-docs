@@ -121,6 +121,8 @@ if (grid) {
 
 With this configuration, selecting a multi-cell range and pasting one clipboard cell writes that value into every writable cell in the selected range. Pasting multi-cell clipboard data keeps the normal matrix paste behavior. Read-only cells are skipped.
 
+See how a [React inventory editor validates pasted cells and supports undo](/blog/react-spreadsheet-copy-paste-validation-undo-redo) using application-owned history.
+
 ## Adding Rows on Paste
 
 By default, paste only applies values inside the currently available row and column range. If your workflow needs spreadsheet-style row growth when users paste more rows than the grid currently has, register `AutoAddRowsPlugin`.

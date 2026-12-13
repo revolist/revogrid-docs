@@ -111,6 +111,36 @@ export function installInterestAnalytics() {
       anchor && new URL(anchor.href).origin === location.origin
         ? classifyInterestScreen(anchor.href)
         : undefined;
+    if (
+      anchor &&
+      next?.screen_type === 'article' &&
+      /^\/blog\/[a-z0-9-]+$/.test(next.screen_id) &&
+      next.screen_id !== current &&
+      hasAnalyticsConsent(document.cookie)
+    ) {
+      const placement = anchor.closest('.demo-source')
+        ? 'source_panel'
+        : anchor.closest('.blog-related')
+          ? 'related_articles'
+          : anchor.closest('#VPContent') &&
+              !anchor.closest(
+                '.VPSidebar, .VPDocAside, .VPDocFooter, .VPFooter',
+              )
+            ? 'page_content'
+            : undefined;
+      if (placement) {
+        const target = window as Window & {
+          dataLayer?: Record<string, unknown>[];
+        };
+        target.dataLayer ??= [];
+        target.dataLayer.push({
+          event: 'article_link_click',
+          source_page: current,
+          destination_page: next.screen_id,
+          placement,
+        });
+      }
+    }
     let context = feature
       ? {
           ...classifyInterestScreen(location.href),

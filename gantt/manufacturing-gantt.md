@@ -84,6 +84,8 @@ RevoGrid Gantt keeps those fields in an editable task grid synchronized with the
 - workload warnings and resource-leveling scenarios;
 - drag and resize interaction for planner-led adjustments.
 
+Try the [Gantt working calendar example for split shifts and holidays](/blog/javascript-gantt-working-calendars) to see how non-working time changes an operation's finish date.
+
 The result is not simply a prettier schedule. A planner can trace the handoff from setup to machining, inspection, packing, and delivery while still seeing the operational reason behind a date. A supervisor can focus on one cell or shift. Customer service can understand whether a promise is exposed without reading the entire production plan.
 
 Keep ownership visible at every handoff. A changeover should have a responsible cell or crew, a material warning should identify the affected operation, and a delivery milestone should remain tied to the order the customer recognizes. When those relationships share one surface, planning meetings spend less time rebuilding context and more time deciding what to do.

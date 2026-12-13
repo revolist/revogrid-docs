@@ -88,6 +88,8 @@ page 0 -> offset 0, limit 100
 page 1 -> offset 100, limit 100
 ```
 
+For a complete backend example using RevoGrid Pro, [run server-side pagination, sorting and filtering with SQLite](/blog/javascript-data-grid-server-side-pagination-sorting-filtering).
+
 Infinite scrolling uses the same backend contract, but the trigger comes from the scroll position instead of a page button:
 
 ```txt

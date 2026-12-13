@@ -66,18 +66,26 @@
           </button>
         </div>
       </div>
-      <label class="demo-source__file"
-        ><span>File</span
-        ><select v-model.number="fileIndex" v-rv-control class="rv-control">
-          <option
-            v-for="(item, index) in current.files"
-            :key="item.path"
-            :value="index"
-          >
-            {{ item.label }}
-          </option>
-        </select></label
-      >
+      <div class="demo-source__resources">
+        <label class="demo-source__file">
+          <span>File</span>
+          <select v-model.number="fileIndex" v-rv-control class="rv-control">
+            <option
+              v-for="(item, index) in current.files"
+              :key="item.path"
+              :value="index"
+            >
+              {{ item.label }}
+            </option>
+          </select>
+        </label>
+        <a
+          v-if="article"
+          class="demo-source__article"
+          :href="withBase(article.href)"
+          >{{ article.label }}</a
+        >
+      </div>
       <div class="demo-source__code">
         <p v-if="loading">Loading source…</p>
         <div v-else-if="error">
@@ -102,6 +110,8 @@ import {
   watch,
 } from 'vue';
 import { codeToHtml } from 'shiki';
+import { withBase } from 'vitepress';
+import type { DemoArticleLink } from './demoPageLayout';
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
 import { vRvControl } from '@revolist/ui/vue-control';
 import '@revolist/ui/styles.css';
@@ -112,6 +122,7 @@ import {
 } from './demoSources';
 const props = defineProps<{
   sources: Record<DemoSourceFramework, DemoSourceEntry>;
+  article?: DemoArticleLink;
   dark: boolean;
   overlay?: boolean;
 }>();
@@ -328,9 +339,24 @@ onBeforeUnmount(() =>
   border-color: var(--vp-c-brand-1);
   color: var(--vp-c-brand-1);
 }
-.demo-source__file {
+.demo-source__resources {
+  display: flex;
+  align-items: center;
   gap: 10px;
   padding: 12px 18px;
+}
+.demo-source__file {
+  flex: 1;
+  min-width: 0;
+  gap: 10px;
+}
+.demo-source__article {
+  flex: none;
+  max-width: 45%;
+  color: var(--vp-c-brand-1);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .demo-source__file select {
   height: 34px;

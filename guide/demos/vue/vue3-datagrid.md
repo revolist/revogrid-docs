@@ -5,7 +5,7 @@ description: Start a Vue 3 Composition API data grid with RevoGrid, virtual scro
 
 # Get Started with Vue 3 Data Grid Demo - Composition API
 
-[Explore the Vue Data Grid](/vue-data-grid) · [Read the Vue getting-started guide](/guide/vue3/) · [Compare the best Vue data grids](/blog/top-5-vue-data-grid-libraries-2026) · [Review Pro pricing](/pricing)
+[Explore the Vue Data Grid](/vue-data-grid) · [Read the Vue getting-started guide](/guide/vue3/) · [Review Pro pricing](/pricing)
 
 <br />
 
@@ -23,3 +23,5 @@ import Example from '@/demo/vue/vue3-datagrid.vue';
 ::: code-group
 <<< @/demo/vue/vue3-datagrid.vue
 :::
+
+If you are choosing a library, [compare Vue data grids](/blog/top-5-vue-data-grid-libraries-2026) by features, integration and licensing.

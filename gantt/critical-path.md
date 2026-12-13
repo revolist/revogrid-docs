@@ -30,6 +30,8 @@ The result is only as trustworthy as the scheduling model. A component needs cor
 
 RevoGrid Gantt supports common dependency types, calendars, constraints, scheduling calculations, critical-path visual state, and task-table fields that can expose float or diagnostics beside the timeline.
 
+See how to [model Gantt task dependencies, lead and lag](/blog/javascript-gantt-chart-dependencies) before checking which tasks have zero slack.
+
 ## Critical does not mean important
 
 A strategically important task may have float and therefore not be schedule-critical. A small technical handoff can be critical if it sits on the controlling dependency chain. Product copy and colors should explain this difference so users do not treat the overlay as a priority score.

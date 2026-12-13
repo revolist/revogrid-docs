@@ -9,7 +9,7 @@ head:
 
 # React Data Grid: Installation and Getting Started
 
-[Explore the React Data Grid](/react-data-grid) · [Try the React demo](/guide/demos/react/react-datagrid) · [Compare the best React data grids](/blog/top-5-react-datagrid-libraries-2026) · [Review Pro pricing](/pricing)
+[Explore the React Data Grid](/react-data-grid) · [Try the React demo](/guide/demos/react/react-datagrid) · [Review Pro pricing](/pricing)
 
 RevoGrid gives React applications a fast virtualized [React data grid](/react-data-grid) without changing the core grid behavior. You pass `columns` and `source` as props, then use a ref when you need to call instance methods such as `setCellEdit`, `scrollToRow`, or `getVisibleSource`.
 
@@ -91,11 +91,15 @@ If you need to shape event-driven workflows, start with [Event Patterns and Life
 
 RevoGrid depends on browser APIs, so server-rendered React environments should load it on the client side. If your app uses Next.js or another SSR framework, render the grid in a client component or dynamically load it on the client.
 
+For a working example with save conflict recovery, see how to [mount an editable grid in Next.js and save rows to SQLite](/blog/nextjs-editable-data-table).
+
 ## Related guides
 
 - [Connect RevoGrid to an external store](/guide/external-data)
 - [Programmatic Grid Control](/guide/programmatic-control)
 - [Advanced Configuration](/guide/advanced-configuration)
 - [Grid Performance and Virtualization](/guide/performance)
+
+If you are choosing a library, [compare React data grids](/blog/top-5-react-datagrid-libraries-2026) by features, integration and licensing.
 
 <!--@include: ./_examples.md-->

@@ -52,6 +52,8 @@ rows = json.loads(
 This converts timestamps to ISO strings and missing values to JSON `null`,
 which arrives in Python callbacks as `None`.
 
+See how to [build an editable Dash grid from a DataFrame and handle edit callbacks](/blog/high-performance-data-grid-for-dash).
+
 ## Python-driven updates
 
 Return a new `source` when the application intentionally loads a different

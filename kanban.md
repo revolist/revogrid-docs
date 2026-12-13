@@ -377,6 +377,8 @@ ganttLanding:
             href: https://pro.rv-grid.com/guides/kanban/data-model/
           - label: Framework examples
             href: https://pro.rv-grid.com/guides/kanban/examples/
+          - label: Build a drag-and-drop React Kanban board
+            href: /blog/react-kanban-board-tutorial
       - title: Workflow behavior
         items:
           - label: Drag, drop, and selection
@@ -397,6 +399,8 @@ ganttLanding:
         items:
           - label: Accessibility and performance
             href: https://pro.rv-grid.com/guides/kanban/accessibility-performance/
+          - label: Virtualize a JavaScript Kanban board with 50,000 tasks
+            href: /blog/virtualized-kanban-board-50000-tasks
           - label: Kanban showcase repository
             href: https://github.com/revolist/kanban
   advancedCallout:

@@ -9,7 +9,7 @@ head:
 
 # Vue 3 Data Grid: Installation and Getting Started
 
-[Explore the Vue Data Grid](/vue-data-grid) · [Try the Vue demo](/guide/demos/vue/vue3-datagrid) · [Compare the best Vue data grids](/blog/top-5-vue-data-grid-libraries-2026) · [Review Pro pricing](/pricing)
+[Explore the Vue Data Grid](/vue-data-grid) · [Try the Vue demo](/guide/demos/vue/vue3-datagrid) · [Review Pro pricing](/pricing)
 
 RevoGrid fits naturally into Vue 3 applications when you need a fast grid with native component integrations. You can use it from either the Composition API or the Options API, and still rely on the same core RevoGrid methods and events.
 
@@ -99,5 +99,6 @@ Like the core Web Component, RevoGrid depends on browser APIs. If you use Vue in
 - [Advanced Configuration](/guide/advanced-configuration)
 - [Grid Performance and Virtualization](/guide/performance)
 
+If you are choosing a library, [compare Vue data grids](/blog/top-5-vue-data-grid-libraries-2026) by features, integration and licensing.
 
 <Examples />
