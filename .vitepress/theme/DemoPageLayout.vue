@@ -158,7 +158,6 @@ const workspaceRef = ref<HTMLElement>();
 const primaryCtaHref = ref(config.value.primaryCtaUrl);
 const sourceOpen = ref(false);
 const sourceButtonRef = ref<HTMLButtonElement>();
-let sourceReturnFocus: HTMLElement | undefined;
 const { isDark } = useData();
 const sources = computed(() => getDemoSources(props.demoId));
 
@@ -210,16 +209,14 @@ const trackImplementationOpen = () => {
     `demo_implementation_open:${props.demoId}:header`,
   );
 };
-const openSource = (event?: Event) => {
-  sourceReturnFocus =
-    event?.target instanceof HTMLElement ? event.target : sourceButtonRef.value;
+const openSource = () => {
   sourceOpen.value = true;
   trackImplementationOpen();
 };
 const closeSource = () => {
   sourceOpen.value = false;
   nextTick(() => {
-    (sourceReturnFocus ?? sourceButtonRef.value)?.focus();
+    sourceButtonRef.value?.focus({ preventScroll: true });
   });
 };
 const trackSourceFramework = (framework: DemoSourceFramework) =>
