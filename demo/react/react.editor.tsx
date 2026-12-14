@@ -26,7 +26,7 @@ const columns = [
   },
 ];
 
-function App() {
+function App({ isDark = false }: { isDark?: boolean }) {
   const [source] = useState([
     {
       name: '1',
@@ -36,7 +36,12 @@ function App() {
   const gridEditors: Editors = { [MY_EDITOR]: Editor(Button) };
   return (
     <>
-      <RevoGrid columns={columns} source={source} editors={gridEditors} />
+      <RevoGrid
+        theme={isDark ? 'darkMaterial' : 'material'}
+        columns={columns}
+        source={source}
+        editors={gridEditors}
+      />
     </>
   );
 }

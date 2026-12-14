@@ -15,9 +15,6 @@ head:
 
 Group rows in a React data grid with RevoGrid and an interactive row grouping example.
 
-<DemoWidgetFrame
-  demo="grouping-rows"
-  framework="react"
-/>
+<ReactDocsDemo example="grouping" label="React row grouping demo" :height="320" />
 
 [![Edit react-revogrid-grouping](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/react-revogrid-grouping-h5f9sh?from-embed=)

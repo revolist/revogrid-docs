@@ -27,7 +27,14 @@ const framework = computed(() => {
 </script>
 
 <template>
+  <ReactDocsDemo
+    v-if="framework === 'react'"
+    example="pro-tree"
+    label="React Pro Tree Data demo"
+    :height="560"
+  />
   <DemoWidgetFrame
+    v-else
     demo="tree"
     :framework="framework"
     title="RevoGrid Pro Tree Data demo"

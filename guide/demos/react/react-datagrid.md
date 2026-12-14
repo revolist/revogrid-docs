@@ -17,15 +17,7 @@ head:
 
 Use this React demo to start a RevoGrid table with virtualized rows and columns, editable cells, and high-performance rendering for large datasets.
 
-<ClientOnly>
-  <div class="tile">
-    
-<DemoWidgetFrame
-  demo="start"
-  framework="react"
-/>
-  </div>
-</ClientOnly>
+<ReactDocsDemo example="start" label="React data grid demo" :height="240" />
 
 [![Edit react-revogrid-start](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/react-revogrid-start-29fm5z)
 

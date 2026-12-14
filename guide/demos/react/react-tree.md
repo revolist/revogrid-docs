@@ -15,12 +15,7 @@ head:
 
 Start with the free/core tree pattern: flatten parent-child rows into display order, add a `level` field, and render indentation in a React cell template.
 
-<DemoWidgetFrame
-  demo="core-tree"
-  framework="react"
-  title="RevoGrid React core tree demo"
-  minHeight="520"
-/>
+<ReactDocsDemo example="core-tree" label="React core tree demo" :height="320" />
 
 [![Edit react-revogrid-tree](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/react-revogrid-tree-7mq6cm?from-embed=)
 
@@ -28,11 +23,6 @@ Start with the free/core tree pattern: flatten parent-child rows into display or
 
 RevoGrid Pro adds `TreeDataPlugin` when you need built-in expand and collapse controls, hierarchy-aware row visibility, sticky parent rows, row selection integration, row drag integration, filtering, sorting, and virtualization over advanced tree structures.
 
-<DemoWidgetFrame
-  demo="tree"
-  framework="react"
-  title="RevoGrid React Pro Tree Data demo"
-  minHeight="620"
-/>
+<ReactDocsDemo example="pro-tree" label="React Pro Tree Data demo" :height="560" />
 
 Use the full [React Tree Data guide](/guide/react/tree) for both approaches and the [Advanced Tree Data guide](/guide/tree-data) for the complete Pro tree model.

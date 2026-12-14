@@ -2,7 +2,7 @@
   <main class="rg-home">
     <HomeHeroSection :hero="data.hero" />
     <HomeStatsTrust :section="data.trust" />
-    <HomeAudienceStrip :section="data.recommended" />
+    <HomeAudienceStrip v-if="data.recommended" :section="data.recommended" />
     <HomeDemoGallery v-if="data.demos" :section="data.demos" />
     <HomeCapabilities :section="data.capabilities" />
     <HomeAssistantSection v-if="data.assistant" :section="data.assistant" />
@@ -54,6 +54,10 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 
 .rg-home > section[class] {
   border-block: 0;
+}
+
+.rg-home > .trusted-logo-strip + .rg-showcase-section {
+  padding-block-start: 16px;
 }
 
 .rg-home .rg-product-link {

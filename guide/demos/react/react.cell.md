@@ -9,10 +9,7 @@ head:
 
 # React Custom Cell Template Demo
 
-<DemoWidgetFrame
-  demo="cell-template"
-  framework="react"
-/>
+<ReactDocsDemo example="cell" label="React custom cell template demo" :height="200" />
 
 [![Edit react-revogrid-cell](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/react-revogrid-cell-jgt3mv)
 

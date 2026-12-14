@@ -13,12 +13,7 @@ head:
 
 RevoGrid gives React applications a fast virtualized [React data grid](/react-data-grid) without changing the core grid behavior. You pass `columns` and `source` as props, then use a ref when you need to call instance methods such as `setCellEdit`, `scrollToRow`, or `getVisibleSource`.
 
-<DemoWidgetFrame
-  demo="hr"
-  framework="react"
-  title="RevoGrid getting started demo"
-  minHeight="600"
-/>
+<ReactDocsDemo example="hr" label="React HR grid demo" :height="600" />
 
 
 <!--@include: ./_install.md-->
@@ -39,11 +34,7 @@ In React, the most maintainable pattern is:
 - update `source` from application state
 - use grid methods for imperative actions instead of reaching into internal DOM
 
-<DemoWidgetFrame
-  demo="getting-started"
-  framework="react"
-  title="RevoGrid getting started demo"
-/>
+<ReactDocsDemo example="start" label="React getting started demo" :height="200" />
 
 ## Accessing grid instance methods
 

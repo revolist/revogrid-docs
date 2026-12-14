@@ -11,12 +11,7 @@ head:
 
 React applications can start with a free/core tree table by deriving a flat display list in state and rendering indentation through a React cell template.
 
-<DemoWidgetFrame
-  demo="core-tree"
-  framework="react"
-  title="RevoGrid React core tree demo"
-  minHeight="520"
-/>
+<ReactDocsDemo example="core-tree" label="React core tree demo" :height="320" />
 
 <!--@include: ../parts/_tree-data-core.md-->
 

@@ -1,5 +1,5 @@
 // https://vitepress.dev/guide/custom-theme
-import { h } from 'vue';
+import { defineAsyncComponent, h } from 'vue';
 import type { Theme } from 'vitepress';
 import DefaultTheme from 'vitepress/theme';
 import BlogArticleMeta from '../../blog/BlogArticleMeta.vue';
@@ -77,6 +77,10 @@ export default {
     app.component('Mermaid', Mermaid);
     app.component('ProDemoFrame', ProDemoFrame);
     app.component('DemoWidgetFrame', DemoWidgetFrame);
+    app.component(
+      'ReactDocsDemo',
+      defineAsyncComponent(() => import('../../demo/react/ReactDocsDemo.vue')),
+    );
     app.component('DemoPageLayout', DemoPageLayout);
     app.component('QuickStartCdnExample', QuickStartCdnExample);
     app.component('TreeDataProDemo', TreeDataProDemo);

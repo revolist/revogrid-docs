@@ -16,7 +16,7 @@ const columns = [
   },
 ];
 
-function App() {
+function App({ isDark = false }: { isDark?: boolean }) {
   const [source] = useState([
     {
       name: '1',
@@ -29,7 +29,11 @@ function App() {
   ]);
   return (
     <>
-      <RevoGrid columns={columns} source={source} />
+      <RevoGrid
+        theme={isDark ? 'darkMaterial' : 'material'}
+        columns={columns}
+        source={source}
+      />
     </>
   );
 }

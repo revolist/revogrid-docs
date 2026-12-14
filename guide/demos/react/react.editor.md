@@ -13,10 +13,7 @@ head:
 RevoGrid allows for even more complex custom editors by passing data and handling events like onChange or onBlur. You can create more interactive editors such as input fields, checkboxes, or dropdowns that allow users to update cell values directly.
 
     
-<DemoWidgetFrame
-  demo="cell-editor"
-  framework="react"
-/>
+<ReactDocsDemo example="editor" label="React custom cell editor demo" :height="200" />
 
 [![Edit react-revogrid-editor](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/react-revogrid-cell-vdjyp2)
 

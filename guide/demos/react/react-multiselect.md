@@ -15,9 +15,6 @@ head:
 
 Use this React demo to render a multiselect data grid with RevoGrid and virtualized selection behavior.
 
-<DemoWidgetFrame
-  demo="multiselect"
-  framework="react"
-/>
+<ReactDocsDemo example="multiselect" label="React multiselect grid demo" :height="320" />
 
 [![Edit react-revogrid-multiselect](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/react-revogrid-multiselect-mgy263)
