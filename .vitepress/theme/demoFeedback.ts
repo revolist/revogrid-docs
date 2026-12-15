@@ -110,6 +110,20 @@ const pivotVerification = {
   ],
 } as const;
 
+const workbookVerification = {
+  docsUrl: '/pro/',
+  verificationOptions: [
+    { code: 'own_workbook', label: 'Try it with my own workbook' },
+    {
+      code: 'formula_import_export',
+      label: 'Check formulas, import and export',
+    },
+    { code: 'framework_integration', label: 'See an integration example' },
+    { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+    { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+  ],
+} as const;
+
 const showcaseVerification = Object.fromEntries(
   ADVANCED_GRID_SHOWCASES.map(({ id }) => [id, gridVerification]),
 ) as Record<AdvancedGridShowcaseId, typeof gridVerification>;
@@ -250,19 +264,8 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },
-  excel: {
-    docsUrl: '/pro/',
-    verificationOptions: [
-      { code: 'own_workbook', label: 'Try it with my own workbook' },
-      {
-        code: 'formula_import_export',
-        label: 'Check formulas, import and export',
-      },
-      { code: 'framework_integration', label: 'See an integration example' },
-      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
-      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
-    ],
-  },
+  excel: workbookVerification,
+  'excel-workbook': workbookVerification,
   pivot: pivotVerification,
   'pivot-charts': pivotVerification,
   'pivot-financial': pivotVerification,

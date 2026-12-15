@@ -273,6 +273,18 @@ const DEMO_PAGE_CONTENT = {
       { label: 'Presence', source: 'Shared spreadsheet presence model' },
     ],
   },
+  'excel-workbook': {
+    title: 'Excel Workbook',
+    description:
+      'Plan Northstar’s operating budget across four linked sheets. Edit formulas, review expenses, and export the workbook to Excel.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-excel-workbook',
+    featureBadges: [
+      { label: 'Cross-sheet formulas', source: 'FormulaPlugin' },
+      { label: 'Worksheet tabs', source: 'defineWorksheetTabs' },
+      { label: 'Excel export', source: 'ExcelJS' },
+    ],
+  },
   pivot: {
     title: 'JavaScript Pivot Table Demo',
     description:

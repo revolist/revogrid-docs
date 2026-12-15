@@ -69,6 +69,7 @@ const demoSeoFiles = [
   'property-booking.md',
   'planning.md',
   'excel.md',
+  'excel-workbook.md',
 ] as const;
 const pivotHeaderStyleSource = readFileSync(
   new URL(
@@ -524,6 +525,7 @@ test('groups demo navigation by plan and Pro Advanced product family', () => {
           '/demo/audit-history',
           '/demo/task-board',
           '/demo/excel',
+          '/demo/excel-workbook',
         ],
       },
     ],
@@ -573,6 +575,7 @@ test('groups demo navigation by plan and Pro Advanced product family', () => {
         links: [
           '/demo/scheduler-basic',
           '/demo/calendar',
+          '/demo/studio-launch-planner',
           '/demo/property-booking',
           '/demo/event-scheduler',
         ],

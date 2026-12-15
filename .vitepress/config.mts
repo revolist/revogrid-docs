@@ -85,6 +85,8 @@ const revogridDemosRoot = path.resolve(
   import.meta.dirname,
   '../revogrid-demos',
 );
+const excelWorkbookRoot =
+  path.join(revogridDemosRoot, 'pro-excel-workbook') + path.sep;
 const revogridDemoDataSuffix = '.revogrid-demo-source.ts';
 const localProPackageRoot = path.resolve(
   revogridProWorkspaceRoot,
@@ -144,7 +146,7 @@ const localProPackageAliases = useLocalProPackages
         replacement: path.resolve(localProPackageRoot, 'dist/revogrid-pro.css'),
       },
       {
-        find: /^@revolist\/revogrid-pro$/,
+        find: /^@revolist\/revogrid-pro(?:\/worksheet-tabs)?$/,
         replacement: path.resolve(localProPackageRoot, 'dist/revogrid-pro.js'),
       },
       ...standaloneProductNames.flatMap((productName) => {
@@ -615,6 +617,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     sidebar: sidebarEn,
   },
   vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData(source: string, filename: string) {
+            if (filename !== path.join(excelWorkbookRoot, 'src/workbook.scss'))
+              return source;
+            // Keep the standalone demo's document styles inside the workbook.
+            return source.replace(/^body\s*\{/m, '.northstar {');
+          },
+        },
+      },
+    },
     oxc: {
       jsx: {
         runtime: 'automatic',
@@ -622,10 +636,26 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     },
     plugins: [
       {
-        name: 'revogrid-published-ai-agent',
+        name: 'revogrid-published-demo-trial',
         enforce: 'pre',
         resolveId(source, importer) {
           if (useLocalProPackages || !importer) return null;
+          const workbookSource = importer.startsWith(excelWorkbookRoot);
+          const workbookRoute = importer.includes('/demo/excel-workbook.md');
+          if (
+            (workbookSource || workbookRoute) &&
+            /^@revolist\/revogrid-pro(?:\/(?:worksheet-tabs|styles\.css))?$/.test(
+              source,
+            )
+          ) {
+            return this.resolve(
+              source.replace('revogrid-pro', 'rv-workbook-trial'),
+              importer,
+              {
+                skipSelf: true,
+              },
+            );
+          }
           if (
             source === '@revolist/revogrid-pro' &&
             importer.startsWith(
@@ -729,6 +759,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           ? []
           : [
               '@revolist/revogrid-pro',
+              '@revolist/rv-workbook-trial',
+              '@revolist/rv-workbook-trial/worksheet-tabs',
               '@revolist/gantt',
               '@revolist/kanban',
               '@revolist/pivot',
@@ -737,6 +769,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '@braintree/sanitize-url',
         'dayjs',
         'debug',
+        'exceljs',
         'cytoscape-cose-bilkent',
         'cytoscape',
         'numeral',

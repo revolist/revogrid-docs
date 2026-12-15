@@ -158,6 +158,41 @@ test.describe('shared docs shell scenarios', () => {
     );
   });
 
+  test('demo search lists Excel Workbook and Collaboration separately', async ({
+    page,
+  }) => {
+    await page.goto('/demo/', { waitUntil: 'domcontentloaded' });
+    const navigation = page.getByRole('complementary', {
+      name: 'Demo examples',
+    });
+    await navigation
+      .getByRole('searchbox', { name: 'Find a demo' })
+      .fill('Excel');
+    const workbookLink = navigation.getByRole('link', {
+      name: /Excel Workbook/,
+    });
+    await expect(workbookLink).toHaveAttribute('href', '/demo/excel-workbook');
+    await expect(
+      navigation.getByRole('link', { name: /Collaboration/ }),
+    ).toHaveAttribute('href', '/demo/excel');
+
+    await workbookLink.click();
+    await expect(page).toHaveURL(/\/demo\/excel-workbook$/);
+    const workbook = page.locator('.excel-workbook-demo');
+    await expect(workbook.locator('revo-grid')).toBeVisible();
+    await expect(
+      workbook.getByRole('button', { name: 'Export XLSX' }),
+    ).toBeEnabled();
+    await workbook
+      .getByRole('navigation', { name: 'Worksheets' })
+      .getByRole('button', { name: 'Expenses', exact: true })
+      .click();
+    await expect(workbook.locator('revo-grid')).toHaveAttribute(
+      'aria-label',
+      'Expenses',
+    );
+  });
+
   test('SHELL-04: framework/file selection persists without replacing the live workspace', async ({
     page,
   }) => {

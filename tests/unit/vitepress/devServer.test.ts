@@ -60,6 +60,7 @@ test('Vite loads supporting demo source as raw text', async (t) => {
     ['project-tracker', 'pro-project-table/src/project-tracker.scss'],
     ['audit-history', 'composables/useRandomData.ts'],
     ['excel', 'pro-excel/src/spreadsheet/models.ts'],
+    ['excel-workbook', 'pro-excel-workbook/src/workbook-file.ts'],
     [
       'pivot',
       'pro-advanced-pivot/src/financial-pivot-header/financial-pivot-header.scss',

@@ -231,6 +231,13 @@ const featureGroups = [
         'Data grid',
       ]),
       createItem(
+        'excel-workbook',
+        'Excel Workbook',
+        PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
+        'grid',
+        ['Spreadsheet', 'Formulas', 'XLSX'],
+      ),
+      createItem(
         'service-visits',
         'Visit Planner',
         PRODUCT_CATALOG.demos['service-visits'].pageUrl,

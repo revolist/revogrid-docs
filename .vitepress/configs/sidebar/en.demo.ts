@@ -285,6 +285,10 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
         text: demoSidebarText('excel'),
         link: '/demo/excel',
       },
+      {
+        text: demoSidebarText('excel-workbook'),
+        link: '/demo/excel-workbook',
+      },
     ],
   },
   {

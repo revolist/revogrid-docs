@@ -45,6 +45,7 @@ export type DemoId =
   | 'row-master'
   | 'tree-data'
   | 'excel'
+  | 'excel-workbook'
   | 'pivot'
   | 'pivot-charts'
   | 'pivot-financial'
@@ -605,6 +606,13 @@ const demos = {
     planId: 'pro-lite',
     status: 'stable',
     pageUrl: '/demo/excel',
+  },
+  'excel-workbook': {
+    id: 'excel-workbook',
+    title: 'Excel Workbook',
+    planId: 'pro-lite',
+    status: 'stable',
+    pageUrl: '/demo/excel-workbook',
   },
   pivot: {
     id: 'pivot',
