@@ -75,6 +75,15 @@ const ExcelWorkbook = defineAsyncComponent(() =>
   border-radius: 0;
 }
 
+.excel-workbook-demo :deep(.filter-excel-actions .rv-btn-primary) {
+  background-color: #2563eb;
+  color: #fff;
+}
+
+.excel-workbook-demo :deep(.filter-excel-actions .rv-btn-primary:is(:hover, :active)) {
+  background-color: #1d4ed8;
+}
+
 /* Use same-origin SVG masks so the icons retain currentColor in either theme. */
 .excel-workbook-demo :deep(.northstar button[data-icon]::before),
 .excel-workbook-demo :deep(.northstar .rv-history-controls button::before) {
