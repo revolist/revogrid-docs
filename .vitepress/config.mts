@@ -636,48 +636,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     },
     plugins: [
       {
-        name: 'revogrid-published-demo-trial',
-        enforce: 'pre',
-        resolveId(source, importer) {
-          if (useLocalProPackages || !importer) return null;
-          const workbookSource = importer.startsWith(excelWorkbookRoot);
-          const workbookRoute = importer.includes('/demo/excel-workbook.md');
-          if (
-            (workbookSource || workbookRoute) &&
-            /^@revolist\/revogrid-pro(?:\/(?:worksheet-tabs|styles\.css))?$/.test(
-              source,
-            )
-          ) {
-            return this.resolve(
-              source.replace('revogrid-pro', 'rv-workbook-trial'),
-              importer,
-              {
-                skipSelf: true,
-              },
-            );
-          }
-          if (
-            source === '@revolist/revogrid-pro' &&
-            importer.startsWith(
-              path.join(revogridDemosRoot, 'pro-ai-agent') + path.sep,
-            )
-          ) {
-            return this.resolve('@revolist/rv-pro-trial', importer, {
-              skipSelf: true,
-            });
-          }
-          if (
-            source === '@revolist/revogrid-pro/styles.css' &&
-            importer.includes('/demo/ai-agent.md')
-          ) {
-            return this.resolve('@revolist/rv-pro-trial/styles.css', importer, {
-              skipSelf: true,
-            });
-          }
-          return null;
-        },
-      },
-      {
         // VitePress reserves `*.data.ts` for content loaders. Demo datasets are
         // regular source modules, so resolve them under a non-reserved filename.
         name: 'revogrid-demo-data-source',
@@ -759,8 +717,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           ? []
           : [
               '@revolist/revogrid-pro',
-              '@revolist/rv-workbook-trial',
-              '@revolist/rv-workbook-trial/worksheet-tabs',
               '@revolist/gantt',
               '@revolist/kanban',
               '@revolist/pivot',
@@ -794,6 +750,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       // Preact runtime, so duplicate UI copies also split popup hooks from rendering.
       dedupe: [
         '@revolist/revogrid',
+        '@revolist/revogrid-pro',
         '@revolist/vue3-datagrid',
         '@revolist/scheduler',
         '@revolist/ui',

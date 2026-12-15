@@ -191,6 +191,9 @@ test.describe('shared docs shell scenarios', () => {
       'aria-label',
       'Expenses',
     );
+    await expect(
+      workbook.getByText('Trial version of RevoGrid Pro', { exact: true }),
+    ).toHaveCount(0);
   });
 
   test('SHELL-04: framework/file selection persists without replacing the live workspace', async ({
