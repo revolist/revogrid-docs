@@ -1,4 +1,3 @@
-// vue.row-grouping.vue
 <template>
   <button
     style="
@@ -8,7 +7,7 @@
     "
     @click="toggleGrouping"
   >
-    Expand all
+    {{ expanded ? 'Collapse all' : 'Expand all' }}
   </button>
   <br />
   <br />

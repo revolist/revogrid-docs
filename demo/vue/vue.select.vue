@@ -75,6 +75,7 @@ const columns = computed(() => {
       columnTemplate: (h) => {
         let inputVNode = h('input', {
           type: 'checkbox',
+          class: 'selection-checkbox',
           indeterminate: status === 1,
           checked: status > 1 || undefined,
           onChange: (e) => selectAll(e.target.checked),
@@ -84,6 +85,7 @@ const columns = computed(() => {
       cellTemplate: (h, { model, prop, rowIndex }) => {
         const inputVNode = h('input', {
           type: 'checkbox',
+          class: 'selection-checkbox',
           key: rowIndex,
           checked: model.selected || undefined,
           onChange: (e) => selectSingle(model, e.target.checked),
@@ -96,3 +98,9 @@ const columns = computed(() => {
 });
 const rows = ref(generateFakeDataRows(10000));
 </script>
+
+<style scoped>
+:deep(.selection-checkbox) {
+  margin-inline-end: 8px;
+}
+</style>

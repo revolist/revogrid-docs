@@ -7,18 +7,28 @@ head:
       content: Vue 3 data grid, RevoGrid Vue 3, Vue grid instance methods, Vue editable data grid, Vue virtual grid
 ---
 
+<script setup lang="ts">
+import { defineAsyncComponent } from 'vue';
+
+const VueHrDemo = defineAsyncComponent(
+  () => import('@revogrid-demos/core-free/src/hr.vue'),
+);
+const VueGettingStartedDemo = defineAsyncComponent(
+  () => import('../../demo/vue/vue3-datagrid.vue'),
+);
+</script>
+
 # Vue 3 Data Grid: Installation and Getting Started
 
 [Explore the Vue Data Grid](/vue-data-grid) · [Try the Vue demo](/guide/demos/vue/vue3-datagrid) · [Review Pro pricing](/pricing)
 
 RevoGrid fits naturally into Vue 3 applications when you need a fast grid with native component integrations. You can use it from either the Composition API or the Options API, and still rely on the same core RevoGrid methods and events.
 
-<DemoWidgetFrame
-  demo="hr"
-  framework="vue"
-  title="RevoGrid getting started demo"
-  minHeight="600"
-/>
+<div class="vue-hr-demo" role="region" aria-label="Vue HR grid demo">
+  <ClientOnly>
+    <VueHrDemo />
+  </ClientOnly>
+</div>
 
 ::: info
 This guide assumes your Vue project already exists. If not, start with the official [Vue quick start](https://vuejs.org/guide/quick-start).
@@ -27,11 +37,11 @@ This guide assumes your Vue project already exists. If not, start with the offic
 <!--@include: ./_install.md-->
 
 
-<DemoWidgetFrame
-  demo="getting-started"
-  framework="vue"
-  title="RevoGrid getting started demo"
-/>
+<div class="example-container vue-start-demo" role="region" aria-label="Vue getting started demo">
+  <ClientOnly>
+    <VueGettingStartedDemo />
+  </ClientOnly>
+</div>
 
 
 ## Composition API setup
@@ -102,3 +112,38 @@ Like the core Web Component, RevoGrid depends on browser APIs. If you use Vue in
 If you are choosing a library, [compare Vue data grids](/blog/top-5-vue-data-grid-libraries-2026) by features, integration and licensing.
 
 <Examples />
+
+<style scoped>
+.vue-hr-demo {
+  box-sizing: border-box;
+  height: 640px;
+  margin-block: 16px;
+  padding: 12px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+}
+
+.vue-hr-demo :deep(.hr-performance) {
+  display: none;
+}
+
+.vue-start-demo {
+  height: 120px;
+  margin-block: 16px;
+}
+
+.vue-start-demo :deep(revo-grid) {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 640px) {
+  .vue-hr-demo {
+    height: auto;
+    padding: 8px;
+  }
+}
+</style>
