@@ -1,4 +1,4 @@
-# RevoGrid Documentation v4.33.0
+# RevoGrid Documentation v4.34.0
 
 ## AutoAddRowsPlugin
 
@@ -34,16 +34,16 @@ new AutoAddRowsPlugin(revogrid: HTMLRevoGridElement, providers: PluginProviders)
 
 ##### Defined in
 
-[src/plugins/add-rows-on-paste.plugin.ts:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/add-rows-on-paste.plugin.ts#L9)
+[src/plugins/add-rows-on-paste.plugin.ts:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/add-rows-on-paste.plugin.ts#L9)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L26) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L26) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -76,7 +76,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -98,7 +98,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -120,7 +120,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L114)
+[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L114)
 
 ***
 
@@ -156,7 +156,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -182,7 +182,7 @@ handleBeforePasteApply(event: CustomEvent<{
 
 ##### Defined in
 
-[src/plugins/add-rows-on-paste.plugin.ts:16](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/add-rows-on-paste.plugin.ts#L16)
+[src/plugins/add-rows-on-paste.plugin.ts:16](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/add-rows-on-paste.plugin.ts#L16)
 
 ***
 
@@ -210,7 +210,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -254,7 +254,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -297,22 +297,22 @@ new AutoSizeColumnPlugin(
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L76)
+[src/plugins/column.auto-size.plugin.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L76)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Description | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| `autoSizeColumns` | `public` | `null` \| `Partial`\<`AutoSizeColumns`\> | `null` | - | - | [src/plugins/column.auto-size.plugin.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L65) |
-| `config?` | `public` | [`AutoSizeColumnConfig`](TypeAlias.AutoSizeColumnConfig.md) | `undefined` | - | - | [src/plugins/column.auto-size.plugin.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L79) |
-| `dataReject` | `public` | `null` \| `Reject` | `null` | - | - | [src/plugins/column.auto-size.plugin.ts:74](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L74) |
-| `dataResolve` | `public` | `null` \| `Resolve` | `null` | for edge case when no columns defined before data | - | [src/plugins/column.auto-size.plugin.ts:73](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L73) |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | - | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `letterBlockSize` | `readonly` | `number` | `undefined` | - | - | [src/plugins/column.auto-size.plugin.ts:67](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L67) |
-| `precsizeCalculationArea` | `readonly` | `HTMLElement` | `undefined` | for config option when preciseSize enabled | - | [src/plugins/column.auto-size.plugin.ts:70](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L70) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/column.auto-size.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L78) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | - | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `autoSizeColumns` | `public` | `null` \| `Partial`\<`AutoSizeColumns`\> | `null` | - | - | [src/plugins/column.auto-size.plugin.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L65) |
+| `config?` | `public` | [`AutoSizeColumnConfig`](TypeAlias.AutoSizeColumnConfig.md) | `undefined` | - | - | [src/plugins/column.auto-size.plugin.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L79) |
+| `dataReject` | `public` | `null` \| `Reject` | `null` | - | - | [src/plugins/column.auto-size.plugin.ts:74](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L74) |
+| `dataResolve` | `public` | `null` \| `Resolve` | `null` | for edge case when no columns defined before data | - | [src/plugins/column.auto-size.plugin.ts:73](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L73) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | - | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `letterBlockSize` | `readonly` | `number` | `undefined` | - | - | [src/plugins/column.auto-size.plugin.ts:67](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L67) |
+| `precsizeCalculationArea` | `readonly` | `HTMLElement` | `undefined` | for config option when preciseSize enabled | - | [src/plugins/column.auto-size.plugin.ts:70](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L70) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/column.auto-size.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L78) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | - | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -345,29 +345,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
-
-***
-
-#### afterEditAll()
-
-```ts
-afterEditAll(e: EditEvent): void
-```
-
-##### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `e` | `EditEvent` |
-
-##### Returns
-
-`void`
-
-##### Defined in
-
-[src/plugins/column.auto-size.plugin.ts:227](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L227)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -389,7 +367,29 @@ afteredit(e: EditEvent): void
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:195](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L195)
+[src/plugins/column.auto-size.plugin.ts:195](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L195)
+
+***
+
+#### afterEditAll()
+
+```ts
+afterEditAll(e: EditEvent): void
+```
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `e` | `EditEvent` |
+
+##### Returns
+
+`void`
+
+##### Defined in
+
+[src/plugins/column.auto-size.plugin.ts:227](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L227)
 
 ***
 
@@ -405,7 +405,7 @@ clearPromise(): void
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:298](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L298)
+[src/plugins/column.auto-size.plugin.ts:298](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L298)
 
 ***
 
@@ -427,7 +427,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -449,7 +449,7 @@ columnSet(columns: Record<DimensionCols, ColumnRegular<ColumnProp, DataType<any,
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:271](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L271)
+[src/plugins/column.auto-size.plugin.ts:271](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L271)
 
 ***
 
@@ -471,7 +471,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:327](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L327)
+[src/plugins/column.auto-size.plugin.ts:327](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L327)
 
 ***
 
@@ -507,7 +507,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -530,7 +530,7 @@ getColumnSize(index: number, type: DimensionCols): number
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:249](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L249)
+[src/plugins/column.auto-size.plugin.ts:249](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L249)
 
 ***
 
@@ -552,7 +552,7 @@ getLength(len?: any): number
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:176](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L176)
+[src/plugins/column.auto-size.plugin.ts:176](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L176)
 
 ***
 
@@ -568,7 +568,7 @@ initiatePresizeElement(): HTMLElement
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:307](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L307)
+[src/plugins/column.auto-size.plugin.ts:307](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L307)
 
 ***
 
@@ -590,7 +590,7 @@ isRangeEdit(e: EditEvent): e is BeforeRangeSaveDataDetails
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:303](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L303)
+[src/plugins/column.auto-size.plugin.ts:303](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L303)
 
 ***
 
@@ -618,7 +618,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -640,7 +640,7 @@ setSource(source: DataType[]): Promise<void>
 
 ##### Defined in
 
-[src/plugins/column.auto-size.plugin.ts:141](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.auto-size.plugin.ts#L141)
+[src/plugins/column.auto-size.plugin.ts:141](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.auto-size.plugin.ts#L141)
 
 ***
 
@@ -684,7 +684,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -730,16 +730,16 @@ new BasePlugin(revogrid: HTMLRevoGridElement, providers: PluginProviders): BaseP
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L24)
+[src/plugins/base.plugin.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L24)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L26) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L26) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -768,7 +768,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -786,7 +786,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -808,7 +808,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L114)
+[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L114)
 
 ***
 
@@ -840,7 +840,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -864,7 +864,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -904,7 +904,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -943,18 +943,18 @@ new ColumnMovePlugin(revogrid: HTMLRevoGridElement, providers: PluginProviders):
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:99](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L99)
+[src/plugins/moveColumn/column.drag.plugin.ts:99](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L99)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `localSubscriptions` | `readonly` | `LocalSubscriptions` | `{}` | - | [src/plugins/moveColumn/column.drag.plugin.ts:97](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L97) |
-| `orderUi` | `readonly` | `ColumnOrderHandler` | `undefined` | - | [src/plugins/moveColumn/column.drag.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L96) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L26) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `localSubscriptions` | `readonly` | `LocalSubscriptions` | `{}` | - | [src/plugins/moveColumn/column.drag.plugin.ts:97](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L97) |
+| `orderUi` | `readonly` | `ColumnOrderHandler` | `undefined` | - | [src/plugins/moveColumn/column.drag.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L96) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L26) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -987,7 +987,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -1003,7 +1003,7 @@ clearOrder(): void
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:306](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L306)
+[src/plugins/moveColumn/column.drag.plugin.ts:306](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L306)
 
 ***
 
@@ -1025,7 +1025,7 @@ Clearing subscription
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:316](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L316)
+[src/plugins/moveColumn/column.drag.plugin.ts:316](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L316)
 
 ***
 
@@ -1047,7 +1047,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L114)
+[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L114)
 
 ***
 
@@ -1069,7 +1069,7 @@ doMove(e: MouseEvent): void
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:186](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L186)
+[src/plugins/moveColumn/column.drag.plugin.ts:186](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L186)
 
 ***
 
@@ -1091,7 +1091,7 @@ dragStart(__namedParameters: DragStartEventDetails): void
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:128](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L128)
+[src/plugins/moveColumn/column.drag.plugin.ts:128](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L128)
 
 ***
 
@@ -1127,7 +1127,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -1149,7 +1149,7 @@ move(e: MouseEvent): void
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:224](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L224)
+[src/plugins/moveColumn/column.drag.plugin.ts:224](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L224)
 
 ***
 
@@ -1171,7 +1171,7 @@ onMouseOut(_: MouseEvent): void
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:235](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L235)
+[src/plugins/moveColumn/column.drag.plugin.ts:235](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L235)
 
 ***
 
@@ -1193,7 +1193,7 @@ onMouseUp(e: MouseEvent): void
 
 ##### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:238](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L238)
+[src/plugins/moveColumn/column.drag.plugin.ts:238](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L238)
 
 ***
 
@@ -1221,7 +1221,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -1265,7 +1265,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -1302,23 +1302,25 @@ new DataStore<T, ST>(type: ST, storeData?: DSourceState<T, ST>): DataStore<T, ST
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:57](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L57)
+[src/store/dataSource/data.store.ts:57](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L57)
 
 ### Accessors
 
 #### store
 
+##### Get Signature
+
 ```ts
 get store(): Observable<DSourceState<T, ST>>
 ```
 
-##### Returns
+###### Returns
 
 [`Observable`](TypeAlias.Observable.md)\<[`DSourceState`](TypeAlias.DSourceState.md)\<`T`, `ST`\>\>
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:54](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L54)
+[src/store/dataSource/data.store.ts:54](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L54)
 
 ### Methods
 
@@ -1340,7 +1342,7 @@ addTrimmed(some: Partial<Trimmed>): void
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:174](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L174)
+[src/store/dataSource/data.store.ts:174](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L174)
 
 ***
 
@@ -1366,7 +1368,7 @@ onProxyOrderChange(callback: (order: number[], change: ProxyOrderChange) => void
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L75)
+[src/store/dataSource/data.store.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L75)
 
 ***
 
@@ -1382,7 +1384,7 @@ refresh(): void
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:215](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L215)
+[src/store/dataSource/data.store.ts:215](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L215)
 
 ***
 
@@ -1404,7 +1406,7 @@ setData(input: Partial<DSourceState<T, ST>>): void
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:205](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L205)
+[src/store/dataSource/data.store.ts:205](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L205)
 
 ***
 
@@ -1429,7 +1431,7 @@ Releasing the state restores the current proxy order with all trims applied.
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:184](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L184)
+[src/store/dataSource/data.store.ts:184](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L184)
 
 ***
 
@@ -1452,7 +1454,7 @@ setSourceData(items: Record<number, any>, mutate: boolean): void
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:200](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L200)
+[src/store/dataSource/data.store.ts:200](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L200)
 
 ***
 
@@ -1492,7 +1494,7 @@ full data source update
 
 ##### Defined in
 
-[src/store/dataSource/data.store.ts:122](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L122)
+[src/store/dataSource/data.store.ts:122](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L122)
 
 ***
 
@@ -1518,14 +1520,14 @@ new DimensionStore(type: MultiDimensionType): DimensionStore
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:73](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L73)
+[src/store/dimension/dimension.store.ts:73](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L73)
 
 ### Properties
 
 | Property | Modifier | Type | Defined in |
 | ------ | ------ | ------ | ------ |
-| `store` | `readonly` | [`Observable`](TypeAlias.Observable.md)\<[`DimensionSettingsState`](Interface.DimensionSettingsState.md)\> | [src/store/dimension/dimension.store.ts:64](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L64) |
-| `type` | `readonly` | [`MultiDimensionType`](TypeAlias.MultiDimensionType.md) | [src/store/dimension/dimension.store.ts:73](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L73) |
+| `store` | `readonly` | [`Observable`](TypeAlias.Observable.md)\<[`DimensionSettingsState`](Interface.DimensionSettingsState.md)\> | [src/store/dimension/dimension.store.ts:64](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L64) |
+| `type` | `readonly` | [`MultiDimensionType`](TypeAlias.MultiDimensionType.md) | [src/store/dimension/dimension.store.ts:73](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L73) |
 
 ### Methods
 
@@ -1550,7 +1552,7 @@ Apply source-indexed row definitions in the full row order before trimming.
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:180](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L180)
+[src/store/dimension/dimension.store.ts:180](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L180)
 
 ***
 
@@ -1575,7 +1577,7 @@ Reconcile heights with the committed proxy order, regardless of active trims.
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:257](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L257)
+[src/store/dimension/dimension.store.ts:257](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L257)
 
 ***
 
@@ -1591,7 +1593,7 @@ dispose(): void
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:116](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L116)
+[src/store/dimension/dimension.store.ts:116](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L116)
 
 ***
 
@@ -1607,7 +1609,7 @@ drop(): void
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:126](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L126)
+[src/store/dimension/dimension.store.ts:126](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L126)
 
 ***
 
@@ -1623,7 +1625,7 @@ getCurrentState(): DimensionSettingsState
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:101](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L101)
+[src/store/dimension/dimension.store.ts:101](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L101)
 
 ***
 
@@ -1650,7 +1652,7 @@ previewRowOrder(
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:279](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L279)
+[src/store/dimension/dimension.store.ts:279](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L279)
 
 ***
 
@@ -1679,7 +1681,7 @@ Source replacement restores physical index order, including hidden sizes.
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:223](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L223)
+[src/store/dimension/dimension.store.ts:223](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L223)
 
 ***
 
@@ -1704,7 +1706,7 @@ Generates new indexes based on sizes
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:172](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L172)
+[src/store/dimension/dimension.store.ts:172](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L172)
 
 ***
 
@@ -1732,7 +1734,7 @@ setStore<T>(data: Partial<T>): void
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:121](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L121)
+[src/store/dimension/dimension.store.ts:121](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L121)
 
 ***
 
@@ -1758,7 +1760,7 @@ sizes the merge waits until sizes appear or `trimmed` is read.
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:139](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L139)
+[src/store/dimension/dimension.store.ts:139](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L139)
 
 ***
 
@@ -1781,7 +1783,7 @@ updateSizesPositionByIndexes(order: readonly number[], previousOrder: readonly n
 
 ##### Defined in
 
-[src/store/dimension/dimension.store.ts:297](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.store.ts#L297)
+[src/store/dimension/dimension.store.ts:297](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.store.ts#L297)
 
 ***
 
@@ -1811,13 +1813,13 @@ new ExportCsv(options: Partial<CSVFormat>): ExportCsv
 
 ##### Defined in
 
-[src/plugins/export/csv.ts:43](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/csv.ts#L43)
+[src/plugins/export/csv.ts:43](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/export/csv.ts#L43)
 
 ### Properties
 
 | Property | Modifier | Type | Defined in |
 | ------ | ------ | ------ | ------ |
-| `options` | `readonly` | `Readonly`\<[`CSVFormat`](Interface.CSVFormat.md)\> | [src/plugins/export/csv.ts:42](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/csv.ts#L42) |
+| `options` | `readonly` | `Readonly`\<[`CSVFormat`](Interface.CSVFormat.md)\> | [src/plugins/export/csv.ts:42](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/export/csv.ts#L42) |
 
 ### Methods
 
@@ -1843,7 +1845,7 @@ doExport(__namedParameters: DataInput): string
 
 ##### Defined in
 
-[src/plugins/export/csv.ts:47](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/csv.ts#L47)
+[src/plugins/export/csv.ts:47](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/export/csv.ts#L47)
 
 ***
 
@@ -1882,16 +1884,16 @@ new ExportFilePlugin(revogrid: HTMLRevoGridElement, providers: PluginProviders):
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L24)
+[src/plugins/base.plugin.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L24)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L26) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L26) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -1924,7 +1926,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -1946,7 +1948,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -1968,7 +1970,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L114)
+[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L114)
 
 ***
 
@@ -2004,7 +2006,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -2029,7 +2031,7 @@ Exports Blob
 
 ##### Defined in
 
-[src/plugins/export/export.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/export.plugin.ts#L33)
+[src/plugins/export/export.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/export/export.plugin.ts#L33)
 
 ***
 
@@ -2054,7 +2056,7 @@ Export file
 
 ##### Defined in
 
-[src/plugins/export/export.plugin.ts:41](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/export.plugin.ts#L41)
+[src/plugins/export/export.plugin.ts:41](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/export/export.plugin.ts#L41)
 
 ***
 
@@ -2079,7 +2081,7 @@ Exports string
 
 ##### Defined in
 
-[src/plugins/export/export.plugin.ts:21](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/export.plugin.ts#L21)
+[src/plugins/export/export.plugin.ts:21](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/export/export.plugin.ts#L21)
 
 ***
 
@@ -2103,7 +2105,7 @@ Blob object
 
 ##### Defined in
 
-[src/plugins/export/export.plugin.ts:73](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/export/export.plugin.ts#L73)
+[src/plugins/export/export.plugin.ts:73](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/export/export.plugin.ts#L73)
 
 ***
 
@@ -2131,7 +2133,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -2175,7 +2177,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -2214,16 +2216,16 @@ new GroupingRowPlugin(revogrid: HTMLRevoGridElement, providers: PluginProviders)
 
 ##### Defined in
 
-[src/plugins/groupingRow/grouping.row.plugin.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.plugin.ts#L65)
+[src/plugins/groupingRow/grouping.row.plugin.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.plugin.ts#L65)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L26) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L26) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -2256,7 +2258,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -2272,7 +2274,7 @@ clearGrouping(): void
 
 ##### Defined in
 
-[src/plugins/groupingRow/grouping.row.plugin.ts:384](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.plugin.ts#L384)
+[src/plugins/groupingRow/grouping.row.plugin.ts:384](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.plugin.ts#L384)
 
 ***
 
@@ -2294,7 +2296,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -2316,7 +2318,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L114)
+[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L114)
 
 ***
 
@@ -2352,7 +2354,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -2374,7 +2376,7 @@ getStore(type: DimensionRows): Observable<DSourceState<DataType, DimensionRows>>
 
 ##### Defined in
 
-[src/plugins/groupingRow/grouping.row.plugin.ts:59](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.plugin.ts#L59)
+[src/plugins/groupingRow/grouping.row.plugin.ts:59](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.plugin.ts#L59)
 
 ***
 
@@ -2402,7 +2404,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -2429,7 +2431,7 @@ Find this plugin through `await grid.getPlugins()`.
 
 ##### Defined in
 
-[src/plugins/groupingRow/grouping.row.plugin.ts:110](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.plugin.ts#L110)
+[src/plugins/groupingRow/grouping.row.plugin.ts:110](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.plugin.ts#L110)
 
 ***
 
@@ -2453,7 +2455,7 @@ External call to apply grouping. Called by revogrid when prop changed.
 
 ##### Defined in
 
-[src/plugins/groupingRow/grouping.row.plugin.ts:315](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.plugin.ts#L315)
+[src/plugins/groupingRow/grouping.row.plugin.ts:315](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.plugin.ts#L315)
 
 ***
 
@@ -2497,7 +2499,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -2535,17 +2537,17 @@ new ImeTextEditor(data: ColumnDataSchemaModel<DataType<any, ColumnProp>, ColumnR
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L26)
+[src/components/editors/text-editor.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L26)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| `data` | `public` | [`ColumnDataSchemaModel`](Interface.ColumnDataSchemaModel.md)\<[`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>, [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\>, [`ColumnProp`](TypeAlias.ColumnProp.md)\> | `undefined` | [`TextEditor`](README.md#texteditor).`data` | [src/components/editors/text-editor.ts:27](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L27) |
-| `editCell?` | `public` | [`EditCell`](TypeAlias.EditCell.md) | `undefined` | [`TextEditor`](README.md#texteditor).`editCell` | [src/components/editors/text-editor.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L24) |
-| `editInput` | `public` | `null` \| `HTMLInputElement` | `null` | [`TextEditor`](README.md#texteditor).`editInput` | [src/components/editors/text-editor.ts:21](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L21) |
-| `element` | `public` | `null` \| `Element` | `null` | [`TextEditor`](README.md#texteditor).`element` | [src/components/editors/text-editor.ts:23](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L23) |
-| `prepareOnFocus` | `readonly` | `true` | `true` | - | [src/components/editors/ime-text-editor.ts:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L11) |
+| `data` | `public` | [`ColumnDataSchemaModel`](Interface.ColumnDataSchemaModel.md)\<[`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>, [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\>, [`ColumnProp`](TypeAlias.ColumnProp.md)\> | `undefined` | [`TextEditor`](README.md#texteditor).`data` | [src/components/editors/text-editor.ts:27](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L27) |
+| `editCell?` | `public` | [`EditCell`](TypeAlias.EditCell.md) | `undefined` | [`TextEditor`](README.md#texteditor).`editCell` | [src/components/editors/text-editor.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L24) |
+| `editInput` | `public` | `null` \| `HTMLInputElement` | `null` | [`TextEditor`](README.md#texteditor).`editInput` | [src/components/editors/text-editor.ts:21](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L21) |
+| `element` | `public` | `null` \| `Element` | `null` | [`TextEditor`](README.md#texteditor).`element` | [src/components/editors/text-editor.ts:23](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L23) |
+| `prepareOnFocus` | `readonly` | `true` | `true` | - | [src/components/editors/ime-text-editor.ts:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L11) |
 
 ### Methods
 
@@ -2574,7 +2576,7 @@ Return true when the editor handled the value.
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:41](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L41)
+[src/components/editors/text-editor.ts:41](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L41)
 
 ***
 
@@ -2590,7 +2592,7 @@ beforeAutoSave(): boolean
 
 ##### Defined in
 
-[src/components/editors/ime-text-editor.ts:119](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L119)
+[src/components/editors/ime-text-editor.ts:119](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L119)
 
 ***
 
@@ -2612,7 +2614,7 @@ IMPORTANT: Prevent scroll glitches when editor is closed and focus is on current
 
 ##### Defined in
 
-[src/components/editors/ime-text-editor.ts:108](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L108)
+[src/components/editors/ime-text-editor.ts:108](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L108)
 
 ***
 
@@ -2634,7 +2636,7 @@ Callback triggered on cell editor render
 
 ##### Defined in
 
-[src/components/editors/ime-text-editor.ts:50](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L50)
+[src/components/editors/ime-text-editor.ts:50](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L50)
 
 ***
 
@@ -2650,7 +2652,7 @@ disconnectedCallback(): void
 
 ##### Defined in
 
-[src/components/editors/ime-text-editor.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L114)
+[src/components/editors/ime-text-editor.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L114)
 
 ***
 
@@ -2672,7 +2674,7 @@ Get value from input
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L77)
+[src/components/editors/text-editor.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L77)
 
 ***
 
@@ -2698,7 +2700,7 @@ onKeyDown(event: KeyboardEvent): void
 
 ##### Defined in
 
-[src/components/editors/ime-text-editor.ts:90](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L90)
+[src/components/editors/ime-text-editor.ts:90](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L90)
 
 ***
 
@@ -2720,7 +2722,7 @@ prepareForEdit(requestEdit?: () => boolean): void
 
 ##### Defined in
 
-[src/components/editors/ime-text-editor.ts:19](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L19)
+[src/components/editors/ime-text-editor.ts:19](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L19)
 
 ***
 
@@ -2751,7 +2753,7 @@ Renders input element with passed data from cell.
 
 ##### Defined in
 
-[src/components/editors/ime-text-editor.ts:123](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/ime-text-editor.ts#L123)
+[src/components/editors/ime-text-editor.ts:123](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/ime-text-editor.ts#L123)
 
 ***
 
@@ -2794,16 +2796,16 @@ new RowResizePlugin(
 
 ##### Defined in
 
-[src/plugins/row-resize/row-resize.plugin.tsx:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L62)
+[src/plugins/row-resize/row-resize.plugin.tsx:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L62)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L26) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L26) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -2836,7 +2838,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -2858,7 +2860,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -2880,7 +2882,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/row-resize/row-resize.plugin.tsx:488](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L488)
+[src/plugins/row-resize/row-resize.plugin.tsx:488](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L488)
 
 ***
 
@@ -2916,7 +2918,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -2944,7 +2946,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -2966,7 +2968,7 @@ syncGridConfig(refresh: boolean): void
 
 ##### Defined in
 
-[src/plugins/row-resize/row-resize.plugin.tsx:108](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L108)
+[src/plugins/row-resize/row-resize.plugin.tsx:108](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L108)
 
 ***
 
@@ -3010,7 +3012,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -3030,13 +3032,13 @@ new SelectionStore(): SelectionStore
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:31](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L31)
+[src/store/selection/selection.store.ts:31](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L31)
 
 ### Properties
 
 | Property | Modifier | Type | Defined in |
 | ------ | ------ | ------ | ------ |
-| `store` | `readonly` | [`Observable`](TypeAlias.Observable.md)\<[`SelectionStoreState`](TypeAlias.SelectionStoreState.md)\> | [src/store/selection/selection.store.ts:29](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L29) |
+| `store` | `readonly` | [`Observable`](TypeAlias.Observable.md)\<[`SelectionStoreState`](TypeAlias.SelectionStoreState.md)\> | [src/store/selection/selection.store.ts:29](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L29) |
 
 ### Methods
 
@@ -3052,7 +3054,7 @@ clearFocus(): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:47](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L47)
+[src/store/selection/selection.store.ts:47](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L47)
 
 ***
 
@@ -3068,7 +3070,7 @@ clearTemp(): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:81](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L81)
+[src/store/selection/selection.store.ts:81](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L81)
 
 ***
 
@@ -3084,7 +3086,7 @@ dispose(): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:109](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L109)
+[src/store/selection/selection.store.ts:109](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L109)
 
 ***
 
@@ -3113,7 +3115,7 @@ onChange<Key>(propName: Key, cb: (newValue: SelectionStoreState[Key]) => void): 
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:40](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L40)
+[src/store/selection/selection.store.ts:40](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L40)
 
 ***
 
@@ -3135,7 +3137,7 @@ setEdit(val?: string | boolean): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:98](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L98)
+[src/store/selection/selection.store.ts:98](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L98)
 
 ***
 
@@ -3158,7 +3160,7 @@ setFocus(focus: Cell, end?: Cell): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:56](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L56)
+[src/store/selection/selection.store.ts:56](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L56)
 
 ***
 
@@ -3180,7 +3182,7 @@ setLastCell(lastCell: Cell): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:94](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L94)
+[src/store/selection/selection.store.ts:94](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L94)
 
 ***
 
@@ -3202,7 +3204,7 @@ setNextFocus(focus: Cell): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:69](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L69)
+[src/store/selection/selection.store.ts:69](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L69)
 
 ***
 
@@ -3225,7 +3227,7 @@ setRange(start: Cell, end: Cell): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:89](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L89)
+[src/store/selection/selection.store.ts:89](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L89)
 
 ***
 
@@ -3249,7 +3251,7 @@ Can be applied from selection change or from simple keyboard change clicks
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:86](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L86)
+[src/store/selection/selection.store.ts:86](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L86)
 
 ***
 
@@ -3271,7 +3273,7 @@ setTempArea(range: null | Nullable<TempRange>): void
 
 ##### Defined in
 
-[src/store/selection/selection.store.ts:73](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.store.ts#L73)
+[src/store/selection/selection.store.ts:73](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.store.ts#L73)
 
 ***
 
@@ -3318,20 +3320,20 @@ new SortingPlugin(
 
 ##### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:116](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L116)
+[src/plugins/sorting/sorting.plugin.ts:116](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L116)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Description | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | - | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `postponeSort` | `public` | `DebouncedFunc`\<(`order`?: [`SortingOrder`](TypeAlias.SortingOrder.md), `comparison`?: [`SortingOrderFunction`](TypeAlias.SortingOrderFunction.md), `sortingColumns`?: [`SortingColumnMap`](TypeAlias.SortingColumnMap.md), `sortingOrder`?: [`SortingColumnOrder`](TypeAlias.SortingColumnOrder.md), `ignoreViewportUpdate`?: `boolean`) => `void`\> | `undefined` | Debounced sorting entry point. Sorting can be requested by column changes, source changes, and header clicks in quick succession, so the actual sort is delayed and coalesced. | - | [src/plugins/sorting/sorting.plugin.ts:98](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L98) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L26) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/sorting/sorting.plugin.ts:117](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L117) |
-| `sorting?` | `public` | [`SortingOrder`](TypeAlias.SortingOrder.md) | `undefined` | Current sorting order per column property. | - | [src/plugins/sorting/sorting.plugin.ts:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L62) |
-| `sortingFunc?` | `public` | [`SortingOrderFunction`](TypeAlias.SortingOrderFunction.md) | `undefined` | Comparator functions indexed by column property. Multiple columns can be sorted at the same time. | - | [src/plugins/sorting/sorting.plugin.ts:69](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L69) |
-| `sortingPromise` | `public` | `null` \| () => `void` | `null` | Delayed sorting promise registered in the grid render job queue. | - | [src/plugins/sorting/sorting.plugin.ts:90](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L90) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | - | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | - | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `postponeSort` | `public` | `DebouncedFunc`\<(`order`?: [`SortingOrder`](TypeAlias.SortingOrder.md), `comparison`?: [`SortingOrderFunction`](TypeAlias.SortingOrderFunction.md), `sortingColumns`?: [`SortingColumnMap`](TypeAlias.SortingColumnMap.md), `sortingOrder`?: [`SortingColumnOrder`](TypeAlias.SortingColumnOrder.md), `ignoreViewportUpdate`?: `boolean`) => `void`\> | `undefined` | Debounced sorting entry point. Sorting can be requested by column changes, source changes, and header clicks in quick succession, so the actual sort is delayed and coalesced. | - | [src/plugins/sorting/sorting.plugin.ts:98](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L98) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/base.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L26) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | - | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/sorting/sorting.plugin.ts:117](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L117) |
+| `sorting?` | `public` | [`SortingOrder`](TypeAlias.SortingOrder.md) | `undefined` | Current sorting order per column property. | - | [src/plugins/sorting/sorting.plugin.ts:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L62) |
+| `sortingFunc?` | `public` | [`SortingOrderFunction`](TypeAlias.SortingOrderFunction.md) | `undefined` | Comparator functions indexed by column property. Multiple columns can be sorted at the same time. | - | [src/plugins/sorting/sorting.plugin.ts:69](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L69) |
+| `sortingPromise` | `public` | `null` \| () => `void` | `null` | Delayed sorting promise registered in the grid render job queue. | - | [src/plugins/sorting/sorting.plugin.ts:90](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L90) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | - | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -3364,7 +3366,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -3386,7 +3388,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -3408,7 +3410,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L114)
+[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L114)
 
 ***
 
@@ -3444,7 +3446,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -3469,7 +3471,7 @@ Applies sorting requested by a sortable header click.
 
 ##### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:426](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L426)
+[src/plugins/sorting/sorting.plugin.ts:426](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L426)
 
 ***
 
@@ -3488,7 +3490,7 @@ proxy indexes while keeping the physical source unchanged.
 
 ##### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:408](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L408)
+[src/plugins/sorting/sorting.plugin.ts:408](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L408)
 
 ***
 
@@ -3516,7 +3518,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -3547,7 +3549,7 @@ Runs a scheduled sort and resolves the render-blocking sorting promise.
 
 ###### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:504](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L504)
+[src/plugins/sorting/sorting.plugin.ts:504](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L504)
 
 ##### runSorting(order, comparison, sortingColumns, sortingOrder, ignoreViewportUpdate)
 
@@ -3576,7 +3578,7 @@ runSorting(
 
 ###### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:509](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L509)
+[src/plugins/sorting/sorting.plugin.ts:509](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L509)
 
 ***
 
@@ -3617,7 +3619,7 @@ source applied to row store
 
 ###### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:561](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L561)
+[src/plugins/sorting/sorting.plugin.ts:561](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L561)
 
 ##### sort(sorting, sortingFunc, sortingColumns, sortingOrder, types, ignoreViewportUpdate)
 
@@ -3648,7 +3650,7 @@ sort(
 
 ###### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:567](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L567)
+[src/plugins/sorting/sorting.plugin.ts:567](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L567)
 
 ***
 
@@ -3679,7 +3681,7 @@ Schedules sorting before the next render.
 
 ###### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:358](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L358)
+[src/plugins/sorting/sorting.plugin.ts:358](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L358)
 
 ##### startSorting(order, sortingFunc, sortingColumns, sortingOrder, ignoreViewportUpdate)
 
@@ -3708,7 +3710,7 @@ startSorting(
 
 ###### Defined in
 
-[src/plugins/sorting/sorting.plugin.ts:363](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.plugin.ts#L363)
+[src/plugins/sorting/sorting.plugin.ts:363](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.plugin.ts#L363)
 
 ***
 
@@ -3752,7 +3754,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -3791,16 +3793,16 @@ new StretchColumn(revogrid: HTMLRevoGridElement, providers: PluginProviders): St
 
 ##### Defined in
 
-[src/plugins/column.stretch.plugin.ts:32](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.stretch.plugin.ts#L32)
+[src/plugins/column.stretch.plugin.ts:32](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.stretch.plugin.ts#L32)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Inherited from | Defined in |
 | ------ | ------ | ------ | ------ | ------ | ------ |
-| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L13) |
-| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/column.stretch.plugin.ts:34](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.stretch.plugin.ts#L34) |
-| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L25) |
-| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L14) |
+| `h` | `readonly` | *typeof* [`h`](README.md#h) | `h` | [`BasePlugin`](README.md#baseplugin).`h` | [src/plugins/base.plugin.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L13) |
+| `providers` | `public` | [`PluginProviders`](TypeAlias.PluginProviders.md) | `undefined` | [`BasePlugin`](README.md#baseplugin).`providers` | [src/plugins/column.stretch.plugin.ts:34](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.stretch.plugin.ts#L34) |
+| `revogrid` | `public` | `HTMLRevoGridElement` | `undefined` | [`BasePlugin`](README.md#baseplugin).`revogrid` | [src/plugins/base.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L25) |
+| `subscriptions` | `readonly` | `Record`\<`string`, (...`args`: `any`[]) => `void`\> | `{}` | [`BasePlugin`](README.md#baseplugin).`subscriptions` | [src/plugins/base.plugin.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L14) |
 
 ### Methods
 
@@ -3833,7 +3835,7 @@ addEventListener<K>(eventName: K, callback: (this: BasePlugin, e: CustomEvent<HT
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L33)
+[src/plugins/base.plugin.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L33)
 
 ***
 
@@ -3857,7 +3859,7 @@ Apply stretch changes
 
 ##### Defined in
 
-[src/plugins/column.stretch.plugin.ts:92](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.stretch.plugin.ts#L92)
+[src/plugins/column.stretch.plugin.ts:92](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.stretch.plugin.ts#L92)
 
 ***
 
@@ -3879,7 +3881,7 @@ Clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L105)
+[src/plugins/base.plugin.ts:105](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L105)
 
 ***
 
@@ -3901,7 +3903,7 @@ Destroy plugin and clear all subscriptions
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L114)
+[src/plugins/base.plugin.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L114)
 
 ***
 
@@ -3937,7 +3939,7 @@ Event can be cancelled by calling event.preventDefault() in callback
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L96)
+[src/plugins/base.plugin.ts:96](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L96)
 
 ***
 
@@ -3965,7 +3967,7 @@ Remove event listener
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L78)
+[src/plugins/base.plugin.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L78)
 
 ***
 
@@ -4009,7 +4011,7 @@ Watchers are removed when the plugin is destroyed.
 
 ##### Defined in
 
-[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/base.plugin.ts#L60)
+[src/plugins/base.plugin.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/base.plugin.ts#L60)
 
 ***
 
@@ -4046,16 +4048,16 @@ new TextEditor(data: ColumnDataSchemaModel<DataType<any, ColumnProp>, ColumnRegu
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L26)
+[src/components/editors/text-editor.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L26)
 
 ### Properties
 
 | Property | Modifier | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ | ------ |
-| `data` | `public` | [`ColumnDataSchemaModel`](Interface.ColumnDataSchemaModel.md)\<[`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>, [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\>, [`ColumnProp`](TypeAlias.ColumnProp.md)\> | `undefined` | [src/components/editors/text-editor.ts:27](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L27) |
-| `editCell?` | `public` | [`EditCell`](TypeAlias.EditCell.md) | `undefined` | [src/components/editors/text-editor.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L24) |
-| `editInput` | `public` | `null` \| `HTMLInputElement` | `null` | [src/components/editors/text-editor.ts:21](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L21) |
-| `element` | `public` | `null` \| `Element` | `null` | [src/components/editors/text-editor.ts:23](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L23) |
+| `data` | `public` | [`ColumnDataSchemaModel`](Interface.ColumnDataSchemaModel.md)\<[`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>, [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\>, [`ColumnProp`](TypeAlias.ColumnProp.md)\> | `undefined` | [src/components/editors/text-editor.ts:27](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L27) |
+| `editCell?` | `public` | [`EditCell`](TypeAlias.EditCell.md) | `undefined` | [src/components/editors/text-editor.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L24) |
+| `editInput` | `public` | `null` \| `HTMLInputElement` | `null` | [src/components/editors/text-editor.ts:21](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L21) |
+| `element` | `public` | `null` \| `Element` | `null` | [src/components/editors/text-editor.ts:23](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L23) |
 
 ### Methods
 
@@ -4084,7 +4086,7 @@ Return true when the editor handled the value.
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:41](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L41)
+[src/components/editors/text-editor.ts:41](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L41)
 
 ***
 
@@ -4106,7 +4108,7 @@ IMPORTANT: Prevent scroll glitches when editor is closed and focus is on current
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:70](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L70)
+[src/components/editors/text-editor.ts:70](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L70)
 
 ***
 
@@ -4128,7 +4130,7 @@ Callback triggered on cell editor render
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:34](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L34)
+[src/components/editors/text-editor.ts:34](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L34)
 
 ***
 
@@ -4150,7 +4152,7 @@ Get value from input
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L77)
+[src/components/editors/text-editor.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L77)
 
 ***
 
@@ -4172,7 +4174,7 @@ onKeyDown(e: KeyboardEvent): void
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:50](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L50)
+[src/components/editors/text-editor.ts:50](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L50)
 
 ***
 
@@ -4204,7 +4206,7 @@ Renders input element with passed data from cell.
 
 ##### Defined in
 
-[src/components/editors/text-editor.ts:88](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/text-editor.ts#L88)
+[src/components/editors/text-editor.ts:88](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/text-editor.ts#L88)
 
 ***
 
@@ -4228,23 +4230,25 @@ new TreegridOwnership(): TreegridOwnership
 
 | Property | Modifier | Type | Defined in |
 | ------ | ------ | ------ | ------ |
-| `nodes` | `readonly` | () => [`VNode`](Interface.VNode.md)[] | [src/plugins/wcag/treegrid-ownership.ts:88](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L88) |
+| `nodes` | `readonly` | () => [`VNode`](Interface.VNode.md)[] | [src/plugins/wcag/treegrid-ownership.ts:88](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L88) |
 
 ### Accessors
 
 #### rowGroupIds
 
+##### Get Signature
+
 ```ts
 get rowGroupIds(): undefined | string
 ```
 
-##### Returns
+###### Returns
 
 `undefined` \| `string`
 
 ##### Defined in
 
-[src/plugins/wcag/treegrid-ownership.ts:50](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L50)
+[src/plugins/wcag/treegrid-ownership.ts:50](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L50)
 
 ### Methods
 
@@ -4260,7 +4264,7 @@ destroy(): void
 
 ##### Defined in
 
-[src/plugins/wcag/treegrid-ownership.ts:141](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L141)
+[src/plugins/wcag/treegrid-ownership.ts:141](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L141)
 
 ***
 
@@ -4290,12 +4294,12 @@ paneProps(type: DimensionCols): {
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `onAfterheaderrender` | (`event`: `Event`) => `void` | [src/plugins/wcag/treegrid-ownership.ts:74](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L74) |
-| `ref` | (`header`?: `HTMLRevogrHeaderElement`) => `void` | [src/plugins/wcag/treegrid-ownership.ts:80](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L80) |
+| `onAfterheaderrender` | (`event`: `Event`) => `void` | [src/plugins/wcag/treegrid-ownership.ts:74](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L74) |
+| `ref` | (`header`?: `HTMLRevogrHeaderElement`) => `void` | [src/plugins/wcag/treegrid-ownership.ts:80](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L80) |
 
 ##### Defined in
 
-[src/plugins/wcag/treegrid-ownership.ts:72](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L72)
+[src/plugins/wcag/treegrid-ownership.ts:72](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L72)
 
 ***
 
@@ -4330,12 +4334,12 @@ rowGroupProps(
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `ref` | (`element`?: `HTMLRevogrDataElement`) => `void` | [src/plugins/wcag/treegrid-ownership.ts:63](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L63) |
-| `role` | `undefined` \| `string` | [src/plugins/wcag/treegrid-ownership.ts:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L62) |
+| `ref` | (`element`?: `HTMLRevogrDataElement`) => `void` | [src/plugins/wcag/treegrid-ownership.ts:63](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L63) |
+| `role` | `undefined` \| `string` | [src/plugins/wcag/treegrid-ownership.ts:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L62) |
 
 ##### Defined in
 
-[src/plugins/wcag/treegrid-ownership.ts:59](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/wcag/treegrid-ownership.ts#L59)
+[src/plugins/wcag/treegrid-ownership.ts:59](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/wcag/treegrid-ownership.ts#L59)
 
 ***
 
@@ -4363,40 +4367,48 @@ new ViewportStore(type: MultiDimensionType): ViewportStore
 
 ##### Defined in
 
-[src/store/vp/viewport.store.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L65)
+[src/store/vp/viewport.store.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L65)
 
 ### Properties
 
 | Property | Modifier | Type | Defined in |
 | ------ | ------ | ------ | ------ |
-| `store` | `readonly` | [`Observable`](TypeAlias.Observable.md)\<[`ViewportState`](Interface.ViewportState.md)\> | [src/store/vp/viewport.store.ts:54](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L54) |
-| `type` | `readonly` | [`MultiDimensionType`](TypeAlias.MultiDimensionType.md) | [src/store/vp/viewport.store.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L65) |
+| `store` | `readonly` | [`Observable`](TypeAlias.Observable.md)\<[`ViewportState`](Interface.ViewportState.md)\> | [src/store/vp/viewport.store.ts:54](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L54) |
+| `type` | `readonly` | [`MultiDimensionType`](TypeAlias.MultiDimensionType.md) | [src/store/vp/viewport.store.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L65) |
 
 ### Accessors
 
 #### lastCoordinate
 
+##### Get Signature
+
 ```ts
 get lastCoordinate(): number
 ```
+
+###### Returns
+
+`number`
+
+##### Set Signature
 
 ```ts
 set lastCoordinate(value: number): void
 ```
 
-##### Parameters
+###### Parameters
 
 | Parameter | Type |
 | ------ | ------ |
 | `value` | `number` |
 
-##### Returns
+###### Returns
 
-`number`
+`void`
 
 ##### Defined in
 
-[src/store/vp/viewport.store.ts:59](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L59)
+[src/store/vp/viewport.store.ts:59](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L59)
 
 ### Methods
 
@@ -4412,7 +4424,7 @@ getItems(): ItemsToUpdate
 
 ##### Defined in
 
-[src/store/vp/viewport.store.ts:197](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L197)
+[src/store/vp/viewport.store.ts:197](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L197)
 
 ***
 
@@ -4436,7 +4448,29 @@ Set sizes for existing items
 
 ##### Defined in
 
-[src/store/vp/viewport.store.ts:179](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L179)
+[src/store/vp/viewport.store.ts:179](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L179)
+
+***
+
+#### setViewport()
+
+```ts
+setViewport(data: Partial<ViewportState>): void
+```
+
+##### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `data` | `Partial`\<[`ViewportState`](Interface.ViewportState.md)\> |
+
+##### Returns
+
+`void`
+
+##### Defined in
+
+[src/store/vp/viewport.store.ts:205](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L205)
 
 ***
 
@@ -4467,29 +4501,7 @@ Use force if you want to re-render viewport
 
 ##### Defined in
 
-[src/store/vp/viewport.store.ts:74](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L74)
-
-***
-
-#### setViewport()
-
-```ts
-setViewport(data: Partial<ViewportState>): void
-```
-
-##### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `data` | `Partial`\<[`ViewportState`](Interface.ViewportState.md)\> |
-
-##### Returns
-
-`void`
-
-##### Defined in
-
-[src/store/vp/viewport.store.ts:205](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.store.ts#L205)
+[src/store/vp/viewport.store.ts:74](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.store.ts#L74)
 
 ***
 
@@ -4501,7 +4513,7 @@ const AFTER_ROW_RESIZE_EVENT: "afterrowresize" = 'afterrowresize';
 
 ### Defined in
 
-[src/plugins/row-resize/row-resize.plugin.tsx:32](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L32)
+[src/plugins/row-resize/row-resize.plugin.tsx:32](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L32)
 
 ***
 
@@ -4513,659 +4525,7 @@ const AND_OR_BUTTON: "and-or-button" = 'and-or-button';
 
 ### Defined in
 
-[src/plugins/filter/filter.button.tsx:8](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L8)
-
-***
-
-## BEFORE\_COLUMN\_DRAG\_END\_EVENT
-
-```ts
-const BEFORE_COLUMN_DRAG_END_EVENT: "beforecolumndragend" = 'beforecolumndragend';
-```
-
-### Defined in
-
-[src/plugins/moveColumn/column.drag.plugin.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L26)
-
-***
-
-## BEFORE\_GROUPING\_APPLY\_EVENT
-
-```ts
-const BEFORE_GROUPING_APPLY_EVENT: "beforegroupingapply";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L14)
-
-***
-
-## BEFORE\_ROW\_RESIZE\_EVENT
-
-```ts
-const BEFORE_ROW_RESIZE_EVENT: "beforerowresize" = 'beforerowresize';
-```
-
-### Defined in
-
-[src/plugins/row-resize/row-resize.plugin.tsx:30](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L30)
-
-***
-
-## CELL\_CLASS
-
-```ts
-const CELL_CLASS: "rgCell" = 'rgCell';
-```
-
-### Defined in
-
-[src/utils/consts.ts:8](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L8)
-
-***
-
-## CELL\_HANDLER\_CLASS
-
-```ts
-const CELL_HANDLER_CLASS: "autofill-handle" = 'autofill-handle';
-```
-
-### Defined in
-
-[src/utils/consts.ts:23](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L23)
-
-***
-
-## COLUMN\_DRAG\_END\_EVENT
-
-```ts
-const COLUMN_DRAG_END_EVENT: "columndragend" = 'columndragend';
-```
-
-### Defined in
-
-[src/plugins/moveColumn/column.drag.plugin.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L25)
-
-***
-
-## COLUMN\_DRAG\_MOVE\_EVENT
-
-```ts
-const COLUMN_DRAG_MOVE_EVENT: "columndragmousemove" = 'columndragmousemove';
-```
-
-### Defined in
-
-[src/plugins/moveColumn/column.drag.plugin.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L24)
-
-***
-
-## COLUMN\_DRAG\_START\_EVENT
-
-```ts
-const COLUMN_DRAG_START_EVENT: "columndragstart" = 'columndragstart';
-```
-
-### Defined in
-
-[src/plugins/moveColumn/column.drag.plugin.ts:29](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L29)
-
-***
-
-## DATA\_COL
-
-```ts
-const DATA_COL: "data-rgCol" = 'data-rgCol';
-```
-
-### Defined in
-
-[src/utils/consts.ts:4](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L4)
-
-***
-
-## DATA\_ROW
-
-```ts
-const DATA_ROW: "data-rgRow" = 'data-rgRow';
-```
-
-### Defined in
-
-[src/utils/consts.ts:5](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L5)
-
-***
-
-## DEFAULT\_BLANK\_SEMANTICS
-
-```ts
-const DEFAULT_BLANK_SEMANTICS: Readonly<BlankSemantics>;
-```
-
-### Defined in
-
-[src/plugins/filter/filter.blank.ts:3](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.blank.ts#L3)
-
-***
-
-## DEFAULT\_MIN\_ROW\_HEIGHT
-
-```ts
-const DEFAULT_MIN_ROW_HEIGHT: 20 = 20;
-```
-
-### Defined in
-
-[src/plugins/row-resize/row-resize.utils.ts:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.utils.ts#L12)
-
-***
-
-## DISABLED\_CLASS
-
-```ts
-const DISABLED_CLASS: "disabled" = 'disabled';
-```
-
-### Defined in
-
-[src/utils/consts.ts:7](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L7)
-
-***
-
-## DRAGGABLE\_CLASS
-
-```ts
-const DRAGGABLE_CLASS: "revo-draggable" = 'revo-draggable';
-```
-
-### Defined in
-
-[src/utils/consts.ts:16](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L16)
-
-***
-
-## DRAGG\_TEXT
-
-```ts
-const DRAGG_TEXT: "Draggable item" = 'Draggable item';
-```
-
-### Defined in
-
-[src/utils/consts.ts:27](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L27)
-
-***
-
-## DRAG\_ICON\_CLASS
-
-```ts
-const DRAG_ICON_CLASS: "revo-drag-icon" = 'revo-drag-icon';
-```
-
-### Defined in
-
-[src/utils/consts.ts:15](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L15)
-
-***
-
-## EDIT\_INPUT\_WR
-
-```ts
-const EDIT_INPUT_WR: "edit-input-wrapper" = 'edit-input-wrapper';
-```
-
-### Defined in
-
-[src/utils/consts.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L25)
-
-***
-
-## FILTER\_BUTTON\_ACTIVE
-
-```ts
-const FILTER_BUTTON_ACTIVE: "active" = 'active';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:5](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L5)
-
-***
-
-## FILTER\_BUTTON\_CLASS
-
-```ts
-const FILTER_BUTTON_CLASS: "rv-filter" = 'rv-filter';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:4](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L4)
-
-***
-
-## FILTER\_CONFIG\_CHANGED\_EVENT
-
-```ts
-const FILTER_CONFIG_CHANGED_EVENT: "filterconfigchanged" = 'filterconfigchanged';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.plugin.tsx:43](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.plugin.tsx#L43)
-
-***
-
-## FILTER\_PROP
-
-```ts
-const FILTER_PROP: "hasFilter" = 'hasFilter';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:7](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L7)
-
-***
-
-## FILTER\_TRIMMED\_TYPE
-
-```ts
-const FILTER_TRIMMED_TYPE: "filter" = 'filter';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.plugin.tsx:42](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.plugin.tsx#L42)
-
-***
-
-## FILTE\_PANEL
-
-```ts
-const FILTE_PANEL: "revogr-filter-panel" = 'revogr-filter-panel';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.plugin.tsx:44](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.plugin.tsx#L44)
-
-***
-
-## FOCUS\_CLASS
-
-```ts
-const FOCUS_CLASS: "focused-cell" = 'focused-cell';
-```
-
-### Defined in
-
-[src/utils/consts.ts:18](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L18)
-
-***
-
-## GRID\_INTERNALS
-
-```ts
-const GRID_INTERNALS: "__rvgr" = '__rvgr';
-```
-
-### Defined in
-
-[src/utils/consts.ts:28](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L28)
-
-***
-
-## GROUPING\_ROW\_TYPE
-
-```ts
-const GROUPING_ROW_TYPE: DimensionRows = 'rgRow';
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:15](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L15)
-
-***
-
-## GROUP\_COLUMN\_PROP
-
-```ts
-const GROUP_COLUMN_PROP: "__rvgr-prop";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:10](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L10)
-
-***
-
-## GROUP\_DEPTH
-
-```ts
-const GROUP_DEPTH: "__rvgr-depth";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:4](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L4)
-
-***
-
-## GROUP\_EXPANDED
-
-```ts
-const GROUP_EXPANDED: "__rvgr-expanded";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L9)
-
-***
-
-## GROUP\_EXPAND\_BTN
-
-```ts
-const GROUP_EXPAND_BTN: "group-expand";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L12)
-
-***
-
-## GROUP\_EXPAND\_EVENT
-
-```ts
-const GROUP_EXPAND_EVENT: "groupexpandclick";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L13)
-
-***
-
-## GROUP\_ORIGINAL\_INDEX
-
-```ts
-const GROUP_ORIGINAL_INDEX: "__rvgr-original-index";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L11)
-
-***
-
-## HEADER\_ACTUAL\_ROW\_CLASS
-
-```ts
-const HEADER_ACTUAL_ROW_CLASS: "actual-rgRow" = 'actual-rgRow';
-```
-
-### Defined in
-
-[src/utils/consts.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L13)
-
-***
-
-## HEADER\_CLASS
-
-```ts
-const HEADER_CLASS: "rgHeaderCell" = 'rgHeaderCell';
-```
-
-### Defined in
-
-[src/utils/consts.ts:10](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L10)
-
-***
-
-## HEADER\_ROW\_CLASS
-
-```ts
-const HEADER_ROW_CLASS: "header-rgRow" = 'header-rgRow';
-```
-
-### Defined in
-
-[src/utils/consts.ts:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L12)
-
-***
-
-## HEADER\_SORTABLE\_CLASS
-
-```ts
-const HEADER_SORTABLE_CLASS: "sortable" = 'sortable';
-```
-
-### Defined in
-
-[src/utils/consts.ts:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L11)
-
-***
-
-## MIN\_COL\_SIZE
-
-```ts
-const MIN_COL_SIZE: 30 = 30;
-```
-
-### Defined in
-
-[src/utils/consts.ts:1](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L1)
-
-***
-
-## MOBILE\_CLASS
-
-```ts
-const MOBILE_CLASS: "mobile-handler" = 'mobile-handler';
-```
-
-### Defined in
-
-[src/utils/consts.ts:20](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L20)
-
-***
-
-## PLUGIN\_SETUP
-
-```ts
-const PLUGIN_SETUP: unique symbol;
-```
-
-Marks a plugin definition created by `definePlugin`.
-Registered with `Symbol.for` so definitions stay recognisable when more than
-one copy of RevoGrid is bundled (for example a framework wrapper and the core package).
-
-### Defined in
-
-[src/plugins/define.plugin.ts:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/define.plugin.ts#L9)
-
-***
-
-## PSEUDO\_GROUP\_COLUMN
-
-```ts
-const PSEUDO_GROUP_COLUMN: "__rvgr-column";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:8](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L8)
-
-***
-
-## PSEUDO\_GROUP\_ITEM
-
-```ts
-const PSEUDO_GROUP_ITEM: "__rvgr-name";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:5](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L5)
-
-***
-
-## PSEUDO\_GROUP\_ITEM\_ID
-
-```ts
-const PSEUDO_GROUP_ITEM_ID: "__rvgr-id";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:6](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L6)
-
-***
-
-## PSEUDO\_GROUP\_ITEM\_VALUE
-
-```ts
-const PSEUDO_GROUP_ITEM_VALUE: "__rvgr-value";
-```
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.const.ts:7](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.const.ts#L7)
-
-***
-
-## REORDER\_BUTTON
-
-```ts
-const REORDER_BUTTON: "reorder-button" = 'reorder-button';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:10](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L10)
-
-***
-
-## RESIZE\_INTERVAL
-
-```ts
-const RESIZE_INTERVAL: 40 = 40;
-```
-
-### Defined in
-
-[src/utils/consts.ts:2](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L2)
-
-***
-
-## REVOGRID\_EVENTS
-
-```ts
-const REVOGRID_EVENTS: Map<RevogridEvents, RevogridEvents>;
-```
-
-### Defined in
-
-[src/types/events.ts:120](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/events.ts#L120)
-
-***
-
-## ROW\_FOCUSED\_CLASS
-
-```ts
-const ROW_FOCUSED_CLASS: "focused-rgRow" = 'focused-rgRow';
-```
-
-### Defined in
-
-[src/utils/consts.ts:29](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L29)
-
-***
-
-## ROW\_HEADER\_TYPE
-
-```ts
-const ROW_HEADER_TYPE: "rowHeaders" = 'rowHeaders';
-```
-
-### Defined in
-
-[src/utils/consts.ts:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L9)
-
-***
-
-## ROW\_RESIZE\_CANCEL\_EVENT
-
-```ts
-const ROW_RESIZE_CANCEL_EVENT: "rowresizecancel" = 'rowresizecancel';
-```
-
-### Defined in
-
-[src/plugins/row-resize/row-resize.plugin.tsx:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L33)
-
-***
-
-## ROW\_RESIZE\_EVENT
-
-```ts
-const ROW_RESIZE_EVENT: "rowresize" = 'rowresize';
-```
-
-### Defined in
-
-[src/plugins/row-resize/row-resize.plugin.tsx:31](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L31)
-
-***
-
-## ROW\_RESIZE\_HANDLE\_CLASS
-
-```ts
-const ROW_RESIZE_HANDLE_CLASS: "row-resize-handle" = 'row-resize-handle';
-```
-
-### Defined in
-
-[src/plugins/row-resize/row-resize.plugin.tsx:29](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.plugin.tsx#L29)
-
-***
-
-## SELECTION\_BORDER\_CLASS
-
-```ts
-const SELECTION_BORDER_CLASS: "selection-border-range" = 'selection-border-range';
-```
-
-### Defined in
-
-[src/utils/consts.ts:19](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L19)
-
-***
-
-## TMP\_SELECTION\_BG\_CLASS
-
-```ts
-const TMP_SELECTION_BG_CLASS: "temp-bg-range" = 'temp-bg-range';
-```
-
-### Defined in
-
-[src/utils/consts.ts:21](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/consts.ts#L21)
-
-***
-
-## TRASH\_BUTTON
-
-```ts
-const TRASH_BUTTON: "trash-button" = 'trash-button';
-```
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L9)
+[src/plugins/filter/filter.button.tsx:8](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L8)
 
 ***
 
@@ -5246,14 +4606,110 @@ Compact graphite and evergreen preset with luminous emerald states.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `colorScheme` | `"dark"` | 'dark' | [src/themeManager/presets/aurora.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/aurora.ts#L77) |
-| `defaultRowSize` | `number` | 34 | [src/themeManager/presets/aurora.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/aurora.ts#L78) |
-| `name` | `string` | 'aurora' | [src/themeManager/presets/aurora.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/aurora.ts#L76) |
-| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/aurora.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/aurora.ts#L79) |
+| `colorScheme` | `"dark"` | 'dark' | [src/themeManager/presets/aurora.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/aurora.ts#L77) |
+| `defaultRowSize` | `number` | 34 | [src/themeManager/presets/aurora.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/aurora.ts#L78) |
+| `name` | `string` | 'aurora' | [src/themeManager/presets/aurora.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/aurora.ts#L76) |
+| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/aurora.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/aurora.ts#L79) |
 
 ### Defined in
 
-[src/themeManager/presets/aurora.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/aurora.ts#L75)
+[src/themeManager/presets/aurora.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/aurora.ts#L75)
+
+***
+
+## BEFORE\_COLUMN\_DRAG\_END\_EVENT
+
+```ts
+const BEFORE_COLUMN_DRAG_END_EVENT: "beforecolumndragend" = 'beforecolumndragend';
+```
+
+### Defined in
+
+[src/plugins/moveColumn/column.drag.plugin.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L26)
+
+***
+
+## BEFORE\_GROUPING\_APPLY\_EVENT
+
+```ts
+const BEFORE_GROUPING_APPLY_EVENT: "beforegroupingapply";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L14)
+
+***
+
+## BEFORE\_ROW\_RESIZE\_EVENT
+
+```ts
+const BEFORE_ROW_RESIZE_EVENT: "beforerowresize" = 'beforerowresize';
+```
+
+### Defined in
+
+[src/plugins/row-resize/row-resize.plugin.tsx:30](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L30)
+
+***
+
+## CELL\_CLASS
+
+```ts
+const CELL_CLASS: "rgCell" = 'rgCell';
+```
+
+### Defined in
+
+[src/utils/consts.ts:8](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L8)
+
+***
+
+## CELL\_HANDLER\_CLASS
+
+```ts
+const CELL_HANDLER_CLASS: "autofill-handle" = 'autofill-handle';
+```
+
+### Defined in
+
+[src/utils/consts.ts:23](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L23)
+
+***
+
+## COLUMN\_DRAG\_END\_EVENT
+
+```ts
+const COLUMN_DRAG_END_EVENT: "columndragend" = 'columndragend';
+```
+
+### Defined in
+
+[src/plugins/moveColumn/column.drag.plugin.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L25)
+
+***
+
+## COLUMN\_DRAG\_MOVE\_EVENT
+
+```ts
+const COLUMN_DRAG_MOVE_EVENT: "columndragmousemove" = 'columndragmousemove';
+```
+
+### Defined in
+
+[src/plugins/moveColumn/column.drag.plugin.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L24)
+
+***
+
+## COLUMN\_DRAG\_START\_EVENT
+
+```ts
+const COLUMN_DRAG_START_EVENT: "columndragstart" = 'columndragstart';
+```
+
+### Defined in
+
+[src/plugins/moveColumn/column.drag.plugin.ts:29](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L29)
 
 ***
 
@@ -5265,7 +4721,187 @@ const columnTypes: DimensionCols[];
 
 ### Defined in
 
-[src/store/index.ts:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/index.ts#L9)
+[src/store/index.ts:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/index.ts#L9)
+
+***
+
+## DATA\_COL
+
+```ts
+const DATA_COL: "data-rgCol" = 'data-rgCol';
+```
+
+### Defined in
+
+[src/utils/consts.ts:4](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L4)
+
+***
+
+## DATA\_ROW
+
+```ts
+const DATA_ROW: "data-rgRow" = 'data-rgRow';
+```
+
+### Defined in
+
+[src/utils/consts.ts:5](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L5)
+
+***
+
+## DEFAULT\_BLANK\_SEMANTICS
+
+```ts
+const DEFAULT_BLANK_SEMANTICS: Readonly<BlankSemantics>;
+```
+
+### Defined in
+
+[src/plugins/filter/filter.blank.ts:3](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.blank.ts#L3)
+
+***
+
+## DEFAULT\_MIN\_ROW\_HEIGHT
+
+```ts
+const DEFAULT_MIN_ROW_HEIGHT: 20 = 20;
+```
+
+### Defined in
+
+[src/plugins/row-resize/row-resize.utils.ts:12](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.utils.ts#L12)
+
+***
+
+## DISABLED\_CLASS
+
+```ts
+const DISABLED_CLASS: "disabled" = 'disabled';
+```
+
+### Defined in
+
+[src/utils/consts.ts:7](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L7)
+
+***
+
+## DRAG\_ICON\_CLASS
+
+```ts
+const DRAG_ICON_CLASS: "revo-drag-icon" = 'revo-drag-icon';
+```
+
+### Defined in
+
+[src/utils/consts.ts:15](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L15)
+
+***
+
+## DRAGG\_TEXT
+
+```ts
+const DRAGG_TEXT: "Draggable item" = 'Draggable item';
+```
+
+### Defined in
+
+[src/utils/consts.ts:27](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L27)
+
+***
+
+## DRAGGABLE\_CLASS
+
+```ts
+const DRAGGABLE_CLASS: "revo-draggable" = 'revo-draggable';
+```
+
+### Defined in
+
+[src/utils/consts.ts:16](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L16)
+
+***
+
+## EDIT\_INPUT\_WR
+
+```ts
+const EDIT_INPUT_WR: "edit-input-wrapper" = 'edit-input-wrapper';
+```
+
+### Defined in
+
+[src/utils/consts.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L25)
+
+***
+
+## FILTE\_PANEL
+
+```ts
+const FILTE_PANEL: "revogr-filter-panel" = 'revogr-filter-panel';
+```
+
+### Defined in
+
+[src/plugins/filter/filter.plugin.tsx:44](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.plugin.tsx#L44)
+
+***
+
+## FILTER\_BUTTON\_ACTIVE
+
+```ts
+const FILTER_BUTTON_ACTIVE: "active" = 'active';
+```
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:5](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L5)
+
+***
+
+## FILTER\_BUTTON\_CLASS
+
+```ts
+const FILTER_BUTTON_CLASS: "rv-filter" = 'rv-filter';
+```
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:4](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L4)
+
+***
+
+## FILTER\_CONFIG\_CHANGED\_EVENT
+
+```ts
+const FILTER_CONFIG_CHANGED_EVENT: "filterconfigchanged" = 'filterconfigchanged';
+```
+
+### Defined in
+
+[src/plugins/filter/filter.plugin.tsx:43](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.plugin.tsx#L43)
+
+***
+
+## FILTER\_PROP
+
+```ts
+const FILTER_PROP: "hasFilter" = 'hasFilter';
+```
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:7](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L7)
+
+***
+
+## FILTER\_TRIMMED\_TYPE
+
+```ts
+const FILTER_TRIMMED_TYPE: "filter" = 'filter';
+```
+
+### Defined in
+
+[src/plugins/filter/filter.plugin.tsx:42](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.plugin.tsx#L42)
 
 ***
 
@@ -5277,7 +4913,7 @@ const filterCoreFunctionsIndexedByType: Record<FilterType, LogicFunction>;
 
 ### Defined in
 
-[src/plugins/filter/filter.indexed.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L13)
+[src/plugins/filter/filter.indexed.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L13)
 
 ***
 
@@ -5306,24 +4942,24 @@ const filterNames: {
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `begins` | `string` | 'Begins with' | [src/plugins/filter/filter.indexed.ts:56](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L56) |
-| `contains` | `string` | 'Contains' | [src/plugins/filter/filter.indexed.ts:57](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L57) |
-| `empty` | `string` | 'Is blank' | [src/plugins/filter/filter.indexed.ts:51](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L51) |
-| `eq` | `string` | 'Equal' | [src/plugins/filter/filter.indexed.ts:54](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L54) |
-| `eqN` | `string` | '=' | [src/plugins/filter/filter.indexed.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L60) |
-| `gt` | `string` | '\>' | [src/plugins/filter/filter.indexed.ts:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L62) |
-| `gte` | `string` | '\>=' | [src/plugins/filter/filter.indexed.ts:63](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L63) |
-| `lt` | `string` | '\<' | [src/plugins/filter/filter.indexed.ts:64](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L64) |
-| `lte` | `string` | '\<=' | [src/plugins/filter/filter.indexed.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L65) |
-| `neqN` | `string` | '!=' | [src/plugins/filter/filter.indexed.ts:61](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L61) |
-| `none` | `string` | 'None' | [src/plugins/filter/filter.indexed.ts:50](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L50) |
-| `notContains` | `string` | 'Does not contain' | [src/plugins/filter/filter.indexed.ts:58](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L58) |
-| `notEmpty` | `string` | 'Is not blank' | [src/plugins/filter/filter.indexed.ts:52](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L52) |
-| `notEq` | `string` | 'Not equal' | [src/plugins/filter/filter.indexed.ts:55](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L55) |
+| `begins` | `string` | 'Begins with' | [src/plugins/filter/filter.indexed.ts:56](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L56) |
+| `contains` | `string` | 'Contains' | [src/plugins/filter/filter.indexed.ts:57](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L57) |
+| `empty` | `string` | 'Is blank' | [src/plugins/filter/filter.indexed.ts:51](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L51) |
+| `eq` | `string` | 'Equal' | [src/plugins/filter/filter.indexed.ts:54](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L54) |
+| `eqN` | `string` | '=' | [src/plugins/filter/filter.indexed.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L60) |
+| `gt` | `string` | '\>' | [src/plugins/filter/filter.indexed.ts:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L62) |
+| `gte` | `string` | '\>=' | [src/plugins/filter/filter.indexed.ts:63](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L63) |
+| `lt` | `string` | '\<' | [src/plugins/filter/filter.indexed.ts:64](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L64) |
+| `lte` | `string` | '\<=' | [src/plugins/filter/filter.indexed.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L65) |
+| `neqN` | `string` | '!=' | [src/plugins/filter/filter.indexed.ts:61](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L61) |
+| `none` | `string` | 'None' | [src/plugins/filter/filter.indexed.ts:50](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L50) |
+| `notContains` | `string` | 'Does not contain' | [src/plugins/filter/filter.indexed.ts:58](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L58) |
+| `notEmpty` | `string` | 'Is not blank' | [src/plugins/filter/filter.indexed.ts:52](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L52) |
+| `notEq` | `string` | 'Not equal' | [src/plugins/filter/filter.indexed.ts:55](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L55) |
 
 ### Defined in
 
-[src/plugins/filter/filter.indexed.ts:49](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L49)
+[src/plugins/filter/filter.indexed.ts:49](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L49)
 
 ***
 
@@ -5335,7 +4971,163 @@ const filterTypes: Record<string, FilterType[]>;
 
 ### Defined in
 
-[src/plugins/filter/filter.indexed.ts:34](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.indexed.ts#L34)
+[src/plugins/filter/filter.indexed.ts:34](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.indexed.ts#L34)
+
+***
+
+## FOCUS\_CLASS
+
+```ts
+const FOCUS_CLASS: "focused-cell" = 'focused-cell';
+```
+
+### Defined in
+
+[src/utils/consts.ts:18](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L18)
+
+***
+
+## GRID\_INTERNALS
+
+```ts
+const GRID_INTERNALS: "__rvgr" = '__rvgr';
+```
+
+### Defined in
+
+[src/utils/consts.ts:28](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L28)
+
+***
+
+## GROUP\_COLUMN\_PROP
+
+```ts
+const GROUP_COLUMN_PROP: "__rvgr-prop";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:10](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L10)
+
+***
+
+## GROUP\_DEPTH
+
+```ts
+const GROUP_DEPTH: "__rvgr-depth";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:4](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L4)
+
+***
+
+## GROUP\_EXPAND\_BTN
+
+```ts
+const GROUP_EXPAND_BTN: "group-expand";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:12](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L12)
+
+***
+
+## GROUP\_EXPAND\_EVENT
+
+```ts
+const GROUP_EXPAND_EVENT: "groupexpandclick";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L13)
+
+***
+
+## GROUP\_EXPANDED
+
+```ts
+const GROUP_EXPANDED: "__rvgr-expanded";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L9)
+
+***
+
+## GROUP\_ORIGINAL\_INDEX
+
+```ts
+const GROUP_ORIGINAL_INDEX: "__rvgr-original-index";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L11)
+
+***
+
+## GROUPING\_ROW\_TYPE
+
+```ts
+const GROUPING_ROW_TYPE: DimensionRows = 'rgRow';
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:15](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L15)
+
+***
+
+## HEADER\_ACTUAL\_ROW\_CLASS
+
+```ts
+const HEADER_ACTUAL_ROW_CLASS: "actual-rgRow" = 'actual-rgRow';
+```
+
+### Defined in
+
+[src/utils/consts.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L13)
+
+***
+
+## HEADER\_CLASS
+
+```ts
+const HEADER_CLASS: "rgHeaderCell" = 'rgHeaderCell';
+```
+
+### Defined in
+
+[src/utils/consts.ts:10](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L10)
+
+***
+
+## HEADER\_ROW\_CLASS
+
+```ts
+const HEADER_ROW_CLASS: "header-rgRow" = 'header-rgRow';
+```
+
+### Defined in
+
+[src/utils/consts.ts:12](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L12)
+
+***
+
+## HEADER\_SORTABLE\_CLASS
+
+```ts
+const HEADER_SORTABLE_CLASS: "sortable" = 'sortable';
+```
+
+### Defined in
+
+[src/utils/consts.ts:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L11)
 
 ***
 
@@ -5416,14 +5208,14 @@ High-contrast dark preset with luminous yellow and cyan interaction states.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `colorScheme` | `"dark"` | 'dark' | [src/themeManager/presets/high-contrast-dark.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast-dark.ts#L77) |
-| `defaultRowSize` | `number` | 40 | [src/themeManager/presets/high-contrast-dark.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast-dark.ts#L78) |
-| `name` | `string` | 'highContrastDark' | [src/themeManager/presets/high-contrast-dark.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast-dark.ts#L76) |
-| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/high-contrast-dark.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast-dark.ts#L79) |
+| `colorScheme` | `"dark"` | 'dark' | [src/themeManager/presets/high-contrast-dark.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast-dark.ts#L77) |
+| `defaultRowSize` | `number` | 40 | [src/themeManager/presets/high-contrast-dark.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast-dark.ts#L78) |
+| `name` | `string` | 'highContrastDark' | [src/themeManager/presets/high-contrast-dark.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast-dark.ts#L76) |
+| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/high-contrast-dark.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast-dark.ts#L79) |
 
 ### Defined in
 
-[src/themeManager/presets/high-contrast-dark.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast-dark.ts#L75)
+[src/themeManager/presets/high-contrast-dark.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast-dark.ts#L75)
 
 ***
 
@@ -5504,14 +5296,14 @@ High-contrast light preset with dark structure and vivid blue focus states.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `colorScheme` | `"light"` | 'light' | [src/themeManager/presets/high-contrast.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast.ts#L77) |
-| `defaultRowSize` | `number` | 40 | [src/themeManager/presets/high-contrast.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast.ts#L78) |
-| `name` | `string` | 'highContrast' | [src/themeManager/presets/high-contrast.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast.ts#L76) |
-| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/high-contrast.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast.ts#L79) |
+| `colorScheme` | `"light"` | 'light' | [src/themeManager/presets/high-contrast.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast.ts#L77) |
+| `defaultRowSize` | `number` | 40 | [src/themeManager/presets/high-contrast.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast.ts#L78) |
+| `name` | `string` | 'highContrast' | [src/themeManager/presets/high-contrast.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast.ts#L76) |
+| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/high-contrast.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast.ts#L79) |
 
 ### Defined in
 
-[src/themeManager/presets/high-contrast.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/high-contrast.ts#L75)
+[src/themeManager/presets/high-contrast.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/high-contrast.ts#L75)
 
 ***
 
@@ -5655,7 +5447,7 @@ Accessible light and dark high-contrast choices.
 
 ### Defined in
 
-[src/themeManager/presets/index.ts:14](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/index.ts#L14)
+[src/themeManager/presets/index.ts:14](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/index.ts#L14)
 
 ***
 
@@ -5736,14 +5528,38 @@ Deep navy preset with cyan selection and violet action accents.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `colorScheme` | `"dark"` | 'dark' | [src/themeManager/presets/midnight.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/midnight.ts#L77) |
-| `defaultRowSize` | `number` | 40 | [src/themeManager/presets/midnight.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/midnight.ts#L78) |
-| `name` | `string` | 'midnight' | [src/themeManager/presets/midnight.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/midnight.ts#L76) |
-| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/midnight.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/midnight.ts#L79) |
+| `colorScheme` | `"dark"` | 'dark' | [src/themeManager/presets/midnight.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/midnight.ts#L77) |
+| `defaultRowSize` | `number` | 40 | [src/themeManager/presets/midnight.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/midnight.ts#L78) |
+| `name` | `string` | 'midnight' | [src/themeManager/presets/midnight.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/midnight.ts#L76) |
+| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/midnight.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/midnight.ts#L79) |
 
 ### Defined in
 
-[src/themeManager/presets/midnight.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/midnight.ts#L75)
+[src/themeManager/presets/midnight.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/midnight.ts#L75)
+
+***
+
+## MIN\_COL\_SIZE
+
+```ts
+const MIN_COL_SIZE: 30 = 30;
+```
+
+### Defined in
+
+[src/utils/consts.ts:1](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L1)
+
+***
+
+## MOBILE\_CLASS
+
+```ts
+const MOBILE_CLASS: "mobile-handler" = 'mobile-handler';
+```
+
+### Defined in
+
+[src/utils/consts.ts:20](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L20)
 
 ***
 
@@ -5887,7 +5703,7 @@ Ready-to-register modern presets. Presets remain opt-in and per grid.
 
 ### Defined in
 
-[src/themeManager/presets/index.ts:20](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/index.ts#L20)
+[src/themeManager/presets/index.ts:20](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/index.ts#L20)
 
 ***
 
@@ -5968,14 +5784,174 @@ Bright blue and slate preset for data-heavy daytime interfaces.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `colorScheme` | `"light"` | 'light' | [src/themeManager/presets/ocean.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/ocean.ts#L77) |
-| `defaultRowSize` | `number` | 38 | [src/themeManager/presets/ocean.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/ocean.ts#L78) |
-| `name` | `string` | 'ocean' | [src/themeManager/presets/ocean.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/ocean.ts#L76) |
-| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/ocean.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/ocean.ts#L79) |
+| `colorScheme` | `"light"` | 'light' | [src/themeManager/presets/ocean.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/ocean.ts#L77) |
+| `defaultRowSize` | `number` | 38 | [src/themeManager/presets/ocean.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/ocean.ts#L78) |
+| `name` | `string` | 'ocean' | [src/themeManager/presets/ocean.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/ocean.ts#L76) |
+| `tokens` | `Partial`\<`Record`\< \| `"primary"` \| `"primaryTransparent"` \| `"background"` \| `"foreground"` \| `"divider"` \| `"shadow"` \| `"text"` \| `"border"` \| `"headerBg"` \| `"headerColor"` \| `"headerBorder"` \| `"headerFocusedBg"` \| `"headerHoverBg"` \| `"cellBorder"` \| `"cellVerticalBorder"` \| `"focusedBg"` \| `"rowHover"` \| `"rowHeadersBg"` \| `"rowHeadersColor"` \| `"cellDisabledBg"` \| `"filterPanelBg"` \| `"filterPanelBorder"` \| `"filterPanelShadow"` \| `"filterPanelInputBg"` \| `"filterPanelDivider"` \| `"filterPanelSelectBorder"` \| `"filterPanelSelectBorderHover"` \| `"filterPanelReorderAccent"` \| `"filterPanelReorderColor"` \| `"filterPanelText"` \| `"filterPanelMutedText"` \| `"filterPanelFocusRing"` \| `"filterPanelIcon"` \| `"filterPanelIconActive"` \| `"filterPanelSelectArrow"` \| `"filterPanelSelectArrowDisabled"` \| `"fontFamily"` \| `"fontSize"` \| `"headerHeight"` \| `"headerFontSize"` \| `"headerFontWeight"` \| `"headerTextTransform"` \| `"headerTextAlign"` \| `"cellTextAlign"` \| `"headerPadding"` \| `"cellPadding"` \| `"selectionBorder"` \| `"selectionBg"` \| `"autofillHandleBg"` \| `"autofillHandleBorder"` \| `"rangeHandleBg"` \| `"temporaryRangeBorder"` \| `"temporarySelectionBorder"` \| `"headerResizeHover"` \| `"buttonText"` \| `"buttonBg"` \| `"buttonSuccessBg"` \| `"buttonDangerBg"` \| `"buttonOutlineBorder"` \| `"buttonOutlineText"`, `string`\>\> | - | [src/themeManager/presets/ocean.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/ocean.ts#L79) |
 
 ### Defined in
 
-[src/themeManager/presets/ocean.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/themeManager/presets/ocean.ts#L75)
+[src/themeManager/presets/ocean.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/themeManager/presets/ocean.ts#L75)
+
+***
+
+## PLUGIN\_SETUP
+
+```ts
+const PLUGIN_SETUP: unique symbol;
+```
+
+Marks a plugin definition created by `definePlugin`.
+Registered with `Symbol.for` so definitions stay recognisable when more than
+one copy of RevoGrid is bundled (for example a framework wrapper and the core package).
+
+### Defined in
+
+[src/plugins/define.plugin.ts:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/define.plugin.ts#L9)
+
+***
+
+## PSEUDO\_GROUP\_COLUMN
+
+```ts
+const PSEUDO_GROUP_COLUMN: "__rvgr-column";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:8](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L8)
+
+***
+
+## PSEUDO\_GROUP\_ITEM
+
+```ts
+const PSEUDO_GROUP_ITEM: "__rvgr-name";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:5](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L5)
+
+***
+
+## PSEUDO\_GROUP\_ITEM\_ID
+
+```ts
+const PSEUDO_GROUP_ITEM_ID: "__rvgr-id";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:6](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L6)
+
+***
+
+## PSEUDO\_GROUP\_ITEM\_VALUE
+
+```ts
+const PSEUDO_GROUP_ITEM_VALUE: "__rvgr-value";
+```
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.const.ts:7](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.const.ts#L7)
+
+***
+
+## REORDER\_BUTTON
+
+```ts
+const REORDER_BUTTON: "reorder-button" = 'reorder-button';
+```
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:10](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L10)
+
+***
+
+## RESIZE\_INTERVAL
+
+```ts
+const RESIZE_INTERVAL: 40 = 40;
+```
+
+### Defined in
+
+[src/utils/consts.ts:2](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L2)
+
+***
+
+## REVOGRID\_EVENTS
+
+```ts
+const REVOGRID_EVENTS: Map<RevogridEvents, RevogridEvents>;
+```
+
+### Defined in
+
+[src/types/events.ts:120](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/events.ts#L120)
+
+***
+
+## ROW\_FOCUSED\_CLASS
+
+```ts
+const ROW_FOCUSED_CLASS: "focused-rgRow" = 'focused-rgRow';
+```
+
+### Defined in
+
+[src/utils/consts.ts:29](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L29)
+
+***
+
+## ROW\_HEADER\_TYPE
+
+```ts
+const ROW_HEADER_TYPE: "rowHeaders" = 'rowHeaders';
+```
+
+### Defined in
+
+[src/utils/consts.ts:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L9)
+
+***
+
+## ROW\_RESIZE\_CANCEL\_EVENT
+
+```ts
+const ROW_RESIZE_CANCEL_EVENT: "rowresizecancel" = 'rowresizecancel';
+```
+
+### Defined in
+
+[src/plugins/row-resize/row-resize.plugin.tsx:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L33)
+
+***
+
+## ROW\_RESIZE\_EVENT
+
+```ts
+const ROW_RESIZE_EVENT: "rowresize" = 'rowresize';
+```
+
+### Defined in
+
+[src/plugins/row-resize/row-resize.plugin.tsx:31](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L31)
+
+***
+
+## ROW\_RESIZE\_HANDLE\_CLASS
+
+```ts
+const ROW_RESIZE_HANDLE_CLASS: "row-resize-handle" = 'row-resize-handle';
+```
+
+### Defined in
+
+[src/plugins/row-resize/row-resize.plugin.tsx:29](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.plugin.tsx#L29)
 
 ***
 
@@ -5987,7 +5963,19 @@ const rowTypes: DimensionRows[];
 
 ### Defined in
 
-[src/store/index.ts:8](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/index.ts#L8)
+[src/store/index.ts:8](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/index.ts#L8)
+
+***
+
+## SELECTION\_BORDER\_CLASS
+
+```ts
+const SELECTION_BORDER_CLASS: "selection-border-range" = 'selection-border-range';
+```
+
+### Defined in
+
+[src/utils/consts.ts:19](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L19)
 
 ***
 
@@ -6065,231 +6053,94 @@ Keep this map as the single source of truth for typed theme definitions.
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `autofillHandleBg` | `"--revo-grid-autofill-handle-bg"` | '--revo-grid-autofill-handle-bg' | [src/types/theme.ts:72](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L72) |
-| `autofillHandleBorder` | `"--revo-grid-autofill-handle-border"` | '--revo-grid-autofill-handle-border' | [src/types/theme.ts:73](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L73) |
-| `background` | `"--revo-grid-background"` | '--revo-grid-background' | [src/types/theme.ts:25](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L25) |
-| `border` | `"--revo-grid-border"` | '--revo-grid-border' | [src/types/theme.ts:30](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L30) |
-| `buttonBg` | `"--revo-grid-button-bg"` | '--revo-grid-button-bg' | [src/types/theme.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L79) |
-| `buttonDangerBg` | `"--revo-grid-button-danger-bg"` | '--revo-grid-button-danger-bg' | [src/types/theme.ts:81](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L81) |
-| `buttonOutlineBorder` | `"--revo-grid-button-outline-border"` | '--revo-grid-button-outline-border' | [src/types/theme.ts:82](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L82) |
-| `buttonOutlineText` | `"--revo-grid-button-outline-text"` | '--revo-grid-button-outline-text' | [src/types/theme.ts:83](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L83) |
-| `buttonSuccessBg` | `"--revo-grid-button-success-bg"` | '--revo-grid-button-success-bg' | [src/types/theme.ts:80](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L80) |
-| `buttonText` | `"--revo-grid-button-text"` | '--revo-grid-button-text' | [src/types/theme.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L78) |
-| `cellBorder` | `"--revo-grid-cell-border"` | '--revo-grid-cell-border' | [src/types/theme.ts:36](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L36) |
-| `cellDisabledBg` | `"--revo-grid-cell-disabled-bg"` | '--revo-grid-cell-disabled-bg' | [src/types/theme.ts:42](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L42) |
-| `cellPadding` | `"--revo-grid-cell-padding"` | '--revo-grid-cell-padding' | [src/types/theme.ts:69](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L69) |
-| `cellTextAlign` | `"--revo-grid-cell-text-align"` | '--revo-grid-cell-text-align' | [src/types/theme.ts:67](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L67) |
-| `cellVerticalBorder` | `"--revo-grid-cell-vertical-border"` | '--revo-grid-cell-vertical-border' | [src/types/theme.ts:37](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L37) |
-| `divider` | `"--revo-grid-divider"` | '--revo-grid-divider' | [src/types/theme.ts:27](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L27) |
-| `filterPanelBg` | `"--revo-grid-filter-panel-bg"` | '--revo-grid-filter-panel-bg' | [src/types/theme.ts:43](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L43) |
-| `filterPanelBorder` | `"--revo-grid-filter-panel-border"` | '--revo-grid-filter-panel-border' | [src/types/theme.ts:44](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L44) |
-| `filterPanelDivider` | `"--revo-grid-filter-panel-divider"` | '--revo-grid-filter-panel-divider' | [src/types/theme.ts:47](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L47) |
-| `filterPanelFocusRing` | `"--revo-grid-filter-panel-focus-ring"` | '--revo-grid-filter-panel-focus-ring' | [src/types/theme.ts:54](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L54) |
-| `filterPanelIcon` | `"--revo-grid-filter-panel-icon"` | '--revo-grid-filter-panel-icon' | [src/types/theme.ts:55](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L55) |
-| `filterPanelIconActive` | `"--revo-grid-filter-panel-icon-active"` | '--revo-grid-filter-panel-icon-active' | [src/types/theme.ts:56](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L56) |
-| `filterPanelInputBg` | `"--revo-grid-filter-panel-input-bg"` | '--revo-grid-filter-panel-input-bg' | [src/types/theme.ts:46](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L46) |
-| `filterPanelMutedText` | `"--revo-grid-filter-panel-muted-text"` | '--revo-grid-filter-panel-muted-text' | [src/types/theme.ts:53](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L53) |
-| `filterPanelReorderAccent` | `"--revo-grid-filter-panel-reorder-accent"` | '--revo-grid-filter-panel-reorder-accent' | [src/types/theme.ts:50](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L50) |
-| `filterPanelReorderColor` | `"--revo-grid-filter-panel-reorder-color"` | '--revo-grid-filter-panel-reorder-color' | [src/types/theme.ts:51](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L51) |
-| `filterPanelSelectArrow` | `"--revo-grid-filter-panel-select-arrow"` | '--revo-grid-filter-panel-select-arrow' | [src/types/theme.ts:57](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L57) |
-| `filterPanelSelectArrowDisabled` | `"--revo-grid-filter-panel-select-arrow-disabled"` | '--revo-grid-filter-panel-select-arrow-disabled' | [src/types/theme.ts:58](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L58) |
-| `filterPanelSelectBorder` | `"--revo-grid-filter-panel-select-border"` | '--revo-grid-filter-panel-select-border' | [src/types/theme.ts:48](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L48) |
-| `filterPanelSelectBorderHover` | `"--revo-grid-filter-panel-select-border-hover"` | '--revo-grid-filter-panel-select-border-hover' | [src/types/theme.ts:49](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L49) |
-| `filterPanelShadow` | `"--revo-grid-filter-panel-shadow"` | '--revo-grid-filter-panel-shadow' | [src/types/theme.ts:45](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L45) |
-| `filterPanelText` | `"--revo-grid-filter-panel-text"` | '--revo-grid-filter-panel-text' | [src/types/theme.ts:52](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L52) |
-| `focusedBg` | `"--revo-grid-focused-bg"` | '--revo-grid-focused-bg' | [src/types/theme.ts:38](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L38) |
-| `fontFamily` | `"--revo-grid-font-family"` | '--revo-grid-font-family' | [src/types/theme.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L60) |
-| `fontSize` | `"--revo-grid-font-size"` | '--revo-grid-font-size' | [src/types/theme.ts:61](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L61) |
-| `foreground` | `"--revo-grid-foreground"` | '--revo-grid-foreground' | [src/types/theme.ts:26](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L26) |
-| `headerBg` | `"--revo-grid-header-bg"` | '--revo-grid-header-bg' | [src/types/theme.ts:31](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L31) |
-| `headerBorder` | `"--revo-grid-header-border"` | '--revo-grid-header-border' | [src/types/theme.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L33) |
-| `headerColor` | `"--revo-grid-header-color"` | '--revo-grid-header-color' | [src/types/theme.ts:32](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L32) |
-| `headerFocusedBg` | `"--revo-grid-header-focused-bg"` | '--revo-grid-header-focused-bg' | [src/types/theme.ts:34](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L34) |
-| `headerFontSize` | `"--revo-grid-header-font-size"` | '--revo-grid-header-font-size' | [src/types/theme.ts:63](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L63) |
-| `headerFontWeight` | `"--revo-grid-header-font-weight"` | '--revo-grid-header-font-weight' | [src/types/theme.ts:64](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L64) |
-| `headerHeight` | `"--revo-grid-header-height"` | '--revo-grid-header-height' | [src/types/theme.ts:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L62) |
-| `headerHoverBg` | `"--revo-grid-header-hover-bg"` | '--revo-grid-header-hover-bg' | [src/types/theme.ts:35](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L35) |
-| `headerPadding` | `"--revo-grid-header-padding"` | '--revo-grid-header-padding' | [src/types/theme.ts:68](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L68) |
-| `headerResizeHover` | `"--revo-grid-header-resize-hover"` | '--revo-grid-header-resize-hover' | [src/types/theme.ts:77](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L77) |
-| `headerTextAlign` | `"--revo-grid-header-text-align"` | '--revo-grid-header-text-align' | [src/types/theme.ts:66](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L66) |
-| `headerTextTransform` | `"--revo-grid-header-text-transform"` | '--revo-grid-header-text-transform' | [src/types/theme.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L65) |
-| `primary` | `"--revo-grid-primary"` | '--revo-grid-primary' | [src/types/theme.ts:23](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L23) |
-| `primaryTransparent` | `"--revo-grid-primary-transparent"` | '--revo-grid-primary-transparent' | [src/types/theme.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L24) |
-| `rangeHandleBg` | `"--revo-grid-range-handle-bg"` | '--revo-grid-range-handle-bg' | [src/types/theme.ts:74](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L74) |
-| `rowHeadersBg` | `"--revo-grid-row-headers-bg"` | '--revo-grid-row-headers-bg' | [src/types/theme.ts:40](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L40) |
-| `rowHeadersColor` | `"--revo-grid-row-headers-color"` | '--revo-grid-row-headers-color' | [src/types/theme.ts:41](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L41) |
-| `rowHover` | `"--revo-grid-row-hover"` | '--revo-grid-row-hover' | [src/types/theme.ts:39](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L39) |
-| `selectionBg` | `"--revo-grid-selection-bg"` | '--revo-grid-selection-bg' | [src/types/theme.ts:71](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L71) |
-| `selectionBorder` | `"--revo-grid-selection-border"` | '--revo-grid-selection-border' | [src/types/theme.ts:70](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L70) |
-| `shadow` | `"--revo-grid-shadow"` | '--revo-grid-shadow' | [src/types/theme.ts:28](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L28) |
-| `temporaryRangeBorder` | `"--revo-grid-temporary-range-border"` | '--revo-grid-temporary-range-border' | [src/types/theme.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L75) |
-| `temporarySelectionBorder` | `"--revo-grid-temporary-selection-border"` | '--revo-grid-temporary-selection-border' | [src/types/theme.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L76) |
-| `text` | `"--revo-grid-text"` | '--revo-grid-text' | [src/types/theme.ts:29](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L29) |
+| `autofillHandleBg` | `"--revo-grid-autofill-handle-bg"` | '--revo-grid-autofill-handle-bg' | [src/types/theme.ts:72](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L72) |
+| `autofillHandleBorder` | `"--revo-grid-autofill-handle-border"` | '--revo-grid-autofill-handle-border' | [src/types/theme.ts:73](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L73) |
+| `background` | `"--revo-grid-background"` | '--revo-grid-background' | [src/types/theme.ts:25](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L25) |
+| `border` | `"--revo-grid-border"` | '--revo-grid-border' | [src/types/theme.ts:30](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L30) |
+| `buttonBg` | `"--revo-grid-button-bg"` | '--revo-grid-button-bg' | [src/types/theme.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L79) |
+| `buttonDangerBg` | `"--revo-grid-button-danger-bg"` | '--revo-grid-button-danger-bg' | [src/types/theme.ts:81](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L81) |
+| `buttonOutlineBorder` | `"--revo-grid-button-outline-border"` | '--revo-grid-button-outline-border' | [src/types/theme.ts:82](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L82) |
+| `buttonOutlineText` | `"--revo-grid-button-outline-text"` | '--revo-grid-button-outline-text' | [src/types/theme.ts:83](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L83) |
+| `buttonSuccessBg` | `"--revo-grid-button-success-bg"` | '--revo-grid-button-success-bg' | [src/types/theme.ts:80](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L80) |
+| `buttonText` | `"--revo-grid-button-text"` | '--revo-grid-button-text' | [src/types/theme.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L78) |
+| `cellBorder` | `"--revo-grid-cell-border"` | '--revo-grid-cell-border' | [src/types/theme.ts:36](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L36) |
+| `cellDisabledBg` | `"--revo-grid-cell-disabled-bg"` | '--revo-grid-cell-disabled-bg' | [src/types/theme.ts:42](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L42) |
+| `cellPadding` | `"--revo-grid-cell-padding"` | '--revo-grid-cell-padding' | [src/types/theme.ts:69](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L69) |
+| `cellTextAlign` | `"--revo-grid-cell-text-align"` | '--revo-grid-cell-text-align' | [src/types/theme.ts:67](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L67) |
+| `cellVerticalBorder` | `"--revo-grid-cell-vertical-border"` | '--revo-grid-cell-vertical-border' | [src/types/theme.ts:37](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L37) |
+| `divider` | `"--revo-grid-divider"` | '--revo-grid-divider' | [src/types/theme.ts:27](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L27) |
+| `filterPanelBg` | `"--revo-grid-filter-panel-bg"` | '--revo-grid-filter-panel-bg' | [src/types/theme.ts:43](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L43) |
+| `filterPanelBorder` | `"--revo-grid-filter-panel-border"` | '--revo-grid-filter-panel-border' | [src/types/theme.ts:44](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L44) |
+| `filterPanelDivider` | `"--revo-grid-filter-panel-divider"` | '--revo-grid-filter-panel-divider' | [src/types/theme.ts:47](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L47) |
+| `filterPanelFocusRing` | `"--revo-grid-filter-panel-focus-ring"` | '--revo-grid-filter-panel-focus-ring' | [src/types/theme.ts:54](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L54) |
+| `filterPanelIcon` | `"--revo-grid-filter-panel-icon"` | '--revo-grid-filter-panel-icon' | [src/types/theme.ts:55](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L55) |
+| `filterPanelIconActive` | `"--revo-grid-filter-panel-icon-active"` | '--revo-grid-filter-panel-icon-active' | [src/types/theme.ts:56](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L56) |
+| `filterPanelInputBg` | `"--revo-grid-filter-panel-input-bg"` | '--revo-grid-filter-panel-input-bg' | [src/types/theme.ts:46](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L46) |
+| `filterPanelMutedText` | `"--revo-grid-filter-panel-muted-text"` | '--revo-grid-filter-panel-muted-text' | [src/types/theme.ts:53](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L53) |
+| `filterPanelReorderAccent` | `"--revo-grid-filter-panel-reorder-accent"` | '--revo-grid-filter-panel-reorder-accent' | [src/types/theme.ts:50](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L50) |
+| `filterPanelReorderColor` | `"--revo-grid-filter-panel-reorder-color"` | '--revo-grid-filter-panel-reorder-color' | [src/types/theme.ts:51](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L51) |
+| `filterPanelSelectArrow` | `"--revo-grid-filter-panel-select-arrow"` | '--revo-grid-filter-panel-select-arrow' | [src/types/theme.ts:57](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L57) |
+| `filterPanelSelectArrowDisabled` | `"--revo-grid-filter-panel-select-arrow-disabled"` | '--revo-grid-filter-panel-select-arrow-disabled' | [src/types/theme.ts:58](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L58) |
+| `filterPanelSelectBorder` | `"--revo-grid-filter-panel-select-border"` | '--revo-grid-filter-panel-select-border' | [src/types/theme.ts:48](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L48) |
+| `filterPanelSelectBorderHover` | `"--revo-grid-filter-panel-select-border-hover"` | '--revo-grid-filter-panel-select-border-hover' | [src/types/theme.ts:49](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L49) |
+| `filterPanelShadow` | `"--revo-grid-filter-panel-shadow"` | '--revo-grid-filter-panel-shadow' | [src/types/theme.ts:45](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L45) |
+| `filterPanelText` | `"--revo-grid-filter-panel-text"` | '--revo-grid-filter-panel-text' | [src/types/theme.ts:52](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L52) |
+| `focusedBg` | `"--revo-grid-focused-bg"` | '--revo-grid-focused-bg' | [src/types/theme.ts:38](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L38) |
+| `fontFamily` | `"--revo-grid-font-family"` | '--revo-grid-font-family' | [src/types/theme.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L60) |
+| `fontSize` | `"--revo-grid-font-size"` | '--revo-grid-font-size' | [src/types/theme.ts:61](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L61) |
+| `foreground` | `"--revo-grid-foreground"` | '--revo-grid-foreground' | [src/types/theme.ts:26](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L26) |
+| `headerBg` | `"--revo-grid-header-bg"` | '--revo-grid-header-bg' | [src/types/theme.ts:31](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L31) |
+| `headerBorder` | `"--revo-grid-header-border"` | '--revo-grid-header-border' | [src/types/theme.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L33) |
+| `headerColor` | `"--revo-grid-header-color"` | '--revo-grid-header-color' | [src/types/theme.ts:32](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L32) |
+| `headerFocusedBg` | `"--revo-grid-header-focused-bg"` | '--revo-grid-header-focused-bg' | [src/types/theme.ts:34](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L34) |
+| `headerFontSize` | `"--revo-grid-header-font-size"` | '--revo-grid-header-font-size' | [src/types/theme.ts:63](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L63) |
+| `headerFontWeight` | `"--revo-grid-header-font-weight"` | '--revo-grid-header-font-weight' | [src/types/theme.ts:64](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L64) |
+| `headerHeight` | `"--revo-grid-header-height"` | '--revo-grid-header-height' | [src/types/theme.ts:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L62) |
+| `headerHoverBg` | `"--revo-grid-header-hover-bg"` | '--revo-grid-header-hover-bg' | [src/types/theme.ts:35](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L35) |
+| `headerPadding` | `"--revo-grid-header-padding"` | '--revo-grid-header-padding' | [src/types/theme.ts:68](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L68) |
+| `headerResizeHover` | `"--revo-grid-header-resize-hover"` | '--revo-grid-header-resize-hover' | [src/types/theme.ts:77](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L77) |
+| `headerTextAlign` | `"--revo-grid-header-text-align"` | '--revo-grid-header-text-align' | [src/types/theme.ts:66](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L66) |
+| `headerTextTransform` | `"--revo-grid-header-text-transform"` | '--revo-grid-header-text-transform' | [src/types/theme.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L65) |
+| `primary` | `"--revo-grid-primary"` | '--revo-grid-primary' | [src/types/theme.ts:23](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L23) |
+| `primaryTransparent` | `"--revo-grid-primary-transparent"` | '--revo-grid-primary-transparent' | [src/types/theme.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L24) |
+| `rangeHandleBg` | `"--revo-grid-range-handle-bg"` | '--revo-grid-range-handle-bg' | [src/types/theme.ts:74](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L74) |
+| `rowHeadersBg` | `"--revo-grid-row-headers-bg"` | '--revo-grid-row-headers-bg' | [src/types/theme.ts:40](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L40) |
+| `rowHeadersColor` | `"--revo-grid-row-headers-color"` | '--revo-grid-row-headers-color' | [src/types/theme.ts:41](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L41) |
+| `rowHover` | `"--revo-grid-row-hover"` | '--revo-grid-row-hover' | [src/types/theme.ts:39](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L39) |
+| `selectionBg` | `"--revo-grid-selection-bg"` | '--revo-grid-selection-bg' | [src/types/theme.ts:71](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L71) |
+| `selectionBorder` | `"--revo-grid-selection-border"` | '--revo-grid-selection-border' | [src/types/theme.ts:70](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L70) |
+| `shadow` | `"--revo-grid-shadow"` | '--revo-grid-shadow' | [src/types/theme.ts:28](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L28) |
+| `temporaryRangeBorder` | `"--revo-grid-temporary-range-border"` | '--revo-grid-temporary-range-border' | [src/types/theme.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L75) |
+| `temporarySelectionBorder` | `"--revo-grid-temporary-selection-border"` | '--revo-grid-temporary-selection-border' | [src/types/theme.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L76) |
+| `text` | `"--revo-grid-text"` | '--revo-grid-text' | [src/types/theme.ts:29](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L29) |
 
 ### Defined in
 
-[src/types/theme.ts:22](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L22)
+[src/types/theme.ts:22](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L22)
 
 ***
 
-## AndOrButton()
+## TMP\_SELECTION\_BG\_CLASS
 
 ```ts
-function AndOrButton(__namedParameters: AndOrButtonProps): any
+const TMP_SELECTION_BG_CLASS: "temp-bg-range" = 'temp-bg-range';
 ```
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `AndOrButtonProps` |
-
-### Returns
-
-`any`
 
 ### Defined in
 
-[src/plugins/filter/filter.button.tsx:69](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L69)
+[src/utils/consts.ts:21](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/consts.ts#L21)
 
 ***
 
-## CellRenderer()
+## TRASH\_BUTTON
 
 ```ts
-function CellRenderer(__namedParameters: {
-  cellProps: any;
-  renderProps: RenderProps;
- }): VNode
+const TRASH_BUTTON: "trash-button" = 'trash-button';
 ```
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `object` |
-| `__namedParameters.cellProps` | `any` |
-| `__namedParameters.renderProps` | `RenderProps` |
-
-### Returns
-
-[`VNode`](Interface.VNode.md)
 
 ### Defined in
 
-[src/components/data/cell-renderer.tsx:63](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/data/cell-renderer.tsx#L63)
-
-***
-
-## FilterButton()
-
-```ts
-function FilterButton(__namedParameters: Props): any
-```
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `Props` |
-
-### Returns
-
-`any`
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:16](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L16)
-
-***
-
-## GroupingRowRenderer()
-
-```ts
-function GroupingRowRenderer(props: RowGroupingProps): any
-```
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `props` | [`RowGroupingProps`](TypeAlias.RowGroupingProps.md) |
-
-### Returns
-
-`any`
-
-### Defined in
-
-[src/plugins/groupingRow/grouping.row.renderer.tsx:123](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.renderer.tsx#L123)
-
-***
-
-## ReorderButton()
-
-```ts
-function ReorderButton(__namedParameters: ReorderButtonProps): any
-```
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `ReorderButtonProps` |
-
-### Returns
-
-`any`
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:93](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L93)
-
-***
-
-## SortingSign()
-
-```ts
-function SortingSign(__namedParameters: Props): any
-```
-
-Renders sorting direction and optional additive sorting rank.
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `Props` |
-
-### Returns
-
-`any`
-
-### Defined in
-
-[src/plugins/sorting/sorting.sign.tsx:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.sign.tsx#L12)
-
-***
-
-## TrashButton()
-
-```ts
-function TrashButton(__namedParameters: TrashButtonProps): any
-```
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `__namedParameters` | `TrashButtonProps` |
-
-### Returns
-
-`any`
-
-### Defined in
-
-[src/plugins/filter/filter.button.tsx:47](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L47)
+[src/plugins/filter/filter.button.tsx:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L9)
 
 ***
 
@@ -6329,7 +6180,29 @@ this function adds items if viewport has some space left
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:173](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L173)
+[src/store/vp/viewport.helpers.ts:173](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L173)
+
+***
+
+## AndOrButton()
+
+```ts
+function AndOrButton(__namedParameters: AndOrButtonProps): any
+```
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | `AndOrButtonProps` |
+
+### Returns
+
+`any`
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:69](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L69)
 
 ***
 
@@ -6354,7 +6227,7 @@ Type script mixins
 
 ### Defined in
 
-[src/utils/index.ts:159](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L159)
+[src/utils/index.ts:159](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L159)
 
 ***
 
@@ -6362,10 +6235,10 @@ Type script mixins
 
 ```ts
 function calculateDimensionData(originItemSize: number, newSizes: ViewSettingSizeProp): {
-  indexToItem: {};
   indexes: newIndexes;
-  positionIndexToItem: {};
+  indexToItem: {};
   positionIndexes: number[];
+  positionIndexToItem: {};
 }
 ```
 
@@ -6384,23 +6257,23 @@ Keeps only changed sizes, skips origin size
 
 ```ts
 {
-  indexToItem: {};
   indexes: newIndexes;
-  positionIndexToItem: {};
+  indexToItem: {};
   positionIndexes: number[];
+  positionIndexToItem: {};
 }
 ```
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `indexToItem` | \{\} | - | [src/store/dimension/dimension.helpers.ts:68](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.helpers.ts#L68) |
-| `indexes` | `number`[] | newIndexes | [src/store/dimension/dimension.helpers.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.helpers.ts#L65) |
-| `positionIndexToItem` | \{\} | - | [src/store/dimension/dimension.helpers.ts:67](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.helpers.ts#L67) |
-| `positionIndexes` | `number`[] | - | [src/store/dimension/dimension.helpers.ts:66](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.helpers.ts#L66) |
+| `indexes` | `number`[] | newIndexes | [src/store/dimension/dimension.helpers.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.helpers.ts#L65) |
+| `indexToItem` | \{\} | - | [src/store/dimension/dimension.helpers.ts:68](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.helpers.ts#L68) |
+| `positionIndexes` | `number`[] | - | [src/store/dimension/dimension.helpers.ts:66](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.helpers.ts#L66) |
+| `positionIndexToItem` | \{\} | - | [src/store/dimension/dimension.helpers.ts:67](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.helpers.ts#L67) |
 
 ### Defined in
 
-[src/store/dimension/dimension.helpers.ts:31](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.helpers.ts#L31)
+[src/store/dimension/dimension.helpers.ts:31](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.helpers.ts#L31)
 
 ***
 
@@ -6427,7 +6300,34 @@ function calculateRowHeaderSize(
 
 ### Defined in
 
-[src/utils/row-header-utils.ts:4](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/row-header-utils.ts#L4)
+[src/utils/row-header-utils.ts:4](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/row-header-utils.ts#L4)
+
+***
+
+## CellRenderer()
+
+```ts
+function CellRenderer(__namedParameters: {
+  cellProps: any;
+  renderProps: RenderProps;
+ }): VNode
+```
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | `object` |
+| `__namedParameters.cellProps` | `any` |
+| `__namedParameters.renderProps` | `RenderProps` |
+
+### Returns
+
+[`VNode`](Interface.VNode.md)
+
+### Defined in
+
+[src/components/data/cell-renderer.tsx:64](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/data/cell-renderer.tsx#L64)
 
 ***
 
@@ -6450,7 +6350,7 @@ function clampRowResizeHeight(height: number, config: ResolvedRowResizeConfig): 
 
 ### Defined in
 
-[src/plugins/row-resize/row-resize.utils.ts:29](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.utils.ts#L29)
+[src/plugins/row-resize/row-resize.utils.ts:29](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.utils.ts#L29)
 
 ***
 
@@ -6501,7 +6401,7 @@ Ask for 800 -> it returns 770.
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:61](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L61)
+[src/store/vp/viewport.helpers.ts:61](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L61)
 
 ***
 
@@ -6524,7 +6424,7 @@ function createRowResizePatch(indexes: number[], size: number): ViewSettingSizeP
 
 ### Defined in
 
-[src/plugins/row-resize/row-resize.utils.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.utils.ts#L75)
+[src/plugins/row-resize/row-resize.utils.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.utils.ts#L75)
 
 ***
 
@@ -6547,7 +6447,7 @@ function cropCellToMax(cell: Cell, lastCell: Cell): Cell
 
 ### Defined in
 
-[src/store/selection/selection.helpers.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.helpers.ts#L24)
+[src/store/selection/selection.helpers.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.helpers.ts#L24)
 
 ***
 
@@ -6579,7 +6479,7 @@ function defaultCellCompare(
 
 ### Defined in
 
-[src/plugins/sorting/sorting.func.ts:308](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.func.ts#L308)
+[src/plugins/sorting/sorting.func.ts:308](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.func.ts#L308)
 
 ***
 
@@ -6627,7 +6527,7 @@ grid.plugins = [Logger];
 
 ### Defined in
 
-[src/plugins/define.plugin.ts:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/define.plugin.ts#L62)
+[src/plugins/define.plugin.ts:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/define.plugin.ts#L62)
 
 ***
 
@@ -6657,7 +6557,7 @@ Type-safe identity helper for reusable theme definitions.
 
 ### Defined in
 
-[src/types/theme.ts:107](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/theme.ts#L107)
+[src/types/theme.ts:107](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/theme.ts#L107)
 
 ***
 
@@ -6691,7 +6591,7 @@ function descCellCompare(cmp: CellCompareFunc): (prop: ColumnProp, a: DataType, 
 
 ### Defined in
 
-[src/plugins/sorting/sorting.func.ts:321](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.func.ts#L321)
+[src/plugins/sorting/sorting.func.ts:321](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.func.ts#L321)
 
 ***
 
@@ -6728,7 +6628,7 @@ The custom event that was dispatched.
 
 ### Defined in
 
-[src/plugins/dispatcher.ts:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/dispatcher.ts#L9)
+[src/plugins/dispatcher.ts:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/dispatcher.ts#L9)
 
 ***
 
@@ -6765,7 +6665,7 @@ The custom event that was dispatched.
 
 ### Defined in
 
-[src/plugins/dispatcher.ts:36](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/dispatcher.ts#L36)
+[src/plugins/dispatcher.ts:36](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/dispatcher.ts#L36)
 
 ***
 
@@ -6794,11 +6694,11 @@ function doCollapse(pIndex: number, source: DataType[]): {
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `trimmed` | `Record`\<`number`, `boolean`\> | [src/plugins/groupingRow/grouping.row.expand.service.ts:32](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.expand.service.ts#L32) |
+| `trimmed` | `Record`\<`number`, `boolean`\> | [src/plugins/groupingRow/grouping.row.expand.service.ts:32](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.expand.service.ts#L32) |
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.row.expand.service.ts:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.expand.service.ts#L11)
+[src/plugins/groupingRow/grouping.row.expand.service.ts:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.expand.service.ts#L11)
 
 ***
 
@@ -6833,12 +6733,12 @@ function doExpand(
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `items` | `number`[] | [src/plugins/groupingRow/grouping.row.expand.service.ts:88](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.expand.service.ts#L88) |
-| `trimmed` | `Record`\<`number`, `boolean`\> | [src/plugins/groupingRow/grouping.row.expand.service.ts:87](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.expand.service.ts#L87) |
+| `items`? | `number`[] | [src/plugins/groupingRow/grouping.row.expand.service.ts:88](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.expand.service.ts#L88) |
+| `trimmed` | `Record`\<`number`, `boolean`\> | [src/plugins/groupingRow/grouping.row.expand.service.ts:87](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.expand.service.ts#L87) |
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.row.expand.service.ts:42](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.expand.service.ts#L42)
+[src/plugins/groupingRow/grouping.row.expand.service.ts:42](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.expand.service.ts#L42)
 
 ***
 
@@ -6865,7 +6765,7 @@ function expandEvent(
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.row.renderer.tsx:20](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.renderer.tsx#L20)
+[src/plugins/groupingRow/grouping.row.renderer.tsx:20](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.renderer.tsx#L20)
 
 ***
 
@@ -6887,7 +6787,29 @@ function expandSvgIconVNode(expanded: boolean): any
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.row.renderer.tsx:185](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.renderer.tsx#L185)
+[src/plugins/groupingRow/grouping.row.renderer.tsx:185](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.renderer.tsx#L185)
+
+***
+
+## FilterButton()
+
+```ts
+function FilterButton(__namedParameters: Props): any
+```
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | `Props` |
+
+### Returns
+
+`any`
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:16](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L16)
 
 ***
 
@@ -6920,7 +6842,7 @@ function findPositionInArray<T>(
 
 ### Defined in
 
-[src/utils/index.ts:21](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L21)
+[src/utils/index.ts:21](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L21)
 
 ***
 
@@ -6961,7 +6883,7 @@ and merges sorting and the prop index. Returns `res`.
 
 ### Defined in
 
-[src/utils/column.utils.ts:225](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L225)
+[src/utils/column.utils.ts:225](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L225)
 
 ***
 
@@ -7002,14 +6924,14 @@ Gather data for grouping
 
 | Name | Type | Default value | Defined in |
 | ------ | ------ | ------ | ------ |
-| `depth` | `number` | groupingDepth | [src/plugins/groupingRow/grouping.service.ts:179](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L179) |
-| `oldNewIndexMap` | `Record`\<`number`, `number`\> | - | [src/plugins/groupingRow/grouping.service.ts:181](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L181) |
-| `sourceWithGroups` | [`DataType`](TypeAlias.DataType.md)[] | - | [src/plugins/groupingRow/grouping.service.ts:178](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L178) |
-| `trimmed` | `Record`\<`number`, `boolean`\> | - | [src/plugins/groupingRow/grouping.service.ts:180](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L180) |
+| `depth` | `number` | groupingDepth | [src/plugins/groupingRow/grouping.service.ts:179](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L179) |
+| `oldNewIndexMap` | `Record`\<`number`, `number`\> | - | [src/plugins/groupingRow/grouping.service.ts:181](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L181) |
+| `sourceWithGroups` | [`DataType`](TypeAlias.DataType.md)[] | - | [src/plugins/groupingRow/grouping.service.ts:178](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L178) |
+| `trimmed` | `Record`\<`number`, `boolean`\> | - | [src/plugins/groupingRow/grouping.service.ts:180](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L180) |
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:128](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L128)
+[src/plugins/groupingRow/grouping.service.ts:128](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L128)
 
 ***
 
@@ -7031,7 +6953,7 @@ function gatherTrimmedItems(trimmedItems: Trimmed): TrimmedEntity
 
 ### Defined in
 
-[src/store/dataSource/trimmed.plugin.ts:28](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/trimmed.plugin.ts#L28)
+[src/store/dataSource/trimmed.plugin.ts:28](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/trimmed.plugin.ts#L28)
 
 ***
 
@@ -7053,7 +6975,7 @@ function getCellData(val?: any): any
 
 ### Defined in
 
-[src/utils/column.utils.ts:22](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L22)
+[src/utils/column.utils.ts:22](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L22)
 
 ***
 
@@ -7076,7 +6998,7 @@ function getCellDataParsed(model: DataType, column: ColumnRegular<ColumnProp, Da
 
 ### Defined in
 
-[src/utils/column.utils.ts:39](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L39)
+[src/utils/column.utils.ts:39](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L39)
 
 ***
 
@@ -7099,7 +7021,7 @@ function getCellRaw(model: DataType, column?: ColumnRegular<ColumnProp, DataType
 
 ### Defined in
 
-[src/utils/column.utils.ts:29](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L29)
+[src/utils/column.utils.ts:29](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L29)
 
 ***
 
@@ -7122,7 +7044,7 @@ function getColumnByProp(columns: ColumnData, prop: ColumnProp): ColumnRegular |
 
 ### Defined in
 
-[src/utils/column.utils.ts:316](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L316)
+[src/utils/column.utils.ts:316](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L316)
 
 ***
 
@@ -7151,53 +7073,7 @@ function getColumnDragPosition(
 
 ### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:356](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L356)
-
-***
-
-## getColumnSizes()
-
-```ts
-function getColumnSizes(cols: ColumnRegular<ColumnProp, DataType<any, ColumnProp>>[]): ViewSettingSizeProp
-```
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `cols` | [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\>[] |
-
-### Returns
-
-[`ViewSettingSizeProp`](TypeAlias.ViewSettingSizeProp.md)
-
-### Defined in
-
-[src/utils/column.utils.ts:81](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L81)
-
-***
-
-## getColumnType()
-
-```ts
-function getColumnType(rgCol: ColumnRegular<ColumnProp, DataType<any, ColumnProp>>): DimensionCols
-```
-
-Get column type from column data
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `rgCol` | [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\> |
-
-### Returns
-
-[`DimensionCols`](TypeAlias.DimensionCols.md)
-
-### Defined in
-
-[src/utils/column.utils.ts:74](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L74)
+[src/plugins/moveColumn/column.drag.plugin.ts:356](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L356)
 
 ***
 
@@ -7228,7 +7104,53 @@ This function is used to create a collection of columns.
 
 ### Defined in
 
-[src/utils/column.utils.ts:103](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L103)
+[src/utils/column.utils.ts:103](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L103)
+
+***
+
+## getColumnSizes()
+
+```ts
+function getColumnSizes(cols: ColumnRegular<ColumnProp, DataType<any, ColumnProp>>[]): ViewSettingSizeProp
+```
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `cols` | [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\>[] |
+
+### Returns
+
+[`ViewSettingSizeProp`](TypeAlias.ViewSettingSizeProp.md)
+
+### Defined in
+
+[src/utils/column.utils.ts:81](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L81)
+
+***
+
+## getColumnType()
+
+```ts
+function getColumnType(rgCol: ColumnRegular<ColumnProp, DataType<any, ColumnProp>>): DimensionCols
+```
+
+Get column type from column data
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `rgCol` | [`ColumnRegular`](Interface.ColumnRegular.md)\<[`ColumnProp`](TypeAlias.ColumnProp.md), [`DataType`](TypeAlias.DataType.md)\<`any`, [`ColumnProp`](TypeAlias.ColumnProp.md)\>\> |
+
+### Returns
+
+[`DimensionCols`](TypeAlias.DimensionCols.md)
+
+### Defined in
+
+[src/utils/column.utils.ts:74](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L74)
 
 ***
 
@@ -7251,7 +7173,7 @@ function getComparer(column: undefined | Partial<ColumnRegular<ColumnProp, DataT
 
 ### Defined in
 
-[src/plugins/sorting/sorting.func.ts:338](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.func.ts#L338)
+[src/plugins/sorting/sorting.func.ts:338](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.func.ts#L338)
 
 ***
 
@@ -7273,7 +7195,7 @@ function getExpanded(model: DataType): any
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:69](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L69)
+[src/plugins/groupingRow/grouping.service.ts:69](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L69)
 
 ***
 
@@ -7295,7 +7217,7 @@ function getFirstItem(s: ItemsToUpdate): VirtualPositionItem
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:382](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L382)
+[src/store/vp/viewport.helpers.ts:382](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L382)
 
 ***
 
@@ -7317,7 +7239,7 @@ function getGroupingName(rgRow?: DataType): any
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:185](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L185)
+[src/plugins/groupingRow/grouping.service.ts:185](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L185)
 
 ***
 
@@ -7340,7 +7262,7 @@ function getItemByIndex(dimension: Pick<DimensionIndexInput, "indexes" | "origin
 
 ### Defined in
 
-[src/store/dimension/dimension.helpers.ts:114](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.helpers.ts#L114)
+[src/store/dimension/dimension.helpers.ts:114](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.helpers.ts#L114)
 
 ***
 
@@ -7365,7 +7287,7 @@ Calculate item by position
 
 ### Defined in
 
-[src/store/dimension/dimension.helpers.ts:75](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dimension/dimension.helpers.ts#L75)
+[src/store/dimension/dimension.helpers.ts:75](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dimension/dimension.helpers.ts#L75)
 
 ***
 
@@ -7404,7 +7326,7 @@ caching position and calculating items count in viewport
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:196](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L196)
+[src/store/vp/viewport.helpers.ts:196](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L196)
 
 ***
 
@@ -7426,7 +7348,7 @@ function getLastItem(s: ItemsToUpdate): VirtualPositionItem
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:386](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L386)
+[src/store/vp/viewport.helpers.ts:386](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L386)
 
 ***
 
@@ -7453,7 +7375,7 @@ function getLeftRelative(
 
 ### Defined in
 
-[src/plugins/moveColumn/column.drag.plugin.ts:348](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/moveColumn/column.drag.plugin.ts#L348)
+[src/plugins/moveColumn/column.drag.plugin.ts:348](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/moveColumn/column.drag.plugin.ts#L348)
 
 ***
 
@@ -7475,7 +7397,7 @@ function getNextOrder(currentOrder: Order): Order
 
 ### Defined in
 
-[src/plugins/sorting/sorting.func.ts:327](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.func.ts#L327)
+[src/plugins/sorting/sorting.func.ts:327](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.func.ts#L327)
 
 ***
 
@@ -7497,7 +7419,7 @@ function getParsedGroup(id: string): null | any[]
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:216](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L216)
+[src/plugins/groupingRow/grouping.service.ts:216](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L216)
 
 ***
 
@@ -7522,7 +7444,7 @@ get physical index by virtual
 
 ### Defined in
 
-[src/store/dataSource/data.store.ts:224](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L224)
+[src/store/dataSource/data.store.ts:224](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L224)
 
 ***
 
@@ -7545,7 +7467,7 @@ function getRange(start?: null | Cell, end?: null | Cell): RangeArea | null
 
 ### Defined in
 
-[src/store/selection/selection.helpers.ts:39](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.helpers.ts#L39)
+[src/store/selection/selection.helpers.ts:39](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.helpers.ts#L39)
 
 ***
 
@@ -7578,7 +7500,7 @@ function getRowResizeIndexes(__namedParameters: {
 
 ### Defined in
 
-[src/plugins/row-resize/row-resize.utils.ts:42](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.utils.ts#L42)
+[src/plugins/row-resize/row-resize.utils.ts:42](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.utils.ts#L42)
 
 ***
 
@@ -7602,7 +7524,7 @@ Calculate system scrollbar size
 
 ### Defined in
 
-[src/utils/index.ts:102](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L102)
+[src/utils/index.ts:102](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L102)
 
 ***
 
@@ -7633,7 +7555,7 @@ A single active sort does not need a visible rank, so it returns undefined.
 
 ### Defined in
 
-[src/plugins/sorting/sorting.func.ts:67](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.func.ts#L67)
+[src/plugins/sorting/sorting.func.ts:67](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.func.ts#L67)
 
 ***
 
@@ -7660,7 +7582,7 @@ withoutGrouping: boolean): Required<SourceGather>
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:34](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L34)
+[src/plugins/groupingRow/grouping.service.ts:34](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L34)
 
 ***
 
@@ -7692,7 +7614,7 @@ get mapped item from source
 
 ### Defined in
 
-[src/store/dataSource/data.store.ts:248](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L248)
+[src/store/dataSource/data.store.ts:248](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L248)
 
 ***
 
@@ -7715,7 +7637,7 @@ function getSourceItemVirtualIndexByProp(store: Observable<DSourceState<any, any
 
 ### Defined in
 
-[src/store/dataSource/data.store.ts:320](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L320)
+[src/store/dataSource/data.store.ts:320](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L320)
 
 ***
 
@@ -7747,7 +7669,7 @@ Get physical index from virtual index
 
 ### Defined in
 
-[src/store/dataSource/data.store.ts:258](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L258)
+[src/store/dataSource/data.store.ts:258](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L258)
 
 ***
 
@@ -7788,7 +7710,7 @@ Otherwise rebuild viewport items
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:78](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L78)
+[src/store/vp/viewport.helpers.ts:78](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L78)
 
 ***
 
@@ -7815,7 +7737,7 @@ function getViewportMaxCoordinate(
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L24)
+[src/store/vp/viewport.helpers.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L24)
 
 ***
 
@@ -7841,7 +7763,7 @@ layer.
 
 ### Defined in
 
-[src/store/dataSource/trimmed.plugin.ts:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/trimmed.plugin.ts#L62)
+[src/store/dataSource/trimmed.plugin.ts:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/trimmed.plugin.ts#L62)
 
 ***
 
@@ -7865,7 +7787,29 @@ get all visible items
 
 ### Defined in
 
-[src/store/dataSource/data.store.ts:236](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L236)
+[src/store/dataSource/data.store.ts:236](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L236)
+
+***
+
+## GroupingRowRenderer()
+
+```ts
+function GroupingRowRenderer(props: RowGroupingProps): any
+```
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `props` | [`RowGroupingProps`](TypeAlias.RowGroupingProps.md) |
+
+### Returns
+
+`any`
+
+### Defined in
+
+[src/plugins/groupingRow/grouping.row.renderer.tsx:123](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.renderer.tsx#L123)
 
 ***
 
@@ -8099,7 +8043,7 @@ Empty maps and properties with `undefined` order are treated as inactive.
 
 ### Defined in
 
-[src/plugins/sorting/sorting.func.ts:24](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.func.ts#L24)
+[src/plugins/sorting/sorting.func.ts:24](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.func.ts#L24)
 
 ***
 
@@ -8130,7 +8074,7 @@ Verify if position is in range of the PositionItem, start and end are included
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:352](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L352)
+[src/store/vp/viewport.helpers.ts:352](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L352)
 
 ***
 
@@ -8159,7 +8103,7 @@ function isActiveRangeOutsideLastItem(
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:369](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L369)
+[src/store/vp/viewport.helpers.ts:369](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L369)
 
 ***
 
@@ -8181,7 +8125,7 @@ function isAll(event: KeyboardEvent): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:103](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L103)
+[src/utils/key.utils.ts:103](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L103)
 
 ***
 
@@ -8206,7 +8150,7 @@ Evaluate blankness from the unparsed source value and property presence.
 
 ### Defined in
 
-[src/plugins/filter/filter.blank.ts:46](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.blank.ts#L46)
+[src/plugins/filter/filter.blank.ts:46](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.blank.ts#L46)
 
 ***
 
@@ -8228,7 +8172,7 @@ function isClear(code: string): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:61](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L61)
+[src/utils/key.utils.ts:61](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L61)
 
 ***
 
@@ -8252,7 +8196,7 @@ Check if column is grouping column
 
 ### Defined in
 
-[src/utils/column.utils.ts:94](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/column.utils.ts#L94)
+[src/utils/column.utils.ts:94](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/column.utils.ts#L94)
 
 ***
 
@@ -8274,7 +8218,7 @@ function isCopy(event: KeyboardEvent): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:79](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L79)
+[src/utils/key.utils.ts:79](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L79)
 
 ***
 
@@ -8297,7 +8241,7 @@ function isCtrlKey(code: number, platform: string): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:40](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L40)
+[src/utils/key.utils.ts:40](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L40)
 
 ***
 
@@ -8319,7 +8263,7 @@ function isCtrlMetaKey(code: codes): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:52](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L52)
+[src/utils/key.utils.ts:52](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L52)
 
 ***
 
@@ -8341,7 +8285,7 @@ function isCut(event: KeyboardEvent): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:76](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L76)
+[src/utils/key.utils.ts:76](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L76)
 
 ***
 
@@ -8363,7 +8307,7 @@ function isEditInput(el?: HTMLElement): boolean
 
 ### Defined in
 
-[src/components/editors/edit.utils.ts:4](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/edit.utils.ts#L4)
+[src/components/editors/edit.utils.ts:4](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/edit.utils.ts#L4)
 
 ***
 
@@ -8385,7 +8329,7 @@ function isEditorCtrConstructible(editor: any): editor is EditorCtrConstructible
 
 ### Defined in
 
-[src/components/editors/edit.utils.ts:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/editors/edit.utils.ts#L9)
+[src/components/editors/edit.utils.ts:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/editors/edit.utils.ts#L9)
 
 ***
 
@@ -8407,7 +8351,7 @@ function isEnterKeyValue(key: string): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:72](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L72)
+[src/utils/key.utils.ts:72](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L72)
 
 ***
 
@@ -8429,7 +8373,7 @@ function isFilterBtn(e: Element): null | true | Element
 
 ### Defined in
 
-[src/plugins/filter/filter.button.tsx:127](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.button.tsx#L127)
+[src/plugins/filter/filter.button.tsx:127](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L127)
 
 ***
 
@@ -8451,7 +8395,7 @@ function isGrouping(rgRow?: DataType): rgRow is GroupingItem
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:197](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L197)
+[src/plugins/groupingRow/grouping.service.ts:197](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L197)
 
 ***
 
@@ -8473,7 +8417,7 @@ function isGroupingColumn(column?: ColumnRegular<ColumnProp, DataType<any, Colum
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:201](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L201)
+[src/plugins/groupingRow/grouping.service.ts:201](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L201)
 
 ***
 
@@ -8495,7 +8439,7 @@ function isMetaKey(code: number): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:4](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L4)
+[src/utils/key.utils.ts:4](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L4)
 
 ***
 
@@ -8517,7 +8461,7 @@ function isPaste(event: KeyboardEvent): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:82](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L82)
+[src/utils/key.utils.ts:82](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L82)
 
 ***
 
@@ -8539,7 +8483,7 @@ function isRangeSingleCell(a: RangeArea): boolean
 
 ### Defined in
 
-[src/store/selection/selection.helpers.ts:53](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.helpers.ts#L53)
+[src/store/selection/selection.helpers.ts:53](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.helpers.ts#L53)
 
 ***
 
@@ -8561,7 +8505,7 @@ function isRowType(type: any): type is DimensionRows
 
 ### Defined in
 
-[src/store/index.ts:15](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/index.ts#L15)
+[src/store/index.ts:15](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/index.ts#L15)
 
 ***
 
@@ -8588,7 +8532,7 @@ function isSameGroup(
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:226](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L226)
+[src/plugins/groupingRow/grouping.service.ts:226](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L226)
 
 ***
 
@@ -8616,7 +8560,7 @@ printable AltGr characters as Ctrl+Alt key events.
 
 ### Defined in
 
-[src/utils/key.utils.ts:117](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L117)
+[src/utils/key.utils.ts:117](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L117)
 
 ***
 
@@ -8640,7 +8584,7 @@ Check plugin type is Stretch
 
 ### Defined in
 
-[src/plugins/column.stretch.plugin.ts:142](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/column.stretch.plugin.ts#L142)
+[src/plugins/column.stretch.plugin.ts:142](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/column.stretch.plugin.ts#L142)
 
 ***
 
@@ -8662,7 +8606,7 @@ function isTab(code: string): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:65](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L65)
+[src/utils/key.utils.ts:65](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L65)
 
 ***
 
@@ -8684,7 +8628,7 @@ function isTabKeyValue(key: string): boolean
 
 ### Defined in
 
-[src/utils/key.utils.ts:68](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/key.utils.ts#L68)
+[src/utils/key.utils.ts:68](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/key.utils.ts#L68)
 
 ***
 
@@ -8713,7 +8657,7 @@ function measureEqualDepth<T>(groupA: T[], groupB: T[]): number
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.service.ts:205](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.service.ts#L205)
+[src/plugins/groupingRow/grouping.service.ts:205](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.service.ts#L205)
 
 ***
 
@@ -8742,7 +8686,7 @@ function mergeRowResizeDefinitions(
 
 ### Defined in
 
-[src/plugins/row-resize/row-resize.utils.ts:85](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.utils.ts#L85)
+[src/plugins/row-resize/row-resize.utils.ts:85](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.utils.ts#L85)
 
 ***
 
@@ -8777,7 +8721,7 @@ Merge sorted array helper function
 
 ### Defined in
 
-[src/utils/index.ts:68](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L68)
+[src/utils/index.ts:68](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L68)
 
 ***
 
@@ -8810,7 +8754,7 @@ Mount a control and release it, including results that arrive after teardown.
 
 ### Defined in
 
-[src/utils/grid-controls-scope.ts:191](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/grid-controls-scope.ts#L191)
+[src/utils/grid-controls-scope.ts:191](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/grid-controls-scope.ts#L191)
 
 ***
 
@@ -8833,7 +8777,7 @@ function nextCell(cell: Cell, lastCell: Cell): Partial<Cell> | null
 
 ### Defined in
 
-[src/store/selection/selection.helpers.ts:3](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/selection/selection.helpers.ts#L3)
+[src/store/selection/selection.helpers.ts:3](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/selection/selection.helpers.ts#L3)
 
 ***
 
@@ -8862,7 +8806,7 @@ Connect a framework scope to grid elements without depending on a framework VNod
 
 ### Defined in
 
-[src/utils/grid-controls-scope.ts:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/grid-controls-scope.ts#L12)
+[src/utils/grid-controls-scope.ts:12](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/grid-controls-scope.ts#L12)
 
 ***
 
@@ -8888,7 +8832,7 @@ This plugin is used keep sortint in the data source, even when trimming is appli
 
 ### Defined in
 
-[src/store/dataSource/data.proxy.ts:16](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.proxy.ts#L16)
+[src/store/dataSource/data.proxy.ts:16](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.proxy.ts#L16)
 
 ***
 
@@ -8923,7 +8867,7 @@ Sorted push
 
 ### Defined in
 
-[src/utils/index.ts:50](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L50)
+[src/utils/index.ts:50](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L50)
 
 ***
 
@@ -8946,7 +8890,7 @@ function range(size: number, startAt: number): number[]
 
 ### Defined in
 
-[src/utils/index.ts:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L11)
+[src/utils/index.ts:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L11)
 
 ***
 
@@ -8969,7 +8913,7 @@ function recombineByOffset(offset: number, data: RecombineOffsetData): ItemsToUp
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:239](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L239)
+[src/store/vp/viewport.helpers.ts:239](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L239)
 
 ***
 
@@ -8999,7 +8943,29 @@ function renderGroupCells(props: RowGroupingProps, __namedParameters: {
 
 ### Defined in
 
-[src/plugins/groupingRow/grouping.row.renderer.tsx:36](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.renderer.tsx#L36)
+[src/plugins/groupingRow/grouping.row.renderer.tsx:36](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.renderer.tsx#L36)
+
+***
+
+## ReorderButton()
+
+```ts
+function ReorderButton(__namedParameters: ReorderButtonProps): any
+```
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | `ReorderButtonProps` |
+
+### Returns
+
+`any`
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:93](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L93)
 
 ***
 
@@ -9024,7 +8990,7 @@ Merge a grid policy and a partial column policy over Core defaults.
 
 ### Defined in
 
-[src/plugins/filter/filter.blank.ts:22](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/filter/filter.blank.ts#L22)
+[src/plugins/filter/filter.blank.ts:22](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.blank.ts#L22)
 
 ***
 
@@ -9046,7 +9012,7 @@ function resolveRowResizeConfig(config: RowResizeConfig): ResolvedRowResizeConfi
 
 ### Defined in
 
-[src/plugins/row-resize/row-resize.utils.ts:17](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.utils.ts#L17)
+[src/plugins/row-resize/row-resize.utils.ts:17](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.utils.ts#L17)
 
 ***
 
@@ -9073,7 +9039,36 @@ function scaleValue(
 
 ### Defined in
 
-[src/utils/index.ts:139](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L139)
+[src/utils/index.ts:139](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L139)
+
+***
+
+## setItems()
+
+```ts
+function setItems<T>(store: Observable<DSourceState<T, any>>, items: number[]): void
+```
+
+### Type Parameters
+
+| Type Parameter |
+| ------ |
+| `T` *extends* [`GDataType`](TypeAlias.GDataType.md) |
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `store` | [`Observable`](TypeAlias.Observable.md)\<[`DSourceState`](TypeAlias.DSourceState.md)\<`T`, `any`\>\> |
+| `items` | `number`[] |
+
+### Returns
+
+`void`
+
+### Defined in
+
+[src/store/dataSource/data.store.ts:313](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L313)
 
 ***
 
@@ -9104,36 +9099,7 @@ Set items sizes from start index to end
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:398](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L398)
-
-***
-
-## setItems()
-
-```ts
-function setItems<T>(store: Observable<DSourceState<T, any>>, items: number[]): void
-```
-
-### Type Parameters
-
-| Type Parameter |
-| ------ |
-| `T` *extends* [`GDataType`](TypeAlias.GDataType.md) |
-
-### Parameters
-
-| Parameter | Type |
-| ------ | ------ |
-| `store` | [`Observable`](TypeAlias.Observable.md)\<[`DSourceState`](TypeAlias.DSourceState.md)\<`T`, `any`\>\> |
-| `items` | `number`[] |
-
-### Returns
-
-`void`
-
-### Defined in
-
-[src/store/dataSource/data.store.ts:313](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L313)
+[src/store/vp/viewport.helpers.ts:398](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L398)
 
 ***
 
@@ -9168,7 +9134,7 @@ set item to source
 
 ### Defined in
 
-[src/store/dataSource/data.store.ts:299](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L299)
+[src/store/dataSource/data.store.ts:299](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L299)
 
 ***
 
@@ -9203,7 +9169,7 @@ Apply silently item/model/row value to data source
 
 ### Defined in
 
-[src/store/dataSource/data.store.ts:275](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L275)
+[src/store/dataSource/data.store.ts:275](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L275)
 
 ***
 
@@ -9234,7 +9200,7 @@ Sets the given data on the specified store.
 
 ### Defined in
 
-[src/utils/store.utils.ts:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/store.utils.ts#L12)
+[src/utils/store.utils.ts:12](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/store.utils.ts#L12)
 
 ***
 
@@ -9271,7 +9237,31 @@ Sorted proxy indexes. With no sorting function keys, returns source-order indexe
 
 ### Defined in
 
-[src/plugins/sorting/sorting.func.ts:241](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/sorting/sorting.func.ts#L241)
+[src/plugins/sorting/sorting.func.ts:241](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.func.ts#L241)
+
+***
+
+## SortingSign()
+
+```ts
+function SortingSign(__namedParameters: Props): any
+```
+
+Renders sorting direction and optional additive sorting rank.
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | `Props` |
+
+### Returns
+
+`any`
+
+### Defined in
+
+[src/plugins/sorting/sorting.sign.tsx:12](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/sorting/sorting.sign.tsx#L12)
 
 ***
 
@@ -9295,7 +9285,29 @@ Async timeout
 
 ### Defined in
 
-[src/utils/index.ts:150](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/utils/index.ts#L150)
+[src/utils/index.ts:150](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/utils/index.ts#L150)
+
+***
+
+## TrashButton()
+
+```ts
+function TrashButton(__namedParameters: TrashButtonProps): any
+```
+
+### Parameters
+
+| Parameter | Type |
+| ------ | ------ |
+| `__namedParameters` | `TrashButtonProps` |
+
+### Returns
+
+`any`
+
+### Defined in
+
+[src/plugins/filter/filter.button.tsx:47](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/filter/filter.button.tsx#L47)
 
 ***
 
@@ -9326,7 +9338,7 @@ But keep them in store
 
 ### Defined in
 
-[src/store/dataSource/trimmed.plugin.ts:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/trimmed.plugin.ts#L11)
+[src/store/dataSource/trimmed.plugin.ts:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/trimmed.plugin.ts#L11)
 
 ***
 
@@ -9353,22 +9365,22 @@ function updateMissingAndRange(
 
 ### Defined in
 
-[src/store/vp/viewport.helpers.ts:153](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/vp/viewport.helpers.ts#L153)
+[src/store/vp/viewport.helpers.ts:153](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/vp/viewport.helpers.ts#L153)
 
 ## Namespaces
 
 | Namespace | Description |
 | ------ | ------ |
 | [Components](Namespace.Components.md) | - |
-| [JSX](Namespace.JSX.md) | - |
 | [h](Namespace.h.md) | The "h" namespace is used to import JSX types for elements and attributes. It is imported in order to avoid conflicting global JSX issues. |
+| [JSX](Namespace.JSX.md) | - |
 
 ## Enumerations
 
 | Enumeration | Description |
 | ------ | ------ |
-| [ColumnAutoSizeMode](Enumeration.ColumnAutoSizeMode.md) | - |
 | [codesLetter](Enumeration.codesLetter.md) | - |
+| [ColumnAutoSizeMode](Enumeration.ColumnAutoSizeMode.md) | - |
 | [keyValues](Enumeration.keyValues.md) | - |
 
 ## Interfaces
@@ -9385,7 +9397,6 @@ function updateMissingAndRange(
 | [BeforeRowRenderEvent](Interface.BeforeRowRenderEvent.md) | Represents the event object that is emitted before row rendering. It includes information about the dimension type, data item, item, and node. |
 | [BeforeSaveDataDetails](Interface.BeforeSaveDataDetails.md) | - |
 | [BlankSemantics](Interface.BlankSemantics.md) | Configures which source values are treated as blank by blank operators. |
-| [CSVFormat](Interface.CSVFormat.md) | - |
 | [Cell](Interface.Cell.md) | Cell coordinates |
 | [CellTemplate](Interface.CellTemplate.md) | Interface for custom cell renderer. |
 | [CellTemplateProp](Interface.CellTemplateProp.md) | Template property for each cell, extends the column data schema model. Additionally, it provides access to the providers injected into the template. |
@@ -9398,6 +9409,7 @@ function updateMissingAndRange(
 | [ColumnRegular](Interface.ColumnRegular.md) | ColumnRegular interface represents regular column definition. Regular column can be any column that is not a grouping column. |
 | [ColumnTemplateProp](Interface.ColumnTemplateProp.md) | Column template property. Contains extended properties for column. |
 | [ColumnType](Interface.ColumnType.md) | Interface for regular column definition. Regular column can be any column that is not a grouping column. |
+| [CSVFormat](Interface.CSVFormat.md) | - |
 | [CustomFilter](Interface.CustomFilter.md) | - |
 | [DimensionCalc](Interface.DimensionCalc.md) | Object containing information about calculated dimensions. Used for both columns and rows. |
 | [DimensionSettingsState](Interface.DimensionSettingsState.md) | Represents the settings state of a dimension. It extends the calculation properties of a dimension. It also includes the real size and origin item size of the dimension. |
@@ -9437,13 +9449,13 @@ function updateMissingAndRange(
 | [RangeClipboardCopyEventProps](Interface.RangeClipboardCopyEventProps.md) | Range copy. |
 | [RangeClipboardPasteEvent](Interface.RangeClipboardPasteEvent.md) | Range paste. |
 | [ResolvedTheme](Interface.ResolvedTheme.md) | - |
-| [RevoGridCustomEvent](Interface.RevoGridCustomEvent.md) | - |
 | [RevogrClipboardCustomEvent](Interface.RevogrClipboardCustomEvent.md) | - |
 | [RevogrDataCustomEvent](Interface.RevogrDataCustomEvent.md) | - |
 | [RevogrEditCustomEvent](Interface.RevogrEditCustomEvent.md) | - |
 | [RevogrFilterPanelCustomEvent](Interface.RevogrFilterPanelCustomEvent.md) | - |
 | [RevogrFocusCustomEvent](Interface.RevogrFocusCustomEvent.md) | - |
 | [RevogrHeaderCustomEvent](Interface.RevogrHeaderCustomEvent.md) | - |
+| [RevoGridCustomEvent](Interface.RevoGridCustomEvent.md) | - |
 | [RevogrOrderEditorCustomEvent](Interface.RevogrOrderEditorCustomEvent.md) | - |
 | [RevogrOverlaySelectionCustomEvent](Interface.RevogrOverlaySelectionCustomEvent.md) | - |
 | [RevogrRowHeadersCustomEvent](Interface.RevogrRowHeadersCustomEvent.md) | - |
@@ -9455,9 +9467,9 @@ function updateMissingAndRange(
 | [Subscription](Interface.Subscription.md) | - |
 | [ThemeDefinition](Interface.ThemeDefinition.md) | - |
 | [ThemePackage](Interface.ThemePackage.md) | - |
-| [VNode](Interface.VNode.md) | A virtual DOM node |
 | [ViewportState](Interface.ViewportState.md) | `ViewportState` is an object that represents the state of a viewport. |
 | [VirtualPositionItem](Interface.VirtualPositionItem.md) | `VirtualPositionItem` is an object that represents a virtual position item in the viewport. |
+| [VNode](Interface.VNode.md) | A virtual DOM node |
 | [VnodeHtmlCustomEvent](Interface.VnodeHtmlCustomEvent.md) | - |
 
 ## Type Aliases
@@ -9473,9 +9485,9 @@ function updateMissingAndRange(
 | [BeforeRangeSaveDataDetails](TypeAlias.BeforeRangeSaveDataDetails.md) | - |
 | [BeforeSourceSetEvent](TypeAlias.BeforeSourceSetEvent.md) | - |
 | [BuiltInTheme](TypeAlias.BuiltInTheme.md) | - |
-| [CSVFormatter](TypeAlias.CSVFormatter.md) | - |
 | [CellCompareFunc](TypeAlias.CellCompareFunc.md) | `CellCompareFunc` is a function that takes the column property to compare, the data of the first cell, and the data of the second cell. It returns a number indicating the relative order of the two cells. |
 | [CellProps](TypeAlias.CellProps.md) | Additional properties applied to the cell. Contains properties for custom cell rendering. |
+| [CellVNode](TypeAlias.CellVNode.md) | - |
 | [ChangedRange](TypeAlias.ChangedRange.md) | - |
 | [ColIndex](TypeAlias.ColIndex.md) | - |
 | [ColPropertiesFunc](TypeAlias.ColPropertiesFunc.md) | - |
@@ -9491,7 +9503,7 @@ function updateMissingAndRange(
 | [ColumnSetEvent](TypeAlias.ColumnSetEvent.md) | Sorting information emitted after columns are set. |
 | [ColumnTemplateFunc](TypeAlias.ColumnTemplateFunc.md) | - |
 | [ColumnTypes](TypeAlias.ColumnTypes.md) | Type that represents a collection of column types. The keys are the names of the column types and the values are the corresponding column type objects. |
-| [DSourceState](TypeAlias.DSourceState.md) | - |
+| [CSVFormatter](TypeAlias.CSVFormatter.md) | - |
 | [DataFormat](TypeAlias.DataFormat.md) | - |
 | [DataInput](TypeAlias.DataInput.md) | - |
 | [DataLookup](TypeAlias.DataLookup.md) | - |
@@ -9513,6 +9525,7 @@ function updateMissingAndRange(
 | [DimensionTypeRow](TypeAlias.DimensionTypeRow.md) | - |
 | [DisposeEventHandler](TypeAlias.DisposeEventHandler.md) | - |
 | [DragStartEventDetails](TypeAlias.DragStartEventDetails.md) | - |
+| [DSourceState](TypeAlias.DSourceState.md) | - |
 | [EditCell](TypeAlias.EditCell.md) | Edit cell info for editor |
 | [EditorCtr](TypeAlias.EditorCtr.md) | Editor component |
 | [EditorCtrCallable](TypeAlias.EditorCtrCallable.md) | Editor component callable function |
@@ -9524,17 +9537,17 @@ function updateMissingAndRange(
 | [ExtraField](TypeAlias.ExtraField.md) | - |
 | [FilterCollectionItem](TypeAlias.FilterCollectionItem.md) | - |
 | [FilterType](TypeAlias.FilterType.md) | - |
-| [FocusTemplateFunc](TypeAlias.FocusTemplateFunc.md) | `FocusTemplateFunc` is a function that takes an HTML tag or component, and returns a JSX element. This function is used to create JSX elements in a context where JSX is not valid. |
 | [FocusedCells](TypeAlias.FocusedCells.md) | - |
 | [FocusedData](TypeAlias.FocusedData.md) | - |
+| [FocusTemplateFunc](TypeAlias.FocusTemplateFunc.md) | `FocusTemplateFunc` is a function that takes an HTML tag or component, and returns a JSX element. This function is used to create JSX elements in a context where JSX is not valid. |
 | [GDataType](TypeAlias.GDataType.md) | - |
 | [GDimension](TypeAlias.GDimension.md) | - |
 | [GetEventHandler](TypeAlias.GetEventHandler.md) | - |
 | [GridControlMount](TypeAlias.GridControlMount.md) | Mount an application-owned control for a scoped grid. |
 | [GridPlugin](TypeAlias.GridPlugin.md) | Plugin definition accepted by the `plugins` property: a class extending `BasePlugin`, or a definition created with `definePlugin`. |
 | [GroupCellTemplateFunc](TypeAlias.GroupCellTemplateFunc.md) | - |
-| [GroupLabelTemplateFunc](TypeAlias.GroupLabelTemplateFunc.md) | - |
 | [GroupingOptions](TypeAlias.GroupingOptions.md) | - |
+| [GroupLabelTemplateFunc](TypeAlias.GroupLabelTemplateFunc.md) | - |
 | [Groups](TypeAlias.Groups.md) | - |
 | [HeaderGroupRendererProps](TypeAlias.HeaderGroupRendererProps.md) | - |
 | [HeaderProperties](TypeAlias.HeaderProperties.md) | - |
@@ -9592,15 +9605,15 @@ function updateMissingAndRange(
 | [ThemeTokens](TypeAlias.ThemeTokens.md) | - |
 | [Trimmed](TypeAlias.Trimmed.md) | - |
 | [TrimmedEntity](TypeAlias.TrimmedEntity.md) | - |
-| [VNodeResponse](TypeAlias.VNodeResponse.md) | `HyperFunc` is a function that takes an HTML tag or component, and returns a JSX element. This function is used to create JSX elements in a context where JSX is not valid. |
-| [ViewPortResizeEvent](TypeAlias.ViewPortResizeEvent.md) | `ViewPortResizeEvent` is an object that contains information about a resize event in the viewport. |
-| [ViewPortScrollEvent](TypeAlias.ViewPortScrollEvent.md) | `ViewPortScrollEvent` is an object that contains information about a scroll event in the viewport. |
-| [ViewSettingSizeProp](TypeAlias.ViewSettingSizeProp.md) | `ViewSettingSizeProp` is a record that maps column or row indexes to their corresponding sizes. |
 | [ViewportColumn](TypeAlias.ViewportColumn.md) | - |
 | [ViewportData](TypeAlias.ViewportData.md) | - |
 | [ViewportProperties](TypeAlias.ViewportProperties.md) | - |
 | [ViewportProps](TypeAlias.ViewportProps.md) | - |
+| [ViewPortResizeEvent](TypeAlias.ViewPortResizeEvent.md) | `ViewPortResizeEvent` is an object that contains information about a resize event in the viewport. |
+| [ViewPortScrollEvent](TypeAlias.ViewPortScrollEvent.md) | `ViewPortScrollEvent` is an object that contains information about a scroll event in the viewport. |
 | [ViewportStateItems](TypeAlias.ViewportStateItems.md) | `ViewportStateItems` is an object that represents the items in a viewport along with their corresponding range. |
 | [ViewportStoreCollection](TypeAlias.ViewportStoreCollection.md) | - |
 | [ViewportStores](TypeAlias.ViewportStores.md) | Represents the mapping of dimension types to their corresponding observable stores for the viewport. |
+| [ViewSettingSizeProp](TypeAlias.ViewSettingSizeProp.md) | `ViewSettingSizeProp` is a record that maps column or row indexes to their corresponding sizes. |
+| [VNodeResponse](TypeAlias.VNodeResponse.md) | `HyperFunc` is a function that takes an HTML tag or component, and returns a JSX element. This function is used to create JSX elements in a context where JSX is not valid. |
 | [WatchConfig](TypeAlias.WatchConfig.md) | - |

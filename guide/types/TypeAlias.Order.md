@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / Order
+[RevoGrid Documentation v4.34.0](README.md) / Order
 
 # Type Alias: Order
 
@@ -8,4 +8,4 @@ type Order: "asc" | "desc" | undefined;
 
 ## Defined in
 
-[src/types/interfaces.ts:214](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/interfaces.ts#L214)
+[src/types/interfaces.ts:214](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/interfaces.ts#L214)

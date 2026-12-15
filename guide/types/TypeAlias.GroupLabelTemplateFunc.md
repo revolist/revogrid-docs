@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / GroupLabelTemplateFunc
+[RevoGrid Documentation v4.34.0](README.md) / GroupLabelTemplateFunc
 
 # Type Alias: GroupLabelTemplateFunc()
 
@@ -20,4 +20,4 @@ type GroupLabelTemplateFunc: (createElement: HyperFunc<VNode>, props: GroupTempl
 
 ## Defined in
 
-[src/plugins/groupingRow/grouping.row.types.ts:67](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.types.ts#L67)
+[src/plugins/groupingRow/grouping.row.types.ts:67](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.types.ts#L67)

@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / EditorCtr
+[RevoGrid Documentation v4.34.0](README.md) / EditorCtr
 
 # Type Alias: EditorCtr
 
@@ -14,8 +14,8 @@ Editor component
 
 | Name | Type | Description | Defined in |
 | ------ | ------ | ------ | ------ |
-| `prepareOnFocus` | `boolean` | Mount the editor when its editable cell receives focus. | [src/types/selection.ts:184](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/selection.ts#L184) |
+| `prepareOnFocus`? | `boolean` | Mount the editor when its editable cell receives focus. | [src/types/selection.ts:184](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/selection.ts#L184) |
 
 ## Defined in
 
-[src/types/selection.ts:182](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/selection.ts#L182)
+[src/types/selection.ts:182](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/selection.ts#L182)

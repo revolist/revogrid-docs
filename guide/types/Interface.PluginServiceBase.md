@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / PluginServiceBase
+[RevoGrid Documentation v4.34.0](README.md) / PluginServiceBase
 
 # Interface: PluginServiceBase
 
@@ -22,7 +22,7 @@ add(plugin: PluginBaseComponent): void
 
 #### Defined in
 
-[src/types/plugin.types.ts:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/plugin.types.ts#L11)
+[src/types/plugin.types.ts:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/plugin.types.ts#L11)
 
 ***
 
@@ -38,7 +38,7 @@ get(): PluginBaseComponent[]
 
 #### Defined in
 
-[src/types/plugin.types.ts:10](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/plugin.types.ts#L10)
+[src/types/plugin.types.ts:10](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/plugin.types.ts#L10)
 
 ***
 
@@ -68,7 +68,7 @@ getByClass<T>(pluginClass: (...args: any[]) => T): undefined | T
 
 ##### Defined in
 
-[src/types/plugin.types.ts:13](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/plugin.types.ts#L13)
+[src/types/plugin.types.ts:13](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/plugin.types.ts#L13)
 
 #### getByClass(definition)
 
@@ -90,7 +90,7 @@ Get the instance created for a `definePlugin` definition.
 
 ##### Defined in
 
-[src/types/plugin.types.ts:17](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/plugin.types.ts#L17)
+[src/types/plugin.types.ts:17](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/plugin.types.ts#L17)
 
 ***
 
@@ -112,7 +112,7 @@ getByName(name: string): undefined | PluginBaseComponent
 
 #### Defined in
 
-[src/types/plugin.types.ts:20](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/plugin.types.ts#L20)
+[src/types/plugin.types.ts:20](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/plugin.types.ts#L20)
 
 ***
 
@@ -142,7 +142,7 @@ Get the API returned by a `definePlugin` setup, if the plugin is active.
 
 #### Defined in
 
-[src/types/plugin.types.ts:22](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/plugin.types.ts#L22)
+[src/types/plugin.types.ts:22](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/plugin.types.ts#L22)
 
 ***
 
@@ -164,4 +164,4 @@ remove(plugin: PluginBaseComponent): void
 
 #### Defined in
 
-[src/types/plugin.types.ts:12](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/types/plugin.types.ts#L12)
+[src/types/plugin.types.ts:12](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/types/plugin.types.ts#L12)

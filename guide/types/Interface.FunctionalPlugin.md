@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / FunctionalPlugin
+[RevoGrid Documentation v4.34.0](README.md) / FunctionalPlugin
 
 # Interface: FunctionalPlugin\<API\>
 
@@ -15,5 +15,5 @@ Its identity is the plugin's identity, like a class is for class plugins.
 
 | Property | Modifier | Type | Defined in |
 | ------ | ------ | ------ | ------ |
-| `[PLUGIN_SETUP]` | `readonly` | [`PluginSetup`](TypeAlias.PluginSetup.md)\<`API`\> | [src/plugins/define.plugin.ts:44](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/define.plugin.ts#L44) |
-| `pluginName?` | `readonly` | `string` | [src/plugins/define.plugin.ts:45](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/define.plugin.ts#L45) |
+| `[PLUGIN_SETUP]` | `readonly` | [`PluginSetup`](TypeAlias.PluginSetup.md)\<`API`\> | [src/plugins/define.plugin.ts:44](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/define.plugin.ts#L44) |
+| `pluginName?` | `readonly` | `string` | [src/plugins/define.plugin.ts:45](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/define.plugin.ts#L45) |

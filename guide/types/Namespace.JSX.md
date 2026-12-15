@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / JSX
+[RevoGrid Documentation v4.34.0](README.md) / JSX
 
 # JSX
 
@@ -9,8 +9,6 @@
 | Interface | Description |
 | ------ | ------ |
 | [IntrinsicElements](JSX.Interface.IntrinsicElements.md) | - |
-| [RevoGrid](JSX.Interface.RevoGrid.md) | Revogrid - High-performance, customizable grid library for managing large datasets. ### Events guide For a comprehensive events guide, check the [Events API Page](/guide/api/events). All events propagate to the root level of the grid. [Dependency tree](#Dependencies). ### Type definitions Read [type definition file](https://github.com/revolist/revogrid/blob/master/src/interfaces.d.ts) for the full interface information. All complex property types such as `ColumnRegular`, `ColumnProp`, `ColumnDataSchemaModel` can be found there. ### HTMLRevoGridElement |
-| [RevoGridAttributes](JSX.Interface.RevoGridAttributes.md) | - |
 | [RevogrAttribution](JSX.Interface.RevogrAttribution.md) | - |
 | [RevogrClipboard](JSX.Interface.RevogrClipboard.md) | This Clipboard provides functionality for handling clipboard events in a web application. |
 | [RevogrClipboardAttributes](JSX.Interface.RevogrClipboardAttributes.md) | - |
@@ -25,6 +23,8 @@
 | [RevogrFocusAttributes](JSX.Interface.RevogrFocusAttributes.md) | - |
 | [RevogrHeader](JSX.Interface.RevogrHeader.md) | - |
 | [RevogrHeaderAttributes](JSX.Interface.RevogrHeaderAttributes.md) | - |
+| [RevoGrid](JSX.Interface.RevoGrid.md) | Revogrid - High-performance, customizable grid library for managing large datasets. ### Events guide For a comprehensive events guide, check the [Events API Page](/guide/api/events). All events propagate to the root level of the grid. [Dependency tree](#Dependencies). ### Type definitions Read [type definition file](https://github.com/revolist/revogrid/blob/master/src/interfaces.d.ts) for the full interface information. All complex property types such as `ColumnRegular`, `ColumnProp`, `ColumnDataSchemaModel` can be found there. ### HTMLRevoGridElement |
+| [RevoGridAttributes](JSX.Interface.RevoGridAttributes.md) | - |
 | [RevogrOrderEditor](JSX.Interface.RevogrOrderEditor.md) | Component for handling row order editor. |
 | [RevogrOrderEditorAttributes](JSX.Interface.RevogrOrderEditorAttributes.md) | - |
 | [RevogrOverlaySelection](JSX.Interface.RevogrOverlaySelection.md) | Component for overlaying the grid with the selection. |

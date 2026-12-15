@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / DSourceState
+[RevoGrid Documentation v4.34.0](README.md) / DSourceState
 
 # Type Alias: DSourceState\<T1, T2\>
 
@@ -13,8 +13,8 @@ type DSourceState<T1, T2>: DataSourceState<T1, T2> & {
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `groupingCellRenderer` | [`GroupCellTemplateFunc`](TypeAlias.GroupCellTemplateFunc.md) \| `null` | [src/store/dataSource/data.store.ts:39](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L39) |
-| `groupingCustomRenderer` | [`GroupLabelTemplateFunc`](TypeAlias.GroupLabelTemplateFunc.md) \| `null` | [src/store/dataSource/data.store.ts:38](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L38) |
+| `groupingCellRenderer`? | [`GroupCellTemplateFunc`](TypeAlias.GroupCellTemplateFunc.md) \| `null` | [src/store/dataSource/data.store.ts:39](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L39) |
+| `groupingCustomRenderer`? | [`GroupLabelTemplateFunc`](TypeAlias.GroupLabelTemplateFunc.md) \| `null` | [src/store/dataSource/data.store.ts:38](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L38) |
 
 ## Type Parameters
 
@@ -25,4 +25,4 @@ type DSourceState<T1, T2>: DataSourceState<T1, T2> & {
 
 ## Defined in
 
-[src/store/dataSource/data.store.ts:34](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/store/dataSource/data.store.ts#L34)
+[src/store/dataSource/data.store.ts:34](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/store/dataSource/data.store.ts#L34)

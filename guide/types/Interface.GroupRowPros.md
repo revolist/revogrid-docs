@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / GroupRowPros
+[RevoGrid Documentation v4.34.0](README.md) / GroupRowPros
 
 # Interface: GroupRowPros
 
@@ -12,54 +12,54 @@
 | ------ | ------ | ------ | ------ |
 | `about?` | `string` | `RowProps.about` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1416 |
 | `accessKey?` | `string` | `RowProps.accessKey` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1384 |
-| `additionalData?` | `any` | - | [src/plugins/groupingRow/grouping.row.types.ts:64](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.types.ts#L64) |
-| `autoCapitalize?` | `string` | `RowProps.autoCapitalize` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1424 |
-| `autoCorrect?` | `string` | `RowProps.autoCorrect` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1426 |
-| `autoFocus?` | `boolean` | `RowProps.autoFocus` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1385 |
-| `autoSave?` | `string` | `RowProps.autoSave` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1428 |
+| `additionalData?` | `any` | - | [src/plugins/groupingRow/grouping.row.types.ts:64](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.types.ts#L64) |
 | `autocapitalize?` | `string` | `RowProps.autocapitalize` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1425 |
+| `autoCapitalize?` | `string` | `RowProps.autoCapitalize` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1424 |
 | `autocorrect?` | `string` | `RowProps.autocorrect` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1427 |
+| `autoCorrect?` | `string` | `RowProps.autoCorrect` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1426 |
 | `autofocus?` | `string` \| `boolean` | `RowProps.autofocus` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1386 |
+| `autoFocus?` | `boolean` | `RowProps.autoFocus` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1385 |
 | `autosave?` | `string` | `RowProps.autosave` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1429 |
+| `autoSave?` | `string` | `RowProps.autoSave` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1428 |
 | `class?` | `string` \| \{\} | `RowProps.class` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1387 |
 | `color?` | `string` | `RowProps.color` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1430 |
-| `contentEditable?` | `string` \| `boolean` | `RowProps.contentEditable` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1390 |
 | `contenteditable?` | `string` \| `boolean` | `RowProps.contenteditable` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1391 |
-| `contextMenu?` | `string` | `RowProps.contextMenu` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1392 |
+| `contentEditable?` | `string` \| `boolean` | `RowProps.contentEditable` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1390 |
 | `contextmenu?` | `string` | `RowProps.contextmenu` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1393 |
+| `contextMenu?` | `string` | `RowProps.contextMenu` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1392 |
 | `datatype?` | `string` | `RowProps.datatype` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1417 |
-| `depth?` | `number` | `RowProps.depth` | [src/components/data/row-renderer.tsx:10](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/data/row-renderer.tsx#L10) |
+| `depth?` | `number` | `RowProps.depth` | [src/components/data/row-renderer.tsx:10](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/data/row-renderer.tsx#L10) |
 | `dir?` | `string` | `RowProps.dir` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1394 |
 | `draggable?` | `boolean` | `RowProps.draggable` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1395 |
-| `enterKeyHint?` | `string` | `RowProps.enterKeyHint` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1410 |
 | `enterkeyhint?` | `string` | `RowProps.enterkeyhint` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1411 |
+| `enterKeyHint?` | `string` | `RowProps.enterKeyHint` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1410 |
 | `exportparts?` | `string` | `RowProps.exportparts` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1716 |
-| `groupingCellRenderer?` | `null` \| [`GroupCellTemplateFunc`](TypeAlias.GroupCellTemplateFunc.md) | - | [src/plugins/groupingRow/grouping.row.types.ts:63](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.types.ts#L63) |
-| `groupingCustomRenderer?` | `null` \| [`GroupLabelTemplateFunc`](TypeAlias.GroupLabelTemplateFunc.md) | - | [src/plugins/groupingRow/grouping.row.types.ts:62](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.types.ts#L62) |
-| `groupingLevel?` | `number` | `RowProps.groupingLevel` | [src/components/data/row-renderer.tsx:11](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/data/row-renderer.tsx#L11) |
-| `hasExpand` | `boolean` | - | [src/plugins/groupingRow/grouping.row.types.ts:60](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.types.ts#L60) |
+| `groupingCellRenderer?` | `null` \| [`GroupCellTemplateFunc`](TypeAlias.GroupCellTemplateFunc.md) | - | [src/plugins/groupingRow/grouping.row.types.ts:63](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.types.ts#L63) |
+| `groupingCustomRenderer?` | `null` \| [`GroupLabelTemplateFunc`](TypeAlias.GroupLabelTemplateFunc.md) | - | [src/plugins/groupingRow/grouping.row.types.ts:62](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.types.ts#L62) |
+| `groupingLevel?` | `number` | `RowProps.groupingLevel` | [src/components/data/row-renderer.tsx:11](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/data/row-renderer.tsx#L11) |
+| `hasExpand` | `boolean` | - | [src/plugins/groupingRow/grouping.row.types.ts:60](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.types.ts#L60) |
 | `hidden?` | `boolean` | `RowProps.hidden` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1396 |
 | `id?` | `string` | `RowProps.id` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1397 |
-| `index` | `number` | `RowProps.index` | [src/components/data/row-renderer.tsx:8](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/data/row-renderer.tsx#L8) |
+| `index` | `number` | `RowProps.index` | [src/components/data/row-renderer.tsx:8](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/data/row-renderer.tsx#L8) |
 | `inert?` | `boolean` | `RowProps.inert` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1398 |
 | `inlist?` | `any` | `RowProps.inlist` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1418 |
 | `innerHTML?` | `string` | `RowProps.innerHTML` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1383 |
-| `inputMode?` | `string` | `RowProps.inputMode` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1408 |
 | `inputmode?` | `string` | `RowProps.inputmode` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1409 |
+| `inputMode?` | `string` | `RowProps.inputMode` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1408 |
 | `is?` | `string` | `RowProps.is` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1412 |
-| `itemID?` | `string` | `RowProps.itemID` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1437 |
-| `itemProp?` | `string` | `RowProps.itemProp` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1431 |
-| `itemRef?` | `string` | `RowProps.itemRef` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1439 |
-| `itemScope?` | `boolean` | `RowProps.itemScope` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1433 |
-| `itemType?` | `string` | `RowProps.itemType` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1435 |
 | `itemid?` | `string` | `RowProps.itemid` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1438 |
+| `itemID?` | `string` | `RowProps.itemID` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1437 |
 | `itemprop?` | `string` | `RowProps.itemprop` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1432 |
+| `itemProp?` | `string` | `RowProps.itemProp` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1431 |
 | `itemref?` | `string` | `RowProps.itemref` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1440 |
+| `itemRef?` | `string` | `RowProps.itemRef` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1439 |
 | `itemscope?` | `boolean` | `RowProps.itemscope` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1434 |
+| `itemScope?` | `boolean` | `RowProps.itemScope` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1433 |
 | `itemtype?` | `string` | `RowProps.itemtype` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1436 |
+| `itemType?` | `string` | `RowProps.itemType` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1435 |
 | `key?` | `string` \| `number` | `RowProps.key` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1847 |
 | `lang?` | `string` | `RowProps.lang` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1399 |
-| `model` | [`DataType`](TypeAlias.DataType.md) | - | [src/plugins/groupingRow/grouping.row.types.ts:59](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.types.ts#L59) |
+| `model` | [`DataType`](TypeAlias.DataType.md) | - | [src/plugins/groupingRow/grouping.row.types.ts:59](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.types.ts#L59) |
 | `onAnimationEnd?` | (`event`: `AnimationEvent`) => `void` | `RowProps.onAnimationEnd` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1830 |
 | `onAnimationEndCapture?` | (`event`: `AnimationEvent`) => `void` | `RowProps.onAnimationEndCapture` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1831 |
 | `onAnimationIteration?` | (`event`: `AnimationEvent`) => `void` | `RowProps.onAnimationIteration` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1832 |
@@ -189,22 +189,22 @@
 | `popover?` | `null` \| `string` | `RowProps.popover` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1407 |
 | `prefix?` | `string` | `RowProps.prefix` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1419 |
 | `property?` | `string` | `RowProps.property` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1420 |
-| `providers` | [`Providers`](Interface.Providers.md)\<[`DimensionRows`](TypeAlias.DimensionRows.md)\> | - | [src/plugins/groupingRow/grouping.row.types.ts:61](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/groupingRow/grouping.row.types.ts#L61) |
-| `radioGroup?` | `string` | `RowProps.radioGroup` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1413 |
+| `providers` | [`Providers`](Interface.Providers.md)\<[`DimensionRows`](TypeAlias.DimensionRows.md)\> | - | [src/plugins/groupingRow/grouping.row.types.ts:61](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/groupingRow/grouping.row.types.ts#L61) |
 | `radiogroup?` | `string` | `RowProps.radiogroup` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1414 |
+| `radioGroup?` | `string` | `RowProps.radioGroup` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1413 |
 | `ref?` | (`elm`?: `HTMLElement`) => `void` | `RowProps.ref` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1848 |
 | `resource?` | `string` | `RowProps.resource` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1421 |
 | `results?` | `number` | `RowProps.results` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1441 |
 | `role?` | `string` | `RowProps.role` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1415 |
-| `rowClass?` | `string` | `RowProps.rowClass` | [src/components/data/row-renderer.tsx:9](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/data/row-renderer.tsx#L9) |
+| `rowClass?` | `string` | `RowProps.rowClass` | [src/components/data/row-renderer.tsx:9](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/data/row-renderer.tsx#L9) |
 | `security?` | `string` | `RowProps.security` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1442 |
-| `size` | `number` | `RowProps.size` | [src/components/data/row-renderer.tsx:6](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/data/row-renderer.tsx#L6) |
+| `size` | `number` | `RowProps.size` | [src/components/data/row-renderer.tsx:6](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/data/row-renderer.tsx#L6) |
 | `slot?` | `string` | `RowProps.slot` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1714 |
 | `spellcheck?` | `any` | `RowProps.spellcheck` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1400 |
-| `start` | `number` | `RowProps.start` | [src/components/data/row-renderer.tsx:7](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/components/data/row-renderer.tsx#L7) |
+| `start` | `number` | `RowProps.start` | [src/components/data/row-renderer.tsx:7](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/components/data/row-renderer.tsx#L7) |
 | `style?` | \{\} | `RowProps.style` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1401 |
-| `tabIndex?` | `number` | `RowProps.tabIndex` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1404 |
 | `tabindex?` | `string` \| `number` | `RowProps.tabindex` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1405 |
+| `tabIndex?` | `number` | `RowProps.tabIndex` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1404 |
 | `title?` | `string` | `RowProps.title` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1406 |
 | `typeof?` | `string` | `RowProps.typeof` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1422 |
 | `unselectable?` | `boolean` | `RowProps.unselectable` | node\_modules/@stencil/core/internal/stencil-public-runtime.d.ts:1443 |

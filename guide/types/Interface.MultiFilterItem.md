@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / MultiFilterItem
+[RevoGrid Documentation v4.34.0](README.md) / MultiFilterItem
 
 # Interface: MultiFilterItem
 

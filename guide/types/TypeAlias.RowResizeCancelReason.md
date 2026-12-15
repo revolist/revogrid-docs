@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / RowResizeCancelReason
+[RevoGrid Documentation v4.34.0](README.md) / RowResizeCancelReason
 
 # Type Alias: RowResizeCancelReason
 
@@ -15,4 +15,4 @@ type RowResizeCancelReason:
 
 ## Defined in
 
-[src/plugins/row-resize/row-resize.types.ts:33](https://github.com/revolist/revogrid/blob/bf055a3947a1b7ead15e7fa70a6e6d89876b173a/src/plugins/row-resize/row-resize.types.ts#L33)
+[src/plugins/row-resize/row-resize.types.ts:33](https://github.com/revolist/revogrid/blob/1427102feadd253b381d2c0b036bf340084c004e/src/plugins/row-resize/row-resize.types.ts#L33)

@@ -1,4 +1,4 @@
-[RevoGrid Documentation v4.33.0](README.md) / AdditionalData
+[RevoGrid Documentation v4.34.0](README.md) / AdditionalData
 
 # Interface: AdditionalData
 
