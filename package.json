@@ -102,7 +102,7 @@
     "@revolist/revogrid-column-date": "^3.1.0",
     "@revolist/revogrid-column-numeral": "^2.0.11",
     "@revolist/revogrid-column-select": "3.2.4",
-    "@revolist/revogrid-pro": "4.8.3",
+    "@revolist/revogrid-pro": "4.9.2",
     "@revolist/scheduler": "4.7.1",
     "@revolist/ui": "4.7.1",
     "@revolist/vue3-datagrid": "4.34.0",
