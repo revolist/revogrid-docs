@@ -21,6 +21,8 @@
 /demo/scale-up-index/ /demo/growth-explorer 301
 /demo/patient-cohorts /demo/patient-access 301
 /demo/patient-cohorts/ /demo/patient-access 301
+/demo/excel-workbook /demo/excel 301
+/demo/excel-workbook/ /demo/excel 301
 
 # Retired satellite landing pages. Keep both clean-URL variants explicit so
 # existing links consolidate directly into the closest retained page.

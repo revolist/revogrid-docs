@@ -171,13 +171,13 @@ test.describe('shared docs shell scenarios', () => {
     const workbookLink = navigation.getByRole('link', {
       name: /Excel Workbook/,
     });
-    await expect(workbookLink).toHaveAttribute('href', '/demo/excel-workbook');
+    await expect(workbookLink).toHaveAttribute('href', '/demo/excel');
     await expect(
       navigation.getByRole('link', { name: /Collaboration/ }),
-    ).toHaveAttribute('href', '/demo/excel');
+    ).toHaveAttribute('href', '/demo/collaboration');
 
     await workbookLink.click();
-    await expect(page).toHaveURL(/\/demo\/excel-workbook$/);
+    await expect(page).toHaveURL(/\/demo\/excel$/);
     const workbook = page.locator('.excel-workbook-demo');
     await expect(workbook.locator('revo-grid')).toBeVisible();
     await expect(
@@ -253,7 +253,7 @@ test.describe('shared docs shell scenarios', () => {
     ).toHaveAttribute('aria-selected', 'true');
     await expect(file).toHaveValue('0');
     await panel.getByRole('button', { name: 'Back to demo' }).click();
-    await page.goto('/demo/excel');
+    await page.goto('/demo/collaboration');
     await expect(page.locator('.spreadsheet-grid')).toBeVisible();
     await page.getByRole('button', { name: 'Code', exact: true }).click();
     await expect(page.getByRole('tab', { name: 'JavaScript' })).toHaveAttribute(

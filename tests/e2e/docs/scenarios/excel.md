@@ -2,7 +2,7 @@
 
 Supplemental viewport/theme observations and live-checkout limitations: [catalog evidence matrix](README.md#viewport-and-theme-evidence). Apply [shared shell cases](shared-shell.md) alongside these cases; see [findings](observed-issues.md) for current failures.
 
-Route: `/demo/excel`. Catalog ID: `excel`.
+Route: `/demo/collaboration`. Catalog ID: `excel`.
 
 ## Evidence and setup
 
@@ -95,4 +95,4 @@ Repeat initial and primary interaction states in light and dark docs themes at 1
 
 Automated docs evidence: [Core/Pro docs suite](../core-pro-scenarios.spec.ts) passed on 2026-09-10 for EXCEL-002 Undo/Redo, EXCEL-003 negative-value rejection with its visible `Enter a non-negative number.` indicator and readonly trend preservation, EXCEL-007 formula commit/Escape recovery/scroll revisit/Undo, and the rendered export control from EXCEL-006, alongside workbook/formula-bar load assertions. [Spreadsheet unit tests](../../../../revogrid-demos/pro-excel/tests/unit/spreadsheet/) cover formulas, presentation and simulation details.
 
-References: [route](../../../../demo/excel.md), [Vue view and timers](../../../../revogrid-demos/pro-excel/src/excel.vue), [seed formulas](../../../../revogrid-demos/pro-excel/src/spreadsheet/data.ts), [columns and readonly](../../../../revogrid-demos/pro-excel/src/spreadsheet/workbook.ts), [clipboard policy](../../../../revogrid-demos/pro-excel/src/spreadsheet/config.ts), [feed simulation](../../../../revogrid-demos/pro-excel/src/spreadsheet.feed.ts).
+References: [route](../../../../demo/collaboration.md), [Vue view and timers](../../../../revogrid-demos/pro-excel/src/excel.vue), [seed formulas](../../../../revogrid-demos/pro-excel/src/spreadsheet/data.ts), [columns and readonly](../../../../revogrid-demos/pro-excel/src/spreadsheet/workbook.ts), [clipboard policy](../../../../revogrid-demos/pro-excel/src/spreadsheet/config.ts), [feed simulation](../../../../revogrid-demos/pro-excel/src/spreadsheet.feed.ts).

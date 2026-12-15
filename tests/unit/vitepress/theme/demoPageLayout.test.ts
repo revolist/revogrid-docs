@@ -68,8 +68,8 @@ const demoSeoFiles = [
   'scheduler-basic.md',
   'property-booking.md',
   'planning.md',
+  'collaboration.md',
   'excel.md',
-  'excel-workbook.md',
 ] as const;
 const pivotHeaderStyleSource = readFileSync(
   new URL(
@@ -524,8 +524,8 @@ test('groups demo navigation by plan and Pro Advanced product family', () => {
           '/demo/row-master',
           '/demo/audit-history',
           '/demo/task-board',
+          '/demo/collaboration',
           '/demo/excel',
-          '/demo/excel-workbook',
         ],
       },
     ],
@@ -680,17 +680,24 @@ test('does not expose the retired ecommerce demo', () => {
   );
 });
 
-test('exposes the Excel demo in the typed catalog and demo navigation', () => {
-  assert.equal('excel' in PRODUCT_CATALOG.demos, true);
-  assert.match(
-    demoSidebarSource,
-    /demoSidebarText\('excel'\)[\s\S]*?\/demo\/excel/,
+test('maps Collaboration and Excel Workbook to their own routes', () => {
+  for (const [id, route] of [
+    ['excel', 'collaboration'],
+    ['excel-workbook', 'excel'],
+  ] as const) {
+    assert.equal(PRODUCT_CATALOG.demos[id].pageUrl, `/demo/${route}`);
+    const page = readFileSync(
+      new URL(`../../../../demo/${route}.md`, import.meta.url),
+      'utf8',
+    );
+    assert.ok(page.includes(`demo-id="${id}"`));
+  }
+  const redirects = readFileSync(
+    new URL('../../../../public/_redirects', import.meta.url),
+    'utf8',
   );
-  assert.doesNotMatch(vitepressConfigSource, /['"]demo\/excel\.md['"]/);
-  assert.equal(
-    existsSync(new URL('../../../../demo/excel.md', import.meta.url)),
-    true,
-  );
+  assert.match(redirects, /^\/demo\/excel-workbook \/demo\/excel 301$/m);
+  assert.match(redirects, /^\/demo\/excel-workbook\/ \/demo\/excel 301$/m);
 });
 
 test('insets the Pivot preset switch and toolbar actions from both edges', () => {

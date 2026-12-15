@@ -27,7 +27,7 @@ All entries have source review and partial browser verification. Audit History's
 | [context-menu](context-menu.md)                           | Context menu       | Pro      | `/demo/context-menu`              |     6 | Partial: Ada menu open, Escape                        |
 | [row-master](row-master.md)                               | Master detail      | Pro      | `/demo/row-master`                |     5 | Partial: Warehouse detail content, close              |
 | [audit-history](audit-history.md)                         | Audit history      | Pro      | `/demo/audit-history`             |     5 | Partial: Invoice edit; ledger workflow required       |
-| [excel](excel.md)                                         | Collaboration      | Pro      | `/demo/excel`                     |     7 | Partial: Owner edit, Undo, presence                   |
+| [excel](excel.md)                                         | Collaboration      | Pro      | `/demo/collaboration`             |     7 | Partial: Owner edit, Undo, presence                   |
 | [planning](planning.md)                                   | Project workspace  | Advanced | `/demo/`                          |    10 | Partial: All five views, search, source preservation  |
 | [gantt](gantt.md)                                         | Gantt              | Advanced | `/demo/gantt`                     |     7 | Partial: Test Plan completion, hierarchy collapse     |
 | [gantt-big-data](gantt-big-data.md)                       | 10K Gantt          | Advanced | `/demo/gantt-big-data`            |     5 | Partial: Scroll to Task 225–246                       |

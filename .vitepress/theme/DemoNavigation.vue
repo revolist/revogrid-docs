@@ -225,11 +225,13 @@ const featureGroups = [
           'Data grid',
         ]),
       ]),
-      createItem('excel', 'Collaboration', '/demo/excel', 'users', [
-        'Excel',
-        'Spreadsheet',
-        'Data grid',
-      ]),
+      createItem(
+        'excel',
+        'Collaboration',
+        PRODUCT_CATALOG.demos.excel.pageUrl,
+        'users',
+        ['Excel', 'Spreadsheet', 'Data grid'],
+      ),
       createItem(
         'excel-workbook',
         'Excel Workbook',

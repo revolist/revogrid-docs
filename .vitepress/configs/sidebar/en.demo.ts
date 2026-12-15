@@ -2,6 +2,7 @@ import type { DefaultTheme } from 'vitepress';
 import {
   getDemoBadge,
   getPlan,
+  PRODUCT_CATALOG,
   type DemoId,
   type PlanId,
 } from '../../../commercial/productCatalog.ts';
@@ -283,11 +284,11 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
       },
       {
         text: demoSidebarText('excel'),
-        link: '/demo/excel',
+        link: PRODUCT_CATALOG.demos.excel.pageUrl,
       },
       {
         text: demoSidebarText('excel-workbook'),
-        link: '/demo/excel-workbook',
+        link: PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
       },
     ],
   },

@@ -605,14 +605,14 @@ const demos = {
     title: 'Collaboration',
     planId: 'pro-lite',
     status: 'stable',
-    pageUrl: '/demo/excel',
+    pageUrl: '/demo/collaboration',
   },
   'excel-workbook': {
     id: 'excel-workbook',
     title: 'Excel Workbook',
     planId: 'pro-lite',
     status: 'stable',
-    pageUrl: '/demo/excel-workbook',
+    pageUrl: '/demo/excel',
   },
   pivot: {
     id: 'pivot',

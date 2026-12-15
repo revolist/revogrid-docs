@@ -1320,7 +1320,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('Excel workbench exposes formula controls and undo state after an edit', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/excel', '.spreadsheet-grid');
+    await openDemo(page, '/demo/collaboration', '.spreadsheet-grid');
     await expect(page.getByTestId('spreadsheet-sheet-budget')).toBeVisible();
     await expect(page.getByLabel('Live collaborators')).toBeVisible();
     await expect(page.getByTestId('spreadsheet-formula-host')).toBeVisible();
@@ -1331,7 +1331,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('Excel workbench keeps filter-slider value tooltips clear of header clipping', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/excel', '.spreadsheet-grid');
+    await openDemo(page, '/demo/collaboration', '.spreadsheet-grid');
     const slider = page
       .locator('.spreadsheet-grid .filter-header-slider')
       .first();
@@ -1350,7 +1350,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('Excel workbench commits a visible edit and makes undo and redo available', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/excel', '.spreadsheet-grid');
+    await openDemo(page, '/demo/collaboration', '.spreadsheet-grid');
     const grid = page.locator('.spreadsheet-grid');
     const owner = grid.getByText('Avery Stone', { exact: true });
     await owner.dblclick();
@@ -1372,7 +1372,7 @@ test.describe('Core and Pro demo scenarios', () => {
     page,
   }) => {
     await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
-    await openDemo(page, '/demo/excel', '.spreadsheet-grid');
+    await openDemo(page, '/demo/collaboration', '.spreadsheet-grid');
     const grid = page.locator('.spreadsheet-grid');
     const jan = grid.locator('.rgCell[data-rgcol="2"][data-rgrow="0"]').first();
     const total = grid
@@ -1405,7 +1405,7 @@ test.describe('Core and Pro demo scenarios', () => {
     page,
   }) => {
     await page.clock.install({ time: new Date('2026-01-01T00:00:00Z') });
-    await openDemo(page, '/demo/excel', '.spreadsheet-grid');
+    await openDemo(page, '/demo/collaboration', '.spreadsheet-grid');
     const grid = page.locator('.spreadsheet-grid');
     const formulaHost = page.getByTestId('spreadsheet-formula-host');
     const f1 = grid.locator('.rgCell[data-rgcol="5"][data-rgrow="0"]').first();
@@ -1442,7 +1442,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('Excel workbench exports the current workbook through its rendered ribbon', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/excel', '.spreadsheet-grid');
+    await openDemo(page, '/demo/collaboration', '.spreadsheet-grid');
     const download = page.waitForEvent('download');
     await page.getByTestId('spreadsheet-export').click();
     expect((await download).suggestedFilename()).toBe(
@@ -1456,7 +1456,7 @@ test.describe('Core and Pro demo scenarios', () => {
   test('EXCEL-005 keeps the workbook and collaborator indicator usable while its local feed runs', async ({
     page,
   }) => {
-    await openDemo(page, '/demo/excel', '.spreadsheet-grid');
+    await openDemo(page, '/demo/collaboration', '.spreadsheet-grid');
     const workbench = page.getByTestId('spreadsheet-workbench');
     const status = workbench.locator('.spreadsheet-status-row');
     await expect(page.getByLabel('Live collaborators')).toBeVisible();

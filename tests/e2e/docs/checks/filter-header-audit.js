@@ -5,7 +5,7 @@ async (page) => {
     { path: '/demo/task-board' },
     { path: '/demo/filtering' },
     { path: '/demo/column-collapse' },
-    { path: '/demo/excel' },
+    { path: '/demo/collaboration' },
     { path: '/demo/' },
     { path: '/', tab: 'tree' },
     { path: '/', tab: 'control' },

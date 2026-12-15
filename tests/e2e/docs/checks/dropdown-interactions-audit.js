@@ -35,7 +35,7 @@ async (page) => {
     },
     { path: '/demo/context-menu', controls: [{ name: 'Font' }] },
     {
-      path: '/demo/excel',
+      path: '/demo/collaboration',
       controls: [
         { selector: 'revo-grid .rgCell [role=combobox]', option: 'Sales' },
       ],
