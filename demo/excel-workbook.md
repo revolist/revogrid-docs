@@ -76,12 +76,12 @@ const ExcelWorkbook = defineAsyncComponent(() =>
 }
 
 .excel-workbook-demo :deep(.filter-excel-actions .rv-btn-primary) {
-  background-color: #2563eb;
-  color: #fff;
+  background-color: var(--rv-ui-accent);
+  color: var(--rv-ui-accent-fg);
 }
 
 .excel-workbook-demo :deep(.filter-excel-actions .rv-btn-primary:is(:hover, :active)) {
-  background-color: #1d4ed8;
+  background-color: var(--rv-ui-accent-hover);
 }
 
 /* Use same-origin SVG masks so the icons retain currentColor in either theme. */
