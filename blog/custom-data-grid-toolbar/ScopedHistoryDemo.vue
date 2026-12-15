@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { useData } from 'vitepress';
 import { onMounted, ref, shallowRef } from 'vue';
-import '@revolist/rv-pro-trial/styles.css';
+import '@revolist/revogrid-pro/styles.css';
 
 const { isDark } = useData();
 const grids = [
@@ -14,9 +14,9 @@ const columns = [
 ];
 const demo = shallowRef<{
   VGrid: typeof import('@revolist/vue3-datagrid').VGrid;
-  Provider: typeof import('@revolist/rv-pro-trial/vue').GridControlsProvider;
-  HistoryControls: typeof import('@revolist/rv-pro-trial/vue').HistoryControls;
-  plugins: [typeof import('@revolist/rv-pro-trial').HistoryPlugin];
+  Provider: typeof import('@revolist/revogrid-pro/vue').GridControlsProvider;
+  HistoryControls: typeof import('@revolist/revogrid-pro/vue').HistoryControls;
+  plugins: [typeof import('@revolist/revogrid-pro').HistoryPlugin];
 }>();
 const loadFailed = ref(false);
 
@@ -28,8 +28,8 @@ onMounted(async () => {
       { HistoryPlugin },
     ] = await Promise.all([
       import('@revolist/vue3-datagrid'),
-      import('@revolist/rv-pro-trial/vue'),
-      import('@revolist/rv-pro-trial'),
+      import('@revolist/revogrid-pro/vue'),
+      import('@revolist/revogrid-pro'),
     ]);
     demo.value = {
       VGrid,

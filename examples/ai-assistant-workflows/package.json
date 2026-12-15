@@ -13,9 +13,9 @@
   },
   "dependencies": {
     "@revolist/revogrid": "4.34.0",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.7.1",
-    "@revolist/pivot": "npm:@revolist/pivot-trial@4.7.1",
-    "@revolist/ui": "4.7.1"
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.9.2",
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.9.2",
+    "@revolist/ui": "4.9.2"
   },
   "devDependencies": {
     "@types/node": "24.10.1",

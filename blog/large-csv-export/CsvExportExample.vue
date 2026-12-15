@@ -2,7 +2,7 @@
 import { onMounted, ref, shallowRef, watch } from 'vue';
 import { useData } from 'vitepress';
 import { Button as UiButton } from '@revolist/ui/vue';
-import type { ExportCsvWorkerPlugin } from '@revolist/rv-pro-trial';
+import type { ExportCsvWorkerPlugin } from '@revolist/revogrid-pro';
 import '@revolist/ui/styles.css';
 
 const { isDark } = useData();
@@ -21,7 +21,7 @@ onMounted(async () => {
     const [{ defineCustomElements }, { ExportCsvWorkerPlugin }] =
       await Promise.all([
         import('@revolist/revogrid/loader'),
-        import('@revolist/rv-pro-trial'),
+        import('@revolist/revogrid-pro'),
       ]);
     if (!host.value) {
       return;

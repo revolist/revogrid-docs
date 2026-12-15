@@ -15,11 +15,11 @@ importers:
         specifier: 4.34.0
         version: 4.34.0
       '@revolist/revogrid-pro':
-        specifier: npm:@revolist/rv-pro-trial@4.7.1
-        version: '@revolist/rv-pro-trial@4.7.1'
+        specifier: npm:@revolist/rv-pro-trial@4.9.2
+        version: '@revolist/rv-pro-trial@4.9.2'
       '@revolist/scheduler':
-        specifier: npm:@revolist/scheduler-trial@4.7.1
-        version: '@revolist/scheduler-trial@4.7.1'
+        specifier: npm:@revolist/scheduler-trial@4.9.2
+        version: '@revolist/scheduler-trial@4.9.2'
       react:
         specifier: 18.3.1
         version: 18.3.1
@@ -165,11 +165,11 @@ packages:
   '@revolist/revogrid@4.34.0':
     resolution: {integrity: sha512-KipxCK9uxVZw7yfKPOLt2v8qPlAIQemkll+KZqDIalWV2T4KjNJhn+PonInTNsyUncaeaEkV7Dl5Pr41VLMJ5Q==}
 
-  '@revolist/rv-pro-trial@4.7.1':
-    resolution: {integrity: sha512-8Z44YJu3gEJ8pb5tjMh1Kww+hpMncnmaNHmv+nn+/w9q9R7OSrL8adHSInKmodFiWqufFYO7u/slPA3o64PB9g==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/c5631bad648b559a8921292347e19361911d23c1}
+  '@revolist/rv-pro-trial@4.9.2':
+    resolution: {integrity: sha512-YQE5HfB8LCZY56oBd8YTXZ7CICBtAaHVG4FOzjVPlFcc3DVrNz3Yp9zlb1/aE+RAcL5FpaCOIrHc6eueVnsLew==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/35c4413c412a62655517d9bb6ca062251fac91fa}
 
-  '@revolist/scheduler-trial@4.7.1':
-    resolution: {integrity: sha512-8IKcOp/A3gzRIuKbeoNO3DCBcWvLi+lHIwEiTBb49grBz0SIXEzhKtdmZEwN5NstnX9SufegR2yp+EWYUhQ7fQ==, tarball: https://trial.rv-grid.com/@revolist/scheduler-trial/-/9026cd9e4ff67f092d67323bbdbc4ba8f0f9822d}
+  '@revolist/scheduler-trial@4.9.2':
+    resolution: {integrity: sha512-5t+MHHZnT8jQQUUlQTs+99BR6nMtPIozUJz5hJ+9h0NR0tIW0lwHZ2Kyj9DG5wnVVK7p8uifg42e4CFuG/VdZg==, tarball: https://trial.rv-grid.com/@revolist/scheduler-trial/-/07e156059bcff39d82b898989de94aec52f1a859}
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
@@ -693,17 +693,18 @@ snapshots:
 
   '@revolist/revogrid@4.34.0': {}
 
-  '@revolist/rv-pro-trial@4.7.1':
+  '@revolist/rv-pro-trial@4.9.2':
     dependencies:
       '@formulajs/formulajs': 4.6.1
       '@revolist/revogrid': 4.34.0
+      fflate: 0.8.3
       write-excel-file: 4.1.1
 
-  '@revolist/scheduler-trial@4.7.1':
+  '@revolist/scheduler-trial@4.9.2':
     dependencies:
       '@fortawesome/fontawesome-free': 7.3.1
       '@revolist/revogrid': 4.34.0
-      '@revolist/rv-pro-trial': 4.7.1
+      '@revolist/rv-pro-trial': 4.9.2
       '@tanstack/query-core': 5.104.5
       pdfmake: 0.3.9
 
