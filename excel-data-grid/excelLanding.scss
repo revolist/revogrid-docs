@@ -10,29 +10,19 @@
     max-width: none !important;
     padding: 0 !important;
   }
+  .vp-doc._excel-data-grid {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  .VPDoc,
   .vp-doc {
     width: 100%;
+    overflow-x: hidden;
   }
 }
 
-.VPDoc:has(.vp-doc._excel-data-grid),
-.VPDoc:has(.vp-doc._excel-data-grid) .container,
-.VPDoc:has(.vp-doc._excel-data-grid) .content,
-.VPDoc:has(.vp-doc._excel-data-grid) .content-container,
-.VPDoc:has(.vp-doc._excel-data-grid) main,
-.vp-doc._excel-data-grid {
-  max-width: none !important;
-  padding: 0 !important;
-}
-
-.VPDoc:has(.vp-doc._excel-data-grid),
-.vp-doc._excel-data-grid {
-  width: 100%;
-  overflow-x: hidden;
-}
-
-html:has(.vp-doc._excel-data-grid),
-body:has(.vp-doc._excel-data-grid) {
+html:has(.excel-data-grid-doc),
+body:has(.excel-data-grid-doc) {
   overflow-x: hidden;
 }
 
