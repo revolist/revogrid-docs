@@ -276,7 +276,7 @@ const DEMO_PAGE_CONTENT = {
   'excel-workbook': {
     title: 'Excel Workbook',
     description:
-      'Plan Northstar’s operating budget across four linked sheets. Edit formulas, review expenses, and export the workbook to Excel.',
+      'Edit Northstar’s linked budget and export the full workbook. Cell edits and saved notes reset when you leave this demo.',
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/tree/main/pro-excel-workbook',
     featureBadges: [

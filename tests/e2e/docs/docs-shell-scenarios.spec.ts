@@ -23,6 +23,7 @@ const demoReadiness: Record<DemoId, string> = {
   'row-master': '.row-master-grid',
   'tree-data': '.tree-grid',
   excel: '.spreadsheet-grid',
+  'excel-workbook': '.excel-workbook-demo revo-grid[aria-label="Budget"]',
   pivot: '.financial-pivot-showcase',
   gantt: 'revo-grid.gantt-showcase-grid',
   'gantt-big-data': 'revo-grid.gantt-big-data-grid',
@@ -183,6 +184,24 @@ test.describe('shared docs shell scenarios', () => {
     await expect(
       workbook.getByRole('button', { name: 'Export XLSX' }),
     ).toBeEnabled();
+    await expect(
+      page.getByText('Cell edits and saved notes reset when you leave this demo.', {
+        exact: false,
+      }),
+    ).toBeVisible();
+    const address = workbook.getByRole('textbox', { name: 'Cell address' });
+    await address.fill('D18');
+    await address.press('Enter');
+    const formula = workbook.locator(
+      '.northstar-formula-host:not([inert]) input',
+    );
+    await expect(formula).toHaveValue(/8,?000/);
+    await formula.fill('12000');
+    await formula.press('Enter');
+    const marchProfit = workbook.locator(
+      'revogr-data[type="rgRow"] .rgCell[data-rgcol="3"][data-rgrow="23"]',
+    );
+    await expect(marchProfit).toHaveText(/[-−]\s*€\s*17,065/);
     await workbook
       .getByRole('navigation', { name: 'Worksheets' })
       .getByRole('button', { name: 'Expenses', exact: true })
@@ -194,6 +213,23 @@ test.describe('shared docs shell scenarios', () => {
     await expect(
       workbook.getByText('Trial version of RevoGrid Pro', { exact: true }),
     ).toHaveCount(0);
+  });
+
+  test('Excel Workbook source identifies TypeScript and provides runnable setup', async ({
+    page,
+  }) => {
+    await page.goto('/demo/excel');
+    await page.getByRole('button', { name: 'Code', exact: true }).click();
+    const panel = page.getByRole('dialog', { name: 'Example source code' });
+    await panel.getByRole('tab', { name: 'TypeScript', exact: true }).click();
+    const files = panel.getByRole('combobox', { name: 'File' });
+    await expect(files.locator('option:checked')).toHaveText('workbook.ts');
+    await files.selectOption({ label: 'package.json' });
+    await expect(panel.locator('.demo-source__code')).toContainText('dev:ts');
+    await files.selectOption({ label: 'README.md' });
+    await expect(panel.locator('.demo-source__code')).toContainText(
+      'pnpm --dir pro-excel-workbook dev:vue',
+    );
   });
 
   test('SHELL-04: framework/file selection persists without replacing the live workspace', async ({

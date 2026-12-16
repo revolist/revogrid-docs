@@ -551,6 +551,7 @@ const demoSourceFile = (path: string) =>
         '../../revogrid-demos/pro-audit-history/src/**/*.ts',
         '../../revogrid-demos/pro-excel/src/**/*.ts',
         '../../revogrid-demos/pro-excel-workbook/src/*.{ts,tsx,vue,scss}',
+        '../../revogrid-demos/pro-excel-workbook/{README.md,package.json}',
         '../../revogrid-demos/pro-advanced-pivot/demo-host.scss',
         '../../revogrid-demos/pro-advanced-pivot/src/**/*.{ts,scss}',
         '../../revogrid-demos/pro-advanced-gantt/src/**/*.{ts,scss}',
@@ -2225,6 +2226,8 @@ const workbookSource = (
       'workbook.scss',
       'icons.scss',
     ].map((file) => demoSourceFile(`pro-excel-workbook/src/${file}`)),
+    demoSourceFile('pro-excel-workbook/package.json'),
+    demoSourceFile('pro-excel-workbook/README.md'),
     demoSourceFile('composables/useRandomData.ts'),
   ],
 });
@@ -2236,7 +2239,7 @@ export const DEMO_SOURCE_REGISTRY: Record<
   ...advancedGridSources,
   'excel-workbook': {
     vue: workbookSource('vue', 'Vue', 'workbook.vue'),
-    ts: workbookSource('ts', 'JavaScript', 'workbook.ts'),
+    ts: workbookSource('ts', 'TypeScript', 'workbook.ts'),
     react: workbookSource('react', 'React', 'workbook.react.tsx'),
     angular: workbookSource('angular', 'Angular', 'workbook.angular.ts'),
   },

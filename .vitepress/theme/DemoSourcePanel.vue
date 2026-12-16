@@ -152,6 +152,7 @@ const mobileFullscreen = ref(false);
 const panelRef = ref<HTMLElement>();
 const closeRef = ref<HTMLButtonElement>();
 const current = computed(() => props.sources[framework.value]);
+let sourceRequest = 0;
 function selectFramework(value: DemoSourceFramework) {
   framework.value = value;
   fileIndex.value = 0;
@@ -159,28 +160,35 @@ function selectFramework(value: DemoSourceFramework) {
   emit('framework', value);
 }
 async function load() {
+  const request = ++sourceRequest;
+  const file = current.value.files[fileIndex.value];
+  const theme = props.dark ? 'github-dark-high-contrast' : 'github-light';
   loading.value = true;
   error.value = '';
   plainText.value = false;
   try {
-    rawSource.value = await loadDemoSource(
-      current.value.files[fileIndex.value],
-    );
+    const source = await loadDemoSource(file);
+    if (request !== sourceRequest) return;
+    rawSource.value = source;
     try {
-      highlighted.value = await codeToHtml(rawSource.value, {
-        lang: current.value.files[fileIndex.value].lang,
-        theme: props.dark ? 'github-dark-high-contrast' : 'github-light',
+      const html = await codeToHtml(source, {
+        lang: file.lang,
+        theme,
       });
+      if (request === sourceRequest) highlighted.value = html;
     } catch {
-      highlighted.value = '';
-      plainText.value = true;
+      if (request === sourceRequest) {
+        highlighted.value = '';
+        plainText.value = true;
+      }
     }
   } catch {
+    if (request !== sourceRequest) return;
     rawSource.value = '';
     highlighted.value = '';
     error.value = 'Source could not be loaded.';
   } finally {
-    loading.value = false;
+    if (request === sourceRequest) loading.value = false;
   }
 }
 async function copy(value: string) {
