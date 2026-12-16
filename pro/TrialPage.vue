@@ -38,7 +38,7 @@
           <p class="eyebrow">Minimum setup</p>
           <h2 id="quick-start-title">Install {{ selectedTrial.name }}</h2>
           <p>
-            {{ selectedTrial.description }} First point the
+            {{ selectedTrial.description }} From your project root, point the
             <code>@revolist</code> npm scope to the public trial registry. No
             login or token is needed.
           </p>
@@ -109,11 +109,42 @@
             >.
           </p>
           <p class="quick-start-note">
-            Trial packages use trial-specific package and CSS names. Follow
-            <a href="https://pro.rv-grid.com/guides/installation-npm/"
-              >the installation guide</a
-            >
-            when moving from evaluation to paid packages.
+            Import from <code>{{ selectedTrial.packageName }}</code> and load
+            <code>@revolist/rv-pro-trial/styles.css</code><span
+              v-if="selectedTrial.id !== 'pro'"
+            > and <code>{{ selectedTrial.packageName }}/styles.css</code></span>.
+          </p>
+          <details class="quick-start-note">
+            <summary>All trial imports and migration to paid packages</summary>
+            <p>
+              Install <code>@revolist/revogrid</code> and the Pro trial for
+              every example. Add only the product you need. For each package
+              below, import its stylesheet by appending <code>/styles.css</code>.
+            </p>
+            <ul>
+              <li v-for="option in trialOptions" :key="option.id">
+                {{ option.shortName }} <code>{{ option.packageName }}</code>
+                → <code>{{ option.paidPackage }}</code>
+              </li>
+            </ul>
+            <p>
+              After purchase, change the project’s <code>@revolist</code>
+              registry and configure access using the
+              <a href="https://pro.rv-grid.com/guides/installation-npm/"
+                >paid installation guide</a
+              >. Keep tokens out of source control. Replace the trial dependencies
+              and update JavaScript and CSS imports together.
+            </p>
+            <p>
+              The starter uses npm aliases. Replace the trial aliases in
+              <code>package.json</code> with licensed versions and keep the
+              existing paid imports. Refresh the lockfile, check for residual
+              trial packages and run a clean production build before deploying.
+            </p>
+          </details>
+          <p class="quick-start-note">
+            The starter demonstrates Tree, Pivot, Gantt and Scheduler.
+            Kanban requires a separate install.
           </p>
 
           <nav
@@ -232,12 +263,13 @@ interface TrialOption {
   shortName: string;
   description: string;
   packageName: string;
+  paidPackage: string;
   commands: string[];
 }
 
 const baseInstallCommands = [
-  'pnpm i @revolist/revogrid',
-  'pnpm i @revolist/rv-pro-trial',
+  'npm install @revolist/revogrid',
+  'npm install @revolist/rv-pro-trial',
 ];
 
 const trialOptions: TrialOption[] = [
@@ -247,6 +279,7 @@ const trialOptions: TrialOption[] = [
     shortName: 'Pro',
     description: 'Use this base setup to evaluate RevoGrid Pro features.',
     packageName: '@revolist/rv-pro-trial',
+    paidPackage: '@revolist/revogrid-pro',
     commands: baseInstallCommands,
   },
   {
@@ -256,7 +289,8 @@ const trialOptions: TrialOption[] = [
     description:
       'Pivot requires the core grid, the Pro trial, and the standalone Pivot trial package.',
     packageName: '@revolist/pivot-trial',
-    commands: [...baseInstallCommands, 'pnpm i @revolist/pivot-trial'],
+    paidPackage: '@revolist/pivot',
+    commands: [...baseInstallCommands, 'npm install @revolist/pivot-trial'],
   },
   {
     id: 'kanban',
@@ -265,7 +299,8 @@ const trialOptions: TrialOption[] = [
     description:
       'Kanban requires the core grid, the Pro trial, and the standalone Kanban trial package.',
     packageName: '@revolist/kanban-trial',
-    commands: [...baseInstallCommands, 'pnpm i @revolist/kanban-trial'],
+    paidPackage: '@revolist/kanban',
+    commands: [...baseInstallCommands, 'npm install @revolist/kanban-trial'],
   },
   {
     id: 'gantt',
@@ -274,7 +309,8 @@ const trialOptions: TrialOption[] = [
     description:
       'Gantt requires the core grid, the Pro trial, and the standalone Gantt trial package.',
     packageName: '@revolist/gantt-trial',
-    commands: [...baseInstallCommands, 'pnpm i @revolist/gantt-trial'],
+    paidPackage: '@revolist/gantt',
+    commands: [...baseInstallCommands, 'npm install @revolist/gantt-trial'],
   },
   {
     id: 'scheduler',
@@ -283,7 +319,8 @@ const trialOptions: TrialOption[] = [
     description:
       'Scheduler requires the core grid, the Pro trial, and the standalone Scheduler trial package.',
     packageName: '@revolist/scheduler-trial',
-    commands: [...baseInstallCommands, 'pnpm i @revolist/scheduler-trial'],
+    paidPackage: '@revolist/scheduler',
+    commands: [...baseInstallCommands, 'npm install @revolist/scheduler-trial'],
   },
 ];
 
@@ -295,7 +332,7 @@ const copiedPlacement = ref<'registry' | 'packages'>();
 let copyConfirmationTimer: ReturnType<typeof setTimeout> | undefined;
 onBeforeUnmount(() => clearTimeout(copyConfirmationTimer));
 const registryCommand =
-  'npm config set "@revolist:registry=https://trial.rv-grid.com"';
+  'npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project';
 const packageInstallCommand = computed(() =>
   selectedTrial.value.commands.join('\n'),
 );
