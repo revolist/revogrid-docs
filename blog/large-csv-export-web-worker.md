@@ -262,6 +262,6 @@ Validate byte parity before comparing timing. Use the same grid view and export 
 
 For your own application, a worker is useful for client-owned loaded data. A server job is usually more appropriate for exporting every matching record from a remote database, particularly when the resulting file is too large to hold comfortably in memory.
 
-See the [background CSV export guide](https://pro.rv-grid.com/guides/grid-utilities/csv-export/) for the plugin configuration. The [grid-at-scale demo](/demo/grid-at-scale) demonstrates virtualization independently of export; it is not a CSV benchmark. Try [RevoGrid Pro](/trial) to integrate the worker into your actual dataset and measure the effect.
+See the [background CSV export guide](https://pro.rv-grid.com/guides/excel-export/csv-export/) for the plugin configuration. The [grid-at-scale demo](/demo/grid-at-scale) demonstrates virtualization independently of export; it is not a CSV benchmark. Try [RevoGrid Pro](/trial) to integrate the worker into your actual dataset and measure the effect.
 
 For differences beyond CSV export, see [RevoGrid vs AG Grid](/compare/ag-grid-alternative).

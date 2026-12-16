@@ -598,6 +598,10 @@
               "href": "/guides/excel-export/csv-import/"
             },
             {
+              "label": "Background CSV Export",
+              "href": "/guides/excel-export/csv-export/"
+            },
+            {
               "label": "Excel Libraries",
               "href": "/guides/excel-export/excel-import-export-libraries/"
             }
