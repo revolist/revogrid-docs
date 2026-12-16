@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createElement, type ComponentType } from 'react';
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useData } from 'vitepress';
 
 const examples = {
@@ -34,6 +34,11 @@ const props = withDefaults(
   { height: 320 },
 );
 const { isDark } = useData();
+const colorScheme = computed(() => {
+  if (props.example === 'hr' || props.example === 'pro-tree') {
+    return isDark.value ? 'dark' : 'light';
+  }
+});
 const host = ref<HTMLElement>();
 const error = ref(false);
 let root: import('react-dom/client').Root | undefined;
@@ -62,6 +67,11 @@ onBeforeUnmount(() => root?.unmount());
 <template>
   <div
     class="react-docs-demo"
+    :class="{
+      'react-docs-demo--hr': example === 'hr',
+      'react-docs-demo--pro-tree': example === 'pro-tree',
+    }"
+    :data-rv-color-scheme="colorScheme"
     role="region"
     :aria-label="label"
     :style="{ height: `${height}px` }"
@@ -90,6 +100,42 @@ onBeforeUnmount(() => root?.unmount());
   display: block;
   width: 100%;
   height: 100%;
+}
+.react-docs-demo--hr {
+  container-type: inline-size;
+  padding: 12px;
+}
+.react-docs-demo--hr :deep(.hr-demo) {
+  padding-top: 0;
+}
+.react-docs-demo--hr :deep(.hr-toolbar) {
+  display: grid;
+  grid-template-columns: max-content max-content minmax(0, 1fr) max-content;
+  justify-items: start;
+  gap: 8px 12px;
+  padding: 0;
+}
+.react-docs-demo--hr :deep(.hr-field--source) {
+  grid-column: span 3;
+}
+.react-docs-demo--hr :deep(.hr-performance) {
+  display: none;
+}
+.react-docs-demo--hr :deep(.hr-grid-wrapper) {
+  flex: 1 1 auto;
+}
+.react-docs-demo--hr :deep(.hr-workspace-status) {
+  grid-column: span 2;
+  color: var(--rv-ui-text-muted);
+  white-space: normal;
+}
+.react-docs-demo--pro-tree :deep(.tree-toolbar) {
+  padding: 12px;
+}
+@container (max-width: 520px) {
+  .react-docs-demo--hr :deep(.hr-field) {
+    grid-column: 1 / -1;
+  }
 }
 .react-docs-demo p {
   margin: 0;
