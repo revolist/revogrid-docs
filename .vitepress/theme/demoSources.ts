@@ -2223,6 +2223,7 @@ const workbookSource = (
       'fixtures.ts',
       'presentation.ts',
       'workbook-file.ts',
+      'exceljs-browser.ts',
       'workbook.scss',
       'icons.scss',
     ].map((file) => demoSourceFile(`pro-excel-workbook/src/${file}`)),
