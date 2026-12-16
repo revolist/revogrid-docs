@@ -24,7 +24,7 @@ test('keeps immediate public trial access ahead of the optional contact form', (
   );
   assert.match(
     trialPage,
-    /const registryCommand = 'npm config set "@revolist:registry=https:\/\/trial\.rv-grid\.com"'/,
+    /const registryCommand =\s*'npm config set "@revolist:registry=https:\/\/trial\.rv-grid\.com" --location=project'/,
   );
   assert.match(trialPage, /No npm login or authentication token is required\./);
   assert.match(trialPage, /No license key is required to start the trial\./);
@@ -39,7 +39,7 @@ test('keeps immediate public trial access ahead of the optional contact form', (
 test('keeps contact optional without changing trial form submission ownership', () => {
   assert.match(
     trialPage,
-    /Want evaluation help, architecture guidance, or commercial information\? Contact\s+our\s+team\./,
+    /Want evaluation help, architecture guidance, or commercial\s+information\? Contact\s+our\s+team\./,
   );
   assert.match(
     trialPage,
@@ -63,8 +63,8 @@ test('keeps query-aware package installation instructions on the public trial pa
     /const query = new URLSearchParams\(window\.location\.search\)/,
   );
   assert.match(trialPage, /const product = query\.get\('product'\)/);
-  assert.match(trialPage, /pnpm i @revolist\/revogrid/);
-  assert.match(trialPage, /pnpm i @revolist\/rv-pro-trial/);
+  assert.match(trialPage, /npm install @revolist\/revogrid/);
+  assert.match(trialPage, /npm install @revolist\/rv-pro-trial/);
   assert.match(trialPage, /@revolist\/pivot-trial/);
   assert.match(trialPage, /@revolist\/kanban-trial/);
   assert.match(trialPage, /@revolist\/gantt-trial/);
@@ -72,7 +72,7 @@ test('keeps query-aware package installation instructions on the public trial pa
   assert.match(trialPage, /Standalone product trials build on the Pro trial/);
   assert.match(
     trialPage,
-    /:aria-current="option\.id === selectedTrial\.id \? 'page' : undefined"/,
+    /:aria-current="\s*option\.id === selectedTrial\.id \? 'page' : undefined\s*"/,
   );
   assert.match(trialPage, /query\.get\('demo_id'\)/);
   assert.match(trialPage, /:href="trialOptionHref\(option\.id\)"/);
@@ -128,4 +128,15 @@ test('keeps the trial trust strip without the metrics row', () => {
     trialPage,
     /typical access time|jsDelivr downloads \/ mo/,
   );
+});
+
+test('lists direct trial imports and distinguishes starter aliases', () => {
+  for (const product of ['pivot', 'kanban', 'gantt', 'scheduler']) {
+    assert.ok(trialPage.includes(`packageName: '@revolist/${product}-trial'`));
+    assert.ok(trialPage.includes(`paidPackage: '@revolist/${product}'`));
+  }
+  assert.match(trialPage, /<li v-for="option in trialOptions"[^>]*>\s*{{ option.shortName }} <code>{{ option.packageName }}/);
+  assert.ok(trialPage.includes('@revolist/rv-pro-trial/styles.css'));
+  assert.ok(trialPage.includes('{{ selectedTrial.packageName }}/styles.css'));
+  assert.ok(trialPage.includes('starter uses npm aliases'));
 });
