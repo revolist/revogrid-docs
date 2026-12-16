@@ -448,6 +448,15 @@ function firstHeading(content) {
   return content.match(/^#\s+(.+)$/m)?.[1]?.trim();
 }
 
+const planGuidance = [
+  '## Packages and licensing',
+  '',
+  '- The core data grid is MIT-licensed. Check the [feature table](https://rv-grid.com/pro/feature-table) before choosing a paid grid plan.',
+  '- Pivot, Gantt, Scheduler and Kanban require Pro Advanced or Enterprise. Check [current plans and per-developer pricing](https://rv-grid.com/pricing).',
+  '- For module installation and APIs, use the [Pro documentation index](https://pro.rv-grid.com/llms.txt).',
+  '',
+];
+
 function pageGroup(page) {
   if (page.route === '/' || page.route.includes('-data-grid')) {
     return 'Overview and Framework Landing Pages';
@@ -457,7 +466,7 @@ function pageGroup(page) {
     return 'Live Demos';
   }
 
-  if (page.route.startsWith('/pro')) {
+  if (page.route === '/kanban' || page.route.startsWith('/pro')) {
     return 'RevoGrid Pro';
   }
 
@@ -518,6 +527,7 @@ function buildLlmsIndex(pages) {
     '- Agent setup guide: https://rv-grid.com/guide/mcp',
     '- Full docs export: https://rv-grid.com/llms-full.txt',
     '',
+    ...planGuidance,
     '## Start Here',
     '',
     ...essentials.map(
@@ -568,6 +578,7 @@ function buildLlmsFull(pages) {
     `Generated from source Markdown for ${siteUrl}.`,
     'Generated type API pages, blog posts, comparison pages, legal policies, and hidden partials are intentionally excluded.',
     '',
+    ...planGuidance,
   ];
 
   for (const page of pages) {
