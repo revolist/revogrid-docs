@@ -1,0 +1,186 @@
+@use './frameworkHeroPreviewContent';
+@use './frameworkHeroPreviewMotion';
+
+.framework-preview {
+  --preview-surface: #fff;
+  --preview-subtle: #f7f8f8;
+  --preview-divider: #e8ebea;
+  --preview-text: #192220;
+  --preview-muted: #57635e;
+  --preview-green: #087c53;
+  --preview-blue: #2264b7;
+  --preview-amber: #996000;
+  --preview-red: #b94144;
+  --preview-selection: color-mix(in srgb, var(--framework-accent) 15%, white);
+  --preview-focus: var(--framework-accent-text);
+  --preview-check: var(--framework-accent-text);
+  --preview-filter-text: var(--framework-accent-text);
+  --preview-code-tab: var(--framework-accent);
+  --preview-shadow: 0 30px 64px -27px #162d2859, 0 8px 18px -13px #162d2859;
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  color: var(--preview-text);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.dark .framework-preview {
+  --preview-surface: var(--vp-c-bg);
+  --preview-subtle: var(--vp-c-bg-soft);
+  --preview-divider: var(--vp-c-divider);
+  --preview-text: var(--vp-c-text-1);
+  --preview-muted: var(--vp-c-text-2);
+  --preview-green: #61dfa5;
+  --preview-blue: #94c5ff;
+  --preview-amber: #f4bf68;
+  --preview-red: #ff9a9f;
+  --preview-selection: var(--vp-c-default-soft);
+  --preview-focus: var(--vp-c-default-1);
+  --preview-check: var(--vp-c-default-3);
+  --preview-filter-text: var(--preview-text);
+  --preview-code-tab: var(--vp-c-default-1);
+  --preview-code-bg: var(--vp-code-block-bg);
+  --preview-shadow: 0 30px 64px -27px #000b, 0 8px 18px -13px #0009;
+}
+
+.preview-window {
+  margin-inline-start: clamp(0px, 5cqi, 32px);
+  border: 1px solid var(--preview-divider);
+  border-radius: 14px;
+  background: var(--preview-surface);
+  box-shadow: var(--preview-shadow);
+}
+
+.preview-titlebar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 39px;
+  border-bottom: 1px solid var(--preview-divider);
+  border-radius: 14px 14px 0 0;
+  background: var(--preview-subtle);
+}
+
+.window-dots,
+.window-title,
+.preview-toolbar,
+.toolbar-chip,
+.preview-status {
+  display: flex;
+  align-items: center;
+}
+
+.window-title {
+  gap: 7px;
+}
+
+.window-dots {
+  position: absolute;
+  inset-inline-start: 13px;
+  gap: 5px;
+}
+
+.window-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--preview-muted) 24%, transparent);
+}
+
+.window-title svg,
+.toolbar-chip svg {
+  flex: 0 0 13px;
+  width: 13px;
+  height: 13px;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.preview-toolbar {
+  gap: 6px;
+  padding: 8px 9px;
+  border-bottom: 1px solid var(--preview-divider);
+}
+
+.toolbar-chip {
+  min-width: 0;
+  min-height: 26px;
+  padding: 0 7px;
+  gap: 5px;
+  border: 1px solid var(--preview-divider);
+  border-radius: 6px;
+  background: var(--preview-subtle);
+  color: var(--preview-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.toolbar-chip strong {
+  color: var(--preview-text);
+  font-weight: 500;
+}
+
+.filter-chip {
+  border-color: transparent;
+  background: var(--preview-selection);
+  color: var(--preview-filter-text);
+}
+
+.filter-chip span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-chip {
+  flex: 1;
+  max-width: 145px;
+  background: var(--preview-surface);
+}
+
+@container (max-width: 525px) {
+  .preview-window {
+    margin-inline-start: 0;
+  }
+  .search-chip,
+  .preview-table .detail-column {
+    display: none;
+  }
+  .name-column {
+    width: 36%;
+  }
+  .status-column {
+    width: 25%;
+  }
+  .preview-table .metric-column {
+    width: 17%;
+  }
+  .preview-code {
+    margin-inline-start: min(10px, 2cqi);
+  }
+}
+
+@container (max-width: 385px) {
+  .preview-table .trend-column {
+    display: none;
+  }
+  .name-column {
+    width: 39%;
+  }
+  .status-column {
+    width: 29%;
+  }
+  .preview-table .metric-column {
+    width: auto;
+  }
+  .preview-code {
+    margin-inline-start: 0;
+  }
+  .preview-code pre {
+    font-size: 9px;
+  }
+}

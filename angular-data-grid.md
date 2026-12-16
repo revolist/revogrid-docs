@@ -35,6 +35,7 @@ head:
       content: summary_large_image
 
 hero:
+  frameworkPreview: angular
   eyebrow: RevoGrid for Angular
   title: Angular Data Grid for editable tables
   emphasis: Angular Data Grid
@@ -43,7 +44,7 @@ hero:
     text: Explore Angular demo
     link: /guide/demos/angular/angular-datagrid
   secondaryAction:
-    text: Read Angular docs
+    text: Read the docs
     link: /guide/angular/
   tertiaryAction:
     text: View pricing

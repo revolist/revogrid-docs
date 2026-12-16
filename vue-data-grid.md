@@ -35,6 +35,7 @@ head:
       content: summary_large_image
 
 hero:
+  frameworkPreview: vue
   eyebrow: Vue data grid
   title: The Vue Data Grid for complex, data-heavy apps
   emphasis: Vue Data Grid
@@ -43,7 +44,7 @@ hero:
     text: Explore Vue demo
     link: /guide/demos/vue/vue3-datagrid
   secondaryAction:
-    text: Read Vue docs
+    text: Read the docs
     link: /guide/vue3/
   tertiaryAction:
     text: View pricing

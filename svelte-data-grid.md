@@ -35,6 +35,7 @@ head:
       content: summary_large_image
 
 hero:
+  frameworkPreview: svelte
   eyebrow: Svelte data grid
   title: The Svelte Data Grid for complex, data-heavy apps
   emphasis: Svelte Data Grid
@@ -43,7 +44,7 @@ hero:
     text: Explore 1M-row demo
     link: /demo/grid-at-scale
   secondaryAction:
-    text: Read Svelte docs
+    text: Read the docs
     link: /guide/svelte/
   tertiaryAction:
     text: View pricing

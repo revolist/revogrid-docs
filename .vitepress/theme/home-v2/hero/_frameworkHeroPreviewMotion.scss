@@ -1,0 +1,140 @@
+@media (prefers-reduced-motion: no-preference) {
+  .preview-window {
+    animation: preview-enter 550ms ease-out both;
+  }
+  .preview-code {
+    animation: preview-enter 550ms 130ms ease-out both;
+  }
+  .code-line:last-child::after {
+    animation: preview-blink 1.1s step-end 130ms 4;
+  }
+  .sparkline path {
+    stroke-dasharray: 1;
+    animation: preview-draw 900ms 250ms ease-out both;
+  }
+  .editor-menu {
+    animation: preview-menu 4.6s ease both;
+  }
+  .editor-pointer {
+    animation: preview-pointer 4.6s ease both;
+  }
+  .editor-option:first-of-type {
+    animation: preview-first-option 4.6s ease both;
+  }
+  .editor-option:last-of-type {
+    animation: preview-last-option 4.6s ease both;
+  }
+  .original-status {
+    animation: preview-before-edit 4.6s steps(1) both;
+  }
+  .changed-status {
+    animation: preview-after-edit 4.6s steps(1) both;
+  }
+  .edit-cell {
+    animation: preview-cell-commit 4.6s ease both;
+  }
+}
+
+@keyframes preview-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes preview-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes preview-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes preview-menu {
+  0%,
+  19%,
+  76%,
+  100% {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  25%,
+  70% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes preview-pointer {
+  0%,
+  41% {
+    transform: none;
+  }
+  53%,
+  69% {
+    transform: translateY(46px);
+  }
+  71%,
+  100% {
+    transform: translateY(46px) scale(0.85);
+  }
+}
+
+@keyframes preview-first-option {
+  25%,
+  41% {
+    background: var(--preview-selection);
+  }
+  53% {
+    background: transparent;
+  }
+}
+
+@keyframes preview-last-option {
+  41% {
+    background: transparent;
+  }
+  53%,
+  76% {
+    background: var(--preview-selection);
+  }
+}
+
+@keyframes preview-before-edit {
+  0% {
+    opacity: 1;
+  }
+  73%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes preview-after-edit {
+  0% {
+    opacity: 0;
+  }
+  73%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes preview-cell-commit {
+  72% {
+    background: transparent;
+  }
+  76% {
+    background: var(--preview-selection);
+  }
+  100% {
+    background: transparent;
+  }
+}

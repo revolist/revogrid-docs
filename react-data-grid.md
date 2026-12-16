@@ -34,6 +34,7 @@ head:
     - name: twitter:card
       content: summary_large_image
 hero:
+  frameworkPreview: react
   eyebrow: React data grid
   title: The React Data Grid for complex, data-heavy apps
   emphasis: React Data Grid
@@ -42,7 +43,7 @@ hero:
     text: Explore React demo
     link: /guide/demos/react/react-datagrid
   secondaryAction:
-    text: Read React docs
+    text: Read the docs
     link: /guide/react/
   tertiaryAction:
     text: View pricing

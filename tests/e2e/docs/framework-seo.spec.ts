@@ -50,8 +50,8 @@ for (const framework of frameworks) {
 
     await page.goto(framework.landing);
     await page
-      .getByRole('link', { name: `Read ${framework.name} docs` })
-      .first()
+      .locator('.rg-hero')
+      .getByRole('link', { name: 'Read the docs', exact: true })
       .click();
     await expect(page).toHaveURL(new RegExp(`${framework.guide}$`));
     await expect(

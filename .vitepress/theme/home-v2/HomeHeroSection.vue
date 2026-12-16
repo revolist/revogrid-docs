@@ -1,13 +1,28 @@
 <template>
   <section
     class="rg-hero"
+    :class="{ 'rg-hero-framework-page': frameworkId }"
+    :style="frameworkColors"
     aria-labelledby="rg-hero-title"
     @focusin="heroFocused = true"
     @focusout="onHeroFocusOut"
   >
     <div class="rg-container rg-hero-grid">
       <div class="rg-hero-copy">
-        <div class="rg-hero-eyebrow">
+        <div v-if="frameworkDetails" class="rg-hero-framework-label">
+          <span class="rg-hero-framework-icon">
+            <img
+              :src="linkOf(frameworkDetails.icon)"
+              alt=""
+              width="16"
+              height="16"
+            />
+          </span>
+          <span>
+            RevoGrid for <strong>{{ frameworkDetails.name }}</strong>
+          </span>
+        </div>
+        <div v-else class="rg-hero-eyebrow">
           {{ hero?.eyebrow }}
         </div>
         <HomeHeroHeadline
@@ -49,6 +64,7 @@
           </VPButton>
           <VPButton
             v-if="hero?.tertiaryAction"
+            class="rg-hero-tertiary"
             size="big"
             theme="alt"
             :href="linkOf(hero.tertiaryAction.link)"
@@ -94,8 +110,13 @@
       </div>
 
       <div class="rg-hero-preview">
+        <FrameworkHeroPreview
+          v-if="frameworkId"
+          :key="frameworkId"
+          :framework="frameworkId"
+        />
         <HomeHeroShowcase
-          v-if="hero?.showcase"
+          v-else-if="hero?.showcase"
           v-model:active-index="showcaseProductIndex"
           class="rg-hero-showcase"
           :labels="hero.showcase"
@@ -118,6 +139,11 @@ import { getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs
 import { VPButton } from 'vitepress/theme';
 import '@revolist/ui/styles.css';
 import HomeChevron from './HomeChevron.vue';
+import FrameworkHeroPreview from './hero/FrameworkHeroPreview.vue';
+import {
+  frameworkHeroContent,
+  type FrameworkHeroId,
+} from './hero/frameworkHeroContent';
 import HomeHeroHeadline from './hero/HomeHeroHeadline.vue';
 import HomeHeroShowcase from './hero/showcase/HomeHeroShowcase.vue';
 import {
@@ -133,6 +159,24 @@ const props = defineProps<{
 }>();
 
 const { linkOf } = useHomeV2Links();
+
+const frameworkId = computed(() => {
+  const id = props.hero?.frameworkPreview;
+  if (typeof id === 'string' && Object.hasOwn(frameworkHeroContent, id)) {
+    return id as FrameworkHeroId;
+  }
+});
+const frameworkDetails = computed(() =>
+  frameworkId.value ? frameworkHeroContent[frameworkId.value] : undefined,
+);
+const frameworkColors = computed(() => {
+  if (!frameworkDetails.value) return;
+
+  return {
+    '--framework-accent': frameworkDetails.value.accent,
+    '--framework-accent-text': frameworkDetails.value.accentText,
+  };
+});
 
 const headlineProducts = computed(() =>
   props.hero?.showcase
@@ -395,6 +439,173 @@ async function copyInstallCommand() {
     margin-inline: calc(-1 * var(--hero-gutter));
     border-inline: 0;
     border-radius: 0;
+  }
+}
+
+.rg-hero-framework-page {
+  padding: clamp(42px, 6vw, 92px) 0 clamp(42px, 6vw, 84px);
+  font-weight: 500;
+
+  &::before {
+    mask-image: linear-gradient(#000 72%, transparent);
+    background-size: 22px 22px;
+  }
+
+  .rg-hero-grid {
+    max-width: 1376px;
+    padding-inline: clamp(20px, 4vw, 64px);
+    gap: clamp(30px, 4vw, 64px);
+  }
+
+  .rg-hero-copy {
+    text-align: left;
+  }
+
+  :deep(.rg-hero-title) {
+    font-size: clamp(34px, 3.9vw, 54px);
+    letter-spacing: -0.052em;
+    text-wrap: balance;
+    margin: 20px 0 16px;
+  }
+
+  :deep(.rg-hero-title em) {
+    color: var(--framework-accent-text);
+  }
+
+  .rg-hero-sub {
+    max-width: 43ch;
+    margin: 0;
+    padding: 0;
+    line-height: 1.65;
+  }
+
+  .rg-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 8px;
+    margin: 24px 0 18px;
+  }
+
+  .rg-actions :deep(.VPButton) {
+    min-height: 44px;
+    padding-inline: clamp(12px, 1.2vw, 17px);
+    font-size: clamp(12px, 1.15vw, 14px);
+    font-weight: 500;
+  }
+
+  .rg-actions :deep(.VPButton.brand) {
+    --vp-button-brand-bg: var(--framework-accent);
+    --vp-button-brand-hover-bg: color-mix(
+      in srgb,
+      var(--framework-accent) 87%,
+      white
+    );
+    --vp-button-brand-active-bg: color-mix(
+      in srgb,
+      var(--framework-accent) 94%,
+      black
+    );
+  }
+
+  .rg-actions :deep(.VPButton.alt) {
+    border-color: var(--rg-border-hover);
+    background: var(--rg-bg);
+    color: var(--rg-text);
+  }
+
+  .rg-actions :deep(.VPButton.rg-hero-tertiary) {
+    padding-inline: 8px;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  .rg-actions :deep(.VPButton.alt:hover) {
+    background: var(--rg-bg-2);
+  }
+
+  .rg-hero-install {
+    margin-top: 0;
+    gap: 8px;
+    padding: 4px 5px 4px 11px;
+    background: var(--rg-bg);
+  }
+
+  .rg-hero-install::before {
+    content: '$' / '';
+    color: var(--vp-c-text-2);
+    font: 500 12px var(--vp-font-family-mono);
+  }
+
+  .rg-hero-install code {
+    min-width: 0;
+    font-size: clamp(10px, 2.8vw, 13px);
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
+  .rg-hero-install :deep(.VPButton) {
+    min-height: 26px;
+    padding: 0 8px;
+    border-color: var(--rg-border);
+    border-radius: 6px;
+    background: var(--rg-bg-2);
+    color: var(--rg-text);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+
+  .rg-hero-install :deep(.VPButton:hover) {
+    border-color: var(--framework-accent-text);
+  }
+}
+
+.dark .rg-hero-framework-page :deep(.rg-hero-title em) {
+  color: var(--framework-accent);
+}
+
+.rg-hero-framework-page::before,
+.dark .rg-hero-framework-page::before {
+  background-image: radial-gradient(
+    color-mix(in srgb, var(--rg-text) 17%, transparent) 0.9px,
+    transparent 0.9px
+  );
+}
+
+.rg-hero-framework-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+
+  strong {
+    color: var(--vp-c-text-1);
+    font-weight: 500;
+  }
+}
+
+.rg-hero-framework-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--rg-border);
+  border-radius: 9px;
+  background: var(--rg-bg-2);
+}
+
+@media (min-width: 961px) {
+  .rg-hero-framework-page .rg-hero-grid {
+    grid-template-columns: minmax(0, 0.43fr) minmax(0, 0.57fr);
+  }
+
+  .rg-hero-framework-page :deep(.rg-hero-title) {
+    text-wrap: pretty;
+  }
+
+  .rg-hero-framework-page :deep(.rg-hero-title em) {
+    white-space: nowrap;
   }
 }
 </style>

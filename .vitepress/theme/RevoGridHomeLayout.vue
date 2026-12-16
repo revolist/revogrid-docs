@@ -10,7 +10,10 @@
     />
     <HomeAssistantSection v-if="data.assistant" :section="data.assistant" />
     <HomeDeveloperSection :section="data.developer" />
-    <HomeFeedbackCloud :section="data.feedback" />
+    <HomeFeedbackCloud
+      v-if="data.feedback?.items?.length"
+      :section="data.feedback"
+    />
     <HomeAdvancedModules :section="data.advanced" />
     <HomeUseCases v-if="data.useCases" :section="data.useCases" />
     <HomeComparison :section="data.comparison" />
@@ -57,6 +60,10 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 
 .rg-home > section[class] {
   border-block: 0;
+}
+
+.rg-home > .rg-hero-framework-page + .trusted-logo-strip {
+  border-block-end: 1px solid var(--trusted-strip-border);
 }
 
 .rg-home > .trusted-logo-strip + .rg-showcase-section {
