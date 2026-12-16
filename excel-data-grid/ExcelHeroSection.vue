@@ -13,7 +13,7 @@
           }}</span>
           <span class="excel-hero-title__line">
             {{ content.titleLine }}
-            <span class="excel-hero-title__gesture">
+            <span class="excel-hero-title__gesture" aria-hidden="true">
               🫰
               <span class="excel-hero-title__snap">
                 <FontAwesomeSvgIcon name="message" />

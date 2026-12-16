@@ -1434,9 +1434,6 @@ body:has(.excel-data-grid-doc) {
   .excel-hero h1 {
     font-size: clamp(2.2rem, 11vw, 2.8rem);
   }
-  .excel-hero-title__line {
-    white-space: nowrap;
-  }
   .excel-hero-title__snap {
     inset-inline-start: 60%;
     bottom: 116%;
