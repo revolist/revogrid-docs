@@ -15,6 +15,11 @@
       :at="pricingClock"
       @contact-sales="showContactForm = true"
     />
+    <nav class="pricing-container team-links" aria-label="Team purchasing">
+      <a :href="linkOf('/guide/licensing')">Count developer seats</a>
+      <a :href="linkOf('/enterprise')">Prepare a team quote request</a>
+      <a :href="linkOf('/enterprise-deployment')">Review deployment</a>
+    </nav>
     <PricingFeatureComparison
       :differences="pricingPage.keyDifferences"
       @tailored-package="showTailoredPackageForm = true"
@@ -35,6 +40,7 @@
 
 <script lang="ts" setup>
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { usePricingLinks } from './home-design/pricingDesignUtils';
 import { useData } from 'vitepress';
 import {
   getPricingDifferenceRows,
@@ -56,6 +62,7 @@ import type {
   PricingSectionData,
 } from './types';
 
+const { linkOf } = usePricingLinks();
 const { frontmatter } = useData();
 const pricingClock = ref(new Date());
 const showContactForm = ref(false);
@@ -124,6 +131,22 @@ onBeforeUnmount(() => {
 
 :global(.dark) .pricing-page {
   --green: var(--vp-c-brand-3);
+}
+
+.team-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  padding-bottom: 32px;
+
+  a {
+    padding: 10px 0;
+    color: var(--vp-c-brand-1);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
 }
 
 .pricing-promo-ribbon {

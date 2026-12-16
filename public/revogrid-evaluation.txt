@@ -1,0 +1,41 @@
+RevoGrid Pro     |     Enterprise evaluation worksheet
+======================================================
+
+1   Buying team
+    Legal buyer / billing country
+    Reseller / end customer
+    Technical owner / purchasing contact
+    Decision date / requested activation date
+
+2   License and quotation
+    Plan / modules / source repositories required
+    Maximum front-end contributors / wrappers / shifts
+    Internal, hosted or installed product / distribution model
+    New seats, expansion or renewal / current subscription
+    Currency / taxes / quote expiry / payment terms / PO
+    Renewal date / notice / maintenance / requested exceptions
+
+3   Technical acceptance
+    Workflow / test data size / pass criteria
+    Framework / browser / package versions / lockfile
+    Build memory / interaction time / actual result
+    Trial dates / staging access / production retest owner
+
+4   Security review
+    Registry / mirror approval / build-time destinations
+    Runtime allowlist / remote adapters / fonts / workers
+    Release checksums / SBOM / signature verification
+    Cold load / edit / export / idle / offline trace results
+    Open exceptions / reviewer / due date / decision
+
+Request a quote from contact@revolist.eu with sections 1 and 2.
+Exclude passwords, tokens, customer records and payment credentials.
+
+https://rv-grid.com/pricing
+https://rv-grid.com/guide/licensing
+https://rv-grid.com/pro/policies/license
+https://rv-grid.com/pro/policies/terms
+https://rv-grid.com/enterprise-deployment
+
+This worksheet records requirements. It does not grant rights or
+certify a particular deployment.

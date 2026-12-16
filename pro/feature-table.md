@@ -29,7 +29,7 @@ const features = featureTableGroups
 
 # RevoGrid Pro pricing and feature comparison
 
-[Watch the feature overview](/pro)
+[Watch the feature overview](/pro) · [Plan a team purchase](/enterprise)
 
 </div>
 
