@@ -54,27 +54,37 @@ capabilities:
   title: Everything React teams need in a data grid
   description: RevoGrid keeps large React data surfaces fast while giving developers direct control over cells, editors, events, and state synchronization.
   items:
-    - title: Virtual scroll at scale
+    - id: virtual-scroll
+      snippet: Virtual scroll
+      title: Virtual scroll at scale
       icon: pulse
       link: /guide/performance
       description: Render large row sets smoothly without asking React to reconcile every visible cell during scroll.
-    - title: Spreadsheet-grade editing
+    - id: editing
+      title: Spreadsheet-grade editing
       icon: grid
       link: /guide/editing
       description: Inline editing, keyboard navigation, range selection, and lifecycle events are built into the core grid.
-    - title: React cell renderers
+    - id: cell-renderers
+      snippet: Renderer
+      title: React cell renderers
       icon: star
       link: /guide/react/renderer
       description: Wrap existing React components with Template(Component) for badges, controls, status chips, and custom cell UI.
-    - title: Custom React editors
+    - id: custom-editors
+      snippet: Editor
+      title: Custom React editors
       icon: edit
       link: /guide/react/editor
       description: Register React editors with Editor(Component), then attach them to editable columns by name.
-    - title: TypeScript APIs
+    - id: framework-api
+      snippet: Ref
+      title: TypeScript APIs
       icon: code
       link: /guide/react/
       description: Type rows, columns, renderer props, editors, refs, and edit events from the React package.
-    - title: Production licensing
+    - id: licensing
+      title: Production licensing
       icon: plugin
       link: /pricing
       description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
@@ -205,6 +215,18 @@ nativeCells:
     - text: Editing lifecycle
       href: /guide/editing
   examples:
+    - framework: Virtual scroll
+      color: '#61DAFB'
+      lang: tsx
+      code: |
+        import { RevoGrid } from '@revolist/react-datagrid'
+
+        const columns = [{ prop: 'id', name: 'Row' }]
+        const rows = Array.from({ length: 100_000 }, (_, i) => ({ id: i + 1 }))
+
+        export function LargeGrid() {
+          return <RevoGrid columns={columns} source={rows} style={{ height: 320 }} />
+        }
     - framework: Renderer
       color: '#61DAFB'
       lang: tsx

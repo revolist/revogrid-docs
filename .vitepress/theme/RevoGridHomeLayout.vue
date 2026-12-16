@@ -4,7 +4,10 @@
     <HomeStatsTrust :section="data.trust" />
     <HomeAudienceStrip v-if="data.recommended" :section="data.recommended" />
     <HomeDemoGallery v-if="data.demos" :section="data.demos" />
-    <HomeCapabilities :section="data.capabilities" />
+    <HomeCapabilities
+      :section="data.capabilities"
+      :snippets="data.nativeCells?.examples"
+    />
     <HomeAssistantSection v-if="data.assistant" :section="data.assistant" />
     <HomeDeveloperSection :section="data.developer" />
     <HomeFeedbackCloud :section="data.feedback" />

@@ -1,5 +1,6 @@
 import type { ColumnRegular } from '@revolist/revogrid';
 import {
+  CellReferencePlugin,
   DataGridFormattingPlugin,
   FormulaPlugin,
   HistoryPlugin,
@@ -26,8 +27,8 @@ export const editingColumns: ColumnRegular[] = [
 export const editingExample = defineCapabilityExample({
   id: 'editing',
   code: `const plugins = [
-  FormulaPlugin, HistoryPlugin,
-  MultiRangeSelectionPlugin, DataGridFormattingPlugin
+  FormulaPlugin, CellReferencePlugin,
+  HistoryPlugin, MultiRangeSelectionPlugin, DataGridFormattingPlugin
 ]
 
 rows[0].formula = '=C1*124'
@@ -62,6 +63,7 @@ const formatting = {
   columns: editingColumns,
   plugins: [
     FormulaPlugin,
+    CellReferencePlugin,
     HistoryPlugin,
     MultiRangeSelectionPlugin,
     DataGridFormattingPlugin,

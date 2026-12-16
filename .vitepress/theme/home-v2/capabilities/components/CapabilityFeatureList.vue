@@ -46,15 +46,15 @@
 import FontAwesomeSvgIcon from '../../FontAwesomeSvgIcon.vue';
 import HomeChevron from '../../HomeChevron.vue';
 import { useHomeV2Links } from '../../homeV2Utils';
-import type { FeatureId, ShowcaseFeature } from '../types';
+import type { ShowcaseFeature } from '../types';
 
 defineProps<{
   features: ShowcaseFeature[];
-  activeId: FeatureId;
+  activeId: string;
 }>();
 
 defineEmits<{
-  select: [id: FeatureId];
+  select: [id: string];
 }>();
 
 const { linkOf } = useHomeV2Links();

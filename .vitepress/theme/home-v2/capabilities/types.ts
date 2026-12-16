@@ -14,14 +14,19 @@ import type {
 } from '@revolist/revogrid-pro';
 import type { HomeV2Record } from '../homeV2Utils';
 
-export type FeatureId = 'editing' | 'control' | 'formatting' | 'tree';
-
 export type ShowcaseFeature = HomeV2Record & {
-  id: FeatureId;
+  id: string;
   icon: string;
   title: string;
   description: string;
   link: string;
+  snippet?: string;
+};
+
+export type CapabilitySnippet = {
+  framework: string;
+  lang: string;
+  code: string;
 };
 
 export type CustomerRow = {
@@ -35,8 +40,8 @@ export type CustomerRow = {
 };
 
 export type CapabilityExample = {
-  id: FeatureId;
-  code: string;
+  id: string;
+  code?: string;
   source: DataType[];
   columns: ColumnRegular[];
   columnTypes: ColumnTypes;

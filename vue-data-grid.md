@@ -55,27 +55,37 @@ capabilities:
   title: Everything Vue teams need in a data grid
   description: RevoGrid keeps large Vue data surfaces fast while giving developers direct control over reactive source data, cell renderers, editors, events, and grid methods.
   items:
-    - title: Virtual scroll at scale
+    - id: virtual-scroll
+      snippet: Virtual scroll
+      title: Virtual scroll at scale
       icon: pulse
       link: /guide/performance
       description: Render large row sets smoothly while Vue owns your application state and RevoGrid handles the grid viewport.
-    - title: Spreadsheet-grade editing
+    - id: editing
+      title: Spreadsheet-grade editing
       icon: grid
       link: /guide/editing
       description: Inline editing, keyboard navigation, range selection, and lifecycle events are built into the core grid.
-    - title: Vue cell renderers
+    - id: cell-renderers
+      snippet: Renderer
+      title: Vue cell renderers
       icon: star
       link: /guide/vue3/renderer
       description: Wrap Vue components with VGridVueTemplate(Component) for badges, controls, status chips, and custom cell UI.
-    - title: Custom Vue editors
+    - id: custom-editors
+      snippet: Editor
+      title: Custom Vue editors
       icon: edit
       link: /guide/vue3/editor
       description: Register Vue editors with VGridVueEditor(Component), then attach them to editable columns by name.
-    - title: Composition API ready
+    - id: framework-api
+      snippet: Ref
+      title: Composition API ready
       icon: code
       link: /guide/vue3/
       description: Keep columns and source in refs, use component state naturally, and call grid methods through the wrapped element.
-    - title: Production licensing
+    - id: licensing
+      title: Production licensing
       icon: plugin
       link: /pricing
       description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
@@ -186,9 +196,29 @@ nativeCells:
     - text: Editing lifecycle
       href: /guide/editing
   examples:
-    - framework: Renderer
+    - framework: Virtual scroll
       color: '#4FC08D'
       lang: vue
+      code: |
+        __LT__script setup lang="ts"__GT__
+          import RevoGrid from '@revolist/vue3-datagrid';
+
+          const columns = [{ prop: 'id', name: 'Row' }];
+          const rows = Array.from({ length: 100_000 }, (_, i) => ({
+            id: i + 1,
+          }));
+        __LT__/script__GT__
+
+        __LT__template__GT__
+          __LT__RevoGrid
+            :columns="columns"
+            :source="rows"
+            style="height: 320px"
+          /__GT__
+        __LT__/template__GT__
+    - framework: Renderer
+      color: '#4FC08D'
+      lang: ts
       code: |
         import { VGridVueTemplate } from '@revolist/vue3-datagrid'
         import StatusCell from './StatusCell.vue'
@@ -198,7 +228,7 @@ nativeCells:
         ]
     - framework: Editor
       color: '#4FC08D'
-      lang: vue
+      lang: ts
       code: |
         import { VGridVueEditor } from '@revolist/vue3-datagrid'
         import QuantityEditor from './QuantityEditor.vue'
@@ -219,7 +249,7 @@ nativeCells:
         /__GT__
     - framework: Ref
       color: '#4FC08D'
-      lang: vue
+      lang: ts
       code: |
         const gridRef = ref()
 

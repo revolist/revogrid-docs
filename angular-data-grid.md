@@ -55,27 +55,37 @@ capabilities:
   title: Editing and rendering in Angular
   description: RevoGrid keeps large Angular data surfaces fast while giving developers direct control over templates, editors, events, and standalone component setup.
   items:
-    - title: Virtual scroll at scale
+    - id: virtual-scroll
+      snippet: Virtual scroll
+      title: Virtual scroll at scale
       icon: pulse
       link: /guide/performance
       description: Render large row sets smoothly while Angular owns application state and RevoGrid handles the grid viewport.
-    - title: Spreadsheet-grade editing
+    - id: editing
+      title: Spreadsheet-grade editing
       icon: grid
       link: /guide/editing
       description: Inline editing, keyboard navigation, range selection, and lifecycle events are built into the core grid.
-    - title: Angular cell renderers
+    - id: cell-renderers
+      snippet: Renderer
+      title: Angular cell renderers
       icon: star
       link: /guide/angular/renderer
       description: Wrap Angular components with Template(Component) for badges, controls, status chips, and custom cell UI.
-    - title: Custom Angular editors
+    - id: custom-editors
+      snippet: Editor
+      title: Custom Angular editors
       icon: edit
       link: /guide/angular/editor
       description: Register Angular editors with Editor(Component), then attach them to editable columns by name.
-    - title: Standalone component setup
+    - id: framework-api
+      snippet: Setup
+      title: Standalone component setup
       icon: code
       link: /guide/angular/
       description: Import RevoGrid directly into standalone components or existing Angular modules.
-    - title: Production licensing
+    - id: licensing
+      title: Production licensing
       icon: plugin
       link: /pricing
       description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
@@ -199,6 +209,24 @@ nativeCells:
     - text: Angular examples
       href: /guide/demos/angular/angular-datagrid
   examples:
+    - framework: Virtual scroll
+      color: '#DD0031'
+      lang: ts
+      code: |
+        import { Component } from '@angular/core'
+        import { RevoGrid } from '@revolist/angular-datagrid'
+
+        @Component({
+          selector: 'app-large-grid',
+          standalone: true,
+          imports: [RevoGrid],
+          template: `__LT__revo-grid [columns]="columns" [source]="rows"
+            style="display: block; height: 320px"__GT____LT__/revo-grid__GT__`,
+        })
+        export class LargeGridComponent {
+          columns = [{ prop: 'id', name: 'Row' }]
+          rows = Array.from({ length: 100_000 }, (_, i) => ({ id: i + 1 }))
+        }
     - framework: Renderer
       color: '#DD0031'
       lang: ts

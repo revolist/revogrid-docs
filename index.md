@@ -287,7 +287,7 @@ capabilities:
       title: Spreadsheet editing
       icon: edit
       link: '/guide/editing'
-      description: Edit formulas, undo changes, format cells, and work across multiple ranges.
+      description: Pick cell references in formulas, undo changes, format cells, and work across multiple ranges.
     - id: control
       title: Filtering & Data Control
       icon: filter

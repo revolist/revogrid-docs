@@ -4,9 +4,9 @@
     class="rg-showcase-product"
     role="tabpanel"
     :aria-labelledby="`rg-showcase-tab-${feature.id}`"
-    :aria-label="`${feature.title} interactive demo`"
   >
     <div
+      v-if="example"
       class="rg-showcase-surface"
       :class="{
         'rg-showcase-surface-spreadsheet': example.surface === 'spreadsheet',
@@ -42,14 +42,21 @@
           hide-attribution
         />
       </ClientOnly>
+      <div v-if="example.id === 'framework-api'" class="rg-showcase-actions">
+        <button type="button" @click="editFirstPrice">Edit first price</button>
+      </div>
     </div>
 
-    <div class="rg-showcase-code-panel">
+    <div v-if="codeSample" class="rg-showcase-code-panel">
       <div
         class="rg-showcase-code"
         aria-label="RevoGrid configuration example"
         v-html="highlightedCode"
       ></div>
+    </div>
+    <div v-else class="rg-showcase-info">
+      <p>{{ feature.description }}</p>
+      <a :href="linkOf(feature.link)">Compare plans</a>
     </div>
   </div>
 </template>
@@ -60,32 +67,50 @@ import { useData } from 'vitepress';
 import { codeToHtml } from 'shiki';
 import VGrid from '@revolist/vue3-datagrid';
 import '@revolist/revogrid-pro/styles.css';
-import type { CapabilityExample, ShowcaseFeature } from '../types';
+import { useHomeV2Links } from '../../homeV2Utils';
+import type {
+  CapabilityExample,
+  CapabilitySnippet,
+  ShowcaseFeature,
+} from '../types';
 
 const props = defineProps<{
   feature: ShowcaseFeature;
-  example: CapabilityExample;
+  example?: CapabilityExample;
+  snippet?: CapabilitySnippet;
 }>();
 
 const { isDark } = useData();
+const { linkOf } = useHomeV2Links();
 const gridRef = ref<{ $el?: HTMLRevoGridElement } | HTMLRevoGridElement | null>(
   null,
 );
-const gridTheme = computed(() => props.example.theme(isDark.value));
+const gridTheme = computed(() => props.example?.theme(isDark.value));
 const gridFilter = computed(() =>
-  props.example.syncFilterColumns ? false : props.example.filter,
+  props.example?.syncFilterColumns ? false : props.example?.filter,
 );
+const codeSample = computed(() => {
+  if (props.snippet) return props.snippet;
+  if (props.example?.code) return { code: props.example.code, lang: 'tsx' };
+});
 const highlightedCode = ref('');
 
 function getGrid() {
   const current = gridRef.value;
-  return current && '$el' in current ? current.$el : (current ?? undefined);
+  if (current && '$el' in current) return current.$el;
+  return current && 'scrollToRow' in current ? current : undefined;
+}
+
+async function editFirstPrice() {
+  const grid = getGrid();
+  await grid?.scrollToRow(0);
+  await grid?.setCellEdit(0, 'price');
 }
 
 watch(
   () => props.example,
   async (example) => {
-    if (!example.syncFilterColumns) return;
+    if (!example?.syncFilterColumns) return;
     await nextTick();
     const grid = getGrid();
     await grid?.componentOnReady?.();
@@ -97,13 +122,23 @@ watch(
 );
 
 watch(
-  () => props.example.code,
-  async (code) => {
+  codeSample,
+  async (sample, _, onCleanup) => {
+    highlightedCode.value = '';
+    if (!sample) return;
+
+    let active = true;
+    onCleanup(() => {
+      active = false;
+    });
+    const code = sample.code
+      .replaceAll('__LT__', '<')
+      .replaceAll('__GT__', '>');
     const html = await codeToHtml(code, {
-      lang: 'tsx',
+      lang: sample.lang,
       theme: 'github-dark-high-contrast',
     });
-    if (code === props.example.code) highlightedCode.value = html;
+    if (active) highlightedCode.value = html;
   },
   { immediate: true },
 );

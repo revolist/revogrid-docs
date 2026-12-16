@@ -55,27 +55,37 @@ capabilities:
   title: Everything Svelte teams need in a data grid
   description: RevoGrid keeps large Svelte data surfaces fast while giving developers direct control over cell renderers, editors, events, and SvelteKit client rendering.
   items:
-    - title: Virtual scroll at scale
+    - id: virtual-scroll
+      snippet: Virtual scroll
+      title: Virtual scroll at scale
       icon: pulse
       link: /guide/performance
       description: Render large row sets smoothly while Svelte owns application state and RevoGrid handles the grid viewport.
-    - title: Spreadsheet-grade editing
+    - id: editing
+      title: Spreadsheet-grade editing
       icon: grid
       link: /guide/editing
       description: Inline editing, keyboard navigation, range selection, and lifecycle events are built into the core grid.
-    - title: Svelte cell renderers
+    - id: cell-renderers
+      snippet: Renderer
+      title: Svelte cell renderers
       icon: star
       link: /guide/svelte/renderer
       description: Wrap Svelte components with Template(Component) for badges, controls, status chips, and custom cell UI.
-    - title: Custom Svelte editors
+    - id: custom-editors
+      snippet: Editor
+      title: Custom Svelte editors
       icon: edit
       link: /guide/svelte/editor
       description: Register Svelte editors with Editor(Component), then attach them to editable columns by name.
-    - title: SvelteKit-ready patterns
+    - id: framework-api
+      snippet: SvelteKit
+      title: SvelteKit-ready patterns
       icon: code
       link: /guide/svelte/
       description: Render the grid on the client side while keeping surrounding SvelteKit content server-rendered.
-    - title: Production licensing
+    - id: licensing
+      title: Production licensing
       icon: plugin
       link: /pricing
       description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
@@ -175,9 +185,26 @@ nativeCells:
     - text: Svelte example
       href: /guide/demos/svelte/svelte-datagrid
   examples:
-    - framework: Renderer
+    - framework: Virtual scroll
       color: '#FF3E00'
       lang: svelte
+      code: |
+        __LT__script lang="ts"__GT__
+          import { browser } from '$app/environment'
+          import { RevoGrid } from '@revolist/svelte-datagrid'
+
+          const columns = [{ prop: 'id', name: 'Row' }]
+          const rows = Array.from({ length: 100_000 }, (_, i) => ({ id: i + 1 }))
+        __LT__/script__GT__
+
+        {#if browser}
+          __LT__div style="height: 320px"__GT__
+            __LT__RevoGrid {columns} source={rows} /__GT__
+          __LT__/div__GT__
+        }
+    - framework: Renderer
+      color: '#FF3E00'
+      lang: ts
       code: |
         import { Template } from '@revolist/svelte-datagrid'
         import StatusCell from './StatusCell.svelte'
@@ -187,7 +214,7 @@ nativeCells:
         ]
     - framework: Editor
       color: '#FF3E00'
-      lang: svelte
+      lang: ts
       code: |
         import { Editor } from '@revolist/svelte-datagrid'
         import QuantityEditor from './QuantityEditor.svelte'
@@ -195,7 +222,7 @@ nativeCells:
         const editors = { qty: Editor(QuantityEditor) }
     - framework: Events
       color: '#FF3E00'
-      lang: svelte
+      lang: ts
       code: |
         function beforeEdit(event) {
           if (event.detail.prop === 'price' && event.detail.val __LT__ 0) {
