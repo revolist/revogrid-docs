@@ -5,8 +5,6 @@ import {
   cellRenderersExample,
   createVirtualScrollExample,
   customEditorsExample,
-  frameworkApiExample,
-  licensingExample,
 } from './framework';
 import { treeExample } from './tree/example';
 import type { CapabilityExample } from '../types';
@@ -18,8 +16,6 @@ const capabilityExamples: Partial<Record<string, CapabilityExample>> = {
   tree: treeExample,
   'cell-renderers': cellRenderersExample,
   'custom-editors': customEditorsExample,
-  'framework-api': frameworkApiExample,
-  licensing: licensingExample,
 };
 
 export function getCapabilityExample(id: string) {

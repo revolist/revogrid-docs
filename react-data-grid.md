@@ -77,17 +77,6 @@ capabilities:
       icon: edit
       link: /guide/react/editor
       description: Register React editors with Editor(Component), then attach them to editable columns by name.
-    - id: framework-api
-      snippet: Ref
-      title: TypeScript APIs
-      icon: code
-      link: /guide/react/
-      description: Type rows, columns, renderer props, editors, refs, and edit events from the React package.
-    - id: licensing
-      title: Production licensing
-      icon: plugin
-      link: /pricing
-      description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
 
 developer:
   label: React quick start
@@ -264,18 +253,6 @@ nativeCells:
             }
           }}
         />
-    - framework: Ref
-      color: '#61DAFB'
-      lang: tsx
-      code: |
-        const gridRef = useRef(null)
-
-        async function editFirstPrice() {
-          await gridRef.current?.scrollToRow?.(0)
-          await gridRef.current?.setCellEdit?.(0, 'price')
-        }
-
-        <RevoGrid ref={gridRef} columns={columns} source={rows} />
 
 advanced:
   label: When your React grid grows

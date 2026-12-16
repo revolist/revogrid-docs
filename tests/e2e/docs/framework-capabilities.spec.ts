@@ -1,13 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-const frameworkApiExamples = {
-  react: 'gridRef.current',
-  vue: 'gridRef.value.$el',
-  angular: 'standalone: true',
-  svelte: '{#if browser}',
-};
-
-for (const [framework, apiExample] of Object.entries(frameworkApiExamples)) {
+for (const framework of ['react', 'vue', 'angular', 'svelte']) {
   test(`${framework} capabilities select one card and display its preview`, async ({
     page,
   }) => {
@@ -18,7 +11,7 @@ for (const [framework, apiExample] of Object.entries(frameworkApiExamples)) {
     const panel = section.getByRole('tabpanel');
     const grid = panel.locator('revo-grid');
     await expect(grid).toBeVisible();
-    await expect(tabs).toHaveCount(6);
+    await expect(tabs).toHaveCount(4);
     await expect(section.getByRole('tab', { selected: true })).toHaveCount(1);
 
     const snippets = {
@@ -26,7 +19,6 @@ for (const [framework, apiExample] of Object.entries(frameworkApiExamples)) {
       editing: { code: 'CellReferencePlugin', cell: 'Monitor stand' },
       'cell-renderers': { code: 'cellTemplate:', cell: 'On track' },
       'custom-editors': { code: 'QuantityEditor', cell: 'Quantity' },
-      'framework-api': { code: apiExample, cell: 'Price' },
     };
 
     for (const [id, { code, cell }] of Object.entries(snippets)) {
@@ -61,24 +53,10 @@ for (const [framework, apiExample] of Object.entries(frameworkApiExamples)) {
         )
         .toBeGreaterThan(1);
     }
-
-    const licensing = section.getByRole('tab', {
-      name: /production licensing/i,
-    });
-    await licensing.click();
-    await expect(licensing).toHaveAttribute('aria-selected', 'true');
-    await expect(section.getByRole('tab', { selected: true })).toHaveCount(1);
-    await expect(
-      grid.getByText('Northstar Labs', { exact: true }),
-    ).toBeVisible();
-    await expect(panel.locator('code')).toHaveCount(0);
-    await expect(
-      panel.getByRole('link', { name: 'Compare plans' }),
-    ).toHaveAttribute('href', '/pricing');
   });
 }
 
-test('virtual scrolling, numeric editing, and grid API controls work in the live Vue previews', async ({
+test('virtual scrolling and numeric editing work in the live Vue previews', async ({
   page,
 }) => {
   await page.goto('/vue-data-grid');
@@ -101,8 +79,4 @@ test('virtual scrolling, numeric editing, and grid API controls work in the live
   await editor.fill('19');
   await editor.press('Enter');
   await expect(quantity).toHaveText('19');
-
-  await section.locator('#rg-showcase-tab-framework-api').click();
-  await section.getByRole('button', { name: 'Edit first price' }).click();
-  await expect(grid.locator('revogr-edit input')).toHaveValue('124');
 });

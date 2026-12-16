@@ -78,17 +78,6 @@ capabilities:
       icon: edit
       link: /guide/svelte/editor
       description: Register Svelte editors with Editor(Component), then attach them to editable columns by name.
-    - id: framework-api
-      snippet: SvelteKit
-      title: SvelteKit-ready patterns
-      icon: code
-      link: /guide/svelte/
-      description: Render the grid on the client side while keeping surrounding SvelteKit content server-rendered.
-    - id: licensing
-      title: Production licensing
-      icon: plugin
-      link: /pricing
-      description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
 
 developer:
   label: Svelte quick start
@@ -229,18 +218,6 @@ nativeCells:
             event.preventDefault()
           }
         }
-    - framework: SvelteKit
-      color: '#FF3E00'
-      lang: svelte
-      code: |
-        __LT__script__GT__
-          import { browser } from '$app/environment'
-          import { RevoGrid } from '@revolist/svelte-datagrid'
-        __LT__/script__GT__
-
-        {#if browser}
-          __LT__RevoGrid {columns} source={rows} /__GT__
-        {/if}
 
 advanced:
   label: When your Svelte grid grows

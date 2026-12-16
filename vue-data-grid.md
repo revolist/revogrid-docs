@@ -78,17 +78,6 @@ capabilities:
       icon: edit
       link: /guide/vue3/editor
       description: Register Vue editors with VGridVueEditor(Component), then attach them to editable columns by name.
-    - id: framework-api
-      snippet: Ref
-      title: Composition API ready
-      icon: code
-      link: /guide/vue3/
-      description: Keep columns and source in refs, use component state naturally, and call grid methods through the wrapped element.
-    - id: licensing
-      title: Production licensing
-      icon: plugin
-      link: /pricing
-      description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
 
 developer:
   label: Vue quick start
@@ -247,16 +236,6 @@ nativeCells:
             }
           }"
         /__GT__
-    - framework: Ref
-      color: '#4FC08D'
-      lang: ts
-      code: |
-        const gridRef = ref()
-
-        async function editFirstPrice() {
-          await gridRef.value.$el.scrollToRow(0)
-          await gridRef.value.$el.setCellEdit(0, 'price')
-        }
 
 advanced:
   label: When your Vue grid grows

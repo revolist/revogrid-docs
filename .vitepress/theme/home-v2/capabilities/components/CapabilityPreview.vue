@@ -42,9 +42,6 @@
           hide-attribution
         />
       </ClientOnly>
-      <div v-if="example.id === 'framework-api'" class="rg-showcase-actions">
-        <button type="button" @click="editFirstPrice">Edit first price</button>
-      </div>
     </div>
 
     <div v-if="codeSample" class="rg-showcase-code-panel">
@@ -99,12 +96,6 @@ function getGrid() {
   const current = gridRef.value;
   if (current && '$el' in current) return current.$el;
   return current && 'scrollToRow' in current ? current : undefined;
-}
-
-async function editFirstPrice() {
-  const grid = getGrid();
-  await grid?.scrollToRow(0);
-  await grid?.setCellEdit(0, 'price');
 }
 
 watch(

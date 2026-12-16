@@ -1,4 +1,3 @@
-import type { ColumnRegular } from '@revolist/revogrid';
 import { NumberEditor } from '@revolist/revogrid-pro';
 import { ownerColumn, statusColumn } from '../shared/columns';
 import { customerRows } from '../shared/customerData';
@@ -20,26 +19,20 @@ export function createVirtualScrollExample() {
   });
 }
 
-const customerColumns: ColumnRegular[] = [
-  { prop: 'company', name: 'Customer' },
-  { prop: 'owner', name: 'Owner' },
-  { prop: 'health', name: 'Status' },
-];
-
 export const cellRenderersExample = defineCapabilityExample({
   ...defaults,
   id: 'cell-renderers',
-  columns: [customerColumns[0], ownerColumn, statusColumn],
+  columns: [{ prop: 'company', name: 'Customer' }, ownerColumn, statusColumn],
   source: customerRows,
   readonly: true,
 });
 
 const inventory = [
-  { item: 'Monitor stand', quantity: 18, price: 124 },
-  { item: 'Mechanical keyboard', quantity: 24, price: 130 },
-  { item: 'Docking station', quantity: 11, price: 195 },
-  { item: 'Webcam', quantity: 32, price: 90 },
-  { item: 'Desk lamp', quantity: 27, price: 90 },
+  { item: 'Monitor stand', quantity: 18 },
+  { item: 'Mechanical keyboard', quantity: 24 },
+  { item: 'Docking station', quantity: 11 },
+  { item: 'Webcam', quantity: 32 },
+  { item: 'Desk lamp', quantity: 27 },
 ];
 
 export const customEditorsExample = defineCapabilityExample({
@@ -55,22 +48,4 @@ export const customEditorsExample = defineCapabilityExample({
     },
   ],
   source: inventory.map((row) => ({ ...row })),
-});
-
-export const frameworkApiExample = defineCapabilityExample({
-  ...defaults,
-  id: 'framework-api',
-  columns: [
-    { prop: 'item', name: 'Product', size: 170, readonly: true },
-    { prop: 'price', name: 'Price' },
-  ],
-  source: inventory.map((row) => ({ ...row })),
-});
-
-export const licensingExample = defineCapabilityExample({
-  ...defaults,
-  id: 'licensing',
-  columns: customerColumns,
-  source: customerRows,
-  readonly: true,
 });

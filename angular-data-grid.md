@@ -78,17 +78,6 @@ capabilities:
       icon: edit
       link: /guide/angular/editor
       description: Register Angular editors with Editor(Component), then attach them to editable columns by name.
-    - id: framework-api
-      snippet: Setup
-      title: Standalone component setup
-      icon: code
-      link: /guide/angular/
-      description: Import RevoGrid directly into standalone components or existing Angular modules.
-    - id: licensing
-      title: Production licensing
-      icon: plugin
-      link: /pricing
-      description: Start with the MIT core, then add Pro licensing per developer when your app needs advanced modules.
 
 developer:
   label: Angular quick start
@@ -254,15 +243,6 @@ nativeCells:
             event.preventDefault()
           }
         }
-    - framework: Setup
-      color: '#DD0031'
-      lang: ts
-      code: |
-        @Component({
-          standalone: true,
-          imports: [RevoGrid],
-          template: `__LT__revo-grid [columns]="columns" [source]="rows"__GT____LT__/revo-grid__GT__`,
-        })
 
 advanced:
   label: When your Angular grid grows
