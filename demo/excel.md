@@ -75,6 +75,10 @@ const ExcelWorkbook = defineAsyncComponent(() =>
   border-radius: 0;
 }
 
+.excel-workbook-demo :deep(.northstar-grid .rgHeaderCell) {
+  border-bottom-color: var(--revo-grid-header-border);
+}
+
 .excel-workbook-demo :deep(.filter-excel-actions .rv-btn-primary) {
   background-color: var(--rv-ui-accent);
   color: var(--rv-ui-accent-fg);
