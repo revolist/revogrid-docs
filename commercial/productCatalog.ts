@@ -913,7 +913,7 @@ export const commercialFaqs: Record<
   },
   trial: {
     q: 'Can I evaluate RevoGrid Pro before purchasing?',
-    a: 'Yes. Start the 30-day trial immediately from the public trial registry—no npm login or token, license key, form, or approval email is required. You can also clone and run the public starter right away.',
+    a: 'Yes. Start the 30-day trial immediately from the public trial registry—no npm login or token, license key, form, or approval email is required. You can also clone and run the public starter right away. The watermark is a trial notice, not an expiry countdown. Continued access does not extend the evaluation period set out in the <a href="/pro/policies/license">license agreement</a>.',
   },
   'source-access': {
     q: 'What source access is included?',
