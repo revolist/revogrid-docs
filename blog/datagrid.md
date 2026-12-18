@@ -47,9 +47,11 @@ head:
 
 # What Is a Data Grid? Compare It With an HTML Table
 
-A **data grid** is an interactive component for displaying and editing structured data in rows and columns. Unlike a basic HTML table, it commonly adds sorting, filtering, cell selection, keyboard navigation, and virtual scrolling for large datasets.
+A data grid (also called a datagrid) is an interactive user interface component that displays structured data in rows and columns. Unlike a basic HTML table, a data grid typically supports sorting, filtering, cell editing, keyboard navigation, selection, and efficient rendering of large datasets.
 
-The question is to **work with the data** or simply read it. This guide lets you try a grid, compare the two approaches, and choose what fits your application.
+Developers use data grids to build administration panels, financial applications, inventory systems, planning tools, and spreadsheet-like interfaces.
+
+Try the interactive example below to see how a data grid works, then learn when to use one instead of a standard HTML table.
 
 ![RevoGrid interactive data grid demo](/img/pro-demo.png)
 
