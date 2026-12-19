@@ -8,6 +8,11 @@ test('Excel landing preview evaluates cross-sheet edits and preserves undo', asy
   await page.goto('/excel-data-grid');
   const workbook = page.locator('#workbook');
   const summary = workbook.getByRole('table', { name: 'Summary worksheet' });
+  const history = workbook.getByRole('group', { name: 'History' });
+  const undo = history.getByRole('button', { name: 'Undo edit' });
+  const redo = history.getByRole('button', { name: 'Redo edit' });
+  await expect(undo).toBeDisabled();
+  await expect(redo).toBeDisabled();
   await expect(summary.locator('[data-cell="E8"]')).toHaveText('$171,950');
   await workbook.getByRole('button', { name: 'Costs', exact: true }).click();
   const costs = workbook.getByRole('table', { name: 'Costs worksheet' });
@@ -19,9 +24,9 @@ test('Excel landing preview evaluates cross-sheet edits and preserves undo', asy
   await editor.press('Enter');
   await workbook.getByRole('button', { name: 'Summary', exact: true }).click();
   await expect(summary.locator('[data-cell="E8"]')).toHaveText('$172,750');
-  await workbook.getByRole('button', { name: 'Undo edit' }).click();
+  await undo.click();
   await expect(summary.locator('[data-cell="E8"]')).toHaveText('$171,950');
-  await workbook.getByRole('button', { name: 'Redo edit' }).click();
+  await redo.click();
   await expect(summary.locator('[data-cell="E8"]')).toHaveText('$172,750');
 });
 
@@ -229,7 +234,14 @@ test('Excel landing keeps keyboard selection, dialogs and reduced motion', async
     name: 'Use this workbook in your app',
   });
   await expect(panel).toBeVisible();
-  await panel.getByRole('button', { name: 'Vue', exact: true }).click();
+  const frameworks = panel.getByRole('radiogroup', { name: 'Framework' });
+  const react = frameworks.getByRole('radio', { name: 'React', exact: true });
+  const vue = frameworks.getByRole('radio', { name: 'Vue', exact: true });
+  await expect(react).toBeChecked();
+  await react.focus();
+  await react.press('ArrowRight');
+  await expect(vue).toBeChecked();
+  await expect(vue).toBeFocused();
   await expect(
     panel.getByText('pnpm add @revolist/vue3-datagrid'),
   ).toBeVisible();
@@ -265,6 +277,14 @@ test('Excel landing applies conditional rule changes only on confirmation', asyn
   });
   await expect(cell).toHaveClass(/xl-rule--red/);
   await open.click();
+  const comparison = rule.getByRole('radiogroup', { name: 'Rule comparison' });
+  await expect(
+    comparison.getByRole('radio', { name: 'Less than' }),
+  ).toBeChecked();
+  await comparison.getByRole('radio', { name: 'Greater than' }).click();
+  await expect(
+    comparison.getByRole('radio', { name: 'Greater than' }),
+  ).toBeChecked();
   await rule.getByRole('switch', { name: 'Enable rule 1' }).uncheck();
   await rule.getByRole('button', { name: 'Cancel' }).click();
   await expect(cell).toHaveClass(/xl-rule--red/);
@@ -272,4 +292,35 @@ test('Excel landing applies conditional rule changes only on confirmation', asyn
   await rule.getByRole('switch', { name: 'Enable rule 1' }).uncheck();
   await rule.getByRole('button', { name: 'Apply' }).click();
   await expect(cell).not.toHaveClass(/xl-rule--red/);
+});
+
+test('Excel landing workbook anchors have no outline and grid borders are single', async ({
+  page,
+}) => {
+  await page.goto('/excel-data-grid');
+  await page
+    .locator('[data-demo-action="excel_hero_explore_workbook"]')
+    .press('Enter');
+  await expect(page).toHaveURL(/#workbook$/);
+  const workbook = page.locator('#workbook');
+  await expect(workbook).toHaveCSS('outline-style', 'none');
+
+  const left = workbook.locator('td:has([data-cell="B3"])');
+  const right = workbook.locator('td:has([data-cell="C3"])');
+  await expect(left).toHaveCSS('border-right-width', '1px');
+  await expect(right).toHaveCSS('border-left-width', '0px');
+  await expect(left).toHaveCSS('border-bottom-width', '1px');
+  await expect(left).toHaveCSS('border-top-width', '0px');
+
+  const cell = workbook.locator('[data-cell="E8"]');
+  await cell.focus();
+  await expect(cell).toBeFocused();
+  await expect(workbook.locator('td:has([data-cell="E8"])')).toHaveCSS(
+    'outline-width',
+    '2px',
+  );
+  const action = workbook.getByRole('button', { name: 'Use in your app' });
+  await page.keyboard.press('Tab');
+  await action.focus();
+  await expect(action).toHaveCSS('outline-width', '2px');
 });

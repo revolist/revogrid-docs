@@ -181,27 +181,19 @@
         </div>
         <div class="xl-integration-code">
           <div class="xl-integration-code__top">
-            <div
+            <VueSegmentedSwitch
+              class-name="xl-code-tabs"
               role="tablist"
               aria-label="Framework examples"
-              class="xl-code-tabs"
+              :value="framework"
+              :options="frameworkOptions"
+              :on-change="selectFramework"
+            />
+            <button
+              type="button"
+              class="rv-btn rv-btn-ghost xl-copy-button"
+              @click="copySnippet"
             >
-              <button
-                v-for="name in frameworkNames"
-                :id="`xl-framework-${name}`"
-                :key="name"
-                role="tab"
-                type="button"
-                :tabindex="framework === name ? 0 : -1"
-                :aria-selected="framework === name"
-                aria-controls="xl-code-sample"
-                @click="framework = name"
-                @keydown="onFrameworkKeydown($event, name)"
-              >
-                {{ name }}
-              </button>
-            </div>
-            <button type="button" class="xl-copy-button" @click="copySnippet">
               {{ copyFeedback || 'Copy' }}
             </button>
             <span class="xl-screen-reader" role="status">{{
@@ -253,6 +245,7 @@
         <div class="xl-workflow-layout">
           <div class="xl-workflow-list" aria-label="Data grid workflows">
             <button
+              class="rv-btn rv-btn-ghost"
               v-for="item in workflows"
               :id="item.id"
               :key="item.id"
@@ -278,6 +271,7 @@
             <div class="xl-workflow-controls">
               <div aria-label="Example view">
                 <button
+                  class="rv-btn rv-btn-ghost"
                   type="button"
                   :aria-pressed="!showWorkflowCode"
                   @click="showWorkflowCode = false"
@@ -285,6 +279,7 @@
                   Preview
                 </button>
                 <button
+                  class="rv-btn rv-btn-ghost"
                   type="button"
                   :aria-pressed="showWorkflowCode"
                   @click="showWorkflowCode = true"
@@ -398,6 +393,7 @@
               </p>
               <div class="xl-scale-figure__actions">
                 <button
+                  class="rv-btn rv-btn-ghost"
                   type="button"
                   :aria-pressed="mountScale"
                   @click="mountScale = !mountScale"
@@ -407,7 +403,7 @@
                 <button
                   v-if="!mountScale"
                   type="button"
-                  class="xl-scale-figure__motion"
+                  class="rv-btn rv-btn-ghost xl-scale-figure__motion"
                   :aria-pressed="scaleMotionPaused"
                   @click="scaleMotionPaused = !scaleMotionPaused"
                 >
@@ -626,11 +622,11 @@
 import {
   computed,
   defineAsyncComponent,
-  nextTick,
   onBeforeUnmount,
   onMounted,
   ref,
 } from 'vue';
+import { VueSegmentedSwitch } from '@revolist/ui/vue-segmented-switch';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import CommercialFaq from '../pro/CommercialFaq.vue';
 import ExcelHighlightedCode from './ExcelHighlightedCode.vue';
@@ -751,6 +747,12 @@ const comparison = [
 
 type Framework = keyof typeof integrationExamples;
 const frameworkNames = Object.keys(integrationExamples) as Framework[];
+const frameworkOptions = frameworkNames.map((name) => ({
+  value: name,
+  label: name,
+  id: `xl-framework-${name}`,
+  ariaControls: 'xl-code-sample',
+}));
 const framework = ref<Framework>('React');
 const integration = computed(() => integrationExamples[framework.value]);
 const installCommand = computed(() => `pnpm add ${integration.value.pkg}`);
@@ -768,22 +770,9 @@ async function copySnippet() {
     copyFeedback.value = '';
   }, 2500);
 }
-function onFrameworkKeydown(event: KeyboardEvent, name: Framework) {
-  const index = frameworkNames.indexOf(name);
-  const target = (
-    {
-      ArrowLeft: (index + frameworkNames.length - 1) % frameworkNames.length,
-      ArrowRight: (index + 1) % frameworkNames.length,
-      Home: 0,
-      End: frameworkNames.length - 1,
-    } as Record<string, number>
-  )[event.key];
-  if (target === undefined) return;
-  event.preventDefault();
-  framework.value = frameworkNames[target];
-  void nextTick(() =>
-    document.getElementById(`xl-framework-${framework.value}`)?.focus(),
-  );
+function selectFramework(value: string | number) {
+  const name = frameworkNames.find((option) => option === value);
+  if (name) framework.value = name;
 }
 
 const workflows = workflowExamples;

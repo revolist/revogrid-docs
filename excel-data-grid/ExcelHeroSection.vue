@@ -50,13 +50,17 @@
               data-demo-action="excel_hero_open_full_workbook"
               >Open full screen ↗</a
             >
-            <button type="button" class="xl-tool" @click="showEmbed">
+            <button
+              type="button"
+              class="rv-btn rv-btn-ghost xl-tool"
+              @click="showEmbed"
+            >
               <FontAwesomeSvgIcon name="code" /> Use in your app
             </button>
             <button
               v-if="importedFilename"
               type="button"
-              class="xl-tool"
+              class="rv-btn rv-btn-ghost xl-tool"
               :disabled="fileBusy"
               @click="showForecast"
             >
@@ -72,7 +76,7 @@
             />
             <button
               type="button"
-              class="xl-tool"
+              class="rv-btn rv-btn-ghost xl-tool"
               :disabled="fileBusy"
               @click="fileInput?.click()"
             >
@@ -80,7 +84,7 @@
             </button>
             <button
               type="button"
-              class="xl-tool"
+              class="rv-btn rv-btn-ghost xl-tool"
               :disabled="fileBusy"
               @click="download"
             >
@@ -104,26 +108,7 @@
             role="group"
             aria-label="Workbook formatting"
           >
-            <button
-              type="button"
-              class="xl-icon-tool"
-              aria-label="Undo edit"
-              title="Undo edit"
-              :disabled="!undoStack.length"
-              @click="undo"
-            >
-              ↶
-            </button>
-            <button
-              type="button"
-              class="xl-icon-tool"
-              aria-label="Redo edit"
-              title="Redo edit"
-              :disabled="!redoStack.length"
-              @click="redo"
-            >
-              ↷
-            </button>
+            <div ref="historyHost" class="xl-history-host"></div>
             <span class="xl-tool-divider" aria-hidden="true"></span>
             <select
               class="xl-tool"
@@ -137,7 +122,7 @@
             </select>
             <button
               type="button"
-              class="xl-icon-tool xl-mono"
+              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
               aria-label="Currency format"
               @click="applyFormat('currency')"
             >
@@ -145,7 +130,7 @@
             </button>
             <button
               type="button"
-              class="xl-icon-tool xl-mono"
+              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
               aria-label="Percent format"
               @click="applyFormat('percent')"
             >
@@ -153,7 +138,7 @@
             </button>
             <button
               type="button"
-              class="xl-icon-tool xl-mono"
+              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
               aria-label="Decrease decimal places"
               @click="changeDecimals(-1)"
             >
@@ -161,7 +146,7 @@
             </button>
             <button
               type="button"
-              class="xl-icon-tool xl-mono"
+              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
               aria-label="Increase decimal places"
               @click="changeDecimals(1)"
             >
@@ -183,7 +168,7 @@
               v-for="item in textStyles"
               :key="item.key"
               type="button"
-              class="xl-icon-tool"
+              class="rv-btn rv-btn-ghost xl-icon-tool"
               :class="[
                 'xl-mark--' + item.key,
                 {
@@ -201,14 +186,18 @@
             <span class="xl-tool-divider" aria-hidden="true"></span>
             <button
               type="button"
-              class="xl-word-tool"
+              class="rv-btn rv-btn-ghost xl-word-tool"
               :aria-pressed="Boolean(activeStyle.fill)"
               @click="setStyle('fill', !activeStyle.fill)"
             >
               <i class="xl-fill-square" aria-hidden="true"></i>Fill
             </button>
             <a class="xl-word-tool" href="/guide/cell/merge">Merge</a>
-            <button type="button" class="xl-word-tool" @click="showRules">
+            <button
+              type="button"
+              class="rv-btn rv-btn-ghost xl-word-tool"
+              @click="showRules"
+            >
               Conditional
             </button>
             <label class="xl-word-tool xl-filter-label">
@@ -222,7 +211,7 @@
             </label>
             <button
               type="button"
-              class="xl-filter-toggle"
+              class="rv-btn rv-btn-ghost xl-filter-toggle"
               :aria-expanded="filterOpen"
               aria-label="Toggle worksheet filter"
               @click="toggleFilter"
@@ -348,6 +337,7 @@
           >
             <div class="xl-sheet-tabs" role="group" aria-label="Worksheets">
               <button
+                class="rv-btn rv-btn-ghost"
                 v-for="(sheet, i) in sheets"
                 :key="sheet.name"
                 type="button"
@@ -359,7 +349,7 @@
               </button>
               <button
                 type="button"
-                class="xl-add-sheet"
+                class="rv-btn rv-btn-ghost xl-add-sheet"
                 aria-label="Add worksheet"
                 :disabled="sheets.length >= 8"
                 @click="addSheet"
@@ -444,7 +434,7 @@
           </div>
           <button
             type="button"
-            class="xl-tool xl-panel-close"
+            class="rv-btn rv-btn-ghost xl-tool xl-panel-close"
             aria-label="Close integration panel"
             @click="embedDialog?.close()"
           >
@@ -452,25 +442,23 @@
           </button>
         </header>
         <div class="xl-panel-content">
-          <div class="xl-panel-tabs" role="group" aria-label="Framework">
-            <button
-              v-for="name in frameworkNames"
-              :key="name"
-              type="button"
-              :aria-pressed="framework === name"
-              @click="
-                framework = name;
-                copied = false;
-              "
-            >
-              {{ name }}
-            </button>
-          </div>
+          <VueSegmentedSwitch
+            class-name="xl-panel-tabs"
+            role="radiogroup"
+            aria-label="Framework"
+            :value="framework"
+            :options="frameworkOptions"
+            :on-change="selectFramework"
+          />
           <div>
             <p class="xl-panel-label">1 · Install</p>
             <div class="xl-install-command">
               <code>{{ installCommand }}</code
-              ><button type="button" class="xl-tool" @click="copyInstall">
+              ><button
+                type="button"
+                class="rv-btn rv-btn-ghost xl-tool"
+                @click="copyInstall"
+              >
                 {{ copied ? 'Copied' : 'Copy' }}
               </button>
             </div>
@@ -514,7 +502,7 @@
           </div>
           <button
             type="button"
-            class="xl-tool xl-panel-close"
+            class="rv-btn rv-btn-ghost xl-tool xl-panel-close"
             aria-label="Close conditional formatting"
             @click="settingsDialog?.close()"
           >
@@ -535,6 +523,7 @@
               :class="{ 'is-tuning': editedRuleIndex === index }"
             >
               <button
+                class="rv-btn rv-btn-ghost"
                 type="button"
                 :aria-pressed="editedRuleIndex === index"
                 @click="editedRuleIndex = index"
@@ -559,29 +548,18 @@
           </div>
           <div class="xl-rule-editor">
             <p class="xl-panel-label">Edit rule {{ editedRuleIndex + 1 }}</p>
-            <div
-              class="xl-panel-tabs"
-              role="group"
+            <VueSegmentedSwitch
+              class-name="xl-panel-tabs"
+              role="radiogroup"
               aria-label="Rule comparison"
-            >
-              <button
-                type="button"
-                :aria-pressed="editedRule.operator === 'less'"
-                @click="editedRule.operator = 'less'"
-              >
-                Less than
-              </button>
-              <button
-                type="button"
-                :aria-pressed="editedRule.operator === 'greater'"
-                @click="editedRule.operator = 'greater'"
-              >
-                Greater than
-              </button>
-            </div>
+              :value="editedRule.operator"
+              :options="comparisonOptions"
+              :on-change="selectComparison"
+            />
             <div class="xl-rule-controls">
               <div class="xl-rule-threshold">
                 <button
+                  class="rv-btn rv-btn-ghost"
                   type="button"
                   aria-label="Decrease rule threshold"
                   @click="editedRule.threshold--"
@@ -590,6 +568,7 @@
                 </button>
                 <output>{{ editedRule.threshold }}%</output>
                 <button
+                  class="rv-btn rv-btn-ghost"
                   type="button"
                   aria-label="Increase rule threshold"
                   @click="editedRule.threshold++"
@@ -602,7 +581,7 @@
                   v-for="color in ruleColors"
                   :key="color"
                   type="button"
-                  class="xl-rule-swatch"
+                  class="rv-btn rv-btn-ghost xl-rule-swatch"
                   :class="'xl-rule--' + color"
                   :aria-label="color"
                   :aria-pressed="editedRule.color === color"
@@ -637,14 +616,14 @@
         <footer class="xl-panel-footer">
           <button
             type="button"
-            class="xl-pill"
+            class="rv-btn rv-btn-ghost xl-pill"
             @click="settingsDialog?.close()"
           >
             Cancel
           </button>
           <button
             type="button"
-            class="xl-pill xl-pill--primary"
+            class="rv-btn rv-btn-ghost xl-pill xl-pill--primary"
             @click="applyRules"
           >
             Apply
@@ -656,7 +635,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, shallowRef, watch } from 'vue';
+import { HistoryControls } from '@revolist/ui/history-controls';
+import { renderPreactInto } from '@revolist/ui/preact-mount';
+import { VueSegmentedSwitch } from '@revolist/ui/vue-segmented-switch';
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  ref,
+  shallowRef,
+  watch,
+  watchPostEffect,
+} from 'vue';
 import type ExcelImportedWorkbook from './ExcelImportedWorkbook.vue';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import type { ExcelLandingContent } from './excelLandingContent';
@@ -672,6 +662,7 @@ import {
 } from './excelHeroWorkbook';
 
 defineProps<{ content: ExcelLandingContent['hero'] }>();
+
 type Cell = { row: number; col: number };
 type Edit = Cell & {
   sheet: number;
@@ -702,6 +693,25 @@ const frameworkNames = [
   'JavaScript',
 ] as const;
 type FrameworkName = (typeof frameworkNames)[number];
+const frameworkOptions = frameworkNames.map((name) => ({
+  value: name,
+  label: name,
+}));
+function selectFramework(value: string | number) {
+  const name = frameworkNames.find((option) => option === value);
+  if (!name) return;
+  framework.value = name;
+  copied.value = false;
+}
+const comparisonOptions = [
+  { value: 'less', label: 'Less than' },
+  { value: 'greater', label: 'Greater than' },
+];
+function selectComparison(value: string | number) {
+  if (value === 'less' || value === 'greater') {
+    editedRule.value.operator = value;
+  }
+}
 const ruleColors = ['red', 'green', 'amber', 'blue'] as const;
 type RuleColor = (typeof ruleColors)[number];
 type Rule = {
@@ -748,6 +758,26 @@ const filterOpen = ref(false);
 const styles = ref<Record<string, Style>>({});
 const undoStack = ref<Edit[]>([]);
 const redoStack = ref<Edit[]>([]);
+const historyHost = ref<HTMLElement>();
+watchPostEffect(() => {
+  const host = historyHost.value;
+  if (!host) return;
+  renderPreactInto(
+    host,
+    HistoryControls({
+      canUndo: undoStack.value.length > 0,
+      canRedo: redoStack.value.length > 0,
+      undoLabel: 'Undo edit',
+      redoLabel: 'Redo edit',
+      onUndo: undo,
+      onRedo: redo,
+    }),
+  );
+});
+onBeforeUnmount(() => {
+  if (historyHost.value) renderPreactInto(historyHost.value, null);
+});
+
 const framework = ref<FrameworkName>('React');
 const copied = ref(false);
 const activeFramework = computed(() => integrationExamples[framework.value]);

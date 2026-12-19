@@ -19,6 +19,7 @@
 <script setup lang="ts">
 import { onMounted, onUnmounted, ref } from 'vue';
 import '@revolist/revogrid-pro/styles.css';
+import '@revolist/ui/styles/base.css';
 import ExcelHeroSection from './ExcelHeroSection.vue';
 import ExcelProductSections from './ExcelProductSections.vue';
 import type { ExcelLandingContent } from './excelLandingContent';

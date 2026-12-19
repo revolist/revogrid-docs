@@ -31,7 +31,8 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  :is(.xl-page-nav, .xl-hero) :focus-visible {
+  :is(.xl-page-nav, .xl-hero)
+    :is(a[href], button, input, select, textarea, [tabindex]):focus-visible {
     outline: 2px solid var(--xl-hero-green);
     outline-offset: 2px;
   }
@@ -435,6 +436,18 @@
     max-height: 388px;
     scrollbar-width: thin;
   }
+  .xl-history-host {
+    flex: none;
+    min-inline-size: 64px;
+  }
+  .xl-history-host .rv-history-controls {
+    display: flex;
+    gap: 2px;
+  }
+  .xl-history-host .rv-btn {
+    width: 31px;
+    height: 30px;
+  }
   .xl-sheet-table {
     width: 100%;
     min-width: 760px;
@@ -453,7 +466,12 @@
   .xl-sheet-table .xl-sheet-region {
     width: 12%;
   }
+  // VitePress gives prose table rows and cells their own borders.
+  .xl-sheet-table tr {
+    border: 0;
+  }
   .xl-sheet-table :is(th, td) {
+    border: 0;
     border-right: 1px solid var(--xl-hero-rule);
     border-bottom: 1px solid var(--xl-hero-rule);
     padding: 0;
@@ -490,8 +508,12 @@
   .xl-sheet-table td.is-numeric button {
     text-align: end;
   }
-  .xl-sheet-table td button:focus-visible {
+  .xl-sheet-table td:not(.is-active) button:focus-visible {
     outline-offset: -2px;
+  }
+  // The selected cell provides its own visible focus ring.
+  .xl-sheet-table td.is-active button:focus-visible {
+    outline: none;
   }
   .xl-sheet-table .is-col-active {
     color: var(--xl-hero-link);
@@ -699,10 +721,6 @@
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-  }
-  .xl-panel-tabs [aria-pressed='true'] {
-    background: var(--xl-hero-tint);
-    color: var(--xl-hero-link);
   }
   .xl-install-command {
     display: flex;
@@ -918,7 +936,7 @@
     font-size: 13px;
     padding: 8px 5px;
   }
-  .xl-panel-tabs button[aria-pressed='true'] {
+  .xl-panel-tabs button[aria-checked='true'] {
     background: var(--xl-hero-paper);
     color: var(--xl-hero-ink);
     font-weight: 500;
