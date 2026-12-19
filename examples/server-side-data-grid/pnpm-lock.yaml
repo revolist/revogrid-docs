@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@revolist/pivot':
-        specifier: npm:@revolist/pivot-trial@4.11.0
-        version: '@revolist/pivot-trial@4.11.0(@angular/core@22.3.0(rxjs@7.8.2))(react@19.3.1)(vue@3.5.46(typescript@5.9.3))'
+        specifier: npm:@revolist/pivot-trial@4.12.0
+        version: '@revolist/pivot-trial@4.12.0(@angular/core@22.3.0(rxjs@7.8.2))(react@19.3.1)(vue@3.5.46(typescript@5.9.3))'
       '@revolist/revogrid':
         specifier: 4.34.0
         version: 4.34.0
       '@revolist/revogrid-pro':
-        specifier: npm:@revolist/rv-pro-trial@4.11.0
-        version: '@revolist/rv-pro-trial@4.11.0'
+        specifier: npm:@revolist/rv-pro-trial@4.12.0
+        version: '@revolist/rv-pro-trial@4.12.0'
       '@revolist/ui':
-        specifier: 4.11.0
-        version: 4.11.0(@angular/core@22.3.0(rxjs@7.8.2))(pdfjs-dist@6.4.299)(react@19.3.1)(vue@3.5.46(typescript@5.9.3))
+        specifier: 4.12.0
+        version: 4.12.0(@angular/core@22.3.0(rxjs@7.8.2))(pdfjs-dist@6.4.299)(react@19.3.1)(vue@3.5.46(typescript@5.9.3))
     devDependencies:
       '@types/node':
         specifier: 24.10.1
@@ -230,36 +230,26 @@ packages:
     resolution: {integrity: sha512-7FNeNl8NCE7aINx7WXiKQrPYZWC/hvrTsmk6zmxbI7LTXE7hVek/n8AfVgpe2y82zl3w0HvCHN0bVKMBoJcC0w==}
     engines: {node: '>= 10.0.0'}
 
-  '@revolist/charts-trial@4.11.0':
-    resolution: {integrity: sha512-hegjAiGEnFn0s0l6kgPRmf+PL+eDTZFbE9oSZKtTjQQdEx1YiyBvIcGXUnl+At2cE7QSmbQCNPLSS7WrOa4QpA==, tarball: https://trial.rv-grid.com/@revolist/charts-trial/-/be7270cce61db64182f77bf9fe3211dee26f3944}
+  '@revolist/charts-trial@4.12.0':
+    resolution: {integrity: sha512-q2QxaVAiiY4oPA8hkApMKKJHH0/wHouEKYg7YAIGoBoJRfQM7WEVyBnxnJrDDObGPjtGSqq7GGESoRYV4bcY5Q==, tarball: https://trial.rv-grid.com/@revolist/charts-trial/-/79fcf8dfe162bbd68dbbe3a728a43b4adfd07686}
     peerDependencies:
       '@revolist/revogrid': ^4.34.0
-    peerDependenciesMeta:
-      '@revolist/revogrid':
-        optional: true
 
-  '@revolist/pivot-trial@4.11.0':
-    resolution: {integrity: sha512-LZQ1gGb1dzmOcY5PK3kXFU6mDx1JmHsjNZjKAww6Eb+X6cfS/vduldb/fSpEjhEcQ5gGPJqLWVt8FAWUnc0R5g==, tarball: https://trial.rv-grid.com/@revolist/pivot-trial/-/615a3ecce284c6900cb801f9d355ebe3110b5aba}
+  '@revolist/pivot-trial@4.12.0':
+    resolution: {integrity: sha512-aAvCHADR6gql3v2HvNNgHTHNQig9MuWSl6Z6FAmxNr3NlJnnaWWOC7MXBQP98NQswbSM28/wobXY3ICjbcHu2g==, tarball: https://trial.rv-grid.com/@revolist/pivot-trial/-/fa0f74e4c84ccba693a4ea535d71c655d2962f69}
     peerDependencies:
       '@angular/core': '>=22.2.0'
       react: '>=18'
       vue: ^3.5.0
-    peerDependenciesMeta:
-      '@angular/core':
-        optional: true
-      react:
-        optional: true
-      vue:
-        optional: true
 
   '@revolist/revogrid@4.34.0':
     resolution: {integrity: sha512-KipxCK9uxVZw7yfKPOLt2v8qPlAIQemkll+KZqDIalWV2T4KjNJhn+PonInTNsyUncaeaEkV7Dl5Pr41VLMJ5Q==}
 
-  '@revolist/rv-pro-trial@4.11.0':
-    resolution: {integrity: sha512-l0GPzKHDrBG0JZzOUXECeNY6S4CSFLAiL3bQDnutPI5PaIAT7+Y+vDAhdC8RagHlvbxQJx8dSnjOgGIwMCk7mQ==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/fc66b2124a48ebb618a3304f96f0f19e569923c0}
+  '@revolist/rv-pro-trial@4.12.0':
+    resolution: {integrity: sha512-2Lsxqj5xJZJpfImLlm71i74BtrCShQkRE9HQuKWjK/1pABPlpgvUxN9SnJ7naYxB+gj5qP7gYocvpDGw1E9MUA==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/a04d5e17700940fbe1b74f6fb437cb791e9923b9}
 
-  '@revolist/ui@4.11.0':
-    resolution: {integrity: sha512-pp+yf2avmxVRnrnwEHIjxl8D6vSohBm6F5unfBiMofY4LpAawid4W94JukDlhzhaEdHoWoaM1mjA3tZLzv51HA==}
+  '@revolist/ui@4.12.0':
+    resolution: {integrity: sha512-y4dUDPIbLtRu/Q6SXIeMiL67bFUP6NKq/XcYvJOwkFmWIBdOmoawsKGXbW4zyekDWgJpyFXs6393/Xso/hoezw==}
     peerDependencies:
       '@angular/core': '>=20'
       pdfjs-dist: ^6.4.299
@@ -707,24 +697,19 @@ snapshots:
     dependencies:
       rxjs: 7.8.2
       tslib: 2.9.1
-    optional: true
 
-  '@babel/helper-string-parser@7.29.15':
-    optional: true
+  '@babel/helper-string-parser@7.29.15': {}
 
-  '@babel/helper-validator-identifier@7.29.7':
-    optional: true
+  '@babel/helper-validator-identifier@7.29.7': {}
 
   '@babel/parser@7.29.15':
     dependencies:
       '@babel/types': 7.29.15
-    optional: true
 
   '@babel/types@7.29.15':
     dependencies:
       '@babel/helper-string-parser': 7.29.15
       '@babel/helper-validator-identifier': 7.29.7
-    optional: true
 
   '@formulajs/formulajs@4.6.1':
     dependencies:
@@ -733,8 +718,7 @@ snapshots:
 
   '@fortawesome/fontawesome-free@7.3.1': {}
 
-  '@jridgewell/sourcemap-codec@1.6.0':
-    optional: true
+  '@jridgewell/sourcemap-codec@1.6.0': {}
 
   '@napi-rs/canvas-android-arm64@1.2.1':
     optional: true
@@ -843,31 +827,29 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.6.0
     optional: true
 
-  '@revolist/charts-trial@4.11.0(@revolist/revogrid@4.34.0)':
+  '@revolist/charts-trial@4.12.0(@revolist/revogrid@4.34.0)':
     dependencies:
+      '@revolist/revogrid': 4.34.0
       '@tanstack/query-core': 5.104.5
       d3-shape: 3.2.0
       fflate: 0.8.3
       happy-dom: 21.0.4
       preact: 10.29.8
-    optionalDependencies:
-      '@revolist/revogrid': 4.34.0
     transitivePeerDependencies:
       - bufferutil
       - preact-render-to-string
       - utf-8-validate
 
-  '@revolist/pivot-trial@4.11.0(@angular/core@22.3.0(rxjs@7.8.2))(react@19.3.1)(vue@3.5.46(typescript@5.9.3))':
+  '@revolist/pivot-trial@4.12.0(@angular/core@22.3.0(rxjs@7.8.2))(react@19.3.1)(vue@3.5.46(typescript@5.9.3))':
     dependencies:
+      '@angular/core': 22.3.0(rxjs@7.8.2)
       '@fortawesome/fontawesome-free': 7.3.1
-      '@revolist/charts-trial': 4.11.0(@revolist/revogrid@4.34.0)
+      '@revolist/charts-trial': 4.12.0(@revolist/revogrid@4.34.0)
       '@revolist/revogrid': 4.34.0
-      '@revolist/rv-pro-trial': 4.11.0
+      '@revolist/rv-pro-trial': 4.12.0
       '@tanstack/query-core': 5.104.5
       fflate: 0.8.3
       preact: 10.29.8
-    optionalDependencies:
-      '@angular/core': 22.3.0(rxjs@7.8.2)
       react: 19.3.1
       vue: 3.5.46(typescript@5.9.3)
     transitivePeerDependencies:
@@ -877,14 +859,14 @@ snapshots:
 
   '@revolist/revogrid@4.34.0': {}
 
-  '@revolist/rv-pro-trial@4.11.0':
+  '@revolist/rv-pro-trial@4.12.0':
     dependencies:
       '@formulajs/formulajs': 4.6.1
       '@revolist/revogrid': 4.34.0
       fflate: 0.8.3
       write-excel-file: 4.1.1
 
-  '@revolist/ui@4.11.0(@angular/core@22.3.0(rxjs@7.8.2))(pdfjs-dist@6.4.299)(react@19.3.1)(vue@3.5.46(typescript@5.9.3))':
+  '@revolist/ui@4.12.0(@angular/core@22.3.0(rxjs@7.8.2))(pdfjs-dist@6.4.299)(react@19.3.1)(vue@3.5.46(typescript@5.9.3))':
     optionalDependencies:
       '@angular/core': 22.3.0(rxjs@7.8.2)
       pdfjs-dist: 6.4.299
@@ -957,13 +939,11 @@ snapshots:
       entities: 7.0.1
       estree-walker: 2.0.2
       source-map-js: 1.3.0
-    optional: true
 
   '@vue/compiler-dom@3.5.46':
     dependencies:
       '@vue/compiler-core': 3.5.46
       '@vue/shared': 3.5.46
-    optional: true
 
   '@vue/compiler-sfc@3.5.46':
     dependencies:
@@ -976,24 +956,20 @@ snapshots:
       magic-string: 0.30.21
       postcss: 8.5.32
       source-map-js: 1.3.0
-    optional: true
 
   '@vue/compiler-ssr@3.5.46':
     dependencies:
       '@vue/compiler-dom': 3.5.46
       '@vue/shared': 3.5.46
-    optional: true
 
   '@vue/reactivity@3.5.46':
     dependencies:
       '@vue/shared': 3.5.46
-    optional: true
 
   '@vue/runtime-core@3.5.46':
     dependencies:
       '@vue/reactivity': 3.5.46
       '@vue/shared': 3.5.46
-    optional: true
 
   '@vue/runtime-dom@3.5.46':
     dependencies:
@@ -1001,17 +977,14 @@ snapshots:
       '@vue/runtime-core': 3.5.46
       '@vue/shared': 3.5.46
       csstype: 3.2.4
-    optional: true
 
   '@vue/server-renderer@3.5.46':
     dependencies:
       '@vue/compiler-ssr': 3.5.46
       '@vue/runtime-dom': 3.5.46
       '@vue/shared': 3.5.46
-    optional: true
 
-  '@vue/shared@3.5.46':
-    optional: true
+  '@vue/shared@3.5.46': {}
 
   bessel@1.0.2: {}
 
@@ -1023,8 +996,7 @@ snapshots:
     dependencies:
       readdirp: 4.1.2
 
-  csstype@3.2.4:
-    optional: true
+  csstype@3.2.4: {}
 
   d3-path@3.1.1: {}
 
@@ -1036,8 +1008,7 @@ snapshots:
 
   entities@7.0.1: {}
 
-  estree-walker@2.0.2:
-    optional: true
+  estree-walker@2.0.2: {}
 
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
@@ -1125,7 +1096,6 @@ snapshots:
   magic-string@0.30.21:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
-    optional: true
 
   nanoid@3.3.20: {}
 
@@ -1149,8 +1119,7 @@ snapshots:
 
   preact@10.29.8: {}
 
-  react@19.3.1:
-    optional: true
+  react@19.3.1: {}
 
   readdirp@4.1.2: {}
 
@@ -1178,7 +1147,6 @@ snapshots:
   rxjs@7.8.2:
     dependencies:
       tslib: 2.9.1
-    optional: true
 
   sass@1.99.0:
     dependencies:
@@ -1190,16 +1158,14 @@ snapshots:
 
   source-map-js@1.2.2: {}
 
-  source-map-js@1.3.0:
-    optional: true
+  source-map-js@1.3.0: {}
 
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
       picomatch: 4.0.7
 
-  tslib@2.9.1:
-    optional: true
+  tslib@2.9.1: {}
 
   typescript@5.9.3: {}
 
@@ -1226,7 +1192,6 @@ snapshots:
       '@vue/shared': 3.5.46
     optionalDependencies:
       typescript: 5.9.3
-    optional: true
 
   whatwg-mimetype@3.0.0: {}
 

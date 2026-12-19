@@ -12,11 +12,11 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@revolist/gantt": "npm:@revolist/gantt-trial@4.11.0",
+    "@revolist/gantt": "npm:@revolist/gantt-trial@4.12.0",
     "@revolist/react-datagrid": "4.34.0",
     "@revolist/revogrid": "4.34.0",
-    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.11.0",
-    "@revolist/ui": "4.11.0",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.12.0",
+    "@revolist/ui": "4.12.0",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },
