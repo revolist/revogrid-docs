@@ -63,7 +63,10 @@ let formulaBar: FormulaBarPlugin | undefined;
 let cellFormatting: DataGridFormattingPlugin | undefined;
 let toolbarMount: { destroy(): void } | undefined;
 let disposed = false;
+let resizeObserver: ResizeObserver | undefined;
 const sizes = [148, 80, 94, 94, 94, 110];
+const minDataWidth = sizes.reduce((total, width) => total + width, 0);
+const rowHeaderWidth = 44;
 
 function columnIndex(prop: unknown) {
   return workbookColumns.findIndex((column) => column === prop);
@@ -166,7 +169,7 @@ onMounted(async () => {
     target.rowHeaders = {
       prop: 'rowId',
       name: '',
-      size: 44,
+      size: rowHeaderWidth,
       cellTemplate: (h, { model }) =>
         h('span', { class: 'xl-forecast-row-number' }, String(model.rowId + 1)),
     };
@@ -181,7 +184,7 @@ onMounted(async () => {
     ];
     target.formulaWorkbook = props.formulaWorkbook;
     target.dataGridFormatting = props.formatting;
-    target.columns = workbookColumns.map(
+    const columns = workbookColumns.map(
       (name, col): ColumnRegular => ({
         prop: name,
         name,
@@ -204,6 +207,7 @@ onMounted(async () => {
           ),
       }),
     );
+    target.columns = columns;
     target.source = props.source.map((row) => ({ ...row }));
     target.addEventListener('beforecellfocus', onFocus);
     target.addEventListener('setrange', onRange);
@@ -250,6 +254,30 @@ onMounted(async () => {
             ),
         });
         toolbarMount = toolbar.mount(props.formattingHost);
+        // Keep mobile minimum widths, but fill the desktop card proportionally
+        // (Core's stretch option only grows the last column).
+        let width = minDataWidth;
+        const fitColumns = () => {
+          if (!target.clientWidth) return;
+          const next = Math.max(
+            minDataWidth,
+            target.clientWidth - rowHeaderWidth,
+          );
+          if (width === next) return;
+          width = next;
+          let pixel = 0;
+          target.columns = columns.map((column, index) => {
+            const size =
+              index === columns.length - 1
+                ? width - pixel
+                : Math.round((sizes[index] / minDataWidth) * width);
+            pixel += size;
+            return { ...column, size };
+          });
+        };
+        fitColumns();
+        resizeObserver = new ResizeObserver(fitColumns);
+        resizeObserver.observe(target);
         applyTrim();
         ready.value = true;
         emit('ready', formatDataGridValue);
@@ -312,6 +340,7 @@ watch(
 
 onBeforeUnmount(() => {
   disposed = true;
+  resizeObserver?.disconnect();
   toolbarMount?.destroy();
   grid?.remove();
 });

@@ -380,9 +380,13 @@ test('Excel landing applies workbook toolbar formatting to native grid cells', a
   await toolbar
     .getByRole('button', { name: 'More formatting options' })
     .click();
-  const dialog = page.getByRole('dialog', { name: 'Format Cells' });
+  await page
+    .getByRole('menu', { name: 'More formatting options' })
+    .getByRole('menuitem', { name: 'Format', exact: true })
+    .click();
+  const dialog = page.getByRole('dialog', { name: /format cells/i });
   await expect(dialog).toBeVisible();
-  await page.keyboard.press('Escape');
+  await dialog.getByRole('button', { name: 'Cancel' }).click();
   await expect(dialog).not.toBeVisible();
 });
 
@@ -405,4 +409,31 @@ test('Excel landing formula bar writes through the native workbook grid', async 
   await expect(
     workbook.locator('.xl-forecast-grid [data-cell="E8"]'),
   ).toHaveText('$172,750');
+});
+
+test('Excel forecast fills its desktop card with proportionate columns', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 1100 });
+  await page.goto('/excel-data-grid');
+  const grid = page.locator('.xl-forecast-grid revo-grid');
+  await expect(grid).toBeVisible();
+  await expect
+    .poll(() =>
+      grid.evaluate((element) => {
+        const first = element.querySelector<HTMLElement>(
+          '[role="gridcell"]:has([data-cell="A3"])',
+        );
+        const last = element.querySelector<HTMLElement>(
+          '[role="gridcell"]:has([data-cell="F3"])',
+        );
+        if (!first || !last) return false;
+        const frame = element.getBoundingClientRect();
+        const offset = Math.abs(
+          frame.right - last.getBoundingClientRect().right,
+        );
+        return offset <= 2 && first.getBoundingClientRect().width > 230;
+      }),
+    )
+    .toBe(true);
 });
