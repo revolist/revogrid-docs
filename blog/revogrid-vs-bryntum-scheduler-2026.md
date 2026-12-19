@@ -415,7 +415,7 @@ Bryntum's comparison contains valuable engineering work, and Bryntum Scheduler P
 
 Its broad conclusion about RevoGrid Scheduler is nevertheless incomplete because the RevoGrid side used `GanttPlugin` and did not evaluate the current `EventSchedulerPlugin`.
 
-For a current buying decision, the correct comparison is:
+For the July 2026 versions discussed here, the like-for-like comparison is:
 
 - RevoGrid Scheduler `2.4.0` versus Bryntum Scheduler Pro `7.3.4` for event and resource scheduling;
 - RevoGrid Gantt versus Bryntum Gantt or Scheduler Pro for dependency-driven project planning.
