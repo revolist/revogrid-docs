@@ -2,7 +2,7 @@
 title: Gantt Chart Component for ERP Software
 description: Embed Gantt scheduling in ERP software for work orders, projects, materials, resources, dependencies, production dates, custom fields, and large editable datasets.
 outline: deep
-image: /img/gantt-use-cases/erp.webp?v=20260808-polished
+image: /img/gantt-use-cases/erp.webp?v=erp-412
 imageAlt: Real RevoGrid Gantt ERP view with production work orders, operational status, dependencies, approved baseline bars, and delivery commitments
 head:
   - - meta
