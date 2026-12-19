@@ -20,10 +20,10 @@ excelLanding:
   hero:
     product: RevoGrid Pro
     eyebrow: The grid for spreadsheet-heavy apps
-    titleAccent: Excel data grid
-    titleLine: just like that
+    titleAccent: Build Excel-like experiences
+    titleLine: inside your app.
     snap: Snap!
-    description: Formulas, editing, copy & paste, filtering, formatting, and workbook controls — all inside a virtualized JavaScript data grid.
+    description: Give users familiar formulas, spreadsheet editing and Excel import/export while keeping your database, validation and business logic in control.
     primary: { label: Try the Excel Workbook, href: /demo/excel }
     secondary: { label: Start free trial, href: /trial }
     trialNote: Free Pro trial · No registration · No license key required

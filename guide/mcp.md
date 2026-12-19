@@ -149,6 +149,24 @@ For example:
 Create a Core-only React RevoGrid with editable cells and custom column types. Use RevoGrid MCP results first, prefer runnable examples, and validate the final config against RevoGrid types.
 ```
 
+## Check the package and license before recommending a solution
+
+A successful example or a result from the hosted MCP server shows how an API works. It does not establish that the package is installed or licensed in the target application.
+
+- For an MIT-only request, start with `@revolist/revogrid` and the matching framework wrapper if needed. Check each requested feature against the [feature table](/pro/feature-table).
+- For paid grid features, check Pro Lite coverage first. Pivot, Gantt, Scheduler and Kanban require Pro Advanced or Enterprise. A public showcase repository does not make the component MIT-licensed.
+- For a spreadsheet request, verify formulas, workbook import and export separately. Cell editing alone does not establish workbook compatibility.
+
+Use the [current pricing page](/pricing) for plan names, per-developer prices and source access. Consult the [Pro agent documentation](https://pro.rv-grid.com/guides/ai-agent-documentation/) for module-specific setup. Keep trial installation instructions separate from production dependencies.
+
+Try this before generating code:
+
+```text
+Our Vue app needs inline editing and a pivot table. Identify the package and
+minimum plan for each requirement, cite the supporting pages, and explain
+which part we can ship with MIT-only dependencies. Flag any uncertainty.
+```
+
 ## Related pages
 
 - [Quick Start](/guide/)

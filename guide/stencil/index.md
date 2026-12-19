@@ -39,21 +39,13 @@ For more information about getting started with StencilJS, visit the [official S
 
 ## Usage
 
-Create a StencilJS component and import the necessary modules. 
-Define the custom elements and configure your component as follows:
+In an existing Stencil app, create a component that loads RevoGrid before rendering it:
 
 
 <<< @/demo/stencil/stencil.sample.tsx
 
-### Explanation
+### Why use the loader this way?
 
-1. **Import Statements**: Import necessary modules from `@revolist/revogrid` and StencilJS core.
-2. **Component Decorator**: Use the `@Component` decorator to define a new Stencil component with the tag name `my-component`.
-3. **Column Definition**: Define the columns for the grid using the `ColumnRegular` type.
-4. **Data Source**: Define the data source for the grid.
-5. **Lifecycle Method**: Use the `componentWillLoad` lifecycle method to initialize the RevoGrid custom elements.
-6. **Render Method**: Render the `revo-grid` component with the defined columns and data source, and enable filtering.
+Call `defineCustomElements()` from `componentWillLoad()` via a dynamic import, and reference `ColumnRegular` with an inline type import. This uses the prebuilt RevoGrid Web Components instead of having the consuming Stencil compiler bundle the RevoGrid source collection again.
 
-That's it! Your StencilJS project is now set up to use RevoGrid.
-
-
+Render `<my-component>` in your app. You should see two rows. Double-click `John`, type a new name, and press Enter to commit the edit.

@@ -1,5 +1,3 @@
-import type { ColumnRegular } from '@revolist/revogrid';
-import { defineCustomElements } from '@revolist/revogrid/loader';
 import { Component, h } from '@stencil/core';
 
 @Component({
@@ -8,7 +6,7 @@ import { Component, h } from '@stencil/core';
 })
 export class MyComponent {
   // Define the columns for the RevoGrid
-  columns: ColumnRegular[] = [
+  columns: import('@revolist/revogrid').ColumnRegular[] = [
     { prop: 'id', name: 'ID' },
     { prop: 'name', name: 'Name' },
     { prop: 'age', name: 'Age' },
@@ -21,9 +19,10 @@ export class MyComponent {
     { id: 2, name: 'Mike', age: 25, email: 'www@www.www' },
   ];
 
-  componentWillLoad() {
-    // Initialize RevoGrid custom elements
-    return defineCustomElements();
+  async componentWillLoad() {
+    // Load the prebuilt RevoGrid custom elements.
+    const { defineCustomElements } = await import('@revolist/revogrid/loader');
+    await defineCustomElements();
   }
 
   render() {

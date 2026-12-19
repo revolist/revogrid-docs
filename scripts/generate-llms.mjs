@@ -448,6 +448,24 @@ function firstHeading(content) {
   return content.match(/^#\s+(.+)$/m)?.[1]?.trim();
 }
 
+const planGuidance = [
+  '## Packages and licensing',
+  '',
+  '- The core data grid is MIT-licensed. Check the [feature table](https://rv-grid.com/pro/feature-table) before choosing a paid grid plan.',
+  '- Pivot, Gantt, Scheduler and Kanban require Pro Advanced or Enterprise. Check [current plans and per-developer pricing](https://rv-grid.com/pricing).',
+  '- For a [public trial](https://rv-grid.com/trial), run `npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project` in the project root, then `npm install @revolist/revogrid @revolist/rv-pro-trial`. No login or key is needed. Evaluation only.',
+  '- Import FormulaPlugin or PaginationPlugin from `@revolist/rv-pro-trial`. Load `@revolist/rv-pro-trial/styles.css`. The Core loader is `@revolist/revogrid/loader`.',
+  '- For standalone products also install the selected trial, import its plugin from that package and load its `/styles.css` export:',
+  '  - PivotPlugin — `@revolist/pivot-trial`',
+  '  - GanttPlugin — `@revolist/gantt-trial`',
+  '  - EventSchedulerPlugin — `@revolist/scheduler-trial`',
+  '  - KanbanPlugin — `@revolist/kanban-trial`',
+  '- The [starter](https://github.com/revolist/revogrid-pro-trial) uses npm aliases. Its paid import names require those aliases during evaluation. For direct trial installs use the names above.',
+  '- Before production, configure [licensed access](https://pro.rv-grid.com/guides/installation-npm/), replace trial dependencies and update direct imports including CSS. Pro becomes `@revolist/revogrid-pro`. Strip `-trial` from standalone product names. Check the lockfile and rebuild.',
+  '- For module installation and APIs, use the [Pro documentation index](https://pro.rv-grid.com/llms.txt).',
+  '',
+];
+
 function pageGroup(page) {
   if (page.route === '/' || page.route.includes('-data-grid')) {
     return 'Overview and Framework Landing Pages';
@@ -457,7 +475,7 @@ function pageGroup(page) {
     return 'Live Demos';
   }
 
-  if (page.route.startsWith('/pro')) {
+  if (page.route === '/kanban' || page.route.startsWith('/pro')) {
     return 'RevoGrid Pro';
   }
 
@@ -518,6 +536,7 @@ function buildLlmsIndex(pages) {
     '- Agent setup guide: https://rv-grid.com/guide/mcp',
     '- Full docs export: https://rv-grid.com/llms-full.txt',
     '',
+    ...planGuidance,
     '## Start Here',
     '',
     ...essentials.map(
@@ -568,6 +587,7 @@ function buildLlmsFull(pages) {
     `Generated from source Markdown for ${siteUrl}.`,
     'Generated type API pages, blog posts, comparison pages, legal policies, and hidden partials are intentionally excluded.',
     '',
+    ...planGuidance,
   ];
 
   for (const page of pages) {

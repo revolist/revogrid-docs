@@ -1,23 +1,23 @@
-## Install your React Data Grid
+## Install RevoGrid in Stencil
 
-Install RevoGrid for React using the following command:
+Install the core Web Component package in your Stencil app. You do not need a React wrapper:
 
 ::: code-group
 
 ```npm
-npm i @revolist/react-datagrid
+npm i @revolist/revogrid
 
 ```
 
 ```pnpm
-pnpm add @revolist/react-datagrid
+pnpm add @revolist/revogrid
 ```
 
 ```yarn
-yarn add @revolist/react-datagrid
+yarn add @revolist/revogrid
 ```
 
 ```bun
-bun add @revolist/react-datagrid
+bun add @revolist/revogrid
 ```
 :::

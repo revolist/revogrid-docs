@@ -10,7 +10,7 @@ tags:
   - Comparison
   - Resource Planning
 image: /blog/revogrid-vs-bryntum-scheduler-2026.png
-imageAlt: RevoGrid Scheduler and Bryntum Scheduler Pro current product comparison
+imageAlt: RevoGrid Scheduler and Bryntum Scheduler Pro product comparison
 outline: deep
 head:
   - - link
@@ -21,7 +21,7 @@ head:
       content: "RevoGrid Scheduler vs Bryntum Scheduler: 2026 Comparison"
   - - meta
     - property: og:description
-      content: A current comparison of RevoGrid Scheduler 2.4.0 and Bryntum Scheduler Pro 7.3.4, focused on real resource-scheduling workflows and product fit.
+      content: A July 2026 review of RevoGrid Scheduler 2.4.0 and Bryntum Scheduler Pro 7.3.4, with links to newer hands-on examples.
   - - meta
     - property: og:url
       content: https://rv-grid.com/blog/revogrid-vs-bryntum-scheduler-2026
@@ -71,8 +71,8 @@ const faqItems = [
     description: 'No. Its July 2026 public implementation imports GanttPlugin and evaluates Gantt task and resource-planning views. RevoGrid Scheduler is a separate EventSchedulerPlugin.',
   },
   {
-    title: 'Why use the current product versions?',
-    description: 'Because the article is intended to support a current buying decision. It compares the documented capabilities of RevoGrid Scheduler 2.4.0 and Bryntum Scheduler Pro 7.3.4; it does not claim a new head-to-head automated benchmark.',
+    title: 'Which product versions does this article review?',
+    description: 'The July 2026 review compares the documented capabilities of RevoGrid Scheduler 2.4.0 and Bryntum Scheduler Pro 7.3.4. The companion examples use newer packages and do not provide a replacement benchmark score.',
   },
   {
     title: 'Is RevoGrid Scheduler a Bryntum Scheduler alternative?',
@@ -97,18 +97,21 @@ const faqItems = [
 
 
 ::: info Disclosure
-We link to [Bryntum's article](https://bryntum.com/blog/revogrid-vs-bryntum-javascript-scheduler-comparison-2026), current product documentation, our public [RevoGrid validation repository](https://github.com/revolist/revogrid-vs-bryntum-scheduling), and the [RevoGrid Scheduler review samples](https://github.com/revolist/revogrid-scheduler-review-samples) used throughout this article. This is a current capability and product-fit comparison, not a shared-code or automated head-to-head benchmark.
+We link to [Bryntum's article](https://bryntum.com/blog/revogrid-vs-bryntum-javascript-scheduler-comparison-2026), current product documentation, our public [RevoGrid validation repository](https://github.com/revolist/revogrid-vs-bryntum-scheduling), and the [RevoGrid Scheduler review samples](https://github.com/revolist/revogrid-scheduler-review-samples) used throughout this article. This is a July 2026 capability and product-fit review, not a shared-code or automated head-to-head benchmark.
 :::
 
-![RevoGrid Scheduler and Bryntum Scheduler Pro current product comparison](/blog/revogrid-vs-bryntum-scheduler-2026.png)
+![RevoGrid Scheduler and Bryntum Scheduler Pro product comparison](/blog/revogrid-vs-bryntum-scheduler-2026.png)
 
 
 
-::: tip RevoGrid source code, samples, and live demo
-Browse the [Scheduler review samples](https://github.com/revolist/revogrid-scheduler-review-samples) for all RevoGrid examples shown in this comparison. The separate [validation repository](https://github.com/revolist/revogrid-vs-bryntum-scheduling) and [live GitHub Pages demo](https://benchmark.rv-grid.com/revogrid-vs-bryntum-scheduling/) demonstrate the distinction between RevoGrid Gantt’s resource-planning view and RevoGrid Scheduler's resource timeline using the same neutral source data. The live demo is public; local installation requires access to the RevoGrid GitHub Packages trial distributions and a package token.
+::: tip Try the scheduling examples
+- <a href="https://benchmark.rv-grid.com/revogrid-vs-bryntum-scheduling/" data-demo-action="article_scheduler_comparison_public_demo">Open the public RevoGrid demo</a> to try the Event Scheduler resource timeline and the separate Gantt resource-planning view in your browser. The hosted demo does not include Bryntum.
+- <a href="https://github.com/revolist/revogrid-vs-bryntum-scheduling#run-locally" data-demo-action="article_scheduler_comparison_local_setup">Run both schedulers locally</a> on the same release-booking fixture. No private registry or package token is required. The local companion uses RevoGrid trial packages and the commercial Bryntum Scheduler Enterprise trial. Do not redistribute that local build.
+
+These examples use newer package versions than the July 2026 product review below. For the examples originally used in the article, see the [Scheduler review samples](https://github.com/revolist/revogrid-scheduler-review-samples).
 :::
 
-Bryntum recently published a detailed [RevoGrid Scheduler vs Bryntum Scheduler comparison](https://bryntum.com/blog/revogrid-vs-bryntum-javascript-scheduler-comparison-2026/). We were pleased to see RevoGrid included. That level of effort gives buyers useful scenarios to evaluate and shows that RevoGrid is now part of serious scheduling comparisons.
+Bryntum published a detailed [RevoGrid Scheduler vs Bryntum Scheduler comparison](https://bryntum.com/blog/revogrid-vs-bryntum-javascript-scheduler-comparison-2026/). We were pleased to see RevoGrid included. That level of effort gives buyers useful scenarios to evaluate and shows that RevoGrid is now part of serious scheduling comparisons.
 
 The article also raises the right kinds of questions. Resource availability, reassignment, overlaps, dependencies, manual scheduling, utilization, and undo are exactly the behaviors teams should validate before selecting a scheduling component.
 
@@ -116,16 +119,15 @@ For buyers evaluating the products today, there is an important scope distinctio
 
 > Bryntum's published comparison mounted RevoGrid's `GanttPlugin` and its resource-planning view. RevoGrid's current event and resource scheduling product is the separate `EventSchedulerPlugin`.
 
-This article therefore focuses on the question buyers actually have today:
+The July 2026 review focuses on a different question:
 
-> **How do the current RevoGrid Scheduler and Bryntum Scheduler Pro compare for a real product being built now?**
+> **How do RevoGrid Scheduler and Bryntum Scheduler Pro compare for operational event and resource scheduling?**
 
 
-This article reviews the current documented capabilities of:
+This article reviews the documented capabilities of these versions as of July 31, 2026:
 
 - **RevoGrid Enterprise 2.4.0** using `EventSchedulerPlugin`;
-- **Bryntum Scheduler Pro 7.3.4**;
-- current documented product capabilities and the correct component mapping for each workflow.
+- **Bryntum Scheduler Pro 7.3.4**.
 
 ## The short answer
 
@@ -135,11 +137,9 @@ Both products can support serious resource-scheduling interfaces, but they come 
 
 **RevoGrid Scheduler** is the stronger fit when scheduling is one part of a larger data-heavy product. It brings event and resource planning into the same grid-native platform used for advanced data screens, Pivot, Gantt, editing, customization, and host-owned application data.
 
-The original `13/13` versus `8/13` score does not answer this current Scheduler-to-Scheduler question because the RevoGrid side mounted `GanttPlugin`, not `EventSchedulerPlugin`.
+The original `13/13` versus `8/13` score does not answer this Scheduler-to-Scheduler question because the RevoGrid side mounted `GanttPlugin`, not `EventSchedulerPlugin`.
 
-## What is being compared now
-
-This article uses a current-product scope.
+## Versions in the July 2026 review {#what-is-being-compared-now}
 
 | | RevoGrid | Bryntum |
 |---|---|---|
@@ -147,11 +147,9 @@ This article uses a current-product scope.
 | Version | `2.4.0` | [`7.3.4`](https://bryntum.com/products/schedulerpro/changelog/) |
 | Main component | `EventSchedulerPlugin` | [`SchedulerPro`](https://bryntum.com/products/schedulerpro/docs/api/SchedulerPro/view/SchedulerPro) |
 | Primary workflow | Shifts, bookings, rooms, equipment, dispatch, resource timelines, operational capacity | Resource scheduling with automatic dependency, calendar, constraint, and utilization logic |
-| Evidence in this article | Current JavaScript Scheduler documentation, API, and implementation contracts | Current product documentation and Bryntum's published comparison |
+| Evidence in this article | JavaScript Scheduler documentation, API, and implementation contracts reviewed in July 2026 | Product documentation reviewed in July 2026 and Bryntum's published comparison |
 
-The goal is to give current buyers evidence about the products they can evaluate and purchase today.
-
-*Versions and documented capabilities reviewed on July 31, 2026.*
+*For an evaluation today, use the newer companion examples linked above and check current product documentation.*
 
 ## First, compare the correct components
 
@@ -209,7 +207,7 @@ The validation repository places both RevoGrid surfaces over the same neutral so
 
 *The interactions shown above are documented with the other article examples in the [RevoGrid Scheduler review samples](https://github.com/revolist/revogrid-scheduler-review-samples).*
 
-A minimal current resource-timeline setup looks like this:
+A minimal resource-timeline setup for the version reviewed looks like this:
 
 ```ts
 import { EventSchedulerPlugin } from '@revolist/scheduler';
@@ -261,7 +259,7 @@ grid.eventSchedulerEvents = [
 ];
 ```
 
-The current JavaScript Scheduler includes:
+The version of JavaScript Scheduler reviewed here includes:
 
 - day, week, month, and `resourceTimeline` views;
 - resource rows and editable event blocks;
@@ -276,7 +274,7 @@ The current JavaScript Scheduler includes:
 
 See the [JavaScript Scheduler documentation](https://pro.rv-grid.com/guides/event-scheduler/introduction/) and [JavaScript Scheduler API](https://pro.rv-grid.com/api/event-scheduler/) for the current contracts.
 
-## Current documented capability comparison
+## Documented capabilities in the July 2026 review {#current-documented-capability-comparison}
 
 A useful comparison should explain not only whether a checkbox exists, but also how each product expects the application to behave.
 
@@ -295,7 +293,7 @@ A useful comparison should explain not only whether a checkbox exists, but also 
 
 This table shows why a single numerical score is not enough. The products overlap, but their default contracts and strongest use cases are not identical.
 
-## Where Bryntum is stronger today
+## Where Bryntum was stronger in the review {#where-bryntum-is-stronger-today}
 
 Bryntum Scheduler Pro deserves credit for the depth of its specialist scheduling product.
 
@@ -384,7 +382,7 @@ Those categories should not all become a simple failed scenario.
 
 This article therefore does not turn those categories into a replacement score. A new head-to-head score would require both products to be implemented against the same neutral scenarios and tested under the same published methodology.
 
-The [RevoGrid Scheduler validation repository](https://github.com/revolist/revogrid-vs-bryntum-scheduling) contains two RevoGrid surfaces: the `GanttPlugin` resource-planning view and the `EventSchedulerPlugin` resource timeline. Three browser tests validate that distinction and selected JavaScript Scheduler behaviors. It does not contain a current Bryntum 7.3.4 implementation.
+The [validation repository](https://github.com/revolist/revogrid-vs-bryntum-scheduling) now includes two event timelines on the same fixture and a separate RevoGrid Gantt reference. Its [coverage matrix](https://github.com/revolist/revogrid-vs-bryntum-scheduling/blob/main/docs/article-coverage.md) explains what the automated checks do and do not cover. This newer evaluation is not a rerun of the July 2026 versions or a replacement for the original score.
 
 ## Is RevoGrid Scheduler a Bryntum Scheduler alternative?
 
@@ -412,12 +410,12 @@ Bryntum's comparison contains valuable engineering work, and Bryntum Scheduler P
 
 Its broad conclusion about RevoGrid Scheduler is nevertheless incomplete because the RevoGrid side used `GanttPlugin` and did not evaluate the current `EventSchedulerPlugin`.
 
-For a current buying decision, the correct comparison is:
+For the July 2026 versions discussed here, the like-for-like comparison is:
 
 - RevoGrid Scheduler `2.4.0` versus Bryntum Scheduler Pro `7.3.4` for event and resource scheduling;
 - RevoGrid Gantt versus Bryntum Gantt or Scheduler Pro for dependency-driven project planning.
 
-This article does not assign a replacement benchmark score because we have not run both products through a shared automated test suite. Its purpose is to correct the component mapping and help teams choose the right products for their own prototype.
+This article does not assign a replacement benchmark score. The companion's browser checks verify specific behaviors and are not a rerun of Bryntum's methodology. The goal is to correct the component mapping and help teams choose what to prototype.
 
 ::: tip Evaluate the correct RevoGrid component
 Use [JavaScript Scheduler](/jsscheduler/) for shifts, bookings, rooms, machines, dispatch, and resource timelines. Use [RevoGrid Gantt](/gantt/) for task hierarchy, dependencies, constraints, critical path, baselines, and project scheduling.
@@ -428,7 +426,7 @@ Ready to test the current product with your own workflow? [Start a RevoGrid tria
 ## Materials and source code
 
 - [RevoGrid Scheduler review samples](https://github.com/revolist/revogrid-scheduler-review-samples) — all RevoGrid examples and supporting materials used in this comparison.
-- [RevoGrid Scheduler validation repository](https://github.com/revolist/revogrid-vs-bryntum-scheduling) and [live demo](https://benchmark.rv-grid.com/revogrid-vs-bryntum-scheduling/) — the Gantt resource-planning and JavaScript Scheduler resource-timeline validation surfaces.
+- [Shared fixture and local setup](https://github.com/revolist/revogrid-vs-bryntum-scheduling#run-locally) for both event schedulers, and the [public RevoGrid demo](https://benchmark.rv-grid.com/revogrid-vs-bryntum-scheduling/) for the RevoGrid Scheduler and Gantt views.
 - [RevoGrid Scheduler documentation](https://pro.rv-grid.com/guides/event-scheduler/introduction/) and [API reference](https://pro.rv-grid.com/api/event-scheduler/) — current documented RevoGrid contracts.
 - [Bryntum's published comparison](https://bryntum.com/blog/revogrid-vs-bryntum-javascript-scheduler-comparison-2026/), [Scheduler Pro product page](https://bryntum.com/products/schedulerpro/), and [changelog](https://bryntum.com/products/schedulerpro/changelog/) — primary Bryntum materials reviewed for this article.
 
