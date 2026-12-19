@@ -31,7 +31,7 @@ for (const width of [390, 495, 1440]) {
       expect(badgeBox.y).toBeLessThan(titleBox.y + titleBox.height);
       expect(badgeBox.x).toBeGreaterThan(titleBox.x + titleBox.width);
       const cta = (await actions
-        .getByRole('link', { name: 'Try it', exact: true })
+        .getByRole('link', { name: 'Use in your app', exact: true })
         .boundingBox())!;
       expect(Math.abs(cta.y - boxes[0]!.y)).toBeLessThan(2);
       expect(cta.x + cta.width).toBeLessThanOrEqual(width);
@@ -85,7 +85,7 @@ test('Demo fills the mobile viewport without rounded outer surfaces', async ({
     .getByRole('button', { name: 'Code' })
     .boundingBox())!;
   const tryBox = (await actions
-    .getByRole('link', { name: 'Try it', exact: true })
+    .getByRole('link', { name: 'Use in your app', exact: true })
     .boundingBox())!;
   expect(Math.abs(codeBox.y - tryBox.y)).toBeLessThan(2);
   expect(tryBox.x).toBeGreaterThan(codeBox.x);

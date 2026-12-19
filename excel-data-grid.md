@@ -24,8 +24,9 @@ excelLanding:
     titleLine: just like that
     snap: Snap!
     description: Formulas, editing, copy & paste, filtering, formatting, and workbook controls — all inside a virtualized JavaScript data grid.
-    primary: { label: Demos, href: /demo/ }
-    secondary: { label: Read documentation →, href: /guide/cell/formula }
+    primary: { label: Try the Excel Workbook, href: /demo/excel }
+    secondary: { label: Start free trial, href: /trial }
+    trialNote: Free Pro trial · No registration · No license key required
     facts:
       - { value: 100+, label: Excel-like functions }
       - { value: Unlimited, label: virtualized rows }
@@ -170,7 +171,7 @@ excelLanding:
     eyebrow: Build spreadsheet-grade product workflows
     title: Give users the data workflows they already know
     description: Evaluate formulas, editing, workbook export, filtering, formatting, and virtualized scale inside your own application.
-    primary: { label: Demos, href: /demo/ }
+    primary: { label: Try the Excel Workbook, href: /demo/excel }
     secondary: { label: Read documentation →, href: /guide/cell/formula }
     footnote: MIT Core · Pro modules available · No per-deployment fee
 head:

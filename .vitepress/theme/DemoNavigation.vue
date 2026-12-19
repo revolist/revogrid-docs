@@ -204,6 +204,13 @@ const featureGroups = [
     label: 'Showcases',
     icon: 'app',
     items: [
+      createItem(
+        'excel-workbook',
+        'Excel Workbook',
+        PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
+        'grid',
+        ['Spreadsheet', 'Formulas', 'XLSX'],
+      ),
       ...ADVANCED_GRID_SHOWCASES.filter(
         ({ id }) =>
           id !== 'service-visits' &&
@@ -231,13 +238,6 @@ const featureGroups = [
         PRODUCT_CATALOG.demos.excel.pageUrl,
         'users',
         ['Excel', 'Spreadsheet', 'Data grid'],
-      ),
-      createItem(
-        'excel-workbook',
-        'Excel Workbook',
-        PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
-        'grid',
-        ['Spreadsheet', 'Formulas', 'XLSX'],
       ),
       createItem(
         'service-visits',

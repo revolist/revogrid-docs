@@ -21,7 +21,7 @@ const useCases: GanttUseCase[] = [
       'Bring work orders, shop-floor status, dependencies, baselines, and customer delivery commitments into the operational screen planners already use.',
     question:
       'Which work order needs attention before the delivery promise moves?',
-    image: '/img/gantt-use-cases/erp.webp?v=20260808-polished',
+    image: '/img/gantt-use-cases/erp.webp?v=erp-412',
     articleHref: '/gantt/erp-gantt',
     articleLabel: 'Read the ERP guide',
     liveHref: 'https://gantt.rv-grid.com/?use-case=industry-erp',

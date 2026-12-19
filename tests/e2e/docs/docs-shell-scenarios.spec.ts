@@ -159,6 +159,31 @@ test.describe('shared docs shell scenarios', () => {
     );
   });
 
+  test('the Excel landing page features the first workbook showcase', async ({
+    page,
+  }) => {
+    await page.goto('/excel-data-grid', { waitUntil: 'domcontentloaded' });
+    const callsToAction = page.locator('.excel-landing').getByRole('link', {
+      name: 'Try the Excel Workbook',
+      exact: true,
+    });
+    await expect(callsToAction).toHaveCount(2);
+    await expect(callsToAction.first()).toHaveAttribute('href', '/demo/excel');
+    await expect(callsToAction.last()).toHaveAttribute('href', '/demo/excel');
+    await callsToAction.first().click();
+    await expect(page).toHaveURL(/\/demo\/excel$/);
+
+    const navigation = page.getByRole('complementary', {
+      name: 'Demo examples',
+    });
+    const showcases = navigation.locator('section').filter({
+      has: page.getByRole('button', { name: 'Showcases', exact: true }),
+    });
+    const firstShowcase = showcases.getByRole('link').first();
+    await expect(firstShowcase).toHaveText(/Excel Workbook/);
+    await expect(firstShowcase).toHaveAttribute('href', '/demo/excel');
+  });
+
   test('demo search lists Excel Workbook and Collaboration separately', async ({
     page,
   }) => {

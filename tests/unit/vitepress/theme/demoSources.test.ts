@@ -628,10 +628,7 @@ test('keeps planning tabs simple and leaves only working shared top actions', ()
   assert.doesNotMatch(vueSource, /name="bookOpen"\/>Docs/);
   assert.match(layout, /:aria-label="embeddedHeader \? \'Code\' : undefined"/);
   assert.doesNotMatch(layout, /name="bookOpen"\/>Docs/);
-  assert.match(
-    layout,
-    /name="github"\s*\/>[\s\S]*?embeddedHeader \? \'Try it\' : \'Try in your app\'/,
-  );
+  assert.match(layout, /name="github"\s*\/>[\s\S]*?Use in your app/);
   assert.match(
     layout,
     /demo-page-header-link\s*\{[^}]*width:\s*96px[^}]*justify-content:\s*center/,

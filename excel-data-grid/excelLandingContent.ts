@@ -26,6 +26,7 @@ export interface ExcelLandingContent {
     description: string;
     primary: ExcelLinkContent;
     secondary: ExcelLinkContent;
+    trialNote: string;
     facts: Array<{ value: string; label: string }>;
     aside: string;
     previewLabel: string;

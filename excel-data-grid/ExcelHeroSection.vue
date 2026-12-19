@@ -27,10 +27,11 @@
           <ProDocButton :href="content.primary.href" arrow>{{
             content.primary.label
           }}</ProDocButton>
-          <a class="excel-text-link" :href="content.secondary.href">{{
+          <ProDocButton variant="secondary" :href="content.secondary.href">{{
             content.secondary.label
-          }}</a>
+          }}</ProDocButton>
         </div>
+        <small class="excel-hero__trial">{{ content.trialNote }}</small>
         <div class="excel-hero__proof" aria-label="Product facts">
           <span v-for="fact in content.facts" :key="fact.label"
             ><strong>{{ fact.value }}</strong> {{ fact.label }}</span

@@ -20,7 +20,7 @@ test('opens the Construction Operations showcase and retains its filters when ch
     page.getByRole('heading', { name: demoTitle, level: 1 }),
   ).toBeVisible();
   await expect(
-    page.getByRole('link', { name: 'Try it', exact: true }),
+    page.getByRole('link', { name: 'Use in your app', exact: true }),
   ).toBeVisible();
 
   const workspace = page.getByRole('region', { name: regionName });

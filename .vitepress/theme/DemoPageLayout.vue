@@ -78,7 +78,7 @@
             :href="primaryCtaHref"
             @click="trackCta('header', 'try_in_project')"
           >
-            {{ embeddedHeader ? 'Try it' : 'Try in your app' }}
+            Use in your app
           </a>
         </div>
       </Teleport>

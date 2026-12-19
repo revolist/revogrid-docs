@@ -71,7 +71,7 @@ test('Ads Analytics keeps its desktop toolbar and header actions aligned', async
     Math.abs((await search.boundingBox())!.y - (await filter.boundingBox())!.y),
   ).toBeLessThan(5);
   await expect(
-    demo.getByRole('link', { name: 'Try it', exact: true }),
+    demo.getByRole('link', { name: 'Use in your app', exact: true }),
   ).toBeVisible();
   await expect(
     demo.locator('.workbench-stat').nth(3).locator('small'),
@@ -97,7 +97,7 @@ for (const [slug, title, action] of [
       (await heading.boundingBox())!.x,
     );
     await expect(
-      demo.getByRole('link', { name: 'Try it', exact: true }),
+      demo.getByRole('link', { name: 'Use in your app', exact: true }),
     ).toBeVisible();
   });
 }
@@ -310,7 +310,9 @@ test('Growth Explorer keeps search and filter controls in its header', async ({
   const columns = heading.getByRole('button', { name: 'Columns', exact: true });
   const exportButton = heading.getByRole('button', { name: 'Export XLSX' });
   await expect(search).toBeVisible();
-  await expect(docsActions.getByRole('link', { name: 'Try it' })).toBeVisible();
+  await expect(
+    docsActions.getByRole('link', { name: 'Use in your app' }),
+  ).toBeVisible();
   const [titleBox, actionsBox, searchBox, columnsBox, exportBox] =
     await Promise.all(
       [title, docsActions, search, columns, exportButton].map((control) =>

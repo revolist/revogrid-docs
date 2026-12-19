@@ -332,7 +332,7 @@ ganttLanding:
         cta: Open the Construction Operations demo
       - title: ERP
         description: Add work orders, production plans, delivery milestones, and dependency-aware timelines to enterprise resource planning screens.
-        media: /img/gantt-use-cases/previews/erp.webp
+        media: /img/gantt-use-cases/previews/erp.webp?v=erp-412
         mediaAlt: Real RevoGrid Gantt ERP view with work orders, production status, linked operations, an approved baseline, and delivery commitments
         href: /gantt/erp-gantt
         cta: Explore ERP planning
