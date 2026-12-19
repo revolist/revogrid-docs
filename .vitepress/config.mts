@@ -725,7 +725,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         '@braintree/sanitize-url',
         'dayjs',
         'debug',
-        'exceljs',
         'cytoscape-cose-bilkent',
         'cytoscape',
         'numeral',

@@ -84,7 +84,8 @@
               :disabled="fileBusy"
               @click="download"
             >
-              <FontAwesomeSvgIcon name="arrowDown" /> Export .xlsx
+              <FontAwesomeSvgIcon name="arrowDown" />
+              {{ importedFilename ? 'Export sheet .xlsx' : 'Export .xlsx' }}
             </button>
           </div>
         </div>
@@ -94,6 +95,7 @@
           v-if="importedComponent"
           ref="importedEditor"
           :visible="Boolean(importedFilename)"
+          :busy="fileBusy"
         />
         <div v-show="!importedFilename">
           <div
@@ -412,8 +414,8 @@
         <li>
           <span>2</span>
           <p>
-            <strong>Real .xlsx files.</strong> Try a small workbook in the
-            preview, or export the example and open it in Excel.
+            <strong>Real .xlsx files.</strong> Preview values from your
+            workbook, or export the worked example and open it in Excel.
           </p>
         </li>
         <li>
@@ -1129,14 +1131,16 @@ async function onFileInput(event: Event) {
     ).default;
     await nextTick();
     const editor = importedEditor.value;
-    if (!editor) throw new Error('Could not start the workbook editor.');
+    if (!editor) throw new Error('Could not start the workbook preview.');
     await editor.open(file);
     importedFilename.value = file.name;
-    notice.value = 'Workbook opened in this browser.';
+    notice.value = 'Worksheet values loaded in this browser.';
   } catch (error) {
     if (!importedFilename.value) importedComponent.value = undefined;
     notice.value =
-      error instanceof Error ? error.message : 'Could not open this workbook.';
+      error instanceof RangeError
+        ? 'This workbook is too large to preview.'
+        : 'Could not read worksheet values from this file.';
   } finally {
     fileBusy.value = false;
   }
@@ -1155,7 +1159,7 @@ async function download() {
       if (!importedEditor.value)
         throw new Error('Could not export this workbook.');
       await importedEditor.value.exportFile(importedFilename.value);
-      notice.value = 'Workbook downloaded.';
+      notice.value = 'Worksheet values downloaded.';
       return;
     }
     const { exportPreviewWorkbook } = await import('./excelHeroFiles');

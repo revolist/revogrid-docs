@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
-import ExcelJS from 'exceljs';
+import readWorkbook from 'read-excel-file/node';
+import writeWorkbook from 'write-excel-file/node';
 
 test('Excel landing preview evaluates cross-sheet edits and preserves undo', async ({
   page,
@@ -37,6 +38,13 @@ test('Excel landing preview exports and reimports a workbook and rejects the wro
   const file = workbook.locator('input[type="file"]');
   const path = await download.path();
   if (!path) throw new Error('Workbook download did not produce a file');
+  const saved = await readWorkbook(path);
+  expect(saved.map(({ sheet }) => sheet)).toEqual([
+    'Summary',
+    'Revenue',
+    'Costs',
+  ]);
+  expect(saved[0].data[7][4]).toBe(171950);
   const fs = await import('node:fs/promises');
   await file.setInputFiles({
     name: 'round-trip.xlsx',
@@ -47,7 +55,7 @@ test('Excel landing preview exports and reimports a workbook and rejects the wro
   await expect(
     workbook
       .getByRole('status')
-      .filter({ hasText: 'Workbook opened in this browser.' }),
+      .filter({ hasText: 'Worksheet values loaded in this browser.' }),
   ).toBeVisible();
   const imported = workbook.locator('.xl-imported-workbook');
   const nativeGrid = imported.locator('revo-grid');
@@ -74,59 +82,97 @@ test('Excel landing preview exports and reimports a workbook and rejects the wro
   ).toBeVisible();
 });
 
-test('imported workbooks use native Pro worksheet editing and export', async ({
+test('Excel landing reads typed workbook values and exports the selected sheet only', async ({
   page,
 }) => {
-  const author = new ExcelJS.Workbook();
-  const summary = author.addWorksheet('Overview');
-  summary.mergeCells('A1:B1');
-  summary.getCell('A1').value = 'Native merged title';
-  summary.getCell('A1').font = { bold: true, color: { argb: 'FFAA0066' } };
-  summary.getCell('A2').value = { formula: "'Hidden'!A1*2", result: 10 };
-  author.addWorksheet('Costs').getCell('A1').value = 'Costs sheet loaded';
-  author.addWorksheet('Hidden', { state: 'hidden' }).getCell('A1').value = 5;
-
+  const author = await writeWorkbook([
+    {
+      sheet: 'Overview',
+      data: [
+        ['  Typed value  ', false, 0],
+        [{ type: 'Formula', value: '1+1' }, '=not-a-formula'],
+      ],
+    },
+    {
+      sheet: 'Costs',
+      data: [
+        [
+          'Costs sheet loaded',
+          149.5,
+          false,
+          { value: new Date('2026-01-15T00:00:00Z'), format: 'yyyy-mm-dd' },
+        ],
+      ],
+    },
+  ]).toBuffer();
+  const workbookType =
+    'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
   await page.goto('/excel-data-grid');
   const hero = page.locator('#workbook');
-  await hero.locator('input[type="file"]').setInputFiles({
+  const input = hero.locator('input[type="file"]');
+  await input.setInputFiles({
     name: 'authored.xlsx',
-    mimeType:
-      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    buffer: Buffer.from(await author.xlsx.writeBuffer()),
+    mimeType: workbookType,
+    buffer: author,
   });
-  await expect(
-    hero.getByRole('status').filter({
-      hasText: 'Workbook opened in this browser.',
-    }),
-  ).toBeVisible();
+  await expect(hero.locator('.xl-workbook-notice')).toContainText(
+    'Worksheet values loaded',
+  );
   const imported = hero.locator('.xl-imported-workbook');
-  const tabs = imported.locator('.xl-imported-tabs');
+  const tabs = imported.getByRole('group', { name: 'Imported worksheets' });
   const grid = imported.locator('revo-grid');
+  await expect(grid.getByText('Typed value', { exact: true })).toBeVisible();
+  await expect(grid.getByText('=not-a-formula', { exact: true })).toBeVisible();
+  await expect(grid.getByText('0', { exact: true })).toBeVisible();
   await expect(
-    grid.getByText('Native merged title', { exact: true }),
+    imported.getByText('Values only.', { exact: false }),
   ).toBeVisible();
-  await expect(tabs.getByText('Hidden', { exact: true })).toHaveCount(0);
-  await tabs.getByText('Costs', { exact: true }).click();
+
+  await tabs.getByRole('button', { name: 'Costs' }).click();
   await expect(
     grid.getByText('Costs sheet loaded', { exact: true }),
   ).toBeVisible();
-  await tabs.getByText('Overview', { exact: true }).click();
-  await expect(grid.getByText('10', { exact: true })).toBeVisible();
+  await input.setInputFiles({
+    name: 'broken.xlsx',
+    mimeType: workbookType,
+    buffer: Buffer.from('not an XLSX archive'),
+  });
+  await expect(hero.locator('.xl-workbook-notice')).toContainText(
+    'Could not read',
+  );
+  await expect(
+    grid.getByText('Costs sheet loaded', { exact: true }),
+  ).toBeVisible();
+  await expect(tabs.getByRole('button', { name: 'Costs' })).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
 
   const [download] = await Promise.all([
     page.waitForEvent('download'),
-    hero.getByRole('button', { name: 'Export .xlsx', exact: true }).click(),
+    hero
+      .getByRole('button', { name: 'Export sheet .xlsx', exact: true })
+      .click(),
   ]);
-  expect(download.suggestedFilename()).toBe('authored.xlsx');
+  expect(download.suggestedFilename()).toBe('authored-Costs.xlsx');
   const file = await download.path();
-  if (!file) throw new Error('Workbook download did not produce a file');
-  const saved = new ExcelJS.Workbook();
-  await saved.xlsx.readFile(file);
-  expect(saved.getWorksheet('Overview')?.getCell('B1').master.address).toBe(
-    'A1',
-  );
-  expect(saved.getWorksheet('Overview')?.getCell('A1').font.bold).toBe(true);
-  expect(saved.getWorksheet('Hidden')?.state).toBe('hidden');
+  if (!file) throw new Error('Worksheet download did not produce a file');
+  expect(await readWorkbook(file)).toEqual([
+    {
+      sheet: 'Costs',
+      data: [
+        ['Costs sheet loaded', 149.5, false, new Date('2026-01-15T00:00:00Z')],
+      ],
+    },
+  ]);
+
+  await input.setInputFiles({
+    name: 'replacement.xlsx',
+    mimeType: workbookType,
+    buffer: await writeWorkbook([['Replacement']]).toBuffer(),
+  });
+  await expect(grid.getByText('Replacement', { exact: true })).toBeVisible();
+  await expect(tabs.getByRole('button', { name: 'Costs' })).toHaveCount(0);
 });
 
 test('Excel landing keeps keyboard selection, dialogs and reduced motion', async ({

@@ -1,36 +1,43 @@
-import type { Workbook } from 'exceljs';
-import excelJsUrl from 'exceljs/dist/exceljs.min.js?url';
+import writeXlsxFile, { type CellObject } from 'write-excel-file/browser';
 import { type PreviewResults, type WorkbookSheet } from './excelHeroWorkbook';
 
-type ExcelJsModule = { Workbook: new () => Workbook };
-type ExcelJsWindow = Window & { ExcelJS?: ExcelJsModule };
-let loader: Promise<ExcelJsModule> | undefined;
+const spreadsheetNamespace =
+  'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
 
-/** Load the installed browser distribution only when the user opens or saves XLSX. */
-export function loadExcelJs(): Promise<ExcelJsModule> {
-  const browser = window as ExcelJsWindow;
-  loader ??= new Promise<ExcelJsModule>((resolve, reject) => {
-    const script = document.createElement('script');
-    const previous = browser.ExcelJS;
-    script.src = excelJsUrl;
-    script.onload = () => {
-      const exceljs = browser.ExcelJS;
-      if (previous) browser.ExcelJS = previous;
-      else delete browser.ExcelJS;
-      script.remove();
-      if (exceljs?.Workbook) resolve(exceljs);
-      else reject(new Error('Could not load the workbook tools.'));
-    };
-    script.onerror = () => {
-      script.remove();
-      reject(new Error('Could not load the workbook tools.'));
-    };
-    document.head.append(script);
-  }).catch((error: unknown) => {
-    loader = undefined;
-    throw error;
-  });
-  return loader;
+function addPreviewFormulaResults(
+  xml: string,
+  rows: PreviewResults[string] | undefined,
+) {
+  const sheet = new DOMParser().parseFromString(xml, 'application/xml');
+  for (const formula of sheet.getElementsByTagNameNS(
+    spreadsheetNamespace,
+    'f',
+  )) {
+    const cell = formula.parentElement;
+    const match = /^([A-Z]+)(\d+)$/.exec(cell?.getAttribute('r') ?? '');
+    if (!cell || !match) continue;
+    const col = [...match[1]].reduce(
+      (n, c) => n * 26 + c.charCodeAt(0) - 64,
+      0,
+    );
+    const result = rows?.[Number(match[2]) - 1]?.[col - 1];
+    let type = '';
+    let value: string;
+    if (typeof result === 'number' && Number.isFinite(result))
+      value = String(result);
+    else if (typeof result === 'boolean') {
+      type = 'b';
+      value = result ? '1' : '0';
+    } else if (typeof result === 'string' && !result.startsWith('#')) {
+      type = 'str';
+      value = result;
+    } else continue;
+    if (type) cell.setAttribute('t', type);
+    const cached = sheet.createElementNS(spreadsheetNamespace, 'v');
+    cached.textContent = value;
+    cell.append(cached);
+  }
+  return new XMLSerializer().serializeToString(sheet);
 }
 
 export async function exportPreviewWorkbook(
@@ -50,74 +57,63 @@ export async function exportPreviewWorkbook(
     }
   >,
 ) {
-  const { Workbook } = await loadExcelJs();
-  const workbook = new Workbook();
-  workbook.calcProperties.fullCalcOnLoad = true;
-  for (const sheet of sheets) {
-    const worksheet = workbook.addWorksheet(sheet.name);
-    sheet.cells.forEach((row, index) => {
-      row.forEach((value, col) => {
-        const cell = worksheet.getCell(index + 1, col + 1);
+  const workbook = sheets.map((sheet) => ({
+    sheet: sheet.name,
+    data: sheet.cells.map((row, index) =>
+      row.map((value, col): CellObject => {
         const key = `${sheet.name}:${index}:${col}`;
-        const format = formats[key];
-        if (format) cell.numFmt = format;
+        const cell: CellObject =
+          typeof value === 'string' && value.startsWith('=')
+            ? { type: 'Formula', value: value.slice(1) }
+            : { value: value ?? undefined };
+        if (formats[key]) cell.format = formats[key];
         else if (index > 0) {
           if ((col >= 2 && col <= 4) || (col === 5 && sheet.name === 'Revenue'))
-            cell.numFmt = '$#,##0';
+            cell.format = '$#,##0';
           else if (
             col === 5 &&
             index <= 6 &&
             ['Summary', 'Costs'].includes(sheet.name)
           )
-            cell.numFmt = '0.0%';
+            cell.format = '0.0%';
         }
         const style = styles[key];
         if (style) {
-          const { font, fill, bold, italic, underline, strike } = style;
-          cell.font = {
-            ...cell.font,
-            ...(font ? { name: font === 'Monospace' ? 'Consolas' : font } : {}),
-            ...(bold === undefined ? {} : { bold }),
-            ...(italic === undefined ? {} : { italic }),
-            ...(underline === undefined ? {} : { underline }),
-            ...(strike === undefined ? {} : { strike }),
-          };
-          if (fill !== undefined)
-            cell.fill = fill
-              ? {
-                  type: 'pattern',
-                  pattern: 'solid',
-                  fgColor: { argb: 'FFE4F5EA' },
-                }
-              : { type: 'pattern', pattern: 'none' };
+          if (style.font)
+            cell.fontFamily =
+              style.font === 'Monospace' ? 'Consolas' : style.font;
+          if (style.bold) cell.fontWeight = 'bold';
+          if (style.italic) cell.fontStyle = 'italic';
+          if (style.underline)
+            cell.textDecoration = {
+              underline: true,
+              strikethrough: style.strike,
+            };
+          else if (style.strike) cell.textDecoration = { strikethrough: true };
+          if (style.fill) cell.backgroundColor = '#E4F5EA';
         }
-        if (typeof value === 'string' && value.startsWith('=')) {
-          const result = results[sheet.name]?.[index]?.[col];
-          cell.value = {
-            formula: value.slice(1),
-            result:
-              typeof result === 'number' ||
-              typeof result === 'boolean' ||
-              result instanceof Date ||
-              (typeof result === 'string' && !result.startsWith('#'))
-                ? result
-                : undefined,
-          };
-        } else {
-          cell.value = value;
-        }
-      });
-    });
-  }
-  const bytes = await workbook.xlsx.writeBuffer();
-  const url = URL.createObjectURL(
-    new Blob([new Uint8Array(bytes)], {
-      type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-    }),
-  );
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = filename;
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+        return cell;
+      }),
+    ),
+  }));
+  // The demo already calculates these results. Store them so values-only
+  // readers can show the forecast without waiting for Excel to recalculate.
+  await writeXlsxFile(workbook, {
+    features: [
+      {
+        files: {
+          transform: {
+            'xl/worksheets/sheet{id}.xml': {
+              transform(xml, _options, { sheetIndex }) {
+                return addPreviewFormulaResults(
+                  xml,
+                  results[sheets[sheetIndex]?.name],
+                );
+              },
+            },
+          },
+        },
+      },
+    ],
+  }).toFile(filename);
 }
