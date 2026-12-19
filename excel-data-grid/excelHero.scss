@@ -509,7 +509,7 @@
   }
   .xl-forecast-grid
     .rgCell.xl-native-banded:not([class*='xl-rule--'], .is-reference) {
-    background: color-mix(in srgb, #7762e8 5%, var(--xl-hero-paper));
+    background: color-mix(in srgb, #7762e8 3%, var(--xl-hero-paper));
   }
   .xl-forecast-grid .rgCell.is-numeric {
     text-align: end;
@@ -535,6 +535,17 @@
     outline: 2px solid var(--xl-hero-green);
     outline-offset: -2px;
     animation: xl-hero-cell 250ms ease-out;
+  }
+  .xl-forecast-grid:not(:has(revogr-focus.focused-cell))
+    .rgCell.is-active::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-end: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--xl-hero-green);
+    pointer-events: none;
   }
   .xl-forecast-grid:not(:has(revogr-focus.focused-cell))
     .rgCell.is-active:focus-visible {
@@ -712,14 +723,17 @@
     box-shadow: inset 0 -2px var(--xl-hero-highlight);
     animation: xl-hero-tab 250ms ease-out;
   }
-  .xl-sheet-tabs button i {
-    display: inline-block;
+  .xl-sheet-tabs .rv-worksheet-tabs__color-swatch {
+    position: static;
+    flex: none;
     width: 6px;
     height: 6px;
-    margin-right: 6px;
     border-radius: 50%;
-    background: #e5a54b;
-    vertical-align: 2px;
+  }
+  .xl-open-full .fa-svg-icon {
+    width: 11px;
+    height: 11px;
+    vertical-align: middle;
   }
   .xl-selection-summary {
     gap: 14px;

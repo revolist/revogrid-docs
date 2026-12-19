@@ -48,8 +48,8 @@
               href="/demo/excel"
               class="xl-open-full"
               data-demo-action="excel_hero_open_full_workbook"
-              >Open full screen ↗</a
-            >
+              >Open full screen <FontAwesomeSvgIcon name="expand"
+            /></a>
             <button
               type="button"
               class="rv-btn rv-btn-ghost xl-tool"
