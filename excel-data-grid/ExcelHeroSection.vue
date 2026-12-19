@@ -263,9 +263,25 @@
           </div>
 
           <div class="xl-sheet-scroll">
+            <ExcelForecastGrid
+              ref="forecastGrid"
+              :sheet-name="activeSheet.name"
+              :source="gridRows"
+              :active="selected"
+              :display="gridDisplay"
+              :classes="gridClasses"
+              :formatting="gridFormatting"
+              :visible="!importedFilename"
+              @ready="nativeReady = true"
+              @failed="notice = 'The interactive workbook could not start.'"
+              @select="onGridSelect"
+              @range="gridRange = $event"
+              @edit="onGridEdit"
+            />
             <table
+              v-if="!nativeReady"
               class="xl-sheet-table"
-              :aria-label="activeSheet.name + ' worksheet'"
+              aria-hidden="true"
             >
               <colgroup>
                 <col class="xl-sheet-gutter" />
@@ -303,25 +319,9 @@
                     :key="col"
                     :class="cellClass(row, i)"
                   >
-                    <button
-                      type="button"
-                      :data-cell="col + (row + 1)"
-                      :tabindex="isActive(row, i) ? 0 : -1"
-                      :aria-pressed="isActive(row, i)"
-                      :aria-label="
-                        col +
-                        (row + 1) +
-                        (displayCell(row, i)
-                          ? ': ' + displayCell(row, i)
-                          : ', blank')
-                      "
-                      :style="cellStyle(row, i)"
-                      @click="selectCell(row, i, $event.shiftKey)"
-                      @dblclick="formulaInput?.focus()"
-                      @keydown="onCellKey($event, row, i)"
-                    >
+                    <span class="xl-fallback-cell" :style="cellStyle(row, i)">
                       {{ displayCell(row, i) }}
-                    </button>
+                    </span>
                   </td>
                 </tr>
               </tbody>
@@ -647,6 +647,8 @@ import {
   watch,
   watchPostEffect,
 } from 'vue';
+import type { DataGridFormattingPresetState } from '@revolist/revogrid-pro';
+import ExcelForecastGrid from './ExcelForecastGrid.vue';
 import type ExcelImportedWorkbook from './ExcelImportedWorkbook.vue';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import type { ExcelLandingContent } from './excelLandingContent';
@@ -740,7 +742,9 @@ const sheets = shallowRef(createPreviewWorkbook());
 const results = shallowRef(createPreviewResults());
 const activeIndex = ref(0);
 const selected = ref<Cell>({ row: 7, col: 4 });
-const anchor = ref<Cell | null>(null);
+const gridRange = ref<{ first: Cell; last: Cell } | null>(null);
+const forecastGrid = ref<InstanceType<typeof ExcelForecastGrid>>();
+const nativeReady = ref(false);
 const forecastFilename = 'q3-forecast.xlsx';
 const importedFilename = ref('');
 const filename = computed(() => importedFilename.value || forecastFilename);
@@ -756,8 +760,8 @@ const formulaFocused = ref(false);
 const query = ref('');
 const filterOpen = ref(false);
 const styles = ref<Record<string, Style>>({});
-const undoStack = ref<Edit[]>([]);
-const redoStack = ref<Edit[]>([]);
+const undoStack = ref<Edit[][]>([]);
+const redoStack = ref<Edit[][]>([]);
 const historyHost = ref<HTMLElement>();
 watchPostEffect(() => {
   const host = historyHost.value;
@@ -859,12 +863,13 @@ const percent = (value: number, digits = 1) =>
 const isActive = (row: number, col: number) =>
   selected.value.row === row && selected.value.col === col;
 function isSelected(row: number, col: number) {
-  const a = anchor.value ?? selected.value;
+  const first = gridRange.value?.first ?? selected.value;
+  const last = gridRange.value?.last ?? selected.value;
   return (
-    row >= Math.min(a.row, selected.value.row) &&
-    row <= Math.max(a.row, selected.value.row) &&
-    col >= Math.min(a.col, selected.value.col) &&
-    col <= Math.max(a.col, selected.value.col)
+    row >= Math.min(first.row, last.row) &&
+    row <= Math.max(first.row, last.row) &&
+    col >= Math.min(first.col, last.col) &&
+    col <= Math.max(first.col, last.col)
   );
 }
 const summary = computed(() => {
@@ -872,7 +877,7 @@ const summary = computed(() => {
     numbers = 0,
     sum = 0;
   let allCurrency = true;
-  activeSheet.value.cells.forEach((_, row) =>
+  visibleRows.value.forEach((row) =>
     workbookColumns.forEach((_, col) => {
       if (!isSelected(row, col)) return;
       const value = valueAt(row, col);
@@ -992,6 +997,59 @@ function cellStyle(row: number, col: number) {
     backgroundColor: style.fill ? 'var(--xl-accent-soft)' : undefined,
   };
 }
+const gridRows = computed(() =>
+  visibleRows.value.map((rowId) => ({
+    rowId,
+    A: raw(rowId, 0),
+    B: raw(rowId, 1),
+    C: raw(rowId, 2),
+    D: raw(rowId, 3),
+    E: raw(rowId, 4),
+    F: raw(rowId, 5),
+  })),
+);
+const gridDisplay = computed(() =>
+  activeSheet.value.cells.map((_, row) =>
+    workbookColumns.map((_, col) => displayCell(row, col)),
+  ),
+);
+const gridClasses = computed(() =>
+  activeSheet.value.cells.map((_, row) =>
+    workbookColumns.map((_, col) => cellClass(row, col)),
+  ),
+);
+const gridFormatting = computed<DataGridFormattingPresetState>(() => ({
+  cells: visibleRows.value.flatMap((sourceRow, row) =>
+    workbookColumns.flatMap((_, column) => {
+      const style = styles.value[styleKey(sourceRow, column)];
+      if (
+        !style ||
+        !['bold', 'italic', 'underline', 'strike', 'font', 'fill'].some(
+          (key) => key in style,
+        )
+      )
+        return [];
+      return [
+        {
+          range: { start: { row, column } },
+          format: {
+            appearance: {
+              bold: style.bold,
+              italic: style.italic,
+              underline: style.underline,
+              strike: style.strike,
+              fontFamily:
+                style.font === 'Poppins'
+                  ? 'Poppins, system-ui, sans-serif'
+                  : undefined,
+              fillColor: style.fill ? 'var(--xl-hero-tint)' : undefined,
+            },
+          },
+        },
+      ];
+    }),
+  ),
+}));
 function setStyle<K extends keyof Style>(key: K, value: Style[K]) {
   const coordinates = styleKey(selected.value.row, selected.value.col);
   styles.value[coordinates] = { ...activeStyle.value, [key]: value };
@@ -1004,10 +1062,13 @@ function changeDecimals(change: number) {
     activeStyle.value.decimals ?? (numberMode.value === 'percent' ? 1 : 0);
   setStyle('decimals', Math.min(5, Math.max(0, current + change)));
 }
-function selectCell(row: number, col: number, extend = false) {
-  anchor.value = extend ? (anchor.value ?? selected.value) : null;
+function selectCell(row: number, col: number) {
+  gridRange.value = null;
   selected.value = { row, col };
   draft.value = inputValue();
+}
+function onGridSelect(cell: Cell) {
+  selectCell(cell.row, cell.col);
 }
 function selectSheet(index: number) {
   activeIndex.value = index;
@@ -1032,32 +1093,7 @@ function toggleFilter() {
   if (!filterOpen.value) query.value = '';
 }
 function focusCell() {
-  const table = formulaInput.value?.closest('.xl-sheet-frame');
-  table
-    ?.querySelector<HTMLButtonElement>(`[data-cell="${activeRef.value}"]`)
-    ?.focus();
-}
-function onCellKey(event: KeyboardEvent, row: number, col: number) {
-  const moves: Record<string, [number, number]> = {
-    ArrowUp: [-1, 0],
-    ArrowDown: [1, 0],
-    ArrowLeft: [0, -1],
-    ArrowRight: [0, 1],
-  };
-  const move = moves[event.key];
-  if (move) {
-    event.preventDefault();
-    const rows = visibleRows.value;
-    selectCell(
-      rows[Math.max(0, Math.min(rows.length - 1, rows.indexOf(row) + move[0]))],
-      Math.max(0, Math.min(5, col + move[1])),
-      event.shiftKey,
-    );
-    nextTick(focusCell);
-  } else if (['Enter', 'F2'].includes(event.key)) {
-    event.preventDefault();
-    formulaInput.value?.focus();
-  }
+  void forecastGrid.value?.focusSelection();
 }
 let revision = 0;
 type FormulaCalculator = Parameters<typeof recalculatePreview>[0];
@@ -1075,21 +1111,24 @@ async function calculate(candidate: WorkbookSheet[]): Promise<PreviewResults> {
   const engine = await loadFormulaEngine();
   return recalculatePreview(engine, candidate);
 }
-async function replaceValue(edit: Edit, value: WorkbookValue) {
+async function replaceValues(edits: Edit[], direction: 'before' | 'after') {
   const update = ++revision;
   sheets.value = sheets.value.map((sheet, index) => {
-    if (index !== edit.sheet) return sheet;
+    const sheetEdits = edits.filter((edit) => edit.sheet === index);
+    if (!sheetEdits.length) return sheet;
     const cells = sheet.cells.map((row, i) => {
-      if (i !== edit.row) return row;
+      const rowEdits = sheetEdits.filter((edit) => edit.row === i);
+      if (!rowEdits.length) return row;
       const next = Array.from(
-        { length: Math.max(row.length, edit.col + 1) },
+        { length: workbookColumns.length },
         (_, c) => row[c] ?? null,
       );
-      next[edit.col] = value;
+      for (const edit of rowEdits) next[edit.col] = edit[direction];
       return next;
     });
     return { ...sheet, cells };
   });
+  draft.value = inputValue();
   try {
     const next = await calculate(sheets.value);
     if (update === revision) results.value = next;
@@ -1099,25 +1138,42 @@ async function replaceValue(edit: Edit, value: WorkbookValue) {
         'The formula engine could not load. Refresh the page to try again.';
   }
 }
+function recordEdits(changes: Array<Cell & { value: unknown }>) {
+  const edits = changes.flatMap(({ row, col, value }) => {
+    const before = raw(row, col);
+    const after =
+      typeof value === 'string'
+        ? parseInput(value)
+        : value instanceof Date ||
+            typeof value === 'number' ||
+            typeof value === 'boolean'
+          ? value
+          : null;
+    return Object.is(before, after)
+      ? []
+      : [{ row, col, sheet: activeIndex.value, before, after }];
+  });
+  if (!edits.length) return;
+  undoStack.value.push(edits);
+  redoStack.value = [];
+  void replaceValues(edits, 'after');
+}
+function onGridEdit(changes: Array<Cell & { value: unknown }>) {
+  recordEdits(changes);
+}
 function parseInput(text: string): WorkbookValue {
   const clean = text.trim();
   if (!clean) return null;
   if (/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(clean)) return Number(clean);
   return text;
 }
-async function commitFormula(restore = false) {
+function commitFormula(restore = false) {
   if (fileBusy.value) return;
-  const before = raw(selected.value.row, selected.value.col);
   const changed = draft.value !== inputValue();
-  const after = parseInput(draft.value);
+  const value = draft.value;
   formulaFocused.value = false;
+  if (changed) recordEdits([{ ...selected.value, value }]);
   if (restore) focusCell();
-  if (!changed || Object.is(before, after)) return;
-  const edit = { ...selected.value, sheet: activeIndex.value, before, after };
-  undoStack.value.push(edit);
-  redoStack.value = [];
-  draft.value = String(after ?? '');
-  await replaceValue(edit, after);
 }
 function onFormulaBlur() {
   if (formulaFocused.value) void commitFormula();
@@ -1128,18 +1184,16 @@ function cancelFormula() {
   focusCell();
 }
 function undo() {
-  const edit = undoStack.value.pop();
-  if (!edit) return;
-  redoStack.value.push(edit);
-  void replaceValue(edit, edit.before);
-  draft.value = inputValue();
+  const edits = undoStack.value.pop();
+  if (!edits) return;
+  redoStack.value.push(edits);
+  void replaceValues(edits, 'before');
 }
 function redo() {
-  const edit = redoStack.value.pop();
-  if (!edit) return;
-  undoStack.value.push(edit);
-  void replaceValue(edit, edit.after);
-  draft.value = inputValue();
+  const edits = redoStack.value.pop();
+  if (!edits) return;
+  undoStack.value.push(edits);
+  void replaceValues(edits, 'after');
 }
 async function onFileInput(event: Event) {
   const field = event.target as HTMLInputElement;

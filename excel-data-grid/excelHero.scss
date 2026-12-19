@@ -36,6 +36,16 @@
     outline: 2px solid var(--xl-hero-green);
     outline-offset: 2px;
   }
+  // VitePress adds tabindex=-1 to fragment targets during keyboard navigation.
+  :is(
+    #workbook,
+    #workbook-files,
+    #workbook-formulas,
+    #workbook-formatting,
+    #workbook-worksheets
+  ):focus {
+    outline: none;
+  }
   .xl-page-nav {
     background: var(--xl-hero-paper);
     border-bottom: 1px solid var(--xl-hero-rule);
@@ -448,6 +458,104 @@
     width: 31px;
     height: 30px;
   }
+  .xl-forecast-grid:not(.is-ready) {
+    display: none;
+  }
+  .xl-forecast-grid revo-grid {
+    display: block;
+    width: 100%;
+    height: 348px;
+    color: var(--xl-hero-ink);
+    font-family: var(--xl-mono);
+    font-size: 13px;
+    --revo-grid-background: var(--xl-hero-paper);
+    --revo-grid-text: var(--xl-hero-ink);
+    --revo-grid-foreground: var(--xl-hero-ink);
+    --revo-grid-font-family: var(--xl-mono);
+    --revo-grid-header-bg: var(--xl-hero-soft);
+    --revo-grid-header-height: 28px;
+    --revo-grid-header-padding: 0;
+    --revo-grid-header-color: var(--xl-hero-muted);
+    --revo-grid-header-border: var(--xl-hero-rule);
+    --revo-grid-header-focused-bg: var(--xl-hero-tint);
+    --revo-grid-focused-bg: var(--xl-hero-tint);
+    --revo-grid-cell-padding: 0 10px;
+    --revo-grid-cell-border: var(--xl-hero-rule);
+    --revo-grid-cell-vertical-border: var(--xl-hero-rule);
+    --revo-grid-selection-border: var(--xl-hero-green);
+    --revo-grid-selection-bg: var(--xl-hero-tint);
+  }
+  .xl-forecast-grid .rgHeaderCell .header-content {
+    justify-content: center;
+    text-align: center;
+  }
+  @for $i from 0 through 5 {
+    .xl-forecast-grid[data-active-column='#{$i}']
+      .rgHeaderCell[data-rgcol='#{$i}'][role='columnheader'] {
+      color: var(--xl-hero-link);
+      background: var(--xl-hero-tint);
+      box-shadow: inset 0 -2px var(--xl-hero-highlight);
+    }
+  }
+  .xl-forecast-grid .xl-forecast-row-number {
+    display: block;
+    text-align: center;
+  }
+  .xl-forecast-grid
+    .rgCell.xl-native-banded:not([class*='xl-rule--'], .is-reference) {
+    background: color-mix(in srgb, #7762e8 5%, var(--xl-hero-paper));
+  }
+  .xl-forecast-grid .rgCell.is-numeric {
+    text-align: end;
+  }
+  .xl-forecast-grid .rgCell.xl-native-first-row {
+    background: var(--xl-hero-soft);
+    color: var(--xl-hero-muted);
+  }
+  .xl-forecast-grid .rgCell.is-reference {
+    background: color-mix(
+      in srgb,
+      var(--xl-hero-tint) 62%,
+      var(--xl-hero-paper)
+    );
+    animation: xl-hero-range 300ms ease-out;
+  }
+  .xl-forecast-grid .rgCell.is-reference-left {
+    box-shadow:
+      inset 1px 0 var(--xl-hero-green),
+      inset -1px 0 var(--xl-hero-green);
+  }
+  .xl-forecast-grid:not(:has(revogr-focus.focused-cell)) .rgCell.is-active {
+    outline: 2px solid var(--xl-hero-green);
+    outline-offset: -2px;
+    animation: xl-hero-cell 250ms ease-out;
+  }
+  .xl-forecast-grid:not(:has(revogr-focus.focused-cell))
+    .rgCell.is-active:focus-visible {
+    outline-width: 3px;
+  }
+  .xl-forecast-grid:has(revogr-focus.focused-cell)
+    [role='gridcell']:focus-visible {
+    outline: none;
+  }
+  .xl-forecast-grid revogr-focus.focused-cell {
+    box-shadow: inset 0 0 0 2px var(--xl-hero-green);
+  }
+  .xl-forecast-grid:has([role='gridcell']:focus-visible)
+    revogr-focus.focused-cell {
+    box-shadow: inset 0 0 0 3px var(--xl-hero-green);
+  }
+  .xl-forecast-grid revo-grid:focus-visible {
+    outline: none;
+  }
+  .xl-forecast-cell {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
   .xl-sheet-table {
     width: 100%;
     min-width: 760px;
@@ -493,7 +601,7 @@
   .xl-sheet-table tbody tr:last-child :is(th, td) {
     border-bottom: 0;
   }
-  .xl-sheet-table td button {
+  .xl-sheet-table td .xl-fallback-cell {
     display: block;
     width: 100%;
     height: 32px;
@@ -505,15 +613,8 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .xl-sheet-table td.is-numeric button {
+  .xl-sheet-table td.is-numeric .xl-fallback-cell {
     text-align: end;
-  }
-  .xl-sheet-table td:not(.is-active) button:focus-visible {
-    outline-offset: -2px;
-  }
-  // The selected cell provides its own visible focus ring.
-  .xl-sheet-table td.is-active button:focus-visible {
-    outline: none;
   }
   .xl-sheet-table .is-col-active {
     color: var(--xl-hero-link);

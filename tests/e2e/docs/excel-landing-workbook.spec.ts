@@ -7,7 +7,9 @@ test('Excel landing preview evaluates cross-sheet edits and preserves undo', asy
 }) => {
   await page.goto('/excel-data-grid');
   const workbook = page.locator('#workbook');
-  const summary = workbook.getByRole('table', { name: 'Summary worksheet' });
+  const summary = workbook.locator(
+    '.xl-forecast-grid revo-grid[aria-label="Summary worksheet"]',
+  );
   const history = workbook.getByRole('group', { name: 'History' });
   const undo = history.getByRole('button', { name: 'Undo edit' });
   const redo = history.getByRole('button', { name: 'Redo edit' });
@@ -15,11 +17,11 @@ test('Excel landing preview evaluates cross-sheet edits and preserves undo', asy
   await expect(redo).toBeDisabled();
   await expect(summary.locator('[data-cell="E8"]')).toHaveText('$171,950');
   await workbook.getByRole('button', { name: 'Costs', exact: true }).click();
-  const costs = workbook.getByRole('table', { name: 'Costs worksheet' });
+  const costs = workbook.locator(
+    '.xl-forecast-grid revo-grid[aria-label="Costs worksheet"]',
+  );
   await costs.locator('[data-cell="E2"]').dblclick();
-  const editor = workbook.getByRole('textbox', {
-    name: 'Formula or value for E2',
-  });
+  const editor = costs.locator('revogr-edit input');
   await editor.fill('10000');
   await editor.press('Enter');
   await workbook.getByRole('button', { name: 'Summary', exact: true }).click();
@@ -83,7 +85,9 @@ test('Excel landing preview exports and reimports a workbook and rejects the wro
   await workbook.getByRole('button', { name: 'Back to forecast' }).click();
   await expect(nativeGrid).toHaveCount(0);
   await expect(
-    workbook.getByRole('table', { name: 'Summary worksheet' }),
+    workbook.locator(
+      '.xl-forecast-grid revo-grid[aria-label="Summary worksheet"]',
+    ),
   ).toBeVisible();
 });
 
@@ -220,8 +224,12 @@ test('Excel landing keeps keyboard selection, dialogs and reduced motion', async
   await page.goto('/excel-data-grid', { waitUntil: 'networkidle' });
   const workbook = page.locator('#workbook');
   const cell = workbook.locator('[data-cell="E8"]');
-  await cell.focus();
-  await cell.press('Shift+ArrowUp');
+  await cell.click();
+  const nativeCell = workbook.locator(
+    '[role="gridcell"]:has([data-cell="E8"])',
+  );
+  await expect(nativeCell).toBeFocused();
+  await page.keyboard.press('Shift+ArrowUp');
   await expect(workbook.locator('.xl-selection-summary')).toContainText(
     'count 2',
   );
@@ -254,14 +262,21 @@ test('Excel landing workbook scrolls inside its frame on narrow screens', async 
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/excel-data-grid');
+  const grid = page.locator('.xl-forecast-grid revo-grid');
+  await expect(grid).toBeVisible();
   const metrics = await page.evaluate(() => ({
     outer: document.documentElement.scrollWidth,
     viewport: innerWidth,
-    grid: document.querySelector('.xl-sheet-scroll')!.scrollWidth,
-    frame: document.querySelector('.xl-sheet-scroll')!.clientWidth,
+    gridWidth: document.querySelector('.xl-forecast-grid revo-grid')!
+      .clientWidth,
   }));
   expect(metrics.outer).toBe(metrics.viewport);
-  expect(metrics.grid).toBeGreaterThan(metrics.frame);
+  expect(metrics.gridWidth).toBeLessThan(metrics.viewport);
+  await grid.scrollIntoViewIfNeeded();
+  await grid.evaluate((element: HTMLRevoGridElement) =>
+    element.scrollToColumnProp('F'),
+  );
+  await expect(grid.locator('[data-cell="F4"]')).toBeInViewport();
 });
 
 test('Excel landing applies conditional rule changes only on confirmation', async ({
@@ -269,7 +284,7 @@ test('Excel landing applies conditional rule changes only on confirmation', asyn
 }) => {
   await page.goto('/excel-data-grid');
   const workbook = page.locator('#workbook');
-  const cell = workbook.locator('td:has([data-cell="F3"])');
+  const cell = workbook.locator('.rgCell:has([data-cell="F3"])');
   const rule = page.getByRole('dialog', { name: 'Conditional formatting' });
   const open = workbook.getByRole('button', {
     name: 'Conditional',
@@ -294,7 +309,7 @@ test('Excel landing applies conditional rule changes only on confirmation', asyn
   await expect(cell).not.toHaveClass(/xl-rule--red/);
 });
 
-test('Excel landing workbook anchors have no outline and grid borders are single', async ({
+test('Excel landing retains one cell border and distinguishes keyboard focus', async ({
   page,
 }) => {
   await page.goto('/excel-data-grid');
@@ -305,22 +320,50 @@ test('Excel landing workbook anchors have no outline and grid borders are single
   const workbook = page.locator('#workbook');
   await expect(workbook).toHaveCSS('outline-style', 'none');
 
-  const left = workbook.locator('td:has([data-cell="B3"])');
-  const right = workbook.locator('td:has([data-cell="C3"])');
-  await expect(left).toHaveCSS('border-right-width', '1px');
+  const left = workbook.locator('.rgCell:has([data-cell="B3"])');
+  const right = workbook.locator('.rgCell:has([data-cell="C3"])');
+  await expect(left).toHaveCSS('border-right-width', '0px');
   await expect(right).toHaveCSS('border-left-width', '0px');
-  await expect(left).toHaveCSS('border-bottom-width', '1px');
+  await expect(left).toHaveCSS('border-bottom-width', '0px');
   await expect(left).toHaveCSS('border-top-width', '0px');
+  // The compact theme paints one vertical separator as an inset shadow.
+  await expect(left).toHaveCSS('box-shadow', /-1px 0px 0px 0px inset/);
 
-  const cell = workbook.locator('[data-cell="E8"]');
-  await cell.focus();
-  await expect(cell).toBeFocused();
-  await expect(workbook.locator('td:has([data-cell="E8"])')).toHaveCSS(
-    'outline-width',
-    '2px',
-  );
-  const action = workbook.getByRole('button', { name: 'Use in your app' });
+  const cell = workbook.locator('[role="gridcell"]:has([data-cell="E8"])');
+  await expect(cell).toHaveCSS('outline-width', '2px');
+  const formula = workbook.getByRole('textbox', {
+    name: 'Formula or value for E8',
+  });
+  await formula.focus();
   await page.keyboard.press('Tab');
-  await action.focus();
-  await expect(action).toHaveCSS('outline-width', '2px');
+  await expect(cell).toBeFocused();
+  await expect
+    .poll(() =>
+      cell.evaluate((element) => {
+        if (!element.matches(':focus-visible')) return 'not keyboard focused';
+        const ring = element
+          .closest('revo-grid')
+          ?.querySelector('revogr-focus.focused-cell');
+        return ring
+          ? getComputedStyle(ring).boxShadow.includes('0px 0px 0px 3px') &&
+              getComputedStyle(element).outlineStyle === 'none'
+          : getComputedStyle(element).outlineWidth === '3px';
+      }),
+    )
+    .toBe(true);
+});
+
+test('Excel landing applies workbook toolbar formatting to native grid cells', async ({
+  page,
+}) => {
+  await page.goto('/excel-data-grid');
+  const workbook = page.locator('#workbook');
+  const cell = workbook.locator('.rgCell:has([data-cell="E8"])');
+  await expect(cell).toHaveCSS('font-weight', '400');
+  await workbook.getByRole('button', { name: 'Bold', exact: true }).click();
+  await expect(cell).toHaveCSS('font-weight', '700');
+  await workbook.getByRole('button', { name: 'Costs', exact: true }).click();
+  await expect(cell).toHaveCSS('font-weight', '400');
+  await workbook.getByRole('button', { name: 'Summary', exact: true }).click();
+  await expect(cell).toHaveCSS('font-weight', '700');
 });
