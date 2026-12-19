@@ -7,7 +7,8 @@
   >
     <p class="xl-imported-disclosure">
       Values only. Formulas use their last saved results; formatting and merges
-      are not copied. Export downloads the selected sheet's data.
+      are not copied. Hidden worksheets stay out of the preview. Export
+      downloads the selected sheet's data.
     </p>
     <div ref="gridHost" class="xl-imported-grid"></div>
     <div
@@ -34,7 +35,8 @@
 import { defineCustomElements } from '@revolist/revogrid/loader';
 import {
   ExportExcelPlugin,
-  importXlsxRows,
+  createXlsxWorkbookValuesProvider,
+  importXlsxWorkbookValues,
   type XlsxGridData,
 } from '@revolist/revogrid-pro';
 import { useData } from 'vitepress';
@@ -104,24 +106,10 @@ async function open(file: File) {
   const { default: readWorkbook } = await import(
     'read-excel-file/universal-single-thread'
   );
-  const data = await readWorkbook(file, { trim: false });
-  if (!data.length) throw new Error('This workbook has no worksheets.');
-  if (data.length > 64)
-    throw new RangeError('This workbook has too many worksheets to preview.');
-  const next = [];
-  let remaining = 200_000;
-  for (const { sheet: name, data: rows } of data) {
-    // All worksheets share one parse and one preview cell budget.
-    const mapped = await importXlsxRows(file, {
-      sheet: name,
-      maxCells: Math.max(remaining, 1),
-      readSheet: async () => rows,
-    });
-    remaining -= mapped.columns.length * mapped.source.length;
-    if (remaining < 0)
-      throw new RangeError('This workbook is too large to preview.');
-    next.push({ ...mapped, name });
-  }
+  const next = await importXlsxWorkbookValues(file, {
+    provider: createXlsxWorkbookValuesProvider(readWorkbook),
+    maxBytes: 2 * 1024 * 1024,
+  });
   initialize ??= prepareGrid();
   await initialize;
   // Do not touch the previous workbook unless the replacement parsed completely.

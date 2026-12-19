@@ -85,26 +85,53 @@ test('Excel landing preview exports and reimports a workbook and rejects the wro
 test('Excel landing reads typed workbook values and exports the selected sheet only', async ({
   page,
 }) => {
-  const author = await writeWorkbook([
-    {
-      sheet: 'Overview',
-      data: [
-        ['  Typed value  ', false, 0],
-        [{ type: 'Formula', value: '1+1' }, '=not-a-formula'],
-      ],
-    },
-    {
-      sheet: 'Costs',
-      data: [
-        [
-          'Costs sheet loaded',
-          149.5,
-          false,
-          { value: new Date('2026-01-15T00:00:00Z'), format: 'yyyy-mm-dd' },
+  const author = await writeWorkbook(
+    [
+      {
+        sheet: 'Overview',
+        data: [
+          ['  Typed value  ', false, 0],
+          [{ type: 'Formula', value: '1+1' }, '=not-a-formula'],
         ],
+      },
+      {
+        sheet: 'Costs',
+        data: [
+          [
+            'Costs sheet loaded',
+            149.5,
+            false,
+            { value: new Date('2026-01-15T00:00:00Z'), format: 'yyyy-mm-dd' },
+          ],
+        ],
+      },
+      { sheet: 'Hidden cost', data: [['Hidden data']] },
+      { sheet: 'Very hidden cost', data: [['Very hidden data']] },
+    ],
+    {
+      features: [
+        {
+          files: {
+            transform: {
+              'xl/workbook.xml': {
+                transform(xml) {
+                  return xml
+                    .replace(
+                      'name="Hidden cost"',
+                      'name="Hidden cost" state="hidden"',
+                    )
+                    .replace(
+                      'name="Very hidden cost"',
+                      'name="Very hidden cost" state="veryHidden"',
+                    );
+                },
+              },
+            },
+          },
+        },
       ],
     },
-  ]).toBuffer();
+  ).toBuffer();
   const workbookType =
     'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
   await page.goto('/excel-data-grid');
@@ -121,6 +148,12 @@ test('Excel landing reads typed workbook values and exports the selected sheet o
   const imported = hero.locator('.xl-imported-workbook');
   const tabs = imported.getByRole('group', { name: 'Imported worksheets' });
   const grid = imported.locator('revo-grid');
+  await expect(
+    tabs.getByRole('button', { name: 'Hidden cost', exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    tabs.getByRole('button', { name: 'Very hidden cost', exact: true }),
+  ).toHaveCount(0);
   await expect(grid.getByText('Typed value', { exact: true })).toBeVisible();
   await expect(grid.getByText('=not-a-formula', { exact: true })).toBeVisible();
   await expect(grid.getByText('0', { exact: true })).toBeVisible();
