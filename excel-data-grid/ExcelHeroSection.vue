@@ -53,6 +53,15 @@
             <button type="button" class="xl-tool" @click="showEmbed">
               <FontAwesomeSvgIcon name="code" /> Use in your app
             </button>
+            <button
+              v-if="importedFilename"
+              type="button"
+              class="xl-tool"
+              :disabled="fileBusy"
+              @click="showForecast"
+            >
+              Back to forecast
+            </button>
             <span class="xl-tool-divider" aria-hidden="true"></span>
             <input
               ref="fileInput"
@@ -80,291 +89,300 @@
           </div>
         </div>
 
-        <div
-          id="workbook-formatting"
-          class="xl-toolbar"
-          role="group"
-          aria-label="Workbook formatting"
-        >
-          <button
-            type="button"
-            class="xl-icon-tool"
-            aria-label="Undo edit"
-            title="Undo edit"
-            :disabled="!undoStack.length"
-            @click="undo"
+        <component
+          :is="importedComponent"
+          v-if="importedComponent"
+          ref="importedEditor"
+          :visible="Boolean(importedFilename)"
+        />
+        <div v-show="!importedFilename">
+          <div
+            :id="importedFilename ? undefined : 'workbook-formatting'"
+            class="xl-toolbar"
+            role="group"
+            aria-label="Workbook formatting"
           >
-            ↶
-          </button>
-          <button
-            type="button"
-            class="xl-icon-tool"
-            aria-label="Redo edit"
-            title="Redo edit"
-            :disabled="!redoStack.length"
-            @click="redo"
-          >
-            ↷
-          </button>
-          <span class="xl-tool-divider" aria-hidden="true"></span>
-          <select
-            class="xl-tool"
-            aria-label="Number format"
-            :value="numberMode"
-            @change="applyFormat(($event.target as HTMLSelectElement).value)"
-          >
-            <option value="currency">Currency</option>
-            <option value="percent">Percent</option>
-            <option value="general">General</option>
-          </select>
-          <button
-            type="button"
-            class="xl-icon-tool xl-mono"
-            aria-label="Currency format"
-            @click="applyFormat('currency')"
-          >
-            $
-          </button>
-          <button
-            type="button"
-            class="xl-icon-tool xl-mono"
-            aria-label="Percent format"
-            @click="applyFormat('percent')"
-          >
-            %
-          </button>
-          <button
-            type="button"
-            class="xl-icon-tool xl-mono"
-            aria-label="Decrease decimal places"
-            @click="changeDecimals(-1)"
-          >
-            .0←
-          </button>
-          <button
-            type="button"
-            class="xl-icon-tool xl-mono"
-            aria-label="Increase decimal places"
-            @click="changeDecimals(1)"
-          >
-            .00→
-          </button>
-          <span class="xl-tool-divider" aria-hidden="true"></span>
-          <select
-            class="xl-tool"
-            aria-label="Cell font"
-            :value="activeStyle.font || 'Poppins'"
-            @change="
-              setStyle('font', ($event.target as HTMLSelectElement).value)
-            "
-          >
-            <option>Poppins</option>
-            <option>Monospace</option>
-          </select>
-          <button
-            v-for="item in textStyles"
-            :key="item.key"
-            type="button"
-            class="xl-icon-tool"
-            :class="[
-              'xl-mark--' + item.key,
-              {
-                'is-applied':
-                  activeStyle[item.key] ||
-                  (item.key === 'bold' && isDefaultCell),
-              },
-            ]"
-            :aria-label="item.label"
-            :aria-pressed="Boolean(activeStyle[item.key])"
-            @click="setStyle(item.key, !activeStyle[item.key])"
-          >
-            {{ item.text }}
-          </button>
-          <span class="xl-tool-divider" aria-hidden="true"></span>
-          <button
-            type="button"
-            class="xl-word-tool"
-            :aria-pressed="Boolean(activeStyle.fill)"
-            @click="setStyle('fill', !activeStyle.fill)"
-          >
-            <i class="xl-fill-square" aria-hidden="true"></i>Fill
-          </button>
-          <a class="xl-word-tool" href="/guide/cell/merge">Merge</a>
-          <button
-            type="button"
-            class="xl-word-tool"
-            :disabled="!isSample"
-            @click="showRules"
-          >
-            Conditional
-          </button>
-          <label class="xl-word-tool xl-filter-label">
-            Filter
-            <input
-              v-if="filterOpen"
-              v-model="query"
-              aria-label="Filter worksheet rows"
-              placeholder="Find rows"
-            />
-          </label>
-          <button
-            type="button"
-            class="xl-filter-toggle"
-            :aria-expanded="filterOpen"
-            aria-label="Toggle worksheet filter"
-            @click="toggleFilter"
-          >
-            <FontAwesomeSvgIcon name="filter" />
-          </button>
-        </div>
-
-        <div id="workbook-formulas" class="xl-formula-bar">
-          <output aria-label="Selected cell" class="xl-cell-address">{{
-            activeRef
-          }}</output>
-          <span class="xl-tool-divider" aria-hidden="true"></span>
-          <span class="xl-fx" aria-hidden="true">fx</span>
-          <label class="xl-formula-input">
-            <span class="xl-visually-hidden"
-              >Formula or value for {{ activeRef }}</span
+            <button
+              type="button"
+              class="xl-icon-tool"
+              aria-label="Undo edit"
+              title="Undo edit"
+              :disabled="!undoStack.length"
+              @click="undo"
             >
-            <span
-              v-if="!formulaFocused"
-              class="xl-formula-display"
-              aria-hidden="true"
+              ↶
+            </button>
+            <button
+              type="button"
+              class="xl-icon-tool"
+              aria-label="Redo edit"
+              title="Redo edit"
+              :disabled="!redoStack.length"
+              @click="redo"
             >
-              <span
-                v-for="(token, i) in formulaTokens"
-                :key="i"
-                :class="'xl-token--' + token.kind"
-                >{{ token.text }}</span
-              ><span v-if="showHint" class="xl-formula-caret"></span>
-            </span>
-            <input
-              ref="formulaInput"
-              v-model="draft"
-              :class="{ 'is-overlay': !formulaFocused }"
-              autocomplete="off"
-              spellcheck="false"
-              @focus="formulaFocused = true"
-              @blur="onFormulaBlur"
-              @keydown.enter.prevent="commitFormula(true)"
-              @keydown.esc.prevent.stop="cancelFormula"
-            />
-          </label>
-          <div v-if="showHint" class="xl-formula-hint" aria-hidden="true">
-            <b>SUM</b>(number1, [number2], …) · adds all numbers in a range
+              ↷
+            </button>
+            <span class="xl-tool-divider" aria-hidden="true"></span>
+            <select
+              class="xl-tool"
+              aria-label="Number format"
+              :value="numberMode"
+              @change="applyFormat(($event.target as HTMLSelectElement).value)"
+            >
+              <option value="currency">Currency</option>
+              <option value="percent">Percent</option>
+              <option value="general">General</option>
+            </select>
+            <button
+              type="button"
+              class="xl-icon-tool xl-mono"
+              aria-label="Currency format"
+              @click="applyFormat('currency')"
+            >
+              $
+            </button>
+            <button
+              type="button"
+              class="xl-icon-tool xl-mono"
+              aria-label="Percent format"
+              @click="applyFormat('percent')"
+            >
+              %
+            </button>
+            <button
+              type="button"
+              class="xl-icon-tool xl-mono"
+              aria-label="Decrease decimal places"
+              @click="changeDecimals(-1)"
+            >
+              .0←
+            </button>
+            <button
+              type="button"
+              class="xl-icon-tool xl-mono"
+              aria-label="Increase decimal places"
+              @click="changeDecimals(1)"
+            >
+              .00→
+            </button>
+            <span class="xl-tool-divider" aria-hidden="true"></span>
+            <select
+              class="xl-tool"
+              aria-label="Cell font"
+              :value="activeStyle.font || 'Poppins'"
+              @change="
+                setStyle('font', ($event.target as HTMLSelectElement).value)
+              "
+            >
+              <option>Poppins</option>
+              <option>Monospace</option>
+            </select>
+            <button
+              v-for="item in textStyles"
+              :key="item.key"
+              type="button"
+              class="xl-icon-tool"
+              :class="[
+                'xl-mark--' + item.key,
+                {
+                  'is-applied':
+                    activeStyle[item.key] ||
+                    (item.key === 'bold' && isDefaultCell),
+                },
+              ]"
+              :aria-label="item.label"
+              :aria-pressed="Boolean(activeStyle[item.key])"
+              @click="setStyle(item.key, !activeStyle[item.key])"
+            >
+              {{ item.text }}
+            </button>
+            <span class="xl-tool-divider" aria-hidden="true"></span>
+            <button
+              type="button"
+              class="xl-word-tool"
+              :aria-pressed="Boolean(activeStyle.fill)"
+              @click="setStyle('fill', !activeStyle.fill)"
+            >
+              <i class="xl-fill-square" aria-hidden="true"></i>Fill
+            </button>
+            <a class="xl-word-tool" href="/guide/cell/merge">Merge</a>
+            <button type="button" class="xl-word-tool" @click="showRules">
+              Conditional
+            </button>
+            <label class="xl-word-tool xl-filter-label">
+              Filter
+              <input
+                v-if="filterOpen"
+                v-model="query"
+                aria-label="Filter worksheet rows"
+                placeholder="Find rows"
+              />
+            </label>
+            <button
+              type="button"
+              class="xl-filter-toggle"
+              :aria-expanded="filterOpen"
+              aria-label="Toggle worksheet filter"
+              @click="toggleFilter"
+            >
+              <FontAwesomeSvgIcon name="filter" />
+            </button>
           </div>
-        </div>
 
-        <div class="xl-sheet-scroll">
-          <table
-            class="xl-sheet-table"
-            :aria-label="activeSheet.name + ' worksheet'"
+          <div
+            :id="importedFilename ? undefined : 'workbook-formulas'"
+            class="xl-formula-bar"
           >
-            <colgroup>
-              <col class="xl-sheet-gutter" />
-              <col class="xl-sheet-product" />
-              <col class="xl-sheet-region" />
-              <col span="4" />
-            </colgroup>
-            <thead>
-              <tr>
-                <th aria-hidden="true"></th>
-                <th
-                  v-for="(col, i) in workbookColumns"
-                  :key="col"
-                  scope="col"
-                  :class="{ 'is-col-active': i === selected.col }"
-                >
-                  {{ col }}
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr
-                v-for="row in visibleRows"
-                :key="row"
-                :class="{ 'is-total': isSample && row === 7 }"
+            <output aria-label="Selected cell" class="xl-cell-address">{{
+              activeRef
+            }}</output>
+            <span class="xl-tool-divider" aria-hidden="true"></span>
+            <span class="xl-fx" aria-hidden="true">fx</span>
+            <label class="xl-formula-input">
+              <span class="xl-visually-hidden"
+                >Formula or value for {{ activeRef }}</span
               >
-                <th
-                  scope="row"
-                  :class="{ 'is-col-active': row === selected.row }"
-                >
-                  {{ row + 1 }}
-                </th>
-                <td
-                  v-for="(col, i) in workbookColumns"
-                  :key="col"
-                  :class="cellClass(row, i)"
-                >
-                  <button
-                    type="button"
-                    :data-cell="col + (row + 1)"
-                    :tabindex="isActive(row, i) ? 0 : -1"
-                    :aria-pressed="isActive(row, i)"
-                    :aria-label="
-                      col +
-                      (row + 1) +
-                      (displayCell(row, i)
-                        ? ': ' + displayCell(row, i)
-                        : ', blank')
-                    "
-                    :style="cellStyle(row, i)"
-                    @click="selectCell(row, i, $event.shiftKey)"
-                    @dblclick="formulaInput?.focus()"
-                    @keydown="onCellKey($event, row, i)"
-                  >
-                    {{ displayCell(row, i) }}
-                  </button>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <p v-if="query.trim() && visibleRows.length === 1" class="xl-empty">
-            No rows match the filter.
-          </p>
-        </div>
-
-        <div id="workbook-worksheets" class="xl-sheet-footer">
-          <div class="xl-sheet-tabs" role="group" aria-label="Worksheets">
-            <button
-              v-for="(sheet, i) in sheets"
-              :key="sheet.name"
-              type="button"
-              :aria-pressed="i === activeIndex"
-              @click="selectSheet(i)"
-            >
-              <i v-if="sheet.name === 'Costs'" aria-hidden="true"></i
-              >{{ sheet.name }}
-            </button>
-            <button
-              type="button"
-              class="xl-add-sheet"
-              aria-label="Add worksheet"
-              :disabled="sheets.length >= 8"
-              @click="addSheet"
-            >
-              +
-            </button>
+              <span
+                v-if="!formulaFocused"
+                class="xl-formula-display"
+                aria-hidden="true"
+              >
+                <span
+                  v-for="(token, i) in formulaTokens"
+                  :key="i"
+                  :class="'xl-token--' + token.kind"
+                  >{{ token.text }}</span
+                ><span v-if="showHint" class="xl-formula-caret"></span>
+              </span>
+              <input
+                ref="formulaInput"
+                v-model="draft"
+                :class="{ 'is-overlay': !formulaFocused }"
+                autocomplete="off"
+                spellcheck="false"
+                @focus="formulaFocused = true"
+                @blur="onFormulaBlur"
+                @keydown.enter.prevent="commitFormula(true)"
+                @keydown.esc.prevent.stop="cancelFormula"
+              />
+            </label>
+            <div v-if="showHint" class="xl-formula-hint" aria-hidden="true">
+              <b>SUM</b>(number1, [number2], …) · adds all numbers in a range
+            </div>
           </div>
-          <output aria-live="polite" class="xl-selection-summary">
-            <span v-if="summary.numbers"
-              >sum
-              {{
-                summary.money ? money(summary.sum) : number(summary.sum)
-              }}</span
+
+          <div class="xl-sheet-scroll">
+            <table
+              class="xl-sheet-table"
+              :aria-label="activeSheet.name + ' worksheet'"
             >
-            <span v-if="summary.numbers > 1"
-              >avg
-              {{
-                summary.money
-                  ? money(summary.sum / summary.numbers)
-                  : number(summary.sum / summary.numbers)
-              }}</span
-            >
-            <span>count {{ summary.count }}</span>
-          </output>
+              <colgroup>
+                <col class="xl-sheet-gutter" />
+                <col class="xl-sheet-product" />
+                <col class="xl-sheet-region" />
+                <col span="4" />
+              </colgroup>
+              <thead>
+                <tr>
+                  <th aria-hidden="true"></th>
+                  <th
+                    v-for="(col, i) in workbookColumns"
+                    :key="col"
+                    scope="col"
+                    :class="{ 'is-col-active': i === selected.col }"
+                  >
+                    {{ col }}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr
+                  v-for="row in visibleRows"
+                  :key="row"
+                  :class="{ 'is-total': row === 7 }"
+                >
+                  <th
+                    scope="row"
+                    :class="{ 'is-col-active': row === selected.row }"
+                  >
+                    {{ row + 1 }}
+                  </th>
+                  <td
+                    v-for="(col, i) in workbookColumns"
+                    :key="col"
+                    :class="cellClass(row, i)"
+                  >
+                    <button
+                      type="button"
+                      :data-cell="col + (row + 1)"
+                      :tabindex="isActive(row, i) ? 0 : -1"
+                      :aria-pressed="isActive(row, i)"
+                      :aria-label="
+                        col +
+                        (row + 1) +
+                        (displayCell(row, i)
+                          ? ': ' + displayCell(row, i)
+                          : ', blank')
+                      "
+                      :style="cellStyle(row, i)"
+                      @click="selectCell(row, i, $event.shiftKey)"
+                      @dblclick="formulaInput?.focus()"
+                      @keydown="onCellKey($event, row, i)"
+                    >
+                      {{ displayCell(row, i) }}
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <p v-if="query.trim() && visibleRows.length === 1" class="xl-empty">
+              No rows match the filter.
+            </p>
+          </div>
+
+          <div
+            :id="importedFilename ? undefined : 'workbook-worksheets'"
+            class="xl-sheet-footer"
+          >
+            <div class="xl-sheet-tabs" role="group" aria-label="Worksheets">
+              <button
+                v-for="(sheet, i) in sheets"
+                :key="sheet.name"
+                type="button"
+                :aria-pressed="i === activeIndex"
+                @click="selectSheet(i)"
+              >
+                <i v-if="sheet.name === 'Costs'" aria-hidden="true"></i
+                >{{ sheet.name }}
+              </button>
+              <button
+                type="button"
+                class="xl-add-sheet"
+                aria-label="Add worksheet"
+                :disabled="sheets.length >= 8"
+                @click="addSheet"
+              >
+                +
+              </button>
+            </div>
+            <output aria-live="polite" class="xl-selection-summary">
+              <span v-if="summary.numbers"
+                >sum
+                {{
+                  summary.money ? money(summary.sum) : number(summary.sum)
+                }}</span
+              >
+              <span v-if="summary.numbers > 1"
+                >avg
+                {{
+                  summary.money
+                    ? money(summary.sum / summary.numbers)
+                    : number(summary.sum / summary.numbers)
+                }}</span
+              >
+              <span>count {{ summary.count }}</span>
+            </output>
+          </div>
         </div>
         <span
           class="xl-workbook-pin xl-workbook-pin--formula"
@@ -637,7 +655,7 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, shallowRef, watch } from 'vue';
-import type { Workbook } from 'exceljs';
+import type ExcelImportedWorkbook from './ExcelImportedWorkbook.vue';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import type { ExcelLandingContent } from './excelLandingContent';
 import { integrationExamples } from './excelProductExamples';
@@ -711,9 +729,11 @@ const results = shallowRef(createPreviewResults());
 const activeIndex = ref(0);
 const selected = ref<Cell>({ row: 7, col: 4 });
 const anchor = ref<Cell | null>(null);
-const filename = ref('q3-forecast.xlsx');
-const isSample = ref(true);
-const original = shallowRef<Workbook>();
+const forecastFilename = 'q3-forecast.xlsx';
+const importedFilename = ref('');
+const filename = computed(() => importedFilename.value || forecastFilename);
+const importedComponent = shallowRef<typeof ExcelImportedWorkbook>();
+const importedEditor = ref<InstanceType<typeof ExcelImportedWorkbook>>();
 const notice = ref('');
 const fileInput = ref<HTMLInputElement>();
 const formulaInput = ref<HTMLInputElement>();
@@ -757,12 +777,12 @@ const activeStyle = computed(
   () => styles.value[styleKey(selected.value.row, selected.value.col)] ?? {},
 );
 const isDefaultCell = computed(
-  () => isSample.value && activeIndex.value === 0 && activeRef.value === 'E8',
+  () => activeIndex.value === 0 && activeRef.value === 'E8',
 );
 const numberMode = computed(
   () =>
     activeStyle.value.format ??
-    (isSample.value && selected.value.col >= 2 && selected.value.col < 5
+    (selected.value.col >= 2 && selected.value.col < 5
       ? 'currency'
       : 'general'),
 );
@@ -877,13 +897,9 @@ const referencedRanges = computed(() =>
   }),
 );
 const hasGrowth = (row: number, col: number) =>
-  isSample.value &&
-  activeIndex.value === 0 &&
-  col === 5 &&
-  row >= 1 &&
-  row <= 6;
+  activeIndex.value === 0 && col === 5 && row >= 1 && row <= 6;
 function defaultFormat(row: number, col: number) {
-  if (!isSample.value || !row) return 'general';
+  if (!row) return 'general';
   if (col >= 2 && col <= 4) return 'currency';
   if (col === 5 && activeIndex.value === 1) return 'currency';
   if (col === 5 && row <= 6) return 'percent';
@@ -917,8 +933,7 @@ function cellClass(row: number, col: number) {
       ? matchedRule(rules.value, value)
       : null;
   return {
-    'is-numeric':
-      typeof value === 'number' || (isSample.value && row === 0 && col >= 2),
+    'is-numeric': typeof value === 'number' || (row === 0 && col >= 2),
     'is-active': isActive(row, col),
     'is-range-selected': isSelected(row, col) && !isActive(row, col),
     'is-reference': Boolean(range),
@@ -967,7 +982,7 @@ function selectSheet(index: number) {
   query.value = '';
   const name = activeSheet.value.name;
   selectCell(
-    isSample.value && ['Summary', 'Revenue', 'Costs'].includes(name) ? 7 : 0,
+    ['Summary', 'Revenue', 'Costs'].includes(name) ? 7 : 0,
     name === 'Revenue' ? 5 : name === 'Summary' || name === 'Costs' ? 4 : 0,
   );
 }
@@ -1099,35 +1114,50 @@ async function onFileInput(event: Event) {
   const file = field.files?.[0];
   field.value = '';
   if (!file || fileBusy.value) return;
+  if (
+    !file.name.toLowerCase().endsWith('.xlsx') ||
+    file.size > 2 * 1024 * 1024
+  ) {
+    notice.value = 'Choose an .xlsx file under 2 MB for this preview.';
+    return;
+  }
   fileBusy.value = true;
   notice.value = 'Opening workbook…';
   try {
-    const { importPreviewWorkbook } = await import('./excelHeroFiles');
-    const imported = await importPreviewWorkbook(file);
-    const calculated = await calculate(imported.sheets);
-    revision++;
-    styles.value = {};
-    isSample.value = false;
-    original.value = imported.original;
-    filename.value = file.name;
-    sheets.value = imported.sheets;
-    results.value = calculated;
-    undoStack.value = [];
-    redoStack.value = [];
-    selectSheet(0);
+    importedComponent.value ??= (
+      await import('./ExcelImportedWorkbook.vue')
+    ).default;
+    await nextTick();
+    const editor = importedEditor.value;
+    if (!editor) throw new Error('Could not start the workbook editor.');
+    await editor.open(file);
+    importedFilename.value = file.name;
     notice.value = 'Workbook opened in this browser.';
   } catch (error) {
+    if (!importedFilename.value) importedComponent.value = undefined;
     notice.value =
       error instanceof Error ? error.message : 'Could not open this workbook.';
   } finally {
     fileBusy.value = false;
   }
 }
+function showForecast() {
+  importedFilename.value = '';
+  importedComponent.value = undefined;
+  notice.value = '';
+}
 async function download() {
   if (fileBusy.value) return;
   fileBusy.value = true;
   notice.value = 'Preparing workbook…';
   try {
+    if (importedFilename.value) {
+      if (!importedEditor.value)
+        throw new Error('Could not export this workbook.');
+      await importedEditor.value.exportFile(importedFilename.value);
+      notice.value = 'Workbook downloaded.';
+      return;
+    }
     const { exportPreviewWorkbook } = await import('./excelHeroFiles');
     const calculated = await calculate(sheets.value);
     const formats = Object.fromEntries(
@@ -1147,13 +1177,11 @@ async function download() {
       }),
     );
     await exportPreviewWorkbook(
-      filename.value,
+      forecastFilename,
       sheets.value,
       calculated,
-      original.value,
       formats,
       styles.value,
-      isSample.value,
     );
     notice.value = 'Workbook downloaded.';
   } catch {
