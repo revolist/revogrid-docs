@@ -50,20 +50,21 @@ test('public docs never describe the Pro trial as a request workflow', () => {
   assert.deepEqual(staleFiles, []);
 });
 
-test('Excel landing CTAs use the configured demo links', () => {
+test('Excel landing links to the inline workbook, the live demo and the public trial', () => {
   const content = readFileSync(join(root, 'excel-data-grid.md'), 'utf8');
-  assert.equal(
-    (content.match(/primary: \{ label: Demos, href: \/demo\/ \}/g) || [])
-      .length,
-    2,
+  assert.match(
+    content,
+    /primary: \{ label: Explore Excel Workbook, href: '#workbook' \}/,
   );
-  for (const file of [
-    'excel-data-grid/ExcelHeroSection.vue',
-    'excel-data-grid/ExcelClosingSection.vue',
-  ]) {
-    const source = readFileSync(join(root, file), 'utf8');
-    assert.match(source, /:href="content\.primary\.href"/);
-    assert.match(source, /content\.primary\.label/);
-    assert.doesNotMatch(source, /Request\s+Pro\s+Trial/);
-  }
+  assert.match(
+    content,
+    /secondary: \{ label: Start free trial, href: \/trial \}/,
+  );
+  const hero = readFileSync(
+    join(root, 'excel-data-grid/ExcelHeroSection.vue'),
+    'utf8',
+  );
+  assert.match(hero, /:href="content\.primary\.href"/);
+  assert.match(hero, /href="\/demo\/excel"/);
+  assert.doesNotMatch(hero, /Request\s+Pro\s+Trial/);
 });

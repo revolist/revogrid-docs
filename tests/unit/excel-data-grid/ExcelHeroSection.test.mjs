@@ -19,7 +19,9 @@ test('keeps the hero grid filter-free without changing the filtering example', (
     heroSection,
     /AdvanceFilterPlugin|heroFilterConfig|:filter=|\bfilter:/,
   );
-  assert.match(heroSection, /const heroPlugins = \[FormulaPlugin\]/);
+  assert.match(heroSection, /createPreviewWorkbook\(\)/);
+  assert.match(heroSection, /calculateFormulaWorkbook/);
+  assert.doesNotMatch(heroSection, /<iframe|pro-excel-workbook/);
   assert.match(filteringSection, /AdvanceFilterPlugin/);
   assert.match(filteringSection, /FilterHeaderPlugin/);
 });

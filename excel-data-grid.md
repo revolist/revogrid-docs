@@ -16,22 +16,26 @@ commercialFaqKeys:
   - trial
   - source-access
   - application-limits
+faq:
+  items:
+    - q: Can RevoGrid replace Excel inside my application?
+      a: You can build spreadsheet workflows with formulas, worksheets, clipboard editing, and Excel import and export. Your application still controls data, validation and permissions.
+    - q: Does it work with React, Vue, Angular and Svelte?
+      a: Yes. RevoGrid offers typed framework integrations and a web component for plain JavaScript.
+    - q: How many rows can it handle?
+      a: The grid has no fixed row limit. Row and column virtualization render the viewport; practical capacity depends on data shape, memory and active features.
 excelLanding:
   hero:
-    product: RevoGrid Pro
-    eyebrow: The grid for spreadsheet-heavy apps
-    titleAccent: Build Excel-like experiences
-    titleLine: inside your app.
-    snap: Snap!
-    description: Give users familiar formulas, spreadsheet editing and Excel import/export while keeping your database, validation and business logic in control.
-    primary: { label: Try the Excel Workbook, href: /demo/excel }
-    secondary: { label: Read documentation →, href: /guide/cell/formula }
+    eyebrow: Excel data grid for JavaScript apps
+    titleAccent: Excel-like spreadsheets
+    titleLine: for your application
+    description: Build interactive spreadsheets with formulas, multiple worksheets, Excel import and export, and high-performance data editing.
+    primary: { label: Explore Excel Workbook, href: '#workbook' }
+    secondary: { label: Start free trial, href: /trial }
     facts:
-      - { value: 100+, label: Excel-like functions }
-      - { value: Unlimited, label: virtualized rows }
-      - { value: 5, label: integration examples }
-    aside: Spreadsheet fluency without turning your application into a file editor. Your database, validation, permissions, and product workflow stay in charge.
-    previewLabel: RevoGrid preview below
+      - 30-day Pro trial
+      - No registration required
+      - No per-deployment fees
   workflowNav:
     title: The workflows your users already know
     description: One continuous interaction model.
