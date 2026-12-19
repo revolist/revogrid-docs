@@ -163,14 +163,18 @@ test.describe('shared docs shell scenarios', () => {
     page,
   }) => {
     await page.goto('/excel-data-grid', { waitUntil: 'domcontentloaded' });
-    const callsToAction = page.locator('.excel-landing').getByRole('link', {
-      name: 'Try the Excel Workbook',
+    const workbookLink = page.getByRole('link', {
+      name: 'Explore Excel Workbook',
       exact: true,
     });
-    await expect(callsToAction).toHaveCount(2);
-    await expect(callsToAction.first()).toHaveAttribute('href', '/demo/excel');
-    await expect(callsToAction.last()).toHaveAttribute('href', '/demo/excel');
-    await callsToAction.first().click();
+    await expect(workbookLink).toHaveAttribute('href', '#workbook');
+    await workbookLink.click();
+    await expect(page).toHaveURL(/\/excel-data-grid#workbook$/);
+    const openFullScreen = page.locator('#workbook').getByRole('link', {
+      name: /Open full screen/,
+    });
+    await expect(openFullScreen).toHaveAttribute('href', '/demo/excel');
+    await openFullScreen.click();
     await expect(page).toHaveURL(/\/demo\/excel$/);
 
     const navigation = page.getByRole('complementary', {
@@ -210,9 +214,12 @@ test.describe('shared docs shell scenarios', () => {
       workbook.getByRole('button', { name: 'Export XLSX' }),
     ).toBeEnabled();
     await expect(
-      page.getByText('Cell edits and saved notes reset when you leave this demo.', {
-        exact: false,
-      }),
+      page.getByText(
+        'Cell edits and saved notes reset when you leave this demo.',
+        {
+          exact: false,
+        },
+      ),
     ).toBeVisible();
     const address = workbook.getByRole('textbox', { name: 'Cell address' });
     await address.fill('D18');

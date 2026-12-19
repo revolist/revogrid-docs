@@ -18,17 +18,13 @@ export interface ExcelSectionContent {
 
 export interface ExcelLandingContent {
   hero: {
-    product: string;
     eyebrow: string;
     titleAccent: string;
     titleLine: string;
-    snap: string;
     description: string;
     primary: ExcelLinkContent;
     secondary: ExcelLinkContent;
-    facts: Array<{ value: string; label: string }>;
-    aside: string;
-    previewLabel: string;
+    facts: string[];
   };
   workflowNav: {
     title: string;

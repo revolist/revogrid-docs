@@ -1,0 +1,1153 @@
+.excel-landing--workbook {
+  --xl-hero-font: Poppins, ui-sans-serif, system-ui, sans-serif;
+  --xl-hero-page: #f7f8f6;
+  --xl-hero-paper: #fff;
+  --xl-hero-ink: #101312;
+  --xl-hero-muted: #505a55;
+  --xl-hero-green: #0f8f59;
+  --xl-hero-link: #087142;
+  --xl-hero-tint: #e4f5ea;
+  --xl-hero-soft: #f3f5f2;
+  --xl-hero-border: #e1e3df;
+  --xl-hero-rule: #eeefec;
+  --xl-hero-gain: #e4f5ea;
+  --xl-hero-loss: #fbe9e4;
+  --xl-hero-loss-ink: #a33125;
+  --xl-hero-gold: #805016;
+  --xl-hero-gold-bg: #fdf2d9;
+  --xl-hero-highlight: #16c47f;
+  font-family: var(--xl-hero-font);
+
+  .xl-shell {
+    width: min(100% - 80px, 1200px);
+    margin-inline: auto;
+  }
+  .xl-visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(.xl-page-nav, .xl-hero) :focus-visible {
+    outline: 2px solid var(--xl-hero-green);
+    outline-offset: 2px;
+  }
+  .xl-page-nav {
+    background: var(--xl-hero-paper);
+    border-bottom: 1px solid var(--xl-hero-rule);
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      min-height: 44px;
+      overflow-x: auto;
+      scrollbar-width: thin;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      flex: none;
+      min-height: 44px;
+      color: var(--xl-hero-muted);
+      font-size: 13px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+    }
+    a:is(:hover, [aria-current]) {
+      color: var(--xl-hero-ink);
+      border-bottom-color: var(--xl-hero-highlight);
+    }
+    a[aria-current] {
+      font-weight: 500;
+    }
+  }
+  .xl-hero {
+    background: var(--xl-hero-page);
+    color: var(--xl-hero-ink);
+  }
+  .xl-hero-copy {
+    padding-block: 80px 48px;
+  }
+  .xl-kicker {
+    color: var(--xl-hero-link);
+    font: 400 13px/1.5 var(--xl-mono);
+    margin: 0 0 28px;
+  }
+  .xl-hero h1 {
+    margin: 0;
+    font: 400 clamp(38px, 5vw, 64px) / 1.095 var(--xl-hero-font);
+    letter-spacing: -0.024em;
+    text-wrap: initial;
+  }
+  .xl-hero h1 > span {
+    color: var(--xl-hero-green);
+  }
+  .xl-hero-lead {
+    max-width: 640px;
+    margin: 28px 0 0;
+    color: var(--xl-hero-muted);
+    font-size: clamp(17px, 1.65vw, 20px);
+    line-height: 1.6;
+  }
+  .xl-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 36px;
+  }
+  .xl-pill {
+    display: inline-flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    min-height: 50px;
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 999px;
+    background: var(--xl-hero-paper);
+    padding: 0 26px;
+    color: var(--xl-hero-ink);
+    font-size: 16px;
+    font-weight: 500;
+    transition:
+      background-color 140ms ease,
+      border-color 140ms ease;
+  }
+  .xl-pill:hover {
+    border-color: var(--xl-hero-green);
+  }
+  .xl-pill--primary {
+    color: #0a0c0b;
+    background: var(--xl-hero-highlight);
+    border-color: transparent;
+  }
+  .xl-pill--primary:hover {
+    background: #30d392;
+  }
+  .xl-hero .fa-svg-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 14px;
+    height: 14px;
+    flex: none;
+  }
+  .xl-hero .fa-svg-icon svg {
+    width: 100%;
+    height: 100%;
+  }
+  .xl-hero-facts {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    padding: 0;
+    margin: 22px 0 0;
+    color: var(--xl-hero-muted);
+    font-size: 14px;
+
+    li {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .fa-svg-icon {
+      width: 12px;
+      height: 12px;
+      color: var(--xl-hero-green);
+    }
+  }
+  .xl-hero-workbook {
+    position: relative;
+    padding-top: 24px;
+    padding-bottom: 104px;
+  }
+  :is(
+    #workbook,
+    #workbook-files,
+    #workbook-formulas,
+    #workbook-formatting,
+    #workbook-worksheets
+  ) {
+    scroll-margin-top: calc(var(--vp-nav-height, 64px) + 22px);
+  }
+  .xl-sheet-frame {
+    position: relative;
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 16px;
+    background: var(--xl-hero-paper);
+    box-shadow:
+      0 1px 2px rgb(16 19 18 / 4%),
+      0 16px 40px rgb(16 19 18 / 7%);
+    font-size: 13px;
+  }
+  .xl-sheet-title,
+  .xl-sheet-actions,
+  .xl-sheet-filename,
+  .xl-toolbar,
+  .xl-formula-bar,
+  .xl-sheet-footer,
+  .xl-sheet-tabs,
+  .xl-selection-summary {
+    display: flex;
+    align-items: center;
+  }
+  .xl-sheet-title {
+    min-height: 52px;
+    gap: 8px 12px;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--xl-hero-rule);
+    flex-wrap: wrap;
+  }
+  .xl-sheet-filename {
+    gap: 12px;
+    min-width: 0;
+    font-family: var(--xl-mono);
+  }
+  .xl-sheet-filename > span:nth-child(3) {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .xl-sheet-filename > .fa-svg-icon {
+    color: var(--xl-hero-green);
+  }
+  .xl-window-dots {
+    display: flex;
+    gap: 6px;
+    flex: none;
+  }
+  .xl-window-dots i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--xl-hero-border);
+  }
+  .xl-live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: none;
+    padding: 3px 10px;
+    border-radius: 999px;
+    color: var(--xl-hero-link);
+    background: var(--xl-hero-tint);
+    font-size: 12px;
+    animation: excel-snap-pop 680ms cubic-bezier(0.2, 0.9, 0.2, 1.18) backwards;
+  }
+  .xl-live-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--xl-hero-highlight);
+    animation: xl-hero-pulse 2.4s ease-out infinite;
+  }
+  .xl-sheet-actions {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .xl-open-full {
+    color: var(--xl-hero-link);
+    font-weight: 500;
+    padding: 5px 6px;
+    white-space: nowrap;
+  }
+  .xl-open-full:hover {
+    text-decoration: underline;
+  }
+  .xl-tool,
+  .xl-icon-tool,
+  .xl-word-tool,
+  .xl-filter-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 6px;
+    min-height: 30px;
+    padding-inline: 9px;
+    color: inherit;
+    white-space: nowrap;
+    transition: background-color 140ms ease;
+  }
+  .xl-tool {
+    border: 1px solid var(--xl-hero-border);
+    background: var(--xl-hero-paper);
+  }
+  .xl-tool .fa-svg-icon {
+    width: 11px;
+    height: 11px;
+  }
+  :is(.xl-tool, .xl-icon-tool, .xl-word-tool, .xl-filter-toggle):hover,
+  .xl-icon-tool.is-applied {
+    background: var(--xl-hero-soft);
+  }
+  :is(.xl-tool, .xl-icon-tool, .xl-add-sheet):disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .xl-toolbar {
+    min-height: 44px;
+    padding: 6px 10px;
+    gap: 2px;
+    white-space: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    border-bottom: 1px solid var(--xl-hero-rule);
+  }
+  .xl-icon-tool {
+    min-width: 29px;
+  }
+  .xl-mono {
+    font-family: var(--xl-mono) !important;
+  }
+  .xl-tool-divider {
+    width: 1px;
+    min-width: 1px;
+    height: 20px;
+    margin-inline: 6px;
+    background: var(--xl-hero-border);
+  }
+  .xl-mark--bold {
+    font-weight: 600 !important;
+  }
+  .xl-mark--italic {
+    font-style: italic !important;
+  }
+  .xl-mark--underline {
+    text-decoration: underline;
+  }
+  .xl-mark--strike {
+    text-decoration: line-through;
+  }
+  .xl-fill-square {
+    width: 14px;
+    height: 14px;
+    background: var(--xl-hero-tint);
+    border: 1px solid color-mix(in srgb, var(--xl-hero-green) 28%, transparent);
+    border-radius: 3px;
+  }
+  .xl-filter-label {
+    padding-inline-end: 0;
+  }
+  .xl-filter-label input {
+    width: 108px;
+    padding-inline: 5px;
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 4px;
+  }
+  .xl-filter-toggle {
+    min-width: 24px;
+    padding-inline: 5px;
+  }
+  .xl-filter-toggle .fa-svg-icon {
+    width: 9px;
+    height: 9px;
+  }
+  .xl-formula-bar {
+    min-height: 44px;
+    position: relative;
+    gap: 12px;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--xl-hero-border);
+    font-family: var(--xl-mono);
+  }
+  .xl-cell-address {
+    width: 56px;
+    padding: 4px 0;
+    text-align: center;
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 6px;
+    flex: none;
+  }
+  .xl-fx {
+    color: var(--xl-hero-green);
+    font-style: italic;
+  }
+  .xl-formula-input {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+  .xl-formula-input input {
+    width: 100%;
+    padding: 0 3px;
+    color: var(--xl-hero-ink);
+    background: transparent;
+  }
+  .xl-formula-input input.is-overlay {
+    color: transparent;
+    caret-color: transparent;
+  }
+  .xl-formula-display {
+    position: absolute;
+    inset: 0 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+  }
+  .xl-token--range,
+  .xl-token--external {
+    border-radius: 3px;
+    padding: 1px 2px;
+  }
+  .xl-token--range {
+    background: var(--xl-hero-tint);
+    color: var(--xl-hero-link);
+  }
+  .xl-token--external {
+    background: var(--xl-hero-gold-bg);
+    color: var(--xl-hero-gold);
+  }
+  .xl-formula-caret {
+    display: inline-block;
+    vertical-align: text-bottom;
+    height: 1em;
+    margin-left: 2px;
+    border-left: 1px solid;
+    animation: xl-hero-blink 1s steps(1) infinite;
+  }
+  .xl-formula-hint {
+    position: absolute;
+    top: 41px;
+    left: 136px;
+    z-index: 2;
+    padding: 6px 12px;
+    border-radius: 7px;
+    background: #101312;
+    color: #e8ecea;
+    font-size: 12px;
+    white-space: nowrap;
+    box-shadow: 0 8px 24px rgb(16 19 18 / 18%);
+    animation: xl-hero-hint 200ms ease-out;
+  }
+  .xl-formula-hint b {
+    color: #71edab;
+  }
+  .xl-sheet-scroll {
+    overflow: auto;
+    max-height: 388px;
+    scrollbar-width: thin;
+  }
+  .xl-sheet-table {
+    width: 100%;
+    min-width: 760px;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-family: var(--xl-mono);
+    font-size: 13px;
+  }
+  .xl-sheet-table .xl-sheet-gutter {
+    width: 44px;
+  }
+  .xl-sheet-table .xl-sheet-product {
+    width: 22%;
+  }
+  .xl-sheet-table .xl-sheet-region {
+    width: 12%;
+  }
+  .xl-sheet-table :is(th, td) {
+    border-right: 1px solid var(--xl-hero-rule);
+    border-bottom: 1px solid var(--xl-hero-rule);
+    padding: 0;
+  }
+  .xl-sheet-table :is(th, td):last-child {
+    border-right: 0;
+  }
+  .xl-sheet-table th {
+    background: var(--xl-hero-soft);
+    color: var(--xl-hero-muted);
+    font-weight: 400;
+    text-align: center;
+    height: 28px;
+  }
+  .xl-sheet-table tbody tr:first-child td {
+    background: var(--xl-hero-soft);
+    color: var(--xl-hero-muted);
+  }
+  .xl-sheet-table tbody tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+  .xl-sheet-table td button {
+    display: block;
+    width: 100%;
+    height: 32px;
+    padding: 0 10px;
+    font: inherit;
+    color: inherit;
+    text-align: start;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .xl-sheet-table td.is-numeric button {
+    text-align: end;
+  }
+  .xl-sheet-table td button:focus-visible {
+    outline-offset: -2px;
+  }
+  .xl-sheet-table .is-col-active {
+    color: var(--xl-hero-link);
+    background: var(--xl-hero-tint);
+    box-shadow: inset 0 -2px var(--xl-hero-highlight);
+  }
+  .xl-sheet-table td.is-positive {
+    color: var(--xl-hero-link);
+    background: var(--xl-hero-gain);
+  }
+  .xl-sheet-table td.is-negative {
+    color: var(--xl-hero-loss-ink);
+    background: var(--xl-hero-loss);
+  }
+  .xl-sheet-table td:is(.is-reference, .is-range-selected) {
+    background: color-mix(
+      in srgb,
+      var(--xl-hero-tint) 62%,
+      var(--xl-hero-paper)
+    );
+    animation: xl-hero-range 300ms ease-out;
+  }
+  .xl-sheet-table td.is-reference-left {
+    border-left: 1px solid var(--xl-hero-green);
+  }
+  .xl-sheet-table td.is-reference-right {
+    border-right: 1px solid var(--xl-hero-green);
+  }
+  .xl-sheet-table td.is-reference-top {
+    box-shadow: inset 0 1px var(--xl-hero-green);
+  }
+  .xl-sheet-table td.is-reference-bottom {
+    border-bottom: 1px solid var(--xl-hero-green);
+  }
+  .xl-sheet-table td.is-active {
+    position: relative;
+    outline: 2px solid var(--xl-hero-green);
+    outline-offset: -2px;
+    animation: xl-hero-cell 250ms ease-out;
+  }
+  .xl-sheet-table td.is-active::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 6px;
+    height: 6px;
+    background: var(--xl-hero-green);
+    pointer-events: none;
+  }
+  .xl-empty {
+    color: var(--xl-hero-muted);
+    margin: 12px;
+  }
+  .xl-sheet-footer {
+    min-height: 40px;
+    padding: 0 10px 4px;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-top: 1px solid var(--xl-hero-border);
+    border-radius: 0 0 15px 15px;
+    background: var(--xl-hero-soft);
+  }
+  .xl-sheet-tabs {
+    gap: 2px;
+    margin-left: 32px;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    max-width: 100%;
+  }
+  .xl-sheet-tabs button {
+    flex: none;
+    border: 1px solid transparent;
+    border-radius: 0 0 6px 6px;
+    min-height: 32px;
+    color: var(--xl-hero-muted);
+    padding: 0 14px;
+    font-size: 13px;
+  }
+  .xl-sheet-tabs button:hover {
+    color: var(--xl-hero-ink);
+    background: var(--xl-hero-paper);
+  }
+  .xl-sheet-tabs button[aria-pressed='true'] {
+    color: var(--xl-hero-ink);
+    background: var(--xl-hero-paper);
+    border-color: var(--xl-hero-border);
+    box-shadow: inset 0 -2px var(--xl-hero-highlight);
+    animation: xl-hero-tab 250ms ease-out;
+  }
+  .xl-sheet-tabs button i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: #e5a54b;
+    vertical-align: 2px;
+  }
+  .xl-selection-summary {
+    gap: 14px;
+    margin-left: auto;
+    color: var(--xl-hero-muted);
+    font: 12px/1.4 var(--xl-mono);
+  }
+  .xl-workbook-notice {
+    margin: 0;
+    padding: 8px 12px;
+    border-top: 1px solid var(--xl-hero-border);
+    color: var(--xl-hero-muted);
+  }
+  .xl-workbook-pin,
+  .xl-workbook-notes li > span {
+    display: inline-grid;
+    place-items: center;
+    z-index: 3;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--xl-hero-ink);
+    color: var(--xl-hero-paper);
+    font: 500 13px/1 var(--xl-hero-font);
+    pointer-events: none;
+  }
+  .xl-workbook-pin {
+    position: absolute;
+  }
+  .xl-workbook-pin--formula {
+    top: 124px;
+    left: -14px;
+  }
+  .xl-workbook-pin--files {
+    top: -14px;
+    right: 118px;
+  }
+  .xl-workbook-pin--worksheets {
+    left: -14px;
+    bottom: 6px;
+  }
+  .xl-workbook-notes {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    list-style: none;
+    margin: 32px 0 0;
+    padding: 0;
+  }
+  .xl-workbook-notes li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 12px;
+    align-items: start;
+    border-top: 1px solid var(--xl-hero-border);
+    padding-top: 16px;
+  }
+  .xl-workbook-notes li > span {
+    width: 23px;
+    height: 23px;
+  }
+  .xl-workbook-notes p {
+    margin: 0;
+    color: var(--xl-hero-muted);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .xl-workbook-notes strong {
+    color: var(--xl-hero-ink);
+    font-weight: 600;
+  }
+  .xl-panel {
+    margin: auto;
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 16px;
+    color: var(--xl-hero-ink);
+    background: var(--xl-hero-paper);
+    width: min(calc(100% - 32px), 510px);
+    padding: 0;
+    box-shadow: 0 28px 80px rgb(16 19 18 / 24%);
+  }
+  .xl-panel::backdrop {
+    background: rgb(16 19 18 / 42%);
+  }
+  .xl-panel-inner {
+    padding: clamp(18px, 5vw, 30px);
+    display: grid;
+    gap: 14px;
+  }
+  .xl-panel-inner header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .xl-panel-inner header .xl-kicker,
+  .xl-panel-inner h2,
+  .xl-panel-inner p {
+    margin: 0;
+  }
+  .xl-panel-inner h2 {
+    font-size: 24px;
+    font-weight: 600;
+  }
+  .xl-panel-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .xl-panel-tabs [aria-pressed='true'] {
+    background: var(--xl-hero-tint);
+    color: var(--xl-hero-link);
+  }
+  .xl-install-command {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-radius: 8px;
+    background: var(--xl-hero-soft);
+  }
+  .xl-install-command code {
+    overflow-wrap: anywhere;
+    font-size: 12px;
+  }
+  .xl-condition-rule {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .xl-condition-rule input {
+    accent-color: var(--xl-hero-green);
+  }
+}
+
+.dark .excel-landing--workbook {
+  --xl-hero-page: #101512;
+  --xl-hero-paper: #191f1b;
+  --xl-hero-ink: #edf2ee;
+  --xl-hero-muted: #adb9b2;
+  --xl-hero-green: #49d899;
+  --xl-hero-link: #75e0a9;
+  --xl-hero-tint: #203d2d;
+  --xl-hero-soft: #222b25;
+  --xl-hero-border: #354139;
+  --xl-hero-rule: #2b352e;
+  --xl-hero-gain: #203d2d;
+  --xl-hero-loss: #442b27;
+  --xl-hero-loss-ink: #ffa99a;
+  --xl-hero-gold: #ffce84;
+  --xl-hero-gold-bg: #3e3425;
+}
+@keyframes xl-hero-pulse {
+  from {
+    box-shadow: 0 0 0 0 rgb(22 196 127 / 50%);
+  }
+  to {
+    box-shadow: 0 0 0 8px rgb(22 196 127 / 0%);
+  }
+}
+@keyframes xl-hero-blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes xl-hero-hint {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes xl-hero-cell {
+  from {
+    box-shadow: inset 0 0 0 5px rgb(22 196 127 / 35%);
+  }
+}
+@keyframes xl-hero-range {
+  from {
+    background: var(--xl-hero-paper);
+  }
+}
+@keyframes xl-hero-tab {
+  from {
+    box-shadow: inset 0 0 0 var(--xl-hero-highlight);
+  }
+}
+
+@media (max-width: 760px) {
+  .excel-landing--workbook {
+    .xl-shell {
+      width: calc(100% - 40px);
+    }
+    .xl-page-nav nav {
+      gap: 18px;
+    }
+    .xl-hero-copy {
+      padding-block: 54px 24px;
+    }
+    .xl-hero-lead {
+      margin-top: 20px;
+    }
+    .xl-hero-actions {
+      margin-top: 24px;
+    }
+    .xl-hero-facts {
+      margin-top: 18px;
+    }
+    .xl-hero-workbook {
+      padding-bottom: 62px;
+    }
+    .xl-workbook-pin {
+      display: none;
+    }
+    .xl-workbook-notes {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .xl-workbook-notes li {
+      padding-top: 12px;
+    }
+    .xl-formula-hint {
+      left: 78px;
+      max-width: calc(100% - 86px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .xl-window-dots {
+      display: none;
+    }
+    .xl-sheet-tabs {
+      margin-left: 0;
+    }
+    .xl-sheet-footer {
+      gap: 4px;
+      padding-bottom: 6px;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .excel-landing--workbook .xl-hero *,
+  .excel-landing--workbook .xl-hero *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.excel-landing--workbook {
+  .xl-sheet-table td.xl-rule--green,
+  .xl-rule--green {
+    color: var(--xl-hero-link);
+    background: var(--xl-hero-gain);
+  }
+  .xl-sheet-table td.xl-rule--red,
+  .xl-rule--red {
+    color: var(--xl-hero-loss-ink);
+    background: var(--xl-hero-loss);
+  }
+  .xl-sheet-table td.xl-rule--amber,
+  .xl-rule--amber {
+    color: var(--xl-hero-gold);
+    background: var(--xl-hero-gold-bg);
+  }
+  .xl-sheet-table td.xl-rule--blue,
+  .xl-rule--blue {
+    color: var(--xl-blue);
+    background: var(--xl-blue-soft);
+  }
+
+  .xl-panel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  .xl-panel-header {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--xl-hero-rule);
+  }
+  .xl-panel-header p {
+    color: var(--xl-hero-muted);
+    margin-top: 3px;
+    font-size: 13px;
+  }
+  .xl-panel-close {
+    border: 0;
+    font-size: 22px;
+    background: transparent;
+  }
+  .xl-panel-content {
+    display: grid;
+    padding: 20px 24px;
+    gap: 20px;
+    min-height: 0;
+  }
+  .xl-panel-label {
+    color: var(--xl-hero-muted);
+    font-size: 13px;
+    margin-bottom: 8px !important;
+  }
+  .xl-panel-filename {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px 9px;
+    font-size: 13px;
+    flex-wrap: wrap;
+  }
+  .xl-panel-filename code {
+    font: 12px var(--xl-mono);
+    color: var(--xl-hero-muted);
+  }
+  .xl-panel-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--xl-hero-soft);
+    border-radius: 9px;
+    padding: 4px;
+  }
+  .xl-panel-tabs button {
+    flex: 1;
+    border-radius: 7px;
+    color: var(--xl-hero-muted);
+    font-size: 13px;
+    padding: 8px 5px;
+  }
+  .xl-panel-tabs button[aria-pressed='true'] {
+    background: var(--xl-hero-paper);
+    color: var(--xl-hero-ink);
+    font-weight: 500;
+    box-shadow: 0 1px 3px rgb(16 19 18 / 10%);
+  }
+  .xl-panel-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px 18px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--xl-hero-rule);
+  }
+  .xl-panel-footer .xl-pill {
+    min-height: 44px;
+    padding-inline: 20px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .xl-panel--embed {
+    margin: 0 0 0 auto;
+    inset: 0;
+    width: min(100%, 520px);
+    height: min(100dvh, 860px);
+    max-height: 100%;
+    max-width: 100%;
+    border-radius: 0;
+  }
+  .xl-panel--embed .xl-panel-inner {
+    min-height: 100%;
+  }
+  .xl-panel--embed .xl-panel-content {
+    flex: 1;
+    align-content: start;
+  }
+  .xl-panel--embed .xl-panel-footer {
+    margin-top: auto;
+  }
+  .xl-panel--embed .xl-panel-footer .xl-pill {
+    flex: 1;
+  }
+  .xl-panel--embed :is(.xl-install-command, .xl-panel-code) {
+    background: #0a0c0b;
+    color: #edf2ee;
+    border-radius: 10px;
+  }
+  .xl-panel--embed .xl-install-command {
+    padding: 12px;
+  }
+  .xl-panel--embed .xl-install-command button {
+    background: #0a0c0b;
+    color: #edf2ee;
+    border-color: #3a453e;
+  }
+  .xl-panel-code {
+    padding: 14px 16px;
+    max-height: clamp(210px, 42vh, 350px);
+    overflow: auto;
+    font: 13px/1.53 var(--xl-mono);
+    white-space: pre;
+    margin: 0;
+  }
+  .xl-panel-modules {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .xl-panel-modules span,
+  .xl-panel-filename .xl-conditional-range {
+    border-radius: 7px;
+    background: var(--xl-hero-tint);
+    color: var(--xl-hero-link);
+    padding: 5px 9px;
+    font-size: 12px;
+  }
+  .xl-panel-modules span {
+    border-radius: 999px;
+  }
+  .xl-panel--rules {
+    width: min(calc(100% - 24px), 400px);
+  }
+  .xl-panel--rules .xl-panel-content {
+    gap: 15px;
+  }
+  .xl-panel--rules .xl-panel-header,
+  .xl-panel--rules .xl-panel-content,
+  .xl-panel--rules .xl-panel-footer {
+    padding-inline: 20px;
+  }
+  .xl-panel--rules h2 {
+    font-size: 19px;
+  }
+  .xl-panel--rules .xl-panel-footer {
+    justify-content: flex-end;
+  }
+  .xl-rule-row {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 9px;
+    margin-bottom: 6px;
+    min-height: 42px;
+  }
+  .xl-rule-row.is-tuning {
+    border-color: color-mix(
+      in srgb,
+      var(--xl-hero-green) 44%,
+      var(--xl-hero-border)
+    );
+    background: color-mix(
+      in srgb,
+      var(--xl-hero-tint) 48%,
+      var(--xl-hero-paper)
+    );
+  }
+  .xl-rule-row > button {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    padding: 10px 12px;
+    font-size: 13px;
+    text-align: start;
+  }
+  .xl-rule-row > input {
+    appearance: none;
+    flex: none;
+    width: 32px;
+    height: 18px;
+    margin: 0 10px;
+    padding: 2px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--xl-hero-border);
+    cursor: pointer;
+  }
+  .xl-rule-row > input::before {
+    content: '';
+    display: block;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #fff;
+    transition: transform 140ms;
+  }
+  .xl-rule-row > input:checked {
+    background: var(--xl-hero-highlight);
+  }
+  .xl-rule-row > input:checked::before {
+    transform: translateX(14px);
+  }
+  .xl-rule-editor {
+    border: 1px solid var(--xl-hero-rule);
+    background: var(--xl-hero-soft);
+    border-radius: 10px;
+    padding: 12px;
+  }
+  .xl-rule-editor .xl-panel-tabs {
+    background: color-mix(
+      in srgb,
+      var(--xl-hero-border) 50%,
+      var(--xl-hero-soft)
+    );
+  }
+  .xl-rule-controls {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    flex-wrap: wrap;
+  }
+  .xl-rule-threshold {
+    display: flex;
+    align-items: center;
+    background: var(--xl-hero-paper);
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 8px;
+    min-height: 36px;
+    font: 13px var(--xl-mono);
+  }
+  .xl-rule-threshold button {
+    padding: 6px 12px;
+  }
+  .xl-rule-threshold output {
+    min-width: 40px;
+    text-align: center;
+  }
+  .xl-rule-palette {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .xl-rule-swatch {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+  }
+  .xl-rule-palette .xl-rule-swatch {
+    width: 33px;
+    height: 33px;
+    border-radius: 7px;
+    border-color: color-mix(in srgb, currentColor 28%, transparent);
+  }
+  .xl-rule-palette .xl-rule-swatch[aria-pressed='true'] {
+    outline: 2px solid var(--xl-hero-green);
+    outline-offset: 2px;
+  }
+  .xl-rule-preview {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border: 1px solid var(--xl-hero-border);
+    border-radius: 7px;
+    overflow: hidden;
+    font: 12px/1.25 var(--xl-mono);
+  }
+  .xl-rule-preview :is(th, td) {
+    border-bottom: 1px solid var(--xl-hero-rule);
+    padding: 6px 11px;
+  }
+  .xl-rule-preview th {
+    font-weight: 400;
+    text-align: start;
+  }
+  .xl-rule-preview td {
+    text-align: end;
+  }
+  .xl-rule-preview tr:last-child :is(th, td) {
+    border-bottom: 0;
+  }
+}
