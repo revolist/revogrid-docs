@@ -110,88 +110,8 @@
           >
             <div ref="historyHost" class="xl-history-host"></div>
             <span class="xl-tool-divider" aria-hidden="true"></span>
-            <select
-              class="xl-tool"
-              aria-label="Number format"
-              :value="numberMode"
-              @change="applyFormat(($event.target as HTMLSelectElement).value)"
-            >
-              <option value="currency">Currency</option>
-              <option value="percent">Percent</option>
-              <option value="general">General</option>
-            </select>
-            <button
-              type="button"
-              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
-              aria-label="Currency format"
-              @click="applyFormat('currency')"
-            >
-              $
-            </button>
-            <button
-              type="button"
-              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
-              aria-label="Percent format"
-              @click="applyFormat('percent')"
-            >
-              %
-            </button>
-            <button
-              type="button"
-              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
-              aria-label="Decrease decimal places"
-              @click="changeDecimals(-1)"
-            >
-              .0←
-            </button>
-            <button
-              type="button"
-              class="rv-btn rv-btn-ghost xl-icon-tool xl-mono"
-              aria-label="Increase decimal places"
-              @click="changeDecimals(1)"
-            >
-              .00→
-            </button>
+            <div ref="formattingHost" class="xl-formatting-host"></div>
             <span class="xl-tool-divider" aria-hidden="true"></span>
-            <select
-              class="xl-tool"
-              aria-label="Cell font"
-              :value="activeStyle.font || 'Poppins'"
-              @change="
-                setStyle('font', ($event.target as HTMLSelectElement).value)
-              "
-            >
-              <option>Poppins</option>
-              <option>Monospace</option>
-            </select>
-            <button
-              v-for="item in textStyles"
-              :key="item.key"
-              type="button"
-              class="rv-btn rv-btn-ghost xl-icon-tool"
-              :class="[
-                'xl-mark--' + item.key,
-                {
-                  'is-applied':
-                    activeStyle[item.key] ||
-                    (item.key === 'bold' && isDefaultCell),
-                },
-              ]"
-              :aria-label="item.label"
-              :aria-pressed="Boolean(activeStyle[item.key])"
-              @click="setStyle(item.key, !activeStyle[item.key])"
-            >
-              {{ item.text }}
-            </button>
-            <span class="xl-tool-divider" aria-hidden="true"></span>
-            <button
-              type="button"
-              class="rv-btn rv-btn-ghost xl-word-tool"
-              :aria-pressed="Boolean(activeStyle.fill)"
-              @click="setStyle('fill', !activeStyle.fill)"
-            >
-              <i class="xl-fill-square" aria-hidden="true"></i>Fill
-            </button>
             <a class="xl-word-tool" href="/guide/cell/merge">Merge</a>
             <button
               type="button"
@@ -267,12 +187,17 @@
               ref="forecastGrid"
               :sheet-name="activeSheet.name"
               :source="gridRows"
+              :visible-rows="visibleRows"
               :active="selected"
               :display="gridDisplay"
+              :values="gridValues"
               :classes="gridClasses"
               :formatting="gridFormatting"
+              :formula-workbook="formulaWorkbook"
+              :formatting-host="formattingHost"
               :visible="!importedFilename"
-              @ready="nativeReady = true"
+              @ready="onNativeReady"
+              @format-change="onGridFormatChange"
               @failed="notice = 'The interactive workbook could not start.'"
               @select="onGridSelect"
               @range="gridRange = $event"
@@ -335,28 +260,7 @@
             :id="importedFilename ? undefined : 'workbook-worksheets'"
             class="xl-sheet-footer"
           >
-            <div class="xl-sheet-tabs" role="group" aria-label="Worksheets">
-              <button
-                class="rv-btn rv-btn-ghost"
-                v-for="(sheet, i) in sheets"
-                :key="sheet.name"
-                type="button"
-                :aria-pressed="i === activeIndex"
-                @click="selectSheet(i)"
-              >
-                <i v-if="sheet.name === 'Costs'" aria-hidden="true"></i
-                >{{ sheet.name }}
-              </button>
-              <button
-                type="button"
-                class="rv-btn rv-btn-ghost xl-add-sheet"
-                aria-label="Add worksheet"
-                :disabled="sheets.length >= 8"
-                @click="addSheet"
-              >
-                +
-              </button>
-            </div>
+            <div ref="worksheetTabsHost" class="xl-sheet-tabs"></div>
             <output aria-live="polite" class="xl-selection-summary">
               <span v-if="summary.numbers"
                 >sum
@@ -647,13 +551,24 @@ import {
   watch,
   watchPostEffect,
 } from 'vue';
-import type { DataGridFormattingPresetState } from '@revolist/revogrid-pro';
+import type {
+  DataGridCellAppearance,
+  DataGridCellFormat,
+  DataGridFormattingPresetState,
+  DataGridFormattingRuntimeState,
+  formatDataGridValue,
+} from '@revolist/revogrid-pro';
 import ExcelForecastGrid from './ExcelForecastGrid.vue';
+import type {
+  WorksheetTabsHandle,
+  defineWorksheetTabs,
+} from '@revolist/revogrid-pro/worksheet-tabs';
 import type ExcelImportedWorkbook from './ExcelImportedWorkbook.vue';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import type { ExcelLandingContent } from './excelLandingContent';
 import { integrationExamples } from './excelProductExamples';
 import {
+  createFormulaSheets,
   createPreviewWorkbook,
   createPreviewResults,
   recalculatePreview,
@@ -681,12 +596,6 @@ type Style = {
   strike?: boolean;
   fill?: boolean;
 };
-const textStyles = [
-  { key: 'bold', label: 'Bold', text: 'B' },
-  { key: 'italic', label: 'Italic', text: 'I' },
-  { key: 'underline', label: 'Underline', text: 'U' },
-  { key: 'strike', label: 'Strikethrough', text: 'S' },
-] as const;
 const frameworkNames = [
   'React',
   'Vue',
@@ -745,6 +654,10 @@ const selected = ref<Cell>({ row: 7, col: 4 });
 const gridRange = ref<{ first: Cell; last: Cell } | null>(null);
 const forecastGrid = ref<InstanceType<typeof ExcelForecastGrid>>();
 const nativeReady = ref(false);
+const worksheetTabsHost = ref<HTMLElement>();
+const formattingHost = ref<HTMLElement>();
+const mountWorksheetTabs = shallowRef<typeof defineWorksheetTabs>();
+let worksheetTabs: WorksheetTabsHandle | undefined;
 const forecastFilename = 'q3-forecast.xlsx';
 const importedFilename = ref('');
 const filename = computed(() => importedFilename.value || forecastFilename);
@@ -759,7 +672,49 @@ const fileBusy = ref(false);
 const formulaFocused = ref(false);
 const query = ref('');
 const filterOpen = ref(false);
-const styles = ref<Record<string, Style>>({});
+const worksheetFormats = shallowRef<
+  Record<string, DataGridFormattingRuntimeState>
+>({});
+const formatValue = shallowRef<typeof formatDataGridValue>();
+async function onNativeReady(formatter: typeof formatDataGridValue) {
+  formatValue.value = formatter;
+  nativeReady.value = true;
+  try {
+    mountWorksheetTabs.value = (
+      await import('@revolist/revogrid-pro/worksheet-tabs')
+    ).defineWorksheetTabs;
+  } catch {
+    notice.value = 'Worksheet tabs could not load.';
+  }
+}
+watchPostEffect(() => {
+  const host = worksheetTabsHost.value;
+  const mount = mountWorksheetTabs.value;
+  if (!host || !mount) return;
+  const options = {
+    sheets: sheets.value.map(({ name }) => ({
+      id: name,
+      name,
+      color: name === 'Costs' ? '#e5a645' : undefined,
+    })),
+    activeId: sheets.value[activeIndex.value].name,
+    disabled: fileBusy.value,
+    onSelect(name: string) {
+      const index = sheets.value.findIndex((sheet) => sheet.name === name);
+      if (index >= 0) selectSheet(index);
+    },
+    onAdd: sheets.value.length < 8 ? addSheet : undefined,
+  };
+  if (worksheetTabs) worksheetTabs.update(options);
+  else worksheetTabs = mount(host, options);
+});
+onBeforeUnmount(() => worksheetTabs?.destroy());
+function onGridFormatChange(
+  name: string,
+  state: DataGridFormattingRuntimeState,
+) {
+  worksheetFormats.value = { ...worksheetFormats.value, [name]: state };
+}
 const undoStack = ref<Edit[][]>([]);
 const redoStack = ref<Edit[][]>([]);
 const historyHost = ref<HTMLElement>();
@@ -787,6 +742,13 @@ const copied = ref(false);
 const activeFramework = computed(() => integrationExamples[framework.value]);
 const installCommand = computed(() => `pnpm add ${activeFramework.value.pkg}`);
 const activeSheet = computed(() => sheets.value[activeIndex.value]);
+const formulaWorkbook = computed(() => ({
+  sheetId: activeSheet.value.name,
+  rowIdProp: 'rowId',
+  externalSheets: createFormulaSheets(sheets.value).filter(
+    (sheet) => sheet.id !== activeSheet.value.name,
+  ),
+}));
 const activeRef = computed(
   () => workbookColumns[selected.value.col] + (selected.value.row + 1),
 );
@@ -807,20 +769,36 @@ const valueAt = (row: number, col: number) => {
     ? (results.value[activeSheet.value.name]?.[row]?.[col] ?? source)
     : source;
 };
-const styleKey = (row: number, col: number) =>
-  `${activeSheet.value.name}:${row}:${col}`;
-const activeStyle = computed(
-  () => styles.value[styleKey(selected.value.row, selected.value.col)] ?? {},
-);
+function formatAt(row: number, col: number): DataGridCellFormat | undefined {
+  return (
+    worksheetFormats.value[activeSheet.value.name]?.cells.find(
+      (entry) => entry.row === row && entry.column === col,
+    )?.format ?? undefined
+  );
+}
+function styleFromAppearance(
+  appearance: DataGridCellAppearance | undefined,
+): Style {
+  return {
+    bold: appearance?.bold,
+    italic: appearance?.italic,
+    underline: appearance?.underline,
+    strike: appearance?.strike,
+    font: appearance?.fontFamily,
+    fill: Boolean(appearance?.fillColor),
+  };
+}
+function styleAt(row: number, col: number): Style {
+  const format = formatAt(row, col);
+  const preset = format?.value?.kind === 'preset' ? format.value : undefined;
+  return {
+    ...styleFromAppearance(format?.appearance),
+    format: preset?.preset,
+    decimals: preset?.decimalPlaces,
+  };
+}
 const isDefaultCell = computed(
   () => activeIndex.value === 0 && activeRef.value === 'E8',
-);
-const numberMode = computed(
-  () =>
-    activeStyle.value.format ??
-    (selected.value.col >= 2 && selected.value.col < 5
-      ? 'currency'
-      : 'general'),
 );
 const showHint = computed(
   () =>
@@ -886,8 +864,7 @@ const summary = computed(() => {
       numbers++;
       sum += value;
       allCurrency &&=
-        (styles.value[styleKey(row, col)]?.format ??
-          defaultFormat(row, col)) === 'currency';
+        (styleAt(row, col).format ?? defaultFormat(row, col)) === 'currency';
     }),
   );
   return { count, numbers, sum, money: allCurrency };
@@ -944,7 +921,22 @@ function defaultFormat(row: number, col: number) {
 }
 function displayCell(row: number, col: number): string {
   const value = valueAt(row, col);
-  const style = styles.value[styleKey(row, col)];
+  const style = styleAt(row, col);
+  const nativeFormat = formatAt(row, col)?.value;
+  if (nativeFormat && formatValue.value) {
+    if (
+      typeof value === 'number' &&
+      hasGrowth(row, col) &&
+      nativeFormat.kind === 'preset' &&
+      nativeFormat.preset === 'percent'
+    ) {
+      return (
+        (value < 0 ? '▼ ' : '▲ ') +
+        formatValue.value(Math.abs(value), nativeFormat)
+      );
+    }
+    return formatValue.value(value, nativeFormat);
+  }
   if (typeof value !== 'number')
     return value instanceof Date
       ? value.toISOString().slice(0, 10)
@@ -982,7 +974,7 @@ function cellClass(row: number, col: number) {
   };
 }
 function cellStyle(row: number, col: number) {
-  const style = styles.value[styleKey(row, col)];
+  const style = styleAt(row, col);
   if (!style) return undefined;
   return {
     fontWeight: style.bold ? 600 : undefined,
@@ -998,7 +990,7 @@ function cellStyle(row: number, col: number) {
   };
 }
 const gridRows = computed(() =>
-  visibleRows.value.map((rowId) => ({
+  activeSheet.value.cells.map((_, rowId) => ({
     rowId,
     A: raw(rowId, 0),
     B: raw(rowId, 1),
@@ -1007,6 +999,11 @@ const gridRows = computed(() =>
     E: raw(rowId, 4),
     F: raw(rowId, 5),
   })),
+);
+const gridValues = computed(() =>
+  activeSheet.value.cells.map((_, row) =>
+    workbookColumns.map((_, col) => valueAt(row, col)),
+  ),
 );
 const gridDisplay = computed(() =>
   activeSheet.value.cells.map((_, row) =>
@@ -1018,50 +1015,16 @@ const gridClasses = computed(() =>
     workbookColumns.map((_, col) => cellClass(row, col)),
   ),
 );
+const emptyFormatting: DataGridFormattingRuntimeState = {
+  version: 3,
+  revision: 0,
+  columns: [],
+  rows: [],
+  cells: [],
+};
 const gridFormatting = computed<DataGridFormattingPresetState>(() => ({
-  cells: visibleRows.value.flatMap((sourceRow, row) =>
-    workbookColumns.flatMap((_, column) => {
-      const style = styles.value[styleKey(sourceRow, column)];
-      if (
-        !style ||
-        !['bold', 'italic', 'underline', 'strike', 'font', 'fill'].some(
-          (key) => key in style,
-        )
-      )
-        return [];
-      return [
-        {
-          range: { start: { row, column } },
-          format: {
-            appearance: {
-              bold: style.bold,
-              italic: style.italic,
-              underline: style.underline,
-              strike: style.strike,
-              fontFamily:
-                style.font === 'Poppins'
-                  ? 'Poppins, system-ui, sans-serif'
-                  : undefined,
-              fillColor: style.fill ? 'var(--xl-hero-tint)' : undefined,
-            },
-          },
-        },
-      ];
-    }),
-  ),
+  state: worksheetFormats.value[activeSheet.value.name] ?? emptyFormatting,
 }));
-function setStyle<K extends keyof Style>(key: K, value: Style[K]) {
-  const coordinates = styleKey(selected.value.row, selected.value.col);
-  styles.value[coordinates] = { ...activeStyle.value, [key]: value };
-}
-function applyFormat(format: string) {
-  setStyle('format', format);
-}
-function changeDecimals(change: number) {
-  const current =
-    activeStyle.value.decimals ?? (numberMode.value === 'percent' ? 1 : 0);
-  setStyle('decimals', Math.min(5, Math.max(0, current + change)));
-}
 function selectCell(row: number, col: number) {
   gridRange.value = null;
   selected.value = { row, col };
@@ -1167,12 +1130,17 @@ function parseInput(text: string): WorkbookValue {
   if (/^[+-]?(?:\d+(?:\.\d+)?|\.\d+)$/.test(clean)) return Number(clean);
   return text;
 }
-function commitFormula(restore = false) {
+async function commitFormula(restore = false) {
   if (fileBusy.value) return;
   const changed = draft.value !== inputValue();
-  const value = draft.value;
+  const value = parseInput(draft.value);
   formulaFocused.value = false;
-  if (changed) recordEdits([{ ...selected.value, value }]);
+  if (
+    changed &&
+    !(await forecastGrid.value?.commitFormula(selected.value, value))
+  ) {
+    draft.value = inputValue();
+  }
   if (restore) focusCell();
 }
 function onFormulaBlur() {
@@ -1248,28 +1216,27 @@ async function download() {
     }
     const { exportPreviewWorkbook } = await import('./excelHeroFiles');
     const calculated = await calculate(sheets.value);
-    const formats = Object.fromEntries(
-      Object.entries(styles.value).flatMap(([key, style]) => {
-        if (!style.format && style.decimals === undefined) return [];
-        const decimals = style.decimals ? '.' + '0'.repeat(style.decimals) : '';
-        return [
-          [
-            key,
-            style.format === 'currency'
-              ? '$#,##0' + decimals
-              : style.format === 'percent'
-                ? '0' + decimals + '%'
-                : '#,##0' + decimals,
-          ],
-        ];
-      }),
+    const { createDataGridExcelNumberFormat } = await import(
+      '@revolist/revogrid-pro'
     );
+    const formats: Record<string, string> = {};
+    const styles: Record<string, DataGridCellAppearance> = {};
+    for (const [sheet, state] of Object.entries(worksheetFormats.value)) {
+      for (const cell of state.cells) {
+        const key = `${sheet}:${cell.row}:${cell.column}`;
+        const formatCode =
+          cell.format?.value &&
+          createDataGridExcelNumberFormat(cell.format.value);
+        if (formatCode) formats[key] = formatCode;
+        if (cell.format?.appearance) styles[key] = cell.format.appearance;
+      }
+    }
     await exportPreviewWorkbook(
       forecastFilename,
       sheets.value,
       calculated,
       formats,
-      styles.value,
+      styles,
     );
     notice.value = 'Workbook downloaded.';
   } catch {

@@ -13,21 +13,12 @@
     <div ref="gridHost" class="xl-imported-grid"></div>
     <div
       :id="visible ? 'workbook-worksheets' : undefined"
+      ref="tabsHost"
       class="xl-imported-tabs"
       role="group"
       aria-label="Imported worksheets"
-    >
-      <button
-        v-for="(sheet, index) in sheets"
-        :key="sheet.name"
-        type="button"
-        :aria-pressed="activeIndex === index"
-        :disabled="busy"
-        @click="showSheet(index)"
-      >
-        {{ sheet.name }}
-      </button>
-    </div>
+      :inert="busy || undefined"
+    ></div>
   </div>
 </template>
 
@@ -36,19 +27,18 @@ import { defineCustomElements } from '@revolist/revogrid/loader';
 import {
   ExportExcelPlugin,
   createXlsxWorkbookValuesProvider,
-  importXlsxWorkbookValues,
-  type XlsxGridData,
+  WorkbookValuesPlugin,
 } from '@revolist/revogrid-pro';
 import { useData } from 'vitepress';
-import { onBeforeUnmount, ref, shallowRef, watch } from 'vue';
+import { onBeforeUnmount, ref, watch } from 'vue';
 
 const props = defineProps<{ visible: boolean; busy: boolean }>();
 const { isDark } = useData();
 const gridHost = ref<HTMLElement>();
-const sheets = shallowRef<Array<XlsxGridData & { name: string }>>([]);
-const activeIndex = ref(-1);
+const tabsHost = ref<HTMLElement>();
 let grid: HTMLRevoGridElement | undefined;
 let exporter: ExportExcelPlugin | undefined;
+let preview: WorkbookValuesPlugin | undefined;
 let initialize: Promise<void> | undefined;
 let disposed = false;
 
@@ -75,7 +65,7 @@ async function prepareGrid() {
   grid = target;
   target.setAttribute('aria-label', 'Imported Excel values');
   target.theme = isDark.value ? 'darkCompact' : 'compact';
-  target.plugins = [ExportExcelPlugin];
+  target.plugins = [WorkbookValuesPlugin, ExportExcelPlugin];
   // This is a values preview, not a save-in-place workbook editor.
   target.readonly = true;
   target.range = true;
@@ -86,43 +76,40 @@ async function prepareGrid() {
   gridHost.value.append(target);
   await ready;
   if (disposed) throw new Error('The workbook preview was closed.');
-  exporter = (await target.getPlugins()).find(
-    (candidate): candidate is ExportExcelPlugin =>
-      candidate instanceof ExportExcelPlugin,
-  );
-  if (!exporter) throw new Error('Could not start the grid exporter.');
-}
-
-function showSheet(index: number) {
-  const sheet = sheets.value[index];
-  if (!grid || !sheet) return;
-  grid.columns = sheet.columns;
-  grid.source = sheet.source;
-  activeIndex.value = index;
+  [preview, exporter] = await Promise.all([
+    target.getPlugin(WorkbookValuesPlugin),
+    target.getPlugin(ExportExcelPlugin),
+  ]);
+  if (!preview || !exporter)
+    throw new Error('Could not start the workbook preview.');
 }
 
 async function open(file: File) {
-  // The reader owns XLSX parsing; Pro owns worksheet-to-grid conversion.
   const { default: readWorkbook } = await import(
     'read-excel-file/universal-single-thread'
   );
-  const next = await importXlsxWorkbookValues(file, {
+  initialize ??= prepareGrid().catch((error) => {
+    grid?.remove();
+    grid = undefined;
+    initialize = undefined;
+    throw error;
+  });
+  await initialize;
+  if (!preview || !tabsHost.value)
+    throw new Error('Could not start the workbook preview.');
+  await preview.open(file, {
     provider: createXlsxWorkbookValuesProvider(readWorkbook),
+    tabsHost: tabsHost.value,
     maxBytes: 2 * 1024 * 1024,
   });
-  initialize ??= prepareGrid();
-  await initialize;
-  // Do not touch the previous workbook unless the replacement parsed completely.
-  sheets.value = next;
-  showSheet(0);
 }
 
 async function exportFile(filename: string) {
-  const sheet = sheets.value[activeIndex.value];
-  if (!exporter || !sheet) throw new Error('No worksheet is selected.');
-  const suffix = sheet.name.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-');
+  const sheetName = preview?.getState().activeSheet;
+  if (!exporter || !sheetName) throw new Error('No worksheet is selected.');
+  const suffix = sheetName.replace(/[<>:"/\\|?*\u0000-\u001f]/g, '-');
   await exporter.export({
-    sheetName: sheet.name,
+    sheetName,
     providerOptions: { dateFormat: 'yyyy-mm-dd hh:mm:ss' },
     workbookName: filename.replace(/\.xlsx$/i, '') + '-' + suffix + '.xlsx',
     exportTransformers: [
@@ -186,17 +173,5 @@ defineExpose({ open, exportFile });
   padding: 3px 6px;
   overflow-x: auto;
   border-top: 1px solid var(--xl-line);
-}
-
-.xl-imported-tabs button {
-  padding: 4px 10px;
-  white-space: nowrap;
-  border: 1px solid transparent;
-  border-radius: 4px;
-}
-
-.xl-imported-tabs button[aria-pressed='true'] {
-  border-color: var(--xl-line);
-  background: var(--xl-accent-soft);
 }
 </style>

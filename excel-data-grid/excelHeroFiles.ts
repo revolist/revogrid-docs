@@ -1,3 +1,4 @@
+import type { DataGridCellAppearance } from '@revolist/revogrid-pro';
 import writeXlsxFile, { type CellObject } from 'write-excel-file/browser';
 import { type PreviewResults, type WorkbookSheet } from './excelHeroWorkbook';
 
@@ -45,17 +46,7 @@ export async function exportPreviewWorkbook(
   sheets: WorkbookSheet[],
   results: PreviewResults,
   formats: Record<string, string>,
-  styles: Record<
-    string,
-    {
-      bold?: boolean;
-      italic?: boolean;
-      underline?: boolean;
-      strike?: boolean;
-      font?: string;
-      fill?: boolean;
-    }
-  >,
+  styles: Record<string, DataGridCellAppearance>,
 ) {
   const workbook = sheets.map((sheet) => ({
     sheet: sheet.name,
@@ -79,9 +70,22 @@ export async function exportPreviewWorkbook(
         }
         const style = styles[key];
         if (style) {
-          if (style.font)
+          if (style.fontFamily)
             cell.fontFamily =
-              style.font === 'Monospace' ? 'Consolas' : style.font;
+              style.fontFamily === 'Monospace' ? 'Consolas' : style.fontFamily;
+          if (style.fontSize) cell.fontSize = style.fontSize;
+          if (style.textColor && /^#[0-9a-f]{6}$/i.test(style.textColor))
+            cell.textColor = style.textColor;
+          if (style.fillColor && /^#[0-9a-f]{6}$/i.test(style.fillColor))
+            cell.backgroundColor = style.fillColor;
+          if (style.wrap) cell.wrap = true;
+          const alignment = style.horizontal;
+          if (
+            alignment === 'left' ||
+            alignment === 'center' ||
+            alignment === 'right'
+          )
+            cell.align = alignment;
           if (style.bold) cell.fontWeight = 'bold';
           if (style.italic) cell.fontStyle = 'italic';
           if (style.underline)
@@ -90,7 +94,6 @@ export async function exportPreviewWorkbook(
               strikethrough: style.strike,
             };
           else if (style.strike) cell.textDecoration = { strikethrough: true };
-          if (style.fill) cell.backgroundColor = '#E4F5EA';
         }
         return cell;
       }),

@@ -309,7 +309,7 @@ test('Excel landing applies conditional rule changes only on confirmation', asyn
   await expect(cell).not.toHaveClass(/xl-rule--red/);
 });
 
-test('Excel landing retains one cell border and distinguishes keyboard focus', async ({
+test('Excel landing keeps a single cell border and no anchor outline', async ({
   page,
 }) => {
   await page.goto('/excel-data-grid');
@@ -328,7 +328,13 @@ test('Excel landing retains one cell border and distinguishes keyboard focus', a
   await expect(left).toHaveCSS('border-top-width', '0px');
   // The compact theme paints one vertical separator as an inset shadow.
   await expect(left).toHaveCSS('box-shadow', /-1px 0px 0px 0px inset/);
+});
 
+test('Excel landing distinguishes keyboard focus from cell selection', async ({
+  page,
+}) => {
+  await page.goto('/excel-data-grid');
+  const workbook = page.locator('#workbook');
   const cell = workbook.locator('[role="gridcell"]:has([data-cell="E8"])');
   await expect(cell).toHaveCSS('outline-width', '2px');
   const formula = workbook.getByRole('textbox', {
@@ -360,10 +366,43 @@ test('Excel landing applies workbook toolbar formatting to native grid cells', a
   const workbook = page.locator('#workbook');
   const cell = workbook.locator('.rgCell:has([data-cell="E8"])');
   await expect(cell).toHaveCSS('font-weight', '400');
-  await workbook.getByRole('button', { name: 'Bold', exact: true }).click();
+  await cell.click();
+  const toolbar = workbook.getByRole('toolbar', { name: 'Formatting toolbar' });
+  await expect(toolbar).toBeVisible();
+  await expect(toolbar.getByRole('button', { name: 'Currency' })).toBeEnabled();
+  await toolbar.getByRole('button', { name: 'Bold', exact: true }).click();
   await expect(cell).toHaveCSS('font-weight', '700');
   await workbook.getByRole('button', { name: 'Costs', exact: true }).click();
   await expect(cell).toHaveCSS('font-weight', '400');
   await workbook.getByRole('button', { name: 'Summary', exact: true }).click();
   await expect(cell).toHaveCSS('font-weight', '700');
+  await cell.click();
+  await toolbar
+    .getByRole('button', { name: 'More formatting options' })
+    .click();
+  const dialog = page.getByRole('dialog', { name: 'Format Cells' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).not.toBeVisible();
+});
+
+test('Excel landing formula bar writes through the native workbook grid', async ({
+  page,
+}) => {
+  await page.goto('/excel-data-grid');
+  const workbook = page.locator('#workbook');
+  await workbook.getByRole('button', { name: 'Costs', exact: true }).click();
+  await workbook.locator('.xl-forecast-grid [data-cell="E2"]').click();
+  const editor = workbook.getByRole('textbox', {
+    name: 'Formula or value for E2',
+  });
+  await editor.fill('=9000+1000');
+  await editor.press('Enter');
+  await expect(
+    workbook.locator('.xl-forecast-grid [data-cell="E2"]'),
+  ).toHaveText('$10,000');
+  await workbook.getByRole('button', { name: 'Summary', exact: true }).click();
+  await expect(
+    workbook.locator('.xl-forecast-grid [data-cell="E8"]'),
+  ).toHaveText('$172,750');
 });

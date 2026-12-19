@@ -446,6 +446,12 @@
     max-height: 388px;
     scrollbar-width: thin;
   }
+  // The shared toolbar uses a size container, so give its mount point a
+  // bounded width instead of letting it collapse to its intrinsic minimum.
+  .xl-formatting-host {
+    flex: 0 0 clamp(540px, 60vw, 700px);
+    min-inline-size: 0;
+  }
   .xl-history-host {
     flex: none;
     min-inline-size: 64px;

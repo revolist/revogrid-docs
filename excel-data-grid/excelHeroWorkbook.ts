@@ -152,24 +152,26 @@ export function createPreviewResults(): PreviewResults {
   };
 }
 
+export function createFormulaSheets(sheets: WorkbookSheet[]) {
+  const columns = workbookColumns.map((prop) => ({ prop }));
+  return sheets.map((sheet) => ({
+    id: sheet.name,
+    columns,
+    rowIdProp: 'rowId',
+    rows: sheet.cells.map((row, rowId) => ({
+      rowId,
+      ...Object.fromEntries(
+        workbookColumns.map((col, i) => [col, row[i] ?? null]),
+      ),
+    })),
+  }));
+}
+
 export function recalculatePreview(
   calculate: typeof calculateFormulaWorkbook,
   sheets: WorkbookSheet[],
 ): PreviewResults {
-  const columns = workbookColumns.map((prop) => ({ prop }));
-  const { values } = calculate({
-    sheets: sheets.map((sheet) => ({
-      id: sheet.name,
-      columns,
-      rowIdProp: 'rowId',
-      rows: sheet.cells.map((row, rowId) => ({
-        rowId,
-        ...Object.fromEntries(
-          workbookColumns.map((col, i) => [col, row[i] ?? null]),
-        ),
-      })),
-    })),
-  });
+  const { values } = calculate({ sheets: createFormulaSheets(sheets) });
   return Object.fromEntries(
     sheets.map((sheet) => [
       sheet.name,

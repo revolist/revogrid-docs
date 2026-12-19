@@ -14,7 +14,13 @@ import type {
   RangeArea,
 } from '@revolist/revogrid';
 import type {
+  DataGridFormattingChangeEvent,
+  DataGridFormattingPlugin,
   DataGridFormattingPresetState,
+  DataGridFormattingRuntimeState,
+  FormulaBarPlugin,
+  FormulaGridWorkbookConfig,
+  formatDataGridValue,
   EventManagerEvent,
 } from '@revolist/revogrid-pro';
 import { useData } from 'vitepress';
@@ -31,14 +37,19 @@ type CellEdit = Cell & { value: unknown };
 const props = defineProps<{
   sheetName: string;
   source: GridRow[];
+  visibleRows: number[];
   active: Cell;
   formatting: DataGridFormattingPresetState;
+  formulaWorkbook: FormulaGridWorkbookConfig;
+  formattingHost?: HTMLElement;
   display: string[][];
+  values: WorkbookValue[][];
   classes: Record<string, boolean>[][];
   visible: boolean;
 }>();
 const emit = defineEmits<{
-  ready: [];
+  ready: [formatValue: typeof formatDataGridValue];
+  formatChange: [sheetName: string, state: DataGridFormattingRuntimeState];
   failed: [];
   select: [cell: Cell];
   range: [area: { first: Cell; last: Cell } | null];
@@ -48,6 +59,9 @@ const { isDark } = useData();
 const host = ref<HTMLElement>();
 const ready = ref(false);
 let grid: HTMLRevoGridElement | undefined;
+let formulaBar: FormulaBarPlugin | undefined;
+let cellFormatting: DataGridFormattingPlugin | undefined;
+let toolbarMount: { destroy(): void } | undefined;
 let disposed = false;
 const sizes = [148, 80, 94, 94, 94, 110];
 
@@ -65,15 +79,15 @@ function onFocus(event: CustomEvent<BeforeSaveDataDetails>) {
 
 function onRange(event: Event) {
   const { x, y, x1, y1 } = (event as CustomEvent<RangeArea>).detail;
-  const first = props.source[y];
-  const last = props.source[y1];
-  if (!first || !last) {
+  const first = props.visibleRows[y];
+  const last = props.visibleRows[y1];
+  if (first === undefined || last === undefined) {
     emit('range', null);
     return;
   }
   emit('range', {
-    first: { row: first.rowId, col: x },
-    last: { row: last.rowId, col: x1 },
+    first: { row: first, col: x },
+    last: { row: last, col: x1 },
   });
 }
 
@@ -81,7 +95,7 @@ function onEdit(event: CustomEvent<EventManagerEvent>) {
   const { data, models } = event.detail;
   const changes = Object.entries(data).flatMap(([index, fields]) => {
     const row =
-      models[Number(index)]?.rowId ?? props.source[Number(index)]?.rowId;
+      models[Number(index)]?.rowId ?? props.visibleRows[Number(index)];
     if (typeof row !== 'number') return [];
     return Object.entries(fields).flatMap(([key, value]) => {
       const col = columnIndex(key);
@@ -94,18 +108,50 @@ function onEdit(event: CustomEvent<EventManagerEvent>) {
 async function focusSelection() {
   const target = grid;
   if (!target || disposed) return;
-  const row = props.source.findIndex((item) => item.rowId === props.active.row);
+  const row = props.visibleRows.indexOf(props.active.row);
   if (row < 0) return;
   target.focus({ preventScroll: true });
   const point = { x: props.active.col, y: row };
   await target.setCellsFocus(point, point);
 }
 
+function applyTrim() {
+  const visible = new Set(props.visibleRows);
+  const trimmed: Record<number, boolean> = {};
+  props.source.forEach(({ rowId }, index) => {
+    if (!visible.has(rowId)) trimmed[index] = true;
+  });
+  void grid?.addTrimmed(trimmed, 'excel-preview-search');
+}
+
+async function commitFormula(cell: Cell, value: WorkbookValue) {
+  const row = props.visibleRows.indexOf(cell.row);
+  if (!formulaBar || row < 0) return false;
+  const state = await formulaBar.setFormulaBarValue(value, {
+    ...formulaBar.getFormulaBarState(),
+    disabled: false,
+    rowIndex: row,
+    colIndex: cell.col,
+    rowType: 'rgRow',
+    colType: 'rgCol',
+    prop: workbookColumns[cell.col],
+  });
+  return !state.invalid;
+}
+
 onMounted(async () => {
   try {
     const [
       { defineCustomElements },
-      { DataGridFormattingPlugin, EventManagerPlugin },
+      {
+        DataGridFormattingPlugin,
+        DataGridFormattingPanelPlugin,
+        EventManagerPlugin,
+        FormulaBarPlugin,
+        FormulaPlugin,
+        formatDataGridValue,
+        inferDataGridFormattingKind,
+      },
     ] = await Promise.all([
       import('@revolist/revogrid/loader'),
       import('@revolist/revogrid-pro'),
@@ -127,7 +173,13 @@ onMounted(async () => {
     target.rowSize = 32;
     target.range = true;
     target.hideAttribution = true;
-    target.plugins = [EventManagerPlugin, DataGridFormattingPlugin];
+    target.plugins = [
+      EventManagerPlugin,
+      FormulaPlugin,
+      FormulaBarPlugin,
+      DataGridFormattingPlugin,
+    ];
+    target.formulaWorkbook = props.formulaWorkbook;
     target.dataGridFormatting = props.formatting;
     target.columns = workbookColumns.map(
       (name, col): ColumnRegular => ({
@@ -156,6 +208,17 @@ onMounted(async () => {
     target.addEventListener('beforecellfocus', onFocus);
     target.addEventListener('setrange', onRange);
     target.addEventListener('gridedit', onEdit);
+    target.addEventListener(
+      'datagridformattingchange',
+      (event: CustomEvent<DataGridFormattingChangeEvent>) => {
+        if (
+          event.detail.source === 'set-state' ||
+          event.detail.source === 'structure'
+        )
+          return;
+        emit('formatChange', props.sheetName, event.detail.state);
+      },
+    );
     // On keyboard entry, activate the actual cell rather than drawing a
     // focus ring around the entire spreadsheet.
     (target as HTMLElement).addEventListener('focus', () => {
@@ -163,9 +226,33 @@ onMounted(async () => {
     });
     target.addEventListener(
       'aftergridinit',
-      () => {
+      async () => {
+        const [toolbar, bar, formatting] = await Promise.all([
+          target.getPlugin(DataGridFormattingPanelPlugin),
+          target.getPlugin(FormulaBarPlugin),
+          target.getPlugin(DataGridFormattingPlugin),
+        ]);
+        if (disposed) return;
+        if (!toolbar || !bar || !formatting || !props.formattingHost) {
+          emit('failed');
+          return;
+        }
+        formulaBar = bar;
+        cellFormatting = formatting;
+        formatting.configure({
+          fontFamilies: ['Poppins', 'Monospace', 'Arial'],
+          resolveValueKind: (selection) =>
+            inferDataGridFormattingKind(
+              selection,
+              undefined,
+              ({ model, column }) =>
+                props.values[model.rowId]?.[columnIndex(column.prop)],
+            ),
+        });
+        toolbarMount = toolbar.mount(props.formattingHost);
+        applyTrim();
         ready.value = true;
-        emit('ready');
+        emit('ready', formatDataGridValue);
       },
       { once: true },
     );
@@ -181,7 +268,10 @@ watch(
     if (!grid) return;
     grid.setAttribute('aria-label', name + ' worksheet');
     void grid.clearFocus();
+    if (props.formatting.state)
+      cellFormatting?.setState(props.formatting.state);
   },
+  { flush: 'post' },
 );
 
 watch(
@@ -191,10 +281,12 @@ watch(
   },
 );
 
+watch(() => props.visibleRows, applyTrim, { flush: 'post' });
+
 watch(
-  () => props.formatting,
-  (formatting) => {
-    if (grid) grid.dataGridFormatting = formatting;
+  () => props.formulaWorkbook,
+  (workbook) => {
+    if (grid) grid.formulaWorkbook = workbook;
   },
 );
 
@@ -220,8 +312,9 @@ watch(
 
 onBeforeUnmount(() => {
   disposed = true;
+  toolbarMount?.destroy();
   grid?.remove();
 });
 
-defineExpose({ focusSelection });
+defineExpose({ focusSelection, commitFormula });
 </script>
