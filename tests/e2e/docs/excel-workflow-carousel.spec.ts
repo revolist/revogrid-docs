@@ -19,7 +19,9 @@ test('keeps the existing workflows interactive in the shared carousel', async ({
   ).toBeVisible();
   await panel.getByRole('button', { name: 'Expand EMEA' }).click();
   await panel.getByRole('button', { name: 'Code', exact: true }).click();
-  await expect(panel.locator('.workflow-source')).toContainText('groupColumns');
+  await expect(panel.locator('.workflow-source')).toContainText(
+    'const grouping',
+  );
   await panel.getByRole('button', { name: 'Preview', exact: true }).click();
   await expect(panel.locator('revo-grid')).toBeVisible();
 
@@ -42,6 +44,12 @@ test('keeps the existing workflows interactive in the shared carousel', async ({
   ).toHaveCSS('font-weight', '500');
 
   await carousel.getByRole('tab', { name: /Remote data/ }).click();
+  await expect(panel.locator('.excel-remote-sort')).toHaveCSS(
+    'font-size',
+    await panel
+      .getByRole('searchbox', { name: 'Filter remote orders' })
+      .evaluate((input) => getComputedStyle(input).fontSize),
+  );
   await expect(
     panel
       .locator('.workflow-preview__bar .rv-segmented-switch')

@@ -2404,7 +2404,7 @@ body:has(.excel-data-grid-doc) {
   text-transform: uppercase;
 }
 .excel-remote-toolbar input,
-.excel-remote-sort,
+.excel-remote-toolbar .excel-remote-sort,
 .excel-remote-pager button {
   min-height: 34px;
   border: 1px solid var(--xl-line);
