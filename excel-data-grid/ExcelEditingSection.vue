@@ -1,6 +1,6 @@
 <template>
   <section
-    id="editing"
+    :id="embedded ? undefined : 'editing'"
     class="excel-story-section"
     aria-labelledby="editing-title"
   >
@@ -59,13 +59,13 @@ import { ref } from 'vue';
 import { ColumnDropdown } from '@revolist/revogrid-pro';
 import ExcelHighlightedCode from './ExcelHighlightedCode.vue';
 import ExcelRevoGrid from './ExcelRevoGrid.vue';
-import {
-  excelBoldFormat,
-  excelMonoRightFormat,
-} from './excelFormattingPlugins';
+import { excelMonoRightFormat } from './excelFormattingPlugins';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-const props = defineProps<{ content: ExcelLandingContent['editing'] }>();
+const props = defineProps<{
+  embedded?: boolean;
+  content: ExcelLandingContent['editing'];
+}>();
 
 const eventCode = `grid.addEventListener('beforeedit',
   event => validate(event.detail))`;
@@ -135,7 +135,6 @@ const editingColumns = [
     name: 'Supplier',
     prop: 'supplier',
     size: 188,
-    dataGridFormat: excelBoldFormat,
   },
   { name: 'SKU', prop: 'sku', size: 108 },
   {

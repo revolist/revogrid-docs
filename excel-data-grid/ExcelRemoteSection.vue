@@ -1,6 +1,6 @@
 <template>
   <section
-    id="remote-data"
+    :id="embedded ? undefined : 'remote-data'"
     class="excel-story-section excel-remote-section"
     aria-labelledby="remote-data-title"
   >
@@ -13,9 +13,12 @@
         <p>{{ content.description }}</p>
       </div>
 
-      <div class="excel-remote-demo">
+      <div
+        class="excel-remote-demo"
+        :class="{ 'excel-remote-demo--embedded': embedded }"
+      >
         <div class="excel-remote-toolbar">
-          <div class="excel-remote-connection">
+          <div v-if="!embedded" class="excel-remote-connection">
             <i></i><span>API connected</span>
           </div>
           <label>
@@ -31,26 +34,25 @@
             Server sort · Amount
             <span>{{ sortDirection === 'desc' ? '↓' : '↑' }}</span>
           </button>
-          <div class="excel-remote-modes" aria-label="Remote loading mode">
-            <button
-              type="button"
-              :aria-pressed="mode === 'infinite'"
-              @click="setMode('infinite')"
-            >
-              Infinite scroll
-            </button>
-            <button
-              type="button"
-              :aria-pressed="mode === 'paged'"
-              @click="setMode('paged')"
-            >
-              Paging
-            </button>
-          </div>
+          <Teleport
+            v-if="!embedded || modeTarget"
+            :to="modeTarget || 'body'"
+            :disabled="!embedded"
+          >
+            <div class="excel-remote-modes">
+              <SegmentedSwitch
+                :value="mode"
+                :options="modeOptions"
+                aria-label="Remote loading mode"
+                role="group"
+                :on-change="changeMode"
+              />
+            </div>
+          </Teleport>
         </div>
 
         <div class="excel-remote-request" aria-live="polite">
-          <span
+          <span v-if="!embedded"
             ><i :class="{ loading }"></i
             >{{ loading ? 'Fetching' : 'Response ready' }}</span
           >
@@ -89,7 +91,9 @@
             <span :style="{ width: `${loadedPercent}%` }"></span>
             <small>{{
               loadedCount < totalRows
-                ? 'Scroll to load the next server chunk'
+                ? embedded
+                  ? 'Scroll to load'
+                  : 'Scroll to load the next server chunk'
                 : 'All matching rows fetched'
             }}</small>
           </div>
@@ -125,20 +129,30 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import { VueSegmentedSwitch as SegmentedSwitch } from '@revolist/ui/vue-segmented-switch';
+import '@revolist/ui/styles.css';
 import {
   InfinityScrollPlugin,
   type InfinityScrollConfig,
 } from '@revolist/revogrid-pro';
 import ExcelRevoGrid from './ExcelRevoGrid.vue';
-import {
-  excelBoldFormat,
-  excelMonoFormat,
-  excelNumberFormat,
-} from './excelFormattingPlugins';
+import { excelMonoFormat, excelNumberFormat } from './excelFormattingPlugins';
 import { queryRemoteRows } from './excelLandingState.mjs';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['remote'] }>();
+defineProps<{
+  embedded?: boolean;
+  modeTarget?: HTMLElement | null;
+  content: ExcelLandingContent['remote'];
+}>();
+
+const modeOptions = [
+  { value: 'infinite', label: 'Infinite scroll' },
+  { value: 'paged', label: 'Paging' },
+];
+function changeMode(value: string | number) {
+  if (value === 'infinite' || value === 'paged') setMode(value);
+}
 
 type RemoteRow = {
   id: string;
@@ -200,12 +214,6 @@ const remoteColumns = computed(() => [
     prop: 'id',
     size: 128,
     readonly: true,
-    dataGridFormat: {
-      appearance: {
-        ...excelBoldFormat.appearance,
-        ...excelMonoFormat.appearance,
-      },
-    },
   },
   { name: 'Customer', prop: 'customer', size: 230, readonly: true },
   { name: 'Region', prop: 'region', size: 100, readonly: true },

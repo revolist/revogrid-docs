@@ -1,6 +1,7 @@
 <template>
   <ProductPreviewFrame
     :preview="preview"
+    minimal
     aria-label="Interactive RevoGrid Kanban JavaScript Kanban board preview"
   >
     <div class="kanban-grid-stage">

@@ -1,6 +1,6 @@
 <template>
   <section
-    id="filtering"
+    :id="embedded ? undefined : 'filtering'"
     class="excel-story-section"
     aria-labelledby="filtering-title"
   >
@@ -14,7 +14,11 @@
       </div>
 
       <div class="excel-filter-demo">
-        <div class="excel-filter-toolbar" aria-label="Interactive filters">
+        <div
+          v-if="!embedded"
+          class="excel-filter-toolbar"
+          aria-label="Interactive filters"
+        >
           <span class="excel-filter-label">Filters</span>
           <span class="excel-filter-mode">{{ content.modeLabel }}</span>
           <button
@@ -87,7 +91,6 @@ import {
 import ExcelRevoGrid from './ExcelRevoGrid.vue';
 import {
   createBadgeFormat,
-  excelBoldFormat,
   excelNumberFormat,
 } from './excelFormattingPlugins';
 import {
@@ -97,7 +100,10 @@ import {
 } from './excelLandingState.mjs';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['filtering'] }>();
+defineProps<{
+  embedded?: boolean;
+  content: ExcelLandingContent['filtering'];
+}>();
 
 const statusStyles = {
   Active: { backgroundColor: '#e7f7ef', color: '#0b8a4f' },
@@ -119,7 +125,6 @@ const customerColumns = [
     name: 'Customer',
     size: 280,
     filter: ['string'],
-    dataGridFormat: excelBoldFormat,
   },
   { prop: 'region', name: 'Region', size: 110, filter: [FIlTER_SELECTION] },
   { prop: 'segment', name: 'Segment', size: 130, filter: [FIlTER_SELECTION] },

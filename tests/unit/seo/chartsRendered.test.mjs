@@ -53,7 +53,7 @@ test('use cases, chart descriptions, FAQ answers and links exist before JavaScri
   assert.match(html, /href="\/pivot\/"/);
   assert.match(html, /href="\/demo\/pivot-charts"/);
   assert.match(html, /href="\/charts\/"[^>]*>JavaScript Charts<\/a>/);
-  assert.match(html, /class="commercial-faq__answer"/);
+  assert.match(html, /class="rg-faq-answer"/);
 });
 
 test('product and FAQ structured data describe the visible Charts page', () => {

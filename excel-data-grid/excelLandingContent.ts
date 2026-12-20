@@ -28,8 +28,6 @@ export interface ExcelLandingContent {
     secondary: ExcelLinkContent;
     trialNote: string;
     facts: Array<{ value: string; label: string }>;
-    aside: string;
-    previewLabel: string;
   };
   workflowNav: {
     title: string;
@@ -63,7 +61,12 @@ export interface ExcelLandingContent {
   };
   developer: ExcelSectionContent & {
     gettingStarted: string;
-    extensions: Array<{ icon: string; title: string; detail: string }>;
+    extensions: Array<{
+      icon: string;
+      title: string;
+      detail: string;
+      href: string;
+    }>;
   };
   useCases: {
     title: string;
@@ -71,9 +74,10 @@ export interface ExcelLandingContent {
     items: Array<{ id: ExcelUseCaseId; title: string; detail: string }>;
   };
   capability: ExcelSectionContent & {
-    groups: Array<{ tier: string; title: string; items: string[] }>;
-    noteTitle: string;
-    noteDetail: string;
+    groups: Array<{
+      title: string;
+      rows: Array<{ label: string; core: boolean }>;
+    }>;
   };
   closing: {
     eyebrow: string;

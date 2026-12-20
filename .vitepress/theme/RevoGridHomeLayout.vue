@@ -14,11 +14,19 @@
       v-if="data.feedback?.items?.length"
       :section="data.feedback"
     />
-    <HomeAdvancedModules :section="data.advanced" />
+    <HomeAdvancedModules
+      :section="data.advanced"
+      :class="{
+        'rg-advanced-section--divider': data.hero?.frameworkPreview,
+      }"
+    />
     <HomeUseCases v-if="data.useCases" :section="data.useCases" />
     <HomeComparison :section="data.comparison" />
     <RevoUiSection product="grid" />
-    <HomeFaq :section="data.faq" />
+    <HomeFaq
+      :section="data.faq"
+      :class="{ 'rg-faq-section--divider': data.hero?.frameworkPreview }"
+    />
     <HomeFinalCta :section="data.finalCta" />
 
     <Content class="rg-home-formatted" />
@@ -51,7 +59,8 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 
 <style lang="scss">
 .rg-home {
-  --rg-widget-shadow: 0 24px 64px color-mix(in srgb, var(--rg-text) 11%, transparent);
+  --rg-widget-shadow: 0 24px 64px
+    color-mix(in srgb, var(--rg-text) 11%, transparent);
   background: var(--rg-bg);
   color: var(--rg-text);
   min-height: 100vh;
@@ -60,6 +69,10 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 
 .rg-home > section[class] {
   border-block: 0;
+}
+.rg-home > section.rg-advanced-section--divider,
+.rg-home > section.rg-faq-section--divider {
+  border-block-start: 1px solid var(--rg-border);
 }
 
 .rg-home > .rg-hero-framework-page + .trusted-logo-strip {
@@ -806,57 +819,6 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
   height: 36px;
   margin-bottom: 14px;
   background: var(--rg-bg-3);
-}
-
-.rg-faq-list {
-  max-width: 760px;
-  margin: 0 auto;
-}
-
-.rg-faq-item {
-  border-bottom: 1px solid var(--rg-border);
-
-  button {
-    width: 100%;
-    background: transparent;
-    border: 0;
-    color: var(--rg-text);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    padding: 20px 0;
-    font: inherit;
-    font-size: 16px;
-    font-weight: 600;
-    text-align: left;
-  }
-
-  button span:last-child {
-    color: var(--rg-text-3);
-    font-size: 20px;
-    transition: transform 0.18s;
-  }
-
-  p {
-    display: none;
-    color: var(--rg-text-2);
-    line-height: 1.65;
-    margin: 0;
-    padding-bottom: 20px;
-  }
-
-  &.open {
-    button span:last-child {
-      color: var(--rg-font-green);
-      transform: rotate(45deg);
-    }
-
-    p {
-      display: block;
-    }
-  }
 }
 
 .rg-final-cta {

@@ -1,10 +1,17 @@
 <template>
-  <section class="hero" :class="{ 'hero--tour': preview.kind === 'tour' }">
+  <section
+    class="hero"
+    :class="{
+      'hero--tour': preview.kind === 'tour',
+      'hero--kanban': productView === 'kanban',
+    }"
+  >
     <div class="container hero-inner">
       <div class="hero-copy">
-        <div class="eyebrow fade-up">
-          <span class="eyebrow-dot"></span>
-          {{ hero.eyebrow }}
+        <div class="fade-up hero-product-badge">
+          <ProductHeroBadge :view="productView">{{
+            hero.eyebrow
+          }}</ProductHeroBadge>
         </div>
         <h1 class="rg-hero-title fade-up-2">
           {{ hero.title }}
@@ -72,6 +79,7 @@
 
 <script lang="ts" setup>
 import { computed, defineAsyncComponent } from 'vue';
+import ProductHeroBadge from '../.vitepress/theme/ProductHeroBadge.vue';
 import GanttHeroTour from './GanttHeroTour.vue';
 import ProDocButton from '../pro/ProDocButton.vue';
 import type { GanttLandingPage } from './ganttLanding';
@@ -87,6 +95,7 @@ const KanbanPreviewGrid = defineAsyncComponent(
 );
 
 const props = defineProps<{
+  productView: 'gantt' | 'kanban' | 'scheduler';
   hero: GanttLandingPage['hero'];
   preview: GanttLandingPage['preview'];
   isDark: boolean;
@@ -147,6 +156,10 @@ const heroImageAlt = computed(
   padding: 96px 0 0;
 }
 
+.hero--kanban {
+  padding-top: 40px;
+}
+
 .hero--tour {
   isolation: isolate;
   padding: 56px 0 28px;
@@ -188,6 +201,10 @@ const heroImageAlt = computed(
 .hero-copy {
   width: 100%;
   max-width: 780px;
+}
+
+.hero-product-badge {
+  margin-bottom: 22px;
 }
 
 .eyebrow {
@@ -286,6 +303,10 @@ const heroImageAlt = computed(
 @media (max-width: 768px) {
   .hero {
     padding-top: 64px;
+  }
+
+  .hero--kanban {
+    padding-top: 32px;
   }
 
   .hero-inner {

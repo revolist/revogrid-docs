@@ -25,17 +25,12 @@ export const excelFormattingContextMenu = {
 const excelMonoFont = 'Courier New';
 
 /** Reusable authored appearances, owned by DataGridFormattingPlugin. */
-export const excelBoldFormat = {
-  appearance: { bold: true },
-};
-
 export const excelMonoFormat = {
   appearance: { fontFamily: excelMonoFont },
 };
 
 export const excelMonoRightFormat = {
   appearance: {
-    fontFamily: excelMonoFont,
     horizontal: 'right',
   },
 };
@@ -43,7 +38,6 @@ export const excelMonoRightFormat = {
 export const excelNumberFormat = {
   value: { kind: 'code', formatCode: '#,##0' },
   appearance: {
-    fontFamily: excelMonoFont,
     horizontal: 'right',
   },
 };
@@ -51,7 +45,6 @@ export const excelNumberFormat = {
 export const excelDecimalFormat = {
   value: { kind: 'code', formatCode: '#,##0.00' },
   appearance: {
-    fontFamily: excelMonoFont,
     horizontal: 'right',
   },
 };
@@ -59,7 +52,6 @@ export const excelDecimalFormat = {
 export const excelSignedNumberFormat = {
   value: { kind: 'code', formatCode: '+#,##0.0;-#,##0.0;0.0' },
   appearance: {
-    fontFamily: excelMonoFont,
     horizontal: 'right',
   },
 };
@@ -67,7 +59,6 @@ export const excelSignedNumberFormat = {
 export const excelSignedIntegerFormat = {
   value: { kind: 'code', formatCode: '+#,##0;-#,##0;0' },
   appearance: {
-    fontFamily: excelMonoFont,
     horizontal: 'right',
   },
 };
@@ -75,7 +66,6 @@ export const excelSignedIntegerFormat = {
 export const excelPercentFormat = {
   value: { kind: 'code', formatCode: '0%' },
   appearance: {
-    fontFamily: excelMonoFont,
     horizontal: 'right',
   },
 };
@@ -125,10 +115,9 @@ export function createHierarchyFormattingState(
     format: {
       appearance:
         options.groupStyle === 'plain'
-          ? { bold: Boolean(row.hasChildren) }
+          ? {}
           : options.groupStyle === 'border'
             ? {
-                bold: Boolean(row.hasChildren),
                 borders: row.hasChildren
                   ? {
                       bottom: {
@@ -145,7 +134,6 @@ export function createHierarchyFormattingState(
                     ? 'var(--xl-hierarchy-level-0)'
                     : 'var(--xl-hierarchy-level-1)'
                   : 'var(--xl-surface)',
-                bold: Boolean(row.hasChildren),
               },
     },
   }));

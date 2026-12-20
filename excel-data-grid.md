@@ -18,7 +18,7 @@ commercialFaqKeys:
   - application-limits
 excelLanding:
   hero:
-    product: RevoGrid Pro
+    product: Excel Data Grid
     eyebrow: The grid for spreadsheet-heavy apps
     titleAccent: Build Excel-like experiences
     titleLine: inside your app.
@@ -26,13 +26,11 @@ excelLanding:
     description: Give users familiar formulas, spreadsheet editing and Excel import/export while keeping your database, validation and business logic in control.
     primary: { label: Try the Excel Workbook, href: /demo/excel }
     secondary: { label: Start free trial, href: /trial }
-    trialNote: Free Pro trial · No registration · No license key required
+    trialNote: 30-day Pro trial · No registration required · No deployment fees
     facts:
       - { value: 100+, label: Excel-like functions }
       - { value: Unlimited, label: virtualized rows }
       - { value: 5, label: integration examples }
-    aside: Spreadsheet fluency without turning your application into a file editor. Your database, validation, permissions, and product workflow stay in charge.
-    previewLabel: RevoGrid preview below
   workflowNav:
     title: The workflows your users already know
     description: One continuous interaction model.
@@ -44,7 +42,7 @@ excelLanding:
       - { number: '05', id: grouping, title: Grouping, detail: Organise complex datasets into readable groups. }
       - { number: '06', id: tree, title: Tree Data, detail: Represent hierarchical business data natively. }
   clipboard:
-    index: 01 · Clipboard
+    index: Clipboard
     title: Paste directly from Excel.
     description: Paste a multi-cell range from Excel into RevoGrid so people can keep the spreadsheet workflow they already know. Selected RevoGrid ranges can also be copied back into Excel when your product needs it.
     action: Excel → RevoGrid
@@ -53,7 +51,7 @@ excelLanding:
       - { title: Excel styles preserved, detail: "The Pro formatting stack carries supported fonts, fills, borders, alignment, and number formats through the clipboard." }
       - { title: Your rules still apply, detail: "Paste events are observable — validate, transform or reject values before they reach your store." }
   editing:
-    index: 02 · Editing
+    index: Editing
     title: Editing that feels familiar
     description: Click to focus, type to replace, Enter to commit, Tab to move on. Text, numeric, date and select-style values each get an appropriate editor, and every commit is an event your application can intercept.
     keyboardTitle: Keyboard model
@@ -67,13 +65,13 @@ excelLanding:
     eventTitle: Every edit is an event
     eventDetail: Reject invalid input, write to your API, or run business logic before the value lands.
   filtering:
-    index: 03 · Exploration
+    index: Exploration
     title: Find the data you need
     description: Column filters and sorting operate over the full dataset, not just the rendered page. Filter state is readable and settable from your code, so saved views and deep links stay in sync.
     modeLabel: Pro advanced filters
     caption: Top chips and advanced header filters share one model — use either to refine the dataset.
   structure:
-    index: 04 · Structure
+    index: Structure
     title: Let users shape their own view
     description: Resize and reorder columns, drag rows, pin what must stay visible, and select ranges across the sheet.
     notes:
@@ -83,18 +81,18 @@ excelLanding:
       - { title: Pinned areas, detail: "Freeze columns left or right, rows top or bottom." }
       - { title: Range selection, detail: "Select, copy and clear rectangular ranges." }
   grouping:
-    index: 05 · Grouping
+    index: Grouping
     title: Turn large datasets into understandable structures
     description: Group flat rows by one or more columns and collapse what isn't relevant right now. Grouping is a view over your data — the underlying rows stay exactly as your application supplied them.
     caption: Click any group row to collapse or expand it.
   tree:
-    index: 06 · Hierarchy
+    index: Hierarchy
     title: Display hierarchical data
     description: Grouping derives structure from values. Tree data is the structure — parents and children come from your model, stay readable at every level, and expand in place.
     sourceTitle: Your shape, unchanged
     sourceDetail: Nodes at any depth stay readable, selectable and copyable — a parent row is a real row, not a header.
   scale:
-    index: 07 · Scale
+    index: Scale
     title: Spreadsheet-like UX.
     titleLine: Data-grid architecture.
     description: Familiar interaction is only half of it. RevoGrid virtualizes rows and columns — the same grid that feels like a spreadsheet at 50 rows behaves the same at hundreds of thousands.
@@ -108,7 +106,7 @@ excelLanding:
       - Typed configuration and events
       - Custom renderers and editors per column
   remote:
-    index: 08 · Remote data
+    index: Remote data
     title: Load only what users need
     description: Keep data on your server and let RevoGrid request it as the viewport, page, filter, or sort changes. The grid stays responsive without downloading the full dataset first.
     notes:
@@ -117,7 +115,7 @@ excelLanding:
       - { title: Remote sorting, detail: Sort the full server dataset instead of only the rows currently in memory. }
       - { title: Server paging, detail: Use explicit pages when stable result windows fit the product workflow better. }
   positioning:
-    index: 09 · Positioning
+    index: Positioning
     title: Your application, not a spreadsheet clone
     description: Spreadsheets are excellent at what they do — that's exactly why the interaction patterns are worth borrowing. RevoGrid takes those patterns and puts them under your application's control.
     spreadsheet:
@@ -139,15 +137,15 @@ excelLanding:
         - Native inside React, Vue, Angular, Svelte or plain JS
         - Shaped around one product workflow, not all of them
   developer:
-    index: 10 · Integration
+    index: Integration
     title: A component you can actually drop into your stack
     description: One grid core, delivered through typed wrappers for the frameworks product teams already use. Start with source and columns, then add spreadsheet modules as the workflow grows.
     gettingStarted: View getting started →
     extensions:
-      - { icon: palette, title: Cell templates, detail: Render product-specific components in any cell. }
-      - { icon: edit, title: Cell editors, detail: Use built-in types or fully custom editors. }
-      - { icon: plugin, title: Plugins, detail: Extend grid behavior through maintained modules. }
-      - { icon: code, title: Typed events, detail: "Own edits, ranges, validation, and persistence." }
+      - { icon: palette, title: Cell templates, href: /guide/column/cell.template, detail: Render product-specific components in any cell. }
+      - { icon: pencil, title: Cell editors, href: /guide/cell/editor, detail: Use built-in types or fully custom editors. }
+      - { icon: plugin, title: Plugins, href: /guide/plugin/, detail: Extend grid behavior through maintained modules. }
+      - { icon: code, title: Typed events, href: /guide/events-guide, detail: "Own edits, ranges, validation, and persistence." }
   useCases:
     title: Where teams put it to work
     description: Four product shapes that keep showing up.
@@ -157,16 +155,39 @@ excelLanding:
       - { id: plan, title: Planning tools, detail: Hierarchical budgets and structured editing across parent and child rows. }
       - { id: saas, title: SaaS products, detail: Ship spreadsheet-grade data interaction as a feature of your own product. }
   capability:
-    index: 11 · Capability matrix
-    title: What ships in the grid today
-    description: Start with the MIT Core, then add maintained Pro modules for deeper spreadsheet and workbook workflows.
+    index: Core vs Pro
+    title: Start free with Core. Add Pro for workbooks.
+    description: Core is the fast grid and editing model. Formulas, Excel files, formatting and advanced ranges are maintained Pro modules.
     groups:
-      - { tier: MIT Core, title: Editing foundation, items: [Cell editing, Keyboard navigation, Range selection, Clipboard copy and paste, Sorting and filtering, Virtualized rows and columns] }
-      - { tier: MIT Core, title: Application control, items: [Custom renderers, Custom editors, Pinned rows and columns, Column resizing and movement, Typed configuration, Lifecycle events] }
-      - { tier: RevoGrid Pro, title: Spreadsheet workflow, items: [100+ Excel-like functions, Formula bar and named ranges, Smart autofill and preview, Multi-range selection, Undo and redo, Cell validation and formatting] }
-      - { tier: RevoGrid Pro, title: Workbook operations, items: [Excel import and export, Collaborative presence, Advanced filters, Merged cells, Context menus, Column collapse and visibility] }
-    noteTitle: Clear capability boundary.
-    noteDetail: Core covers the fast grid foundation and familiar editing model. Formula evaluation, workbook import/export, collaboration, formatting, and advanced range workflows are maintained RevoGrid Pro modules.
+      - title: Editing foundation
+        rows:
+          - { label: Cell editing and keyboard navigation, core: true }
+          - { label: 'Range selection, clipboard copy and paste', core: true }
+          - {
+              label: 'Sorting, filtering, virtualized rows and columns',
+              core: true,
+            }
+          - {
+              label: 'Custom renderers, editors, pinned rows and columns',
+              core: true,
+            }
+      - title: Spreadsheet workflow
+        rows:
+          - {
+              label: '100+ Excel-like functions, formula bar, named ranges',
+              core: false,
+            }
+          - { label: Advanced autofill and multi-range selection, core: false }
+          - { label: Undo and redo, core: false }
+          - { label: Cell validation and formatting, core: false }
+      - title: Workbook operations
+        rows:
+          - { label: Excel import and export, core: false }
+          - {
+              label: 'Merged cells, context menus, advanced filters',
+              core: false,
+            }
+          - { label: Collaborative presence, core: false }
   closing:
     eyebrow: Build spreadsheet-grade product workflows
     title: Give users the data workflows they already know

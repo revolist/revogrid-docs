@@ -20,13 +20,12 @@
 
   &:not(.active):hover {
     border-color: transparent;
-    background: color-mix(in srgb, var(--rg-green) 2%, var(--rg-bg));
-    box-shadow: 0 4px 16px color-mix(in srgb, var(--rg-text) 4%, transparent);
+    background: color-mix(in srgb, var(--rg-text) 5%, var(--rg-bg));
     transform: translateY(-2px);
   }
 
   &:not(.active):hover .rg-showcase-feature-icon {
-    background: color-mix(in srgb, var(--rg-green) 8%, var(--rg-bg-2));
+    background: color-mix(in srgb, var(--rg-text) 8%, var(--rg-bg-2));
     transform: translateY(-1px);
   }
 
@@ -35,9 +34,14 @@
   }
 
   &.active {
-    border-color: transparent;
-    background: color-mix(in srgb, var(--rg-green) 20%, var(--rg-bg));
+    border-color: color-mix(in srgb, var(--rg-green) 38%, var(--rg-bg));
+    background: color-mix(in srgb, var(--rg-green) 6%, var(--rg-bg));
     box-shadow: none;
+  }
+
+  &.active .rg-showcase-feature-icon {
+    background: var(--xl-accent-strong, #12b76a);
+    color: #111;
   }
 
   &:has(button:focus-visible) {
@@ -47,7 +51,7 @@
 
   button {
     display: grid;
-    grid-template-columns: 38px minmax(0, 1fr);
+    grid-template-columns: 34px minmax(0, 1fr);
     gap: 14px;
     align-items: center;
     width: 100%;
@@ -70,13 +74,13 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   border: 0;
   border-radius: 10px;
   background: var(--rg-bg-2);
   box-shadow: none;
-  color: var(--rg-font-green);
+  color: var(--rg-text-2);
   transition:
     background-color 0.18s ease,
     border-color 0.18s ease,
@@ -102,10 +106,10 @@
   gap: 8px;
   min-width: 0;
 
-  strong {
+  span {
     color: var(--rg-text);
     font-size: 14.5px;
-    font-weight: 670;
+    font-weight: 500;
   }
 }
 
@@ -116,7 +120,7 @@
   margin-right: 18px;
   color: var(--rg-font-green);
   font-size: 11.5px;
-  font-weight: 670;
+  font-weight: 400;
   text-decoration: none;
   transition: transform 0.18s ease;
 
@@ -127,6 +131,10 @@
 
 :deep(.fa-svg-icon svg) {
   fill: currentColor;
+}
+.rg-showcase-feature-icon > svg {
+  width: 16px;
+  height: 16px;
 }
 
 @media (max-width: 1080px) {
@@ -161,7 +169,7 @@
     flex-direction: column;
     gap: 3px;
 
-    strong {
+    span {
       font-size: 12px;
       line-height: 1.25;
     }
@@ -207,7 +215,7 @@
     flex-direction: row;
     white-space: nowrap;
 
-    strong {
+    span {
       font-size: 11.5px;
     }
   }

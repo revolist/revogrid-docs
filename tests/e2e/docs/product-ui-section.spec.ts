@@ -8,7 +8,7 @@ const pages = [
   ['/gantt', '.commercial-faq'],
   ['/jsscheduler', '.commercial-faq'],
   ['/kanban', '.commercial-faq'],
-  ['/excel-data-grid', '.commercial-faq'],
+  ['/excel-data-grid', '.rg-faq-section'],
 ] as const;
 
 for (const [route, nextSection] of pages) {
@@ -135,4 +135,21 @@ test('Revo UI finance workspace connects chart and bulk actions', async ({
     )
     .toBe(true);
   await section.screenshot({ path: testInfo.outputPath('revo-ui-mobile.png') });
+});
+
+test('Excel Revo UI section aligns with the comparison above', async ({
+  page,
+}) => {
+  for (const width of [1440, 620, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/excel-data-grid');
+    const comparison = await page
+      .locator('.excel-plan-comparison__inner')
+      .boundingBox();
+    const section = await page.locator('.excel-ui-section').boundingBox();
+    expect(comparison).not.toBeNull();
+    expect(section).not.toBeNull();
+    expect(Math.abs(section!.x - comparison!.x)).toBeLessThan(1);
+    expect(Math.abs(section!.width - comparison!.width)).toBeLessThan(1);
+  }
 });

@@ -2,7 +2,7 @@
   <main class="charts-page">
     <section class="charts-hero section-width" aria-labelledby="charts-heading">
       <p class="eyebrow">
-        RevoGrid Charts <span>JavaScript · TypeScript</span>
+        <ProductHeroBadge view="charts">RevoGrid Charts</ProductHeroBadge>
       </p>
       <h1 id="charts-heading">
         JavaScript charts.<br /><span>Bring your data to life.</span>
@@ -105,8 +105,10 @@
             class="chart-card"
           >
             <div class="card-topline">
-              <span>{{ familyLabels[chart.family] }}</span
-              ><span class="card-live">Live</span>
+              <span>{{ familyLabels[chart.family] }}</span><span
+                class="card-live"
+                >Live</span
+              >
             </div>
             <div class="card-canvas"><LiveChart :type="chart.type" /></div>
             <div class="card-copy">
@@ -269,6 +271,7 @@
 </template>
 
 <script setup lang="ts">
+import ProductHeroBadge from '../.vitepress/theme/ProductHeroBadge.vue';
 import RevoUiSection from '../.vitepress/theme/components/revo-ui/RevoUiSection.vue';
 import { nextTick, onBeforeUnmount, ref } from 'vue';
 import AppButton from '../.vitepress/theme/AppButton.vue';

@@ -161,7 +161,7 @@ body:has(.excel-data-grid-doc) {
 
 .excel-hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.55fr);
+  grid-template-columns: minmax(0, 1fr);
   gap: 48px 72px;
 }
 
@@ -179,13 +179,6 @@ body:has(.excel-data-grid-doc) {
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.excel-eyebrow span {
-  border: 1px solid color-mix(in srgb, var(--xl-accent) 45%, var(--xl-line));
-  border-radius: 999px;
-  padding: 4px 8px;
-  background: var(--xl-accent-soft);
 }
 
 .excel-hero h1 {
@@ -306,12 +299,19 @@ body:has(.excel-data-grid-doc) {
 }
 
 .excel-hero__trial {
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   margin-top: 12px;
   color: var(--xl-muted);
   font-size: 13px;
+  font-weight: 400;
   line-height: 1.5;
   text-wrap: balance;
+}
+.excel-hero__trial span span {
+  color: var(--xl-accent);
+  margin-right: 5px;
 }
 
 .excel-hero__proof {
@@ -327,27 +327,6 @@ body:has(.excel-data-grid-doc) {
   font-family: var(--xl-mono);
 }
 
-.excel-hero__aside {
-  align-self: end;
-  border-left: 1px solid var(--xl-line);
-  padding: 8px 0 8px 28px;
-  color: var(--xl-muted);
-  font-size: 14px;
-}
-.excel-hero__aside p {
-  margin-bottom: 16px;
-}
-.excel-hero__aside-actions {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: var(--xl-accent);
-  font-family: var(--xl-mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .excel-workbench-frame {
   grid-column: 1 / -1;
   min-width: 0;
@@ -356,6 +335,7 @@ body:has(.excel-data-grid-doc) {
   border-radius: 16px;
   background: var(--xl-frame-bg);
   box-shadow: var(--xl-shadow);
+  height: 600px;
 }
 
 .excel-frame-bar,
@@ -1350,17 +1330,14 @@ body:has(.excel-data-grid-doc) {
 }
 
 @media (max-width: 1060px) {
-  .excel-hero__inner,
+  .excel-hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
   .excel-story-heading,
   .excel-story-heading--reverse {
     grid-template-columns: 1fr;
     gap: 26px;
-  }
-  .excel-hero__aside {
-    max-width: 680px;
-    border-left: 0;
-    border-top: 1px solid var(--xl-line);
-    padding: 20px 0 0;
   }
   .excel-workflow-nav__inner {
     grid-template-columns: repeat(3, 1fr);
@@ -1488,7 +1465,7 @@ body:has(.excel-data-grid-doc) {
     text-align: center;
   }
   .excel-hero__trial {
-    text-align: center;
+    justify-content: center;
   }
   .excel-hero__proof {
     display: grid;
@@ -1663,6 +1640,12 @@ body:has(.excel-data-grid-doc) {
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.1em;
+}
+.excel-scale-section .excel-section-index,
+.excel-story-section--positioning .excel-section-index {
+  font: 13px var(--vp-font-family-mono);
+  letter-spacing: normal;
+  text-transform: none;
 }
 
 .excel-story-heading {
@@ -2057,7 +2040,7 @@ body:has(.excel-data-grid-doc) {
   color: var(--xl-accent);
 }
 .excel-core-group-toggle strong {
-  font-weight: 650;
+  font-weight: 500;
 }
 .excel-core-group-toggle small {
   color: var(--xl-dim);
@@ -2421,7 +2404,7 @@ body:has(.excel-data-grid-doc) {
   text-transform: uppercase;
 }
 .excel-remote-toolbar input,
-.excel-remote-toolbar button,
+.excel-remote-sort,
 .excel-remote-pager button {
   min-height: 34px;
   border: 1px solid var(--xl-line);
@@ -2441,13 +2424,13 @@ body:has(.excel-data-grid-doc) {
   color: var(--xl-dim);
 }
 .excel-remote-toolbar input:focus-visible,
-.excel-remote-toolbar button:focus-visible,
+.excel-remote-sort:focus-visible,
 .excel-remote-pager button:focus-visible {
   border-color: var(--xl-accent);
   outline: 2px solid color-mix(in srgb, var(--xl-accent) 22%, transparent);
   outline-offset: 2px;
 }
-.excel-remote-toolbar button,
+.excel-remote-sort,
 .excel-remote-pager button {
   cursor: pointer;
   padding: 0 11px;
@@ -2460,24 +2443,8 @@ body:has(.excel-data-grid-doc) {
   font-family: var(--xl-mono);
 }
 .excel-remote-modes {
-  display: inline-flex;
-  overflow: hidden;
-  min-height: 34px;
-  border: 1px solid var(--xl-line);
-  border-radius: 7px;
-}
-.excel-remote-modes button {
-  min-height: 32px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-.excel-remote-modes button + button {
-  border-left: 1px solid var(--xl-line);
-}
-.excel-remote-modes button[aria-pressed='true'] {
-  background: var(--xl-accent-soft);
-  color: var(--xl-accent);
+  --rv-segmented-item-color: var(--xl-muted);
+  --rv-segmented-active-color: var(--xl-text);
 }
 .excel-remote-request {
   display: grid;

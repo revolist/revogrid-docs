@@ -3,7 +3,9 @@
     <div v-if="section?.label" class="rg-section-label">
       {{ section.label }}
     </div>
-    <h2 v-if="section?.title" class="rg-section-title">{{ section.title }}</h2>
+    <h2 v-if="section?.title" :id="titleId" class="rg-section-title">
+      {{ section.title }}
+    </h2>
     <p
       v-if="section?.description"
       class="rg-section-desc"
@@ -22,6 +24,7 @@ import {
 
 const props = defineProps<{
   section?: HomeV2Record;
+  titleId?: string;
 }>();
 
 const { linkOf } = useHomeV2Links();

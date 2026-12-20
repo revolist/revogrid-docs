@@ -1,6 +1,11 @@
 <template>
   <div class="gantt-page" :style="pageStyle">
     <GanttHero
+      :product-view="
+        page.catalogProductId === 'event-scheduler'
+          ? 'scheduler'
+          : page.catalogProductId
+      "
       :hero="page.hero"
       :preview="page.preview"
       :is-dark="isDark"
@@ -863,8 +868,8 @@ function resolveLandingLink(href: string) {
   }
 }
 
-.standard-faq-section :deep(.commercial-faq) {
-  margin: 0;
+.standard-faq-section {
+  padding: 0;
 }
 
 .resource-group {

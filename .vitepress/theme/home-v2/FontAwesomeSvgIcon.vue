@@ -43,6 +43,7 @@ import listCheckIcon from '@fortawesome/fontawesome-free/svgs/solid/list-check.s
 import lockIcon from '@fortawesome/fontawesome-free/svgs/solid/lock.svg?raw';
 import paletteIcon from '@fortawesome/fontawesome-free/svgs/solid/palette.svg?raw';
 import penToSquareIcon from '@fortawesome/fontawesome-free/svgs/solid/pen-to-square.svg?raw';
+import pencilIcon from '@fortawesome/fontawesome-free/svgs/solid/pencil.svg?raw';
 import ellipsisIcon from '@fortawesome/fontawesome-free/svgs/solid/ellipsis.svg?raw';
 import expandIcon from '@fortawesome/fontawesome-free/svgs/solid/expand.svg?raw';
 import puzzlePieceIcon from '@fortawesome/fontawesome-free/svgs/solid/puzzle-piece.svg?raw';
@@ -81,6 +82,7 @@ const icons: Record<string, string> = {
   bookOpen: bookOpenIcon,
   bullhorn: bullhornIcon,
   edit: penToSquareIcon,
+  pencil: pencilIcon,
   ellipsis: ellipsisIcon,
   expand: expandIcon,
   columns: tableColumnsIcon,
