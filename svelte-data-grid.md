@@ -11,6 +11,7 @@ footer: true
 prev: false
 next: false
 commercialFaqKeys:
+  - build-vs-buy
   - open-source-production
   - plan-difference
   - trial

@@ -16,6 +16,7 @@ pageClass: gantt-page-doc
 layout: custom
 breadcrumbs: false
 commercialFaqKeys:
+  - build-vs-buy
   - trial
   - source-access
   - application-limits

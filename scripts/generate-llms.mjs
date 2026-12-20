@@ -14,6 +14,7 @@ const sidebarFiles = [
 
 const curatedPages = [
   { text: 'RevoGrid home', link: '/' },
+  { text: 'Build vs. buy a data grid', link: '/build-vs-buy/' },
   { text: 'React Data Grid', link: '/react-data-grid' },
   { text: 'Vue Data Grid', link: '/vue-data-grid' },
   { text: 'Angular Data Grid', link: '/angular-data-grid' },
@@ -125,8 +126,8 @@ function routeToSource(route) {
 }
 
 function routeToUrl(route) {
-  if (route === '/') {
-    return `${siteUrl}/`;
+  if (route === '/' || route === '/build-vs-buy') {
+    return `${siteUrl}${route.replace(/\/$/, '')}/`;
   }
 
   return `${siteUrl}${route}`;
@@ -467,7 +468,11 @@ const planGuidance = [
 ];
 
 function pageGroup(page) {
-  if (page.route === '/' || page.route.includes('-data-grid')) {
+  if (
+    page.route === '/' ||
+    page.route === '/build-vs-buy' ||
+    page.route.includes('-data-grid')
+  ) {
     return 'Overview and Framework Landing Pages';
   }
 

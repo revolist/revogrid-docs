@@ -66,6 +66,7 @@ export type DemoId =
   | 'scheduler-basic'
   | 'planning';
 export type CommercialFaqKey =
+  | 'build-vs-buy'
   | 'developer-licenses'
   | 'deployment-fees'
   | 'plan-difference'
@@ -893,8 +894,13 @@ export const getDemoBadge = (demoId: DemoId) => {
 
 export const commercialFaqs: Record<
   CommercialFaqKey,
-  { q: string; a: string }
+  { q: string; a: string; answerIsHtml?: boolean }
 > = {
+  'build-vs-buy': {
+    q: 'Should I build a data grid with AI or use a library?',
+    a: 'A custom table works well for display, pagination, and row actions. A maintained grid is a better starting point for spreadsheet-style editing, keyboard navigation across cells, or virtual scrolling. Compare the costs and test cases in the <a href="/build-vs-buy/">data grid build-vs-buy guide</a>.',
+    answerIsHtml: true,
+  },
   'developer-licenses': {
     q: 'How many developer licenses do I need?',
     a: 'License the maximum number of developers contributing front-end changes to projects using RevoGrid Pro during the same calendar day. People who only execute the front end for testing and do not contribute front-end changes do not need a license.',

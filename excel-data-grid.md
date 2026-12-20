@@ -12,6 +12,7 @@ pageClass: excel-data-grid-doc
 layout: custom
 breadcrumbs: false
 commercialFaqKeys:
+  - build-vs-buy
   - plan-difference
   - trial
   - source-access

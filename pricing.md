@@ -9,6 +9,7 @@ prev: false
 next: false
 layout: page
 commercialFaqKeys:
+  - build-vs-buy
   - developer-licenses
   - deployment-fees
   - plan-difference
@@ -52,6 +53,8 @@ pricingPage:
     items:
       - label: Explore grid comparisons
         href: /compare/
+      - label: Build vs. buy a data grid
+        href: /build-vs-buy/
 faq:
   heading: Frequently asked questions
   items:

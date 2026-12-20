@@ -27,7 +27,7 @@
             class="rg-faq-answer"
           >
             <slot :name="`answer-${index}`"
-              ><div v-html="answerHtml(item.a)"></div
+              ><div v-html="answerHtml(item)"></div
             ></slot>
           </div>
         </div>
@@ -56,10 +56,10 @@ const headingId = computed(() => props.headingAnchor ?? `${faqId}-heading`);
 const openFaqs = ref<Record<number, boolean>>({ 0: true });
 const { linkOf } = useHomeV2Links();
 
-function answerHtml(answer?: string) {
-  return props.answersAreHtml
-    ? (answer ?? '')
-    : linkProductMentions(answer, linkOf);
+function answerHtml(item: { a?: string; answerIsHtml?: boolean }) {
+  return props.answersAreHtml || item.answerIsHtml
+    ? (item.a ?? '')
+    : linkProductMentions(item.a, linkOf);
 }
 
 function openLinkedQuestion() {

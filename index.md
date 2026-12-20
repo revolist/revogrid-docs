@@ -6,6 +6,7 @@ sidebar: false
 aside: false
 footer: true
 commercialFaqKeys:
+  - build-vs-buy
   - deployment-fees
   - plan-difference
   - trial
@@ -544,6 +545,9 @@ advanced:
       description: Coordinate timelines, dependencies, milestones, and resources on the same data model.
 
 comparison:
+  action:
+    text: Should you build or use a data grid library?
+    link: /build-vs-buy/
   label: Why RevoGrid
   title: More powerful than basic tables. Easier to adopt than heavy enterprise suites.
   columns:

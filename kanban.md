@@ -57,6 +57,7 @@ headerNav:
       href: /guides/kanban
       base: pro
 commercialFaqKeys:
+  - build-vs-buy
   - trial
   - source-access
   - application-limits
