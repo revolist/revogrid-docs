@@ -28,7 +28,6 @@ import chartLineIcon from '@fortawesome/fontawesome-free/svgs/solid/chart-line.s
 import chartColumnIcon from '@fortawesome/fontawesome-free/svgs/solid/chart-column.svg?raw';
 import checkIcon from '@fortawesome/fontawesome-free/svgs/solid/check.svg?raw';
 import circleIcon from '@fortawesome/fontawesome-free/svgs/solid/circle.svg?raw';
-import circleCheckIcon from '@fortawesome/fontawesome-free/svgs/solid/circle-check.svg?raw';
 import commentIcon from '@fortawesome/fontawesome-free/svgs/solid/comment.svg?raw';
 import messageIcon from '@fortawesome/fontawesome-free/svgs/solid/message.svg?raw';
 import codeIcon from '@fortawesome/fontawesome-free/svgs/solid/code.svg?raw';
@@ -48,8 +47,6 @@ import ellipsisIcon from '@fortawesome/fontawesome-free/svgs/solid/ellipsis.svg?
 import expandIcon from '@fortawesome/fontawesome-free/svgs/solid/expand.svg?raw';
 import puzzlePieceIcon from '@fortawesome/fontawesome-free/svgs/solid/puzzle-piece.svg?raw';
 import rectangleListIcon from '@fortawesome/fontawesome-free/svgs/solid/rectangle-list.svg?raw';
-import scaleBalancedIcon from '@fortawesome/fontawesome-free/svgs/solid/scale-balanced.svg?raw';
-import screwdriverWrenchIcon from '@fortawesome/fontawesome-free/svgs/solid/screwdriver-wrench.svg?raw';
 import serverIcon from '@fortawesome/fontawesome-free/svgs/solid/server.svg?raw';
 import shieldIcon from '@fortawesome/fontawesome-free/svgs/solid/shield.svg?raw';
 import sitemapIcon from '@fortawesome/fontawesome-free/svgs/solid/sitemap.svg?raw';
@@ -58,6 +55,8 @@ import tabletScreenButtonIcon from '@fortawesome/fontawesome-free/svgs/solid/tab
 import usersIcon from '@fortawesome/fontawesome-free/svgs/solid/users.svg?raw';
 import userTieIcon from '@fortawesome/fontawesome-free/svgs/solid/user-tie.svg?raw';
 import wandMagicSparklesIcon from '@fortawesome/fontawesome-free/svgs/solid/wand-magic-sparkles.svg?raw';
+import circleCheckIcon from '../images/circle-check.svg?raw';
+import screwdriverWrenchIcon from '../images/screwdriver-wrench.svg?raw';
 
 const props = defineProps<{
   name: string;
@@ -90,7 +89,6 @@ const icons: Record<string, string> = {
   tree: sitemapIcon,
   star: wandMagicSparklesIcon,
   plugin: puzzlePieceIcon,
-  scaleBalanced: scaleBalancedIcon,
   links: linkIcon,
   lock: lockIcon,
   chart: rectangleListIcon,

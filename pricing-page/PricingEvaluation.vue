@@ -52,7 +52,8 @@ const { linkOf } = usePricingLinks();
 
 .evaluation-shell {
   box-sizing: border-box;
-  padding-top: 8px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rg-border);
 }
 
 .section-heading {
@@ -159,7 +160,7 @@ const { linkOf } = usePricingLinks();
   }
 
   .evaluation-shell {
-    padding-top: 0;
+    padding-top: 32px;
   }
 
   .evaluation-card {

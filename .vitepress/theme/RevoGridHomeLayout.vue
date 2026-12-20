@@ -2,6 +2,10 @@
   <main class="rg-home">
     <HomeHeroSection :hero="data.hero" />
     <HomeStatsTrust :section="data.trust" />
+    <HomeBuildComparison
+      v-if="data.buildComparison"
+      :section="data.buildComparison"
+    />
     <HomeAudienceStrip v-if="data.recommended" :section="data.recommended" />
     <HomeDemoGallery v-if="data.demos" :section="data.demos" />
     <HomeCapabilities
@@ -23,10 +27,7 @@
     <HomeUseCases v-if="data.useCases" :section="data.useCases" />
     <HomeComparison :section="data.comparison" />
     <RevoUiSection product="grid" />
-    <HomeFaq
-      :section="data.faq"
-      :class="{ 'rg-faq-section--divider': data.hero?.frameworkPreview }"
-    />
+    <HomeFaq :section="data.faq" />
     <HomeFinalCta :section="data.finalCta" />
 
     <Content class="rg-home-formatted" />
@@ -40,6 +41,7 @@ import { useData } from 'vitepress';
 import HomeAdvancedModules from './home-v2/HomeAdvancedModules.vue';
 import HomeAssistantSection from './home-v2/HomeAssistantSection.vue';
 import HomeAudienceStrip from './home-v2/HomeAudienceStrip.vue';
+import HomeBuildComparison from './home-v2/HomeBuildComparison.vue';
 import HomeCapabilities from './home-v2/HomeCapabilities.vue';
 import HomeComparison from './home-v2/HomeComparison.vue';
 import HomeDemoGallery from './home-v2/HomeDemoGallery.vue';
@@ -70,8 +72,9 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 .rg-home > section[class] {
   border-block: 0;
 }
+
 .rg-home > section.rg-advanced-section--divider,
-.rg-home > section.rg-faq-section--divider {
+.rg-home > section.rg-faq-section {
   border-block-start: 1px solid var(--rg-border);
 }
 

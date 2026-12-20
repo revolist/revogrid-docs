@@ -60,7 +60,7 @@
           <template v-if="expandedGroups[groupIndex]">
             <tr
               v-for="feature in visibleFeatures(group)"
-              :key="`${groupIndex}-${feature.name}`"
+              :key="feature.id ?? feature.name"
               :class="{
                 'nested-feature': feature.nesting > 0,
                 'collapsible-feature': feature.collapsible,
@@ -76,12 +76,16 @@
                   v-if="feature.collapsible"
                   class="feature-expand"
                   type="button"
+                  :aria-label="feature.name"
                   :aria-expanded="isFeatureExpanded(group.name, feature.name)"
                   @click.stop="toggleFeature(group.name, feature.name)"
                 >
                   {{ isFeatureExpanded(group.name, feature.name) ? '▼' : '▶' }}
                 </button>
                 <span class="feature-name-text">{{ feature.name }}</span>
+                <span v-if="feature.status === 'beta'" class="VPBadge warning"
+                  >Beta</span
+                >
 
                 <span v-if="hasFeatureActions(feature)" class="feature-actions">
                   <a
@@ -123,13 +127,18 @@
                   </button>
                 </span>
               </td>
-              <td v-for="(plan, planIndex) in plans" :key="planIndex">
-                <VPImage
-                  v-if="feature.supported.includes(plan.name)"
-                  :image="{ src: 'check.svg' }"
-                />
-                <span v-else>-</span>
+              <td v-if="feature.accessNote" :colspan="plans.length">
+                {{ feature.accessNote }}
               </td>
+              <template v-else>
+                <td v-for="plan in plans" :key="plan.name">
+                  <VPImage
+                    v-if="feature.supported.includes(plan.name)"
+                    :image="{ src: 'check.svg' }"
+                  />
+                  <span v-else>-</span>
+                </td>
+              </template>
             </tr>
           </template>
           <!-- Add separator row after group -->
@@ -179,8 +188,10 @@ interface Plan {
 }
 
 interface Feature {
+  id?: string;
   name: string;
   supported: string[];
+  accessNote?: string;
   nesting: number;
   parent?: string;
   collapsible?: boolean;
@@ -189,7 +200,7 @@ interface Feature {
   link?: string;
   demoUrl?: string;
   video?: string;
-  beta?: boolean;
+  status?: 'stable' | 'beta' | 'preview';
 }
 
 interface FeatureGroup {

@@ -6,7 +6,21 @@
     <div class="pricing-container">
       <div class="compare-links">
         <div class="compare-icon" aria-hidden="true">
-          <FontAwesomeSvgIcon name="scaleBalanced" />
+          <svg
+            viewBox="0 0 32 32"
+            fill="none"
+            stroke-width="2.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M16 7v20M7 7h18M7 27h18" stroke="currentColor" />
+            <path
+              class="scale-pans"
+              fill-rule="evenodd"
+              d="M1.8 19.4 6 11.8q1-1.8 2 0l4.2 7.6q.5.9 0 1.8A6 6 0 0 1 7 24a6 6 0 0 1-5.2-2.8q-.5-.9 0-1.8ZM7 14.4l-2.8 5h5.6l-2.8-5Zm12.8 5 4.2-7.6q1-1.8 2 0l4.2 7.6q.5.9 0 1.8A6 6 0 0 1 25 24a6 6 0 0 1-5.2-2.8q-.5-.9 0-1.8Zm5.2-5-2.8 5h5.6l-2.8-5Z"
+            />
+            <circle cx="16" cy="7" r="3" fill="currentColor" />
+          </svg>
         </div>
         <div class="compare-copy">
           <h2 id="comparison-guides-heading">{{ compareLinks.heading }}</h2>
@@ -35,7 +49,6 @@
             :rel="link.external ? 'noopener' : undefined"
           >
             {{ link.label }}
-            <FontAwesomeSvgIcon class="action-icon" name="arrowDown" />
           </a>
         </div>
       </div>
@@ -44,7 +57,6 @@
 </template>
 
 <script lang="ts" setup>
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import { usePricingLinks } from './home-design/pricingDesignUtils';
 import type { PricingCompareLinksData } from './types';
 
@@ -63,8 +75,7 @@ const { linkOf } = usePricingLinks();
 .compare-links {
   display: grid;
   grid-template-columns: 78px minmax(0, 1fr) auto;
-  border: 1px solid
-    color-mix(in srgb, var(--vp-c-brand-1) 22%, var(--rg-border));
+  border: 1px solid color-mix(in srgb, var(--rg-font-green) 12%, transparent);
   border-radius: 12px;
   align-items: center;
   gap: 26px;
@@ -83,17 +94,16 @@ const { linkOf } = usePricingLinks();
   width: 70px;
   height: 70px;
   place-items: center;
-  color: var(--rg-font-green);
+  color: color-mix(in srgb, var(--rg-font-green) 52%, var(--rg-bg));
+
+  svg {
+    width: 54px;
+    height: 54px;
+  }
 }
 
-:deep(.compare-icon .fa-svg-icon) {
-  width: 54px;
-  height: 54px;
-}
-
-:deep(.compare-icon svg) {
-  fill: currentColor;
-  opacity: 1;
+.scale-pans {
+  fill: color-mix(in srgb, var(--rg-font-green) 82%, var(--rg-text));
 }
 
 .compare-copy {
@@ -146,7 +156,7 @@ const { linkOf } = usePricingLinks();
 
   .rg-btn {
     min-width: 250px;
-    border-color: var(--rg-text);
+    border-color: color-mix(in srgb, var(--rg-font-green) 65%, transparent);
     background: transparent;
     color: var(--rg-text);
     white-space: nowrap;
@@ -157,18 +167,6 @@ const { linkOf } = usePricingLinks();
       color: var(--rg-font-green);
     }
   }
-}
-
-:deep(.action-icon) {
-  width: 11px;
-  height: 11px;
-  margin-left: 8px;
-  transform: rotate(-90deg);
-}
-
-:deep(.action-icon svg) {
-  fill: currentColor;
-  opacity: 1;
 }
 
 @media (max-width: 760px) {
@@ -188,7 +186,7 @@ const { linkOf } = usePricingLinks();
     height: 54px;
   }
 
-  :deep(.compare-icon .fa-svg-icon) {
+  .compare-icon svg {
     width: 40px;
     height: 40px;
   }

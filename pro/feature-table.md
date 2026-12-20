@@ -1,6 +1,6 @@
 ---
 title: RevoGrid Pro Pricing and Feature Comparison
-description: Compare RevoGrid Community, Pro Lite, and Pro Advanced plans, including advanced grid features, support options, and upgrade paths.
+description: Compare Open Source, Pro Lite, and Pro Advanced across spreadsheet editing, data loading, formatting, integrations, and the Pivot, Gantt, Kanban, and Scheduler modules.
 sidebar: false
 aside: false
 editLink: false
@@ -31,19 +31,11 @@ const features = featureTableGroups
 
 [Watch the feature overview](/pro) · [Plan a team purchase](/enterprise)
 
+Use the arrows beside feature names to see more detail.
+
 </div>
 
-<Table  :plans="plans" :features="features" />
-
-<br />
-
-Choose this page when you need a quick answer to:
-
-- which advanced features are included in each plan
-- whether a feature is part of Community or Pro
-- which plan includes advanced support
-
-For a higher-level overview, go back to [RevoGrid Pro](/pro/).
+<Table :plans="plans" :features="features" />
 
 <br />
 

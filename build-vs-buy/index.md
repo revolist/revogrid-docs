@@ -1,73 +1,89 @@
 ---
-title: Should You Build a Data Grid with AI or Use an Existing Library?
-description: Decide when to build a table with AI and when to adopt a data grid library. Compare engineering costs, browser performance, regression tests, and using Material UI with RevoGrid.
+title: Should You Build Your Own Data Grid?
+description: When a simple table is enough, when to use a data grid library, and how to compare costs, test real workloads, and fit RevoGrid into your existing UI.
 sidebar: false
 editLink: false
 prev: false
 next: false
+head:
+  - - meta
+    - property: og:image
+      content: https://rv-grid.com/img/build-vs-buy/table-and-grid.webp
+  - - meta
+    - property: og:image:alt
+      content: An ivory invoice table beside a green glass grid with highlighted cells
+  - - meta
+    - name: twitter:image
+      content: https://rv-grid.com/img/build-vs-buy/table-and-grid.webp
 ---
 
-# Should You Build a Data Grid with AI or Use an Existing Library?
+<script setup>
+import FirstYearCalculator from './FirstYearCalculator.vue'
+import WorkflowExamples from './WorkflowExamples.vue'
+</script>
 
-**Build a simple table when users mainly read records or open a row for details. Use a maintained data grid when users work across cells, paste from spreadsheets, or navigate large datasets.** AI can help with either approach. The decision comes down to which behavior your team wants to own after launch.
+# Should You Build Your Own Data Grid?
 
-| Workflow                                                                              | Start with                                                       | What your team owns                                                           |
-| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| A read-only report or a list with pagination and row actions                          | A native HTML table or Material UI Table                         | Rendering, query state, empty and error states, and accessibility             |
-| A growing operations screen with virtual scrolling, inline editing, or pinned columns | A maintained grid such as RevoGrid Core                          | Data loading, domain rules, persistence, and integration tests                |
-| A spreadsheet-style workflow with workbook export, formulas, or advanced validation   | A grid with the required features in the plan you intend to ship | Workbook acceptance criteria, application permissions, and end-to-end testing |
+Choose based on what people need to do with the data.
 
-## When building your own table makes sense
+- **Use a simple table** for lookups, pagination, and opening records for details. For an invoice list, a native HTML table or Material UI Table can handle the view while the server filters and paginates results. [Material UI Table documentation](https://mui.com/material-ui/react-table/)
+- **Use a grid library** when people edit in place, paste from spreadsheets, or navigate large datasets. RevoGrid Core includes cell editing and virtual scrolling under the MIT license. Check the Pro feature comparison if you need built-in formulas, edit history, validation, or Excel export. [Core documentation](/guide/) · [Pro feature comparison](/pro/feature-table)
+- **Build a custom grid** when a workflow needs a different editing or selection model from the libraries you’ve shortlisted. Prototype that interaction first and estimate what it will take to test and maintain it after launch.
 
-A custom table is a good fit for a paginated invoice list with a few columns, a status badge, and an action that opens a details dialog. A native table gives you semantic rows and headers. If the rest of the app uses Material UI, its Table components let you reuse the same visual system. AI can scaffold the component and tests for sorting, loading, empty results, and row actions. [Material UI Table documentation](https://mui.com/material-ui/react-table/)
+<img
+  class="build-vs-buy-hero"
+  src="/img/build-vs-buy/table-and-grid.webp"
+  alt="An ivory ledger beside a green glass data grid with highlighted cells"
+  width="1440"
+  height="960"
+  fetchpriority="high"
+/>
 
-Write down which interactions users will need next. A simple table can stay simple if edits happen in a form and the server owns filtering and pagination. If the table starts to take on cell-by-cell work, prototype the hardest workflow before extending it.
+## Two workflows, two starting points
 
-## Where advanced grids get complicated
+<WorkflowExamples />
 
-The cost grows when features interact. Consider a pricing grid where users filter pending items, paste a block of amounts from Excel, and pin the SKU column while scrolling. The paste has to target the right records in the filtered view, preserve numeric types, and respect read-only cells. If a save fails, the UI has to show what was accepted and keep keyboard focus predictable.
+## What will it cost over the first year?
 
-- **Virtualization and pinning.** As rows and columns leave the viewport, keep headers, editors, selections, and pinned sections aligned through scrolling and resizing.
-- **Editing and clipboard.** Define what happens when pasted data contains blanks, dates, multiline values, or invalid cells. Verify the commit, cancel, and retry paths.
-- **Keyboard and accessibility.** Users need predictable focus when an editor opens, a row disappears, or a dialog closes. Test the actual keyboard sequence and screen reader behavior.
-- **Data loading and export.** Define whether sorting, filtering, and export apply to visible rows, loaded rows, or the full server-side result. Check that exported values keep the types users need.
+Estimate both options against the same workflow. For an in-house build, include implementation, browser and accessibility testing, and ongoing fixes. With a library, include evaluation, integration, license fees, and testing upgrades. In both cases your application owns permissions, business rules, and saving data.
 
-Each interaction adds combinations you may need to retest after changing the data model, a renderer, or a browser-facing dependency.
+Include any work needed to fit the grid into your existing UI. For example, a React app can keep its Material UI filters, toolbars, and dialogs, and use RevoGrid’s Material themes for the grid. [RevoGrid theming guide](/guide/theme)
 
-## Compare development and maintenance costs
+<FirstYearCalculator />
 
-Estimate the first year for both options. Use your team's loaded engineering rate and the same acceptance tests in both estimates.
+If the library option needs paid features, check the plan and the number of developer licenses before using the estimate. [Compare plans and pricing](/pricing)
 
-| Budget item         | Build in-house with AI                                                             | Adopt a maintained grid                                                 |
-| ------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------------------- |
-| Initial delivery    | Build the interactions, review generated code, and test feature combinations       | Evaluate the edition, integrate data and editors, and test the workflow |
-| Ongoing maintenance | Own browser and framework compatibility, accessibility fixes, and grid regressions | Review upgrades, adapt customizations, and retest your application      |
-| Direct costs        | Engineering time and test infrastructure                                           | Engineering time, test infrastructure, and any licenses you need        |
+## Test with your own data
 
-For example, if the build path takes 80 engineering hours and integration takes 24, the difference is 56 hours. At an illustrative loaded rate of $100 per hour, that is $5,600 to compare with licensing and support, before estimating ongoing maintenance. Replace those inputs with estimates from your own prototype.
+Run the same bulk price update against each option. Use the records from the example above or choose a workflow your users repeat every day.
 
-RevoGrid Core is MIT-licensed and includes virtualization and cell editing. Compare the Pro feature table for capabilities such as formulas and Excel export, and check current per-developer pricing for the edition you need. [Core documentation](/guide/) · [Pro feature comparison](/pro/feature-table) · [Pricing](/pricing)
+1. **Filter and pin.** Filter to pending items and pin the SKU column. Scroll sideways and check that each price still lines up with its SKU.
+2. **Paste and validate.** Paste several prices, including `TBD` for BK-042. Decide up front whether to reject the whole paste or accept valid prices independently. Check that hidden and read-only records stay untouched and that the error identifies BK-042.
+3. **Edit by keyboard.** Correct BK-042, commit the edit, and cancel another edit. Verify where focus lands after each action and that the canceled value stays unchanged.
+4. **Simulate a failed save.** Check which prices were saved and whether users can retry without losing their edits. If the workflow includes export, verify the exported records and confirm that prices stay numeric in Excel.
 
-## Measure performance and run regression tests
+**Accessibility.** Try the same workflow with a keyboard and a screen reader. Check that column headers and cell values are announced as you scroll, and that focus returns to the right cell after using a custom editor. [Data grid accessibility guide](/guide/wcag)
 
-Compare production builds on the same browser and device, using the same rows, columns, renderers, and pinned areas. Include a typical dataset and a dataset near your expected upper bound. Measure time to first usable data, scroll frame intervals, memory after repeated interactions, and how long a real edit or paste takes to become visible. Time server saves separately so you can tell where a slowdown comes from.
+**[Try paste, validation, and undo in the live inventory demo](/blog/react-spreadsheet-copy-paste-validation-undo-redo#react-inventory-demo).** It uses RevoGrid Core with application-owned validation and undo, and saves changes in the browser. Use your own app to test server save failures.
 
-In RevoGrid’s published one-million-row by 100-column run, the median first data paint was 116.7 ms after data preparation, and the median scripted-scroll rate was 59 FPS across five visible Chromium runs. The benchmark includes custom renderers and a pinned column. Its update timing is for a programmatic cell update. Use the runner and raw samples to understand the setup, then measure your own renderer and editor workload. [RevoGrid benchmark and methodology](/benchmarks)
+### Measure performance on your workload
 
-Add browser tests that assert outcomes your users care about. RevoGrid’s public tests show what these look like:
+Use a typical dataset and one near your expected maximum. Compare production builds on the same device and browser with the same columns, pinned areas, and renderers. Measure initial data display, scrolling, memory after repeated interactions, and how quickly edits appear. Time server saves separately.
 
-- **Clipboard.** Copy and paste cells containing tabs, line breaks, quotes, and blanks. Check what lands in the intended rows when the visible set changes. [Clipboard tests](https://github.com/revolist/revogrid/blob/e38672f25601595e021c0cbe449db1c960d0295c/e2e/clipboard.spec.ts)
-- **Editing and pinning.** Commit an edit with the keyboard, cancel with Escape, and check editor alignment across pinned and regular rows. [Editing tests](https://github.com/revolist/revogrid/blob/e38672f25601595e021c0cbe449db1c960d0295c/e2e/editing.spec.ts) · [Pinned editor test](https://github.com/revolist/revogrid/blob/e38672f25601595e021c0cbe449db1c960d0295c/e2e/editor-pinned-alignment.spec.ts)
-- **Virtualization.** Scroll far enough to recycle the rendered rows, then verify the visible values and interactions at the new viewport. [Virtualization tests](https://github.com/revolist/revogrid/blob/e38672f25601595e021c0cbe449db1c960d0295c/e2e/virtualization.spec.ts)
+In RevoGrid’s published benchmark, 1 million rows and 100 columns reached a median of 59 FPS during scripted scrolling. Median first data paint was 116.7 ms after data preparation. See the workload and measurement setup before comparing it with your application. [Benchmark and methodology](/benchmarks) · [Try the grid at scale](/demo/grid-at-scale)
 
-## Can you use Material UI and RevoGrid together?
+For regression test examples, see the public [clipboard tests](https://github.com/revolist/revogrid/blob/e38672f25601595e021c0cbe449db1c960d0295c/e2e/clipboard.spec.ts), [pinned editor test](https://github.com/revolist/revogrid/blob/e38672f25601595e021c0cbe449db1c960d0295c/e2e/editor-pinned-alignment.spec.ts), and [virtualization tests](https://github.com/revolist/revogrid/blob/e38672f25601595e021c0cbe449db1c960d0295c/e2e/virtualization.spec.ts).
 
-Yes. In React, use Material UI for the page layout, toolbar, buttons, dialogs, and notifications, and put RevoGrid inside a container with a defined height. For example, an inventory screen can use MUI filter controls and a confirmation dialog while RevoGrid handles scrolling and cell editing. Your application loads the filtered rows and decides when to persist changes.
+If your test depends on built-in formulas, packaged edit history or validation, or XLSX export, [start a Pro trial](/trial) and run the same workflow in your app.
 
-Keep the visual design consistent by mapping your Material UI palette and typography to RevoGrid’s CSS variables or using its built-in light and dark Material themes. Material UI’s `ThemeProvider` configures MUI components. Configure RevoGrid’s grid theme in the same React wrapper so it follows the app’s color mode. If you are evaluating MUI X Data Grid as the grid itself, compare both components against the same workflow. [MUI theming](https://mui.com/material-ui/customization/theming/) · [RevoGrid themes](/guide/theme) · [RevoGrid React guide](/react-data-grid) · [MUI X comparison](/compare/mui-x-grid-alternative)
-
-## What should you prototype first?
-
-Take one workflow you expect users to repeat every day. For bulk price updates, load representative rows, filter them, paste a range from Excel, reject an invalid amount, and save the accepted changes. Run the same script against your AI-built table and the library version. Compare the results, the engineering work still needed, and who will own it after release.
-
-[Try the live RevoGrid demo](/demo/) · [Explore Excel-style workflows](/excel-data-grid) · [Start a Pro trial](/trial)
+<style scoped>
+.build-vs-buy-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2.2;
+  margin-top: 1.5rem;
+  border-radius: 16px;
+  object-fit: cover;
+}
+</style>

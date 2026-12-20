@@ -281,6 +281,16 @@ html:has(.demo-page-class) {
   --rg-green-dim: var(--vp-c-brand-2);
   --rg-green-bg: color-mix(in srgb, var(--rg-green) 8%, transparent);
   --rg-green-border: color-mix(in srgb, var(--rg-green) 24%, transparent);
+  --rg-featured-card-start: color-mix(
+    in srgb,
+    var(--rg-green-dim) 20%,
+    var(--rg-bg)
+  );
+  --rg-featured-card-gradient: linear-gradient(
+    135deg,
+    var(--rg-featured-card-start),
+    color-mix(in srgb, var(--rg-green) 6%, var(--rg-bg))
+  );
   --rg-bg: #0a0a0a;
   --rg-bg-2: #111;
   --rg-bg-3: #181818;

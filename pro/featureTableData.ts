@@ -1,13 +1,19 @@
 import {
   PRODUCT_CATALOG,
-  chartFeatureTableItems,
   featureTableSupplementalGroups,
   getCatalogProFeatures,
   getPlan,
-  planIncludesFeature,
+  getPlanChain,
+  getProduct,
   resolvePlanPrice,
   type PlanId,
 } from '../commercial/productCatalog';
+import {
+  additionalCoreFeatures,
+  catalogFeatureDetails,
+  chartFeatureDetails,
+  proFeatureFamilies,
+} from './featureTableDetails';
 
 const lightPrice = resolvePlanPrice('pro-lite');
 const advancedPrice = resolvePlanPrice('pro-advanced');
@@ -31,6 +37,7 @@ export interface FeatureTableItem {
   id?: string;
   name: string;
   supported: string[];
+  accessNote?: string;
   nesting: number;
   parent?: string;
   collapsible?: boolean;
@@ -78,80 +85,129 @@ export const featureTablePlans: FeatureTablePlan[] = [
   },
 ];
 
-const planNamesForFeature = (featureId: string) =>
+const planNamesForMinimumPlan = (minimumPlan: PlanId) =>
   publishedPlanIds
-    .filter((planId) => planIncludesFeature(planId, featureId))
+    .filter((planId) => getPlanChain(planId).includes(minimumPlan))
     .map((planId) => getPlan(planId).name);
 
-const featuresByGroup = getCatalogProFeatures().reduce<
-  Record<string, FeatureTableGroup>
->((acc, feature) => {
-  if (!acc[feature.group]) {
-    acc[feature.group] = {
-      name: feature.group,
-      expanded: true,
-      features: [],
-    };
+const groups = new Map<string, FeatureTableGroup>();
+
+function getGroup(name: string) {
+  let group = groups.get(name);
+  if (!group) {
+    group = { name, expanded: true, features: [] };
+    groups.set(name, group);
   }
+  return group;
+}
 
-  const supported = planNamesForFeature(feature.id);
-  acc[feature.group].features.push({
-    id: feature.id,
-    name: feature.title,
-    supported,
-    nesting: 1,
-    collapsible: Boolean(feature.subFeatures?.length),
+function appendFeature(
+  group: FeatureTableGroup,
+  feature: FeatureTableItem,
+  details: ReadonlyArray<{ title: string; link?: string }>,
+) {
+  group.features.push({
+    ...feature,
+    collapsible: details.length > 0,
     expanded: false,
-    link: feature.link,
-    demoUrl: feature.demoUrl,
-    video: feature.videoUrl,
-    status: feature.status,
   });
 
-  feature.subFeatures?.forEach((subFeature) => {
-    acc[feature.group].features.push({
-      id: `${feature.id}:${subFeature.title}`,
-      name: subFeature.title,
-      supported,
-      nesting: 2,
-      parent: feature.title,
-      link: subFeature.link,
-      status: feature.status,
+  for (const { title, link } of details) {
+    group.features.push({
+      id: `${feature.id ?? feature.name}:${title}`,
+      name: title,
+      supported: feature.supported,
+      accessNote: feature.accessNote,
+      nesting: feature.nesting + 1,
+      parent: feature.name,
+      link: link?.startsWith('/demo/') ? undefined : link,
+      demoUrl: link?.startsWith('/demo/') ? link : undefined,
     });
-  });
+  }
+}
 
-  return acc;
-}, {});
-
-export const featureTableGroups: FeatureTableGroup[] =
-  Object.values(featuresByGroup);
-
-const dataVisualizationGroup = featureTableGroups.find(
-  (group) => group.name === 'Data Visualization',
-);
-if (dataVisualizationGroup) {
-  dataVisualizationGroup.features.push(
-    ...chartFeatureTableItems.map((feature) => ({
-      id: feature.featureId,
-      name: feature.name,
-      supported: feature.planIds.map((planId) => getPlan(planId).name),
-      nesting: feature.nesting,
-      parent: feature.parent,
-      collapsible: feature.collapsible,
-      expanded: feature.expanded,
-      status: feature.featureId
-        ? PRODUCT_CATALOG.features.find(({ id }) => id === feature.featureId)
-            ?.status
-        : 'stable',
+for (const feature of getCatalogProFeatures()) {
+  const details = [
+    ...(feature.subFeatures ?? []),
+    ...(catalogFeatureDetails[feature.id] ?? []).map(([title, link]) => ({
+      title,
+      link,
     })),
+  ];
+
+  appendFeature(
+    getGroup(feature.group),
+    {
+      id: feature.id,
+      name:
+        feature.id === 'charts' ? 'In-cell charts and visuals' : feature.title,
+      supported: planNamesForMinimumPlan(feature.minimumPlan),
+      nesting: 1,
+      link: feature.link,
+      demoUrl: feature.demoUrl,
+      video: feature.videoUrl,
+      status: feature.status,
+    },
+    details,
   );
 }
 
-featureTableGroups.push(
-  ...featureTableSupplementalGroups.map((group) => ({
-    name: group.name,
-    expanded: group.expanded,
-    features: group.features.map((feature) => ({
+const proGridPlans = planNamesForMinimumPlan('pro-lite');
+for (const { group, name, link, details } of proFeatureFamilies) {
+  appendFeature(
+    getGroup(group),
+    { name, supported: proGridPlans, nesting: 1, link },
+    details.map(([title, link]) => ({ title, link })),
+  );
+}
+
+const dataVisualization = getGroup('Data Visualization');
+appendFeature(
+  dataVisualization,
+  {
+    id: 'standalone-charts',
+    name: 'Standalone RevoGrid Charts',
+    supported: [],
+    accessNote: 'Requires licensed package access',
+    nesting: 1,
+    link: 'https://pro.rv-grid.com/guides/charts/installation/',
+    demoUrl: '/charts/',
+  },
+  chartFeatureDetails.standalone,
+);
+appendFeature(
+  dataVisualization,
+  {
+    id: 'grid-chart-sync',
+    name: 'Grid-to-chart synchronization',
+    supported: [],
+    accessNote: 'Works with Core RevoGrid and requires licensed Charts access',
+    nesting: 1,
+    link: 'https://pro.rv-grid.com/guides/charts/grid-integration/',
+  },
+  chartFeatureDetails.grid,
+);
+appendFeature(
+  getGroup('Pro Advanced Modules'),
+  {
+    id: 'pivot-charts',
+    name: 'Pivot Charts',
+    supported: planNamesForMinimumPlan(getProduct('pivot').minimumPlan),
+    nesting: 1,
+    link: 'https://pro.rv-grid.com/guides/pivot-charts/',
+    demoUrl: '/demo/pivot-charts',
+  },
+  chartFeatureDetails.pivot,
+);
+
+for (const group of featureTableSupplementalGroups) {
+  const target = getGroup(group.name);
+  target.expanded = group.expanded;
+  for (const feature of group.features) {
+    const definition = PRODUCT_CATALOG.features.find(
+      ({ id }) => id === feature.featureId,
+    );
+    target.features.push({
       id: feature.featureId,
       name: feature.name,
       supported: feature.planIds.map((planId) => getPlan(planId).name),
@@ -159,20 +215,22 @@ featureTableGroups.push(
       parent: feature.parent,
       collapsible: feature.collapsible,
       expanded: feature.expanded,
-      link: feature.link,
-      status: feature.featureId
-        ? PRODUCT_CATALOG.features.find(({ id }) => id === feature.featureId)
-            ?.status
-        : 'stable',
-    })),
+      link: feature.link ?? definition?.docsUrl,
+      status: definition?.status,
+    });
+  }
+}
+
+const corePlans = planNamesForMinimumPlan('open-source');
+getGroup('Core Features').features.push(
+  ...additionalCoreFeatures.map(([name, link]) => ({
+    name,
+    supported: corePlans,
+    nesting: 2,
+    link,
   })),
 );
 
-const advancedModulesIndex = featureTableGroups.findIndex(
-  (group) => group.name === 'Pro Advanced Modules',
-);
-if (advancedModulesIndex >= 0) {
-  featureTableGroups.push(
-    featureTableGroups.splice(advancedModulesIndex, 1)[0],
-  );
-}
+const advancedModules = getGroup('Pro Advanced Modules');
+groups.delete(advancedModules.name);
+export const featureTableGroups = [...groups.values(), advancedModules];

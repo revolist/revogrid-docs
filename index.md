@@ -229,6 +229,35 @@ trust:
   kicker: Used by teams at
   title: Companies using RevoGrid
 
+buildComparison:
+  title: Why not just build your own data grid?
+  description: We handle Excel-level complexity so you can spend less time maintaining a grid.
+  options:
+    - title: Build from scratch
+      icon: tool
+      headerIcon: personDigging
+      items:
+        - Clipboard parsing and cell mapping
+        - Build cell, range, and bulk editing with validation
+        - Edit history for undo, redo, and auditing
+        - Virtual scrolling for rows and columns
+        - Formula engine with cross-sheet dependency tracking
+        - Regression testing and ongoing fixes
+    - title: Use RevoGrid
+      icon: circleCheck
+      headerIcon: excavator
+      items:
+        - Paste data from spreadsheets and other apps
+        - Catch invalid values in cell edits, bulk changes, and pasted data
+        - Undo and redo edits, and review the audit trail
+        - Smooth scrolling through millions of rows and columns
+        - Excel-style formulas with cross-sheet references
+        - Grid fixes from the RevoGrid team
+      note: We’ve spent 10 years building high-performance data grids and working through thousands of edge cases.
+  action:
+    text: Compare building vs. buying
+    link: /build-vs-buy/
+
 recommended:
   title: Engineered for
   details: Every Challenge.
@@ -546,7 +575,7 @@ advanced:
 
 comparison:
   action:
-    text: Should you build or use a data grid library?
+    text: Should you build your own data grid?
     link: /build-vs-buy/
   label: Why RevoGrid
   title: More powerful than basic tables. Easier to adopt than heavy enterprise suites.

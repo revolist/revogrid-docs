@@ -850,6 +850,22 @@ export const resolvePlanPrice = (
   };
 };
 
+export function getCalculatorPlans(at: PriceTimestamp) {
+  const paidPlanIds = ['pro-lite', 'pro-advanced'] as const;
+  return [
+    {
+      id: 'open-source' as const,
+      name: plans['open-source'].shortName,
+      annualPrice: plans['open-source'].yearlyPrice.USD,
+    },
+    ...paidPlanIds.map((id) => ({
+      id,
+      name: getPlan(id).name,
+      annualPrice: resolvePlanPrice(id, at).year.USD,
+    })),
+  ];
+}
+
 export const formatFrameworkPricingNote = (
   at: PriceTimestamp = new Date(),
 ): string => {
@@ -897,8 +913,8 @@ export const commercialFaqs: Record<
   { q: string; a: string; answerIsHtml?: boolean }
 > = {
   'build-vs-buy': {
-    q: 'Should I build a data grid with AI or use a library?',
-    a: 'A custom table works well for display, pagination, and row actions. A maintained grid is a better starting point for spreadsheet-style editing, keyboard navigation across cells, or virtual scrolling. Compare the costs and test cases in the <a href="/build-vs-buy/">data grid build-vs-buy guide</a>.',
+    q: 'Should I build my own data grid?',
+    a: 'Build a table if people mainly browse records or open them for details. Try a grid library if they edit cells, paste from Excel, or scroll through large datasets. See <a href="/build-vs-buy/">what to test before you decide</a>.',
     answerIsHtml: true,
   },
   'developer-licenses': {
@@ -989,7 +1005,7 @@ export const getPricingDifferenceRows = () => {
     {
       feature: {
         text: 'Pivot Table, Kanban, Gantt Charts & Event Scheduler',
-        icon: 'calendarDays',
+        icon: 'pivot',
         parts: [
           { text: 'Pivot Table', href: '/pivot/' },
           { text: ', ' },
@@ -1007,7 +1023,7 @@ export const getPricingDifferenceRows = () => {
     {
       feature: {
         text: 'Priority support',
-        icon: 'headset',
+        icon: 'parachute',
       },
       lite: excluded,
       advanced: included,
@@ -1222,7 +1238,7 @@ export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
     expanded: true,
     features: [
       {
-        name: 'AI Agent Support',
+        name: 'AI code generation in the Pro portal',
         planIds: ['pro-advanced'],
         nesting: 1,
         link: '/pro/ai',
@@ -1242,32 +1258,4 @@ export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
       { name: 'Support via Email', planIds: ['pro-advanced'], nesting: 1 },
     ],
   },
-];
-
-export const chartFeatureTableItems: CatalogFeatureTableItem[] = [
-  {
-    name: 'Charts',
-    planIds: ['pro-lite', 'pro-advanced'],
-    nesting: 1,
-    collapsible: true,
-    expanded: false,
-    featureId: 'charts',
-  },
-  ...[
-    'Progress Line',
-    'Progress Line with Value',
-    'Sparkline',
-    'Bar Chart',
-    'Timeline',
-    'Rating Star',
-    'Badge',
-    'Change',
-    'Thumbs',
-    'Pie Chart',
-  ].map((name) => ({
-    name,
-    planIds: ['pro-lite', 'pro-advanced'] as PlanId[],
-    nesting: 2,
-    parent: 'Charts',
-  })),
 ];

@@ -80,7 +80,6 @@ pricing:
       description: For individual developers building production data apps.
     - id: advanced
       featured: true
-      badge: Best overall
       description: For teams and developers who need faster integration, priority support, and deeper project-level guidance.
     - id: enterprise
       description: For larger teams with procurement, security review, and custom terms.
