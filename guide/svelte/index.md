@@ -42,6 +42,10 @@ RevoGrid provide special wrapper based on [stenciljs svelte adapter](https://www
 
 
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use revogrid to add an edit handler to this Svelte grid. Check the installed wrapper’s event syntax and verify one save per edit after remounting.
+
 ## SvelteKit
 
 ::: warning

@@ -26,6 +26,10 @@ RevoGrid gives React applications a fast virtualized [React data grid](/react-da
 
 For an interactive example and sandbox, open the [React Data Grid demo](/guide/demos/react/react-datagrid).
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use revogrid to add quantity validation to my React grid. Keep columns stable and test negative values on edit and paste.
+
 ## Working with `columns` and `source`
 
 In React, the most maintainable pattern is:

@@ -45,6 +45,10 @@ To build a two-column grid of your own, save this example as an HTML file and op
 ```
 
 
+<!--@include: ./parts/_agent-skills.md-->
+
+> Use revogrid to make the existing role column sortable to this JavaScript grid. Keep the CDN setup and verify that sorting keeps names and roles together.
+
 ## Why teams use RevoGrid
 
 - [Virtual rows and columns](/guide/performance) keep rendering fast as datasets grow.
@@ -71,7 +75,7 @@ Choose the path that matches what you are building:
 - [Installation](/guide/installation): package managers, CDN usage, and loader setup.
 - [Get Pro Trial](/trial): install the 30-day Pro trial and compare public demos before purchasing.
 - [Overview](/guide/overview): how the grid is structured and when to use it.
-- [AI Agents and MCP](/guide/mcp): connect Codex, Cursor, Claude Code, or VS Code to version-aware RevoGrid docs, examples, migrations, and typed API context.
+- [Connect MCP](/guide/mcp) or share the [LLM documentation](/guide/ai-agents/llms) with your coding agent.
 - [Filtering](/guide/filters): enable built-in filtering and custom filter logic.
 - [Editing](/guide/editing): inline editing, events, and read-only behavior.
 - [Understanding Viewports](/guide/viewports): physical vs virtual indexes, pinned areas, and event coordinates.

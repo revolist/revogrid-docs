@@ -37,6 +37,10 @@ For more information about getting started with StencilJS, visit the [official S
 
 <!--@include: ./_install.md-->
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use revogrid and this Stencil guide to bind typed rows and columns. Keep the existing loader and verify the grid renders when the component mounts.
+
 ## Usage
 
 In an existing Stencil app, create a component that loads RevoGrid before rendering it:

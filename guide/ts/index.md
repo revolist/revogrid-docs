@@ -44,6 +44,10 @@ grid!.columns = columns;
 grid!.source = source;
 ```
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use revogrid to type the columns for PersonRow and handle both single and range edits. Check the installed event types and run the TypeScript compiler.
+
 ## Good TypeScript patterns
 
 - define a dedicated row interface for each grid

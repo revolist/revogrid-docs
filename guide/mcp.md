@@ -18,6 +18,8 @@ This is especially useful when you want an AI tool to:
 - use current event names, options, and types such as `ColumnRegular` or `BeforeEdit`
 - follow migration guidance between RevoGrid versions
 
+Pair MCP with [Agent Skills](/guide/ai-agents/) for project inspection and verification. For tools that read text files, use the [LLM documentation indexes](/guide/ai-agents/llms).
+
 ## What the MCP server provides
 
 The RevoGrid MCP server is read-only and focused on retrieval quality. It currently exposes:
@@ -27,6 +29,7 @@ The RevoGrid MCP server is read-only and focused on retrieval quality. It curren
 - feature matrix resolution for Core vs Pro support
 - migration notes between versions
 - typed API context derived from RevoGrid source
+- implementation planning and static checks for imports and configuration through `plan_revogrid_implementation` and `validate_revogrid_usage`
 
 Agents can use this to retrieve:
 

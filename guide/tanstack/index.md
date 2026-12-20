@@ -15,6 +15,10 @@ We strongly recommend using RevoGrid's native features for the best performance.
 
 RevoGrid operates on the column level, which allows for superior performance, whereas TanStack manages data at the row level.
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use revogrid to display the TanStack Table row model in RevoGrid. Keep sorting in TanStack and verify that an edit updates the correct source record.
+
 The following example shows how to use TanStack with RevoGrid to create columns, bind data, and manage interactions.
 
 
