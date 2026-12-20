@@ -6,10 +6,17 @@
           ×
         </button>
       </header>
-      <label
-        ><span class="sr-only">Find a demo</span
-        ><input v-model="query" type="search" placeholder="Find a demo…"
-      /></label>
+      <div
+        class="demo-nav__search"
+        :data-rv-color-scheme="isDark ? 'dark' : 'light'"
+      >
+        <SearchInput
+          v-model="query"
+          type="search"
+          aria-label="Find a demo"
+          placeholder="Find a demo"
+        />
+      </div>
       <nav ref="featureList">
         <div
           v-if="!queryValue || filteredPinnedItems.length"
@@ -23,9 +30,12 @@
               :href="item.href"
               :class="{ active: active(item.href) }"
               @click="open = false"
-              ><FontAwesomeSvgIcon :name="item.icon" /><span>{{
-                item.label
-              }}</span
+              ><FontAwesomeSvgIcon
+                :name="item.icon"
+                :class="{
+                  'demo-nav__performance-icon': item.id === 'grid-at-scale',
+                }"
+              /><span>{{ item.label }}</span
               ><small v-if="item.plan">{{ item.plan }}</small></a
             >
           </section>
@@ -41,9 +51,15 @@
               :disabled="Boolean(queryValue)"
               @click="toggleGroup(group)"
             >
-              <FontAwesomeSvgIcon :name="group.icon" />
-              <span>{{ group.label }}</span
-              ><span aria-hidden="true" class="demo-nav__chevron" />
+              <ShowcaseViewIcon
+                v-if="group.productIcon"
+                :view="group.productIcon"
+              />
+              <FontAwesomeSvgIcon v-else :name="group.icon" />
+              <span>{{ group.label }}</span><span
+                aria-hidden="true"
+                class="demo-nav__chevron"
+              />
             </button>
           </h2>
           <div
@@ -88,6 +104,8 @@
   </template>
 </template>
 <script setup lang="ts">
+import { SearchInput } from '@revolist/ui/vue';
+import '@revolist/ui/styles.css';
 import { useScrollLock } from '@vueuse/core';
 import {
   computed,
@@ -97,12 +115,14 @@ import {
   ref,
   watch,
 } from 'vue';
-import { inBrowser, useRoute } from 'vitepress';
+import { inBrowser, useData, useRoute } from 'vitepress';
 import { PRODUCT_CATALOG, type DemoId } from '../../commercial/productCatalog';
 import { ADVANCED_GRID_SHOWCASES } from '../../commercial/advancedGridShowcases.ts';
 import { getDemoPageConfig } from './demoPageLayout';
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
+import ShowcaseViewIcon from './home-v2/hero/showcase/ShowcaseViewIcon.vue';
 const route = useRoute();
+const { isDark } = useData();
 const open = ref(false);
 const query = ref('');
 const featureList = ref<HTMLElement | null>(null);
@@ -193,16 +213,20 @@ const pinnedGroup = {
     createItem('planning', 'Project workspace', '/demo/', 'listCheck', [
       'planning',
     ]),
-    createItem('grid-at-scale', 'Performance', '/demo/grid-at-scale', 'grid', [
-      'HR',
-    ]),
+    createItem(
+      'grid-at-scale',
+      'Performance',
+      '/demo/grid-at-scale',
+      'rocket',
+      ['HR'],
+    ),
   ],
 };
 const featureGroups = [
   {
     id: 'showcases',
     label: 'Showcases',
-    icon: 'app',
+    icon: 'projectorTwoTone',
     items: [
       createItem(
         'excel-workbook',
@@ -312,7 +336,7 @@ const featureGroups = [
   {
     id: 'data-grid',
     label: 'Data grid',
-    icon: 'grid',
+    productIcon: 'grid' as const,
     items: [
       createItem('tree-data', 'Tree data', '/demo/tree-data', 'tree'),
       createItem(
@@ -366,7 +390,7 @@ const featureGroups = [
   {
     id: 'pivot',
     label: 'Pivot & Charts',
-    icon: 'chartColumn',
+    productIcon: 'pivot' as const,
     items: [
       createItem('pivot', 'Pivot table', '/demo/pivot', 'chartColumn'),
       createItem(
@@ -386,7 +410,7 @@ const featureGroups = [
   {
     id: 'gantt',
     label: 'Gantt',
-    icon: 'gantt',
+    productIcon: 'gantt' as const,
     items: [
       createItem('gantt', 'Gantt chart', '/demo/gantt', 'gantt'),
       createItem(
@@ -406,7 +430,7 @@ const featureGroups = [
   {
     id: 'scheduler',
     label: 'Scheduler',
-    icon: 'calendarDays',
+    productIcon: 'scheduler' as const,
     items: [
       createItem(
         'scheduler-basic',
@@ -426,7 +450,7 @@ const featureGroups = [
   {
     id: 'kanban',
     label: 'Kanban',
-    icon: 'columns',
+    productIcon: 'kanban' as const,
     items: [
       createItem('kanban', 'Task board', '/demo/kanban', 'columns'),
       createItem(
@@ -570,7 +594,6 @@ function active(href: string) {
   flex-direction: column;
   padding: calc(var(--vp-nav-height) + 16px) 0 0 10px;
   border-right: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
   color: var(--vp-c-neutral);
   font-size: 13px;
   line-height: 21px;
@@ -587,64 +610,11 @@ function active(href: string) {
 .demo-nav header button {
   display: none;
 }
-.demo-nav > label {
-  position: relative;
-  display: flex;
+.demo-nav__search {
+  --rv-control-font-size: 1em;
+
   flex: none;
-  height: 34px;
-  align-items: center;
-  gap: 7px;
   margin-right: 10px;
-  padding: 0 10px 0 30px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-default-soft);
-}
-.demo-nav > label:focus-within {
-  border-color: var(--demo-focus-color);
-  outline: 0;
-  box-shadow: 0 0 0 3px var(--demo-focus-ring);
-}
-.demo-nav > label:before {
-  position: absolute;
-  left: 11px;
-  width: 12px;
-  height: 12px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  content: '';
-  opacity: 0.65;
-}
-.demo-nav > label:after {
-  position: absolute;
-  left: 21px;
-  top: 21px;
-  width: 5px;
-  height: 1.5px;
-  transform: rotate(45deg);
-  background: currentColor;
-  content: '';
-  opacity: 0.65;
-}
-.demo-nav input {
-  min-width: 0;
-  width: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-.demo-nav .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }
 .demo-nav nav {
   flex: 1;
@@ -659,7 +629,7 @@ function active(href: string) {
   margin: 26px 8px 4px;
   color: var(--vp-c-text-2);
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 16px;
   text-transform: uppercase;
@@ -695,7 +665,7 @@ function active(href: string) {
   margin: 0;
   color: var(--vp-c-text-1);
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0.075em;
   text-transform: uppercase;
 }
@@ -706,7 +676,7 @@ function active(href: string) {
   margin: 0 9px 5px;
   color: var(--vp-c-text-2);
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0.075em;
   line-height: 24px;
   text-transform: uppercase;
@@ -726,7 +696,6 @@ function active(href: string) {
   cursor: pointer;
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
   letter-spacing: -0.01em;
   text-align: left;
   text-transform: none;
@@ -742,10 +711,15 @@ function active(href: string) {
   outline-offset: -2px;
 }
 .demo-nav__group-toggle :deep(.fa-svg-icon) {
-  width: 14px;
-  height: 14px;
+  width: 22px;
+  height: 22px;
+  justify-self: center;
   color: var(--vp-c-text-2);
   opacity: 0.82;
+}
+.demo-nav__group-toggle :deep(.showcase-view-icon) {
+  width: 16px;
+  height: 16px;
 }
 .demo-nav__chevron {
   width: 7px;
@@ -783,13 +757,18 @@ function active(href: string) {
 }
 .demo-nav a.active {
   background: var(--vp-c-brand-soft);
-  font-weight: 650;
+  font-weight: 500;
 }
 .demo-nav a :deep(.fa-svg-icon) {
   width: 13px;
   height: 13px;
   color: var(--vp-c-text-1);
   opacity: 0.82;
+}
+.demo-nav a :deep(.demo-nav__performance-icon) {
+  width: 15px;
+  height: 15px;
+  justify-self: center;
 }
 .demo-nav small {
   padding: 1px 4px;

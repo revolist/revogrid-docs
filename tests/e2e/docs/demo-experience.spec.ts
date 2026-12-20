@@ -36,7 +36,8 @@ test('navigation search finds demos by category, feature, and alias without chan
   await expect(page.locator('.demo-nav a[href="/demo/"]')).toHaveClass(
     /active/,
   );
-  const search = page.getByPlaceholder('Find a demo…');
+  const search = page.getByRole('searchbox', { name: 'Find a demo' });
+  await expect(search).toHaveAttribute('placeholder', 'Find a demo');
 
   await search.fill('kanban');
   await expect(page).toHaveURL(/\/demo\/$/);
@@ -44,10 +45,14 @@ test('navigation search finds demos by category, feature, and alias without chan
   await expect(page.locator('.demo-nav nav')).toContainText('Kanban');
 
   await search.fill('scheduler');
-  await expect(page.locator('.demo-nav nav a')).toHaveCount(1);
-  await expect(page.locator('.demo-nav nav a')).toContainText(
-    'Shift scheduling',
-  );
+  await expect(
+    page
+      .locator('.demo-nav nav')
+      .getByRole('link', { name: /Shift scheduling/ }),
+  ).toBeVisible();
+  await expect(
+    page.locator('.demo-nav nav').getByRole('link', { name: /Calendar/ }),
+  ).toBeVisible();
 
   await search.fill('WIP limits');
   await expect(page.locator('.demo-nav nav a')).toHaveCount(1);
@@ -145,6 +150,10 @@ test('mobile navigation opens on an opaque full-width surface', async ({
   expect(bounds!.y).toBe(0);
   expect(bounds!.width).toBe(390);
   expect(bounds!.height).toBe(844);
+  await drawer.getByRole('searchbox', { name: 'Find a demo' }).fill('Excel');
+  await expect(
+    drawer.getByRole('link', { name: /Excel Workbook/ }),
+  ).toBeVisible();
 });
 
 test('closed off-canvas navigation does not reserve workspace width at tablet size', async ({

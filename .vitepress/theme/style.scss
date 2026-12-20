@@ -84,11 +84,6 @@ html:has(.demo-page-class) {
 .demo-page-class {
   --demo-sidebar-width: 276px;
   --demo-focus-color: var(--vp-c-brand-1);
-  --demo-focus-ring: color-mix(
-    in srgb,
-    var(--demo-focus-color) 22%,
-    transparent
-  );
   --vp-sidebar-width: var(--demo-sidebar-width);
 }
 
@@ -141,11 +136,6 @@ html:has(.demo-page-class) {
   }
 }
 
-.dark .demo-page-class .demo-nav > label {
-  border-color: #515b56;
-  background: #191c1b;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
-}
 .dark .demo-page-class .demo-nav a:hover {
   background: #2b302e;
 }

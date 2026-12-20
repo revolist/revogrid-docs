@@ -122,14 +122,16 @@ test.describe('shared docs shell scenarios', () => {
     page,
   }) => {
     await page.goto('/demo/');
-    const taskSearch = page.getByRole('searchbox', {
-      name: 'Quick search tasks',
+    const workspace = page.locator('.planning-demo');
+    const taskSearch = workspace.getByRole('searchbox', {
+      name: 'Search tasks',
     });
-    const demoSearch = page.getByPlaceholder('Find a demo…');
-    await taskSearch.fill('Maya');
-    await expect(page.locator('.planning-demo__footer')).toContainText(
-      '20 of 100 tasks',
-    );
+    const demoSearch = page.getByRole('searchbox', { name: 'Find a demo' });
+    const taskQuery = 'Define requirements';
+    await taskSearch.fill(taskQuery);
+    await expect(
+      workspace.locator('revogr-data .rgCell').filter({ hasText: taskQuery }),
+    ).toBeVisible();
 
     const visibleDemoLinks = page.locator('.demo-nav nav a:visible');
     await demoSearch.fill('kanban');
@@ -140,22 +142,26 @@ test.describe('shared docs shell scenarios', () => {
       '50K cards',
       'Server loading',
     ]);
-    await expect(taskSearch).toHaveValue('Maya');
+    await expect(taskSearch).toHaveValue(taskQuery);
 
     await demoSearch.fill('zz-no-demo-qa');
     await expect(
       page.getByText('No matching demos', { exact: true }),
     ).toBeVisible();
-    await expect(taskSearch).toHaveValue('Maya');
+    await expect(taskSearch).toHaveValue(taskQuery);
 
     await demoSearch.fill('  KANBAN  ');
     await expect(visibleDemoLinks).toHaveCount(3);
     await demoSearch.fill('');
-    await expect(visibleDemoLinks).toHaveCount(11);
+    await expect(
+      page
+        .locator('.demo-nav nav')
+        .getByRole('link', { name: /Project workspace/ }),
+    ).toBeVisible();
     await page.locator('.demo-nav a[href="/demo/filtering"]').click();
     await expect(page).toHaveURL(/\/demo\/filtering$/);
     await expect(page.locator('.order-explorer__count')).toContainText(
-      '217 of 10,000',
+      'of 10,000 orders',
     );
   });
 

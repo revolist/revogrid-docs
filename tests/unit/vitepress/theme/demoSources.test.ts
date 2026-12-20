@@ -313,15 +313,6 @@ test('keeps demo navigation at its specified breakpoint', () => {
   assert.match(navigation, /--demo-sidebar-width,\s*276px/);
   assert.match(navigation, /background:\s*var\(--vp-c-brand-soft\)/);
   assert.match(
-    navigation,
-    /demo-nav\s*>\s*label\s*\{[^}]*background:\s*var\(--vp-c-default-soft\)[^}]*\}/,
-  );
-  assert.doesNotMatch(navigation, /demo-nav\s*>\s*label\s*\{[^}]*box-shadow/);
-  assert.match(
-    navigation,
-    /demo-nav\s*>\s*label:focus-within\s*\{[^}]*border-color:\s*var\(--demo-focus-color\)[^}]*box-shadow:[^}]*var\(--demo-focus-ring\)/,
-  );
-  assert.match(
     readFileSync(
       new URL('../../../../.vitepress/theme/style.scss', import.meta.url),
       'utf8',
@@ -332,7 +323,7 @@ test('keeps demo navigation at its specified breakpoint', () => {
   assert.doesNotMatch(navigation, /font(?:-family)?:[^;}]*Geist/);
 });
 
-test('uses the docs sidebar surface and header geometry on desktop demo pages', () => {
+test('keeps the docs sidebar and header aligned on desktop demo pages', () => {
   const navigation = readFileSync(
     new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
     'utf8',
@@ -342,10 +333,7 @@ test('uses the docs sidebar surface and header geometry on desktop demo pages', 
     'utf8',
   );
 
-  assert.match(
-    navigation,
-    /\.demo-nav\s*\{[^}]*top: 0[^}]*background: var\(--vp-c-bg-soft\)/s,
-  );
+  assert.match(navigation, /\.demo-nav\s*\{[^}]*top: 0/);
   assert.match(
     navigation,
     /padding:\s*calc\(var\(--vp-nav-height\) \+ 16px\) 0 0 10px/,
@@ -368,15 +356,10 @@ test('uses the docs sidebar surface and header geometry on desktop demo pages', 
   );
 });
 
-test('keeps the demo search label screen-reader-only and demo links hoverable', () => {
+test('keeps demo links hoverable', () => {
   const navigation = readFileSync(
     new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
     'utf8',
-  );
-  assert.match(navigation, /<span class="sr-only">Find a demo<\/span\s*>/);
-  assert.match(
-    navigation,
-    /\.demo-nav \.sr-only\s*\{[^}]*position: absolute[^}]*clip: rect\(0, 0, 0, 0\)/,
   );
   assert.match(
     navigation,
@@ -535,7 +518,7 @@ test('badges open-source demos as Free and keeps the scale demo label concise', 
   assert.match(navigation, /planId === 'open-source'\s*\? 'Free'/);
   assert.match(
     navigation,
-    /createItem\(\s*'grid-at-scale',\s*'Performance',\s*'\/demo\/grid-at-scale',\s*'grid'/,
+    /createItem\(\s*'grid-at-scale',\s*'Performance',\s*'\/demo\/grid-at-scale'/,
   );
 });
 
@@ -571,7 +554,7 @@ test('uses the compact explorer hierarchy in demo navigation', () => {
   );
   assert.match(navigation, />Explore demos<\/p>/);
   assert.match(navigation, /new Set\(\['data-grid'\]\)/);
-  assert.match(navigation, /<FontAwesomeSvgIcon :name="group\.icon" \/>/);
+  assert.match(navigation, /<ShowcaseViewIcon\s+v-if="group\.productIcon"/);
   assert.match(navigation, /class="demo-nav__children"/);
   assert.doesNotMatch(navigation, /\.demo-nav__pinned a\.active/);
   assert.match(

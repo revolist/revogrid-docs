@@ -54,6 +54,18 @@ onMounted(() => {
   flex: 1 1 0;
   min-height: 0;
 }
+@media (min-width: 701px) {
+  .embedded-shell.demo-shell.workbench {
+    padding: 5px;
+    border-radius: 22px;
+    background: color-mix(in srgb, var(--vp-c-bg) 94%, var(--vp-c-text-1));
+  }
+  .embedded-shell > .embedded-shell__body {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: 16px;
+    background: var(--vp-c-bg);
+  }
+}
 .embedded-shell__body
   :deep(
     :is(
