@@ -6,18 +6,18 @@
           ×
         </button>
       </header>
-      <div
-        class="demo-nav__search"
-        :data-rv-color-scheme="isDark ? 'dark' : 'light'"
-      >
-        <SearchInput
-          v-model="query"
-          type="search"
-          aria-label="Find a demo"
-          placeholder="Find a demo"
-        />
-      </div>
       <nav ref="featureList">
+        <div
+          class="demo-nav__search"
+          :data-rv-color-scheme="isDark ? 'dark' : 'light'"
+        >
+          <SearchInput
+            v-model="query"
+            type="search"
+            aria-label="Find a demo"
+            placeholder="Find a demo"
+          />
+        </div>
         <div
           v-if="!queryValue || filteredPinnedItems.length"
           class="demo-nav__pinned"
@@ -311,13 +311,6 @@ const featureGroups = [
         'gantt',
       ),
       createItem(
-        'studio-launch-planner',
-        'Studio Launch Planner',
-        '/demo/studio-launch-planner',
-        'calendarDays',
-        ['Scheduler', 'Timeline', 'Projects'],
-      ),
-      createItem(
         'property-booking',
         'Property booking',
         '/demo/property-booking',
@@ -478,12 +471,7 @@ function showcaseSection(id: DemoId) {
   )
     return 'Pivot & Charts';
   if (id === 'construction-operations') return 'Gantt';
-  if (
-    id === 'studio-launch-planner' ||
-    id === 'property-booking' ||
-    id === 'event-scheduler'
-  )
-    return 'Scheduler';
+  if (id === 'property-booking' || id === 'event-scheduler') return 'Scheduler';
   return 'Data Grid';
 }
 const queryValue = computed(() => query.value.trim().toLowerCase());
@@ -593,7 +581,6 @@ function active(href: string) {
   display: flex;
   flex-direction: column;
   padding: calc(var(--vp-nav-height) + 16px) 0 0 10px;
-  border-right: 1px solid var(--vp-c-divider);
   color: var(--vp-c-neutral);
   font-size: 13px;
   line-height: 21px;
@@ -613,15 +600,19 @@ function active(href: string) {
 .demo-nav__search {
   --rv-control-font-size: 1em;
 
-  flex: none;
-  margin-right: 10px;
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 4px 3px 9px;
+  background: var(--vp-c-bg);
 }
 .demo-nav nav {
   flex: 1;
   min-height: 0;
   width: 100%;
   overflow: auto;
-  padding: 9px 10px 16px 0;
+  padding: 0 10px 16px 0;
+  scroll-padding-block-start: 48px;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
@@ -641,7 +632,6 @@ function active(href: string) {
   flex: none;
   margin-top: 12px;
   padding: 0 10px 13px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
 }
 .demo-nav nav::-webkit-scrollbar {
   width: 10px;
@@ -674,7 +664,7 @@ function active(href: string) {
 }
 .demo-nav__eyebrow {
   margin: 0 9px 5px;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-text-1);
   font-size: 10px;
   font-weight: 500;
   letter-spacing: 0.075em;

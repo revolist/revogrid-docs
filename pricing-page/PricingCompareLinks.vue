@@ -72,6 +72,10 @@ const { linkOf } = usePricingLinks();
   padding: 28px 0 64px;
 }
 
+.compare-links-section > .pricing-container {
+  container: pricing-comparison / inline-size;
+}
+
 .compare-links {
   display: grid;
   grid-template-columns: 78px minmax(0, 1fr) auto;
@@ -169,6 +173,23 @@ const { linkOf } = usePricingLinks();
   }
 }
 
+@container pricing-comparison (max-width: 1040px) {
+  .compare-links {
+    grid-template-columns: 78px minmax(0, 1fr);
+  }
+
+  .compare-actions {
+    grid-column: 1 / -1;
+
+    .rg-btn {
+      flex: 1 1 250px;
+      min-width: 0;
+      text-align: center;
+      white-space: normal;
+    }
+  }
+}
+
 @media (max-width: 760px) {
   .compare-links-section {
     padding-bottom: 56px;
@@ -189,16 +210,6 @@ const { linkOf } = usePricingLinks();
   .compare-icon svg {
     width: 40px;
     height: 40px;
-  }
-
-  .compare-actions {
-    grid-column: 1 / -1;
-  }
-
-  .compare-actions,
-  .compare-actions .rg-btn {
-    width: 100%;
-    justify-content: center;
   }
 }
 

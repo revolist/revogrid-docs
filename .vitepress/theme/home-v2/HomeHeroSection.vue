@@ -428,6 +428,9 @@ async function copyInstallCommand() {
     padding-inline: 8px;
     font-size: 12px;
   }
+  .rg-hero-tertiary {
+    grid-column: 1 / -1;
+  }
   .rg-frameworks {
     gap: 8px;
   }

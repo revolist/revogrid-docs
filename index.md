@@ -40,6 +40,9 @@ hero:
   secondaryAction:
     text: Start free trial
     link: /trial
+  tertiaryAction:
+    text: AI Agent Skills
+    link: /guide/ai-agents/
   showcase:
     description: An animated portfolio showing twelve projects in a data grid, a pivot table, budget charts, a Gantt timeline, a weekly scheduler, and a Kanban board, with an example AI conversation in each view.
     products:
@@ -605,7 +608,7 @@ faq:
     - q: Which frontend frameworks does RevoGrid support?
       a: RevoGrid supports React, Vue, Angular, Svelte, JavaScript, and TypeScript-oriented projects from the same grid foundation.
     - q: Is RevoGrid a good JavaScript data grid for AI-assisted coding?
-      a: Yes. RevoGrid uses typed configuration, framework examples, FAQ-style docs, and Pro MCP access so coding agents can retrieve real grid context before generating JavaScript grid code.
+      a: Yes. Run npx skills add revolist/skills to install workflows for development, Pro plugins and upgrades. Agents can also use RevoGrid MCP and Markdown documentation to check APIs and examples.
 
 finalCta:
   title: Build your next complex data interface with RevoGrid.

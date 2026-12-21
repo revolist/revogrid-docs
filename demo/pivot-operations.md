@@ -21,7 +21,30 @@ import OperationsDemo from '@revogrid-demos/pro-advanced-pivot/examples/operatio
 </DemoPageLayout>
 
 <style scoped>
-.demo-main-widget { min-height: 0; height: 100%; }
+.demo-main-widget {
+  box-sizing: border-box;
+  min-height: 0;
+  height: 100%;
+  padding: clamp(12px, 1.5vw, 20px);
+}
+.demo-main-widget :deep(.operations-demo) {
+  font-family: inherit;
+}
+.demo-main-widget :deep(.operations-demo .controls) {
+  --rv-control-font-size: 13px;
+  font-size: 13px;
+}
+.demo-main-widget :deep(.operations-demo :is(.scope-field, .detail-scope)) {
+  font-weight: 500;
+}
+.demo-main-widget :deep(.operations-demo .panel-heading h2) {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
+.demo-main-widget :deep(.operations-demo > .provenance) {
+  display: none;
+}
 @media (min-width: 1051px) {
   .demo-main-widget :deep(.pivot-operations-embed) {
     height: 100%;

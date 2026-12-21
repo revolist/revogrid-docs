@@ -76,6 +76,10 @@ export class AppComponent {
 
 <!--@include: ./_dynamic-warn.md-->
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use revogrid to save edits through an Angular service. Keep the existing standalone or module setup and verify the row ID after sorting.
+
 ## Accessing grid instance methods
 
 When you need to call public methods such as `scrollToRow`, `setCellEdit`, or `getVisibleSource`, grab the underlying element and call the API on that instance.

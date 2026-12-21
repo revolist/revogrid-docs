@@ -20,3 +20,12 @@ import FinancialDemo from '@revogrid-demos/pro-advanced-pivot/src/financial-demo
 <DemoPageLayout demo-id="pivot-financial" embedded-header v-slot="{ setHeaderSlots, title, description }">
   <EmbeddedShowcaseShell :title="title" :description="description" @header-slots-ready="setHeaderSlots"><FinancialDemo /></EmbeddedShowcaseShell>
 </DemoPageLayout>
+
+<style scoped>
+.embedded-shell :deep(.financial-pivot-sidebar .pivot-member-filter-chips) {
+  display: none;
+}
+.embedded-shell :deep(.financial-pivot-sidebar .pivot-member-filters) {
+  display: contents;
+}
+</style>

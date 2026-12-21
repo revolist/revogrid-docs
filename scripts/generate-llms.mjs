@@ -476,6 +476,10 @@ function pageGroup(page) {
     return 'Overview and Framework Landing Pages';
   }
 
+  if (page.route.startsWith('/guide/ai-agents') || page.route === '/guide/mcp') {
+    return 'AI Agents';
+  }
+
   if (page.route.startsWith('/demo')) {
     return 'Live Demos';
   }
@@ -510,6 +514,7 @@ function pageGroup(page) {
 function buildLlmsIndex(pages) {
   const essentials = [
     pages.find((page) => page.route === '/guide'),
+    pages.find((page) => page.route === '/guide/ai-agents'),
     pages.find((page) => page.route === '/guide/mcp'),
     pages.find((page) => page.route === '/guide/installation'),
     pages.find((page) => page.route === '/guide/api/revoGrid'),
@@ -538,7 +543,8 @@ function buildLlmsIndex(pages) {
     '## Agent and MCP Context',
     '',
     '- MCP server: https://mcp.rv-grid.com',
-    '- Agent setup guide: https://rv-grid.com/guide/mcp',
+    '- Agent skills: https://github.com/revolist/skills (npx skills add revolist/skills)',
+    '- MCP setup guide: https://rv-grid.com/guide/mcp',
     '- Full docs export: https://rv-grid.com/llms-full.txt',
     '',
     ...planGuidance,

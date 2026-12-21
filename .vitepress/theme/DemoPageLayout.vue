@@ -35,20 +35,14 @@
           <button
             v-if="sources"
             ref="sourceButtonRef"
-            :class="
-              embeddedHeader
-                ? 'rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action'
-                : 'rg-btn rg-btn--medium rg-btn-secondary'
-            "
-            :aria-label="embeddedHeader ? 'Code' : undefined"
-            :title="embeddedHeader ? 'Code' : undefined"
+            class="rv-btn rv-btn-lg rv-btn-ghost demo-page-icon-action"
+            aria-label="Code"
+            title="Code"
             type="button"
             :aria-expanded="sourceOpen"
             @click="openSource"
           >
-            <FontAwesomeSvgIcon name="code" /><span v-if="!embeddedHeader"
-              >Code</span
-            >
+            <FontAwesomeSvgIcon name="code" />
           </button>
           <a
             :class="
@@ -562,14 +556,14 @@ $max-content-width: 1240px;
   gap: 20px;
 }
 .demo-page-title-row h1 {
-  font-size: 28px;
-  line-height: 34px;
-  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
 }
 .demo-page-heading p {
   margin-top: 4px;
-  font-size: 14px;
-  line-height: 20px;
+  font-size: 12px;
+  line-height: 17px;
 }
 .demo-page-plan {
   border-radius: 5px;
@@ -740,7 +734,6 @@ $max-content-width: 1240px;
 }
 .demo-page-title-row h1 {
   margin: 0;
-  letter-spacing: -0.025em;
 }
 .demo-page-heading p {
   margin: 3px 0 0;
@@ -983,6 +976,7 @@ $max-content-width: 1240px;
 
 /* Embedded Pivot reports share the docs canvas; expanded reports remain opaque. */
 .demo-page-layout[data-demo-id^='pivot'] :deep(.financial-pivot-showcase) {
+  display: grid;
   --financial-pivot-expanded-background: var(--vp-c-bg);
 }
 .demo-page-layout[data-demo-id^='pivot'] :deep(.pivot-summary-panel) {
@@ -1011,13 +1005,10 @@ $max-content-width: 1240px;
   .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-title-row h1 {
     min-width: 0;
     overflow-wrap: anywhere;
-    font-size: 18px;
   }
 
   .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-heading p {
     margin-top: 4px;
-    font-size: 13px;
-    line-height: 1.4;
   }
 
   .demo-page-title-row {
@@ -1055,6 +1046,11 @@ $max-content-width: 1240px;
   min-height: 0;
   padding-top: calc(var(--vp-nav-height, 64px) + 16px);
 }
+@media (min-width: 960px) {
+  .demo-page-layout:not(.demo-page-layout--embedded) {
+    padding-top: calc(var(--vp-nav-height, 64px) + 16px);
+  }
+}
 .demo-page-layout--embedded .demo-page-stage {
   height: auto;
 }
@@ -1066,13 +1062,48 @@ $max-content-width: 1240px;
   max-width: none;
   margin-inline: 0;
 }
-@media (min-width: 651px) {
-  .demo-page-layout--embedded[data-demo-id='patient-cohorts']
-    :deep(.workbench--patient-cohorts) {
-    width: calc(100% - 128px);
-    max-width: 1280px;
-    margin-inline: auto;
+@media (min-width: 701px) {
+  .demo-page-layout {
+    --demo-panel-inset: 5px;
+    --demo-panel-radius: 22px;
+    --demo-panel-content-radius: 16px;
+    --demo-panel-surface: color-mix(
+      in srgb,
+      var(--vp-c-bg) 94%,
+      var(--vp-c-text-1)
+    );
   }
+
+  .demo-page-layout--embedded
+    .demo-page-workspace
+    :deep(.demo-shell:is(.workbench, .forecast)) {
+    padding: var(--demo-panel-inset);
+    border-radius: var(--demo-panel-radius);
+    background: var(--demo-panel-surface);
+  }
+
+  .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-header {
+    align-items: center;
+    min-height: 53px;
+    padding: 8px 16px;
+    border-radius: var(--demo-panel-radius) var(--demo-panel-radius) 0 0;
+    background: var(--demo-panel-surface);
+  }
+
+  .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-stage {
+    padding: 0 var(--demo-panel-inset) var(--demo-panel-inset);
+    border-radius: 0 0 var(--demo-panel-radius) var(--demo-panel-radius);
+    background: var(--demo-panel-surface);
+  }
+
+  .demo-page-layout--embedded :deep(.demo-shell > .demo-shell__body),
+  .demo-page-layout:not(.demo-page-layout--embedded) .demo-page-workspace {
+    border: 1px solid var(--vp-c-divider);
+    border-radius: var(--demo-panel-content-radius);
+    background: var(--vp-c-bg);
+  }
+}
+@media (min-width: 651px) {
   .demo-page-layout--embedded :deep(.workbench-header-host-actions) {
     order: 10;
   }
@@ -1100,12 +1131,13 @@ $max-content-width: 1240px;
 .demo-page-layout--embedded .demo-page-header-actions :deep(a.rv-btn-primary) {
   color: #111;
 }
-.demo-page-layout--embedded .demo-page-header-actions .demo-page-icon-action {
+.demo-page-header-actions .demo-page-icon-action {
+  --rv-control-height: 36px;
   width: 36px;
   min-width: 36px;
   padding: 0;
 }
-.demo-page-layout--embedded .demo-page-icon-action :deep(.fa-svg-icon) {
+.demo-page-icon-action :deep(.fa-svg-icon) {
   width: 14px;
   height: 14px;
 }

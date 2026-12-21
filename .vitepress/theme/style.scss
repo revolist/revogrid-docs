@@ -108,11 +108,6 @@ html:has(.demo-page-class) {
   box-shadow: none;
 }
 
-.dark .demo-page-class .demo-nav {
-  border-right-color: #414945;
-  box-shadow: inset -1px 0 #343b37;
-}
-
 @media (max-width: 1099px) {
   .demo-page-class {
     --vp-sidebar-width: 0px;

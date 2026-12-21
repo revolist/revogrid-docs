@@ -58,4 +58,7 @@ const Forecast = defineAsyncComponent(() =>
 }
 .advanced-showcase :deep(.forecast-summary) { border-radius: 0; }
 .advanced-showcase :deep(.forecast-grid) { flex: 1 1 0; height: auto; min-height: 0; }
+.advanced-showcase :deep(.forecast-grid .forecast-name--group) {
+  width: auto;
+}
 </style>
