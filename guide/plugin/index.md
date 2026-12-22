@@ -75,7 +75,7 @@ export function App() {
 
 ```vue [Vue]
 <script setup lang="ts">
-import VGrid from '@revolist/vue3-datagrid';
+import { VGrid } from '@revolist/vue3-datagrid';
 import { CellLogger } from './cell-logger';
 
 const columns = [{ name: 'Name', prop: 'name' }];
@@ -141,27 +141,22 @@ The `BasePlugin` class serves as a foundational layer for creating plugins. Here
 2. **Event Subscription**: Plugins can subscribe to RevoGrid events using `addEventListener`.
 3. **Property Watchers**: Plugins can watch for property changes using `watch`.
 4. **Event Emission**: Plugins can emit custom events using `emit`.
-5. **Cleanup**: Plugins should clean up their subscriptions using `clearSubscriptions` and `destroy` methods.
+5. **Cleanup**: `BasePlugin.destroy()` removes grid listeners and property watchers registered through its helpers. If you override it to release external resources, call `super.destroy()`.
 
 
 #### Dispatching Events
 <!--@include: ./dispatcher.md-->
 
-#### Example Plugin
+#### Run class and function plugins together
 
 <!--@include: ./example.md-->
 
 
 
-## Plugin Providers
+## Use providers for grid state
 
-For more advanced plugins, you might need to interact with these providers directly.
-The `PluginProviders` type includes several providers that give access to different parts of RevoGrid's internal state:
+Inside a plugin, access grid-owned state through its providers and supported grid events. Use the data provider for grid-owned row changes, the column provider for definitions, and the selection, dimension or viewport provider for the corresponding state. If the application owns the rows, route changes through the application's state so the next render preserves them.
+
+The grid can recycle cells during scrolling and sorting. Set cell content through [templates](../jsx.template) and keep row identity in the data. Use the DOM for browser concerns such as measurement, native focus or mounting an overlay.
 
 <!--@include: ../parts/providers.md-->
-
-## Conclusion
-
-The RevoGrid plugin system provides a powerful way to extend and customize the grid's functionality. Using `definePlugin` or the `BasePlugin` class and their utility methods, you can create robust plugins that enhance the capabilities of RevoGrid.
-
-If you have any questions or need further assistance, feel free to reach out to the RevoGrid community or check our [RevoGrid Pro](../../pro/).
