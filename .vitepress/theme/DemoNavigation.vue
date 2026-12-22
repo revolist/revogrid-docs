@@ -30,7 +30,7 @@
               :href="item.href"
               :class="{ active: active(item.href) }"
               @click="open = false"
-              ><FontAwesomeSvgIcon :name="item.icon" /><span>{{
+              ><ShowcaseViewIcon :view="item.icon" /><span>{{
                 item.label
               }}</span
               ><small v-if="item.plan">{{ item.plan }}</small></a
@@ -223,21 +223,21 @@ const featuredGroup = {
   id: 'featured-applications',
   label: 'Featured applications',
   items: [
-    createItem('planning', 'Project workspace', '/demo/', 'listCheck', [
+    createItem('planning', 'Project workspace', '/demo/', 'planning', [
       'planning',
     ]),
     createItem(
       'excel-workbook',
       'Excel Workbook',
       PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
-      'grid',
+      'workbook',
       ['Spreadsheet', 'Formulas', 'XLSX'],
     ),
     createItem(
       'pivot-charts',
       'Analytics Dashboard',
       '/demo/pivot-charts',
-      'chartColumn',
+      'dashboard',
       ['Charts dashboard', 'Pivot'],
     ),
   ],
@@ -786,6 +786,10 @@ function active(href: string) {
   height: 13px;
   color: var(--vp-c-text-1);
   opacity: 0.82;
+}
+.demo-nav__pinned a :deep(.showcase-view-icon) {
+  width: 16px;
+  height: 16px;
 }
 .demo-nav a :deep(.demo-nav__performance-icon) {
   width: 15px;
