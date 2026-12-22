@@ -19,28 +19,25 @@
           />
         </div>
         <div
-          v-if="!queryValue || filteredPinnedItems.length"
+          v-if="!queryValue || filteredFeaturedItems.length"
           class="demo-nav__pinned"
         >
           <section>
-            <h2>{{ pinnedGroup.label }}</h2>
+            <h2>{{ featuredGroup.label }}</h2>
             <a
-              v-for="item in filteredPinnedItems"
+              v-for="item in filteredFeaturedItems"
               :key="item.id"
               :href="item.href"
               :class="{ active: active(item.href) }"
               @click="open = false"
-              ><FontAwesomeSvgIcon
-                :name="item.icon"
-                :class="{
-                  'demo-nav__performance-icon': item.id === 'grid-at-scale',
-                }"
-              /><span>{{ item.label }}</span
+              ><FontAwesomeSvgIcon :name="item.icon" /><span>{{
+                item.label
+              }}</span
               ><small v-if="item.plan">{{ item.plan }}</small></a
             >
           </section>
         </div>
-        <p v-if="!queryValue" class="demo-nav__eyebrow">Explore demos</p>
+        <p v-if="!queryValue" class="demo-nav__eyebrow">Product demos</p>
         <section v-for="group in filteredFeatureGroups" :key="group.id">
           <h2>
             <button
@@ -70,14 +67,12 @@
             <template v-for="(item, index) in group.items" :key="item.id">
               <h3
                 v-if="
-                  group.id === 'showcases' &&
-                  (index === 0 ||
-                    showcaseSection(item.id) !==
-                      showcaseSection(group.items[index - 1].id))
+                  showcaseIds.has(item.id) &&
+                  (index === 0 || !showcaseIds.has(group.items[index - 1].id))
                 "
                 class="demo-nav__subheading"
               >
-                {{ showcaseSection(item.id) }}
+                Showcases
               </h3>
               <a
                 :href="item.href"
@@ -90,6 +85,24 @@
               >
             </template>
           </div>
+        </section>
+        <section
+          v-if="!queryValue || filteredTechnicalItems.length"
+          class="demo-nav__technical"
+        >
+          <h2>Technical evaluation</h2>
+          <a
+            v-for="item in filteredTechnicalItems"
+            :key="item.id"
+            :href="item.href"
+            :class="{ active: active(item.href) }"
+            @click="open = false"
+            ><FontAwesomeSvgIcon
+              :name="item.icon"
+              class="demo-nav__performance-icon"
+            /><span>{{ item.label }}</span
+            ><small v-if="item.plan">{{ item.plan }}</small></a
+          >
         </section>
         <p v-if="!hasSearchMatches">No matching demos</p>
       </nav>
@@ -206,13 +219,33 @@ const createItem = (
           : 'Advanced',
   };
 };
-const pinnedGroup = {
-  id: 'start-here',
-  label: 'Start here',
+const featuredGroup = {
+  id: 'featured-applications',
+  label: 'Featured applications',
   items: [
     createItem('planning', 'Project workspace', '/demo/', 'listCheck', [
       'planning',
     ]),
+    createItem(
+      'excel-workbook',
+      'Excel Workbook',
+      PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
+      'grid',
+      ['Spreadsheet', 'Formulas', 'XLSX'],
+    ),
+    createItem(
+      'pivot-charts',
+      'Analytics Dashboard',
+      '/demo/pivot-charts',
+      'chartColumn',
+      ['Charts dashboard', 'Pivot'],
+    ),
+  ],
+};
+const technicalGroup = {
+  id: 'technical-evaluation',
+  label: 'Technical evaluation',
+  items: [
     createItem(
       'grid-at-scale',
       'Performance',
@@ -222,110 +255,92 @@ const pinnedGroup = {
     ),
   ],
 };
+const showcaseItems = [
+  ...ADVANCED_GRID_SHOWCASES.filter(
+    ({ id }) =>
+      id !== 'service-visits' &&
+      id !== 'job-schedule' &&
+      id !== 'reliability-index',
+  ).flatMap(({ id, title }) => [
+    ...(id === 'project-budget'
+      ? [
+          createItem(
+            'project-tracker',
+            'Task Board',
+            '/demo/task-board',
+            'listCheck',
+            ['Color', 'Data grid'],
+          ),
+        ]
+      : []),
+    createItem(id, title, PRODUCT_CATALOG.demos[id].pageUrl, 'grid', [
+      'Data grid',
+    ]),
+  ]),
+  createItem(
+    'excel',
+    'Collaboration',
+    PRODUCT_CATALOG.demos.excel.pageUrl,
+    'users',
+    ['Excel', 'Spreadsheet', 'Data grid'],
+  ),
+  createItem(
+    'service-visits',
+    'Visit Planner',
+    PRODUCT_CATALOG.demos['service-visits'].pageUrl,
+    'grid',
+    ['Data grid'],
+  ),
+  createItem(
+    'job-schedule',
+    'Crew Timesheets',
+    PRODUCT_CATALOG.demos['job-schedule'].pageUrl,
+    'grid',
+    ['Data grid'],
+  ),
+  createItem(
+    'pivot-financial',
+    'Financial analysis',
+    '/demo/pivot-financial',
+    'chartColumn',
+    ['Pivot'],
+  ),
+  createItem(
+    'pivot-operations',
+    'Ticket investigation',
+    '/demo/pivot-operations',
+    'chartColumn',
+    ['Pivot'],
+  ),
+  createItem(
+    'reliability-index',
+    'Service Health',
+    PRODUCT_CATALOG.demos['reliability-index'].pageUrl,
+    'chartColumn',
+  ),
+  createItem(
+    'construction-operations',
+    'Construction Operations',
+    PRODUCT_CATALOG.demos['construction-operations'].pageUrl,
+    'gantt',
+  ),
+  createItem(
+    'property-booking',
+    'Property booking',
+    '/demo/property-booking',
+    'calendarDays',
+    ['Scheduler', 'Reservations', 'Hospitality', 'Nightly stays'],
+  ),
+  createItem(
+    'event-scheduler',
+    'Shift scheduling',
+    '/demo/event-scheduler',
+    'calendarDays',
+    ['Scheduler', 'Calendar', 'Event scheduler'],
+  ),
+];
+const showcaseIds = new Set(showcaseItems.map((item) => item.id));
 const featureGroups = [
-  {
-    id: 'showcases',
-    label: 'Showcases',
-    icon: 'projectorTwoTone',
-    items: [
-      createItem(
-        'excel-workbook',
-        'Excel Workbook',
-        PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
-        'grid',
-        ['Spreadsheet', 'Formulas', 'XLSX'],
-      ),
-      ...ADVANCED_GRID_SHOWCASES.filter(
-        ({ id }) =>
-          id !== 'service-visits' &&
-          id !== 'job-schedule' &&
-          id !== 'reliability-index',
-      ).flatMap(({ id, title }) => [
-        ...(id === 'project-budget'
-          ? [
-              createItem(
-                'project-tracker',
-                'Task Board',
-                '/demo/task-board',
-                'listCheck',
-                ['Color', 'Data grid'],
-              ),
-            ]
-          : []),
-        createItem(id, title, PRODUCT_CATALOG.demos[id].pageUrl, 'grid', [
-          'Data grid',
-        ]),
-      ]),
-      createItem(
-        'excel',
-        'Collaboration',
-        PRODUCT_CATALOG.demos.excel.pageUrl,
-        'users',
-        ['Excel', 'Spreadsheet', 'Data grid'],
-      ),
-      createItem(
-        'service-visits',
-        'Visit Planner',
-        PRODUCT_CATALOG.demos['service-visits'].pageUrl,
-        'grid',
-        ['Data grid'],
-      ),
-      createItem(
-        'job-schedule',
-        'Crew Timesheets',
-        PRODUCT_CATALOG.demos['job-schedule'].pageUrl,
-        'grid',
-        ['Data grid'],
-      ),
-      createItem(
-        'pivot-charts',
-        'Charts dashboard',
-        '/demo/pivot-charts',
-        'chartColumn',
-        ['Pivot'],
-      ),
-      createItem(
-        'pivot-financial',
-        'Financial analysis',
-        '/demo/pivot-financial',
-        'chartColumn',
-        ['Pivot'],
-      ),
-      createItem(
-        'pivot-operations',
-        'Ticket investigation',
-        '/demo/pivot-operations',
-        'chartColumn',
-        ['Pivot'],
-      ),
-      createItem(
-        'reliability-index',
-        'Service Health',
-        PRODUCT_CATALOG.demos['reliability-index'].pageUrl,
-        'chartColumn',
-      ),
-      createItem(
-        'construction-operations',
-        'Construction Operations',
-        PRODUCT_CATALOG.demos['construction-operations'].pageUrl,
-        'gantt',
-      ),
-      createItem(
-        'property-booking',
-        'Property booking',
-        '/demo/property-booking',
-        'calendarDays',
-        ['Scheduler', 'Reservations', 'Hospitality', 'Nightly stays'],
-      ),
-      createItem(
-        'event-scheduler',
-        'Shift scheduling',
-        '/demo/event-scheduler',
-        'calendarDays',
-        ['Scheduler', 'Calendar', 'Event scheduler'],
-      ),
-    ],
-  },
   {
     id: 'data-grid',
     label: 'Data grid',
@@ -460,7 +475,13 @@ const featureGroups = [
       ),
     ],
   },
-];
+].map((group) => ({
+  ...group,
+  items: [
+    ...group.items,
+    ...showcaseItems.filter((item) => showcaseSection(item.id) === group.id),
+  ],
+}));
 const featureGroupIds = new Set(featureGroups.map((group) => group.id));
 function showcaseSection(id: DemoId) {
   if (
@@ -469,18 +490,22 @@ function showcaseSection(id: DemoId) {
     id === 'pivot-operations' ||
     id === 'reliability-index'
   )
-    return 'Pivot & Charts';
-  if (id === 'construction-operations') return 'Gantt';
-  if (id === 'property-booking' || id === 'event-scheduler') return 'Scheduler';
-  return 'Data Grid';
+    return 'pivot';
+  if (id === 'construction-operations') return 'gantt';
+  if (id === 'property-booking' || id === 'event-scheduler') return 'scheduler';
+  return 'data-grid';
 }
 const queryValue = computed(() => query.value.trim().toLowerCase());
-const filteredPinnedItems = computed(() => {
-  if (!queryValue.value) return pinnedGroup.items;
-  return pinnedGroup.items.filter((item) =>
-    matchesSearch(pinnedGroup, item, queryValue.value),
-  );
-});
+const filteredFeaturedItems = computed(() =>
+  featuredGroup.items.filter((item) =>
+    matchesSearch(featuredGroup, item, queryValue.value),
+  ),
+);
+const filteredTechnicalItems = computed(() =>
+  technicalGroup.items.filter((item) =>
+    matchesSearch(technicalGroup, item, queryValue.value),
+  ),
+);
 const filteredFeatureGroups = computed(() =>
   featureGroups
     .map((group) => ({
@@ -493,20 +518,23 @@ const filteredFeatureGroups = computed(() =>
 );
 const hasSearchMatches = computed(
   () =>
-    filteredPinnedItems.value.length > 0 ||
+    filteredFeaturedItems.value.length > 0 ||
+    filteredTechnicalItems.value.length > 0 ||
     filteredFeatureGroups.value.length > 0,
 );
 
 function matchesSearch(
-  group: (typeof featureGroups)[number] | typeof pinnedGroup,
+  group:
+    | (typeof featureGroups)[number]
+    | typeof featuredGroup
+    | typeof technicalGroup,
   item: ReturnType<typeof createItem>,
   value: string,
 ) {
   return (
     !value ||
     group.label.toLowerCase().includes(value) ||
-    (group.id === 'showcases' &&
-      showcaseSection(item.id).toLowerCase().includes(value)) ||
+    (showcaseIds.has(item.id) && 'showcases'.includes(value)) ||
     item.searchTerms.some((term) => term.includes(value))
   );
 }
@@ -659,8 +687,12 @@ function active(href: string) {
   letter-spacing: 0.075em;
   text-transform: uppercase;
 }
-.demo-nav__pinned h2 {
+.demo-nav__pinned h2,
+.demo-nav__technical h2 {
   margin: 0 8px 6px;
+}
+.demo-nav__technical {
+  margin: 14px 0 0;
 }
 .demo-nav__eyebrow {
   margin: 0 9px 5px;
