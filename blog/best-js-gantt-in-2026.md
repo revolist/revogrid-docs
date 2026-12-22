@@ -52,7 +52,7 @@ head:
           "@id": "https://rv-grid.com/blog/best-js-gantt-in-2026"
         },
         "datePublished": "2026-07-10",
-        "dateModified": "2026-11-12"
+        "dateModified": "2026-12-22"
       }
   - - script
     - type: application/ld+json
@@ -82,7 +82,7 @@ head:
             "name": "What is the best open-source JavaScript Gantt chart?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Frappe Gantt is a strong open-source choice for lightweight interactive timelines. DHTMLX also offers an MIT-licensed Community Edition with core Gantt functionality. Advanced scheduling, resource planning, baselines, and enterprise support commonly require a commercial product or edition."
+              "text": "Frappe Gantt is a strong open-source choice for lightweight interactive timelines. Bryntum Gantt 8 and DHTMLX Gantt 10 also offer MIT-licensed Community editions with core Gantt functionality. Advanced scheduling, resource planning, baselines, and enterprise support commonly require a commercial product or edition."
             }
           },
           {
@@ -100,6 +100,8 @@ head:
 <script lang="ts" setup>
 import CompareFaq from '../compare/CompareFaq.vue'
 import CompareCta from '../compare/CompareCta.vue'
+import ReleaseHandoffDemo from './best-js-gantt-in-2026/ReleaseHandoffDemo.vue'
+import FrappeHandoffDemo from './best-js-gantt-in-2026/FrappeHandoffDemo.vue'
 
 const faqItems = [
   {
@@ -112,7 +114,7 @@ const faqItems = [
   },
   {
     title: 'What is the best open-source JavaScript Gantt chart?',
-    description: 'Frappe Gantt is one of the simplest open-source choices for interactive timelines. DHTMLX also offers an MIT-licensed Community Edition. Check whether the open-source edition includes the scheduling, resource, baseline, export, and support capabilities your production use case requires.',
+    description: 'Frappe Gantt is one of the simplest open-source choices for interactive timelines. Bryntum Gantt 8 and DHTMLX Gantt 10 also offer MIT-licensed Community editions. Check whether the open-source edition includes the scheduling, resource, baseline, export, and support capabilities your production use case requires.',
   },
   {
     title: 'Can I build a Gantt chart from scratch?',
@@ -141,15 +143,15 @@ const faqItems = [
 
 # The Best JavaScript Gantt Chart Libraries in 2026
 
-Choose a JavaScript Gantt library by the work your users need to do: edit a rich project plan, run a dedicated scheduling engine, or display a lightweight timeline. This guide compares eight options across those use cases.
+Choose a JavaScript Gantt library by the work your users need to do: edit a rich project plan, run a dedicated scheduling engine, or display a lightweight timeline. This guide compares eight options across those use cases. [Try the same task edit in RevoGrid and Frappe Gantt](#try-the-same-linked-task-edit-across-libraries) to see how each handles a delayed release.
 
 Evaluate RevoGrid Pro, including Gantt, in your own application for 30 days. No form, npm login, or license key required.
 
 <CompareCta
   primary-href="/trial?source=best-js-gantt-in-2026"
   primary-label="Try RevoGrid Gantt free for 30 days"
-  secondary-href="/demo/gantt?source=best-js-gantt-in-2026"
-  secondary-label="Open Gantt demo"
+  secondary-href="/demo/gantt-big-data?source=best-js-gantt-in-2026"
+  secondary-label="Open the 10,000-task demo"
 />
 
 ::: info Editorial note
@@ -220,8 +222,8 @@ Feature lists are useful, but they are not enough. The decisive question is usua
 | Library | Product orientation | Framework approach | Scheduling depth | Editable grid | Resource planning | License model |
 | --- | --- | --- | --- | --- | --- | --- |
 | **RevoGrid Gantt** | Grid-first planning workspace | Web Component core with React, Vue, Angular, Svelte, and JS integrations | Advanced | **Core strength** | Built in | Commercial Gantt on top of an MIT grid core |
-| **Bryntum Gantt** | Dedicated project planner | JavaScript with first-party framework wrappers | Advanced | Strong | Advanced | Commercial |
-| **DHTMLX Gantt** | Dedicated Gantt component | Framework-agnostic JavaScript with integrations | Advanced in Pro | Strong | Advanced in Pro | MIT Community + commercial Pro |
+| **Bryntum Gantt** | Dedicated project planner | JavaScript with first-party framework wrappers | Lightweight engine in Community, full engine in Core and Enterprise | Editable task grid | Assignments and resource calendars in Core and Enterprise | MIT Community, commercial Core and Enterprise |
+| **DHTMLX Gantt** | Dedicated Gantt component | Framework-agnostic JavaScript with integrations | Task links in Community, auto-scheduling in Pro | Editable task grid | Resource planning in Pro | MIT Community, commercial Pro |
 | **Syncfusion Gantt** | Enterprise UI suite component | JavaScript, React, Angular, Vue, and Blazor variants | Advanced | Strong | Built in | Commercial + eligible community license |
 | **Webix Gantt** | Ready-made Gantt application widget | Webix-based JavaScript component | Advanced | Built in | Built in | Commercial |
 | **Highcharts Gantt** | Charting and visualization | JavaScript with official framework integrations | Moderate | Axis grid | Primarily visualization | Commercial for commercial use |
@@ -318,19 +320,54 @@ Test that fit with your own task hierarchy: edit dates in the grid, drag a depen
 <CompareCta
   primary-href="/trial?source=best-js-gantt-in-2026"
   primary-label="Try RevoGrid Gantt free for 30 days"
-  secondary-href="/demo/gantt?source=best-js-gantt-in-2026"
-  secondary-label="Open Gantt demo"
+  secondary-href="/demo/gantt-big-data?source=best-js-gantt-in-2026"
+  secondary-label="Open the 10,000-task demo"
 />
 
 ---
 
-## Try a two-task RevoGrid proof of concept
+## Try the same linked-task edit across libraries
 
-Use the same two dates and finish-to-start dependency when evaluating each library. Move the review task and check how the component represents the downstream launch. With RevoGrid Core and licensed Gantt packages installed, mount this TypeScript example in a browser entry point.
+The release plan starts with **Review release** on Monday, August 3, 2026 for two working days, followed by **Launch release** on Wednesday, August 5. The tasks have a finish-to-start dependency with zero lag and a Monday–Friday calendar.
 
-<<< @/examples/gantt-workflows/src/release-handoff.ts
+In the RevoGrid example, drag **Review release** one day to the right. **Launch release** moves from August 5 to August 6. Select **Reset project** to repeat the edit.
 
-The [full planning demo](/demo/gantt) includes toolbar controls and source for each framework.
+<ReleaseHandoffDemo />
+
+::: details Run the example in a TypeScript app
+Set up the packages using the [RevoGrid Pro trial instructions](/trial?source=best-js-gantt-in-2026). Add a `<div id="release-handoff"></div>` to your page and save the source below as `release-handoff.ts`. Import and mount the project from your browser entry point.
+
+```ts
+import { mountReleaseHandoff } from './release-handoff';
+
+const host = document.getElementById('release-handoff');
+if (host) mountReleaseHandoff(host);
+```
+
+<<< ./best-js-gantt-in-2026/release-handoff.ts
+:::
+
+In **Frappe Gantt 1.4.2**, drag **Review release** one day to the right with **Move dependent tasks** checked. Reset the project, clear the checkbox and repeat the drag. Compare where Launch starts.
+
+<FrappeHandoffDemo />
+
+::: details Run the Frappe example locally
+Install `frappe-gantt@1.4.2`, save the source below as `index.html` beside `node_modules`, and serve the project directory with a local HTTP server.
+
+<<< ./best-js-gantt-in-2026/frappe-release-handoff.html
+:::
+
+Use the same dates, calendar and zero-lag link in each vendor’s example. Check whether moving the predecessor changes the successor’s stored dates or only redraws the dependency line. Record the edition and configuration alongside the result.
+
+| Library | How to reproduce the same task link | What to check |
+| --- | --- | --- |
+| **Bryntum Gantt** | Give Review ID 1 and Launch ID 2. Add `{ fromTask: 1, toTask: 2 }` to the quick start’s `dependencies`. [Bryntum quick start](https://bryntum.com/docs/guide/Gantt/quick-start/javascript-npm) | Compare date changes in Community with the full scheduling engine in Core or Enterprise. |
+| **DHTMLX Gantt** | Add a link from ID 1 to ID 2 with `type: gantt.config.links.finish_to_start`. [DHTMLX auto-scheduling example](https://docs.dhtmlx.com/gantt/guides/auto-scheduling/) | Run once in Community and once with the Pro auto-scheduling plugin enabled. |
+| **Syncfusion Gantt** | Put `1FS` in the successor’s field mapped by `taskFields.dependency`. [Syncfusion live dependency example](https://help.syncfusion.com/gantt-sdk/javascript/gantt-chart/task-dependency) | With taskbar editing enabled, check what the edit does to the successor’s start date and dependency offset. |
+| **Webix Gantt** | Use its live demo to make a finish-to-start link between two tasks. [Webix demo](https://webix.com/demos/gantt/) | Compare the successor's displayed start date before and after the edit. |
+| **Highcharts Gantt** | Give Review the point ID `review` and set `dependency: 'review'` on Launch. [Highcharts runnable example](https://www.highcharts.com/docs/gantt/gantt-task-dependencies) | With taskbar dragging enabled, check which dates change and whether your application must reschedule Launch. |
+| **AnyGantt** | On Review, set `connectTo: 'launch'` and `connectorType: 'finish-start'`. [AnyGantt connector example](https://docs.anychart.com/Gantt_Chart/Project_Chart#connectors) | In Live Edit mode, check whether dragging Review also changes the dates held for Launch. |
+| **Frappe Gantt** | Put `dependencies: 'review'` on Launch. [Frappe example and source](https://github.com/frappe/gantt) | Try the drag with `move_dependencies` enabled and disabled. |
 
 ## 2. Bryntum Gantt: best for a deep dedicated scheduling engine
 
@@ -338,7 +375,9 @@ The [full planning demo](/demo/gantt) includes toolbar controls and source for e
 
 ![Bryntum Gantt project plan with task hierarchy, dependencies, and progress chart](/blog/gantt-bryntum.png)
 
-Its scheduling engine is independent of the DOM and can also run in Node.js. This is useful for teams that want scheduling calculations outside the browser or need the same project logic in multiple environments.
+Bryntum Gantt 8 introduced an MIT-licensed Community tier with a lighter scheduling engine. Core adds the full scheduling engine, resource assignments and calendars. Enterprise adds capabilities including baselines and critical path. The full engine can also run in Node.js via a separate package. [Bryntum edition comparison](https://bryntum.com/products/gantt/features/) · [Bryntum packages](https://bryntum.com/docs/guide/Gantt/npm/repository/components)
+
+Running scheduling outside the browser lets teams share project logic across environments.
 
 ### Pros
 
@@ -352,7 +391,7 @@ Its scheduling engine is independent of the DOM and can also run in Node.js. Thi
 
 ### Cons
 
-* Commercial-only product
+* The Community tier has a lighter scheduling engine. Resource assignments and calendars require Core, and baselines and critical path require Enterprise.
 * The broad engine, stores, configuration surface, and component APIs take time to learn
 * Can be a larger dependency than teams need for a focused product workflow
 * Teams should review the current license terms for their developer count and distribution model
@@ -489,7 +528,7 @@ Highcharts is primarily a charting platform. This is an advantage when the goal 
 * Polished interactive Gantt visualization
 * Strong charting, theming, exporting, and responsive behavior
 * Dependencies, milestones, progress, drag-and-drop, and task information in an axis grid
-* Official React, Angular, Vue, Svelte, TypeScript, and JavaScript integrations
+* JavaScript and TypeScript support with documented React, Angular, Vue and Svelte integration paths
 * Useful accessibility tooling and a large charting ecosystem
 * Highcharts Core is included for additional chart types
 
@@ -703,7 +742,7 @@ Commercial components are not automatically better, but they can be much cheaper
 
 The practical choice is:
 
-* use **Frappe Gantt** or a community edition when the timeline is genuinely simple
+* use **Frappe Gantt**, **Bryntum Gantt Community**, or **DHTMLX Gantt Community** when the core timeline and editing features meet your requirements
 * use a commercial Gantt when planning rules are part of the product's value
 * compare license terms using the actual number of developers, products, customers, and deployment scenarios
 
@@ -777,8 +816,8 @@ Build one representative plan before choosing a library. For RevoGrid, start wit
 <CompareCta
   primary-href="/trial?source=best-js-gantt-in-2026"
   primary-label="Try RevoGrid Gantt free for 30 days"
-  secondary-href="/demo/gantt?source=best-js-gantt-in-2026"
-  secondary-label="Open Gantt demo"
+  secondary-href="/demo/gantt-big-data?source=best-js-gantt-in-2026"
+  secondary-label="Open the 10,000-task demo"
 />
 
 Review the [RevoGrid Gantt overview](/gantt) and [Gantt implementation guides](https://pro.rv-grid.com/guides/gantt) for configuration details.
@@ -800,7 +839,7 @@ Review the [RevoGrid Gantt overview](/gantt) and [Gantt implementation guides](h
 
 ## Methodology and official product sources
 
-This comparison was reviewed against the vendors' public product pages and documentation in July 2026. Feature availability and commercial terms can change, so confirm final requirements directly with each vendor.
+Published July 10, 2026. Edition details and dependency examples were checked against public vendor documentation on December 22, 2026. The RevoGrid performance figures come from the separate December 10 benchmark linked above.
 
 * [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt)
 * [Bryntum Gantt product page](https://bryntum.com/products/gantt)

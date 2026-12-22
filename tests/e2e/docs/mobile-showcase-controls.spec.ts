@@ -253,20 +253,34 @@ test('Patient Access shows answer counts beside the signal column on mobile', as
   ).toBe(true);
 });
 
-for (const path of ['kanban', 'kanban-performance']) {
-  test(`${path} leaves room for cards on mobile`, async ({ page }) => {
-    await page.goto(`/demo/${path}`);
-    const expand = page.getByRole('button', { name: /Expand swimlane labels/ });
-    await expect(expand).toBeVisible();
-    const card = page.locator('.kanban-card').first();
-    await expect(card).toBeVisible();
-    expect((await card.boundingBox())!.width).toBeGreaterThan(200);
-    await expand.click();
-    await expect(
-      page.getByRole('button', { name: /Collapse swimlane labels/ }),
-    ).toBeVisible();
-  });
-}
+test('Kanban workflow leaves room for cards beneath swimlane headers on mobile', async ({
+  page,
+}) => {
+  await page.goto('/demo/kanban');
+  const lane = page
+    .locator('.kanban-swimlane-group-row--top')
+    .filter({ hasText: 'Product team' });
+  await expect(lane).toBeVisible();
+  await expect(page.locator('.kanban-swimlane-column-header-cell')).toHaveCount(
+    0,
+  );
+  const card = page.locator('.kanban-card').first();
+  await expect(card).toBeVisible();
+  expect((await card.boundingBox())!.width).toBeGreaterThan(200);
+});
+
+test('kanban-performance leaves room for cards on mobile', async ({ page }) => {
+  await page.goto('/demo/kanban-performance');
+  const expand = page.getByRole('button', { name: /Expand swimlane labels/ });
+  await expect(expand).toBeVisible();
+  const card = page.locator('.kanban-card').first();
+  await expect(card).toBeVisible();
+  expect((await card.boundingBox())!.width).toBeGreaterThan(200);
+  await expand.click();
+  await expect(
+    page.getByRole('button', { name: /Collapse swimlane labels/ }),
+  ).toBeVisible();
+});
 
 for (const path of ['gantt', 'gantt-horizontal-big-data']) {
   test(`${path} leaves mobile space for task names and timeline`, async ({
@@ -328,12 +342,24 @@ test('Project Workspace Gantt leaves mobile space for task names', async ({
     .toBeGreaterThan(185);
 });
 
-test('Kanban keeps swimlane labels expanded on desktop', async ({ page }) => {
+test('Kanban workflow displays horizontal swimlanes on desktop', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/demo/kanban');
-  await expect(
-    page.getByRole('button', { name: /Collapse swimlane labels/ }),
-  ).toBeVisible();
+  const lane = page
+    .locator('.kanban-swimlane-group-row--top')
+    .filter({ hasText: 'Product team' });
+  await expect(lane).toBeVisible();
+  await expect(page.locator('.kanban-swimlane-column-header-cell')).toHaveCount(
+    0,
+  );
+  const toggle = lane.getByRole('button', { name: /Product team/ });
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 });
 
 for (const [path, name] of [

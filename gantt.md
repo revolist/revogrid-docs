@@ -89,31 +89,40 @@ ganttLanding:
         accent: '#3486cf'
         description: Link tasks, set lead or lag, and see how a change affects the next task.
         href: https://demo.rv-grid.com/gantt-dependencies-advanced/ts
-        media: /img/gantt-features/previews/dependencies.webp
+        media: /video/gantt-dependencies-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/dependencies.webp
       - title: Resource planning
         icon: users
         accent: '#149c84'
         description: Assign people to tasks and find the days when demand exceeds their capacity.
         href: https://demo.rv-grid.com/gantt-resource-planning/ts
-        media: /img/gantt-features/previews/resources.webp?v=spacing
+        media: /img/gantt-features/previews/capacity-heatmap.webp
+        mediaKind: image
       - title: Critical path
         icon: tree
         accent: '#dd5476'
         description: Trace the tasks that determine the finish date and see where the plan has slack.
         href: https://demo.rv-grid.com/gantt-critical-path-analysis/ts
-        media: /img/gantt-features/previews/critical-path.webp
+        media: /video/gantt-critical-path-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/critical-path.webp
       - title: Baseline comparison
         icon: pivot
         accent: '#b67c22'
         description: Compare current task bars with the approved schedule to spot shifts in start and finish dates.
         href: https://demo.rv-grid.com/gantt-baseline/ts
-        media: /img/gantt-features/previews/baselines.webp
+        media: /video/gantt-baselines-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/baselines.webp
       - title: 10,000-task large-data Gantt
         icon: grid
         accent: '#6180c8'
         description: Scroll through 10,000 tasks and 19,796 dependencies across a three-month timeline.
         href: /demo/gantt-big-data
-        media: /img/gantt-features/previews/large-project.webp
+        media: /video/gantt-large-project-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/large-project.webp
   features:
     id: features
     kicker: Visual product tour
@@ -125,10 +134,10 @@ ganttLanding:
         description: Edit the task tree and custom columns while the synchronized timeline handles drag, resize, progress, milestones, assignments, dependencies, and zoom.
         tags: [Hierarchy, Drag and resize, Milestones]
         media: /video/gantt-schedule-review-preview.mp4
-        mediaAspect: 15 / 7
         mediaKind: video
         poster: /img/gantt-features/previews/schedule-review-poster.webp
-        mediaAlt: RevoGrid Gantt walkthrough enabling baseline bars and zooming into the launch schedule
+        mediaAspect: 15 / 7
+        mediaAlt: RevoGrid Gantt workspace zooming into the launch schedule
         href: https://demo.rv-grid.com/gantt-showcase/ts?theme=light
         cta: Open the full showcase
         featured: true
@@ -136,7 +145,9 @@ ganttLanding:
         title: Dependencies with lead and lag
         description: Model finish-to-start, start-to-start, finish-to-finish, and start-to-finish links, then validate and edit their lead or lag directly in the plan.
         tags: [FS / SS / FF / SF, Lead and lag, Validation]
-        media: /img/gantt-features/previews/dependencies.webp
+        media: /video/gantt-dependencies-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/dependencies.webp
         mediaAspect: 15 / 7
         mediaAlt: Advanced RevoGrid Gantt dependency example with multiple connector types
         href: https://demo.rv-grid.com/gantt-dependencies-advanced/ts?theme=light
@@ -145,16 +156,20 @@ ganttLanding:
         title: Critical path and total slack
         description: Highlight the chain that controls the finish date and expose early dates, late dates, and total slack alongside noncritical work.
         tags: [Critical path, Total slack, Schedule risk]
-        media: /img/gantt-features/previews/critical-path.webp
+        media: /video/gantt-critical-path-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/critical-path.webp
         mediaAspect: 15 / 7
-        mediaAlt: RevoGrid Gantt critical path analysis with critical and parallel tasks
+        mediaAlt: RevoGrid Gantt critical path analysis with the release milestone and parallel tasks
         href: https://demo.rv-grid.com/gantt-critical-path-analysis/ts?theme=light
         cta: Inspect critical-path analysis
       - icon: '04'
         title: Baselines and variance
         description: Capture an approved plan, overlay baseline bars, and compare start, finish, duration, and progress variance as the live schedule changes.
         tags: [Approved plans, Variance, Baseline bars]
-        media: /img/gantt-features/previews/baselines.webp
+        media: /video/gantt-baselines-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/baselines.webp
         mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt comparing the current schedule with an approved baseline
         href: https://demo.rv-grid.com/gantt-baseline/ts?theme=light
@@ -163,16 +178,21 @@ ganttLanding:
         title: Resources, capacity, and cost
         description: Assign multiple resources, calculate assignment cost, reveal over-allocation, and switch to a capacity view with deterministic auto-leveling.
         tags: [Assignments, Capacity, Auto-leveling]
-        media: /img/gantt-features/previews/resources.webp?v=spacing
+        media: /img/gantt-features/previews/capacity-heatmap.webp
+        mediaKind: image
         mediaAspect: 15 / 7
-        mediaAlt: RevoGrid Gantt resource load view with capacity and over-allocation bars
+        mediaWidth: 1200
+        mediaHeight: 560
+        mediaAlt: Resource load in the live Gantt demo showing bookings and capacity for Alex Morgan, Nina Patel, and Ravi Chen
         href: https://demo.rv-grid.com/gantt-resource-planning/ts?theme=light
         cta: Explore resource planning
       - icon: '06'
         title: Constraints and deadlines
         description: Combine start and finish constraints with deadline markers and warnings so the schedule explains when authored dates cannot be satisfied.
         tags: [Eight constraint types, Deadlines, Diagnostics]
-        media: /img/gantt-features/previews/constraints.webp
+        media: /video/gantt-constraints-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/constraints.webp
         mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt constraint windows, deadline markers, and warning states
         href: https://demo.rv-grid.com/gantt-constraints-deadlines/ts?theme=light
@@ -181,7 +201,9 @@ ganttLanding:
         title: Progress, actuals, and effort modes
         description: Track actual dates and remaining duration with fixed-duration, fixed-work, and fixed-units scheduling behavior.
         tags: [Actuals, Remaining work, Effort modes]
-        media: /img/gantt-features/previews/progress-work.webp
+        media: /video/gantt-progress-work-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/progress-work.webp
         mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt progress and work example with fixed scheduling modes
         href: https://demo.rv-grid.com/gantt-progress-work/ts?theme=light
@@ -190,7 +212,9 @@ ganttLanding:
         title: Split-task scheduling
         description: Pause and resume work inside one task span while preserving planned working duration and dependency-aware scheduling.
         tags: [Split ranges, Working time, Dependencies]
-        media: /img/gantt-features/previews/split-tasks.webp
+        media: /video/gantt-split-tasks-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/split-tasks.webp
         mediaAspect: 15 / 7
         mediaAlt: RevoGrid Gantt task bars split into multiple working ranges
         href: https://demo.rv-grid.com/gantt-split-tasks/ts?theme=light
@@ -199,18 +223,22 @@ ganttLanding:
         title: Production task editor
         description: Use the packaged task dialog for general fields, predecessors, resources, advanced scheduling, notes, and application-defined tabs.
         tags: [Editor schema, Assignments, Custom tabs]
-        media: /img/gantt-features/previews/task-editor.webp?v=spacing
+        media: /video/gantt-task-editor-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/task-editor.webp
         mediaAspect: 15 / 7
-        mediaAlt: RevoGrid Gantt task editor dialog with schedule fields and color choices
+        mediaAlt: RevoGrid Gantt task editor dialog with workflow status and scheduling tabs
         href: https://demo.rv-grid.com/gantt-task-editor-form/ts?theme=light
         cta: Open the task editor
       - icon: '10'
         title: Product controls and export
         description: Combine undo and redo, read-only or locked tasks, localized dates, custom visuals, JSON project snapshots, and grid export workflows.
         tags: [History, Permissions, JSON / Excel / CSV]
-        media: /img/gantt-features/previews/production.webp?v=controls
+        media: /video/gantt-production-preview.mp4
+        mediaKind: video
+        poster: /img/gantt-features/previews/production.webp
         mediaAspect: 15 / 7
-        mediaAlt: RevoGrid Gantt production patterns with read-only, localization, export, and large-project controls
+        mediaAlt: RevoGrid Gantt production workspace with read-only controls and project snapshot actions
         href: https://demo.rv-grid.com/gantt-production-patterns/ts?theme=light
         cta: Review production patterns
   positioning:
@@ -327,40 +355,36 @@ ganttLanding:
     items:
       - title: Construction
         description: Coordinate crews, phases, inspections, suppliers, and handoffs with project schedules tied to live business data.
-        media: /img/gantt-use-cases/previews/construction.webp
+        media: /video/gantt-use-cases/construction.mp4
+        mediaKind: video
+        poster: /img/gantt-use-cases/previews/construction.webp
         mediaAlt: Riverbank Apartments project schedule in Construction Operations with contract award, design, procurement, and fabrication phases
         href: /demo/construction-operations
         cta: Open the Construction Operations demo
       - title: ERP
         description: Add work orders, production plans, delivery milestones, and dependency-aware timelines to enterprise resource planning screens.
-        media: /img/gantt-use-cases/previews/erp.webp?v=erp-412
+        media: /video/gantt-use-cases/erp.mp4
+        mediaKind: video
+        poster: /img/gantt-use-cases/previews/erp.webp
         mediaAlt: Real RevoGrid Gantt ERP view with work orders, production status, linked operations, an approved baseline, and delivery commitments
         href: /gantt/erp-gantt
         cta: Explore ERP planning
       - title: PSA
         description: Plan client projects, consultants, milestones, budgets, and delivery capacity inside professional services software.
-        media: /img/gantt-use-cases/previews/professional-services.webp
+        media: /video/gantt-use-cases/professional-services.mp4
+        mediaKind: video
+        poster: /img/gantt-use-cases/previews/professional-services.webp
         mediaAlt: Real RevoGrid Gantt professional-services view with client engagements, consultant assignments, budget context, milestones, and capacity risk
         href: /gantt/professional-services-gantt
         cta: Explore services delivery
-      - title: Manufacturing
-        description: Schedule jobs, machines, materials, changeovers, and dependencies while keeping planning fields editable in the grid.
-        media: /img/gantt-use-cases/previews/manufacturing.webp
-        mediaAlt: Real RevoGrid Gantt manufacturing schedule with production orders, machines, material gates, changeovers, quality releases, and shipment risk
-        href: /gantt/manufacturing-gantt
-        cta: Explore production planning
-      - title: Resource planning
+      - title: Resource Planning
         description: Assign people, teams, rooms, equipment, or production lines and expose workload context next to task dates.
-        media: /img/gantt-use-cases/previews/resource-planning.webp
-        mediaAlt: Real RevoGrid Gantt resource-planning view with assignments, allocation units, shared facilities, workload conflicts, and release milestones
+        media: /video/gantt-use-cases/resource-planning.mp4
+        mediaKind: video
+        poster: /img/gantt-use-cases/previews/resource-planning.webp
+        mediaAlt: Resource Gantt planner showing two lab bookings that overlap at 175% of Lab A capacity
         href: /gantt/resource-planning
         cta: Explore capacity planning
-      - title: Internal tools
-        description: Build planning views for operations, finance, support, onboarding, marketing, and engineering workflows.
-        media: /img/gantt-use-cases/previews/internal-tools.webp
-        mediaAlt: Real RevoGrid Gantt internal-operations plan with cross-functional owners, source systems, approvals, handoffs, and a release-readiness gate
-        href: /gantt/internal-tools-gantt
-        cta: Explore internal planning
   faq:
     id: gantt-faq
     kicker: FAQ
@@ -421,17 +445,21 @@ ganttLanding:
             href: /blog/how-scheduling-works
           - label: Gantt Planning After Project Online Retirement
             href: /blog/ms-project-gantt-whats-next
+          - label: Build or buy a React Gantt chart
+            href: /blog/react-gantt-chart-component-build-vs-buy
+          - label: Edit Gantt tasks with the keyboard
+            href: /blog/gantt-keyboard-task-editing
           - label: JavaScript Gantt Dependencies
             href: /blog/javascript-gantt-chart-dependencies
       - title: Frameworks and scale
         items:
-          - label: React Gantt Component
-            href: /gantt/react-gantt-component
-          - label: Angular Gantt Component
-            href: /gantt/angular-gantt-component
-          - label: Vue Gantt Component
-            href: /gantt/vue-gantt-component
-          - label: JavaScript Gantt for Large Datasets
+          - label: Run the React Gantt starter
+            href: /gantt/react-gantt-component#starter
+          - label: Run the Angular Gantt starter
+            href: /gantt/angular-gantt-component#starter
+          - label: Run the Vue Gantt starter
+            href: /gantt/vue-gantt-component#starter
+          - label: Explore 10,000 linked tasks
             href: /gantt/javascript-gantt-large-datasets
       - title: Gantt alternatives
         items:
@@ -457,7 +485,7 @@ ganttLanding:
             href: /gantt/construction-gantt
           - label: Manufacturing Gantt
             href: /gantt/manufacturing-gantt
-          - label: Gantt for Resource Planning
+          - label: Resource Gantt Chart
             href: /gantt/resource-planning
           - label: Gantt for Internal Tools
             href: /gantt/internal-tools-gantt

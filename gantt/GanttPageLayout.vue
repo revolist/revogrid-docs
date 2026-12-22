@@ -1,6 +1,7 @@
 <template>
   <div class="gantt-page" :style="pageStyle">
     <GanttHero
+      data-gantt-link-section="Hero"
       :product-view="
         page.catalogProductId === 'event-scheduler'
           ? 'scheduler'
@@ -14,7 +15,12 @@
 
     <slot name="after-hero" />
 
-    <section v-if="page.demos" :id="page.demos.id" class="content-section">
+    <section
+      v-if="page.demos"
+      :id="page.demos.id"
+      class="content-section"
+      data-gantt-link-section="Live demos"
+    >
       <div class="container">
         <div class="section-kicker">{{ page.demos.kicker }}</div>
         <h2 class="section-title">{{ page.demos.title }}</h2>
@@ -32,8 +38,18 @@
             "
           >
             <div class="demo-media">
+              <InViewVideoPreview
+                v-if="
+                  page.catalogProductId === 'gantt' &&
+                  item.mediaKind === 'video' &&
+                  item.poster
+                "
+                :src="item.media"
+                :poster="item.poster"
+                alt=""
+              />
               <video
-                v-if="item.mediaKind === 'video'"
+                v-else-if="item.mediaKind === 'video'"
                 :src="item.media"
                 :poster="item.poster"
                 muted
@@ -60,6 +76,7 @@
     <section
       v-if="page.positioning"
       :id="page.positioning.id"
+      data-gantt-link-section="Performance"
       class="content-section"
     >
       <div class="container split-section">
@@ -116,6 +133,7 @@
     <section
       v-if="page.features.items.length"
       :id="page.features.id"
+      data-gantt-link-section="Feature demos"
       class="features"
     >
       <div class="container">
@@ -129,12 +147,14 @@
           :features="page.features.items"
           :show-icons="false"
           :show-demo-label="page.catalogProductId !== 'gantt'"
+          :play-media-in-view="page.catalogProductId === 'gantt'"
         />
       </div>
     </section>
 
     <GanttIntegrations
       v-if="page.integrations.items.length"
+      data-gantt-link-section="Integrations"
       :integrations="page.integrations"
       :resolve-link="resolveLandingLink"
     />
@@ -178,6 +198,7 @@
     <section
       v-if="page.useCases"
       :id="page.useCases.id"
+      data-gantt-link-section="Use cases"
       :class="[
         'content-section use-cases-section',
         page.useCases.items.some((item) => item.theme)
@@ -214,30 +235,42 @@
             ]"
           >
             <div v-if="item.media" class="use-case-media">
-              <video
-                v-if="item.mediaKind === 'video'"
-                class="use-case-media__video"
+              <InViewVideoPreview
+                v-if="
+                  page.catalogProductId === 'gantt' &&
+                  item.mediaKind === 'video' &&
+                  item.poster
+                "
                 :src="item.media"
                 :poster="item.poster"
-                muted
-                autoplay
-                loop
-                playsinline
-                preload="metadata"
-                aria-hidden="true"
-              ></video>
-              <img
-                v-if="item.mediaKind !== 'video' || item.poster"
-                :class="{
-                  'use-case-media__poster': item.mediaKind === 'video',
-                }"
-                :src="item.mediaKind === 'video' ? item.poster : item.media"
                 :alt="item.mediaAlt || ''"
-                width="1200"
-                height="675"
-                loading="lazy"
-                decoding="async"
               />
+              <template v-else>
+                <video
+                  v-if="item.mediaKind === 'video'"
+                  class="use-case-media__video"
+                  :src="item.media"
+                  :poster="item.poster"
+                  muted
+                  autoplay
+                  loop
+                  playsinline
+                  preload="metadata"
+                  aria-hidden="true"
+                ></video>
+                <img
+                  v-if="item.mediaKind !== 'video' || item.poster"
+                  :class="{
+                    'use-case-media__poster': item.mediaKind === 'video',
+                  }"
+                  :src="item.mediaKind === 'video' ? item.poster : item.media"
+                  :alt="item.mediaAlt || ''"
+                  width="1200"
+                  height="675"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </template>
             </div>
             <div class="use-case-copy">
               <h3>{{ item.title }}</h3>
@@ -261,6 +294,7 @@
     <section
       v-if="page.evaluation"
       :id="page.evaluation.id"
+      data-gantt-link-section="Evaluation"
       class="content-section evaluation-section"
     >
       <div class="container evaluation-shell">
@@ -308,6 +342,7 @@
             v-for="section in page.linkSections.sections"
             :key="section.title"
             class="resource-group"
+            :data-gantt-link-section="section.title"
           >
             <h3>{{ section.title }}</h3>
             <a
@@ -332,6 +367,7 @@
 
     <ProCtaBanner
       v-if="page.cta"
+      data-gantt-link-section="Closing links"
       :title="page.cta.title"
       :description="page.cta.description"
       :primary-href="resolveLandingLink(page.cta.primaryHref)"
@@ -355,6 +391,7 @@ import {
   type CommercialFaqKey,
 } from '../commercial/productCatalog';
 import CommercialFaq from '../pro/CommercialFaq.vue';
+import InViewVideoPreview from '../pro/InViewVideoPreview.vue';
 import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue';
 import ProCtaBanner from '../pro/ProCtaBanner.vue';
 import ProDocButton from '../pro/ProDocButton.vue';
@@ -672,6 +709,7 @@ function resolveLandingLink(href: string) {
 }
 
 .use-case-media {
+  position: relative;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-bottom: 1px solid var(--rg-border);

@@ -1,0 +1,25 @@
+{
+  "name": "revogrid-supabase-projects",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "test": "node --test schema.test.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@revolist/revogrid": "4.34.0",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.13.2",
+    "@revolist/ui": "4.13.2",
+    "@supabase/supabase-js": "^2.90.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.4",
+    "typescript": "5.9.3",
+    "vite": "8.3.5"
+  }
+}

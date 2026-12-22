@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@revolist/react-datagrid": "4.34.0",
-    "@revolist/ui": "4.12.0",
+    "@revolist/ui": "4.13.2",
     "react": "19.3.1",
     "react-dom": "19.3.1"
   },

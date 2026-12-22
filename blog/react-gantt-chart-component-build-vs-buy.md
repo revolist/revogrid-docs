@@ -105,7 +105,7 @@ head:
 # React Gantt Chart Component: Build vs Buy
 
 ::: tip Evaluate RevoGrid Gantt
-Compare the full [RevoGrid Gantt product surface](/gantt), then use the focused [React Gantt component guide](/gantt/react-gantt-component) for integration and buying criteria.
+Compare the full [RevoGrid Gantt product surface](/gantt), then [edit, save and reload a React Gantt project](/gantt/react-gantt-component#starter) or download the runnable starter.
 
 :::
 

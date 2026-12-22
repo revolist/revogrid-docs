@@ -24,3 +24,9 @@ const GrowthExplorer = defineAsyncComponent(() =>
     <GrowthExplorer header-slots :header-title="title" @header-slots-ready="setHeaderSlots" />
   </div>
 </DemoPageLayout>
+
+<style scoped>
+.embedded-showcase :deep(.workbench--scale-up-index .growth-header-controls) {
+  gap: 8px;
+}
+</style>

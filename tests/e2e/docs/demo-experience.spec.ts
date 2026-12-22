@@ -65,6 +65,63 @@ test('navigation search finds demos by category, feature, and alias without chan
   );
 });
 
+test('showcases appear under their products and keep active navigation', async ({
+  page,
+}) => {
+  await page.goto('/demo/construction-operations');
+  const navigation = page.locator('.demo-nav');
+  await expect(
+    navigation.getByRole('button', { name: 'Spreadsheet' }),
+  ).toHaveCount(0);
+  await expect(
+    navigation.getByRole('button', { name: 'Showcases' }),
+  ).toHaveCount(0);
+  for (const [group, path] of [
+    ['data-grid', '/demo/tree-data'],
+    ['data-grid', '/demo/collaboration'],
+    ['pivot', '/demo/pivot-financial'],
+    ['gantt', '/demo/construction-operations'],
+    ['scheduler', '/demo/property-booking'],
+  ] as const) {
+    await expect(
+      navigation.locator(`#demo-nav-group-${group} a[href="${path}"]`),
+    ).toHaveCount(1);
+  }
+  const featured = navigation.locator('.demo-nav__pinned');
+  await expect(featured.locator('a > span:not(.fa-svg-icon)')).toHaveText([
+    'Project workspace',
+    'Excel Workbook',
+    'Analytics Dashboard',
+  ]);
+  await expect(featured.locator('a').nth(1)).toHaveAttribute(
+    'href',
+    '/demo/excel',
+  );
+  await expect(featured.locator('a').nth(2)).toHaveAttribute(
+    'href',
+    '/demo/pivot-charts',
+  );
+  await expect(navigation.locator('.demo-nav__technical a')).toHaveAttribute(
+    'href',
+    '/demo/grid-at-scale',
+  );
+  await expect(
+    navigation.getByRole('button', { name: 'Gantt' }),
+  ).toHaveAttribute('aria-expanded', 'true');
+  await expect(
+    navigation.locator('#demo-nav-group-gantt a.active'),
+  ).toHaveAttribute('href', '/demo/construction-operations');
+  await page.getByRole('searchbox', { name: 'Find a demo' }).fill('showcases');
+  await expect(
+    navigation.locator(
+      '#demo-nav-group-scheduler a[href="/demo/property-booking"]',
+    ),
+  ).toBeVisible();
+  await expect(
+    navigation.locator('#demo-nav-group-gantt a[href="/demo/gantt"]'),
+  ).toHaveCount(0);
+});
+
 test('navigation scrolls onboarding demos with collapsible feature groups', async ({
   page,
 }) => {
@@ -78,7 +135,11 @@ test('navigation scrolls onboarding demos with collapsible feature groups', asyn
   await expect(
     pinned.getByRole('link', { name: /Project workspace/ }),
   ).toBeVisible();
-  await expect(pinned.getByRole('link', { name: /Performance/ })).toBeVisible();
+  await expect(
+    page
+      .locator('.demo-nav__technical')
+      .getByRole('link', { name: /Performance/ }),
+  ).toBeVisible();
   expect(
     await page
       .locator('.demo-nav nav')

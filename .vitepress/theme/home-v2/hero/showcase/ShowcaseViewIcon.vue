@@ -90,6 +90,64 @@
         fill="var(--view-icon-detail)"
       />
     </g>
+    <g v-else-if="view === 'workbook'">
+      <rect
+        x="2.5"
+        y="3.5"
+        width="15"
+        height="13"
+        rx="2"
+        fill="var(--view-icon-detail)"
+        opacity=".23"
+      />
+      <path
+        d="M2.5 7.5v-2a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v2Z"
+        fill="var(--view-icon-ink)"
+      />
+      <rect
+        x="2.5"
+        y="3.5"
+        width="15"
+        height="13"
+        rx="2"
+        stroke="var(--view-icon-ink)"
+        stroke-width="1.5"
+      />
+      <path
+        d="M7.5 7.5v9m5-9v9m-10-4.5h15"
+        stroke="var(--view-icon-ink)"
+        stroke-width="1.25"
+      />
+    </g>
+    <g
+      v-else-if="view === 'planning' || view === 'dashboard'"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <rect
+        x="2.5"
+        y="3"
+        width="15"
+        height="11"
+        rx="2"
+        stroke="var(--view-icon-ink)"
+      />
+      <path
+        d="m8.3 14-.5 3m3.9-3 .5 3M6.2 17h7.6"
+        stroke="var(--view-icon-ink)"
+      />
+      <path
+        v-if="view === 'planning'"
+        d="m8.3 7-1.6 1.6 1.6 1.6m3.4-3.2 1.6 1.6-1.6 1.6"
+        stroke="var(--view-icon-detail)"
+      />
+      <path
+        v-else
+        d="m5.2 11 2.7-2.7 2.6 2.5 4.3-4.3m-2.6 0h2.6v2.6"
+        stroke="var(--view-icon-detail)"
+      />
+    </g>
     <g v-else-if="view === 'gantt'">
       <path
         d="M3 3v12.5c0 .8.7 1.5 1.5 1.5H17"
@@ -219,6 +277,18 @@ defineProps<{ view: string }>();
 [data-view='charts'] {
   --product-icon-color: #266fc2;
   --product-icon-detail: #0e9fb7;
+}
+[data-view='planning'] {
+  --product-icon-color: #7650c5;
+  --product-icon-detail: #df741d;
+}
+[data-view='workbook'] {
+  --product-icon-color: #147c48;
+  --product-icon-detail: #35b878;
+}
+[data-view='dashboard'] {
+  --product-icon-color: #266fc2;
+  --product-icon-detail: #e03b45;
 }
 [data-view='gantt'] {
   --product-icon-color: #a85513;

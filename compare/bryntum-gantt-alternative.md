@@ -39,7 +39,10 @@ const faqItems = [
   },
   {
     title: 'Is RevoGrid Gantt cheaper than Bryntum Gantt?',
-    description: 'Based on public prices reviewed in July 2026, RevoGrid Pro Advanced starts at $499 per developer per year, while Bryntum Gantt starts at $940. The final cost depends on developer count, number of products, support, and the license terms your application requires. Always verify current vendor pricing.',
+    description: 'Bryntum Gantt Community is free under the MIT license. When comparing RevoGrid Pro Advanced against Bryntum Core or Enterprise, match the features and license to your deployment. Bryntum lists End User License prices for internal applications and provides OEM quotes for redistribution.',
+    links: [
+      { href: 'https://bryntum.com/store/gantt/', text: 'Bryntum Gantt pricing and license terms' },
+    ],
   },
   {
     title: 'Does RevoGrid support all four dependency types?',
@@ -58,6 +61,13 @@ const faqItems = [
     description: 'The RevoGrid core data grid is MIT-licensed. Gantt is a commercial module included in RevoGrid Pro Advanced.',
   },
   {
+    title: 'Is Bryntum Gantt open source?',
+    description: 'Bryntum Gantt 8 Community is free and open source under MIT, including for commercial use. Core and Enterprise are paid tiers with additional scheduling and project-management features.',
+    links: [
+      { href: 'https://bryntum.com/products/gantt/features/', text: 'Compare Bryntum Gantt editions' },
+    ],
+  },
+  {
     title: 'Does RevoGrid charge deployment or runtime royalties?',
     description: 'RevoGrid states that Pro Advanced is royalty-free and does not count production deployments or require a server license. Review the current license agreement for your exact use case.',
   },
@@ -74,7 +84,7 @@ const faqItems = [
 
 <CompareHero
   competitor-name="Bryntum Gantt"
-  competitor-summary="a mature commercial JavaScript Gantt component with a dedicated scheduling engine, project-management features, framework wrappers, and a broad API surface"
+  competitor-summary="a mature JavaScript Gantt component with an MIT Community edition and paid tiers, a dedicated scheduling engine, project-management features, framework wrappers, and a broad API surface"
   use-cases="ERP and PPM products, project planning tools, manufacturing schedules, portfolio views, resource planning, operations software, and data-heavy SaaS applications"
   revo-summary="RevoGrid Gantt is a grid-native scheduling module for teams that want an editable Gantt to behave like part of their product rather than a separate project-management application."
 />
@@ -113,17 +123,17 @@ That is where RevoGrid takes a different approach. RevoGrid starts with an edita
 | Product architecture | Grid-native Gantt module on the RevoGrid foundation | Dedicated Gantt UI plus project model and scheduling engine |
 | Task hierarchy | ✅ Task trees, WBS, summary tasks, milestones | ✅ Hierarchical projects and task trees |
 | Dependencies | ✅ FS, SS, FF, SF, lead/lag, editing, validation | ✅ Dependencies, lag, constraints, and editors |
-| Scheduling | ✅ Automatic and manual scheduling, constraints, calendars | ✅ Mature scheduling engine with extensive project semantics |
-| Critical path and baselines | ✅ | ✅ |
-| Resource planning | ✅ Resources, assignments, leveling, capacity diagnostics | ✅ Resources, assignments, utilization, costs, histograms |
+| Scheduling | ✅ Automatic and manual scheduling, constraints, calendars | Lighter engine in Community, full engine in Core and Enterprise |
+| Critical path and baselines | ✅ | Enterprise |
+| Resource planning | ✅ Resources, assignments, leveling, capacity diagnostics | Core adds assignments and resource calendars. Enterprise adds capabilities such as costs. |
 | Grid customization | ✅ Native RevoGrid columns, editors, renderers, and plugins | ✅ Extensive Gantt/Grid configuration and APIs |
 | Frameworks | JavaScript, TypeScript, React, Vue, Angular, Svelte, Web Components | JavaScript, TypeScript, React, Vue, Angular |
-| Open-source foundation | ✅ MIT-licensed RevoGrid core | ❌ Commercial product |
-| Public starting price | Pro Advanced from $499/developer/year | Bryntum Gantt from $940 at time of review |
-| Deployment model | Royalty-free; no deployment or server license | Commercial licensing; confirm the appropriate tier for your team |
-| Main tradeoff | Newer Gantt ecosystem; more application composition | Higher cost and a more self-contained product architecture |
+| Editions and open source | MIT-licensed RevoGrid core, commercial Gantt in Pro Advanced | MIT Community, commercial Core and Enterprise |
+| Public starting price | Pro Advanced from $499/developer/year | Community is free. Paid End User Licenses start at $699/developer/year for Core. |
+| Deployment model | Royalty-free with no deployment or server license | Community uses MIT. Paid tiers offer End User Licenses for internal use and OEM quotes for redistribution. |
+| Main tradeoff | Newer Gantt ecosystem and more application composition | More self-contained product architecture and edition-dependent features |
 
-Pricing and packaging can change. Confirm current terms on the [RevoGrid Gantt page](/gantt) and [Bryntum pricing page](https://bryntum.com/products/gantt/#pricing) before purchasing.
+Pricing and packaging can change. Confirm current terms on the [RevoGrid Gantt page](/gantt) and [Bryntum pricing page](https://bryntum.com/store/gantt/) before purchasing.
 
 ## The main architectural difference
 
@@ -150,6 +160,8 @@ This matters when users need to move between:
 Instead of making the team maintain one set of interaction patterns for tables and another for the Gantt, RevoGrid lets both live on the same foundation.
 
 ## Deep Gantt feature comparison
+
+The Bryntum column covers the full Enterprise tier. Check the [edition matrix](https://bryntum.com/products/gantt/features/) for Community and Core availability.
 
 **Legend:** ✅ supported, ⚠️ available but implementation depth or workflow differs, ❌ not a primary focus.
 
@@ -262,7 +274,7 @@ Bryntum has strong official support for JavaScript, React, Vue, and Angular. Rev
 
 At the time of review, RevoGrid Pro Advanced starts at **$499 per developer per year** and includes Gantt, Pivot, the Plugin API, typed source access, and engineering support. RevoGrid also states that deployment is royalty-free, with no deployment counting or server license.
 
-Bryntum Gantt starts at **$940** on its public pricing page, with licensing options that depend on the number of developers and products. Bryntum's commercial model may be entirely reasonable for teams that value its maturity and specialist feature set, but RevoGrid offers a lower and simpler entry point for many SaaS teams.
+Bryntum Gantt Community is free under MIT, including for commercial use. On December 22, 2026, Bryntum listed its internal-use End User Licenses at **$699 per developer per year for Core** and **$1,100 for Enterprise**, before VAT. For redistribution with a commercial product or SaaS, Bryntum quotes OEM terms for Core and Enterprise. [Bryntum Gantt pricing and license terms](https://bryntum.com/store/gantt/)
 
 Evaluate the full team cost rather than comparing only the smallest displayed number. Include developer seats, products, support needs, deployment terms, and any other RevoGrid modules your application would otherwise purchase separately.
 
@@ -270,7 +282,7 @@ Evaluate the full team cost rather than comparing only the smallest displayed nu
 
 RevoGrid's core is MIT-licensed and developed in a public repository. Teams can inspect the foundation, follow releases and issues, evaluate the grid before buying Pro, and use the open-source version for non-Gantt screens.
 
-Bryntum is a commercial product. Its public GitHub and npm signals are not directly comparable because its code and packages follow a different distribution model. This is not evidence that one vendor is better maintained; it is a difference in transparency and procurement posture.
+Bryntum Gantt 8 also offers its Community tier as an open-source npm package, `@bryntum/gantt-community`. Its lighter engine supports core planning workflows. Core adds capabilities such as resource assignments and calendars, while Enterprise adds baselines and critical path. [Bryntum Gantt Community](https://bryntum.com/products/gantt/) · [Bryntum editions](https://bryntum.com/products/gantt/features/)
 
 ## Where Bryntum may still be the better choice
 
@@ -284,7 +296,7 @@ Choose Bryntum when:
 - you want extensive project-management functionality packaged inside the component;
 - Gantt-specific accessibility documentation is a procurement requirement;
 - your existing application is deeply built around Bryntum's `ProjectModel`, task editor, feature system, or export stack;
-- the higher commercial cost is less important than reducing implementation decisions.
+- the tier that covers your workflow fits your budget and deployment model.
 
 RevoGrid is more composable, but composability means the application may own more presentation and integration work. Bryntum can be the safer option when the requirement is “give us a mature project-planning product surface,” not “give us a scheduling layer we can shape around our product.”
 
@@ -393,7 +405,7 @@ The practical distinction is simple:
 
 ## Sources and verification
 
-This comparison was reviewed against official product materials available in July 2026. Product features, packaging, and prices can change.
+Bryntum edition availability and pricing were checked on December 22, 2026. Product features, packaging, and prices can change.
 
 - [RevoGrid Gantt product page](/gantt)
 - [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt/)
@@ -401,7 +413,8 @@ This comparison was reviewed against official product materials available in Jul
 - [RevoGrid GitHub repository](https://github.com/revolist/revogrid)
 - [Bryntum Gantt product page](https://bryntum.com/products/gantt/)
 - [Bryntum Gantt documentation](https://bryntum.com/products/gantt/docs/)
-- [Bryntum pricing](https://bryntum.com/products/gantt/#pricing)
+- [Bryntum Gantt edition comparison](https://bryntum.com/products/gantt/features/)
+- [Bryntum Gantt pricing and license terms](https://bryntum.com/store/gantt/)
 
 ---
 

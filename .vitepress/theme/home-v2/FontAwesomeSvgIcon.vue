@@ -35,7 +35,6 @@ import copyIcon from '@fortawesome/fontawesome-free/svgs/regular/copy.svg?raw';
 import filterIcon from '@fortawesome/fontawesome-free/svgs/solid/filter.svg?raw';
 import folderIcon from '@fortawesome/fontawesome-free/svgs/solid/folder.svg?raw';
 import gaugeHighIcon from '@fortawesome/fontawesome-free/svgs/solid/gauge-high.svg?raw';
-import rocketIcon from '@fortawesome/fontawesome-free/svgs/solid/rocket.svg?raw';
 import headsetIcon from '@fortawesome/fontawesome-free/svgs/solid/headset.svg?raw';
 import industryIcon from '@fortawesome/fontawesome-free/svgs/solid/industry.svg?raw';
 import linkIcon from '@fortawesome/fontawesome-free/svgs/solid/link.svg?raw';
@@ -59,6 +58,7 @@ import wandMagicSparklesIcon from '@fortawesome/fontawesome-free/svgs/solid/wand
 import circleCheckIcon from '../images/circle-check.svg?raw';
 import screwdriverWrenchIcon from '../images/screwdriver-wrench.svg?raw';
 import projectorTwoToneIcon from '../images/projector-two-tone.svg?raw';
+import rocketTwoToneIcon from '../images/rocket-two-tone.svg?raw';
 
 const props = defineProps<{
   name: string;
@@ -79,7 +79,7 @@ const icons: Record<string, string> = {
   chevronRight: chevronRightIcon,
   gripVertical: gripVerticalIcon,
   pulse: gaugeHighIcon,
-  rocket: rocketIcon,
+  rocket: rocketTwoToneIcon,
   projectorTwoTone: projectorTwoToneIcon,
   grid: borderAllIcon,
   bookOpen: bookOpenIcon,

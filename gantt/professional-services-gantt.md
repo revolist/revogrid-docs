@@ -1,8 +1,8 @@
 ---
 title: Professional Services Gantt for Client Delivery
 description: Plan client projects, consultants, milestones, delivery capacity, and budget boundaries in one editable professional services Gantt view.
-image: /img/gantt-use-cases/professional-services.webp?v=20260808-polished
-imageAlt: Real RevoGrid Gantt professional-services view with client engagements, consultant assignments, commercial context, dependencies, milestones, and capacity risk
+image: /img/gantt-use-cases/professional-services.webp?v=helio-4133
+imageAlt: Helio client delivery schedule showing engagement phases, consultant owners, dependencies, and a capacity warning
 outline: deep
 head:
   - - meta
@@ -30,8 +30,8 @@ Client delivery is a human coordination problem before it is a scheduling proble
 
 <GanttUseCaseMedia
   slug="professional-services"
-  alt="Real RevoGrid Gantt professional-services view with client engagements, consultant assignments, commercial context, dependencies, milestones, and capacity risk"
-  caption="Captured from the production-shaped Helio PSA example: client promises, consultant assignments, delivery phases, budget context, and an overlapping specialist decision remain visible together."
+  alt="Helio client delivery schedule showing engagement phases, consultant owners, dependencies, and a capacity warning"
+  caption="The Helio delivery schedule shows the consultant responsible for each phase, task dependencies, and the capacity conflict affecting the UAT readiness workshop."
   live-href="https://gantt.rv-grid.com/?use-case=industry-professional-services"
 />
 
@@ -39,13 +39,17 @@ Client delivery is a human coordination problem before it is a scheduling proble
 
 The Meridian design phase already has a delivery owner. Add Amelia for solution assurance while retaining the existing owner assignment. Both assignments refer to the same phase.
 
+In the Helio demo, open **Resources** and select Amelia Grant on 16 September. The 50% Meridian assignment overlaps a 100% Orion workshop booking, for a total of 12 hours in an 8-hour day.
+
+![Helio resource view showing Amelia Grant's two bookings on 16 September and a combined load of 150%](/img/gantt-use-cases/professional-services-capacity.webp)
+
 On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
 
 ```ts
 grid.ganttAssignments = [
   ...ownerAssignments,
   {
-    id: 'psa-a-capacity-overlap',
+    id: 'psa-amelia-meridian-design',
     taskId: 'meridian-design',
     resourceId: 'amelia',
     allocationUnits: 0.5,
@@ -68,7 +72,7 @@ grid.ganttAssignments = [
 :::
 :::
 
-<a :href="showcaseDataUrl" download="professional-services.data.ts">Download the task data and column definitions</a> used by all four frameworks.
+<a :href="showcaseDataUrl" download="professional-services.data.ts">Download the tasks and assignments</a> used by all four frameworks.
 
 <GanttClusterCta />
 
@@ -126,9 +130,19 @@ Not every field has to be editable. Contract value, approved rates, posted time,
 
 A colored workload bar is only useful after the product defines capacity. Decide whether 100% means a person's full working calendar, their billable target, or the portion available for project work. Account for part-time schedules, internal responsibilities, leave, and shared assignments. RevoGrid Gantt can display resource utilization and over-allocation diagnostics, but your domain rules determine what counts as a conflict and who may resolve it. See [resource planning](/gantt/resource-planning) and [resource scheduling](/gantt/resource-scheduling) for the modeling details.
 
+In the client delivery demo, the UAT readiness workshop shows peak booking and deadline slippage in a Revo UI badge next to the task name. Use `conflicts.markerTemplate` to present active findings with your own badge content. The demo reads the scheduler’s deadline and resource overallocation findings, so the badge updates as the schedule changes. Supply `conflicts.rules` to include additional findings from your own scheduling policies.
+
 For consultant appointments, rota-style availability, or calendar-slot booking without a project dependency chain, compare the [JavaScript Scheduler](/jsscheduler).
 
 Budget needs the same care. Task and resource costs can provide planning context, but a schedule is not a replacement for timesheets, rate cards, invoices, write-offs, or revenue recognition. State which currency and cost basis the view uses, how frequently actuals refresh, and whether the displayed amount is planned cost, consumed budget, forecast at completion, or a simple warning threshold. Avoid blending those measures into one unexplained percentage.
+
+### Read workload and utilization across projects {#read-workload-and-utilization-across-projects}
+
+Open the [interactive resource planner](/gantt/resource-planning#interactive-resource-planner), select **Resources**, and choose **Daily**. On September 29 through October 1, Atlas books eight hours per day on Lab A and Northstar books six. The lab has eight working hours each day, so 14 booked hours means 175% utilization and six hours of daily overload.
+
+Switch to **Weekly** and find the week of September 28. Atlas contributes 40 booked hours and Northstar contributes 18. Against a 40-hour workweek, that is 58 booked hours and 145% utilization for the week. Switch back to **Daily** to find the specific days to resolve.
+
+Choose **Reassign to Lab B** and compare both lab rows. Northstar keeps its six hours a day while Lab A returns to eight hours booked on those dates. Use **Download CSV** to examine the report outside the planner, and **Reset** to return to the initial conflict. The [framework examples and ZIPs](/gantt/resource-planning#resource-planner-source) let you run this workflow in JavaScript, React, Vue, or Angular.
 
 ## Evaluation checklist
 

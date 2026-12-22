@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import InViewVideoPreview from '../pro/InViewVideoPreview.vue';
 import ProAdvancedCallout from '../pro/ProAdvancedCallout.vue';
 
 type GanttUseCase = {
@@ -6,12 +7,14 @@ type GanttUseCase = {
   eyebrow: string;
   description: string;
   question: string;
-  image: string;
+  preview: string;
   articleHref: string;
   articleLabel: string;
   liveHref: string;
   tone: string;
 };
+
+const previewVersion = '4.13.3';
 
 const useCases: GanttUseCase[] = [
   {
@@ -21,7 +24,7 @@ const useCases: GanttUseCase[] = [
       'Bring work orders, shop-floor status, dependencies, baselines, and customer delivery commitments into the operational screen planners already use.',
     question:
       'Which work order needs attention before the delivery promise moves?',
-    image: '/img/gantt-use-cases/erp.webp?v=erp-412',
+    preview: 'erp',
     articleHref: '/gantt/erp-gantt',
     articleLabel: 'Read the ERP guide',
     liveHref: 'https://gantt.rv-grid.com/?use-case=industry-erp',
@@ -34,8 +37,7 @@ const useCases: GanttUseCase[] = [
       'Connect client phases, consultants, commercial context, milestones, and delivery capacity without replacing the PSA or finance system.',
     question:
       'Where should the team resolve a staffing conflict before the client feels it?',
-    image:
-      '/img/gantt-use-cases/professional-services.webp?v=20260808-polished',
+    preview: 'professional-services',
     articleHref: '/gantt/professional-services-gantt',
     articleLabel: 'Read the services guide',
     liveHref:
@@ -49,7 +51,7 @@ const useCases: GanttUseCase[] = [
       'Coordinate work packages, crews, suppliers, inspections, and handoffs with a schedule connected to live project records.',
     question:
       'Will the next trade, delivery, and inspection be ready for one another?',
-    image: '/img/gantt-use-cases/construction.webp?v=construction-operations',
+    preview: 'construction',
     articleHref: '/gantt/construction-gantt',
     articleLabel: 'Read the construction guide',
     liveHref: '/demo/construction-operations',
@@ -61,7 +63,7 @@ const useCases: GanttUseCase[] = [
     description:
       'Schedule production orders, machines, materials, changeovers, quality gates, and shipment commitments on one editable surface.',
     question: 'Which constraint is exposing the release and customer shipment?',
-    image: '/img/gantt-use-cases/manufacturing.webp?v=20260808-polished',
+    preview: 'manufacturing',
     articleHref: '/gantt/manufacturing-gantt',
     articleLabel: 'Read the manufacturing guide',
     liveHref: 'https://gantt.rv-grid.com/?use-case=industry-manufacturing',
@@ -74,7 +76,7 @@ const useCases: GanttUseCase[] = [
       'Show assignments, allocation units, calendars, shared facilities, and downstream commitments without turning a warning into a judgment about a person.',
     question:
       'Which overlap needs a planning conversation, and what depends on it?',
-    image: '/img/gantt-use-cases/resource-planning.webp?v=20260808-polished',
+    preview: 'resource-planning',
     articleHref: '/gantt/resource-planning',
     articleLabel: 'Read the capacity guide',
     liveHref: 'https://gantt.rv-grid.com/?use-case=industry-resource-planning',
@@ -86,7 +88,7 @@ const useCases: GanttUseCase[] = [
     description:
       'Create a shared readiness plan across engineering, finance, security, support, onboarding, and marketing while each connected system stays authoritative.',
     question: 'Which approval or handoff is holding the shared outcome?',
-    image: '/img/gantt-use-cases/internal-tools.webp?v=20260808-polished',
+    preview: 'internal-tools',
     articleHref: '/gantt/internal-tools-gantt',
     articleLabel: 'Read the internal-tools guide',
     liveHref: 'https://gantt.rv-grid.com/?use-case=industry-internal-tools',
@@ -150,13 +152,11 @@ const useCases: GanttUseCase[] = [
             :class="['use-case-panel', `use-case-panel--${item.tone}`]"
           >
             <div class="use-case-panel__media">
-              <img
-                :src="item.image"
+              <InViewVideoPreview
+                :src="`/video/gantt-use-cases/${item.preview}.mp4?v=${previewVersion}`"
+                :poster="`/img/gantt-use-cases/previews/${item.preview}.webp?v=${previewVersion}`"
                 :alt="`${item.title} shown in a real RevoGrid Gantt workspace`"
-                width="1200"
-                height="675"
-                loading="lazy"
-                decoding="async"
+                fit="contain"
               />
             </div>
             <div class="use-case-panel__copy">
@@ -453,13 +453,6 @@ const useCases: GanttUseCase[] = [
   min-width: 0;
   overflow: hidden;
   background: #eef2f1;
-}
-
-.use-case-panel__media img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .use-case-panel__copy {

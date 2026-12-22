@@ -57,4 +57,16 @@ const ProjectBudget = defineAsyncComponent(() =>
   height: auto;
   min-height: 0;
 }
+@media (min-width: 701px) {
+  .advanced-showcase :deep(.workbench--project-budget > .demo-shell__body) {
+    overflow: clip;
+  }
+  .advanced-showcase :deep(.workbench--project-budget.demo-shell .demo-shell__body > :is(.workbench-toolbar, .workbench-grid)) {
+    border: 0;
+    border-radius: 0;
+  }
+  .advanced-showcase :deep(.workbench--project-budget.demo-shell .demo-shell__body > .workbench-toolbar) {
+    border-bottom: 1px solid var(--vp-c-divider);
+  }
+}
 </style>

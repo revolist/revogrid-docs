@@ -25,6 +25,14 @@ test('scheduler Table fills its workspace and exposes the grid configurator', as
   await configurator
     .getByRole('button', { name: 'Columns (6)', exact: true })
     .click();
+  const [gridBox, configuratorBox] = await Promise.all([
+    grid.boundingBox(),
+    configurator.boundingBox(),
+  ]);
+  expect(configuratorBox!.y).toBeCloseTo(gridBox!.y, 0);
+  expect(configuratorBox!.height).toBeCloseTo(gridBox!.height, 0);
+  await expect(configurator).toHaveCSS('border-top-width', '0px');
+  await expect(configurator).toHaveCSS('border-bottom-width', '0px');
   await expect(
     configurator.getByRole('checkbox', { name: 'Show Assignee', exact: true }),
   ).toBeVisible();

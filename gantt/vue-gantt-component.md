@@ -1,6 +1,6 @@
 ---
 title: Vue Gantt Chart Component for SaaS and Planning Apps
-description: "Build Vue planning workflows with RevoGrid Gantt, a JavaScript Gantt chart component with editable tasks, dependencies, critical path, resources, and virtualization."
+description: Build a Vue 3 Gantt chart with three linked tasks. Edit the launch brief and save the schedule in this browser.
 outline: deep
 head:
   - - meta
@@ -15,12 +15,41 @@ faq:
 ---
 
 <script setup lang="ts">
+import GanttStarter from './GanttStarter.vue'
 import GanttClusterCta from './GanttClusterCta.vue'
 </script>
 
 # Vue Gantt Chart Component for Embedded Planning
 
-Vue makes it quick to compose product UI, but a production Gantt still needs a scheduling model, task hierarchy, dependency propagation, calendars, resources, baselines, editing, and performance engineering. RevoGrid Gantt supplies that planning surface without forcing the entire application into a dedicated project-management UI.
+Build a Vue 3 Gantt chart with three linked tasks. Edit the launch brief and save the schedule in this browser.
+
+## Edit and save a Vue Gantt chart {#starter}
+
+Double-click **Confirm launch brief**, rename it and press Enter. Select **Save project**, make another edit, then choose **Reload saved** to discard the second change. **Reset sample** clears the saved copy.
+
+<GanttStarter project="vue" />
+
+### Run the Vue project
+
+Extract the ZIP, including its `.npmrc` file. In the folder containing `package.json`, use Node 22.22.3 or later and run these commands.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open the URL Vite prints. The project uses the [public Gantt trial](/trial). Vue keeps the project in a shallow ref. Reloading replaces that snapshot so the grid receives the saved tasks and links together.
+
+The example saves to `localStorage` on this device. If a save fails, keep the page open and retry. For a shared project, send the committed data to your API and confirm the server accepted the change before showing a success message.
+
+::: details View the Vue component and save logic
+::: code-group
+<<< @/examples/gantt-starters/vue/src/starter.ts [Component]
+<<< @/examples/gantt-starters/shared/project.ts [Project and storage]
+:::
+:::
+
+Read the [Vue setup guide](https://pro.rv-grid.com/guides/gantt/introduction/vue/) or try [resource allocation](/gantt/resource-planning) with overlapping reservations.
 
 <GanttClusterCta />
 

@@ -1,5 +1,20 @@
 import { expect, test } from '@playwright/test';
 
+test('department rollup fills the Line cell up to the month cells', async ({
+  page,
+}) => {
+  await page.goto('/demo/demand-forecast');
+  const group = page.locator('.forecast-grid .forecast-name--group').first();
+  await expect(group).toBeVisible();
+  const gap = await group.evaluate((label) => {
+    const cell = label.closest('.rgCell')!;
+    return (
+      cell.getBoundingClientRect().right - label.getBoundingClientRect().right
+    );
+  });
+  expect(Math.abs(gap)).toBeLessThanOrEqual(1);
+});
+
 test('hiding Department preserves the pinned Line column and summary alignment', async ({
   page,
 }) => {

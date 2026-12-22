@@ -19,7 +19,7 @@ test('Patient Access toolbar aligns filters and search on desktop', async ({
   const geometry = await toolbar.evaluate((element) => {
     const inputs = [
       ...element.querySelectorAll<HTMLElement>(
-        '[role="combobox"], .workbench-search-tools',
+        '[role="combobox"], .cohort-search-tools',
       ),
     ].map((el) => el.getBoundingClientRect());
     const rect = element.getBoundingClientRect();
@@ -32,4 +32,19 @@ test('Patient Access toolbar aligns filters and search on desktop', async ({
   });
   expect(geometry.topSpread).toBeLessThan(8);
   expect(geometry.rightGap).toBeLessThan(35);
+
+  const shell = page.locator('.workbench--patient-cohorts');
+  for (const width of [1600, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const gap = await shell.evaluate((panel) => {
+      const workspace = panel.closest('.demo-page-workspace')!;
+      const outer = workspace.getBoundingClientRect();
+      const inner = panel.getBoundingClientRect();
+      return Math.max(
+        Math.abs(inner.left - outer.left),
+        Math.abs(inner.right - outer.right),
+      );
+    });
+    expect(gap).toBeLessThan(1);
+  }
 });

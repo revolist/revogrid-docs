@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Projects | RevoGrid and Supabase</title>
+  </head>
+  <body>
+    <main>
+      <header class="page-header">
+        <h1>Projects</h1>
+        <div id="account" class="account" hidden>
+          <span id="email-display"></span>
+          <button id="sign-out" type="button">Sign out</button>
+        </div>
+      </header>
+      <p id="auth-message" role="status"></p>
+      <form id="sign-in" class="panel auth" hidden>
+        <h2>Sign in</h2>
+        <label
+          >Email
+          <input name="email" type="email" autocomplete="username" required
+        /></label>
+        <label
+          >Password
+          <input
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+        /></label>
+        <button class="rv-btn-primary" type="submit">Sign in</button>
+      </form>
+      <section id="workspace" class="panel" aria-label="Task workspace" hidden>
+        <div class="toolbar">
+          <div class="view-control">
+            <span id="view-label">View</span>
+            <div id="view"></div>
+          </div>
+          <div class="actions">
+            <button id="refresh" type="button">Refresh</button>
+            <button id="new-task" class="rv-btn-primary" type="button">
+              New task
+            </button>
+          </div>
+        </div>
+        <div id="grid"></div>
+        <div class="feedback">
+          <p id="message" role="status"></p>
+          <p id="read-error" role="status"></p>
+        </div>
+      </section>
+      <dialog id="record" aria-labelledby="record-heading">
+        <form id="record-form">
+          <h2 id="record-heading">Task details</h2>
+          <fieldset id="record-fields">
+            <label>Task <input name="title" required /></label>
+            <div class="record-field">
+              <span id="status-label">Status</span>
+              <div id="status"></div>
+            </div>
+            <div class="form-row">
+              <div class="record-field">
+                <span id="priority-label">Priority</span>
+                <div id="priority"></div>
+              </div>
+              <label>Due date <input name="due_date" type="date" /></label>
+            </div>
+          </fieldset>
+          <p id="record-message" role="status"></p>
+          <div class="dialog-actions">
+            <button
+              id="delete-task"
+              class="rv-btn-danger-outline"
+              type="button"
+              hidden
+            >
+              Delete
+            </button>
+            <button id="close-record" type="button">Cancel</button>
+            <button id="save-task" class="rv-btn-primary" type="submit">
+              Save task
+            </button>
+          </div>
+        </form>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

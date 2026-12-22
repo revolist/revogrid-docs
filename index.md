@@ -40,9 +40,6 @@ hero:
   secondaryAction:
     text: Start free trial
     link: /trial
-  tertiaryAction:
-    text: AI Agent Skills
-    link: /guide/ai-agents/
   showcase:
     description: An animated portfolio showing twelve projects in a data grid, a pivot table, budget charts, a Gantt timeline, a weekly scheduler, and a Kanban board, with an example AI conversation in each view.
     products:

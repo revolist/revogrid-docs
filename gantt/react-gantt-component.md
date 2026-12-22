@@ -1,6 +1,6 @@
 ---
 title: React Gantt Chart Component for Data-Heavy Apps
-description: Evaluate RevoGrid Gantt, a JavaScript Gantt chart component for React with editable tasks, dependencies, resources, critical path, baselines, and virtualization.
+description: Use the React wrapper to edit a three-task release plan. Save the changes in this browser, then reload the page to see the saved schedule.
 outline: deep
 head:
   - - meta
@@ -15,12 +15,41 @@ faq:
 ---
 
 <script setup lang="ts">
+import GanttStarter from './GanttStarter.vue'
 import GanttClusterCta from './GanttClusterCta.vue'
 </script>
 
 # React Gantt Chart Component for Product Teams
 
-A React Gantt chart becomes a product surface when users must edit task data, connect dependencies, assign resources, compare baselines, and work with custom domain fields—not merely view bars on a timeline.
+Use the React wrapper to edit a three-task release plan. Save the changes in this browser, then reload the page to see the saved schedule.
+
+## Edit and save a React Gantt chart {#starter}
+
+Double-click **Confirm launch brief**, rename it and press Enter. Select **Save project**, make another edit, then choose **Reload saved** to discard the second change. **Reset sample** clears the saved copy.
+
+<GanttStarter project="react" />
+
+### Run the React project
+
+Extract the ZIP, including its `.npmrc` file. In the folder containing `package.json`, use Node 22.22.3 or later and run these commands.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open the URL Vite prints. The project uses the [public Gantt trial](/trial). The React component keeps a stable project snapshot between renders. An effect subscribes to grid commits and removes the listener when the component unmounts.
+
+The example saves to `localStorage` on this device. If a save fails, keep the page open and retry. For a shared project, send the committed data to your API and confirm the server accepted the change before showing a success message.
+
+::: details View the React component and save logic
+::: code-group
+<<< @/examples/gantt-starters/react/src/starter.tsx [Component]
+<<< @/examples/gantt-starters/shared/project.ts [Project and storage]
+:::
+:::
+
+Read the [React setup guide](https://pro.rv-grid.com/guides/gantt/introduction/react/) or [import a Microsoft Project XML or MPP14 file in React](/blog/react-gantt-microsoft-project-import).
 
 <GanttClusterCta />
 
