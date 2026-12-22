@@ -31,12 +31,6 @@ const ExcelWorkbook = defineAsyncComponent(
   font-family: var(--workbook-font);
 }
 
-/* The formula announcer is appended to body outside the workbook. */
-:global(body:has(.excel-workbook-demo) > .rv-reference-status) {
-  inset-block-start: 0;
-  inset-inline-start: 0;
-}
-
 .excel-workbook-demo :deep(.northstar) {
   --revo-grid-font-family: var(--workbook-font);
   height: 100%;
