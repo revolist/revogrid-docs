@@ -15,12 +15,30 @@ faq:
 ---
 
 <script setup lang="ts">
+import GanttStarter from './GanttStarter.vue'
 import GanttClusterCta from './GanttClusterCta.vue'
 </script>
 
 # JavaScript Gantt for Large Datasets
 
-“Supports thousands of tasks” is not a useful performance guarantee by itself. A large Gantt can be cheap or expensive depending on hierarchy depth, dependency density, calendar rules, resource leveling, custom cell complexity, and how often the application replaces data.
+Jump from Task 1 to Task 5,000 and then Task 10,000. The chart keeps 19,796 start-to-start links in the project while the grid renders the visible rows. Scroll back a few rows to inspect the neighboring tasks.
+
+<GanttStarter project="scale" />
+
+## Run the large project locally
+
+Extract the ZIP and use Node 22.22.3 or later. Run these commands in the folder containing `package.json` to install the public trial and launch Vite.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open the local URL printed by Vite. Compare [10,000 rows](/demo/gantt-big-data) with [a long horizontal timeline](/demo/gantt-horizontal-big-data) to isolate which direction slows down your workflow.
+
+::: details View the runnable TypeScript example
+<<< @/examples/gantt-starters/scale/src/starter.ts
+:::
 
 <GanttClusterCta />
 
@@ -58,7 +76,7 @@ Open the [live Gantt demo](/demo/gantt) for interaction quality, then install th
 
 The [large-project demo](/demo/gantt-big-data) generates tasks and dependencies together, attaches the calendar, then supplies the rows to the grid. Its source panel includes the deterministic data generator.
 
-<<< @/revogrid-demos/pro-advanced-gantt/src/examples/big-data/gantt-big-data.ts
+<<< @/revogrid-demos/pro-advanced-gantt/src/examples/big-data/gantt-big-data-data.ts
 
 ## Large-data Gantt FAQ
 

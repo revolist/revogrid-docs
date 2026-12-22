@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frappe Gantt release handoff</title>
+    <link
+      rel="stylesheet"
+      href="./node_modules/frappe-gantt/dist/frappe-gantt.css"
+    />
+    <style>
+      html {
+        color-scheme: light;
+      }
+      html[data-theme='dark'] {
+        color-scheme: dark;
+      }
+      body {
+        margin: 0;
+        color: var(--g-text-dark);
+        font:
+          14px system-ui,
+          sans-serif;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 8px;
+      }
+      label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      input {
+        margin: 0;
+      }
+      button {
+        padding: 5px 9px;
+        font: inherit;
+      }
+      .gantt-container {
+        min-width: 0;
+      }
+      .gantt .bar {
+        fill: #6677df;
+      }
+      .gantt .bar-label {
+        fill: var(--g-text-dark);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="controls">
+      <label
+        ><input id="move" type="checkbox" checked /> Move dependent tasks</label
+      >
+      <button id="reset" type="button">Reset Frappe project</button>
+    </div>
+    <div id="chart" aria-label="Frappe Gantt timeline"></div>
+    <script type="module">
+      import Gantt from './node_modules/frappe-gantt/dist/frappe-gantt.es.js';
+
+      const tasks = () => [
+        {
+          id: 'review',
+          name: 'Review release',
+          start: '2026-08-03',
+          end: '2026-08-04',
+        },
+        {
+          id: 'launch',
+          name: 'Launch release',
+          start: '2026-08-05',
+          end: '2026-08-05',
+          dependencies: 'review',
+        },
+      ];
+      const move = document.getElementById('move');
+      const chart = new Gantt(document.getElementById('chart'), tasks(), {
+        move_dependencies: move.checked,
+        ignore: 'weekend',
+        column_width: 29,
+        bar_height: 24,
+        upper_header_height: 24,
+        lower_header_height: 24,
+        padding: 8,
+        container_height: 126,
+        infinite_padding: false,
+        scroll_to: 'start',
+        today_button: false,
+      });
+
+      move.addEventListener('change', () =>
+        chart.update_options({
+          move_dependencies: move.checked,
+        }),
+      );
+      document
+        .getElementById('reset')
+        .addEventListener('click', () => chart.refresh(tasks()));
+    </script>
+  </body>
+</html>

@@ -12,7 +12,7 @@ const mediaRevisions: Readonly<Record<string, string>> = {
   'internal-tools': '20260808-polished',
   manufacturing: '20260808-polished',
   'professional-services': '20260808-polished',
-  'resource-planning': '20260808-polished',
+  'resource-planning': 'pace-4133',
 };
 </script>
 

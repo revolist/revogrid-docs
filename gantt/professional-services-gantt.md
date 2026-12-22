@@ -134,6 +134,14 @@ For consultant appointments, rota-style availability, or calendar-slot booking w
 
 Budget needs the same care. Task and resource costs can provide planning context, but a schedule is not a replacement for timesheets, rate cards, invoices, write-offs, or revenue recognition. State which currency and cost basis the view uses, how frequently actuals refresh, and whether the displayed amount is planned cost, consumed budget, forecast at completion, or a simple warning threshold. Avoid blending those measures into one unexplained percentage.
 
+### Read workload and utilization across projects {#read-workload-and-utilization-across-projects}
+
+Open the [interactive resource planner](/gantt/resource-planning#interactive-resource-planner), select **Resources**, and choose **Daily**. On September 29 through October 1, Atlas books eight hours per day on Lab A and Northstar books six. The lab has eight working hours each day, so 14 booked hours means 175% utilization and six hours of daily overload.
+
+Switch to **Weekly** and find the week of September 28. Atlas contributes 40 booked hours and Northstar contributes 18. Against a 40-hour workweek, that is 58 booked hours and 145% utilization for the week. Switch back to **Daily** to find the specific days to resolve.
+
+Choose **Reassign to Lab B** and compare both lab rows. Northstar keeps its six hours a day while Lab A returns to eight hours booked on those dates. Use **Download CSV** to examine the report outside the planner, and **Reset** to return to the initial conflict. The [framework examples and ZIPs](/gantt/resource-planning#resource-planner-source) let you run this workflow in JavaScript, React, Vue, or Angular.
+
 ## Evaluation checklist
 
 Use one real engagement—not a tidy sample project—to evaluate the fit:

@@ -1,13 +1,13 @@
 ---
-title: Gantt Chart for Resource Planning and Capacity
-description: Plan people, crews, rooms, machines, and equipment with a Gantt chart that connects tasks, assignments, calendars, workload, dependencies, and capacity context.
+title: Resource Gantt Chart for Workload and Capacity Planning
+description: Try an interactive resource Gantt chart for workload and capacity planning. Compare assignments across projects, resolve overloads, and download runnable framework examples.
 outline: deep
-image: /img/gantt-use-cases/resource-planning.webp?v=20260808-polished
-imageAlt: Real RevoGrid Gantt resource-planning view with assigned people, shared facilities, allocation percentages, dependencies, milestones, and visible overloads
+image: /img/gantt-use-cases/resource-planning.webp?v=pace-4133
+imageAlt: Pace Capacity heatmap showing people and equipment from September 28 to October 11, with Test Lab A booked at 175% on working days
 head:
   - - meta
     - name: keywords
-      content: resource planning Gantt, capacity planning Gantt, resource allocation chart, team workload scheduling, equipment scheduling Gantt
+      content: resource Gantt chart, resource planning Gantt, capacity planning Gantt, resource allocation chart, team workload scheduling, equipment scheduling Gantt
 faq:
   items:
     - q: What resources can a Gantt plan?
@@ -17,40 +17,83 @@ faq:
 ---
 
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import showcaseDataUrl from '../revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.data.ts?url&no-inline'
 import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
+
+const ResourcePlanner = defineAsyncComponent(() => import('./ResourcePlanner.vue'))
 </script>
 
-# Gantt Chart for Resource Planning
+# Resource Gantt Chart
 
-Resource planning starts with a human question: can the people, rooms, machines, crews, or equipment behind the dates realistically support the plan? The goal is to make pressure visible early enough for a useful conversation—not to turn a capacity warning into a judgment about someone's performance.
+A resource Gantt chart shows who or what is assigned to work over time. Use it to compare demand with available capacity across projects, see which bookings overlap, and evaluate changes to dates or assignments.
+
+## Interactive resource planner {#interactive-resource-planner}
+
+Atlas reserves Lab A at 100% from September 28 through October 2, 2026. Northstar needs 75% of the same lab from September 29 through October 1. In **Resources**, look at those three overlapping days in **Daily** view. Lab A reaches 175% utilization. Julian Park reviews calibration for Atlas and Noor Hassan coordinates Northstar. Their assignments follow the tasks when you change dates. The workload report below tracks lab hours only.
+
+<ClientOnly>
+  <ResourcePlanner />
+</ClientOnly>
+
+## Resource planner source {#resource-planner-source}
+
+Use the framework selector in the [interactive resource planner](#interactive-resource-planner) to try the JavaScript, React, Vue, or Angular implementation. Download the matching ZIP from the demo for the complete runnable example. Each version uses the same schedule and a native grid integration.
+
+Unzip the project, keep the included `.npmrc` for the [public Gantt trial](/trial), and run these commands from the project directory with Node.js 22.22.3 or later.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open the local URL printed by Vite. Run `pnpm build` to type-check the project and create a production build. Edit `shared/model.ts` to change the booking dates or allocation units. The example uses eight-hour weekdays and no holidays.
+
+:::: details How each framework mounts the chart
+
+These adapters come from the documentation repository. The ZIP puts `shared/` inside the project and adjusts the relative imports.
+
+::: code-group
+
+<<< @/examples/resource-gantt/javascript/src/starter.ts [JavaScript with TypeScript]
+
+<<< @/examples/resource-gantt/react/src/starter.tsx [React]
+
+<<< @/examples/resource-gantt/vue/src/starter.ts [Vue]
+
+<<< @/examples/resource-gantt/angular/src/starter.ts [Angular]
+
+:::
+::::
+
+::: details Shared scheduling and utilization calculations
+
+<<< @/examples/resource-gantt/shared/model.ts
+
+:::
+
+## Plan shared resources across projects {#plan-shared-resources-across-projects}
+
+1. Open **Resources** and find Lab A. Look at September 29 through October 1 to see where Atlas and Northstar compete for the same lab.
+2. Switch to **Tasks** to find Atlas calibration and Northstar validation. Both assignments refer to the same lab, so demand is counted together even though the work belongs to separate projects.
+3. Return to **Resources** and choose **Move to Oct 5**. Northstar now occupies October 5–7 at the same 75% allocation. Atlas keeps its dates and the overlapping overload clears.
+4. Use **Reset** to return to the original schedule. Follow the [what-if walkthrough](/gantt/resource-scheduling#compare-what-if-schedules-for-a-shared-lab) to compare other fixes or the [utilization walkthrough](/gantt/professional-services-gantt#read-workload-and-utilization-across-projects) to inspect the impact by period.
+
+## Pace Capacity showcase
+
+Pace Capacity is a separate, fuller portfolio dataset with shared people, facilities, dependencies, and milestones. Open it to see resource planning alongside release and handoff work.
 
 <GanttUseCaseMedia
   slug="resource-planning"
-  alt="Real RevoGrid Gantt resource-planning view with assigned people, shared facilities, allocation percentages, dependencies, milestones, and visible overloads"
-  caption="Captured from the production-shaped Pace Capacity example: work, assignments, and timing expose a 150% architect allocation and 175% shared-lab load early enough for a human planning conversation."
+  alt="Pace Capacity heatmap showing people and equipment from September 28 to October 11, with Test Lab A booked at 175% on working days"
+  caption="Test Lab A is booked at 175% on every working day shown. Open Pace Capacity to inspect the assignments or try automatic leveling."
   live-href="https://gantt.rv-grid.com/?use-case=industry-resource-planning"
 />
 
-## Find two reservations for the same test lab
+### Pace Capacity source
 
-Product validation and client validation reserve the same facility. Keep one resource ID for the lab so the planner can see competing reservations when the dates overlap.
-
-On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
-
-```ts
-grid.ganttAssignments = [
-  { id: 'resource-a-product-lab', taskId: 'product-lab-validation',
-    resourceId: 'test-lab-a', allocationUnits: 1,
-    responsibility: 'Reserved validation facility' },
-  { id: 'resource-a-client-lab', taskId: 'client-lab-validation',
-    resourceId: 'test-lab-a', allocationUnits: 0.75,
-    responsibility: 'Reserved validation facility' },
-]
-```
-
-::: details Framework source for the resource planning showcase
+:::: details Framework source for the resource planning showcase
 ::: code-group
 
 <<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.vue [Vue]
@@ -62,7 +105,7 @@ grid.ganttAssignments = [
 <<< @/revogrid-demos/pro-advanced-gantt/src/use-cases/resource-planning/resource-planning.ts [TypeScript]
 
 :::
-:::
+::::
 
 <a :href="showcaseDataUrl" download="resource-planning.data.ts">Download the task data and column definitions</a> used by all four frameworks.
 

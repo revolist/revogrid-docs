@@ -20,6 +20,8 @@ const configSource = readFileSync(
 );
 const featureSection =
   pageSource.match(/ {2}features:\n([\s\S]*?)\n {2}positioning:/)?.[1] ?? '';
+const demoSection =
+  pageSource.match(/ {2}demos:\n([\s\S]*?)\n {2}features:/)?.[1] ?? '';
 const integrationsSection =
   pageSource.match(
     / {2}integrations:\n([\s\S]*?)\n {2}featureComparison:/,
@@ -76,6 +78,28 @@ test('keeps every local Gantt feature asset available from VitePress public', ()
   }
 });
 
+test('gives every Gantt demo and workflow a video and a static poster', () => {
+  for (const [section, count] of [
+    [demoSection, 6],
+    [featureSection, 10],
+  ]) {
+    const previews = [
+      ...section.matchAll(
+        /^ {8}media: (\/video\/[^\n]+\.mp4)\n {8}mediaKind: video\n {8}poster: (\/img\/[^\n]+\.webp)$/gm,
+      ),
+    ];
+    assert.equal(previews.length, count);
+    for (const [, video, poster] of previews) {
+      for (const path of [video, poster]) {
+        assert.ok(
+          existsSync(new URL(`../../../public${path}`, import.meta.url)),
+          `Missing public asset: ${path}`,
+        );
+      }
+    }
+  }
+});
+
 test('renders optional feature media without changing the text-only contract', () => {
   assert.match(componentSource, /feature-grid--visual/);
   assert.match(componentSource, /feature\.mediaKind === 'video'/);
@@ -87,7 +111,7 @@ test('renders optional feature media without changing the text-only contract', (
   assert.match(configSource, /featured\?: boolean/);
   assert.match(
     pageLayoutSource,
-    /<ProFeatureGrid\s+:features="page\.features\.items"\s+:show-icons="false"\s+:show-demo-label="page\.catalogProductId !== 'gantt'"/,
+    /<ProFeatureGrid\s+:features="page\.features\.items"\s+:show-icons="false"\s+:show-demo-label="page\.catalogProductId !== 'gantt'"\s+:play-media-in-view="page\.catalogProductId === 'gantt'"/,
   );
 });
 

@@ -1,6 +1,6 @@
 ---
 title: Angular Gantt Chart Component for Enterprise Apps
-description: Evaluate RevoGrid Gantt, a JavaScript Gantt chart component for Angular with editable tasks, dependencies, resources, baselines, critical path, and large datasets.
+description: Edit a release schedule in a standalone Angular component. The task grid and the timeline share three linked tasks and a working calendar.
 outline: deep
 head:
   - - meta
@@ -15,12 +15,41 @@ faq:
 ---
 
 <script setup lang="ts">
+import GanttStarter from './GanttStarter.vue'
 import GanttClusterCta from './GanttClusterCta.vue'
 </script>
 
 # Angular Gantt Chart Component for Enterprise Planning
 
-Angular teams often need Gantt planning inside an existing ERP, operations portal, manufacturing system, or internal platform. In those products, the important requirement is not only drawing task bars: the schedule must respect the application's data model, forms, permissions, services, and validation.
+Edit a release schedule in a standalone Angular component. The task grid and the timeline share three linked tasks and a working calendar.
+
+## Edit and save an Angular Gantt chart {#starter}
+
+Double-click **Confirm launch brief**, rename it and press Enter. Select **Save project**, make another edit, then choose **Reload saved** to discard the second change. **Reset sample** clears the saved copy.
+
+<GanttStarter project="angular" />
+
+### Run the Angular project
+
+Extract the ZIP, including its `.npmrc` file. In the folder containing `package.json`, use Node 22.22.3 or later and run these commands.
+
+```sh
+pnpm install
+pnpm dev
+```
+
+Open the URL Vite prints. The project uses the [public Gantt trial](/trial). An Angular directive applies the calendar and dependencies before the task rows. Signals hold the current view and save status.
+
+The example saves to `localStorage` on this device. If a save fails, keep the page open and retry. For a shared project, send the committed data to your API and confirm the server accepted the change before showing a success message.
+
+::: details View the Angular component and save logic
+::: code-group
+<<< @/examples/gantt-starters/angular/src/starter.ts [Component]
+<<< @/examples/gantt-starters/shared/project.ts [Project and storage]
+:::
+:::
+
+Read the [Angular setup guide](https://pro.rv-grid.com/guides/gantt/introduction/angular/) or try [resource allocation](/gantt/resource-planning) with overlapping reservations.
 
 <GanttClusterCta />
 

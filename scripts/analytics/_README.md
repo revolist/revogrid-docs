@@ -46,3 +46,11 @@ Google requires Measurement Protocol session joins within 24 hours of session st
 The billing outbox exposes `pending`, `sending`, `sent`, `unattributed`, and `expired` states. Reconcile paid Stripe Checkout Session IDs with the outbox and GA4 transaction IDs. Track pending age, expired deliveries and the share of unattributed checkouts. `unmapped` interest events expose taxonomy gaps. Add explicit mappings and source-verified demo events as new screens/capabilities are released.
 
 Attribution references expire after 30 days; terminal outbox records are retained for 90 days. The captured landing/campaign context and last feature are scoped to the current browser tab's sessionStorage; this does not claim cross-device or lifetime first-touch tracking.
+
+## Gantt hub link clicks
+
+The public `/gantt` hub emits `gantt_hub_link_click` after a consented link activation. The event includes `source_page`, `destination_page` and `link_section`. The section is the label of the link group or placement. The destination contains the public path and, for another host, its hostname. The hosted Gantt showcase retains its validated example selector. Other queries and fragments are omitted.
+
+Import `gtm-gantt-hub-import.json` into the rv-grid.com GTM workspace using **Merge**. In GTM Preview, accept analytics cookies on `/gantt`, follow a resource link and check that **GA4 - Gantt hub link click** fires once with all three parameters. Confirm the event in GA4 DebugView before publishing the container. Register event-scoped dimensions for `destination_page` and `link_section`. Reuse `source_page` if it is already registered.
+
+In GA4 Explore, filter Event name to `gantt_hub_link_click` and Source page to `/gantt`. Use Link section and Destination page as rows, and Event count and Total users as values. To compare destinations across placements, use Destination page alone. Tracking begins once the site and tag are live.

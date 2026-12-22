@@ -19,8 +19,17 @@
           feature.mediaAspect ? { aspectRatio: feature.mediaAspect } : undefined
         "
       >
+        <InViewVideoPreview
+          v-if="
+            feature.mediaKind === 'video' && playMediaInView && feature.poster
+          "
+          :src="feature.media"
+          :poster="feature.poster"
+          :alt="feature.mediaAlt || feature.title"
+          :inset="feature.mediaInset"
+        />
         <video
-          v-if="feature.mediaKind === 'video'"
+          v-else-if="feature.mediaKind === 'video'"
           :src="feature.media"
           :poster="feature.poster"
           :aria-label="feature.mediaAlt || feature.title"
@@ -76,6 +85,7 @@
 
 <script lang="ts" setup>
 import { computed } from 'vue';
+import InViewVideoPreview from './InViewVideoPreview.vue';
 import ProFeatureCodeExample from './ProFeatureCodeExample.vue';
 
 interface ProFeatureItem {
@@ -90,6 +100,7 @@ interface ProFeatureItem {
   mediaWidth?: number;
   mediaHeight?: number;
   mediaAspect?: string;
+  mediaInset?: string;
   mediaFit?: 'cover' | 'contain';
   mediaPosition?: string;
   poster?: string;
@@ -103,6 +114,7 @@ const props = withDefaults(
     features: readonly ProFeatureItem[];
     showIcons?: boolean;
     showDemoLabel?: boolean;
+    playMediaInView?: boolean;
   }>(),
   {
     showIcons: true,
