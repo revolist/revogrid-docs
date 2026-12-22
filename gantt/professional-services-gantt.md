@@ -39,13 +39,15 @@ Client delivery is a human coordination problem before it is a scheduling proble
 
 The Meridian design phase already has a delivery owner. Add Amelia for solution assurance while retaining the existing owner assignment. Both assignments refer to the same phase.
 
+In the Helio demo, open **Resources** and select Amelia Grant on 16 September. The 50% Meridian assignment overlaps a 100% Orion workshop booking, for a total of 12 hours in an 8-hour day.
+
 On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
 
 ```ts
 grid.ganttAssignments = [
   ...ownerAssignments,
   {
-    id: 'psa-a-capacity-overlap',
+    id: 'psa-amelia-meridian-design',
     taskId: 'meridian-design',
     resourceId: 'amelia',
     allocationUnits: 0.5,
@@ -68,7 +70,7 @@ grid.ganttAssignments = [
 :::
 :::
 
-<a :href="showcaseDataUrl" download="professional-services.data.ts">Download the task data and column definitions</a> used by all four frameworks.
+<a :href="showcaseDataUrl" download="professional-services.data.ts">Download the tasks and assignments</a> used by all four frameworks.
 
 <GanttClusterCta />
 
@@ -125,6 +127,8 @@ Not every field has to be editable. Contract value, approved rates, posted time,
 ## Keep capacity and budget boundaries honest
 
 A colored workload bar is only useful after the product defines capacity. Decide whether 100% means a person's full working calendar, their billable target, or the portion available for project work. Account for part-time schedules, internal responsibilities, leave, and shared assignments. RevoGrid Gantt can display resource utilization and over-allocation diagnostics, but your domain rules determine what counts as a conflict and who may resolve it. See [resource planning](/gantt/resource-planning) and [resource scheduling](/gantt/resource-scheduling) for the modeling details.
+
+In the client delivery demo, the UAT readiness workshop shows peak booking and deadline slippage in a Revo UI badge next to the task name. Use `conflicts.markerTemplate` to present active findings with your own badge content. The demo reads the scheduler’s deadline and resource overallocation findings, so the badge updates as the schedule changes. Supply `conflicts.rules` to include additional findings from your own scheduling policies.
 
 For consultant appointments, rota-style availability, or calendar-slot booking without a project dependency chain, compare the [JavaScript Scheduler](/jsscheduler).
 

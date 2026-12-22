@@ -205,6 +205,7 @@ Avoid network calls or loading state inside cell templates. Cell renderers run a
 
 ## Related guides
 
+- [Build an Airtable alternative with Supabase and RevoGrid](/blog/build-airtable-nocodb-app-supabase)
 - [Data Source Loading and Syncing](/guide/data-sync)
 - [RevoGrid Performance and Virtualization](/guide/performance)
 - [RevoGrid Best Practices](/guide/patterns)
