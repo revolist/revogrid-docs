@@ -382,7 +382,7 @@ ganttLanding:
         media: /video/gantt-use-cases/resource-planning.mp4
         mediaKind: video
         poster: /img/gantt-use-cases/previews/resource-planning.webp
-        mediaAlt: Real RevoGrid Gantt resource-planning view with assignments, allocation units, shared facilities, workload conflicts, and release milestones
+        mediaAlt: Resource Gantt planner showing two lab bookings that overlap at 175% of Lab A capacity
         href: /gantt/resource-planning
         cta: Explore capacity planning
   faq:
