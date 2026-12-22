@@ -154,13 +154,16 @@ async function download() {
     aria-label="Interactive resource Gantt planner"
   >
     <div class="resource-planner-frameworks">
-      <SegmentedSwitch
-        :value="framework"
-        :options="frameworkOptions"
-        aria-label="Framework"
-        role="radiogroup"
-        :on-change="selectFramework"
-      />
+      <span aria-hidden="true">Framework</span>
+      <div class="resource-planner-switch">
+        <SegmentedSwitch
+          :value="framework"
+          :options="frameworkOptions"
+          aria-label="Framework"
+          role="radiogroup"
+          :on-change="selectFramework"
+        />
+      </div>
     </div>
     <div
       ref="host"
@@ -188,8 +191,17 @@ async function download() {
   margin: 20px 0;
 }
 .resource-planner-frameworks {
-  overflow-x: auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   margin-bottom: 18px;
+}
+.resource-planner-switch {
+  display: inline-flex;
+  max-width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 9px;
 }
 .resource-planner-preview {
   min-height: 200px;

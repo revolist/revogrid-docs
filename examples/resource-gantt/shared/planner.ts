@@ -61,25 +61,34 @@ export function mountPlanner(
       <div><span>Overloaded workdays</span><strong data-overload></strong></div>
     </div>
     <div class="rp-toolbar">
-      <div data-view-switch></div>
       <label class="rp-auto"><input type="checkbox" data-auto> Auto-level</label>
       <button type="button" class="rv-btn-secondary rv-btn-sm" data-action="move">Move to Oct 5</button>
       <button type="button" class="rv-btn-secondary rv-btn-sm" data-action="reassign">Reassign to Lab B</button>
       <button type="button" class="rv-btn-secondary rv-btn-sm" data-action="reset">Reset</button>
     </div>
+    <div class="rp-option-row">
+      <span aria-hidden="true">Schedule view</span>
+      <div class="rp-switch-frame" data-view-switch></div>
+    </div>
     <p class="rp-status" role="status"></p>
     <div class="rp-grid blog-demo-grid-frame"></div>
     <div class="rp-toolbar rp-report">
       <strong>Workload report</strong>
-      <div data-period-switch></div>
       <button type="button" class="rv-btn-secondary rv-btn-sm" data-action="download">Download CSV</button>
+    </div>
+    <div class="rp-option-row">
+      <span aria-hidden="true">Period</span>
+      <div class="rp-switch-frame" data-period-switch></div>
     </div>
     <p class="rp-hint">Booked / available hours · 8 hours per weekday.</p>
     <div class="rp-move">
-      <div><span class="rp-drag" draggable="true">Drag Northstar</span> <span class="rp-drop-hint">to a day below.</span></div>
       <label>Northstar start <select data-start></select></label>
       <label>Lab <select data-lab><option value="lab-a">Lab A</option><option value="lab-b">Lab B</option></select></label>
       <button type="button" class="rv-btn-secondary rv-btn-sm" data-action="apply">Apply</button>
+    </div>
+    <div class="rp-option-row rp-drop-hint">
+      <span class="rp-drag" draggable="true">Drag Northstar</span>
+      <span>to a day below.</span>
     </div>
     <div class="rp-workload blog-demo-grid-frame" role="region" aria-label="Lab workload"></div>
   `;
@@ -148,7 +157,7 @@ export function mountPlanner(
   const periodSwitch = root.querySelector<HTMLElement>('[data-period-switch]')!;
 
   function renderReport() {
-    drag.hidden = dropHint.hidden = period !== 'day';
+    dropHint.hidden = period !== 'day';
     unmountReport?.();
     unmountReport = mountGrid(workload, {
       ...workloadData(current.days, period, displayDate, workload.clientWidth),

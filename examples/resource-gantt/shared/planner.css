@@ -56,6 +56,7 @@ html[data-starter] :is(.rp-grid, .rp-workload) {
 }
 
 .rp-toolbar,
+.rp-option-row,
 .rp-move {
   display: flex;
   flex-wrap: wrap;
@@ -65,9 +66,27 @@ html[data-starter] :is(.rp-grid, .rp-workload) {
 }
 
 .rp-move {
-  align-items: flex-end;
+  align-items: center;
   padding-top: 16px;
   border-top: 1px solid var(--rp-border);
+}
+
+.rp-move label {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  gap: 8px;
+}
+
+.rp-option-row {
+  margin-top: 10px;
+}
+
+.rp-switch-frame {
+  display: inline-flex;
+  max-width: 100%;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: 9px;
 }
 
 .rp-auto {
@@ -104,8 +123,10 @@ html[data-starter] :is(.rp-grid, .rp-workload) {
 }
 .rp-drag {
   cursor: grab;
-  text-decoration: underline dotted;
-  text-underline-offset: 3px;
+  padding: 4px 8px;
+  border: 1px dashed var(--rp-border);
+  border-radius: 6px;
+  color: var(--vp-c-text-1, CanvasText);
 }
 .rp-dragging .rp-drag {
   cursor: grabbing;
