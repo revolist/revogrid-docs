@@ -52,7 +52,7 @@ When you use RevoGrid with AI tools, the best results usually come from this ord
 
 ## Install in AI coding tools
 
-Use the hosted RevoGrid MCP endpoint:
+Use the [RevoGrid agent setup](/guide/ai-agents/#install-the-skills-and-mcp) to install the skills and configure MCP together. For a manual connection, use the hosted endpoint.
 
 ```text
 https://mcp.rv-grid.com

@@ -1,19 +1,21 @@
 ---
 title: RevoGrid Agent Skills
-description: Install RevoGrid skills for AI coding agents, choose a development or upgrade workflow and connect optional MCP tools or Markdown documentation.
+description: Install RevoGrid skills for AI coding agents, connect the public RevoGrid MCP server and choose a development or upgrade workflow.
 ---
 
 # RevoGrid Agent Skills
 
-Give your coding agent instructions for building a grid, checking which features require Pro, or upgrading an existing app. The skills work with local project files. You can also [connect MCP](/guide/mcp) for API lookups or share [Markdown documentation](/guide/ai-agents/llms) with your agent.
+Give your coding agent instructions for building a grid, checking which features require Pro, or upgrading an existing app. The skills work with local project files and can use [RevoGrid MCP](/guide/mcp) for API lookups. You can also share [Markdown documentation](/guide/ai-agents/llms) with your agent.
 
-## Install the skills
+## Install the skills and MCP
 
-Run this command in the project where you use RevoGrid. Select your coding agent and choose the project scope to keep the installation local to this app.
+Run this in your RevoGrid project with Node 22.20+.
 
 ```sh
-npx skills add revolist/skills
+npx --yes --package=github:revolist/skills revogrid-setup
 ```
+
+Setup installs the skills and configures public MCP for detected clients such as Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode. Add `--agent cursor` or another [client ID](https://github.com/revolist/skills#install-skills-and-mcp) to select a client explicitly. Reopen your agent and approve the project or server if prompted.
 
 The [skills repository](https://github.com/revolist/skills) includes three workflows. Installing them leaves your grid dependencies and license unchanged.
 
@@ -23,7 +25,7 @@ The [skills repository](https://github.com/revolist/skills) includes three workf
 | [`revogrid-pro`](https://github.com/revolist/skills/tree/main/skills/revogrid-pro) | Check package and license requirements, then integrate a plugin without losing existing settings. |
 | [`revogrid-upgrade`](https://github.com/revolist/skills/tree/main/skills/revogrid-upgrade) | Compare installed and target versions, identify affected files and test an upgrade. |
 
-To install only the Core workflow, run `npx skills add revolist/skills --skill revogrid`.
+To install skills without MCP, add `--skills-only`. To install only Core, run `npx skills add revolist/skills --skill revogrid`.
 
 ## Try it in an existing project
 

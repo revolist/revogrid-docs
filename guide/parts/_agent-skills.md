@@ -1,7 +1,7 @@
 ## Coding with AI agents
 
-Install [RevoGrid skills](/guide/ai-agents/) in your project and select your coding agent.
+Install [RevoGrid skills and public MCP](/guide/ai-agents/) for the coding agents detected in your project.
 
 ```sh
-npx skills add revolist/skills
+npx --yes --package=github:revolist/skills revogrid-setup
 ```
