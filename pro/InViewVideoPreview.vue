@@ -1,9 +1,5 @@
 <template>
-  <div
-    ref="preview"
-    class="video-preview"
-    :style="{ inset, '--preview-fit': fit ?? (inset ? 'contain' : undefined) }"
-  >
+  <div ref="preview" class="video-preview" :style="{ '--preview-fit': fit }">
     <img :src="poster" :alt="alt" loading="lazy" decoding="async" />
     <video
       v-if="visible && motionPreference !== 'reduce'"
@@ -30,7 +26,6 @@ defineProps<{
   poster: string;
   alt: string;
   fit?: 'cover' | 'contain';
-  inset?: string;
 }>();
 
 const preview = ref<HTMLElement>();

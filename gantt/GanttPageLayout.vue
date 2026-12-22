@@ -46,7 +46,6 @@
                 "
                 :src="item.media"
                 :poster="item.poster"
-                :inset="item.mediaInset"
                 alt=""
               />
               <video

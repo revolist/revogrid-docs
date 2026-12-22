@@ -2,8 +2,8 @@
 title: Gantt Chart Component for ERP Software
 description: Embed Gantt scheduling in ERP software for work orders, projects, materials, resources, dependencies, production dates, custom fields, and large editable datasets.
 outline: deep
-image: /img/gantt-use-cases/erp.webp?v=erp-412
-imageAlt: Real RevoGrid Gantt ERP view with production work orders, operational status, dependencies, approved baseline bars, and delivery commitments
+image: /img/gantt-use-cases/erp.webp?v=erp-0bc4d2a
+imageAlt: Northwind ERP production schedule showing work orders, shop-floor status, dependencies, and baseline bars
 head:
   - - meta
     - name: keywords
@@ -28,8 +28,8 @@ ERP planning is not a standalone project file. Dates are connected to work order
 
 <GanttUseCaseMedia
   slug="erp"
-  alt="Real RevoGrid Gantt ERP view with production work orders, operational status, dependencies, approved baseline bars, and delivery commitments"
-  caption="Captured from the production-shaped Northwind ERP example: work orders, shop-floor status, dependency impact, baseline variance, and the customer commitment stay in one working view."
+  alt="Northwind ERP production schedule showing work orders, shop-floor status, dependencies, and baseline bars"
+  caption="The Northwind ERP task view puts work orders, work centers, and production status beside the timeline and baseline."
   live-href="https://gantt.rv-grid.com/?use-case=industry-erp"
 />
 
@@ -87,6 +87,10 @@ A useful ERP Gantt should let planners work with business fields beside task dat
 - filters and views for a plant, department, portfolio, or order.
 
 RevoGrid Gantt adds scheduling to a virtualized, editable grid foundation. ERP teams can keep domain columns and product actions in the task table, giving planners one place to understand the commitment, the work behind it, and what needs attention next.
+
+Open **Conflicts** to see the affected operations, booking dates, and capacity limits.
+
+<img src="/img/gantt-use-cases/erp-conflicts.webp" alt="Northwind ERP Schedule conflicts panel showing blocking resource overallocations and their booking dates beside the production timeline" width="1200" height="675" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto;" />
 
 ## Integration boundaries to validate
 

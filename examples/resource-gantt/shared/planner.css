@@ -1,3 +1,9 @@
+.resource-planner,
+.resource-planner-frame {
+  --resource-planner-control-bg: rgb(0 0 0 / 8%);
+  --resource-planner-control-hover-bg: rgb(0 0 0 / 12%);
+}
+
 .resource-planner {
   color-scheme: light;
   --rp-muted: var(--vp-c-text-2, var(--rv-ui-text-muted, CanvasText));
@@ -85,8 +91,18 @@ html[data-starter] :is(.rp-grid, .rp-workload) {
 .rp-switch-frame {
   display: inline-flex;
   max-width: 100%;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-  border-radius: 9px;
+  --rv-segmented-bg: color-mix(in srgb, var(--rv-ui-surface-sunken) 94%, black);
+}
+
+.resource-planner[data-theme='compact'] .rp-switch-frame {
+  --rv-segmented-bg: var(--resource-planner-control-bg);
+}
+
+.resource-planner[data-theme='compact']
+  :is(.rp-toolbar, .rp-move)
+  .rv-btn-secondary {
+  --rv-ui-btn-secondary-bg: var(--resource-planner-control-bg);
+  --rv-ui-btn-secondary-bg-hover: var(--resource-planner-control-hover-bg);
 }
 
 .rp-auto {

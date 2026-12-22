@@ -78,11 +78,16 @@ test('keeps every local Gantt feature asset available from VitePress public', ()
   }
 });
 
-test('gives every Gantt demo and workflow a video and a static poster', () => {
+test('gives Gantt demos and workflows a preview and keeps capacity static', () => {
   for (const [section, count] of [
-    [demoSection, 6],
-    [featureSection, 10],
+    [demoSection, 5],
+    [featureSection, 9],
   ]) {
+    const heatmap = '/img/gantt-features/previews/capacity-heatmap.webp';
+    assert.ok(section.includes(`media: ${heatmap}\n        mediaKind: image`));
+    assert.ok(
+      existsSync(new URL(`../../../public${heatmap}`, import.meta.url)),
+    );
     const previews = [
       ...section.matchAll(
         /^ {8}media: (\/video\/[^\n]+\.mp4)\n {8}mediaKind: video\n {8}poster: (\/img\/[^\n]+\.webp)$/gm,

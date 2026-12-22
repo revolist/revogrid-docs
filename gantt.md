@@ -97,10 +97,8 @@ ganttLanding:
         accent: '#149c84'
         description: Assign people to tasks and find the days when demand exceeds their capacity.
         href: https://demo.rv-grid.com/gantt-resource-planning/ts
-        media: /video/gantt-resources-preview.mp4
-        mediaKind: video
-        poster: /img/gantt-features/previews/resources.webp
-        mediaInset: clamp(8px, 1vw, 14px)
+        media: /img/gantt-features/previews/capacity-heatmap.webp
+        mediaKind: image
       - title: Critical path
         icon: tree
         accent: '#dd5476'
@@ -180,12 +178,12 @@ ganttLanding:
         title: Resources, capacity, and cost
         description: Assign multiple resources, calculate assignment cost, reveal over-allocation, and switch to a capacity view with deterministic auto-leveling.
         tags: [Assignments, Capacity, Auto-leveling]
-        media: /video/gantt-resources-preview.mp4
-        mediaKind: video
-        poster: /img/gantt-features/previews/resources.webp
-        mediaInset: clamp(8px, 1vw, 14px)
+        media: /img/gantt-features/previews/capacity-heatmap.webp
+        mediaKind: image
         mediaAspect: 15 / 7
-        mediaAlt: RevoGrid Gantt resource load view with capacity and over-allocation bars
+        mediaWidth: 1200
+        mediaHeight: 560
+        mediaAlt: Resource load in the live Gantt demo showing bookings and capacity for Alex Morgan, Nina Patel, and Ravi Chen
         href: https://demo.rv-grid.com/gantt-resource-planning/ts?theme=light
         cta: Explore resource planning
       - icon: '06'

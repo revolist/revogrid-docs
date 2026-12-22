@@ -1,8 +1,8 @@
 ---
 title: Professional Services Gantt for Client Delivery
 description: Plan client projects, consultants, milestones, delivery capacity, and budget boundaries in one editable professional services Gantt view.
-image: /img/gantt-use-cases/professional-services.webp?v=20260808-polished
-imageAlt: Real RevoGrid Gantt professional-services view with client engagements, consultant assignments, commercial context, dependencies, milestones, and capacity risk
+image: /img/gantt-use-cases/professional-services.webp?v=helio-4133
+imageAlt: Helio client delivery schedule showing engagement phases, consultant owners, dependencies, and a capacity warning
 outline: deep
 head:
   - - meta
@@ -30,8 +30,8 @@ Client delivery is a human coordination problem before it is a scheduling proble
 
 <GanttUseCaseMedia
   slug="professional-services"
-  alt="Real RevoGrid Gantt professional-services view with client engagements, consultant assignments, commercial context, dependencies, milestones, and capacity risk"
-  caption="Captured from the production-shaped Helio PSA example: client promises, consultant assignments, delivery phases, budget context, and an overlapping specialist decision remain visible together."
+  alt="Helio client delivery schedule showing engagement phases, consultant owners, dependencies, and a capacity warning"
+  caption="The Helio delivery schedule shows the consultant responsible for each phase, task dependencies, and the capacity conflict affecting the UAT readiness workshop."
   live-href="https://gantt.rv-grid.com/?use-case=industry-professional-services"
 />
 
@@ -40,6 +40,8 @@ Client delivery is a human coordination problem before it is a scheduling proble
 The Meridian design phase already has a delivery owner. Add Amelia for solution assurance while retaining the existing owner assignment. Both assignments refer to the same phase.
 
 In the Helio demo, open **Resources** and select Amelia Grant on 16 September. The 50% Meridian assignment overlaps a 100% Orion workshop booking, for a total of 12 hours in an 8-hour day.
+
+![Helio resource view showing Amelia Grant's two bookings on 16 September and a combined load of 150%](/img/gantt-use-cases/professional-services-capacity.webp)
 
 On a grid configured with the [Gantt plugin](/demo/gantt), the relevant bindings are shown below.
 

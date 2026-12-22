@@ -187,6 +187,17 @@ async function download() {
 </template>
 
 <style scoped>
+:global(html:not(.dark) .resource-planner-frame .resource-planner-switch) {
+  --rv-segmented-bg: var(--resource-planner-control-bg, rgb(0 0 0 / 8%));
+}
+:global(html:not(.dark) .resource-planner-download .rv-choice-chip) {
+  --rv-ui-surface-sunken: var(--resource-planner-control-bg, rgb(0 0 0 / 8%));
+  --rv-ui-surface-hover: var(
+    --resource-planner-control-hover-bg,
+    rgb(0 0 0 / 12%)
+  );
+}
+
 .resource-planner-frame {
   margin: 20px 0;
 }
@@ -200,8 +211,7 @@ async function download() {
 .resource-planner-switch {
   display: inline-flex;
   max-width: 100%;
-  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-  border-radius: 9px;
+  --rv-segmented-bg: color-mix(in srgb, var(--rv-ui-surface-sunken) 94%, black);
 }
 .resource-planner-preview {
   min-height: 200px;

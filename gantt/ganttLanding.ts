@@ -61,7 +61,6 @@ export type GanttLandingPage = {
       mediaWidth?: number;
       mediaHeight?: number;
       mediaAspect?: string;
-      mediaInset?: string;
       poster?: string;
       theme?: string;
       href?: string;
@@ -97,7 +96,6 @@ export type GanttLandingPage = {
       mediaKind?: 'image' | 'video';
       poster?: string;
       mediaFit?: 'cover' | 'contain';
-      mediaInset?: string;
     }[];
   };
   evidence?: {

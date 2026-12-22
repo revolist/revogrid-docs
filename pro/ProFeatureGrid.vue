@@ -26,7 +26,6 @@
           :src="feature.media"
           :poster="feature.poster"
           :alt="feature.mediaAlt || feature.title"
-          :inset="feature.mediaInset"
         />
         <video
           v-else-if="feature.mediaKind === 'video'"
@@ -100,7 +99,6 @@ interface ProFeatureItem {
   mediaWidth?: number;
   mediaHeight?: number;
   mediaAspect?: string;
-  mediaInset?: string;
   mediaFit?: 'cover' | 'contain';
   mediaPosition?: string;
   poster?: string;
