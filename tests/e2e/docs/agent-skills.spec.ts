@@ -3,16 +3,20 @@ import { expect, test } from '@playwright/test';
 const install = 'npx skills add revolist/skills';
 
 for (const width of [390, 1440]) {
-  test(`AI Agent Skills opens the install guide at ${width}px`, async ({
+  test(`Agent Skills guide and sidebar work at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/', { waitUntil: 'domcontentloaded' });
-    const action = page
-      .locator('.rg-hero')
-      .getByRole('link', { name: 'AI Agent Skills' });
-    await expect(action).toBeInViewport();
-    await action.click();
+    const hero = page.locator('.rg-hero');
+    await expect(
+      hero.getByRole('link', { name: 'Try live demo' }),
+    ).toBeVisible();
+    await expect(
+      hero.getByRole('link', { name: 'AI Agent Skills' }),
+    ).toHaveCount(0);
+
+    await page.goto('/guide/ai-agents/', { waitUntil: 'domcontentloaded' });
     await expect(page.locator('.vp-doc h1')).toHaveText(
       /RevoGrid Agent Skills/,
     );
