@@ -1,0 +1,88 @@
+import { strict as assert } from 'node:assert';
+import { test } from 'node:test';
+import { createFinancialModel } from '../../.vitepress/theme/components/financial-reporting/finance/index.ts';
+import {
+  createLedgerProjection,
+  ledgerMatches,
+  ledgerSizes,
+} from '../../.vitepress/theme/components/financial-reporting/ledger/ledger-projection.ts';
+
+const source = createFinancialModel().ledger();
+for (const size of ledgerSizes) {
+  test(`requests only the final block of the ${size}-posting projection`, () => {
+    const projection = createLedgerProjection(source, size);
+    const result = projection.load(size - 15, 128);
+    assert.equal(result.total, size);
+    assert.equal(result.data.length, 15);
+    assert.equal(result.hasMore, false);
+    assert.deepEqual(result, projection.load(size - 15, 128));
+  });
+}
+
+test('does not materialize out-of-range postings', () => {
+  const projection = createLedgerProjection(source, 1_000_000);
+  assert.deepEqual(projection.load(1_000_000, 128), {
+    total: 1_000_000,
+    data: [],
+    hasMore: false,
+  });
+});
+
+test('preserves local and reporting cents and balances every split journal', () => {
+  const first = source[0];
+  const journal = source.filter((row) => row.journalId === first.journalId);
+  const projection = createLedgerProjection(journal, 10_000);
+  const debit = new Map<string, number>();
+  const credit = new Map<string, number>();
+  const totalByOriginal = new Map<string, number>();
+  for (let skip = 0; skip < 10_000; skip += 150) {
+    for (const row of projection.load(skip, 150).data) {
+      const bySide = row.reportingAmount < 0 ? credit : debit;
+      bySide.set(row.journalId, row.reportingAmount);
+      const originalId = row.id.slice(0, row.id.lastIndexOf('-'));
+      totalByOriginal.set(
+        originalId,
+        (totalByOriginal.get(originalId) ?? 0) + row.localAmount,
+      );
+    }
+  }
+  assert.equal(debit.size, 5_000);
+  assert.equal(credit.size, 5_000);
+  for (const [id, amount] of debit)
+    assert.equal((credit.get(id) ?? 0) + amount, 0);
+  for (const row of journal)
+    assert.equal(totalByOriginal.get(row.id), row.localAmount);
+});
+
+test('applies search to base postings before projecting any matching block', () => {
+  const projection = createLedgerProjection(source, 100_000, ' Cash ');
+  const page = projection.load(0, 128);
+  assert.ok(page.total > 0 && page.total < 100_000);
+  assert.ok(page.data.every((row) => ledgerMatches(row, 'cash')));
+  const absent = createLedgerProjection(
+    source,
+    100_000,
+    '___not-present___',
+  ).load(0, 128);
+  assert.deepEqual(absent, { total: 0, data: [], hasMore: false });
+});
+
+test('remote sort remains ordered across blocks', () => {
+  const projection = createLedgerProjection(source, 500_000);
+  const order = { date: 'asc', department: 'desc' } as const;
+  const rows = [
+    ...projection.load(555, 200, order).data,
+    ...projection.load(755, 200, order).data,
+  ];
+  for (let index = 1; index < rows.length; index++) {
+    const prior = rows[index - 1];
+    const current = rows[index];
+    assert.ok(prior.date <= current.date);
+    if (prior.date === current.date)
+      assert.ok(
+        prior.department.localeCompare(current.department, 'en-US') >= 0,
+      );
+  }
+  const desc = projection.load(0, 50, { date: 'desc' }).data;
+  assert.ok(desc[0].date >= rows[0].date);
+});

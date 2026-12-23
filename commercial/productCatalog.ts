@@ -48,6 +48,7 @@ export type DemoId =
   | 'excel-workbook'
   | 'pivot'
   | 'pivot-charts'
+  | 'financial-reporting'
   | 'pivot-financial'
   | 'pivot-operations'
   | 'pivot-scale'
@@ -628,6 +629,13 @@ const demos = {
     planId: 'pro-advanced',
     status: 'stable',
     pageUrl: '/demo/pivot-charts',
+  },
+  'financial-reporting': {
+    id: 'financial-reporting',
+    title: 'Financial Reporting',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/financial-reporting',
   },
   'pivot-financial': {
     id: 'pivot-financial',

@@ -271,7 +271,13 @@ try {
   // PDF viewer support is optional.
 }
 
-const sitemapAliases = new Set(['demo/hr', 'demo/planning', 'pro/ai']);
+const sitemapAliases = new Set([
+  'demo/financial-reporting-app',
+  'demo/financial-reporting-research',
+  'demo/hr',
+  'demo/planning',
+  'pro/ai',
+]);
 
 const config: UserConfig<DefaultTheme.Config> = {
   // Test servers must not overwrite a running developer server's optimized dependencies.
