@@ -213,6 +213,22 @@ for (const size of ['book', '10000']) {
   });
 }
 
+test('scaled ledger finds a copied projected journal identifier', async ({
+  page,
+}) => {
+  const { region, grid } = await openReport(page, 'general-ledger');
+  await region
+    .getByRole('combobox', { name: 'Dataset' })
+    .selectOption('1000000');
+  await expect(region.getByRole('status')).toContainText('1,000,000 postings');
+  const journal = grid.getByText(/^JE-\d+-\d+$/, { exact: true }).first();
+  const id = await journal.innerText();
+  await region.getByRole('searchbox', { name: 'Search ledger' }).fill(id);
+  await region.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(region.getByRole('status')).toHaveText('2 postings');
+  await expect(grid.getByText(id, { exact: true })).toHaveCount(2);
+});
+
 test('ledger inspection shows a balanced pair even after searching by a posting account', async ({
   page,
 }) => {

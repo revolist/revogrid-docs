@@ -10,6 +10,8 @@ type ProjectionSpan = {
   source: LedgerRow;
   count: number;
   start: number;
+  offset: number;
+  splits: number;
 };
 
 export function ledgerMatches(row: LedgerRow, search: string): boolean {
@@ -71,9 +73,20 @@ export function createLedgerProjection(
     else journals.set(row.journalId, [row]);
   }
   const needle = search.toLocaleLowerCase('en-US').trim();
-  const matching = needle
-    ? rows.filter((row) => ledgerMatches(row, needle))
-    : rows;
+  const projectedId = /^((?:je|ref)-\d+)-([1-9]\d*)$/.exec(needle);
+  const offset = projectedId ? Number(projectedId[2]) - 1 : 0;
+  const matching = !needle
+    ? rows
+    : rows.filter((row) => {
+        if (projectedId) {
+          const baseId = projectedId[1];
+          return (
+            row.journalId.toLowerCase() === baseId ||
+            row.reference.toLowerCase() === baseId
+          );
+        }
+        return ledgerMatches(row, needle);
+      });
   let currentOrder = '';
   let spans: ProjectionSpan[] = [];
   let total = 0;
@@ -87,9 +100,10 @@ export function createLedgerProjection(
     for (const source of [...matching].sort((a, b) =>
       stableOrder(a, b, order),
     )) {
-      const count = splitCounts.get(source.journalId) ?? 0;
-      if (!count) continue;
-      spans.push({ source, count, start: total });
+      const splits = splitCounts.get(source.journalId) ?? 0;
+      if (offset >= splits) continue;
+      const count = projectedId ? 1 : splits;
+      spans.push({ source, count, start: total, offset, splits });
       total += count;
     }
   }
@@ -112,8 +126,8 @@ export function createLedgerProjection(
       let index = skip;
       let spanIndex = indexOfSpan(spans, index);
       while (index < end) {
-        const { source, count, start } = spans[spanIndex];
-        data.push(expandLedgerRow(source, index - start, count));
+        const { source, count, start, offset, splits } = spans[spanIndex];
+        data.push(expandLedgerRow(source, offset + index - start, splits));
         index++;
         if (index >= start + count) spanIndex++;
       }

@@ -30,6 +30,10 @@ const query = ref('');
 const department = ref('');
 const journal = ref('');
 const basis = ref<'actual' | 'comparison'>('actual');
+
+watch(basis, () => {
+  journal.value = '';
+});
 const panel = ref<HTMLElement>();
 const isDelta = computed(
   () => props.measure === 'variance' || props.measure === 'variancePercent',

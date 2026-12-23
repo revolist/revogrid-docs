@@ -67,6 +67,34 @@ test('applies search to base postings before projecting any matching block', () 
   assert.deepEqual(absent, { total: 0, data: [], hasMore: false });
 });
 
+test('matches projected journal IDs and references without changing split amounts', () => {
+  const size = 1_000_000;
+  const projection = createLedgerProjection(source, size);
+  const posting = projection.load(37, 1).data[0];
+  const expected = projection.journal(posting.journalId);
+  assert.equal(expected.length, 2);
+  for (const identifier of [posting.journalId, posting.reference]) {
+    const filtered = createLedgerProjection(
+      source,
+      size,
+      identifier.toLowerCase(),
+    );
+    const page = filtered.load(0, 128);
+    assert.equal(page.total, 2);
+    assert.deepEqual(
+      page.data,
+      expected.toSorted((a, b) => a.id.localeCompare(b.id, 'en-US')),
+    );
+    assert.deepEqual(filtered.journal(posting.journalId), expected);
+  }
+  const absent = createLedgerProjection(
+    source,
+    size,
+    `${source[0].journalId}-1000000`,
+  );
+  assert.equal(absent.load(0, 1).total, 0);
+});
+
 test('remote sort remains ordered across blocks', () => {
   const projection = createLedgerProjection(source, 500_000);
   const order = { date: 'asc', department: 'desc' } as const;

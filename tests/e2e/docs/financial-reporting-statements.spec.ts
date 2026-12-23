@@ -134,10 +134,22 @@ test('variance drill retains actual and budget and calculated ratio exposes inpu
     'aria-pressed',
     'true',
   );
+  const journal = model.drill('revenue', q2).rows[0].journalId;
+  await panel
+    .getByRole('button', { name: journal, exact: true })
+    .first()
+    .click();
+  await expect(panel.getByRole('status')).toContainText('2 posting lines');
   await panel.getByRole('button', { name: /^Budget/ }).click();
+  await expect(panel.locator('revo-grid')).toHaveCount(0);
   await expect(
     panel.getByRole('heading', { name: 'Calculation breakdown' }),
   ).toBeVisible();
+  await panel.getByRole('button', { name: /^Actual/ }).click();
+  await expect(panel.getByRole('status')).toContainText('postings');
+  await expect(
+    panel.getByRole('button', { name: 'Back to transactions' }),
+  ).toHaveCount(0);
   await panel.getByRole('button', { name: 'Close details' }).click();
   panel = await inspect(page, 'gross-margin', 'q2:actual');
   await expect(panel.getByText('Gross Profit', { exact: true })).toBeVisible();
