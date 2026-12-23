@@ -59,6 +59,47 @@ The application exports the visible statement as XLSX, the complete statement as
 
 Budget & Forecast accepts `BASELINE` and `ACTUAL` named inputs and saves the evaluated amount against its financial identity. A positional expression such as `=D3*1.15` is unavailable in this workspace. Arbitrary persisted workbook dependencies are a P1 integration gap for teams building comprehensive spreadsheet replacements. Use the existing Pro workbook APIs and validate reference behavior under the transformations your application allows.
 
+## Production browser benchmark
+
+The VitePress production bundle ran on a MacBook Pro with Apple M1 Pro, 16 GB of RAM, and macOS 27.2.1. Playwright drove Chromium 145.0.7632.6 at 1440 × 900. Each workflow had three warm-up iterations. Timings start at the Playwright action and end at a visible grid state or completed download. Browser request routing blocked third-party resources and disabled Chromium’s HTTP cache. The application and static files were served locally.
+
+| Workflow                                                   | Samples |   Median |      p95 |
+| ---------------------------------------------------------- | ------: | -------: | -------: |
+| Warm navigation to first revenue cell                      |      20 | 407.2 ms | 445.4 ms |
+| Expand revenue hierarchy                                   |      20 |  76.7 ms |  92.1 ms |
+| Expand Q2 into months                                      |      20 |  96.8 ms | 100.2 ms |
+| Filter statements to European entities                     |      20 |  99.6 ms | 101.3 ms |
+| Scroll horizontally from January to December               |      20 |  33.4 ms |  58.6 ms |
+| Open transaction drill-through                             |      20 | 198.1 ms | 230.5 ms |
+| Download five-sheet Excel workbook                         |      10 | 473.6 ms | 482.0 ms |
+| Apply 15% forecast increase                                |      20 |  62.7 ms |  67.2 ms |
+| Pivot profitability layout                                 |      20 |  56.7 ms |  66.8 ms |
+| Load first million-posting window                          |      10 |  92.3 ms | 189.2 ms |
+| Jump to posting 999950 with the million-posting projection |      10 |  47.8 ms |  52.5 ms |
+
+The million-posting timings exercise the browser provider simulation. The first-window sample includes switching from reconciled books. The jump sample repeats the same far position after returning to the first block, so it includes warm provider and grid state. The timing does not measure a production backend.
+
+After warming the views, Chromium reported 35,572,460 bytes of live JavaScript heap after forced garbage collection. It reported 35,679,372 bytes after ten Profit & Loss–ledger round trips and another collection. This measures the JavaScript heap in one run. Peak browser memory and frame times during prolonged scrolling require separate profiling.
+
+From the docs checkout, run the application and its checks with the existing site tools.
+
+```sh
+pnpm dev
+pnpm test:e2e:docs financial-reporting
+node --test .vitepress/theme/components/financial-reporting/finance/finance.test.ts examples/financial-reporting-ledger/projection.test.ts
+pnpm exec vitepress build
+pnpm preview --port 4173
+```
+
+With the preview server running, measure the production workflows or capture the light and dark states.
+
+```sh
+node scripts/measure-financial-reporting.mjs http://127.0.0.1:4173
+node scripts/measure-financial-reporting.mjs http://127.0.0.1:4173 output/playwright/financial-reporting
+```
+
+A production smoke check found that VitePress's lean HTML hydration bundle stripped the period options from a synchronously imported client-only component. The application now loads as a distinct asynchronous component. The production timings exercise the restored period selector.
+
 ## API references
 
 - [Pivot reporting concepts](/pivot/)
