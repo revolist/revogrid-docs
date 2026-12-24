@@ -113,8 +113,40 @@ export const pivotPresets = {
 export type PivotPreset = keyof typeof pivotPresets;
 export type PivotLayout = Pick<
   PivotConfig,
-  'rows' | 'columns' | 'values' | 'filters' | 'filterSelections' | 'expanded'
+  | 'rows'
+  | 'columns'
+  | 'values'
+  | 'filters'
+  | 'filterSelections'
+  | 'expanded'
+  | 'expandedKeyEncoding'
 >;
+
+export interface PivotWorkspaceDraft {
+  preset: PivotPreset;
+  layout?: PivotLayout;
+}
+
+export function capturePivotLayout(config: PivotLayout): PivotLayout {
+  const {
+    rows,
+    columns,
+    values,
+    filters,
+    filterSelections,
+    expanded,
+    expandedKeyEncoding,
+  } = config;
+  return {
+    rows,
+    columns,
+    values,
+    filters,
+    filterSelections,
+    expanded,
+    expandedKeyEncoding,
+  };
+}
 
 export function createPivotLayout(
   preset: PivotPreset,

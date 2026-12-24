@@ -1,7 +1,13 @@
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { getDemoPageConfig } from '../../demoPageLayout';
-import { Badge as UiBadge, Button as UiButton } from '@revolist/ui/vue';
+import { closeIcon } from '@revolist/revogrid-pro';
+import {
+  Badge as UiBadge,
+  Button as UiButton,
+  IconButton as UiIconButton,
+  SvgIcon as UiSvgIcon,
+} from '@revolist/ui/vue';
 import type { ReportId } from './report-state';
 
 type WorkspaceGuide = {
@@ -103,19 +109,33 @@ const guides: Record<ReportId, WorkspaceGuide> = {
 
 const props = defineProps<{ report: ReportId; title: string }>();
 const emit = defineEmits<{ close: []; sales: [] }>();
+const panel = ref<HTMLElement>();
 const guide = computed(() => guides[props.report]);
+const trialInstall = [
+  'npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project',
+  'npm install @revolist/vue3-datagrid @revolist/rv-pro-trial',
+].join('\n');
+onMounted(() => panel.value?.focus());
 </script>
 
 <template>
-  <section class="fr-built" aria-label="How it’s built">
+  <section
+    ref="panel"
+    class="fr-built"
+    aria-label="How it’s built"
+    tabindex="-1"
+    @keydown.esc.prevent.stop="emit('close')"
+  >
     <header class="fr-built-header">
       <strong>{{ title }}</strong>
-      <UiButton
+      <UiIconButton
         size="compact"
-        aria-label="Close implementation details"
+        variant="ghost"
+        label="Close implementation details"
+        title="Close implementation details"
         @click="emit('close')"
-        >Close</UiButton
-      >
+        ><UiSvgIcon :svg="closeIcon" :size="14"
+      /></UiIconButton>
     </header>
     <p>{{ guide.description }}</p>
     <dl class="fr-workspace-capabilities">
@@ -139,8 +159,20 @@ const guide = computed(() => guides[props.report]);
         </dd>
       </div>
     </dl>
+    <strong>Install the trial</strong>
+    <pre
+      class="fr-workspace-example fr-trial-command"
+    ><code>{{ trialInstall }}</code></pre>
+    <strong>Showcase plugin configuration</strong>
     <pre class="fr-workspace-example"><code>{{ guide.example }}</code></pre>
-    <div class="fr-built-links">
+    <footer class="fr-built-links">
+      <UiButton
+        class="fr-trial-cta"
+        size="compact"
+        variant="primary"
+        href="/trial"
+        >Start free trial</UiButton
+      >
       <a href="/financial-reporting">Implementation guide</a>
       <a :href="getDemoPageConfig('financial-reporting').implementationUrl"
         >View source</a
@@ -151,7 +183,7 @@ const guide = computed(() => guides[props.report]);
         @click="emit('sales')"
         >Contact sales</a
       >
-    </div>
+    </footer>
   </section>
 </template>
 
@@ -183,5 +215,17 @@ const guide = computed(() => guides[props.report]);
   padding: 8px;
   background: var(--fr-sheet);
   font-size: 11px;
+}
+.fr-trial-command {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.fr-built-links {
+  align-items: center;
+  flex: none;
+}
+.fr-built-links :deep(.fr-trial-cta) {
+  color: var(--rv-ui-accent-fg);
+  text-decoration: none;
 }
 </style>

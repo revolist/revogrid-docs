@@ -3,11 +3,14 @@ import { computed, nextTick, ref, watch } from 'vue';
 import RevoGrid from '@revolist/vue3-datagrid';
 import {
   chevronDownIcon,
+  closeIcon,
+  ColumnStretchPlugin,
   renderCellAction,
   renderVisualCell,
 } from '@revolist/revogrid-pro';
 import {
   Button as UiButton,
+  IconButton as UiIconButton,
   ProgressBar as UiProgressBar,
   SegmentedControl as UiSegmentedControl,
   SvgIcon as UiSvgIcon,
@@ -74,6 +77,7 @@ function groupName(row: LedgerRow, group: PostingGroup) {
 }
 const journal = ref('');
 const journalTrigger = ref<HTMLElement>();
+const journalPanel = ref<HTMLElement>();
 const basis = ref<'actual' | 'comparison'>('actual');
 
 watch(basis, () => {
@@ -136,12 +140,13 @@ const journalSummary = computed(() => {
   return { first, debits, credits };
 });
 
-function closeJournal() {
+async function closeJournal() {
   journal.value = '';
+  await nextTick();
   const target = journalTrigger.value?.isConnected
     ? journalTrigger.value
     : panel.value;
-  target?.focus({ preventScroll: true });
+  target?.focus();
 }
 
 function navigate(rowId: string, measure: Measure) {
@@ -267,6 +272,26 @@ const showTrend = computed(() =>
     ({ actual, comparison }) => actual != null || comparison != null,
   ),
 );
+async function openJournal(id: string, event: MouseEvent) {
+  journalTrigger.value = event.currentTarget as HTMLElement;
+  journal.value = id;
+  await nextTick();
+  journalPanel.value?.focus();
+}
+
+const reportingAmountColumn: ColumnRegular = {
+  prop: 'reportingAmount',
+  name: 'Reporting amount',
+  size: 145,
+  sortable: true,
+  cellTemplate: (h, { model }) =>
+    renderVisualCell(h, {
+      kind: 'text',
+      className: 'fr-number',
+      text: signedAmount(model.reportingAmount),
+    }),
+};
+
 const journalColumns: ColumnRegular[] = [
   { prop: 'date', name: 'Date', size: 103, sortable: true },
   {
@@ -279,10 +304,7 @@ const journalColumns: ColumnRegular[] = [
         label: model.journalId,
         text: model.journalId,
         className: 'rv-btn-link fr-journal-link',
-        onActivate: (event) => {
-          journalTrigger.value = event.currentTarget as HTMLElement;
-          journal.value = model.journalId;
-        },
+        onActivate: (event) => openJournal(model.journalId, event),
       }),
   },
   { prop: 'entity', name: 'Entity', size: 112, sortable: true },
@@ -312,45 +334,35 @@ const journalColumns: ColumnRegular[] = [
         }),
       }),
   },
-  {
-    prop: 'reportingAmount',
-    name: 'Reporting amount',
-    size: 145,
-    sortable: true,
-    cellTemplate: (h, { model }) =>
-      renderVisualCell(h, {
-        kind: 'text',
-        className: 'fr-number',
-        text: signedAmount(model.reportingAmount),
-      }),
-  },
+  reportingAmountColumn,
   { prop: 'costCenter', name: 'Cost center', size: 110 },
   { prop: 'type', name: 'Transaction type', size: 143 },
   { prop: 'reference', name: 'Reference', size: 128 },
 ];
-const mobilePostingColumns: Record<string, { name: string; size: number }> = {
-  date: { name: 'Date', size: 87 },
-  journalId: { name: 'Journal', size: 91 },
-  counterparty: { name: 'Vendor', size: 106 },
-  reportingAmount: { name: 'Amount', size: 104 },
-};
-const postingColumns = computed(() => {
-  if (!props.compact) return journalColumns;
-  const first = Object.entries(mobilePostingColumns).flatMap(
-    ([prop, display]) => {
-      const column = journalColumns.find(
-        (candidate) => candidate.prop === prop,
-      );
-      return column ? [{ ...column, ...display }] : [];
-    },
-  );
-  return [
-    ...first,
-    ...journalColumns.filter(
-      ({ prop }) => !Object.hasOwn(mobilePostingColumns, prop),
-    ),
-  ];
-});
+const mobilePostingColumns: ColumnRegular[] = [
+  {
+    prop: 'date',
+    name: 'Date',
+    size: 98,
+    sortable: true,
+    cellTemplate: (h, { model }) =>
+      renderCellAction(h, {
+        label: `${model.date} · Open journal ${model.journalId}`,
+        text: model.date,
+        className: 'rv-btn-link fr-journal-link',
+        onActivate: (event) => openJournal(model.journalId, event),
+      }),
+  },
+  { prop: 'counterparty', name: 'Vendor', size: 110, sortable: true },
+  {
+    ...reportingAmountColumn,
+    name: 'Amount',
+    size: 104,
+  },
+];
+const compactPostingPlugins = [ColumnStretchPlugin];
+const compactVendorColumn = 1;
+const desktopPostingPlugins = [];
 </script>
 
 <template>
@@ -363,9 +375,14 @@ const postingColumns = computed(() => {
   >
     <header class="fr-inspector-header">
       <div class="fr-detail-heading">
-        <nav class="fr-detail-path" aria-label="Path to this value">
+        <h2 v-if="compact">{{ row.label }}</h2>
+        <nav
+          v-if="!compact || explanation.ancestors.length"
+          class="fr-detail-path"
+          aria-label="Path to this value"
+        >
           <template
-            v-for="ancestor in explanation.ancestors"
+            v-for="(ancestor, index) in explanation.ancestors"
             :key="ancestor.id"
           >
             <UiButton
@@ -375,12 +392,13 @@ const postingColumns = computed(() => {
               >{{ ancestor.label }}</UiButton
             >
             <UiSvgIcon
+              v-if="!compact || index < explanation.ancestors.length - 1"
               className="fr-detail-chevron"
               :svg="chevronDownIcon"
               :size="9"
             />
           </template>
-          <h2 aria-current="location">{{ row.label }}</h2>
+          <h2 v-if="!compact" aria-current="location">{{ row.label }}</h2>
         </nav>
         <p>
           {{ period.label }} ·
@@ -394,9 +412,14 @@ const postingColumns = computed(() => {
           }}
         </p>
       </div>
-      <UiButton size="compact" aria-label="Close details" @click="emit('close')"
-        >Close</UiButton
-      >
+      <UiIconButton
+        size="compact"
+        variant="ghost"
+        label="Close details"
+        title="Close details"
+        @click="emit('close')"
+        ><UiSvgIcon :svg="closeIcon" :size="14"
+      /></UiIconButton>
     </header>
     <div class="fr-inspector-content">
       <p class="fr-inspector-value">{{ displayedValue }}</p>
@@ -606,8 +629,11 @@ const postingColumns = computed(() => {
       </section>
       <section
         v-if="journalSummary"
+        ref="journalPanel"
         class="fr-drill-groups fr-journal-summary"
         aria-label="Selected journal"
+        tabindex="-1"
+        @keydown.esc.prevent.stop="closeJournal"
       >
         <UiButton size="compact" variant="link" @click="closeJournal">
           Back to transactions
@@ -659,7 +685,9 @@ const postingColumns = computed(() => {
         v-if="matches.length"
         class="fr-drill-grid"
         :source="matches"
-        :columns="postingColumns"
+        :columns="compact ? mobilePostingColumns : journalColumns"
+        :plugins="compact ? compactPostingPlugins : desktopPostingPlugins"
+        :stretch.prop="compact ? compactVendorColumn : false"
         :theme="dark ? 'darkCompact' : 'compact'"
         :row-size="29"
         hide-attribution

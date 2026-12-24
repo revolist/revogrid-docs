@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { ChartRef } from '@revolist/charts';
+import { closeIcon } from '@revolist/revogrid-pro';
 import {
-  Button as UiButton,
+  IconButton as UiIconButton,
   MetricPanel as UiMetricPanel,
+  SvgIcon as UiSvgIcon,
 } from '@revolist/ui/vue';
 import { formatValue, type Currency } from './finance';
 import type { BridgeData, BridgeKind } from './statement-bridge';
@@ -80,7 +82,14 @@ onBeforeUnmount(() => {
         >{{ data?.account ? `${data.account} · ` : '' }}{{ period }} ·
         {{ currency }}</span
       >
-      <UiButton size="compact" @click="emit('close')">Close bridge</UiButton>
+      <UiIconButton
+        size="compact"
+        variant="ghost"
+        label="Close bridge"
+        title="Close bridge"
+        @click="emit('close')"
+        ><UiSvgIcon :svg="closeIcon" :size="14"
+      /></UiIconButton>
     </header>
     <p v-if="error" role="status">Could not render the bridge chart.</p>
     <p v-else-if="!data" role="status">

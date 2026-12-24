@@ -7,6 +7,7 @@ import {
   onBeforeUnmount,
   onMounted,
   ref,
+  shallowRef,
   watch,
 } from 'vue';
 import { useData } from 'vitepress';
@@ -68,6 +69,8 @@ import {
   type StatementId,
 } from './report-state';
 import { makeStatementBridge } from './statement-bridge';
+import { createLedgerWorkspaceState } from './ledger/ledger-workspace-state';
+import type { PivotWorkspaceDraft } from './pivot-config';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/ui/styles.css';
 import '../../styles/workbook-font.css';
@@ -100,10 +103,14 @@ const statementGrid = ref<{ $el: HTMLRevoGridElement }>();
 const gridApi = computed(() => statementGrid.value?.$el);
 const chart = ref(false);
 const bridge = ref(false);
-const workflow = ref<'ebitda-bridge' | 'million-ledger'>();
+const workflow = ref<'ebitda-bridge'>();
+const ledgerWorkspace = ref(createLedgerWorkspaceState());
+const pivotDraft = shallowRef<PivotWorkspaceDraft>();
 const detail = ref<StatementCell>();
+let detailTrigger: HTMLElement | undefined;
 const selected = ref<StatementCell>();
 const built = ref(false);
+let builtTrigger: HTMLElement | undefined;
 const fullscreen = ref(false);
 const exportBusy = ref(false);
 const exportStatus = ref('');
@@ -577,8 +584,16 @@ function clearRangeAction() {
 function beforeFocusLost(event: Event) {
   if (keepPointerRange) event.preventDefault();
 }
-function inspect(cell?: StatementCell) {
+function inspect(cell?: StatementCell, event?: Event) {
   if (!cell) return;
+  if (event?.currentTarget instanceof HTMLElement)
+    detailTrigger = event.currentTarget;
+  else if (!detail.value)
+    detailTrigger =
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement !== document.body
+        ? document.activeElement
+        : undefined;
   chart.value = false;
   bridge.value = false;
   detail.value = cell;
@@ -602,10 +617,17 @@ function inspectRelated(rowId: string, measure: Measure) {
 }
 async function closeDetails() {
   const cell = detail.value;
+  const trigger = detailTrigger;
+  detailTrigger = undefined;
   detail.value = undefined;
-  const element = gridApi.value;
-  if (!cell || !element) return;
   await nextTick();
+  const element = gridApi.value;
+  if (trigger?.isConnected && !element?.contains(trigger)) {
+    trigger.focus({ preventScroll: true });
+    return;
+  }
+  element?.focus({ preventScroll: true });
+  if (!cell || !element) return;
   const [rows, columns] = await Promise.all([
     element.getVisibleSource(),
     element.getColumns(),
@@ -719,7 +741,7 @@ async function syncWorkflow() {
   await nextTick();
   const target = new URLSearchParams(location.search).get('workflow');
   if (report.value === 'general-ledger' && target === 'million-ledger') {
-    workflow.value = target;
+    ledgerWorkspace.value = { ...ledgerWorkspace.value, dataset: 1_000_000 };
   } else if (report.value === 'profit-loss' && target === 'ebitda-bridge') {
     workflow.value = target;
     bridge.value = true;
@@ -741,6 +763,16 @@ function syncViewport() {
 }
 function syncFullscreen() {
   fullscreen.value = document.fullscreenElement === root.value;
+}
+async function closeBuilt() {
+  built.value = false;
+  await nextTick();
+  builtTrigger?.focus({ preventScroll: true });
+}
+function toggleBuilt(event: MouseEvent) {
+  builtTrigger = event.currentTarget as HTMLElement;
+  if (built.value) void closeBuilt();
+  else built.value = true;
 }
 async function toggleFullscreen() {
   if (fullscreen.value) {
@@ -894,7 +926,7 @@ onBeforeUnmount(() => {
           label="How it’s built"
           title="How it’s built"
           :aria-expanded="built"
-          @click="built = !built"
+          @click="toggleBuilt"
           ><Icon name="code"
         /></UiIconButton>
         <UiIconButton
@@ -915,7 +947,7 @@ onBeforeUnmount(() => {
         v-if="built"
         :report="report"
         :title="reportTitle"
-        @close="built = false"
+        @close="closeBuilt"
         @sales="track('sales_clicked')"
       />
       <ReportToolbar
@@ -1005,11 +1037,14 @@ onBeforeUnmount(() => {
                       :aria-label="`Inspect ${month.label} actual`"
                       data-fr-keep-grid-range
                       @click="
-                        inspect({
-                          rowId: contextRow.id,
-                          periodId: month.id,
-                          measure: 'actual',
-                        })
+                        inspect(
+                          {
+                            rowId: contextRow.id,
+                            periodId: month.id,
+                            measure: 'actual',
+                          },
+                          $event,
+                        )
                       "
                       >{{ month.label }} {{ month.value }}</UiButton
                     >
@@ -1024,7 +1059,7 @@ onBeforeUnmount(() => {
                 class="fr-mobile-inspect"
                 size="compact"
                 data-fr-keep-grid-range
-                @click="inspect(contextCell)"
+                @click="inspect(contextCell, $event)"
                 >Inspect value</UiButton
               >
               <component
@@ -1061,7 +1096,7 @@ onBeforeUnmount(() => {
                     v-if="!compact"
                     size="compact"
                     :disabled="!contextCell"
-                    @click="inspect(contextCell)"
+                    @click="inspect(contextCell, $event)"
                     >Inspect value</UiButton
                   >
                   <UiButton
@@ -1141,6 +1176,7 @@ onBeforeUnmount(() => {
               <RevoGrid
                 v-if="visible.length"
                 ref="statementGrid"
+                tabindex="-1"
                 :source="source"
                 :columns="columns"
                 :plugins="plugins"
@@ -1237,6 +1273,7 @@ onBeforeUnmount(() => {
         />
         <Pivot
           v-else-if="report === 'pivot-analysis'"
+          v-model:draft="pivotDraft"
           :model="model"
           :options="options"
           :dark="isDark"
@@ -1251,11 +1288,11 @@ onBeforeUnmount(() => {
         />
         <Ledger
           v-else
+          v-model="ledgerWorkspace"
           :model="model"
           :options="options"
           :dark="isDark"
           :period="periodScope"
-          :initial-dataset="workflow === 'million-ledger' ? 1000000 : undefined"
         />
       </div>
     </div>

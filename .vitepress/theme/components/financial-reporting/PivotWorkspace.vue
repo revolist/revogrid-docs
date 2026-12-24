@@ -33,12 +33,14 @@ import {
 import type { ReportOptions } from './finance/types';
 import { readLocal, writeLocal } from './report-state';
 import {
+  capturePivotLayout,
   createPivotLayout,
   formatPivotLayout,
   pivotFields,
   pivotPresets,
   type PivotLayout,
   type PivotPreset,
+  type PivotWorkspaceDraft,
 } from './pivot-config';
 
 const props = defineProps<{
@@ -48,6 +50,7 @@ const props = defineProps<{
   dark: boolean;
   compact: boolean;
 }>();
+const draft = defineModel<PivotWorkspaceDraft>('draft');
 
 const storageKey = 'meridian-pivot-layout-v1';
 const periodKey = 'pivot-period';
@@ -88,12 +91,12 @@ const periodSelection = computed({
   },
 });
 watch(periodId, (value) => writeLocal(periodKey, value));
-const preset = ref<PivotPreset>('Revenue by Region');
+const preset = ref<PivotPreset>(draft.value?.preset ?? 'Revenue by Region');
 const presets = (Object.keys(pivotPresets) as PivotPreset[]).map((value) => ({
   value,
   label: value,
 }));
-const layout = shallowRef<PivotLayout>();
+const layout = shallowRef<PivotLayout>(draft.value?.layout);
 const activeLayout = shallowRef<PivotLayout>();
 const grid = ref<{ $el: HTMLRevoGridElement }>();
 const fieldsHost = ref<HTMLElement>();
@@ -386,6 +389,10 @@ watch(
   { flush: 'post' },
 );
 onBeforeUnmount(() => {
+  draft.value = {
+    preset: preset.value,
+    layout: activeLayout.value ?? layout.value,
+  };
   invalidateContributors();
   closeLinkedChart();
 });
@@ -398,16 +405,7 @@ function applyPreset(value: PivotPreset) {
 }
 
 function updateLayout(event: CustomEvent<PivotConfig>) {
-  const { rows, columns, values, filters, filterSelections, expanded } =
-    event.detail;
-  activeLayout.value = {
-    rows,
-    columns,
-    values,
-    filters,
-    filterSelections,
-    expanded,
-  };
+  activeLayout.value = capturePivotLayout(event.detail);
 }
 
 function toggleFields() {
@@ -417,13 +415,11 @@ function toggleFields() {
 
 function saveLayout() {
   try {
-    const { rows, columns, values, filters, filterSelections, expanded } =
-      activeLayout.value ?? pivot.value;
     localStorage.setItem(
       storageKey,
       JSON.stringify({
         preset: preset.value,
-        layout: { rows, columns, values, filters, filterSelections, expanded },
+        layout: activeLayout.value ?? capturePivotLayout(pivot.value),
       }),
     );
     announcement.value = 'Pivot layout saved on this browser.';
@@ -455,6 +451,7 @@ async function exportPivot() {
 }
 
 onMounted(() => {
+  if (draft.value) return;
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
     if (!saved || !Object.hasOwn(pivotPresets, saved.preset)) return;
@@ -464,16 +461,7 @@ onMounted(() => {
     )
       return;
     preset.value = saved.preset;
-    const { rows, columns, values, filters, filterSelections, expanded } =
-      saved.layout;
-    layout.value = {
-      rows,
-      columns,
-      values,
-      filters,
-      filterSelections,
-      expanded,
-    };
+    layout.value = capturePivotLayout(saved.layout);
   } catch {
     announcement.value = 'The saved layout could not be loaded.';
   }

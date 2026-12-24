@@ -100,6 +100,36 @@ test('Pivot layout is saved across reload and the native field panel opens', asy
   await expect(fieldPanel).toBeVisible();
 });
 
+test('Pivot restores the working layout on return without overwriting the saved layout', async ({
+  page,
+}) => {
+  const { region, grid } = await openReport(page, 'pivot-analysis');
+  const layout = dropdown(region, 'Layout');
+  await selectDropdown(layout, 'Revenue by Region');
+  await region.getByRole('button', { name: 'Save layout' }).click();
+  await expect(
+    region.getByText('Pivot layout saved on this browser.'),
+  ).toBeVisible();
+  await selectDropdown(layout, 'Expenses by Department');
+  await page
+    .getByRole('button', { name: 'Profit & Loss', exact: true })
+    .click();
+  await expect(grid).toHaveCount(0);
+  await page
+    .getByRole('button', { name: 'Pivot Analysis', exact: true })
+    .click();
+  await expect(layout).toHaveAttribute('data-value', 'Expenses by Department');
+  await expect
+    .poll(() =>
+      grid.evaluate((element: HTMLRevoGridElement & { pivot: PivotConfig }) =>
+        element.pivot.values.map(({ id }) => id),
+      ),
+    )
+    .toEqual(['expenses']);
+  await page.reload();
+  await expect(layout).toHaveAttribute('data-value', 'Revenue by Region');
+});
+
 test('native Pivot workbook contains weighted gross margin and numeric financial amounts', async ({
   page,
 }) => {
@@ -214,6 +244,36 @@ test('ledger jumps to a distant million-row posting and drops stale blocks after
       }),
     )
     .toBe(true);
+});
+
+test('ledger releases its inactive grid and restores dataset, account and search on return', async ({
+  page,
+}) => {
+  const { region, grid } = await openReport(page, 'general-ledger');
+  const dataset = ledgerDataset(region, '100,000 postings');
+  await dataset.click();
+  await selectDropdown(dropdown(region, 'Account'), 'Advertising');
+  const journal = grid.getByText(/^JE-\d+-\d+$/, { exact: true }).first();
+  await expect(journal).toBeVisible();
+  const id = await journal.innerText();
+  const search = region.getByRole('searchbox', { name: 'Search ledger' });
+  await search.fill(id);
+  await region.getByRole('button', { name: 'Search', exact: true }).click();
+  await expect(region.getByRole('status')).toContainText('1 posting');
+
+  await page
+    .getByRole('button', { name: 'Profit & Loss', exact: true })
+    .click();
+  await expect(grid).toHaveCount(0);
+  await page
+    .getByRole('button', { name: 'General Ledger', exact: true })
+    .click();
+
+  await expect(dataset).toBeChecked();
+  await expect(dropdown(region, 'Account')).toHaveText('Advertising');
+  await expect(search).toHaveValue(id);
+  await expect(region.getByRole('status')).toContainText('1 posting');
+  await expect(journal).toHaveText(id);
 });
 
 for (const size of ['book', '10000']) {

@@ -136,7 +136,9 @@ test('the details dock resizes from the keyboard and pointer while leaving the s
   });
   const handle = page.getByRole('separator', { name: 'Resize value details' });
   await expect(dock).toBeVisible();
-  const startHeight = Number(await handle.getAttribute('aria-valuenow'));
+  const startHeight = Number(await handle.getAttribute('aria-valuemin'));
+  await handle.press('Home');
+  await expect(handle).toHaveAttribute('aria-valuenow', String(startHeight));
   await handle.press('ArrowUp');
   await expect(handle).toHaveAttribute(
     'aria-valuenow',
@@ -213,6 +215,39 @@ for (const [width, height] of [
     await expect(tab(page, 'Cash Flow')).toBeInViewport();
   });
 }
+
+test('tablet header keeps its title and highlights readable above the report', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 820, height: 1100 });
+  await start(page);
+
+  const header = page.locator('header.demo-shell__heading');
+  const description = header.getByText('Meridian Group reports.', {
+    exact: true,
+  });
+  const highlights = header.getByRole('region', { name: 'Report highlights' });
+  const titleBounds = await description.boundingBox();
+  const highlightBounds = await highlights.boundingBox();
+
+  expect(titleBounds).not.toBeNull();
+  expect(highlightBounds).not.toBeNull();
+  expect(titleBounds!.height).toBeLessThan(35);
+  expect(highlightBounds!.y).toBeGreaterThanOrEqual(
+    titleBounds!.y + titleBounds!.height,
+  );
+  await expect(
+    grid(page).getByRole('columnheader', { name: 'Account' }),
+  ).toBeInViewport();
+
+  await page.getByRole('button', { name: 'Inspect value' }).click();
+  const inspector = page.getByRole('complementary', {
+    name: 'Financial value details',
+  });
+  await expect(
+    inspector.getByRole('button', { name: /^JE-/ }).first(),
+  ).toBeInViewport();
+});
 
 test('a report scenario changes full-year forecast while closed Q2 actuals stay immutable', async ({
   page,
@@ -664,18 +699,41 @@ test('mobile inspection gives posting rows the workspace and returns to the stat
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await start(page);
-  await page.getByRole('button', { name: 'Inspect value' }).click();
+  const inspect = page.getByRole('button', { name: 'Inspect value' });
+  await inspect.click();
   const panel = page.getByRole('complementary', {
     name: 'Financial value details',
   });
   await expect(
-    panel.getByRole('button', { name: /^JE-/ }).first(),
+    panel.getByRole('heading', { name: 'Advertising', exact: true }),
   ).toBeInViewport();
+  const posting = panel
+    .getByRole('button', { name: /^\d{4}-\d{2}-\d{2} · Open journal JE-/ })
+    .first();
+  await expect(posting).toBeInViewport();
   await expect(
     panel.getByRole('columnheader', { name: 'Amount', exact: true }),
   ).toBeInViewport();
+  const vendor = panel.getByRole('columnheader', {
+    name: 'Vendor',
+    exact: true,
+  });
+  await expect
+    .poll(async () => (await vendor.boundingBox())?.width)
+    .toBeGreaterThan(145);
   await expect(grid(page)).toBeHidden();
+  await posting.press('Enter');
+  await expect(panel.getByText('Debits equal credits')).toBeVisible();
+  const journal = panel.getByRole('region', { name: 'Selected journal' });
+  await expect(journal).toBeFocused();
+  await journal.press('Escape');
+  await expect(journal).toBeHidden();
+  await expect(posting).toBeFocused();
+  await expect(posting).toBeInViewport();
   await panel.getByRole('button', { name: 'Close details' }).click();
+  await expect(inspect).toBeFocused();
+  await page.waitForTimeout(600);
+  await expect(inspect).toBeFocused();
   await expect(grid(page)).toBeVisible();
   await expect(
     grid(page).getByRole('columnheader', { name: 'Q2 2026' }),

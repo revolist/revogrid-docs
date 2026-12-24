@@ -71,6 +71,8 @@ The approved budget remains an immutable comparison. Forecast edits apply to Jul
 
 The application exports the visible statement as XLSX, the complete statement as CSV, and a five-sheet reporting package as XLSX. The export menu also copies the current selection as unscaled tab-separated values. A dedicated selection-only workbook and PDF layout are outside this example. The workbook carries model amounts and worksheet formatting. Both XLSX variants were opened in LibreOffice Calc to check unscaled values at their exported column widths. The five-sheet package opens with statement details expanded. Planning overrides are calculated before export and do not become Excel formulas.
 
+The Pro worksheet tabs preserve Ledger dataset and query settings and the working Pivot layout while users switch reports. Each inactive grid is unmounted. Use **Save layout** to keep a Pivot layout after a page reload.
+
 Budget & Forecast accepts `BASELINE` and `ACTUAL` named inputs and saves the evaluated amount against its financial identity. A positional expression such as `=D3*1.15` is unavailable in this workspace. Arbitrary persisted workbook dependencies are a P1 integration gap for teams building comprehensive spreadsheet replacements. Use the existing Pro workbook APIs and validate reference behavior under the transformations your application allows.
 
 ## Production browser benchmark

@@ -2,10 +2,12 @@
 import {
   Button as UiButton,
   Checkbox as UiCheckbox,
+  IconButton as UiIconButton,
   NumberInput as UiNumberInput,
   SearchInput as UiSearchInput,
   SegmentedControl as UiSegmentedControl,
   StatusBadge as UiStatusBadge,
+  SvgIcon as UiSvgIcon,
 } from '@revolist/ui/vue';
 import {
   computed,
@@ -19,6 +21,7 @@ import RevoGrid from '@revolist/vue3-datagrid';
 import type { BeforeSaveDataDetails, ColumnRegular } from '@revolist/revogrid';
 import {
   AdvanceFilterPlugin,
+  closeIcon,
   ColumnDialogPlugin,
   ExportExcelPlugin,
   InfinityScrollPlugin,
@@ -38,8 +41,8 @@ import {
   createLedgerProjection,
   ledgerMatches,
   ledgerSizes,
-  type LedgerSize,
 } from './ledger/ledger-projection';
+import type { LedgerWorkspaceState } from './ledger/ledger-workspace-state';
 
 type LedgerGridRow = LedgerRow & {
   debit: number | null;
@@ -69,7 +72,6 @@ const props = defineProps<{
   model: ReturnType<typeof createFinancialModel>;
   options: ReportOptions;
   period?: ReportPeriod;
-  initialDataset?: LedgerSize;
   dark: boolean;
 }>();
 const emit = defineEmits<{ inspect: [row: LedgerRow] }>();
@@ -81,13 +83,16 @@ const localPlugins = [
 const remotePlugins = [InfinityScrollPlugin, ColumnDialogPlugin];
 const local = ref<{ $el: HTMLRevoGridElement }>();
 const remote = ref<{ $el: HTMLRevoGridElement }>();
-const mode = ref<'book' | LedgerSize>(props.initialDataset ?? 'book');
-watch(
-  () => props.initialDataset,
-  (dataset) => {
-    if (dataset) mode.value = dataset;
-  },
-);
+const workspace = defineModel<LedgerWorkspaceState>({ required: true });
+const mode = computed(() => workspace.value.dataset);
+const search = computed(() => workspace.value.search);
+const account = computed(() => workspace.value.account);
+const group = computed(() => workspace.value.group);
+const pin = computed(() => workspace.value.pinDate);
+
+function updateWorkspace(changes: Partial<LedgerWorkspaceState>) {
+  workspace.value = { ...workspace.value, ...changes };
+}
 const datasets = [
   { value: 'book' as const, label: 'Reconciled books' },
   ...ledgerSizes.map((value) => ({
@@ -102,17 +107,13 @@ const groups = [
   { value: 'department', label: 'Department' },
   { value: 'account', label: 'Account' },
 ];
-const input = ref('');
-const search = ref('');
-const account = ref('all');
+const input = ref(search.value);
 const accountIds = computed(() => ledgerAccountFilter(account.value));
 const loading = ref(false);
 const result = ref(0);
 const target = ref<number>();
 const error = ref('');
 const requestEpoch = ref(0);
-const group = ref('');
-const pin = ref(true);
 const actionsOpen = ref(false);
 const selected = shallowRef<LedgerRow>();
 const journalOpen = ref(false);
@@ -327,12 +328,12 @@ onBeforeUnmount(() => {
 });
 
 function applySearch() {
-  search.value = input.value.trim();
+  updateWorkspace({ search: input.value.trim() });
 }
 
 function changeDataset(value: unknown) {
   const dataset = datasets.find((choice) => choice.value === value);
-  if (dataset) mode.value = dataset.value;
+  if (dataset) updateWorkspace({ dataset: dataset.value });
 }
 
 async function jumpToPosting() {
@@ -411,11 +412,12 @@ async function exportBook() {
         />
       </div>
       <FinancialSelect
-        v-model="account"
+        :model-value="account"
         class="ledger-account-filter"
         label="Account"
         :source="ledgerAccountChoices"
         search
+        @update:model-value="updateWorkspace({ account: $event })"
       />
       <form class="ledger-search" role="search" @submit.prevent="applySearch">
         <UiSearchInput
@@ -454,12 +456,17 @@ async function exportBook() {
           <div v-if="!remoteMode" class="fr-field">
             Group by
             <FinancialSelect
-              v-model="group"
+              :model-value="group"
               label="Group by"
               :source="groups"
+              @update:model-value="updateWorkspace({ group: $event })"
             />
           </div>
-          <UiCheckbox v-model="pin" label="Pin date" />
+          <UiCheckbox
+            :model-value="pin"
+            label="Pin date"
+            @update:model-value="updateWorkspace({ pinDate: $event })"
+          />
           <UiButton size="compact" type="button" @click="openColumns">
             Columns
           </UiButton>
@@ -607,9 +614,14 @@ async function exportBook() {
     >
       <div class="journal-title">
         <strong>Journal {{ selected.journalId }}</strong>
-        <UiButton size="compact" type="button" @click="closeJournal">
-          Close journal
-        </UiButton>
+        <UiIconButton
+          size="compact"
+          variant="ghost"
+          label="Close journal"
+          title="Close journal"
+          @click="closeJournal"
+          ><UiSvgIcon :svg="closeIcon" :size="14"
+        /></UiIconButton>
       </div>
       <p>
         {{ selected.date }} · {{ selected.entityName }} ·

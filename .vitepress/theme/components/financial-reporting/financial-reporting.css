@@ -755,6 +755,19 @@
   width: 14px;
   height: 14px;
 }
+@media (min-width: 641px) and (max-width: 1199px) {
+  .embedded-shell .workbench-heading:has(> .fr-header-slot) {
+    > .workbench-header-host-actions {
+      width: auto;
+    }
+
+    > .fr-header-slot {
+      order: 11;
+      flex: 0 0 100%;
+      margin-inline-start: 0;
+    }
+  }
+}
 @media (max-width: 640px) {
   .financial-reporting-page
     .embedded-shell
