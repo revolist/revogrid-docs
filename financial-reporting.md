@@ -74,14 +74,14 @@ An income statement, balance sheet, cash flow, forecast, pivot and ledger on one
 
 <nav class="financial-reporting-workflows" aria-label="Demo workflows">
   <a href="#journal-trace">Trace Advertising to its entries</a>
-  <a href="/demo/financial-reporting?report=profit-loss">Investigate EBITDA variance</a>
-  <a href="/demo/financial-reporting?report=budget-forecast">Raise advertising by 15%</a>
-  <a href="/demo/financial-reporting?report=general-ledger">Explore the million-posting ledger</a>
+  <a href="/demo/financial-reporting?report=profit-loss&amp;workflow=ebitda-bridge">Investigate EBITDA variance</a>
+  <a href="/demo/financial-reporting?report=budget-forecast">Open the advertising forecast</a>
+  <a href="/demo/financial-reporting?report=general-ledger&amp;workflow=million-ledger">Explore the million-posting ledger</a>
 </nav>
 
 ## Trace a financial result to its journal {#journal-trace}
 
-Meridian’s Advertising expense exceeded its Q2 budget. In Profit & Loss, expand **Operating Expenses** and **Sales & Marketing**. Select the Q2 Advertising actual and choose **Inspect value** to reconcile the amount to postings. Open the Cobalt Networks journal to see both posting legs.
+Meridian’s Advertising expense exceeded its Q2 budget. In Profit & Loss, expand **Operating Expenses** and **Sales & Marketing**. Select the Q2 Advertising actual and choose **Inspect value** to reconcile the amount to postings. Open the Cobalt Networks journal to see both posting legs. [Open Advertising entries in the demo](/demo/financial-reporting?report=profit-loss&workflow=advertising-entries).
 
 <ol class="financial-reporting-trace" aria-label="Q2 2026 Advertising drill-down in USD">
   <li><strong>Statement</strong><span>Operating Expenses</span><data value="6017538.33">$6,017,538.33</data><small>$84,613.49 over budget</small></li>
@@ -165,6 +165,8 @@ The showcase is a reference implementation built on synthetic data. Use the [pri
 
 The trial is available from the public trial registry. Demo use requires no registration. Check the [trial and licensing terms](/trial) before integrating the packages into your application.
 
+Start with the same Q2 2026 Profit & Loss data as the demo. These examples mount a read-only summary with a pinned account column and grouped period headers. The complete showcase adds account expansion, formatting, drill-through and Excel export.
+
 <div class="financial-reporting-actions">
   <ProDocButton href="/trial">Start free trial</ProDocButton>
   <a href="/guide/installation">Read the installation guide</a>
@@ -196,9 +198,129 @@ npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project
 npm install @revolist/vue3-datagrid @revolist/rv-pro-trial
 ```
 
+```sh [Svelte]
+npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project
+npm install @revolist/svelte-datagrid @revolist/rv-pro-trial
+```
+
 :::
 
-See the [React](/guide/demos/react/react-datagrid), [Angular](/guide/demos/angular/angular-datagrid), and [Vue](/guide/demos/vue/vue3-datagrid) wrappers for component setup. The trial page also lists the companion packages for Pivot and Gantt.
+Copy the demo’s [finance module](https://github.com/revolist/revogrid-docs/tree/main/.vitepress/theme/components/financial-reporting/finance) into your project as `finance/`, then add this shared adapter beside it. The finance module uses explicit `.ts` imports. For a TypeScript 5.7+ build that emits JavaScript, set `rewriteRelativeImportExtensions` in your compiler options.
+
+<details>
+<summary>Shared data adapter · profit-loss.ts</summary>
+
+```ts
+import { createFinancialModel, makePeriods } from './finance';
+
+const period = makePeriods('quarterly', 2026).find(({ id }) => id === 'q2')!;
+const rows = createFinancialModel().report('profit-loss', [period], {
+  currency: 'USD',
+  comparison: 'budget',
+});
+
+export const source = rows
+  .filter(({ depth, kind }) => depth === 0 && kind !== 'ratio')
+  .map(({ label, cells }) => {
+    const { actual, comparison } = cells[period.id];
+    return {
+      account: label,
+      actual: actual === null ? null : actual / 100,
+      budget: comparison === null ? null : comparison / 100,
+    };
+  });
+
+export const columns = [
+  { prop: 'account', name: 'Account', pin: 'colPinStart' as const, size: 220 },
+  {
+    name: period.label,
+    children: [
+      { prop: 'actual', name: 'Actual (USD)', size: 130 },
+      { prop: 'budget', name: 'Budget (USD)', size: 130 },
+    ],
+  },
+];
+```
+
+</details>
+
+Mount the grid in your framework using the same `source` and `columns`.
+
+::: code-group
+
+```ts [JavaScript]
+import { defineCustomElements } from '@revolist/revogrid/loader';
+import { columns, source } from './profit-loss';
+
+defineCustomElements();
+await customElements.whenDefined('revo-grid');
+const grid = document.createElement('revo-grid');
+grid.style.height = '360px';
+Object.assign(grid, { columns, source, readonly: true });
+document.body.append(grid);
+```
+
+```tsx [React]
+import { RevoGrid } from '@revolist/react-datagrid';
+import { columns, source } from './profit-loss';
+
+export function ProfitAndLoss() {
+  return (
+    <RevoGrid
+      style={{ height: '360px' }}
+      columns={columns}
+      source={source}
+      readonly
+    />
+  );
+}
+```
+
+```ts [Angular]
+import { Component } from '@angular/core';
+import { RevoGrid } from '@revolist/angular-datagrid';
+import { columns, source } from './profit-loss';
+
+@Component({
+  selector: 'app-profit-and-loss',
+  standalone: true,
+  imports: [RevoGrid],
+  template: `
+    <revo-grid style="height: 360px" [columns]="columns"
+      [source]="source" [readonly]="true" />
+  `,
+})
+export class ProfitAndLoss {
+  readonly columns = columns;
+  readonly source = source;
+}
+```
+
+```vue [Vue]
+<script setup lang="ts">
+import RevoGrid from '@revolist/vue3-datagrid';
+import { columns, source } from './profit-loss';
+</script>
+
+<template>
+  <RevoGrid style="height: 360px" :columns="columns" :source="source" readonly />
+</template>
+```
+
+```svelte [Svelte]
+<script lang="ts">
+  import { RevoGrid } from '@revolist/svelte-datagrid';
+  import { columns, source } from './profit-loss';
+</script>
+
+<div style="height: 360px">
+  <RevoGrid {columns} {source} readonly />
+</div>
+```
+
+:::
+
+See the [framework setup guides](/guide/installation#which-package-should-you-install) for hosting and rendering details, including [client-side rendering with SvelteKit](/guide/svelte/). The trial page lists the companion packages for Pivot and Gantt.
 
 </div>
 

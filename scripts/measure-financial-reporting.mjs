@@ -166,7 +166,13 @@ async function capture(directory) {
       .getByText('Grand Total Gross margin', { exact: true })
       .first()
       .waitFor();
+    const pivotChart = heading(page, 'Linked Pivot chart');
+    const plot = pivotChart.locator('.fr-chart-canvas svg').first();
+    await plot.getByText('Gross profit', { exact: false }).first().waitFor();
     await shot('pivot-profitability');
+    await pivotChart.getByRole('radio', { name: 'Ratios' }).click();
+    await plot.getByText('Gross margin', { exact: false }).first().waitFor();
+    await shot('pivot-margin');
     await tab(page, 'General Ledger');
     const ledger = heading(page, 'General ledger');
     await ledgerDataset(ledger, '1,000,000 postings').click();
