@@ -805,3 +805,20 @@ test('statement chart asks for comparable units when amounts and ratios share a 
     'Select one unit to chart',
   );
 });
+
+test('statement chart includes the visible variance percent column', async ({
+  page,
+}) => {
+  await open(page);
+  await selectCell(page, 'revenue', 'q2:variancePercent');
+  await page.getByRole('button', { name: 'Chart', exact: true }).click();
+  const chart = page.getByRole('region', { name: 'Selection chart' });
+  await expect(
+    chart.getByRole('complementary', { name: 'Chart selection' }),
+  ).toContainText('Q2 2026 Var %');
+  await expect(chart.locator('.fr-chart-canvas svg').first()).toBeVisible();
+  await selectCell(page, 'revenue', 'q2:actual', 'q2:variancePercent');
+  await expect(chart.getByRole('status')).toContainText(
+    'Select one unit to chart',
+  );
+});

@@ -57,6 +57,7 @@ import {
   type StatementCell,
 } from './statement-grid';
 import {
+  MEASURES,
   REPORTS,
   readLocal,
   reportComparison,
@@ -526,12 +527,12 @@ const bridgeData = computed(() =>
 );
 const chartSeries = computed(() =>
   periods.value.flatMap((period) =>
-    (['actual', 'comparison', 'variance'] as const)
-      .filter((measure) => !prefs.value.hidden.includes(measure))
-      .map((measure) => ({
+    MEASURES.filter((measure) => !prefs.value.hidden.includes(measure)).map(
+      (measure) => ({
         prop: cellKey(period.id, measure),
         label: `${period.label} ${measureLabel(measure, statementPrefs.value, forecast(period), statementView.value)}`,
-      })),
+      }),
+    ),
   ),
 );
 

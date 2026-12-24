@@ -316,7 +316,7 @@ const DEMO_PAGE_CONTENT = {
     title: 'Financial Reporting',
     description: 'Meridian Group reports.',
     implementationUrl:
-      'https://github.com/revolist/revogrid-docs/tree/main/.vitepress/theme/components/financial-reporting',
+      'https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/.vitepress/theme/components/financial-reporting',
     featureBadges: [
       {
         label: 'Financial statements',

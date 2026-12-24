@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue';
+import { getDemoPageConfig } from '../../demoPageLayout';
 import { Badge as UiBadge, Button as UiButton } from '@revolist/ui/vue';
 import type { ReportId } from './report-state';
 
@@ -141,8 +142,7 @@ const guide = computed(() => guides[props.report]);
     <pre class="fr-workspace-example"><code>{{ guide.example }}</code></pre>
     <div class="fr-built-links">
       <a href="/financial-reporting">Implementation guide</a>
-      <a
-        href="https://github.com/revolist/revogrid-docs/tree/main/.vitepress/theme/components/financial-reporting"
+      <a :href="getDemoPageConfig('financial-reporting').implementationUrl"
         >View source</a
       >
       <a href="/guide/">View documentation</a>

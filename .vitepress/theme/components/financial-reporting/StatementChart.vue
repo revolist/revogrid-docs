@@ -51,12 +51,13 @@ const mixedUnits = computed(() => {
     const ratio = ratioLabels.value.has(category.label);
     for (const [seriesIndex, series] of current.series.entries()) {
       if (current.values[index]?.[seriesIndex] == null) continue;
+      const measure = String(series.prop).split(':').at(-1);
       units.add(
-        ratio
-          ? String(series.prop).endsWith(':variance')
-            ? 'points'
-            : 'percent'
-          : 'currency',
+        ratio && measure === 'variance'
+          ? 'points'
+          : ratio || measure === 'variancePercent'
+            ? 'percent'
+            : 'currency',
       );
       if (units.size > 1) return true;
     }

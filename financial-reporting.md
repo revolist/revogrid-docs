@@ -81,7 +81,7 @@ An income statement, balance sheet, cash flow, forecast, pivot and ledger on one
 
 ## Trace a financial result to its journal {#journal-trace}
 
-Meridian’s Advertising expense exceeded its Q2 budget. In Profit & Loss, expand **Operating Expenses** and **Sales & Marketing**. Select the Q2 Advertising actual and choose **Inspect value** to reconcile the amount to postings. Open the Cobalt Networks journal to see both posting legs. [Open Advertising entries in the demo](/demo/financial-reporting?report=profit-loss&workflow=advertising-entries).
+Meridian’s Advertising expense exceeded its Q2 budget. The figures below use Q2 2026 in consolidated USD with no filters. In Profit & Loss, expand **Operating Expenses** and **Sales & Marketing**. Select the Q2 Advertising actual and choose **Inspect value** to reconcile the amount to postings. Open the Cobalt Networks journal to see both posting legs. [Open Advertising entries in the demo](/demo/financial-reporting?report=profit-loss&workflow=advertising-entries).
 
 <ol class="financial-reporting-trace" aria-label="Q2 2026 Advertising drill-down in USD">
   <li><strong>Statement</strong><span>Operating Expenses</span><data value="6017538.33">$6,017,538.33</data><small>$84,613.49 over budget</small></li>
@@ -205,7 +205,7 @@ npm install @revolist/svelte-datagrid @revolist/rv-pro-trial
 
 :::
 
-Copy the demo’s [finance module](https://github.com/revolist/revogrid-docs/tree/main/.vitepress/theme/components/financial-reporting/finance) into your project as `finance/`, then add this shared adapter beside it. The finance module uses explicit `.ts` imports. For a TypeScript 5.7+ build that emits JavaScript, set `rewriteRelativeImportExtensions` in your compiler options.
+Copy the demo’s [finance module](https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/.vitepress/theme/components/financial-reporting/finance) into your project as `finance/`, then add this shared adapter beside it. The finance module uses explicit `.ts` imports. For a TypeScript 5.7+ build that emits JavaScript, set `rewriteRelativeImportExtensions` in your compiler options.
 
 <details>
 <summary>Shared data adapter · profit-loss.ts</summary>
@@ -286,8 +286,12 @@ import { columns, source } from './profit-loss';
   standalone: true,
   imports: [RevoGrid],
   template: `
-    <revo-grid style="height: 360px" [columns]="columns"
-      [source]="source" [readonly]="true" />
+    <revo-grid
+      style="height: 360px"
+      [columns]="columns"
+      [source]="source"
+      [readonly]="true"
+    />
   `,
 })
 export class ProfitAndLoss {
@@ -303,7 +307,12 @@ import { columns, source } from './profit-loss';
 </script>
 
 <template>
-  <RevoGrid style="height: 360px" :columns="columns" :source="source" readonly />
+  <RevoGrid
+    style="height: 360px"
+    :columns="columns"
+    :source="source"
+    readonly
+  />
 </template>
 ```
 
