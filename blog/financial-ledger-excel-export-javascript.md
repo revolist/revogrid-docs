@@ -34,7 +34,7 @@ assert.equal(window.data.length, 20);
 assert.equal(window.hasMore, false);
 ```
 
-A browser provider exercises the grid and request flow locally. The source also contains an [HTTP ledger reference](https://github.com/revolist/revogrid-docs/tree/main/examples/financial-reporting-ledger) you can start and query:
+A browser provider exercises the grid and request flow locally. The source also contains an [HTTP ledger reference](https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/examples/financial-reporting-ledger) you can start and query:
 
 ```sh
 node examples/financial-reporting-ledger/server.ts

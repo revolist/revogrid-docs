@@ -60,4 +60,4 @@ Use the [RevoGrid Pivot configuration guide](/pivot/) to choose row, column and 
 
 ## Reproduce the planning workspace
 
-The [financial reporting source](https://github.com/revolist/revogrid-docs/tree/main/.vitepress/theme/components/financial-reporting) contains the scenario update and Pivot configuration. Follow the [trial setup](/trial) to install RevoGrid Pro and RevoGrid Pivot, then start with the [income statement and journal model](/blog/build-financial-reporting-application-javascript).
+The [financial reporting source](https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/.vitepress/theme/components/financial-reporting) contains the scenario update and Pivot configuration. Follow the [trial setup](/trial) to install RevoGrid Pro and RevoGrid Pivot, then start with the [income statement and journal model](/blog/build-financial-reporting-application-javascript).
