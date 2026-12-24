@@ -1,7 +1,25 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import {
+  Chip as UiChip,
+  IconButton as UiIconButton,
+  SegmentedControl as UiSegmentedControl,
+  SvgIcon as UiSvgIcon,
+} from '@revolist/ui/vue';
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+  watch,
+} from 'vue';
+import { closeIcon } from '@revolist/revogrid-pro';
+import type { ChartDataset } from '@revolist/charts';
 import type {} from '@revolist/revogrid';
-import type { GridChartProvider } from '@revolist/charts/grid';
+import {
+  GridChartsPlugin,
+  type GridChartsPluginConfig,
+} from '@revolist/charts/grid';
 
 const props = defineProps<{
   grid: HTMLRevoGridElement;
@@ -10,60 +28,199 @@ const props = defineProps<{
 }>();
 const emit = defineEmits<{ close: [] }>();
 const container = ref<HTMLDivElement>();
+const dataset = shallowRef<ChartDataset>();
+const accounts = computed(() => dataset.value?.categories ?? []);
+const columns = computed(() =>
+  accounts.value.length ? (dataset.value?.series ?? []) : [],
+);
+const summaryLimit = 3;
 const status = ref('');
 const type = ref<'groupedColumn' | 'line'>('groupedColumn');
-let provider: GridChartProvider | undefined;
+const types = [
+  { value: 'groupedColumn' as const, label: 'Columns' },
+  { value: 'line' as const, label: 'Lines' },
+];
+let configuration: GridChartsPluginConfig | undefined;
 let revision = 0;
+function clearChart() {
+  if (configuration && props.grid.gridCharts === configuration) {
+    props.grid.gridCharts = undefined;
+  }
+  configuration = undefined;
+}
 async function draw() {
   const id = ++revision;
-  provider?.destroy();
-  provider = undefined;
-  if (!container.value || !props.series.length) return;
+  clearChart();
+  if (!container.value || !props.series.length) {
+    dataset.value = undefined;
+    status.value = 'Show a numeric column to chart its values.';
+    return;
+  }
   status.value = 'Loading chart…';
   try {
-    const [runtime, { createGridChartProvider }] = await Promise.all([
+    const [runtime, plugins] = await Promise.all([
       import('@revolist/charts'),
-      import('@revolist/charts/grid'),
+      props.grid.getPlugins(),
     ]);
     if (revision !== id || !container.value) return;
-    provider = createGridChartProvider(props.grid, { charts: runtime });
-    await provider.connect({
-      container: container.value,
-      chartType: type.value,
-      scope: 'selection',
-      mapping: { category: { prop: 'label' }, series: props.series },
-    });
-    if (revision === id) status.value = '';
+    const plugin = plugins.find((item) => item instanceof GridChartsPlugin);
+    if (!plugin) throw new Error('Grid charts plugin is unavailable.');
+    configuration = {
+      runtime,
+      charts: [
+        {
+          container: container.value,
+          chartType: type.value,
+          theme: props.dark ? 'dark' : 'light',
+          scope: 'selection',
+          mapping: { category: { prop: 'label' }, series: props.series },
+          onChange: ({ dataset: current }) => {
+            if (revision === id) dataset.value = current;
+          },
+        },
+      ],
+    };
+    props.grid.gridCharts = configuration;
+    await plugin.ready;
+    if (revision === id) {
+      dataset.value = plugin.connections[0]?.chart.getDataset();
+      status.value = '';
+    }
   } catch {
-    if (revision === id)
+    if (revision === id) {
+      dataset.value = undefined;
       status.value = 'Chart could not load for this selection.';
+    }
   }
 }
 watch(() => [props.series, type.value, props.dark], draw);
 onMounted(draw);
 onBeforeUnmount(() => {
   revision++;
-  provider?.destroy();
+  clearChart();
 });
 </script>
 
 <template>
-  <section class="fr-chart-panel" aria-label="Selection chart">
-    <header class="fr-chart-header" @mouseup.prevent @touchend.prevent>
+  <section
+    class="fr-chart-panel fr-selection-chart"
+    aria-label="Selection chart"
+    data-fr-keep-grid-range
+  >
+    <header class="fr-chart-header">
       <strong>Selected values</strong>
-      <span>Drag across numeric cells to update the chart</span>
-      <label class="fr-field"
-        >Type
-        <select v-model="type" aria-label="Chart type">
-          <option value="groupedColumn">Columns</option>
-          <option value="line">Line</option>
-        </select></label
-      >
-      <button type="button" class="fr-text-button" @click="emit('close')">
-        Close chart
-      </button>
+      <UiSegmentedControl
+        :value="type"
+        :options="types"
+        ariaLabel="Chart type"
+        role="radiogroup"
+        @change="type = $event === 'line' ? 'line' : 'groupedColumn'"
+      />
+      <UiIconButton
+        size="compact"
+        variant="ghost"
+        label="Close chart"
+        title="Close chart"
+        @click="emit('close')"
+        ><UiSvgIcon :svg="closeIcon" :size="14"
+      /></UiIconButton>
     </header>
     <p v-if="status" role="status">{{ status }}</p>
-    <div ref="container" class="fr-chart-canvas" />
+    <div class="fr-selection-chart-body">
+      <aside class="fr-selection-chart-rail" aria-label="Chart selection">
+        <template v-if="accounts.length">
+          <div class="fr-selection-chart-accounts">
+            <UiChip
+              v-for="account in accounts.slice(0, summaryLimit)"
+              :key="account.id"
+              >{{ account.label }}</UiChip
+            >
+            <span v-if="accounts.length > summaryLimit"
+              >+{{ accounts.length - summaryLimit }} accounts</span
+            >
+          </div>
+          <ul aria-label="Charted columns">
+            <li
+              v-for="column in columns.slice(0, summaryLimit)"
+              :key="column.id"
+            >
+              {{ column.label }}
+            </li>
+            <li v-if="columns.length > summaryLimit">
+              +{{ columns.length - summaryLimit }} columns
+            </li>
+          </ul>
+        </template>
+        <p>Drag across numeric cells to update the chart.</p>
+      </aside>
+      <div ref="container" class="fr-chart-canvas" />
+    </div>
   </section>
 </template>
+
+<style scoped>
+.fr-selection-chart .fr-chart-header > strong {
+  flex: 1;
+}
+.fr-selection-chart-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.fr-selection-chart-rail {
+  flex: 0 0 218px;
+  min-width: 0;
+  padding: 10px 14px;
+  border-inline-end: 1px solid var(--fr-line);
+  overflow: auto;
+}
+.fr-selection-chart-accounts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.fr-selection-chart-rail ul {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fr-selection-chart-rail li + li {
+  margin-top: 0;
+}
+.fr-selection-chart-rail p {
+  margin: 8px 0 0;
+  color: var(--fr-muted);
+  font-size: 11px;
+}
+.fr-selection-chart-body .fr-chart-canvas {
+  min-width: 0;
+}
+@media (max-width: 700px) {
+  .fr-selection-chart-body {
+    flex-direction: column;
+  }
+  .fr-selection-chart-rail {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 12px;
+    flex: none;
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--fr-line);
+  }
+  .fr-selection-chart-accounts,
+  .fr-selection-chart-rail ul {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .fr-selection-chart-rail ul {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+  }
+  .fr-selection-chart-rail p {
+    display: none;
+  }
+}
+</style>

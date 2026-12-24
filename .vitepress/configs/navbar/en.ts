@@ -37,6 +37,11 @@ export const navbarEn: DefaultTheme.NavItem[] = [
           activeMatch: '^/jsscheduler',
         },
         {
+          text: 'Financial Reporting',
+          link: '/financial-reporting',
+          activeMatch: '^/financial-reporting$',
+        },
+        {
           text: 'Frameworks',
           items: [
             {

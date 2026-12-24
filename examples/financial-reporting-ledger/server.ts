@@ -1,5 +1,6 @@
 import { createServer, type ServerResponse } from 'node:http';
 import { createFinancialModel } from '../../.vitepress/theme/components/financial-reporting/finance/index.ts';
+import { ledgerAccountFilter } from '../../.vitepress/theme/components/financial-reporting/ledger/ledger-accounts.ts';
 import {
   createLedgerProjection,
   ledgerSizes,
@@ -81,10 +82,17 @@ const server = createServer((request, response) => {
     const search = url.searchParams.get('search')?.trim() ?? '';
     if (search.length > 80)
       throw new RangeError('Search must be 80 characters or fewer');
+    const account = url.searchParams.get('account') ?? 'all';
+    const accountIds = ledgerAccountFilter(account);
     const order = readOrder(url.searchParams);
-    const key = JSON.stringify([size, search]);
+    const key = JSON.stringify([size, search, account]);
     if (key !== cachedQuery || !cachedProjection) {
-      cachedProjection = createLedgerProjection(ledger, size, search);
+      cachedProjection = createLedgerProjection(
+        ledger,
+        size,
+        search,
+        accountIds,
+      );
       cachedQuery = key;
     }
     write(response, 200, cachedProjection.load(skip, limit, order));

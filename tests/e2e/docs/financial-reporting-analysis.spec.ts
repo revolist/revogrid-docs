@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test';
+import { dropdown, selectDropdown } from './financial-reporting-ui';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import ExcelJS from 'exceljs';
 import type { PivotConfig } from '@revolist/pivot';
 import type { LedgerRow } from '../../../.vitepress/theme/components/financial-reporting/finance/types';
@@ -9,13 +10,22 @@ async function openReport(
   page: Page,
   report: 'pivot-analysis' | 'general-ledger',
 ) {
-  await page.goto(`/demo/financial-reporting-app?report=${report}`);
+  await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
+  await page.goto(`/demo/financial-reporting?report=${report}`);
   const region = page.getByRole('region', {
     name: report === 'pivot-analysis' ? 'Pivot analysis' : 'General ledger',
   });
-  const grid = region.locator('revo-grid');
+  const grid = region.locator(
+    report === 'pivot-analysis' ? 'revo-grid.pivot-grid' : 'revo-grid',
+  );
   await expect(grid.locator('revogr-data').first()).toBeAttached();
   return { region, grid };
+}
+
+function ledgerDataset(region: Locator, name: string) {
+  return region
+    .getByRole('radiogroup', { name: 'Ledger dataset' })
+    .getByRole('radio', { name, exact: true });
 }
 
 const layouts = [
@@ -43,7 +53,7 @@ for (const [label, rows, values] of layouts) {
     page,
   }) => {
     const { region, grid } = await openReport(page, 'pivot-analysis');
-    await region.getByRole('combobox', { name: 'Layout' }).selectOption(label);
+    await selectDropdown(dropdown(region, 'Layout'), label);
     await expect
       .poll(() =>
         grid.evaluate((el: HTMLRevoGridElement & { pivot: PivotConfig }) => ({
@@ -68,14 +78,15 @@ test('Pivot layout is saved across reload and the native field panel opens', asy
   page,
 }) => {
   const { region, grid } = await openReport(page, 'pivot-analysis');
-  const layout = region.getByRole('combobox', { name: 'Layout' });
-  await layout.selectOption('Expenses by Department');
+  const layout = dropdown(region, 'Layout');
+  await selectDropdown(layout, 'Expenses by Department');
   await region.getByRole('button', { name: 'Save layout' }).click();
-  await expect(region.getByRole('status')).toContainText('Pivot layout saved');
+  await expect(
+    region.getByText('Pivot layout saved on this browser.'),
+  ).toBeVisible();
   await page.reload();
-  await expect(layout).toHaveValue('Expenses by Department');
+  await expect(layout).toHaveAttribute('data-value', 'Expenses by Department');
   const button = region.getByRole('button', { name: 'Pivot fields' });
-  await button.click();
   const fieldPanel = region.getByRole('complementary', {
     name: 'Configure pivot fields',
   });
@@ -85,15 +96,15 @@ test('Pivot layout is saved across reload and the native field panel opens', asy
   await button.click();
   await expect(fieldPanel).toBeHidden();
   await expect(grid).toBeVisible();
+  await button.click();
+  await expect(fieldPanel).toBeVisible();
 });
 
 test('native Pivot workbook contains weighted gross margin and numeric financial amounts', async ({
   page,
 }) => {
   const { region, grid } = await openReport(page, 'pivot-analysis');
-  await region
-    .getByRole('combobox', { name: 'Layout' })
-    .selectOption('Profitability by Product');
+  await selectDropdown(dropdown(region, 'Layout'), 'Profitability by Product');
   await expect(grid.getByText('Grand Total Gross margin')).toBeVisible();
   const [download] = await Promise.all([
     page.waitForEvent('download'),
@@ -125,9 +136,10 @@ for (const size of [10_000, 100_000, 500_000]) {
     page,
   }) => {
     const { region, grid } = await openReport(page, 'general-ledger');
-    await region
-      .getByRole('combobox', { name: 'Dataset' })
-      .selectOption(String(size));
+    await ledgerDataset(
+      region,
+      `${size.toLocaleString('en-US')} postings`,
+    ).click();
     await expect(region.getByRole('status')).toContainText(
       `${size.toLocaleString('en-US')} postings`,
     );
@@ -143,15 +155,16 @@ for (const size of [10_000, 100_000, 500_000]) {
   });
 }
 
-test('ledger jumps to a distant million-row posting and drops stale blocks when size changes', async ({
+test('ledger jumps to a distant million-row posting and drops stale blocks after size and account changes', async ({
   page,
 }) => {
   const { region, grid } = await openReport(page, 'general-ledger');
-  const dataset = region.getByRole('combobox', { name: 'Dataset' });
-  await dataset.selectOption('1000000');
+  await ledgerDataset(region, '1,000,000 postings').click();
   await expect(region.getByRole('status')).toContainText('1,000,000 postings');
+  const options = region.getByRole('button', { name: 'Ledger options' });
   const target = region.getByRole('spinbutton', { name: 'Posting number' });
   const jump = region.getByRole('button', { name: 'Jump' });
+  await options.click();
   await target.fill('999950');
   await jump.click();
   await expect
@@ -163,9 +176,10 @@ test('ledger jumps to a distant million-row posting and drops stale blocks when 
     )
     .toMatch(/^JE-/);
   const activeGrid = await grid.elementHandle();
+  await options.click();
   await target.fill('501000');
   await jump.click();
-  await dataset.selectOption('100000');
+  await ledgerDataset(region, '100,000 postings').click();
   await expect(region.getByRole('status')).toContainText('100,000 postings');
   await expect
     .poll(() =>
@@ -180,6 +194,26 @@ test('ledger jumps to a distant million-row posting and drops stale blocks when 
       activeGrid,
     ),
   ).toBe(true);
+
+  await options.click();
+  await target.fill('95000');
+  await jump.click();
+  await selectDropdown(dropdown(region, 'Account'), 'Advertising');
+  await expect
+    .poll(() =>
+      grid.evaluate(async (element: LedgerGrid) => {
+        const source = await element.getSource();
+        return (
+          source.length > 128 &&
+          source.length < 100_000 &&
+          source[0]?.accountId === 'advertising' &&
+          source.every(
+            (row) => !row?.journalId || row.accountId === 'advertising',
+          )
+        );
+      }),
+    )
+    .toBe(true);
 });
 
 for (const size of ['book', '10000']) {
@@ -188,9 +222,7 @@ for (const size of ['book', '10000']) {
   }) => {
     const { region, grid } = await openReport(page, 'general-ledger');
     if (size !== 'book') {
-      await region
-        .getByRole('combobox', { name: 'Dataset' })
-        .selectOption(size);
+      await ledgerDataset(region, '10,000 postings').click();
       await expect(region.getByRole('status')).toContainText('10,000 postings');
     }
     const search = region.getByRole('searchbox', { name: 'Search ledger' });
@@ -217,30 +249,59 @@ test('scaled ledger finds a copied projected journal identifier', async ({
   page,
 }) => {
   const { region, grid } = await openReport(page, 'general-ledger');
-  await region
-    .getByRole('combobox', { name: 'Dataset' })
-    .selectOption('1000000');
+  await ledgerDataset(region, '1,000,000 postings').click();
   await expect(region.getByRole('status')).toContainText('1,000,000 postings');
   const journal = grid.getByText(/^JE-\d+-\d+$/, { exact: true }).first();
   const id = await journal.innerText();
+  const account = await grid.evaluate(
+    async (element: LedgerGrid) => (await element.getSource())[0].account,
+  );
   await region.getByRole('searchbox', { name: 'Search ledger' }).fill(id);
   await region.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(region.getByRole('status')).toHaveText('2 postings');
   await expect(grid.getByText(id, { exact: true })).toHaveCount(2);
+  await selectDropdown(dropdown(region, 'Account'), account);
+  await expect(region.getByRole('status')).toHaveText('1 posting');
+  const posting = grid.getByText(id, { exact: true });
+  await expect(posting).toHaveCount(1);
+  await posting.click();
+  await region.getByRole('button', { name: 'Inspect journal' }).click();
+  const details = region.getByRole('complementary', {
+    name: 'Journal details',
+  });
+  await expect(details.locator('dd')).toHaveCount(2);
+  await expect(details.getByText('Debits equal credits')).toBeVisible();
 });
 
-test('ledger inspection shows a balanced pair even after searching by a posting account', async ({
+test('ledger account and search filters keep the selected posting and its balanced journal visible', async ({
   page,
 }) => {
   const { region, grid } = await openReport(page, 'general-ledger');
-  await region
-    .getByRole('searchbox', { name: 'Search ledger' })
-    .fill('Cash and Cash Equivalents');
+  await selectDropdown(
+    dropdown(region, 'Account'),
+    'Cash and Cash Equivalents',
+  );
+  const context = region.getByRole('group', {
+    name: 'Selected ledger posting',
+  });
+  const firstPosting = grid
+    .getByRole('gridcell', { name: 'Cash and Cash Equivalents', exact: true })
+    .first();
+  await expect(firstPosting).toHaveText('Cash and Cash Equivalents');
+  const id = await grid.evaluate(async (element: LedgerGrid) => {
+    const source = await element.getSource();
+    return source.every(({ accountId }) => accountId === 'cash')
+      ? source[0]?.journalId
+      : undefined;
+  });
+  expect(id).toMatch(/^JE-/);
+  await firstPosting.click();
+  await expect(context.getByText(id!, { exact: true })).toBeVisible();
+  await region.getByRole('searchbox', { name: 'Search ledger' }).fill(id!);
+  await expect(context.getByText('Debits equal credits')).toBeVisible();
   await region.getByRole('button', { name: 'Search', exact: true }).click();
-  await expect(
-    grid.locator('[data-rgrow="0"][role="gridcell"]').nth(4),
-  ).toHaveText('Cash and Cash Equivalents');
-  await grid.locator('[data-rgrow="0"][role="gridcell"]').nth(4).click();
+  await expect(region.getByRole('status')).toHaveText('1 posting');
+  await firstPosting.click();
   await region.getByRole('button', { name: 'Inspect journal' }).click();
   const details = region.getByRole('complementary', {
     name: 'Journal details',
@@ -251,6 +312,130 @@ test('ledger inspection shows a balanced pair even after searching by a posting 
       (value.startsWith('(') ? -1 : 1) * Number(value.replace(/[^\d.]/g, '')),
   );
   expect(amounts[0] + amounts[1]).toBe(0);
-  await details.getByRole('button', { name: 'Close journal' }).click();
+  await expect(details).toBeFocused();
+  await details.press('Escape');
   await expect(details).toBeHidden();
+  await expect(
+    region.getByRole('button', { name: 'Inspect journal' }),
+  ).toBeFocused();
+});
+
+test('Pivot contributor dock queries monthly facts from the selected value', async ({
+  page,
+}) => {
+  const { region, grid } = await openReport(page, 'pivot-analysis');
+  const value = grid.getByRole('gridcell', { name: /\$[\d,]+/ }).first();
+  await value.click();
+  const inspect = region.getByRole('button', { name: 'Inspect contributors' });
+  await expect(inspect).toBeEnabled();
+  await inspect.click();
+  const dock = region.getByRole('region', { name: 'Pivot contributors' });
+  await expect(dock.getByText(/monthly source facts/)).toBeVisible();
+  await expect(
+    dock.getByRole('gridcell', { name: /2026-0[1-6]/ }).first(),
+  ).toBeVisible();
+  await selectDropdown(dropdown(region, 'Layout'), 'Expenses by Department');
+  await expect(dock).toHaveCount(0);
+});
+
+test('linked Pivot chart follows a change of business layout', async ({
+  page,
+}) => {
+  const { region } = await openReport(page, 'pivot-analysis');
+  const chart = region.getByRole('region', { name: 'Linked Pivot chart' });
+  await expect(chart.locator('.fr-chart-canvas svg').first()).toBeVisible();
+  await expect(
+    chart.getByText('North America', { exact: true }).first(),
+  ).toBeAttached();
+  await selectDropdown(dropdown(region, 'Layout'), 'Expenses by Department');
+  await expect(
+    chart.getByText('Engineering', { exact: true }).first(),
+  ).toBeAttached();
+  await region.getByRole('button', { name: 'Close Pivot chart' }).click();
+  await expect(chart).toHaveCount(0);
+  await region
+    .getByRole('button', { name: 'Chart Pivot', exact: true })
+    .click();
+  await expect(
+    chart.getByText('Engineering', { exact: true }).first(),
+  ).toBeAttached();
+});
+
+test('book scope debit and credit split the posted amounts and reconcile', async ({
+  page,
+}) => {
+  const { region, grid } = await openReport(page, 'general-ledger');
+  const scope = region.getByRole('group', {
+    name: 'Book scope reconciliation',
+  });
+  await expect(scope.getByText(/^Debit/)).toBeVisible();
+  await expect(scope.getByText(/^Credit/)).toBeVisible();
+  const totals = await grid.evaluate(async (element: HTMLRevoGridElement) => {
+    return (await element.getSource()).reduce(
+      (value, row) => {
+        value.debit += row.debit ?? 0;
+        value.credit += row.credit ?? 0;
+        value.posted += row.reportingAmount;
+        return value;
+      },
+      { debit: 0, credit: 0, posted: 0 },
+    );
+  });
+  expect(totals.debit).toBeGreaterThan(0);
+  expect(totals.debit).toBe(totals.credit);
+  expect(totals.debit - totals.credit).toBe(totals.posted);
+});
+
+test('mobile ledger keeps dataset switching and column tools available', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const { region, grid } = await openReport(page, 'general-ledger');
+  const book = ledgerDataset(region, 'Reconciled books');
+  await expect(book).toBeChecked();
+  await book.press('ArrowRight');
+  await expect(ledgerDataset(region, '10,000 postings')).toBeChecked();
+  await expect(region.getByRole('status')).toHaveText('10,000 postings');
+
+  const options = region.getByRole('button', { name: 'Ledger options' });
+  await options.click();
+  const dialog = region.getByRole('dialog', { name: 'Ledger options' });
+  await expect(
+    dialog.getByRole('spinbutton', { name: 'Posting number' }),
+  ).toBeVisible();
+  await dialog.getByRole('checkbox', { name: 'Pin date' }).uncheck();
+  await expect
+    .poll(() =>
+      grid.evaluate(
+        async (element: HTMLRevoGridElement) =>
+          (await element.getColumns()).find(({ prop }) => prop === 'date')?.pin,
+      ),
+    )
+    .toBeUndefined();
+  await page.keyboard.press('Escape');
+  await book.click();
+  await expect(
+    region.getByRole('group', { name: 'Book scope reconciliation' }),
+  ).toBeVisible();
+  await options.click();
+  await expect(
+    dialog.getByRole('button', { name: 'Export ledger XLSX' }),
+  ).toBeVisible();
+});
+
+test('Pivot period defaults to closed months and persists an independently chosen quarter', async ({
+  page,
+}) => {
+  const { region, grid } = await openReport(page, 'pivot-analysis');
+  const chooser = dropdown(region, 'Pivot period');
+  await expect(chooser).toHaveAttribute('data-value', 'ytd');
+  await expect(grid.getByText('Q2', { exact: true }).first()).toBeVisible();
+  await expect(grid.getByText('Q3', { exact: true })).toHaveCount(0);
+  await selectDropdown(chooser, 'FY 2026');
+  await expect(grid.getByText('Q3', { exact: true }).first()).toBeVisible();
+  await selectDropdown(chooser, 'Q3 2026');
+  await expect(grid.getByText('Q1', { exact: true })).toHaveCount(0);
+  await page.reload();
+  await expect(chooser).toHaveAttribute('data-value', 'q3');
+  await expect(grid.getByText('Q3', { exact: true }).first()).toBeVisible();
 });

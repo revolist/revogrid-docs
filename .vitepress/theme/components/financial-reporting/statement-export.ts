@@ -1,12 +1,18 @@
 import type {} from '@revolist/revogrid';
 import { ExportExcelPlugin } from '@revolist/revogrid-pro';
+import { balanceSheetPeriods } from './finance';
 import type {
   createFinancialModel,
   ReportOptions,
   ReportPeriod,
   ReportRow,
 } from './finance';
-import { MEASURES, type Preferences } from './report-state';
+import {
+  MEASURES,
+  reportComparison,
+  type Preferences,
+  type StatementId,
+} from './report-state';
 import { measureLabel, numericValue } from './statement-grid';
 
 function download(data: BlobPart, mime: string, name: string) {
@@ -63,13 +69,19 @@ export async function exportWorkbook({
   const workbook = new ExcelJS.Workbook();
   workbook.creator = 'Meridian Group | RevoGrid';
   const statements = [
-    ['Profit & Loss', 'profit-loss', options],
-    ['Balance Sheet', 'balance-sheet', options],
-    ['Cash Flow', 'cash-flow', options],
-    ['Budget Comparison', 'profit-loss', { ...options, comparison: 'budget' }],
+    ['Profit & Loss', 'profit-loss', prefs.comparison],
+    [
+      'Balance Sheet',
+      'balance-sheet',
+      reportComparison(prefs, 'balance-sheet'),
+    ],
+    ['Cash Flow', 'cash-flow', reportComparison(prefs, 'cash-flow')],
+    ['Budget Comparison', 'profit-loss', 'budget'],
   ] as const;
-  for (const [name, kind, reportOptions] of statements) {
-    const rows = model.report(kind, periods, reportOptions);
+  for (const [name, kind, comparison] of statements) {
+    const reportPeriods =
+      kind === 'balance-sheet' ? balanceSheetPeriods(periods) : periods;
+    const rows = model.report(kind, reportPeriods, { ...options, comparison });
     const sheet = workbook.addWorksheet(name, {
       views: [{ state: 'frozen', xSplit: 1, ySplit: 2 }],
       properties: {
@@ -79,7 +91,7 @@ export async function exportWorkbook({
     sheet.getColumn(1).width = 38;
     sheet.mergeCells(1, 1, 2, 1);
     sheet.getCell(1, 1).value = 'Account';
-    periods.forEach((period, periodIndex) => {
+    reportPeriods.forEach((period, periodIndex) => {
       const first = 2 + periodIndex * MEASURES.length;
       sheet.mergeCells(1, first, 1, first + MEASURES.length - 1);
       sheet.getCell(1, first).value = period.label;
@@ -91,8 +103,9 @@ export async function exportWorkbook({
         );
         sheet.getCell(2, col).value = measureLabel(
           measure,
-          { ...prefs, comparison: reportOptions.comparison ?? 'budget' },
+          { ...prefs, comparison },
           forecast,
+          kind,
         );
       });
     });
@@ -106,7 +119,7 @@ export async function exportWorkbook({
       };
     }
     for (const reportRow of rows) {
-      const values = periods.flatMap((period) =>
+      const values = reportPeriods.flatMap((period) =>
         MEASURES.map((measure) => numericValue(reportRow, period.id, measure)),
       );
       const row = sheet.addRow([reportRow.label, ...values]);
@@ -115,7 +128,7 @@ export async function exportWorkbook({
       row.font = {
         bold: reportRow.kind === 'group' || reportRow.kind === 'calculated',
       };
-      periods.forEach((period, index) => {
+      reportPeriods.forEach((period, index) => {
         MEASURES.forEach((measure, measureIndex) => {
           const cell = row.getCell(2 + index * MEASURES.length + measureIndex);
           cell.numFmt = excelFormat(reportRow, measure, currency);
@@ -182,6 +195,7 @@ export function exportCsv(
   rows: ReportRow[],
   periods: ReportPeriod[],
   prefs: Preferences,
+  view?: StatementId,
 ) {
   const line = (values: (string | number | null)[]) =>
     values
@@ -195,7 +209,7 @@ export function exportCsv(
           const forecast = rows.some(
             (row) => row.cells[period.id]?.basis === 'forecast',
           );
-          return `${period.label} ${measureLabel(measure, prefs, forecast)}`;
+          return `${period.label} ${measureLabel(measure, prefs, forecast, view)}`;
         }),
       ),
     ]),

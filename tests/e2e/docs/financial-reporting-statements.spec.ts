@@ -1,3 +1,10 @@
+import {
+  dropdown,
+  menu,
+  selectDropdown,
+  withDisplay,
+  withReportPopover,
+} from './financial-reporting-ui';
 import { expect, test, type Page } from '@playwright/test';
 import { readSheet } from 'read-excel-file/node';
 import type {} from '@revolist/revogrid';
@@ -7,13 +14,11 @@ import {
   makePeriods,
 } from '../../../.vitepress/theme/components/financial-reporting/finance/index';
 
-const appPath = '/demo/financial-reporting-app';
+const appPath = '/demo/financial-reporting';
 const navigation = (page: Page) =>
   page.getByRole('navigation', { name: 'Financial reports' });
 const statement = (page: Page) => page.locator('.fr-statement');
 const grid = (page: Page) => statement(page).locator('revo-grid');
-const option = (page: Page, name: string) =>
-  page.getByRole('combobox', { name, exact: true });
 const model = createFinancialModel();
 const periods = makePeriods('quarterly', 2026);
 const q2 = periods.find((period) => period.id === 'q2')!;
@@ -63,8 +68,8 @@ test('income statement opens with period groups and ordered hierarchy', async ({
 }) => {
   await open(page);
   await expect(
-    navigation(page).getByRole('link', { name: 'Profit & Loss' }),
-  ).toHaveAttribute('aria-current', 'page');
+    navigation(page).getByRole('button', { name: 'Profit & Loss' }),
+  ).toHaveAttribute('aria-pressed', 'true');
   for (const name of ['Q1 2026', 'Q2 2026', 'YTD 2026', 'FY 2026']) {
     await expect(
       grid(page).getByRole('columnheader', { name, exact: true }),
@@ -72,31 +77,55 @@ test('income statement opens with period groups and ordered hierarchy', async ({
   }
   await expect(
     page.getByRole('region', { name: 'Report highlights' }),
-  ).toContainText('73.15%');
-  await expect(
-    grid(page).getByRole('button', { name: 'Expand Product Revenue' }),
-  ).toBeVisible();
-  await grid(page)
-    .getByRole('button', { name: 'Expand Product Revenue' })
-    .click();
-  await expect(
-    grid(page).getByRole('gridcell', { name: 'Enterprise Subscriptions' }),
-  ).toBeVisible();
+  ).toContainText('73.2%');
+  const subscriptions = grid(page).getByRole('gridcell', {
+    name: 'Enterprise Subscriptions',
+  });
+  await expect(subscriptions).toBeVisible();
   await grid(page)
     .getByRole('button', { name: 'Collapse Product Revenue' })
     .click();
-  await expect(
-    grid(page).getByRole('gridcell', { name: 'Enterprise Subscriptions' }),
-  ).toHaveCount(0);
+  await expect(subscriptions).toHaveCount(0);
+  await grid(page)
+    .getByRole('button', { name: 'Expand Product Revenue' })
+    .click();
+  await expect(subscriptions).toBeVisible();
+});
+
+test('the variance bridge follows the selected subtotal and displays exact bridge values', async ({
+  page,
+}) => {
+  await open(page);
+  await selectCell(page, 'ebitda', 'q2:actual');
+  await page
+    .getByRole('button', { name: 'Variance bridge', exact: true })
+    .click();
+  const bridge = page.getByRole('region', { name: 'Variance bridge' });
+  const totals = bridge.getByRole('complementary', { name: 'Bridge totals' });
+  await expect(bridge).toContainText('EBITDA · Q2 2026');
+  await expect(totals).toContainText('Budget');
+  await expect(totals).toContainText('Actual');
+  await expect(totals).toContainText('Difference');
+  const ebitda = model
+    .report('profit-loss', [q2])
+    .find(({ id }) => id === 'ebitda')!.cells.q2;
+  for (const value of [ebitda.comparison, ebitda.actual, ebitda.variance]) {
+    await expect(totals).toContainText(
+      formatValue(value, { currency: 'USD', decimals: 2 }),
+    );
+  }
+  await expect(bridge.locator('.fr-chart-canvas svg').first()).toBeVisible();
+
+  await selectCell(page, 'net-income', 'q2:actual');
+  await expect(bridge).toContainText('Net Income · Q2 2026');
+  await expect(bridge.locator('.fr-chart-canvas svg').first()).toBeVisible();
+  await expect(bridge.getByRole('status')).toHaveCount(0);
 });
 
 test('quarterly advertising actual reconciles to filtered postings and a complete journal', async ({
   page,
 }) => {
   await open(page);
-  await grid(page)
-    .getByRole('button', { name: 'Expand Sales & Marketing' })
-    .click();
   const panel = await inspect(page, 'advertising', 'q2:actual');
   const drillRows = model.drill('advertising', q2).rows;
   const total = drillRows.reduce((sum, row) => sum + row.reportingAmount, 0);
@@ -114,8 +143,21 @@ test('quarterly advertising actual reconciles to filtered postings and a complet
   await expect(panel.getByText('No postings match this filter.')).toBeVisible();
   await vendor.fill(first.counterparty);
   await expect(panel.getByRole('status')).toContainText('Filtered movement');
+  const postings = panel.locator('revo-grid');
+  const postingFilter = await postings.evaluate(
+    async (element: HTMLRevoGridElement) =>
+      (await element.getSource()).map((entry) => entry.id),
+  );
   await panel.getByRole('button', { name: first.journalId }).first().click();
   await expect(panel.getByRole('status')).toContainText('2 posting lines');
+  const entry = panel.getByRole('region', { name: 'Selected journal' });
+  await expect(entry).toContainText('Debits equal credits');
+  await expect(entry).toContainText(first.reference);
+  expect(
+    await postings.evaluate(async (element: HTMLRevoGridElement) =>
+      (await element.getSource()).map((entry) => entry.id),
+    ),
+  ).toEqual(postingFilter);
   await panel.getByRole('button', { name: 'Back to transactions' }).click();
   await expect(vendor).toHaveValue(first.counterparty);
   await panel.press('Escape');
@@ -130,22 +172,30 @@ test('variance drill retains actual and budget and calculated ratio exposes inpu
 }) => {
   await open(page);
   let panel = await inspect(page, 'revenue', 'q2:variance');
-  await expect(panel.getByRole('button', { name: /^Actual/ })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
+  const drivers = panel.getByRole('region', { name: 'What drives it' });
+  await expect(drivers.getByRole('button').first()).toBeVisible();
+  await expect(
+    panel
+      .getByRole('region', { name: 'Monthly comparison trend' })
+      .locator('svg, canvas')
+      .first(),
+  ).toBeVisible();
+  const equation = panel.getByRole('group', { name: 'Calculation equation' });
+  await expect(
+    equation.getByRole('button', { name: /^Actual/ }),
+  ).toHaveAttribute('aria-pressed', 'true');
   const journal = model.drill('revenue', q2).rows[0].journalId;
   await panel
     .getByRole('button', { name: journal, exact: true })
     .first()
     .click();
   await expect(panel.getByRole('status')).toContainText('2 posting lines');
-  await panel.getByRole('button', { name: /^Budget/ }).click();
+  await equation.getByRole('button', { name: /^Budget/ }).click();
   await expect(panel.locator('revo-grid')).toHaveCount(0);
   await expect(
     panel.getByRole('heading', { name: 'Calculation breakdown' }),
   ).toBeVisible();
-  await panel.getByRole('button', { name: /^Actual/ }).click();
+  await equation.getByRole('button', { name: /^Actual/ }).click();
   await expect(panel.getByRole('status')).toContainText('postings');
   await expect(
     panel.getByRole('button', { name: 'Back to transactions' }),
@@ -155,61 +205,238 @@ test('variance drill retains actual and budget and calculated ratio exposes inpu
   await expect(panel.getByText('Gross Profit', { exact: true })).toBeVisible();
   await expect(panel.getByText('Revenue', { exact: true })).toBeVisible();
   await expect(panel.locator('.fr-inspector-value')).toContainText('%');
+  await panel.getByRole('button', { name: /^Gross Profit/ }).click();
+  await expect(
+    panel.getByRole('heading', { name: 'Gross Profit' }),
+  ).toBeVisible();
+  await expect(panel.getByText('−', { exact: true })).toBeVisible();
+  await panel
+    .getByRole('button', { name: /^Cost of Revenue/ })
+    .first()
+    .click();
+  await expect(
+    panel.getByRole('heading', { name: 'Cost of Revenue' }),
+  ).toBeVisible();
+  await equation.getByRole('button', { name: /^Cloud Infrastructure/ }).click();
+  await expect(
+    panel.getByRole('heading', { name: 'Cloud Infrastructure' }),
+  ).toBeVisible();
+  await panel
+    .getByRole('navigation', { name: 'Path to this value' })
+    .getByRole('button', { name: 'Cost of Revenue', exact: true })
+    .click();
+  await expect(
+    panel.getByRole('heading', { name: 'Cost of Revenue' }),
+  ).toBeVisible();
 });
 
 test('period expansion and currency scope survive report navigation and reload', async ({
   page,
 }) => {
   await open(page);
-  await option(page, 'Expand period into months').selectOption('q2');
+  await selectDropdown(
+    dropdown(page, 'Expand period into months'),
+    'Q2 2026 months',
+  );
   await expect(
     grid(page).getByRole('columnheader', { name: 'Apr 2026' }),
   ).toBeVisible();
   await expect(
     grid(page).getByRole('columnheader', { name: 'Jun 2026' }),
   ).toBeVisible();
-  await option(page, 'Reporting currency').selectOption('GBP');
-  await option(page, 'Fiscal year').selectOption('2025');
-  await navigation(page).getByRole('link', { name: 'Balance Sheet' }).click();
+  await withDisplay(page, async (option) => option('GBP').click());
+  await withReportPopover(page, 'Settings', (dialog) =>
+    selectDropdown(dropdown(dialog, 'Fiscal year'), '2025'),
+  );
+  await navigation(page).getByRole('button', { name: 'Balance Sheet' }).click();
   await expect(page).toHaveURL(/report=balance-sheet/);
-  await expect(option(page, 'Reporting currency')).toHaveValue('GBP');
-  await expect(option(page, 'Fiscal year')).toHaveValue('2025');
+  await withDisplay(page, async (option) =>
+    expect(option('GBP')).toBeChecked(),
+  );
+  await withReportPopover(page, 'Settings', (dialog) =>
+    expect(dropdown(dialog, 'Fiscal year')).toHaveAttribute(
+      'data-value',
+      '2025',
+    ),
+  );
   await page.reload();
   await expect(
-    statement(page).getByRole('heading', { name: 'Balance Sheet' }),
+    statement(page).getByRole('heading', { name: 'Cash and Cash Equivalents' }),
   ).toBeVisible();
-  await expect(option(page, 'Reporting currency')).toHaveValue('GBP');
-  await expect(option(page, 'Fiscal year')).toHaveValue('2025');
+  await withDisplay(page, async (option) =>
+    expect(option('GBP')).toBeChecked(),
+  );
+  await withReportPopover(page, 'Settings', (dialog) =>
+    expect(dropdown(dialog, 'Fiscal year')).toHaveAttribute(
+      'data-value',
+      '2025',
+    ),
+  );
 });
 
 test('a saved view restores filter, currency and period together', async ({
   page,
 }) => {
   await open(page);
-  await page
-    .locator('summary')
-    .filter({ hasText: /^Saved views/ })
-    .click();
-  await page.getByRole('button', { name: 'European Operations' }).click();
-  await expect(option(page, 'Reporting currency')).toHaveValue('EUR');
+  const views = menu(page, 'Saved views');
+  await expect(views).toHaveText('CFO Monthly Review');
+  await views.click();
+  const dialog = page.getByRole('dialog', { name: 'Saved views' });
+  const european = dialog.getByRole('button', { name: 'European Operations' });
+  await expect(european).toHaveAccessibleDescription(
+    'UK, Germany, France, in euros',
+  );
+  await european.click();
+  await expect(views).toHaveText('European Operations');
+  await expect(views).toBeFocused();
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'previous-year',
+  );
+  await withDisplay(page, async (option) =>
+    expect(option('EUR')).toBeChecked(),
+  );
   await expect(page.getByLabel('Active filters')).toContainText('Europe');
-  await option(page, 'Reporting period').selectOption('monthly');
+  await selectDropdown(dropdown(page, 'Reporting period'), 'Monthly');
+  await views.click();
+  await expect(european).toHaveAttribute('aria-pressed', 'true');
+  await dialog.getByRole('button', { name: 'Save current view' }).click();
+  await expect(
+    dialog.getByRole('textbox', { name: 'Name this view' }),
+  ).toBeFocused();
+  await dialog
+    .getByRole('textbox', { name: 'Name this view' })
+    .fill('European Operations');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(dialog.getByRole('status')).toHaveText(
+    'Use a name different from the preset names.',
+  );
   await page
     .getByRole('textbox', { name: 'Name this view' })
     .fill('Europe close');
   await page.getByRole('button', { name: 'Save', exact: true }).click();
-  await page.getByRole('button', { name: 'Reset report' }).click();
-  await expect(option(page, 'Reporting currency')).toHaveValue('USD');
-  await page.getByRole('button', { name: 'Europe close' }).click();
-  await expect(option(page, 'Reporting period')).toHaveValue('monthly');
-  await expect(option(page, 'Reporting currency')).toHaveValue('EUR');
+  await expect(views).toHaveText('Europe close');
+  await expect(views).toBeFocused();
+  await views.click();
+  await dialog.getByRole('button', { name: 'Reset report' }).click();
+  await withDisplay(page, async (option) =>
+    expect(option('USD')).toBeChecked(),
+  );
+  await views.click();
+  await dialog.getByRole('button', { name: 'Europe close' }).click();
+  await expect(dropdown(page, 'Reporting period')).toHaveAttribute(
+    'data-value',
+    'monthly',
+  );
+  await withDisplay(page, async (option) =>
+    expect(option('EUR')).toBeChecked(),
+  );
   await expect(page.getByLabel('Active filters')).toContainText('Europe');
+  await page.reload();
+  await expect(views).toHaveText('Europe close');
+});
+
+test('built-in views restore their report layout and comparison', async ({
+  page,
+}) => {
+  await open(page, 'balance-sheet');
+  const views = menu(page, 'Saved views');
+  const dialog = page.getByRole('dialog', { name: 'Saved views' });
+  async function apply(name: string) {
+    await views.click();
+    await dialog.getByRole('button', { name, exact: true }).click();
+    await expect(views).toHaveText(name);
+  }
+
+  await apply('Executive Summary');
+  await expect(page).toHaveURL(/[?&]report=profit-loss/);
+  await expect(dropdown(page, 'Reporting period')).toHaveAttribute(
+    'data-value',
+    'annual',
+  );
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'previous-year',
+  );
+  await expect(
+    grid(page).getByRole('button', { name: 'Expand Revenue' }),
+  ).toBeVisible();
+  await apply('Budget Variance Analysis');
+  await expect(dropdown(page, 'Reporting period')).toHaveAttribute(
+    'data-value',
+    'monthly',
+  );
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'budget',
+  );
+  await menu(page, 'Display').click();
+  await expect(page.getByRole('radio', { name: 'Heatmap' })).toBeChecked();
+  await page.keyboard.press('Escape');
+  await apply('Department Performance');
+  await expect(
+    grid(page).getByRole('button', { name: 'Expand Revenue' }),
+  ).toBeVisible();
+  await expect(
+    grid(page).getByRole('button', { name: 'Collapse Research & Development' }),
+  ).toBeVisible();
+  await apply('CFO Monthly Review');
+  await expect(dropdown(page, 'Reporting period')).toHaveAttribute(
+    'data-value',
+    'quarterly',
+  );
+  await expect(
+    grid(page).getByRole('button', { name: 'Collapse Revenue' }),
+  ).toBeVisible();
+});
+
+test('pre-existing saved views reopen with their original report preferences', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    localStorage.setItem(
+      'meridian-financial-reporting:v1:views',
+      JSON.stringify({
+        'Legacy year-end': { mode: 'annual', comparison: 'previous-year' },
+      }),
+    );
+  });
+  await open(page);
+  const views = menu(page, 'Saved views');
+  await views.click();
+  await page.getByRole('button', { name: 'Legacy year-end' }).click();
+  await expect(views).toHaveText('Legacy year-end');
+  await expect(dropdown(page, 'Reporting period')).toHaveAttribute(
+    'data-value',
+    'annual',
+  );
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'previous-year',
+  );
+  await page.reload();
+  await expect(views).toHaveText('Legacy year-end');
 });
 
 test('balance sheet opening and movement reconcile and cash flow shows selected calculation', async ({
   page,
 }) => {
   await open(page, 'balance-sheet');
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'previous-period',
+  );
+  await expect(
+    grid(page).getByRole('columnheader', { name: 'As of 30 Jun 2026' }),
+  ).toHaveCount(1);
+  await expect(
+    grid(page).getByRole('columnheader', { name: 'YTD 2026' }),
+  ).toHaveCount(0);
+  await expect(
+    grid(page)
+      .getByRole('columnheader', { name: 'Opening', exact: true })
+      .first(),
+  ).toBeVisible();
   const cashId = 'cash';
   const detail = model.drill(cashId, q2, {}, 'actual', 'balance-sheet');
   expect(
@@ -220,7 +447,20 @@ test('balance sheet opening and movement reconcile and cash flow shows selected 
   await expect(panel.getByText(/Opening balance/)).toContainText(
     formatValue(detail.opening, { currency: 'USD', decimals: 2 }),
   );
-  await navigation(page).getByRole('link', { name: 'Cash Flow' }).click();
+  panel = await inspect(page, cashId, 'q2:comparison');
+  await expect(
+    panel.getByText('Comparison balance As of 31 Mar 2026'),
+  ).toBeVisible();
+  await expect(panel.locator('.fr-inspector-value')).toContainText(
+    formatValue(detail.opening, { currency: 'USD', decimals: 2 }),
+  );
+  await selectDropdown(dropdown(page, 'Compare against'), 'Prior year');
+  await navigation(page).getByRole('button', { name: 'Cash Flow' }).click();
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'previous-year',
+  );
+  await selectDropdown(dropdown(page, 'Compare against'), 'Prior period');
   panel = await inspect(page, 'closing-cash', 'q2:actual');
   await expect(
     panel.getByRole('heading', { name: 'Calculation breakdown' }),
@@ -230,6 +470,16 @@ test('balance sheet opening and movement reconcile and cash flow shows selected 
   ).toBeVisible();
   await expect(panel.locator('.fr-inspector-value')).toContainText(
     formatValue(detail.total, { currency: 'USD', decimals: 2 }),
+  );
+  await navigation(page).getByRole('button', { name: 'Balance Sheet' }).click();
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'previous-year',
+  );
+  await navigation(page).getByRole('button', { name: 'Profit & Loss' }).click();
+  await expect(dropdown(page, 'Compare against')).toHaveAttribute(
+    'data-value',
+    'budget',
   );
 });
 
@@ -245,14 +495,27 @@ test('selection opens an integrated chart and updates the chart type', async ({
   await expect(
     chart.getByText('Chart could not load for this selection.'),
   ).toHaveCount(0);
-  await expect(chart.locator('svg,canvas').first()).toBeVisible();
+  const marks = chart.locator('.fr-chart-canvas').locator('svg, canvas');
+  await expect(marks.first()).toBeVisible();
   await expect(chart.getByText('No data in this range.')).toHaveCount(0);
   await expect(
     chart.getByText('Revenue', { exact: true }).first(),
   ).toBeVisible();
-  await option(page, 'Chart type').selectOption('line');
+  const summary = chart.getByRole('complementary', { name: 'Chart selection' });
+  await expect(summary).toContainText('Revenue');
+  await expect(summary).toContainText('Q2 2026 Actual');
+  await expect(summary).toContainText('Q2 2026 Budget');
+  await chart.getByRole('radio', { name: 'Lines' }).click();
+  await expect(chart.getByRole('radio', { name: 'Lines' })).toBeChecked();
   await expect(chart.getByText('Loading chart…')).toHaveCount(0);
-  await expect(chart.locator('svg,canvas').first()).toBeVisible();
+  await expect(marks.first()).toBeVisible();
+  await expect(
+    chart.getByText('Revenue', { exact: true }).first(),
+  ).toBeVisible();
+  await selectCell(page, 'ebitda', 'q1:actual');
+  await expect(summary).toContainText('EBITDA');
+  await expect(summary).toContainText('Q1 2026 Actual');
+  await expect(summary).not.toContainText('Q2 2026 Budget');
 });
 
 const expectedEuroRevenue =
@@ -262,12 +525,11 @@ const expectedEuroRevenue =
 
 async function openEuroExports(page: Page) {
   await open(page);
-  await option(page, 'Reporting currency').selectOption('EUR');
-  await option(page, 'Display scale').selectOption('thousands');
-  await statement(page)
-    .locator('summary')
-    .filter({ hasText: 'Export' })
-    .click();
+  await withDisplay(page, async (option) => {
+    await option('EUR').click();
+    await option('Thousands').click();
+  });
+  await menu(statement(page), 'Export').click();
 }
 
 test('native statement XLSX preserves unscaled values as numbers', async ({
@@ -306,6 +568,11 @@ test('financial workbook includes five worksheets with numeric amounts', async (
     expectedEuroRevenue,
   );
   expect(balance.some((row) => row[0] === 'Total Assets')).toBe(true);
+  expect(balance[0]).toContain('As of 30 Jun 2026');
+  expect(balance[0]).not.toContain('YTD 2026');
+  expect(balance[1]).toEqual(
+    expect.arrayContaining(['Closing', 'Opening', 'Change']),
+  );
   expect(
     typeof cash.find((row) => row[0] === 'Closing Cash Balance')?.[1],
   ).toBe('number');
@@ -320,33 +587,53 @@ test('local currency becomes available only for one entity and resets on consoli
   page,
 }) => {
   await open(page);
-  const currency = option(page, 'Reporting currency');
-  await expect(
-    currency.getByRole('option', { name: 'Local' }),
-  ).toHaveJSProperty('disabled', true);
-  await page
-    .locator('.fr-toolbar summary')
-    .filter({ hasText: 'Filters' })
-    .click();
+  const disabledLocal = () =>
+    withDisplay(page, async (option) => expect(option('Local')).toBeDisabled());
+  await disabledLocal();
+  await menu(page, 'Filters').click();
   await page.getByRole('checkbox', { name: 'Meridian UK Ltd.' }).check();
-  await currency.selectOption('local');
-  await expect(statement(page)).toContainText('GBP · millions');
+  await menu(page, 'Filters').click();
+  await withDisplay(page, async (option) => option('Local').click());
+  await expect(menu(page, 'Display')).toHaveText('GBP thousands');
+  await expect(statement(page)).toContainText('GBP · thousands');
+  await menu(page, 'Filters').click();
   await page.getByRole('checkbox', { name: 'Meridian DACH GmbH' }).check();
-  await expect(currency).toHaveValue('USD');
+  await menu(page, 'Filters').click();
+  await withDisplay(page, async (option) =>
+    expect(option('USD')).toBeChecked(),
+  );
+  await expect(menu(page, 'Display')).toHaveText('USD thousands');
+  await disabledLocal();
+});
+
+test('account expansion stays available beside search and inside compact Display', async ({
+  page,
+}) => {
+  await open(page);
+  const search = page.getByRole('searchbox', { name: 'Find account' });
+  const collapse = page.getByRole('button', { name: 'Collapse all accounts' });
+  const expand = page.getByRole('button', { name: 'Expand all accounts' });
+  await expect(search).toBeVisible();
+  await collapse.click();
   await expect(
-    currency.getByRole('option', { name: 'Local' }),
-  ).toHaveJSProperty('disabled', true);
+    grid(page).getByRole('button', { name: 'Expand Revenue', exact: true }),
+  ).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(search).toBeHidden();
+  await expect(expand).toBeHidden();
+  await menu(page, 'Display').click();
+  await expand.click();
+  await menu(page, 'Display').click();
+  await expect(
+    grid(page).getByRole('button', { name: 'Collapse Revenue', exact: true }),
+  ).toBeVisible();
 });
 
 test('account search reveals matches and preserves financial ancestors', async ({
   page,
 }) => {
   await open(page);
-  await page
-    .locator('.fr-toolbar summary')
-    .filter({ hasText: 'Filters' })
-    .click();
-  const search = page.getByRole('textbox', { name: 'Find account' });
+  const search = page.getByRole('searchbox', { name: 'Find account' });
   await search.fill('Advertising');
   await expect(
     grid(page).getByRole('gridcell', { name: 'Advertising', exact: true }),
@@ -363,7 +650,7 @@ test('account search reveals matches and preserves financial ancestors', async (
   );
   await search.clear();
   await expect(
-    grid(page).getByRole('button', { name: 'Expand Product Revenue' }),
+    grid(page).getByRole('button', { name: 'Collapse Product Revenue' }),
   ).toBeVisible();
 });
 
@@ -383,9 +670,94 @@ for (const viewport of [
     const bounds = await grid(page).boundingBox();
     expect(bounds?.width).toBeLessThanOrEqual(viewport.width);
     expect(bounds?.height).toBeGreaterThan(220);
-    await navigation(page).getByRole('link', { name: 'Cash Flow' }).click();
+    await navigation(page).getByRole('button', { name: 'Cash Flow' }).click();
     await expect(
-      statement(page).getByRole('heading', { name: 'Cash Flow' }),
+      statement(page).getByRole('heading', { name: 'Operating Activities' }),
     ).toBeVisible();
   });
 }
+
+test('closing a period expansion returns the inspector to a visible quarter', async ({
+  page,
+}) => {
+  await open(page);
+  await grid(page)
+    .getByRole('button', { name: 'Show months in Q2 2026' })
+    .click();
+  await selectCell(page, 'gross-margin', '2026-04:actual');
+  await expect(statement(page).locator('.fr-statement-title')).toContainText(
+    'Apr 2026',
+  );
+  await selectDropdown(
+    dropdown(page, 'Expand period into months'),
+    'Period groups',
+  );
+  await page.getByRole('button', { name: 'Inspect value' }).click();
+  const panel = page.getByRole('complementary', {
+    name: 'Financial value details',
+  });
+  await expect(
+    panel.getByRole('heading', { name: 'Advertising' }),
+  ).toBeVisible();
+  await expect(
+    panel.getByText('Q2 2026 · Actual', { exact: true }),
+  ).toBeVisible();
+});
+
+test('cash flow expands working capital and drills into its reconciled receivables movement', async ({
+  page,
+}) => {
+  await open(page, 'cash-flow');
+  const account = grid(page).getByRole('gridcell', {
+    name: 'Receivables',
+    exact: true,
+  });
+  await expect(account).toBeVisible();
+  await grid(page)
+    .getByRole('button', { name: 'Collapse Changes in Working Capital' })
+    .click();
+  await expect(account).toHaveCount(0);
+  await grid(page)
+    .getByRole('button', { name: 'Expand Changes in Working Capital' })
+    .click();
+  const panel = await inspect(page, 'working-receivables', 'q2:actual');
+  await expect(
+    panel.getByRole('heading', { name: 'Receivables', exact: true }),
+  ).toBeVisible();
+  await expect(
+    panel.getByRole('button', { name: /^JE-/ }).first(),
+  ).toBeVisible();
+});
+
+test('expanded months lead their quarter and open the matching account drill', async ({
+  page,
+}) => {
+  await open(page);
+  await selectDropdown(
+    dropdown(page, 'Expand period into months'),
+    'Q2 2026 months',
+  );
+  await expect(
+    grid(page).getByRole('columnheader', { name: 'Apr 2026' }),
+  ).toBeVisible();
+  const properties = await grid(page).evaluate(async (element) =>
+    (await (element as HTMLRevoGridElement).getColumns()).map(
+      ({ prop }) => prop,
+    ),
+  );
+  const summary = properties.indexOf('q2:actual');
+  expect(properties.slice(summary - 3, summary + 1)).toEqual([
+    '2026-04:actual',
+    '2026-05:actual',
+    '2026-06:actual',
+    'q2:actual',
+  ]);
+  await page.getByRole('button', { name: 'Inspect Apr actual' }).click();
+  const details = page.getByRole('complementary', {
+    name: 'Financial value details',
+  });
+  await expect(details).toContainText('Apr 2026');
+  await expect(
+    details.getByText('Cobalt Networks', { exact: true }).first(),
+  ).toBeVisible();
+});

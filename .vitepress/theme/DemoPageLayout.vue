@@ -64,6 +64,7 @@
             :data-ui-buttons="embeddedHeader || undefined"
           />
           <a
+            v-if="!hidePrimaryCta"
             :class="
               embeddedHeader
                 ? 'rv-btn rv-btn-lg rv-btn-primary'
@@ -143,7 +144,11 @@ interface EmbeddedHeaderSlots {
   actions: HTMLElement;
 }
 
-const props = defineProps<{ demoId: DemoId; embeddedHeader?: boolean }>();
+const props = defineProps<{
+  demoId: DemoId;
+  embeddedHeader?: boolean;
+  hidePrimaryCta?: boolean;
+}>();
 const embeddedHeaderSlots = shallowRef<EmbeddedHeaderSlots | null>(null);
 const setHeaderSlots = (slots: EmbeddedHeaderSlots) => {
   embeddedHeaderSlots.value = slots;

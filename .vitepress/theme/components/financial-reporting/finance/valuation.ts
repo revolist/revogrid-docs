@@ -15,7 +15,8 @@ import type {
   ReportPeriod,
   ReportView,
 } from './types.ts';
-import { calculate } from './statements.ts';
+import { calculate, workingCapitalComponents } from './statements.ts';
+import { forecastLocalAmount } from './forecast.ts';
 
 export const USD_RATES = { USD: 10_000, EUR: 10_850, GBP: 12_650 };
 export type Version = 'blended' | 'budget' | 'forecast' | 'actual';
@@ -23,13 +24,6 @@ export type Entries = Record<string, number>;
 const incomeSigns = Object.fromEntries(
   INCOME.map((account) => [account.id, isIncomeCredit(account) ? -1 : 1]),
 );
-const workingCapital = [
-  'receivables',
-  'inventory',
-  'prepaid-expenses',
-  'payables',
-  'accrued-expenses',
-];
 
 export function matchesEntity(entity: Entity, options: ReportOptions): boolean {
   return (
@@ -56,22 +50,6 @@ export function planningId(entityId: string, accountId: string): string {
 
 export function planningKey(rowId: string, month: string): string {
   return `${rowId}:${month}`;
-}
-
-export function scenarioAmount(
-  base: number,
-  credit: boolean,
-  scenario?: string,
-): number {
-  const optimistic = credit ? 10_850 : 9750;
-  const conservative = credit ? 9200 : 10_280;
-  const factor =
-    scenario === 'Optimistic'
-      ? optimistic
-      : scenario === 'Conservative'
-        ? conservative
-        : 10_220;
-  return mulDiv(base, factor);
 }
 
 export function matchesJournal(
@@ -103,19 +81,16 @@ export function journalAmount(
   );
   const override =
     journal.month > ACTUAL_THROUGH ? options.overrides?.[planId] : undefined;
-  let monthAmount = journal.plan;
-  if (version !== 'budget') {
-    monthAmount =
-      Number.isSafeInteger(override) &&
-      override! >= 0 &&
-      override! <= 10_000_000_000
-        ? override!
-        : scenarioAmount(
-            monthAmount,
-            isIncomeCredit(journal.account),
-            options.scenario,
-          );
-  }
+  const monthAmount =
+    version === 'budget'
+      ? journal.plan
+      : forecastLocalAmount(
+          journal.plan,
+          journal.account,
+          journal.month,
+          options,
+          override,
+        );
   return mulDiv(
     splitAmount(monthAmount, journal.piece, journal.pieces),
     journal.fraction,
@@ -281,9 +256,14 @@ export function statementValues(
     'opening-cash': opening.cash ?? 0,
     'net-income': netIncome,
     depreciation: earnings.depreciation,
-    'working-capital': -workingCapital.reduce(
-      (total, id) => total + (activity[id] ?? 0),
-      0,
+    ...Object.fromEntries(
+      workingCapitalComponents.map(({ id, accounts }) => [
+        id,
+        -accounts.reduce<number>(
+          (total, account) => total + (activity[account] ?? 0),
+          0,
+        ),
+      ]),
     ),
     capex: cashTypes['Capital expenditure'] ?? 0,
     disposals: cashTypes['Disposal at carrying value'] ?? 0,

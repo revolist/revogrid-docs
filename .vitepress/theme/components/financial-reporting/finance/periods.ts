@@ -1,4 +1,9 @@
-import type { Comparison, PeriodMode, ReportPeriod } from './types.ts';
+import type {
+  Comparison,
+  PeriodMode,
+  ReportPeriod,
+  ReportView,
+} from './types.ts';
 
 export const FIRST_MONTH = '2024-01';
 export const LAST_MONTH = '2026-12';
@@ -28,6 +33,7 @@ export function monthsBetween(start: string, end: string): string[] {
 }
 
 export const MONTHS = monthsBetween(FIRST_MONTH, LAST_MONTH);
+export const PLAN_ACTUAL_MONTHS = monthsBetween('2026-01', ACTUAL_THROUGH);
 export const FORECAST_MONTHS = monthsBetween(
   shiftMonth(ACTUAL_THROUGH, 1),
   LAST_MONTH,
@@ -105,7 +111,12 @@ export function makePeriods(mode: PeriodMode, year = 2026): ReportPeriod[] {
 export function comparisonPeriod(
   period: ReportPeriod,
   comparison: Comparison,
+  view?: ReportView,
 ): ReportPeriod {
+  if (view === 'balance-sheet' && comparison === 'previous-period') {
+    const opening = shiftMonth(period.start, -1);
+    return { ...period, start: opening, end: opening };
+  }
   const offset =
     comparison === 'previous-year'
       ? -12
@@ -119,4 +130,22 @@ export function comparisonPeriod(
         end: shiftMonth(period.end, offset),
       }
     : period;
+}
+
+const closingDate = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+export function balanceSheetPeriods(periods: readonly ReportPeriod[]) {
+  const seen = new Set<string>();
+  return periods.flatMap((period) => {
+    if (seen.has(period.end)) return [];
+    seen.add(period.end);
+    const [year, month] = period.end.split('-').map(Number);
+    const date = closingDate.format(new Date(Date.UTC(year, month, 0)));
+    return [{ ...period, label: `As of ${date}` }];
+  });
 }

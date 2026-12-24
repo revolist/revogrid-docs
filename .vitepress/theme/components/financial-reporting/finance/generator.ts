@@ -80,7 +80,6 @@ type Posting = Pick<
 >;
 
 function additionalPostings(entity: Entity, month: string): Posting[] {
-  const factor = entity.weight * 100;
   const treasury = (
     debit: string,
     credit: string,
@@ -89,7 +88,8 @@ function additionalPostings(entity: Entity, month: string): Posting[] {
   ): Posting => ({
     debit,
     credit,
-    amount: units * factor,
+    // The entity weight scales base-entity local units and converts to cents.
+    amount: units * entity.weight,
     type,
     department: 'Corporate',
   });

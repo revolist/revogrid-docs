@@ -1,5 +1,6 @@
 import { computed, onMounted, ref, watch } from 'vue';
-import type { ReportOptions } from './finance';
+import type { Comparison, ReportOptions } from './finance';
+import { STATEMENTS } from './finance/statements';
 
 export const REPORTS = [
   ['profit-loss', 'Profit & Loss'],
@@ -8,6 +9,7 @@ export const REPORTS = [
   ['budget-forecast', 'Budget & Forecast'],
   ['pivot-analysis', 'Pivot Analysis'],
   ['general-ledger', 'General Ledger'],
+  ['period-close', 'Period close'],
 ] as const;
 
 export type ReportId = (typeof REPORTS)[number][0];
@@ -17,6 +19,17 @@ export type StatementId = Extract<
 >;
 export type Mode = 'monthly' | 'quarterly' | 'annual' | 'ytd' | 'rolling';
 export type Scale = 'units' | 'thousands' | 'millions';
+export const VARIANCE_MODES = [
+  { value: 'highlight', label: 'Highlight' },
+  { value: 'bars', label: 'Bars' },
+  { value: 'heatmap', label: 'Heatmap' },
+  { value: 'off', label: 'Off' },
+] as const;
+export type VarianceMode = (typeof VARIANCE_MODES)[number]['value'];
+export type PeriodComparison = Extract<
+  Comparison,
+  'previous-year' | 'previous-period'
+>;
 export type Measure = 'actual' | 'comparison' | 'variance' | 'variancePercent';
 export const MEASURES: Measure[] = [
   'actual',
@@ -30,6 +43,8 @@ export interface Preferences {
   year: number;
   currency: NonNullable<ReportOptions['currency']>;
   comparison: NonNullable<ReportOptions['comparison']>;
+  balanceComparison: PeriodComparison;
+  cashComparison: PeriodComparison;
   entities: string[];
   departments: string[];
   region: string;
@@ -37,35 +52,32 @@ export interface Preferences {
   scale: Scale;
   decimals: number;
   zeroAsDash: boolean;
-  heat: boolean;
-  pinSummary: boolean;
+  varianceMode: VarianceMode;
+  pinLastPeriod: boolean;
   threshold: number;
   hidden: Measure[];
   collapsed: string[];
   widths: Record<string, number>;
 }
 
-export const DEFAULT_COLLAPSED = [
-  'product-revenue',
-  'research',
-  'sales',
-  'admin',
-];
+export const DEFAULT_COLLAPSED = ['cost-of-revenue', 'research', 'admin'];
 const defaults: Preferences = {
   mode: 'quarterly',
   year: 2026,
   currency: 'USD',
   comparison: 'budget',
+  balanceComparison: 'previous-period',
+  cashComparison: 'previous-year',
   entities: [],
   departments: [],
   region: '',
   query: '',
-  scale: 'millions',
-  decimals: 2,
+  scale: 'thousands',
+  decimals: 0,
   zeroAsDash: true,
-  heat: true,
-  pinSummary: false,
-  threshold: 1,
+  varianceMode: 'highlight',
+  pinLastPeriod: false,
+  threshold: 5,
   hidden: [],
   collapsed: DEFAULT_COLLAPSED,
   widths: {},
@@ -91,7 +103,12 @@ export function writeLocal(key: string, value: unknown) {
 
 function recover(value: unknown): Preferences {
   if (!value || typeof value !== 'object') return { ...defaults };
-  const saved = value as Partial<Preferences>;
+  const { heat, varianceBars, pinSummary, ...saved } = value as Partial<
+    Preferences & { heat: boolean; varianceBars: boolean; pinSummary: boolean }
+  >;
+  const varianceMode = VARIANCE_MODES.find(
+    (mode) => mode.value === saved.varianceMode,
+  )?.value;
   return {
     ...defaults,
     ...saved,
@@ -111,6 +128,14 @@ function recover(value: unknown): Preferences {
     ].includes(saved.comparison ?? '')
       ? saved.comparison!
       : defaults.comparison,
+    balanceComparison:
+      saved.balanceComparison === 'previous-year'
+        ? saved.balanceComparison
+        : defaults.balanceComparison,
+    cashComparison:
+      saved.cashComparison === 'previous-period'
+        ? saved.cashComparison
+        : defaults.cashComparison,
     scale: ['units', 'thousands', 'millions'].includes(saved.scale ?? '')
       ? saved.scale!
       : defaults.scale,
@@ -132,8 +157,17 @@ function recover(value: unknown): Preferences {
       typeof saved.zeroAsDash === 'boolean'
         ? saved.zeroAsDash
         : defaults.zeroAsDash,
-    heat: typeof saved.heat === 'boolean' ? saved.heat : defaults.heat,
-    pinSummary: saved.pinSummary === true,
+    varianceMode:
+      varianceMode ??
+      (heat === false
+        ? 'off'
+        : varianceBars === true
+          ? 'bars'
+          : defaults.varianceMode),
+    pinLastPeriod:
+      typeof saved.pinLastPeriod === 'boolean'
+        ? saved.pinLastPeriod
+        : pinSummary === true,
     hidden: stringList(saved.hidden).filter((entry): entry is Measure =>
       MEASURES.includes(entry as Measure),
     ),
@@ -148,6 +182,12 @@ function recover(value: unknown): Preferences {
   };
 }
 
+export function reportComparison(prefs: Preferences, view?: StatementId) {
+  if (view === 'balance-sheet') return prefs.balanceComparison;
+  if (view === 'cash-flow') return prefs.cashComparison;
+  return prefs.comparison;
+}
+
 function stringList(value: unknown): string[] {
   return Array.isArray(value)
     ? value.filter((item): item is string => typeof item === 'string')
@@ -159,50 +199,111 @@ function reportFromUrl(): ReportId {
   return REPORTS.find(([id]) => id === name)?.[0] ?? 'profit-loss';
 }
 
-const presets: Record<string, Partial<Preferences>> = {
+const profitLossGroups = STATEMENTS['profit-loss']
+  .filter((row) => row.kind === 'group')
+  .map((row) => row.id);
+const presets: Record<
+  string,
+  { description: string; preferences: Partial<Preferences> }
+> = {
   'Executive Summary': {
-    collapsed: DEFAULT_COLLAPSED,
-    mode: 'quarterly',
-    scale: 'millions',
+    description: 'Three years, in millions',
+    preferences: {
+      collapsed: profitLossGroups,
+      comparison: 'previous-year',
+      mode: 'annual',
+      scale: 'millions',
+    },
   },
-  'CFO Monthly Review': { mode: 'monthly', scale: 'thousands' },
+  'CFO Monthly Review': {
+    description: 'Quarters against budget',
+    preferences: {},
+  },
   'Department Performance': {
-    mode: 'quarterly',
-    collapsed: [],
-    scale: 'thousands',
+    description: 'Operating expense detail',
+    preferences: {
+      collapsed: ['revenue', 'product-revenue', 'cost-of-revenue'],
+    },
   },
   'European Operations': {
-    region: 'Europe',
-    currency: 'EUR',
-    scale: 'thousands',
+    description: 'UK, Germany, France, in euros',
+    preferences: {
+      comparison: 'previous-year',
+      region: 'Europe',
+      currency: 'EUR',
+    },
   },
   'Budget Variance Analysis': {
-    comparison: 'budget',
-    hidden: ['comparison'],
-    threshold: 5,
+    description: 'Every month, with a heatmap',
+    preferences: {
+      mode: 'monthly',
+      collapsed: ['research', 'admin'],
+      varianceMode: 'heatmap',
+    },
   },
 };
 
-export function useReportState() {
+export interface ViewOption {
+  name: string;
+  description: string;
+}
+
+interface SavedView {
+  preferences: Preferences;
+  report?: ReportId;
+}
+
+function recoverView(value: unknown): SavedView {
+  // The original storage format wrote preferences directly.
+  if (!value || typeof value !== 'object' || !('preferences' in value)) {
+    return { preferences: recover(value) };
+  }
+  const { preferences, report } = value as Partial<SavedView>;
+  return {
+    preferences: recover(preferences),
+    report: REPORTS.find(([id]) => id === report)?.[0],
+  };
+}
+
+export function useReportState(syncUrl = true) {
   const report = ref<ReportId>('profit-loss');
   const preferences = ref<Preferences>({ ...defaults });
-  const saved = ref<Record<string, Preferences>>({});
-  const viewNames = computed(() => [
-    ...Object.keys(presets),
-    ...Object.keys(saved.value),
+  const saved = ref<Record<string, SavedView>>({});
+  const activeView = ref<string | null>(null);
+  const views = computed<ViewOption[]>(() => [
+    ...Object.entries(presets).map(([name, { description }]) => ({
+      name,
+      description,
+    })),
+    ...Object.keys(saved.value).map((name) => ({ name, description: 'Yours' })),
   ]);
   function syncReport() {
-    report.value = reportFromUrl();
+    const next = reportFromUrl();
+    if (report.value !== next) activeView.value = null;
+    report.value = next;
   }
 
   onMounted(() => {
-    syncReport();
-    preferences.value = recover(readLocal('preferences', {}));
+    if (syncUrl) syncReport();
+    const savedPreferences = readLocal<unknown>('preferences', null);
+    preferences.value = recover(savedPreferences);
     const data = readLocal<unknown>('views', {});
     if (data && typeof data === 'object' && !Array.isArray(data)) {
       saved.value = Object.fromEntries(
-        Object.entries(data).map(([name, value]) => [name, recover(value)]),
+        Object.entries(data).map(([name, value]) => [name, recoverView(value)]),
       );
+    }
+    const restored = readLocal<{ name: string; report: ReportId } | null>(
+      'active-view',
+      savedPreferences === null
+        ? { name: 'CFO Monthly Review', report: 'profit-loss' }
+        : null,
+    );
+    if (
+      restored?.report === report.value &&
+      views.value.some((view) => view.name === restored.name)
+    ) {
+      activeView.value = restored.name;
     }
   });
 
@@ -210,10 +311,15 @@ export function useReportState() {
     deep: true,
   });
   watch(saved, (value) => writeLocal('views', value), { deep: true });
+  watch([activeView, report], ([name, report]) =>
+    writeLocal('active-view', name ? { name, report } : null),
+  );
 
   function selectReport(id: ReportId) {
     if (report.value === id) return;
     report.value = id;
+    activeView.value = null;
+    if (!syncUrl) return;
     const url = new URL(location.href);
     url.searchParams.set('report', id);
     history.pushState(history.state, '', url);
@@ -222,27 +328,41 @@ export function useReportState() {
   function saveView(name: string) {
     const trimmed = name.trim().slice(0, 48);
     if (!trimmed || Object.hasOwn(presets, trimmed)) return false;
-    saved.value = { ...saved.value, [trimmed]: recover(preferences.value) };
+    saved.value = {
+      ...saved.value,
+      [trimmed]: {
+        preferences: recover(preferences.value),
+        report: report.value,
+      },
+    };
+    activeView.value = trimmed;
     return true;
   }
 
   function applyView(name: string) {
-    if (Object.hasOwn(saved.value, name))
-      preferences.value = recover(saved.value[name]);
-    else if (Object.hasOwn(presets, name))
-      preferences.value = recover({ ...defaults, ...presets[name] });
+    if (Object.hasOwn(saved.value, name)) {
+      const { preferences: settings, report: target } = saved.value[name];
+      if (target) selectReport(target);
+      preferences.value = recover(settings);
+    } else if (Object.hasOwn(presets, name)) {
+      selectReport('profit-loss');
+      preferences.value = recover(presets[name].preferences);
+    } else return;
+    activeView.value = name;
   }
 
   return {
     report,
     preferences,
-    viewNames,
+    views,
+    activeView,
     syncReport,
     selectReport,
     saveView,
     applyView,
     reset: () => {
       preferences.value = { ...defaults };
+      activeView.value = null;
     },
   };
 }

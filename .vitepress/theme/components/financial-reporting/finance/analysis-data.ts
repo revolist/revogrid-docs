@@ -1,5 +1,9 @@
 import { ENTITIES, INCOME, isIncomeCredit } from './accounts.ts';
-import { ACTUAL_THROUGH, FORECAST_MONTHS } from './periods.ts';
+import {
+  ACTUAL_THROUGH,
+  FORECAST_MONTHS,
+  PLAN_ACTUAL_MONTHS,
+} from './periods.ts';
 import {
   matchesEntity,
   matchesJournal,
@@ -7,10 +11,10 @@ import {
   planningId,
   planningKey,
   reportingCurrency,
-  scenarioAmount,
   translate,
 } from './valuation.ts';
 import type { Journal } from './generator.ts';
+import { forecastLocalAmount } from './forecast.ts';
 import type {
   PivotFact,
   PlanningRow,
@@ -23,18 +27,19 @@ export function makePlanning(
   journals: readonly Journal[],
 ): PlanningRow[] {
   const planned = new Map<string, number>();
-  const lastActual = new Map<string, number>();
+  const actual = new Map<string, number>();
   for (const journal of journals) {
     if (!journal.account) continue;
     const id = planningId(journal.entity.id, journal.account.id);
-    if (journal.month > ACTUAL_THROUGH)
-      planned.set(planningKey(id, journal.month), journal.plan);
+    const key = planningKey(id, journal.month);
+    if (journal.month > ACTUAL_THROUGH) planned.set(key, journal.plan);
     if (
-      journal.month === ACTUAL_THROUGH &&
+      journal.month >= PLAN_ACTUAL_MONTHS[0] &&
+      journal.month <= ACTUAL_THROUGH &&
       (journal.debit === journal.account.id ||
         journal.credit === journal.account.id)
     ) {
-      lastActual.set(id, (lastActual.get(id) ?? 0) + journal.amount);
+      actual.set(key, (actual.get(key) ?? 0) + journal.amount);
     }
   }
   return ENTITIES.filter((entity) => matchesEntity(entity, options)).flatMap(
@@ -50,19 +55,20 @@ export function makePlanning(
         for (const month of FORECAST_MONTHS) {
           const key = planningKey(id, month);
           const plan = planned.get(key) ?? 0;
-          baseline[month] = scenarioAmount(
+          baseline[month] = forecastLocalAmount(
             plan,
-            isIncomeCredit(account),
-            'Base Case',
+            account,
+            month,
+            {},
+            undefined,
           );
-          const override = options.overrides?.[key];
-          values[month] =
-            typeof override === 'number' &&
-            Number.isSafeInteger(override) &&
-            override >= 0 &&
-            override <= 10_000_000_000
-              ? override
-              : scenarioAmount(plan, isIncomeCredit(account), options.scenario);
+          values[month] = forecastLocalAmount(
+            plan,
+            account,
+            month,
+            options,
+            options.overrides?.[key],
+          );
         }
         return {
           id,
@@ -74,7 +80,12 @@ export function makePlanning(
           department: account.department,
           values,
           baseline,
-          historical: { [ACTUAL_THROUGH]: lastActual.get(id) ?? 0 },
+          historical: Object.fromEntries(
+            PLAN_ACTUAL_MONTHS.map((month) => [
+              month,
+              actual.get(planningKey(id, month)) ?? 0,
+            ]),
+          ),
         };
       }),
   );

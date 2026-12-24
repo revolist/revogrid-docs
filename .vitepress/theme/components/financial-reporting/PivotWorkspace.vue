@@ -1,11 +1,37 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, shallowRef, watch } from 'vue';
+import {
+  computed,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  shallowRef,
+  watch,
+} from 'vue';
 import RevoGrid from '@revolist/vue3-datagrid';
-import { PivotPlugin, type PivotConfig } from '@revolist/pivot';
+import {
+  PivotPlugin,
+  PivotChartsPlugin,
+  type PivotChartRef,
+  resolvePivotContextMenuContext,
+  type PivotConfig,
+  type PivotDrilldownCellRef,
+  type PivotDrilldownResponse,
+} from '@revolist/pivot';
+import type { ColumnData, FocusAfterRenderEvent } from '@revolist/revogrid';
+import {
+  Button as UiButton,
+  SegmentedControl as UiSegmentedControl,
+} from '@revolist/ui/vue';
 import '@revolist/pivot/styles.css';
-import { vRvControl } from '@revolist/ui/vue-control';
-import { reportingCurrency, type createFinancialModel } from './finance';
-import type { ReportOptions, ReportPeriod } from './finance/types';
+import FinancialSelect from './FinancialSelect.vue';
+import FinancialDock from './FinancialDock.vue';
+import {
+  makePeriods,
+  reportingCurrency,
+  type createFinancialModel,
+} from './finance';
+import type { ReportOptions } from './finance/types';
+import { readLocal, writeLocal } from './report-state';
 import {
   createPivotLayout,
   formatPivotLayout,
@@ -18,20 +44,111 @@ import {
 const props = defineProps<{
   model: ReturnType<typeof createFinancialModel>;
   options: ReportOptions;
-  period?: ReportPeriod;
+  fiscalYear: number;
   dark: boolean;
+  compact: boolean;
 }>();
 
 const storageKey = 'meridian-pivot-layout-v1';
+const periodKey = 'pivot-period';
+const periodId = ref(readLocal(periodKey, 'ytd'));
+const periods = computed(() => {
+  const months = makePeriods('monthly', props.fiscalYear);
+  const quarters = Array.from({ length: 4 }, (_, index) => ({
+    id: `q${index + 1}`,
+    label: `Q${index + 1} ${props.fiscalYear}`,
+    start: months[index * 3].start,
+    end: months[index * 3 + 2].end,
+  }));
+  return [
+    makePeriods('ytd', props.fiscalYear).at(-1)!,
+    ...quarters,
+    makePeriods('annual', props.fiscalYear).at(-1)!,
+    makePeriods('rolling', props.fiscalYear).at(-1)!,
+  ];
+});
+const period = computed(() => {
+  const id =
+    periodId.value === 'fy' ? `fy-${props.fiscalYear}` : periodId.value;
+  return (
+    periods.value.find((candidate) => candidate.id === id) ?? periods.value[0]
+  );
+});
+const periodChoices = computed(() =>
+  periods.value.map(({ id, label }) => ({
+    value: id === `fy-${props.fiscalYear}` ? 'fy' : id,
+    label,
+  })),
+);
+const periodSelection = computed({
+  get: () =>
+    period.value.id === `fy-${props.fiscalYear}` ? 'fy' : period.value.id,
+  set: (value: string) => {
+    periodId.value = value;
+  },
+});
+watch(periodId, (value) => writeLocal(periodKey, value));
 const preset = ref<PivotPreset>('Revenue by Region');
+const presets = (Object.keys(pivotPresets) as PivotPreset[]).map((value) => ({
+  value,
+  label: value,
+}));
 const layout = shallowRef<PivotLayout>();
 const activeLayout = shallowRef<PivotLayout>();
 const grid = ref<{ $el: HTMLRevoGridElement }>();
 const fieldsHost = ref<HTMLElement>();
-const showingFields = ref(false);
+const showingFields = ref(!props.compact);
 const announcement = ref('');
-const plugins = [PivotPlugin];
-const source = computed(() => props.model.pivot(props.options, props.period));
+const plugins = [PivotPlugin, PivotChartsPlugin];
+const chartHost = ref<HTMLElement>();
+const chartOpen = ref(!props.compact);
+const dockHeight = ref(300);
+const gridReady = ref(false);
+const chartStatus = ref('');
+const chartTypes = [
+  { value: 'groupedColumn', label: 'Columns' },
+  { value: 'line', label: 'Lines' },
+];
+const chartType = ref<'groupedColumn' | 'line'>('groupedColumn');
+let linkedChart: PivotChartRef | undefined;
+let chartRevision = 0;
+
+const selected = shallowRef<{
+  cell: PivotDrilldownCellRef;
+  label: string;
+  measure: string;
+}>();
+const contributors = shallowRef<PivotDrilldownResponse>();
+const contributorsOpen = ref(false);
+const contributorsStatus = ref('');
+const contributorOffset = ref(0);
+const contributorPageSize = 100;
+let contributorRequest: AbortController | undefined;
+const contributorDimensions = [
+  'month',
+  'entity',
+  'department',
+  'account',
+  'product',
+  'revenue',
+  'expenses',
+  'budget',
+  'forecast',
+  'grossProfit',
+];
+const contributorColumns = computed<ColumnData>(() => {
+  const keys = [
+    ...new Set([...contributorDimensions, selected.value?.measure ?? 'actual']),
+  ];
+  return keys.map((prop) => ({
+    prop,
+    name: pivotFields.find((field) => field.prop === prop)?.name ?? prop,
+    size: prop === 'entity' || prop === 'account' ? 170 : 115,
+    pin: prop === 'month' ? 'colPinStart' : undefined,
+    readonly: true,
+  }));
+});
+const source = computed(() => props.model.pivot(props.options, period.value));
 const currency = computed(() => reportingCurrency(props.options));
 watch(currency, () => {
   layout.value = activeLayout.value ?? layout.value;
@@ -47,12 +164,172 @@ const pivot = computed<PivotConfig>(() => ({
   collapsed: true,
   groupAggregations: true,
   totals: { grandTotal: true, subtotals: true },
-  hasConfigurator: showingFields.value,
+  hasConfigurator: showingFields.value && !!fieldsHost.value,
   mountTo: showingFields.value ? fieldsHost.value : undefined,
 }));
 
-function applyPreset(event: Event) {
-  preset.value = (event.target as HTMLSelectElement).value as PivotPreset;
+let focusRevision = 0;
+async function focusValue(event: CustomEvent<FocusAfterRenderEvent>) {
+  const request = ++focusRevision;
+  const element = grid.value?.$el;
+  const { model, column, rowIndex, colIndex, rowType, colType } = event.detail;
+  if (!element || !model || !column) return invalidateContributors();
+  const [instances, providers] = await Promise.all([
+    element.getPlugins(),
+    element.getProviders(),
+  ]);
+  if (request !== focusRevision) return;
+  const plugin = instances.find((item) => item instanceof PivotPlugin);
+  const snapshot = plugin?.getRuntimeSnapshot();
+  const context =
+    snapshot &&
+    providers &&
+    resolvePivotContextMenuContext(
+      {
+        target: 'row',
+        revogrid: element,
+        triggerElement: element,
+        providers,
+        cell: {
+          prop: column.prop,
+          model,
+          column,
+          rowIndex,
+          colIndex,
+          type: rowType,
+          colType,
+          value: model[column.prop],
+        },
+      },
+      snapshot,
+    );
+  if (!context?.rowMeta || !context.columnMeta || !context.measure)
+    return invalidateContributors();
+  const { rowMeta: row, columnMeta, measure } = context;
+
+  selected.value = {
+    cell: {
+      rowPath: [...row.path],
+      columnPath: [...columnMeta.path],
+      dataIndex: context.valueIndex,
+    },
+    label: [...row.labels, ...columnMeta.labels, measure.label].join(' · '),
+    measure: String(measure.prop),
+  };
+  if (contributorsOpen.value) void loadContributors();
+}
+
+watch(source, invalidateContributors);
+
+function closeContributors() {
+  contributorRequest?.abort();
+  contributorsOpen.value = false;
+  contributors.value = undefined;
+}
+
+function invalidateContributors() {
+  focusRevision++;
+  selected.value = undefined;
+  closeContributors();
+}
+
+async function loadContributors(offset = 0) {
+  const target = selected.value;
+  if (!target) return;
+  if (chartOpen.value) closeLinkedChart();
+  contributorRequest?.abort();
+  const controller = new AbortController();
+  contributorRequest = controller;
+  contributorsOpen.value = true;
+  contributors.value = undefined;
+  contributorsStatus.value = 'Loading contributors…';
+  try {
+    const instances = await grid.value?.$el.getPlugins();
+    const plugin = instances?.find((item) => item instanceof PivotPlugin);
+    if (!plugin || controller.signal.aborted) return;
+    const result = await plugin.loadPivotDrilldown({
+      cell: target.cell,
+      offset,
+      limit: contributorPageSize,
+      signal: controller.signal,
+    });
+    if (controller.signal.aborted) return;
+    contributorOffset.value = offset;
+    contributors.value = result;
+    contributorsStatus.value = result.totalCount
+      ? ''
+      : 'No source facts match this value.';
+  } catch {
+    if (!controller.signal.aborted)
+      contributorsStatus.value =
+        'Contributors could not be loaded for this value.';
+  }
+}
+
+function closeLinkedChart() {
+  chartRevision++;
+  linkedChart?.destroy();
+  linkedChart = undefined;
+  chartOpen.value = false;
+  chartStatus.value = '';
+}
+function toggleChart() {
+  if (chartOpen.value) closeLinkedChart();
+  else {
+    closeContributors();
+    chartOpen.value = true;
+  }
+}
+
+async function drawLinkedChart(host: HTMLElement | undefined) {
+  const request = ++chartRevision;
+  if (!host || !gridReady.value) return;
+  const element = grid.value?.$el;
+  if (!element) return;
+  chartStatus.value = 'Loading Pivot chart…';
+  try {
+    const [instances, { createPivotChartsRenderer }] = await Promise.all([
+      element.getPlugins(),
+      import('@revolist/pivot/charts'),
+    ]);
+    if (request !== chartRevision) return;
+    const plugin = instances.find((item) => item instanceof PivotChartsPlugin);
+    if (!plugin) throw new Error('Pivot Charts unavailable');
+    element.pivotCharts = { renderer: createPivotChartsRenderer() };
+    const chart = await plugin.createChart({
+      container: host,
+      chartType: chartType.value,
+      linked: true,
+      theme: props.dark ? 'dark' : 'light',
+      presentation: { title: 'Financial performance by Pivot layout' },
+    });
+    if (request !== chartRevision) chart.destroy();
+    else {
+      linkedChart = chart;
+      chartStatus.value = '';
+    }
+  } catch {
+    if (request === chartRevision)
+      chartStatus.value = 'This Pivot layout could not be charted.';
+  }
+}
+watch([chartHost, gridReady], ([host]) => drawLinkedChart(host), {
+  flush: 'post',
+});
+watch([() => props.dark, chartType], ([dark, type]) => {
+  void linkedChart
+    ?.update({ theme: dark ? 'dark' : 'light', chartType: type })
+    .catch(() => {
+      closeLinkedChart();
+    });
+});
+onBeforeUnmount(() => {
+  invalidateContributors();
+  closeLinkedChart();
+});
+
+function applyPreset(value: PivotPreset) {
+  preset.value = value;
   layout.value = undefined;
   activeLayout.value = undefined;
   announcement.value = '';
@@ -144,29 +421,49 @@ onMounted(() => {
 <template>
   <section class="financial-pivot-workspace" aria-label="Pivot analysis">
     <div class="workspace-controls">
-      <label>
+      <div class="fr-field">
         Layout
-        <select v-rv-control :value="preset" @change="applyPreset">
-          <option v-for="(_, name) in pivotPresets" :key="name" :value="name">
-            {{ name }}
-          </option>
-        </select>
-      </label>
-      <button
-        v-rv-control
+        <FinancialSelect
+          :model-value="preset"
+          label="Layout"
+          :source="presets"
+          @update:model-value="applyPreset"
+        />
+      </div>
+      <div class="fr-field">
+        Period
+        <FinancialSelect
+          v-model="periodSelection"
+          label="Pivot period"
+          :source="periodChoices"
+        />
+      </div>
+      <UiButton
+        size="compact"
         type="button"
         :aria-expanded="showingFields"
         @click="toggleFields"
       >
         Pivot fields
-      </button>
-      <button v-rv-control type="button" @click="saveLayout">
+      </UiButton>
+      <UiButton size="compact" type="button" @click="saveLayout">
         Save layout
-      </button>
-      <button v-rv-control type="button" @click="exportPivot">
+      </UiButton>
+      <UiButton size="compact" type="button" @click="exportPivot">
         Export pivot XLSX
-      </button>
-      <span role="status">{{ announcement }}</span>
+      </UiButton>
+      <UiButton
+        size="compact"
+        :disabled="!selected"
+        :aria-expanded="contributorsOpen"
+        @click="loadContributors()"
+      >
+        Inspect contributors
+      </UiButton>
+      <UiButton size="compact" :aria-expanded="chartOpen" @click="toggleChart">
+        {{ chartOpen ? 'Close Pivot chart' : 'Chart Pivot' }}
+      </UiButton>
+      <span v-if="announcement" role="status">{{ announcement }}</span>
     </div>
     <p class="pivot-scope">
       Actuals through June 2026. Budget and forecast cover the selected period.
@@ -179,12 +476,15 @@ onMounted(() => {
         :source="source"
         :plugins="plugins"
         :pivot.prop="pivot"
-        :row-size="32"
+        :row-size="24"
         :col-size="132"
         hide-attribution
         readonly
         range
         resize
+        @aftergridinit="gridReady = true"
+        @afterfocus="focusValue"
+        @pivot-model-changed="invalidateContributors"
         @pivot-config-update="updateLayout"
       />
       <aside
@@ -194,6 +494,85 @@ onMounted(() => {
         aria-label="Configure pivot fields"
       />
     </div>
+    <FinancialDock
+      v-if="chartOpen || contributorsOpen"
+      v-model="dockHeight"
+      :label="chartOpen ? 'Resize Pivot chart' : 'Resize Pivot contributors'"
+      :report-space="245"
+    >
+      <section
+        v-if="chartOpen"
+        class="fr-chart-panel"
+        aria-label="Linked Pivot chart"
+      >
+        <header class="fr-chart-header">
+          <strong>Pivot chart</strong>
+          <span>Follows the active layout</span>
+          <UiSegmentedControl
+            :value="chartType"
+            :options="chartTypes"
+            ariaLabel="Pivot chart type"
+            role="radiogroup"
+            @change="chartType = $event === 'line' ? 'line' : 'groupedColumn'"
+          />
+        </header>
+        <p v-if="chartStatus" role="status">{{ chartStatus }}</p>
+        <div ref="chartHost" class="fr-chart-canvas" />
+      </section>
+      <section
+        v-else
+        class="pivot-contributors"
+        aria-label="Pivot contributors"
+      >
+        <header class="fr-chart-header">
+          <strong>{{ selected?.label }}</strong>
+          <span v-if="contributors?.totalCount"
+            >{{ contributors.totalCount.toLocaleString('en-US') }} monthly
+            source facts · {{ currency }}</span
+          >
+          <UiButton size="compact" @click="closeContributors"
+            >Close contributors</UiButton
+          >
+        </header>
+        <p v-if="contributorsStatus" role="status">{{ contributorsStatus }}</p>
+        <RevoGrid
+          v-if="contributors?.data.length"
+          aria-label="Contributing financial facts"
+          class="contributors-grid"
+          :theme="dark ? 'darkCompact' : 'compact'"
+          :source="contributors.data"
+          :columns="contributorColumns"
+          :row-size="24"
+          hide-attribution
+          readonly
+        />
+        <footer
+          v-if="contributors && contributors.totalCount > contributorPageSize"
+          class="fr-chart-header"
+        >
+          <UiButton
+            size="compact"
+            :disabled="contributorOffset === 0"
+            @click="loadContributors(contributorOffset - contributorPageSize)"
+            >Previous facts</UiButton
+          >
+          <span
+            >{{ contributorOffset + 1 }}–{{
+              contributorOffset + contributors.data.length
+            }}</span
+          >
+          <UiButton
+            size="compact"
+            :disabled="
+              contributorOffset + contributors.data.length >=
+              contributors.totalCount
+            "
+            @click="loadContributors(contributorOffset + contributorPageSize)"
+            >Next facts</UiButton
+          >
+        </footer>
+      </section>
+    </FinancialDock>
   </section>
 </template>
 
@@ -211,19 +590,6 @@ onMounted(() => {
   padding: 8px;
   flex-wrap: wrap;
 }
-.workspace-controls label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-}
-.workspace-controls :is(select, button) {
-  border: 1px solid var(--vp-c-divider);
-  padding: 5px 8px;
-}
-.workspace-controls button {
-  cursor: pointer;
-}
 .workspace-controls [role='status'] {
   font-size: 12px;
 }
@@ -236,20 +602,30 @@ onMounted(() => {
   --revo-grid-cell-padding: 0 8px;
   --revo-grid-header-padding: 0 8px;
 }
+.pivot-contributors {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--fr-line);
+}
+.contributors-grid {
+  flex: 1 1 0;
+  min-height: 0;
+}
 .pivot-body {
   display: flex;
   flex: 1;
-  min-height: 330px;
+  min-height: 160px;
 }
 .pivot-grid {
   flex: 1;
   min-width: 0;
-  min-height: 330px;
+  min-height: 0;
 }
 .pivot-fields {
   flex: 0 0 min(300px, 42%);
   max-height: 60vh;
   overflow: auto;
+  border-inline-start: 1px solid var(--fr-line);
 }
 @media (max-width: 600px) {
   .pivot-body {

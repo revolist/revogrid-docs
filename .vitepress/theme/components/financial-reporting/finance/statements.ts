@@ -191,13 +191,42 @@ const cashSection = (
   ),
 ];
 
+export const workingCapitalComponents = [
+  {
+    id: 'working-receivables',
+    label: 'Receivables',
+    accounts: ['receivables'],
+  },
+  {
+    id: 'working-inventory-prepaids',
+    label: 'Inventory and Prepaid Expenses',
+    accounts: ['inventory', 'prepaid-expenses'],
+  },
+  {
+    id: 'working-payables-accruals',
+    label: 'Payables and Accruals',
+    accounts: ['payables', 'accrued-expenses'],
+  },
+] as const;
+
 const cashFlow = [
   line('opening-cash', 'Opening Cash Balance', 'calculated'),
   ...cashSection('operating-activities', 'Operating Activities', [
     ['net-income', 'Net Income'],
     ['depreciation', 'Depreciation & Amortization'],
     ['working-capital', 'Changes in Working Capital'],
-  ]),
+  ]).map((definition) =>
+    definition.id === 'working-capital'
+      ? line(definition.id, definition.label, 'group', {
+          depth: definition.depth,
+          parentId: definition.parentId,
+          terms: terms(...workingCapitalComponents.map(({ id }) => id)),
+        })
+      : definition,
+  ),
+  ...workingCapitalComponents.map(({ id, label }) =>
+    line(id, label, 'calculated', { depth: 2, parentId: 'working-capital' }),
+  ),
   ...cashSection('investing-activities', 'Investing Activities', [
     ['capex', 'Capital Expenditure'],
     ['disposals', 'Asset Disposals'],

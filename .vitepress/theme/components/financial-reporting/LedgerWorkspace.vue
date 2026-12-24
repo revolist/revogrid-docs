@@ -1,5 +1,20 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue';
+import {
+  Button as UiButton,
+  Checkbox as UiCheckbox,
+  NumberInput as UiNumberInput,
+  SearchInput as UiSearchInput,
+  SegmentedControl as UiSegmentedControl,
+  StatusBadge as UiStatusBadge,
+} from '@revolist/ui/vue';
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  ref,
+  shallowRef,
+  watch,
+} from 'vue';
 import RevoGrid from '@revolist/vue3-datagrid';
 import type { BeforeSaveDataDetails, ColumnRegular } from '@revolist/revogrid';
 import {
@@ -7,17 +22,48 @@ import {
   ColumnDialogPlugin,
   ExportExcelPlugin,
   InfinityScrollPlugin,
+  renderBadgeValue,
+  renderVisualCell,
   type InfinityScrollLoadData,
 } from '@revolist/revogrid-pro';
-import { vRvControl } from '@revolist/ui/vue-control';
-import type { createFinancialModel } from './finance';
+import FinancialPopover from './FinancialPopover.vue';
+import FinancialSelect from './FinancialSelect.vue';
+import { reportingCurrency, type createFinancialModel } from './finance';
 import type { LedgerRow, ReportOptions, ReportPeriod } from './finance/types';
+import {
+  ledgerAccountChoices,
+  ledgerAccountFilter,
+} from './ledger/ledger-accounts';
 import {
   createLedgerProjection,
   ledgerMatches,
   ledgerSizes,
   type LedgerSize,
 } from './ledger/ledger-projection';
+
+type LedgerGridRow = LedgerRow & {
+  debit: number | null;
+  credit: number | null;
+};
+
+function addDebitCredit(row: LedgerRow): LedgerGridRow {
+  return {
+    ...row,
+    debit: row.reportingAmount > 0 ? row.reportingAmount : null,
+    credit: row.reportingAmount < 0 ? -row.reportingAmount : null,
+  };
+}
+
+function postingTotals(rows: readonly LedgerRow[]) {
+  return rows.reduce(
+    (totals, row) => {
+      totals.debit += Math.max(0, row.reportingAmount);
+      totals.credit += Math.max(0, -row.reportingAmount);
+      return totals;
+    },
+    { debit: 0, credit: 0 },
+  );
+}
 
 const props = defineProps<{
   model: ReturnType<typeof createFinancialModel>;
@@ -35,8 +81,24 @@ const remotePlugins = [InfinityScrollPlugin, ColumnDialogPlugin];
 const local = ref<{ $el: HTMLRevoGridElement }>();
 const remote = ref<{ $el: HTMLRevoGridElement }>();
 const mode = ref<'book' | LedgerSize>('book');
+const datasets = [
+  { value: 'book' as const, label: 'Reconciled books' },
+  ...ledgerSizes.map((value) => ({
+    value,
+    label: value.toLocaleString('en-US'),
+    ariaLabel: `${value.toLocaleString('en-US')} postings`,
+  })),
+];
+const groups = [
+  { value: '', label: 'None' },
+  { value: 'entityName', label: 'Entity' },
+  { value: 'department', label: 'Department' },
+  { value: 'account', label: 'Account' },
+];
 const input = ref('');
 const search = ref('');
+const account = ref('all');
+const accountIds = computed(() => ledgerAccountFilter(account.value));
 const loading = ref(false);
 const result = ref(0);
 const target = ref<number>();
@@ -44,18 +106,34 @@ const error = ref('');
 const requestEpoch = ref(0);
 const group = ref('');
 const pin = ref(true);
-const selected = ref<LedgerRow>();
-const inspected = ref<LedgerRow>();
+const actionsOpen = ref(false);
+const selected = shallowRef<LedgerRow>();
+const journalOpen = ref(false);
+const journalDetails = ref<HTMLElement>();
+let inspectTrigger: HTMLElement | undefined;
 const canonical = computed(() =>
   props.model.ledger(props.options, props.period),
 );
 const remoteMode = computed(() => mode.value !== 'book');
+const filterActive = computed(() => account.value !== 'all' || !!search.value);
 const rows = computed(() => {
   const needle = search.value.toLocaleLowerCase('en-US');
-  return needle
-    ? canonical.value.filter((row) => ledgerMatches(row, needle))
+  const ids = accountIds.value;
+  const book = filterActive.value
+    ? canonical.value.filter(
+        (row) =>
+          (!ids || ids.has(row.accountId)) &&
+          (!needle || ledgerMatches(row, needle)),
+      )
     : canonical.value;
+  return book.map(addDebitCredit);
 });
+const bookTotals = computed(() => postingTotals(rows.value));
+const ledgerCurrency = computed(() => reportingCurrency(props.options));
+const postingCount = computed(() =>
+  remoteMode.value ? result.value : rows.value.length,
+);
+
 const grouping = computed(() =>
   group.value ? { props: [group.value] } : undefined,
 );
@@ -66,22 +144,28 @@ const formats = new Map<string, Intl.NumberFormat>();
 const fields = [
   ['date', 'Date', 108],
   ['journalId', 'Journal entry', 155],
+  ['type', 'Type', 116],
+  ['account', 'Account', 183],
+  ['debit', 'Debit', 116],
+  ['credit', 'Credit', 116],
+  ['counterparty', 'Vendor / customer', 152],
   ['entityName', 'Legal entity', 166],
   ['department', 'Department', 158],
-  ['account', 'Account', 183],
-  ['counterparty', 'Vendor / customer', 152],
   ['description', 'Description', 229],
   ['currency', 'Local currency', 113],
   ['localAmount', 'Local amount', 124],
   ['reportingAmount', 'Reporting amount', 143],
   ['costCenter', 'Cost center', 112],
-  ['type', 'Transaction type', 151],
   ['reference', 'Reference', 150],
 ] as const;
 
 const columns = computed<ColumnRegular[]>(() =>
   fields.map(([prop, name, size]) => {
-    const amount = prop === 'localAmount' || prop === 'reportingAmount';
+    const amount =
+      prop === 'localAmount' ||
+      prop === 'reportingAmount' ||
+      prop === 'debit' ||
+      prop === 'credit';
     const computedAfterSort =
       amount || prop === 'journalId' || prop === 'reference';
     const base: ColumnRegular = {
@@ -91,19 +175,28 @@ const columns = computed<ColumnRegular[]>(() =>
       sortable: !remoteMode.value || !computedAfterSort,
       ...(prop === 'date' && pin.value ? { pin: 'colPinStart' } : {}),
     };
+    if (prop === 'type')
+      return {
+        ...base,
+        cellTemplate: (h, { value }) =>
+          value == null ? '' : renderBadgeValue(h, { value }),
+      };
     if (!amount) return base;
     return {
       ...base,
       cellProperties: () => ({ class: 'ledger-amount' }),
-      cellTemplate: (_h, { model, value }) =>
+      cellTemplate: (h, { model, value }) =>
         value == null
           ? ''
-          : formatAmount(
-              value,
-              prop === 'localAmount' || props.options.currency === 'local'
-                ? model.currency
-                : (props.options.currency ?? 'USD'),
-            ),
+          : renderVisualCell(h, {
+              kind: 'text',
+              text: formatAmount(
+                value,
+                prop === 'localAmount' || props.options.currency === 'local'
+                  ? model.currency
+                  : (props.options.currency ?? 'USD'),
+              ),
+            }),
       excelExport: {
         cellProperties: ({ rawValue }) =>
           typeof rawValue === 'number'
@@ -135,22 +228,39 @@ const projection = computed(() => {
   const size = mode.value;
   return size === 'book'
     ? undefined
-    : createLedgerProjection(canonical.value, size, search.value);
+    : createLedgerProjection(
+        canonical.value,
+        size,
+        search.value,
+        accountIds.value,
+      );
 });
-const inspectedJournal = computed(() => {
-  const id = inspected.value?.journalId;
+const bookJournals = computed(() => {
+  const journals = new Map<string, LedgerRow[]>();
+  for (const row of canonical.value) {
+    const journal = journals.get(row.journalId);
+    if (journal) journal.push(row);
+    else journals.set(row.journalId, [row]);
+  }
+  return journals;
+});
+const selectedJournal = computed(() => {
+  const id = selected.value?.journalId;
   if (!id) return [];
-  return (
-    projection.value?.journal(id) ??
-    canonical.value.filter((row) => row.journalId === id)
-  );
+  return projection.value?.journal(id) ?? bookJournals.value.get(id) ?? [];
 });
+const journalTotals = computed(() => postingTotals(selectedJournal.value));
+const journalBalanced = computed(
+  () =>
+    selectedJournal.value.length > 1 &&
+    journalTotals.value.debit === journalTotals.value.credit,
+);
 
 const remoteConfig = computed(() => {
   const dataset = projection.value;
   if (!dataset) return;
   const epoch = requestEpoch.value;
-  const loadData: InfinityScrollLoadData<LedgerRow> = async (
+  const loadData: InfinityScrollLoadData<LedgerGridRow> = async (
     skip,
     limit,
     order,
@@ -174,7 +284,7 @@ const remoteConfig = computed(() => {
       }
       const page = dataset.load(skip, limit, order);
       if (queryVersion === loadVersion) result.value = page.total;
-      return page;
+      return { ...page, data: page.data.map(addDebitCredit) };
     } catch (reason) {
       if (queryVersion === loadVersion)
         error.value = 'Ledger data could not be loaded.';
@@ -197,13 +307,14 @@ let loadVersion = 0;
 function resetRemote() {
   requestEpoch.value++;
   selected.value = undefined;
-  inspected.value = undefined;
+  journalOpen.value = false;
+  inspectTrigger = undefined;
   error.value = '';
   result.value = 0;
   target.value = undefined;
   loading.value = remoteMode.value;
 }
-watch([mode, search, canonical], resetRemote);
+watch([mode, search, account, canonical], resetRemote);
 onBeforeUnmount(() => {
   requestEpoch.value++;
 });
@@ -212,26 +323,50 @@ function applySearch() {
   search.value = input.value.trim();
 }
 
+function changeDataset(value: unknown) {
+  const dataset = datasets.find((choice) => choice.value === value);
+  if (dataset) mode.value = dataset.value;
+}
+
 async function jumpToPosting() {
   const index = Number(target.value);
   if (!Number.isInteger(index) || index < 1 || index > result.value) return;
+  actionsOpen.value = false;
   await remote.value?.$el.scrollToRow(index - 1);
 }
 
 function setFocus(event: CustomEvent<BeforeSaveDataDetails>) {
-  selected.value = event.detail.model?.journalId
+  const posting = event.detail.model?.journalId
     ? (event.detail.model as LedgerRow)
     : undefined;
+  if (posting?.id === selected.value?.id) return;
+  journalOpen.value = false;
+  inspectTrigger = undefined;
+  selected.value = posting;
 }
 
-function inspectPosting() {
+async function inspectPosting(event: MouseEvent) {
   if (!selected.value) return;
-  inspected.value = selected.value;
+  inspectTrigger = event.currentTarget as HTMLElement;
+  journalOpen.value = true;
   emit('inspect', selected.value);
+  await nextTick();
+  journalDetails.value?.focus();
 }
 
-async function openColumns(event: MouseEvent) {
-  const anchor = event.currentTarget as HTMLElement;
+async function closeJournal() {
+  journalOpen.value = false;
+  await nextTick();
+  inspectTrigger?.focus();
+}
+
+const ledgerActions = ref<InstanceType<typeof FinancialPopover>>();
+
+async function openColumns() {
+  const anchor = ledgerActions.value?.$el.querySelector('button');
+  if (!anchor) return;
+  actionsOpen.value = false;
+  await nextTick();
   const plugins = await (
     remoteMode.value ? remote.value : local.value
   )?.$el.getPlugins();
@@ -239,6 +374,7 @@ async function openColumns(event: MouseEvent) {
 }
 
 async function exportBook() {
+  actionsOpen.value = false;
   const plugins = await local.value?.$el.getPlugins();
   try {
     const exporter = plugins?.find(
@@ -258,88 +394,137 @@ async function exportBook() {
 <template>
   <section class="financial-ledger" aria-label="General ledger">
     <div class="workspace-controls">
-      <label>
-        Dataset
-        <select v-rv-control v-model="mode">
-          <option value="book">Reconciled books</option>
-          <option v-for="size in ledgerSizes" :key="size" :value="size">
-            {{ size.toLocaleString() }} postings
-          </option>
-        </select>
-      </label>
+      <div class="ledger-datasets">
+        <UiSegmentedControl
+          :value="mode"
+          :options="datasets"
+          ariaLabel="Ledger dataset"
+          role="radiogroup"
+          @change="changeDataset"
+        />
+      </div>
+      <FinancialSelect
+        v-model="account"
+        class="ledger-account-filter"
+        label="Account"
+        :source="ledgerAccountChoices"
+        search
+      />
       <form class="ledger-search" role="search" @submit.prevent="applySearch">
-        <input
-          v-rv-control
+        <UiSearchInput
           v-model="input"
           type="search"
+          rootClassName="ledger-search-input"
           aria-label="Search ledger"
-          placeholder="Account, vendor or journal"
+          placeholder="Search ledger"
         />
-        <button v-rv-control type="submit">Search</button>
+        <UiButton size="compact" type="submit">Search</UiButton>
       </form>
-      <form
-        v-if="remoteMode && result"
-        class="ledger-search"
-        @submit.prevent="jumpToPosting"
+      <FinancialPopover
+        ref="ledgerActions"
+        v-model:open="actionsOpen"
+        label="Ledger options"
       >
-        <input
-          v-rv-control
-          v-model.number="target"
-          class="ledger-jump"
-          type="number"
-          min="1"
-          :max="result"
-          step="1"
-          required
-          aria-label="Posting number"
-          placeholder="Posting #"
-        />
-        <button v-rv-control type="submit">Jump</button>
-      </form>
-      <label v-if="!remoteMode">
-        Group by
-        <select v-rv-control v-model="group">
-          <option value="">None</option>
-          <option value="entityName">Entity</option>
-          <option value="department">Department</option>
-          <option value="account">Account</option>
-        </select>
-      </label>
-      <label><input v-model="pin" type="checkbox" /> Pin date</label>
-      <button v-rv-control type="button" @click="openColumns">Columns</button>
-      <button v-if="!remoteMode" v-rv-control type="button" @click="exportBook">
-        Export ledger XLSX
-      </button>
-      <button
-        v-if="selected"
-        v-rv-control
-        type="button"
-        @click="inspectPosting"
-      >
-        Inspect journal
-      </button>
+        <template #trigger>Options</template>
+        <div class="fr-menu-content">
+          <form
+            v-if="remoteMode && result"
+            class="ledger-jump-form"
+            @submit.prevent="jumpToPosting"
+          >
+            <UiNumberInput
+              v-model="target"
+              class="ledger-jump"
+              min="1"
+              :max="result"
+              step="1"
+              required
+              aria-label="Posting number"
+              placeholder="Posting #"
+            />
+            <UiButton size="compact" type="submit">Jump</UiButton>
+          </form>
+          <div v-if="!remoteMode" class="fr-field">
+            Group by
+            <FinancialSelect
+              v-model="group"
+              label="Group by"
+              :source="groups"
+            />
+          </div>
+          <UiCheckbox v-model="pin" label="Pin date" />
+          <UiButton size="compact" type="button" @click="openColumns">
+            Columns
+          </UiButton>
+          <UiButton
+            v-if="!remoteMode"
+            size="compact"
+            type="button"
+            @click="exportBook"
+          >
+            Export ledger XLSX
+          </UiButton>
+        </div>
+      </FinancialPopover>
     </div>
     <p v-if="remoteMode" class="ledger-note">
       Browser data-provider simulation. Source journals are sampled or split
-      into balanced postings for scale testing. The date, entity, and department
-      filters apply before generating blocks.
+      into balanced postings for scale testing. Each page contains the posting
+      lines that match the report scope, account, and search filters.
     </p>
     <p v-if="error" class="ledger-note" role="alert">
       {{ error }}
-      <button v-if="remoteMode" v-rv-control type="button" @click="resetRemote">
+      <UiButton
+        size="compact"
+        v-if="remoteMode"
+        type="button"
+        @click="resetRemote"
+      >
         Retry
-      </button>
+      </UiButton>
     </p>
     <p class="ledger-note ledger-status" role="status">
       {{
         loading
           ? 'Loading ledger blocks…'
-          : `${(remoteMode ? result : rows.length).toLocaleString()} postings`
+          : `${postingCount.toLocaleString()} ${postingCount === 1 ? 'posting' : 'postings'}`
       }}
-      <template v-if="!loading && (remoteMode ? !result : !rows.length)">
+      <template v-if="!loading && !postingCount">
         · No postings match these filters.</template
       >
     </p>
+    <div
+      class="ledger-context"
+      role="group"
+      aria-label="Selected ledger posting"
+    >
+      <template v-if="selected">
+        <strong class="ledger-context-id">{{ selected.journalId }}</strong>
+        <span>{{ selected.counterparty || selected.entityName }}</span>
+        <strong class="ledger-context-amount">{{
+          formatAmount(selected.reportingAmount, ledgerCurrency)
+        }}</strong>
+        <span
+          class="ledger-context-description"
+          :title="selected.description"
+          >{{ selected.description }}</span
+        >
+        <div class="ledger-context-actions">
+          <UiStatusBadge
+            :tone="journalBalanced ? 'success' : 'warning'"
+            :label="
+              journalBalanced ? 'Debits equal credits' : 'Journal needs review'
+            "
+          />
+          <UiButton size="compact" type="button" @click="inspectPosting">
+            Inspect journal
+          </UiButton>
+        </div>
+      </template>
+      <span v-else class="ledger-context-description">
+        Select a posting to see its journal entry.
+      </span>
+    </div>
     <RevoGrid
       v-if="remoteMode"
       ref="remote"
@@ -349,7 +534,7 @@ async function exportBook() {
       :plugins="remotePlugins"
       :column-dialog.prop="columnDialog"
       :infinity-scroll.prop="remoteConfig"
-      :row-size="32"
+      :row-size="26"
       readonly
       range
       resize
@@ -366,7 +551,7 @@ async function exportBook() {
       :plugins="localPlugins"
       :column-dialog.prop="columnDialog"
       :grouping="grouping"
-      :row-size="32"
+      :row-size="26"
       readonly
       range
       resize
@@ -374,28 +559,85 @@ async function exportBook() {
       can-move-columns
       @beforecellfocus="setFocus"
     />
+    <div
+      v-if="!remoteMode && rows.length"
+      class="fr-status ledger-totals"
+      role="group"
+      :aria-label="
+        filterActive ? 'Filtered posting totals' : 'Book scope reconciliation'
+      "
+    >
+      <span
+        >{{ filterActive ? 'Filtered postings' : 'Book scope' }} ·
+        {{ ledgerCurrency }}</span
+      >
+      <span
+        >Debit
+        <strong>{{
+          formatAmount(bookTotals.debit, ledgerCurrency)
+        }}</strong></span
+      >
+      <span
+        >Credit
+        <strong>{{
+          formatAmount(bookTotals.credit, ledgerCurrency)
+        }}</strong></span
+      >
+      <span v-if="bookTotals.debit !== bookTotals.credit"
+        >Net
+        <strong>{{
+          formatAmount(bookTotals.debit - bookTotals.credit, ledgerCurrency)
+        }}</strong></span
+      >
+    </div>
     <aside
-      v-if="inspected"
+      v-if="journalOpen && selected"
+      ref="journalDetails"
       class="journal-details"
       aria-label="Journal details"
-      @keydown.esc="inspected = undefined"
+      tabindex="-1"
+      @keydown.esc.prevent.stop="closeJournal"
     >
       <div class="journal-title">
-        <strong>Journal {{ inspected.journalId }}</strong>
-        <button v-rv-control type="button" @click="inspected = undefined">
+        <strong>Journal {{ selected.journalId }}</strong>
+        <UiButton size="compact" type="button" @click="closeJournal">
           Close journal
-        </button>
+        </UiButton>
       </div>
       <p>
-        {{ inspected.date }} · {{ inspected.entityName }} ·
-        {{ inspected.description }}
+        {{ selected.date }} · {{ selected.entityName }} ·
+        {{ selected.description }}
       </p>
       <dl>
-        <template v-for="row in inspectedJournal" :key="row.id">
+        <template v-for="row in selectedJournal" :key="row.id">
           <dt>{{ row.account }}</dt>
           <dd>{{ formatAmount(row.localAmount, row.currency) }}</dd>
         </template>
       </dl>
+      <div
+        class="ledger-journal-totals"
+        role="group"
+        aria-label="Journal reconciliation"
+      >
+        <span
+          >Debit
+          <strong>{{
+            formatAmount(journalTotals.debit, ledgerCurrency)
+          }}</strong></span
+        >
+        <span
+          >Credit
+          <strong>{{
+            formatAmount(journalTotals.credit, ledgerCurrency)
+          }}</strong></span
+        >
+        <UiStatusBadge
+          :tone="journalBalanced ? 'success' : 'warning'"
+          :label="
+            journalBalanced ? 'Debits equal credits' : 'Journal needs review'
+          "
+        />
+      </div>
     </aside>
   </section>
 </template>
@@ -407,30 +649,48 @@ async function exportBook() {
   min-height: 390px;
   height: 100%;
 }
-.workspace-controls,
-.workspace-controls label,
-.ledger-search {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-}
 .workspace-controls {
-  flex-wrap: wrap;
-  padding: 8px;
-}
-.workspace-controls label {
-  font-size: 13px;
-}
-.workspace-controls
-  :is(select, button, input[type='search'], input[type='number']) {
-  border: 1px solid var(--vp-c-divider);
+  display: grid;
+  grid-template-columns: auto minmax(100px, 185px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
   padding: 5px 8px;
+}
+.ledger-datasets {
+  min-width: 0;
+  overflow: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  margin: -2px;
+}
+.ledger-datasets :deep(button) {
+  white-space: nowrap;
+}
+.ledger-account-filter {
+  min-width: 0;
+}
+.ledger-search,
+.ledger-jump-form {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ledger-search :deep(.ledger-search-input) {
+  width: 100%;
+  min-width: 0;
+  max-width: 240px;
+}
+@media (max-width: 760px) {
+  .workspace-controls {
+    grid-template-columns: minmax(85px, 1fr) minmax(0, 2fr) auto;
+  }
+  .ledger-datasets {
+    grid-column: 1 / -1;
+  }
 }
 .ledger-jump {
   width: 100px;
-}
-.workspace-controls button {
-  cursor: pointer;
 }
 .ledger-note {
   margin: 0;
@@ -438,8 +698,48 @@ async function exportBook() {
   font-size: 12px;
   color: var(--vp-c-text-2);
 }
+.ledger-totals {
+  justify-content: flex-end;
+  overflow-x: auto;
+  white-space: nowrap;
+}
 .ledger-status {
   min-height: 22px;
+}
+.ledger-context,
+.ledger-context-actions,
+.ledger-journal-totals {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ledger-context {
+  flex-wrap: wrap;
+  min-height: 40px;
+  padding: 5px 8px;
+  border-block: 1px solid var(--fr-line);
+  font-size: 12px;
+}
+.ledger-context-description {
+  flex: 1 1 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--fr-muted);
+}
+.ledger-context-id,
+.ledger-context-amount,
+.ledger-journal-totals {
+  font-variant-numeric: tabular-nums;
+}
+.ledger-context-actions {
+  flex-wrap: wrap;
+  margin-inline-start: auto;
+}
+.ledger-journal-totals {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-block-start: 8px;
 }
 .ledger-grid {
   min-height: 330px;

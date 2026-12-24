@@ -1,6 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { test } from 'node:test';
 import { createFinancialModel } from '../../.vitepress/theme/components/financial-reporting/finance/index.ts';
+import { ledgerAccountFilter } from '../../.vitepress/theme/components/financial-reporting/ledger/ledger-accounts.ts';
 import {
   createLedgerProjection,
   ledgerMatches,
@@ -93,6 +94,43 @@ test('matches projected journal IDs and references without changing split amount
     `${source[0].journalId}-1000000`,
   );
   assert.equal(absent.load(0, 1).total, 0);
+});
+
+test('filters account groups and exact accounts without changing projected journal identity', () => {
+  const size = 1_000_000;
+  const accountIds = ledgerAccountFilter('sales');
+  assert.deepEqual([...accountIds!].sort(), [
+    'advertising',
+    'commissions',
+    'sales-operations',
+  ]);
+  const all = createLedgerProjection(source, size);
+  const filtered = createLedgerProjection(source, size, '', accountIds);
+  const first = filtered.load(0, 128);
+  assert.ok(first.total > 128 && first.total < size);
+  const last = filtered.load(first.total - 10, 128);
+  assert.equal(last.data.length, 10);
+  assert.ok(
+    [...first.data, ...last.data].every(({ accountId }) =>
+      accountIds!.has(accountId),
+    ),
+  );
+  const posting = last.data[0];
+  const exact = createLedgerProjection(
+    source,
+    size,
+    posting.journalId,
+    ledgerAccountFilter(posting.accountId),
+  );
+  assert.deepEqual(exact.load(0, 128).data, [posting]);
+  const journal = exact.journal(posting.journalId);
+  assert.deepEqual(journal, all.journal(posting.journalId));
+  assert.equal(journal.length, 2);
+  assert.equal(
+    journal.reduce((amount, row) => amount + row.reportingAmount, 0),
+    0,
+  );
+  assert.throws(() => ledgerAccountFilter('not-an-account'), /Invalid account/);
 });
 
 test('remote sort remains ordered across blocks', () => {

@@ -314,8 +314,7 @@ const DEMO_PAGE_CONTENT = {
   },
   'financial-reporting': {
     title: 'Financial Reporting',
-    description:
-      'Review Meridian Group’s statements, compare performance against budget, and investigate journal entries.',
+    description: 'Meridian Group reports.',
     implementationUrl:
       'https://github.com/revolist/revogrid-docs/tree/main/.vitepress/theme/components/financial-reporting',
     featureBadges: [

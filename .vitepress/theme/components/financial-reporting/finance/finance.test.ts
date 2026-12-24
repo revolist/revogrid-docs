@@ -5,6 +5,8 @@ import {
   ENTITIES,
   FORECAST_MONTHS,
   MONTHS,
+  PLAN_ACTUAL_MONTHS,
+  balanceSheetPeriods,
   createFinancialModel,
   expandLedgerRow,
   formatValue,
@@ -15,14 +17,74 @@ import {
 } from './index.ts';
 import type { ReportOptions, ReportPeriod, ReportRow } from './index.ts';
 
+import { makeStatementBridge } from '../statement-bridge.ts';
+
+import { FORECAST_PROFILE_KEY, forecastDriverKey } from './forecast.ts';
+import { explainStatement } from './explanation.ts';
+
 const model = createFinancialModel();
 const [q1, q2, ytd, fy] = makePeriods('quarterly');
 const scope: ReportOptions = { entities: ['gb', 'de'], currency: 'EUR' };
 const rows = model.ledger(scope);
 const get = (report: ReportRow[], id: string, period: ReportPeriod) =>
   report.find((row) => row.id === id)!.cells[period.id];
+
+test('balance sheet opening uses the close before the window, including forecast months', () => {
+  const options = { ...scope, comparison: 'previous-period' } as const;
+  for (const [period, previousMonth] of [
+    [q2, '2026-03'],
+    [makeMonth('2026-09'), '2026-08'],
+    [makePeriods('rolling').at(-1)!, '2025-06'],
+  ] as const) {
+    const openingPeriod = makeMonth(previousMonth);
+    const opening = get(
+      model.report('balance-sheet', [openingPeriod], scope),
+      'cash',
+      openingPeriod,
+    ).actual;
+    const cell = get(
+      model.report('balance-sheet', [period], options),
+      'cash',
+      period,
+    );
+    assert.notEqual(opening, null);
+    assert.equal(cell.comparison, opening);
+    assert.equal(cell.variance, cell.actual! - opening!);
+    assert.equal(
+      model.drill('cash', period, options, 'comparison', 'balance-sheet').total,
+      opening,
+    );
+  }
+});
+
+test('balance sheet presents each closing date once without changing the quarter window', () => {
+  const periods = balanceSheetPeriods([q1, q2, ytd, fy]);
+  assert.deepEqual(
+    periods.map(({ id, label }) => [id, label]),
+    [
+      ['q1', 'As of 31 Mar 2026'],
+      ['q2', 'As of 30 Jun 2026'],
+      ['fy', 'As of 31 Dec 2026'],
+    ],
+  );
+  assert.equal(periods[1].start, '2026-04');
+});
 const actual = (report: ReportRow[], id: string, period: ReportPeriod) =>
   get(report, id, period).actual!;
+
+test('treasury postings use local minor units at the entity’s business scale', () => {
+  const june = makeMonth('2026-06');
+  const cashFlow = model.report('cash-flow', [june], {
+    entities: ['us'],
+    currency: 'USD',
+  });
+  assert.equal(actual(cashFlow, 'capex', june), -18_000_000);
+  const balances = model.report('balance-sheet', [ytd, fy], {
+    currency: 'USD',
+  });
+  assert.ok(actual(balances, 'cash', ytd) > 0);
+  assert.ok(actual(balances, 'cash', fy) > 0);
+});
 
 for (const month of MONTHS) {
   test(`${month} reconciles income, closing balances and movements`, () => {
@@ -392,4 +454,228 @@ test('presentation preserves cent precision, accounting negatives, and percentag
   assert.equal(formatValue(210, { kind: 'points', decimals: 2 }), '2.10 pp');
   assert.equal(formatValue(0, { zeroAsDash: true }), '—');
   assert.equal(formatValue(null), '—');
+});
+
+test('selected subtotal and cash bridge movements exactly reconcile in a filtered reporting currency', () => {
+  const income = model.report('profit-loss', [q2], scope);
+  for (const [selected, expected] of [
+    ['ebitda', 'ebitda'],
+    ['net-income', 'net-income'],
+    ['research', 'research'],
+    ['advertising', 'ebitda'],
+  ]) {
+    const bridge = makeStatementBridge(
+      income,
+      q2.id,
+      'variance',
+      'Budget',
+      selected,
+    );
+    assert.ok(bridge);
+    const cell = get(income, expected, q2);
+    assert.deepEqual(
+      bridge.summary.map((metric) => metric.cents),
+      [cell.comparison, cell.actual, cell.variance],
+    );
+    assert.equal(
+      bridge.steps.slice(0, -1).reduce((sum, step) => sum + step.cents, 0),
+      cell.variance,
+    );
+    assert.equal(bridge.steps.at(-1)?.cents, cell.variance);
+  }
+  const cash = model.report('cash-flow', [q2], scope);
+  const bridge = makeStatementBridge(cash, q2.id, 'cash', 'Budget');
+  assert.ok(bridge);
+  const opening = actual(cash, 'opening-cash', q2);
+  const closing = actual(cash, 'closing-cash', q2);
+  assert.deepEqual(
+    bridge.summary.map((metric) => metric.cents),
+    [opening, closing - opening, closing],
+  );
+  assert.equal(
+    bridge.steps.slice(0, -1).reduce((sum, step) => sum + step.cents, 0),
+    closing,
+  );
+  assert.equal(bridge.steps.at(-1)?.cents, closing);
+  assert.equal(
+    makeStatementBridge(income, 'unavailable', 'variance', 'Budget'),
+    undefined,
+  );
+});
+
+test('planning shows each closed month at transaction precision and retains open months separately', () => {
+  const options = { entities: ['us'], currency: 'local' } as const;
+  const advertising = model
+    .planning(options)
+    .find((row) => row.accountId === 'advertising')!;
+  assert.deepEqual(Object.keys(advertising.historical), PLAN_ACTUAL_MONTHS);
+  assert.deepEqual(Object.keys(advertising.values), FORECAST_MONTHS);
+  for (const month of PLAN_ACTUAL_MONTHS) {
+    assert.equal(
+      advertising.historical[month],
+      model.drill('advertising', makeMonth(month), options).total,
+    );
+  }
+});
+
+test('entity planning projection uses the same translated posting cents as the statements', () => {
+  const month = FORECAST_MONTHS[0];
+  const period = makeMonth(month);
+  for (const entity of ENTITIES) {
+    for (const currency of ['USD', 'EUR', 'GBP'] as const) {
+      const options = { entities: [entity.id], currency };
+      for (const row of model.planning(options)) {
+        const input = row.values[month] + 117;
+        const forecast = model
+          .report('profit-loss', [period], {
+            ...options,
+            overrides: { [planningKey(row.id, month)]: input },
+          })
+          .find((line) => line.id === row.accountId)!;
+        assert.equal(
+          model.forecastAccountAmount(row, month, input, currency),
+          forecast.cells[month].actual,
+        );
+      }
+    }
+  }
+});
+
+test('forecast assumptions flow through statements and ledgers without changing closed periods or budget', () => {
+  const july = makeMonth('2026-07');
+  const august = makeMonth('2026-08');
+  const june = makeMonth('2026-06');
+  const planOptions = {
+    entities: ['us'],
+    scenario: 'Board plan',
+    overrides: {
+      [FORECAST_PROFILE_KEY]: 1,
+      [forecastDriverKey('subscription-growth', july.id)]: 1500,
+      [forecastDriverKey('cost-inflation', july.id)]: 1000,
+    },
+  };
+  const expected = model.report('profit-loss', [june, july, august], {
+    entities: ['us'],
+    scenario: 'Optimistic',
+  });
+  const result = model.report('profit-loss', [june, july, august], planOptions);
+  assert.equal(
+    actual(result, 'enterprise-subscriptions', july),
+    Math.round(actual(expected, 'enterprise-subscriptions', july) * 1.15),
+  );
+  assert.equal(
+    actual(result, 'advertising', july),
+    Math.round(actual(expected, 'advertising', july) * 1.1),
+  );
+  assert.equal(
+    actual(result, 'depreciation', july),
+    actual(expected, 'depreciation', july),
+  );
+  assert.equal(
+    actual(result, 'enterprise-subscriptions', june),
+    actual(expected, 'enterprise-subscriptions', june),
+  );
+  assert.equal(
+    actual(result, 'enterprise-subscriptions', august),
+    actual(expected, 'enterprise-subscriptions', august),
+  );
+  assert.equal(
+    get(result, 'enterprise-subscriptions', july).comparison,
+    get(expected, 'enterprise-subscriptions', july).comparison,
+  );
+  const local = model
+    .planning(planOptions)
+    .find(({ accountId }) => accountId === 'enterprise-subscriptions')!;
+  assert.equal(
+    local.values[july.id],
+    actual(result, 'enterprise-subscriptions', july),
+  );
+  const explicit = model.report('profit-loss', [july], {
+    ...planOptions,
+    overrides: {
+      ...planOptions.overrides,
+      [planningKey(local.id, july.id)]: 120_051,
+    },
+  });
+  assert.equal(actual(explicit, 'enterprise-subscriptions', july), 120_051);
+  assert.equal(
+    actual(model.report('cash-flow', [july], planOptions), 'net-income', july),
+    actual(result, 'net-income', july),
+  );
+});
+
+test('working-capital components reconcile to operating cash and the posting drill-through', () => {
+  const componentIds = [
+    'working-receivables',
+    'working-inventory-prepaids',
+    'working-payables-accruals',
+  ];
+  const cash = model.report('cash-flow', [q2], scope);
+  const componentTotal = componentIds.reduce(
+    (sum, id) => sum + actual(cash, id, q2),
+    0,
+  );
+  assert.equal(actual(cash, 'working-capital', q2), componentTotal);
+  assert.equal(
+    model.drill('working-capital', q2, scope, 'actual', 'cash-flow').breakdown
+      .length,
+    componentIds.length,
+  );
+  for (const id of componentIds) {
+    const component = model.drill(id, q2, scope, 'actual', 'cash-flow');
+    assert.equal(
+      component.rows.reduce((sum, entry) => sum + entry.reportingAmount, 0),
+      actual(cash, id, q2),
+    );
+  }
+  assert.equal(
+    actual(cash, 'closing-cash', q2),
+    actual(model.report('balance-sheet', [q2], scope), 'cash', q2),
+  );
+});
+test('variance driver ranking reconciles signed EBITDA contributions', () => {
+  const rows = model.report('profit-loss', [q2], scope);
+  const row = rows.find(({ id }) => id === 'ebitda')!;
+  const { drivers } = explainStatement(
+    'profit-loss',
+    rows,
+    row,
+    q2.id,
+    'variance',
+    { actual: 'Actual', comparison: 'Budget' },
+  );
+  assert.ok(drivers.length > 1);
+  assert.equal(
+    drivers.reduce((sum, { value }) => sum + value, 0),
+    row.cells[q2.id].variance,
+  );
+  for (const [index, driver] of drivers.entries()) {
+    if (!driver.rowId) continue;
+    if (index > 0)
+      assert.ok(Math.abs(drivers[index - 1].value) >= Math.abs(driver.value));
+    const source = rows.find(({ id }) => id === driver.rowId)!;
+    const factor = source.polarity === 'lower' ? -1 : 1;
+    assert.equal(driver.value, source.cells[q2.id].variance! * factor);
+  }
+});
+
+test('variance trends use the comparable monthly offsets within the selected period', () => {
+  const options = { ...scope, comparison: 'previous-period' as const };
+  const rows = model.report('profit-loss', [q2], options);
+  const expected = rows.find(({ id }) => id === 'revenue')!.cells[q2.id];
+  const months = model
+    .statementTrend('profit-loss', 'revenue', q2, options)
+    .slice(-3);
+  assert.deepEqual(
+    months.map(({ label }) => label),
+    ['Apr 2026', 'May 2026', 'Jun 2026'],
+  );
+  assert.equal(
+    months.reduce((sum, { actual }) => sum + actual!, 0),
+    expected.actual,
+  );
+  assert.equal(
+    months.reduce((sum, { comparison }) => sum + comparison!, 0),
+    expected.comparison,
+  );
 });

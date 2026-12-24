@@ -1,11 +1,27 @@
 import { makePivot, makePlanning } from './analysis-data.ts';
-import { generateJournal, mulDiv } from './generator.ts';
-import { ACTUAL_THROUGH, comparisonPeriod } from './periods.ts';
-import { STATEMENTS } from './statements.ts';
+import {
+  generateJournal,
+  mulDiv,
+  splitAmount,
+  type Journal,
+} from './generator.ts';
+import {
+  ACTUAL_THROUGH,
+  MONTHS,
+  comparisonPeriod,
+  makeMonth,
+  monthCount,
+  monthsBetween,
+  shiftMonth,
+} from './periods.ts';
+import { STATEMENTS, workingCapitalComponents } from './statements.ts';
 import {
   collect,
   isAvailable,
   ledgerLegs,
+  planningId,
+  planningKey,
+  translate,
   matchesJournal,
   reportingCurrency,
   statementValues,
@@ -13,6 +29,8 @@ import {
 import type { Version } from './valuation.ts';
 import type {
   Comparison,
+  Currency,
+  PlanningRow,
   DrillResult,
   LedgerRow,
   Measure,
@@ -36,6 +54,8 @@ export {
   FORECAST_MONTHS,
   LAST_MONTH,
   MONTHS,
+  PLAN_ACTUAL_MONTHS,
+  balanceSheetPeriods,
   makeMonth,
   makePeriods,
   monthsBetween,
@@ -50,13 +70,22 @@ export {
   USD_RATES,
 } from './valuation.ts';
 
-function versions(period: ReportPeriod, comparison: Comparison) {
+function versions(
+  view: ReportView,
+  period: ReportPeriod,
+  comparison: Comparison,
+) {
   const previous =
     comparison === 'previous-year' || comparison === 'previous-period';
   return {
     actualVersion: 'blended' as Version,
-    comparisonVersion: (previous ? 'actual' : comparison) as Version,
-    compared: comparisonPeriod(period, comparison),
+    comparisonVersion: (view === 'balance-sheet' &&
+    comparison === 'previous-period'
+      ? 'blended'
+      : previous
+        ? 'actual'
+        : comparison) as Version,
+    compared: comparisonPeriod(period, comparison, view),
   };
 }
 
@@ -87,6 +116,49 @@ function toCell(
 export function createFinancialModel(seed = 20261223) {
   const journals = generateJournal(seed);
 
+  let forecastPostings: Map<string, Journal[]> | undefined;
+
+  function forecastAccountAmount(
+    row: PlanningRow,
+    month: string,
+    localCents: number,
+    currency: Currency,
+  ) {
+    if (!forecastPostings) {
+      forecastPostings = new Map();
+      for (const journal of journals) {
+        const account = journal.account?.id;
+        if (
+          journal.month <= ACTUAL_THROUGH ||
+          !account ||
+          (account !== journal.debit && account !== journal.credit)
+        )
+          continue;
+        const key = planningKey(
+          planningId(journal.entity.id, account),
+          journal.month,
+        );
+        const postings = forecastPostings.get(key) ?? [];
+        postings.push(journal);
+        forecastPostings.set(key, postings);
+      }
+    }
+    const postings = forecastPostings.get(planningKey(row.id, month)) ?? [];
+    return postings.reduce(
+      (total, posting) =>
+        total +
+        translate(
+          mulDiv(
+            splitAmount(localCents, posting.piece, posting.pieces),
+            posting.fraction,
+          ),
+          row.currency,
+          currency,
+        ),
+      0,
+    );
+  }
+
   function ledger(
     options: ReportOptions = {},
     period?: ReportPeriod,
@@ -102,6 +174,37 @@ export function createFinancialModel(seed = 20261223) {
         return [];
       return ledgerLegs(journal, journal.amount, currency);
     });
+  }
+
+  let indexedByMonth: Map<string, Journal[]> | undefined;
+
+  function reportJournals(view: ReportView, period: ReportPeriod) {
+    if (view !== 'profit-loss') return journals;
+    if (!indexedByMonth) {
+      indexedByMonth = new Map();
+      for (const journal of journals) {
+        const batch = indexedByMonth.get(journal.month) ?? [];
+        batch.push(journal);
+        indexedByMonth.set(journal.month, batch);
+      }
+    }
+    const index = indexedByMonth;
+    return monthsBetween(period.start, period.end).flatMap(
+      (month) => index.get(month) ?? [],
+    );
+  }
+
+  function valuesAt(
+    view: ReportView,
+    period: ReportPeriod,
+    options: ReportOptions,
+    version: Version,
+  ) {
+    if (!isAvailable(period, version)) return;
+    return statementValues(
+      view,
+      collect(reportJournals(view, period), period, options, version),
+    );
   }
 
   function report(
@@ -123,21 +226,12 @@ export function createFinancialModel(seed = 20261223) {
     );
     for (const period of periods) {
       const { actualVersion, comparisonVersion, compared } = versions(
+        view,
         period,
         options.comparison ?? 'budget',
       );
-      const values = isAvailable(period, actualVersion)
-        ? statementValues(
-            view,
-            collect(journals, period, options, actualVersion),
-          )
-        : undefined;
-      const comparison = isAvailable(compared, comparisonVersion)
-        ? statementValues(
-            view,
-            collect(journals, compared, options, comparisonVersion),
-          )
-        : undefined;
+      const values = valuesAt(view, period, options, actualVersion);
+      const comparison = valuesAt(view, compared, options, comparisonVersion);
       const basis = period.end > ACTUAL_THROUGH ? 'forecast' : 'actual';
       for (const row of rows) {
         row.cells[period.id] = toCell(
@@ -150,6 +244,46 @@ export function createFinancialModel(seed = 20261223) {
       }
     }
     return rows;
+  }
+
+  function statementTrend(
+    view: ReportView,
+    rowId: string,
+    period: ReportPeriod,
+    options: ReportOptions = {},
+  ) {
+    const comparison = options.comparison ?? 'budget';
+    const { actualVersion, comparisonVersion, compared } = versions(
+      view,
+      period,
+      comparison,
+    );
+    const offset = 1 - monthCount(compared.start, period.start);
+    const minimumStart = shiftMonth(period.end, -5);
+    const start = minimumStart < period.start ? minimumStart : period.start;
+    const openingBalance =
+      view === 'balance-sheet' && comparison === 'previous-period';
+    const opening = openingBalance
+      ? (valuesAt(view, compared, options, comparisonVersion)?.get(rowId) ??
+        null)
+      : null;
+
+    return MONTHS.filter((month) => month >= start && month <= period.end).map(
+      (month) => {
+        const point = makeMonth(month);
+        const counterpart = makeMonth(shiftMonth(month, offset));
+        return {
+          label: point.label,
+          actual:
+            valuesAt(view, point, options, actualVersion)?.get(rowId) ?? null,
+          comparison: openingBalance
+            ? opening
+            : (valuesAt(view, counterpart, options, comparisonVersion)?.get(
+                rowId,
+              ) ?? null),
+        };
+      },
+    );
   }
 
   function drill(
@@ -181,6 +315,7 @@ export function createFinancialModel(seed = 20261223) {
       };
     }
     const { compared, comparisonVersion } = versions(
+      view,
       period,
       options.comparison ?? 'budget',
     );
@@ -198,6 +333,26 @@ export function createFinancialModel(seed = 20261223) {
         ? [{ label: part.label, value: part.cells[period.id][measure] }]
         : [];
     });
+    const workingComponent =
+      view === 'cash-flow' &&
+      workingCapitalComponents.find(({ id }) => id === rowId);
+    if (workingComponent && historical && total !== null) {
+      const accounts = new Set<string>(workingComponent.accounts);
+      const rows = ledger(options, chosenPeriod)
+        .filter((entry) => accounts.has(entry.accountId))
+        .map((entry) => ({
+          ...entry,
+          localAmount: -entry.localAmount,
+          reportingAmount: -entry.reportingAmount,
+        }));
+      return {
+        total,
+        rows,
+        breakdown: [
+          { label: 'Cash impact of operating balance movements', value: total },
+        ],
+      };
+    }
     if (
       total === null ||
       !historical ||
@@ -264,6 +419,8 @@ export function createFinancialModel(seed = 20261223) {
 
   return {
     report,
+    statementTrend,
+    forecastAccountAmount,
     ledger,
     drill,
     planning: (options: ReportOptions = {}) => makePlanning(options, journals),

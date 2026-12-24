@@ -58,6 +58,7 @@ export function createLedgerProjection(
   rows: readonly LedgerRow[],
   size: LedgerSize,
   search = '',
+  accountIds?: ReadonlySet<string>,
 ) {
   const journalIds = [...new Set(rows.map((row) => row.journalId))].sort();
   const projectedJournals = size / 2;
@@ -75,18 +76,20 @@ export function createLedgerProjection(
   const needle = search.toLocaleLowerCase('en-US').trim();
   const projectedId = /^((?:je|ref)-\d+)-([1-9]\d*)$/.exec(needle);
   const offset = projectedId ? Number(projectedId[2]) - 1 : 0;
-  const matching = !needle
-    ? rows
-    : rows.filter((row) => {
-        if (projectedId) {
-          const baseId = projectedId[1];
-          return (
-            row.journalId.toLowerCase() === baseId ||
-            row.reference.toLowerCase() === baseId
-          );
-        }
-        return ledgerMatches(row, needle);
-      });
+  const matching =
+    !needle && !accountIds
+      ? rows
+      : rows.filter((row) => {
+          if (accountIds && !accountIds.has(row.accountId)) return false;
+          if (projectedId) {
+            const baseId = projectedId[1];
+            return (
+              row.journalId.toLowerCase() === baseId ||
+              row.reference.toLowerCase() === baseId
+            );
+          }
+          return !needle || ledgerMatches(row, needle);
+        });
   let currentOrder = '';
   let spans: ProjectionSpan[] = [];
   let total = 0;
