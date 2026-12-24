@@ -69,7 +69,7 @@ Treasury postings scale nominal local amounts using each entity’s weight and s
 
 The approved budget remains an immutable comparison. Forecast edits apply to July–December 2026. The default planning grid shows the consolidated P&L hierarchy and translated monthly and full-year amounts. Editing an open account month allocates the amount by each selected entity’s forecast share and stores local-currency overrides. The grid reports any residual currency rounding. Subscription growth and cost inflation apply only to the selected future month, and explicit account edits take precedence. Choose **Legal entity accounts** to edit local amounts directly. A full-size browser fixture splits balanced journals into balanced postings. If the selected book exceeds the target fixture size, the fixture samples whole journals. Use **Reconciled books** for statement tie-out. Book scope debit and credit totals use the reporting currency and account for the active book search.
 
-The application exports the visible statement as XLSX, the complete statement as CSV, and a five-sheet reporting package as XLSX. The export menu also copies the current selection as unscaled tab-separated values. A dedicated selection-only workbook and PDF layout are outside this example. The workbook carries model amounts and worksheet formatting. Planning overrides are calculated before export and do not become Excel formulas.
+The application exports the visible statement as XLSX, the complete statement as CSV, and a five-sheet reporting package as XLSX. The export menu also copies the current selection as unscaled tab-separated values. A dedicated selection-only workbook and PDF layout are outside this example. The workbook carries model amounts and worksheet formatting. Both XLSX variants were opened in LibreOffice Calc to check unscaled values at their exported column widths. The five-sheet package opens with statement details expanded. Planning overrides are calculated before export and do not become Excel formulas.
 
 Budget & Forecast accepts `BASELINE` and `ACTUAL` named inputs and saves the evaluated amount against its financial identity. A positional expression such as `=D3*1.15` is unavailable in this workspace. Arbitrary persisted workbook dependencies are a P1 integration gap for teams building comprehensive spreadsheet replacements. Use the existing Pro workbook APIs and validate reference behavior under the transformations your application allows.
 
@@ -97,7 +97,7 @@ The million-posting timings exercise the browser provider simulation. The first-
 
 After warming the views, Chromium reported 43,925,784 bytes of live JavaScript heap after forced garbage collection. It reported 44,208,580 bytes after ten Profit & Loss–ledger round trips and another collection. This measures the JavaScript heap in one run. Peak browser memory and frame times during prolonged scrolling require separate profiling.
 
-The production build passed 80 Chromium workflows and six focused WebKit workflows. The separate finance and ledger model suite passed 74 checks. The local headless Firefox process timed out during startup before reaching the demo.
+The production build passed 83 Chromium workflows and seven focused WebKit workflows. The separate finance and ledger model suite passed 74 checks. The local headless Firefox process timed out during startup before reaching the demo.
 
 From the docs checkout, run the application and its checks with the existing site tools.
 
