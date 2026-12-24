@@ -1,4 +1,9 @@
+import type { GridStateSnapshot } from '@revolist/revogrid-pro';
 import type { LedgerSize } from './ledger-projection';
+
+export type LedgerLayouts = Partial<
+  Record<'book' | 'scaled', GridStateSnapshot>
+>;
 
 export interface LedgerWorkspaceState {
   dataset: 'book' | LedgerSize;
@@ -6,6 +11,7 @@ export interface LedgerWorkspaceState {
   account: string;
   group: string;
   pinDate: boolean;
+  layouts?: LedgerLayouts;
 }
 
 export function createLedgerWorkspaceState(): LedgerWorkspaceState {

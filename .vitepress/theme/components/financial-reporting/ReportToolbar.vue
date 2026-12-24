@@ -46,6 +46,7 @@ const props = defineProps<{
   view?: StatementId;
   fixedPlanning: boolean;
   compact: boolean;
+  hiddenMeasures: Measure[];
   hidePeriod?: boolean;
   closeCalendar?: boolean;
   status: string;
@@ -126,6 +127,7 @@ const emit = defineEmits<{
   apply: [string];
   reset: [];
   expand: [boolean];
+  'column-visibility': [Measure, boolean];
   scenario: [string];
 }>();
 const active = computed(
@@ -496,14 +498,14 @@ function clearFilters() {
         <UiSwitch
           v-for="measure in MEASURES"
           :key="measure"
-          :checked="!prefs.hidden.includes(measure)"
+          :checked="!hiddenMeasures.includes(measure)"
           :label="columnLabel(measure)"
           labelPosition="before"
           :disabled="
-            prefs.hidden.length >= MEASURES.length - 1 &&
-            !prefs.hidden.includes(measure)
+            hiddenMeasures.length >= MEASURES.length - 1 &&
+            !hiddenMeasures.includes(measure)
           "
-          @change="prefs.hidden = setChecked(prefs.hidden, measure, !$event)"
+          @change="emit('column-visibility', measure, $event)"
         />
         <UiSwitch
           v-if="!compact"

@@ -16,7 +16,9 @@ async function openReport(
     name: report === 'pivot-analysis' ? 'Pivot analysis' : 'General ledger',
   });
   const grid = region.locator(
-    report === 'pivot-analysis' ? 'revo-grid.pivot-grid' : 'revo-grid',
+    report === 'pivot-analysis'
+      ? 'revo-grid.pivot-grid'
+      : 'revo-grid.ledger-grid',
   );
   await expect(grid.locator('revogr-data').first()).toBeAttached();
   return { region, grid };
@@ -274,6 +276,118 @@ test('ledger releases its inactive grid and restores dataset, account and search
   await expect(search).toHaveValue(id);
   await expect(region.getByRole('status')).toContainText('1 posting');
   await expect(journal).toHaveText(id);
+});
+
+test('Ledger retains its native column layout and sorting across reports and reloads', async ({
+  page,
+}) => {
+  const { region, grid } = await openReport(page, 'general-ledger');
+  const accountHeader = grid.getByRole('columnheader', {
+    name: /^Account(?: Filter Account)?$/,
+  });
+  const typeHeader = grid.getByRole('columnheader', {
+    name: /^Type(?: Filter Type)?$/,
+  });
+  async function accountPrecedesType() {
+    const [account, type] = await Promise.all([
+      accountHeader.boundingBox(),
+      typeHeader.boundingBox(),
+    ]);
+    return !!account && !!type && account.x < type.x;
+  }
+  await expect.poll(accountPrecedesType).toBe(false);
+  const from = await accountHeader.boundingBox();
+  const to = await typeHeader.boundingBox();
+  if (!from || !to) throw new Error('Ledger column headers are missing.');
+  await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(to.x + 4, to.y + to.height / 2, { steps: 14 });
+  await page.mouse.up();
+  await expect.poll(accountPrecedesType).toBe(true);
+  const width = async () => (await accountHeader.boundingBox())?.width ?? 0;
+  async function resize(header: Locator) {
+    const originalWidth = (await header.boundingBox())?.width ?? 0;
+    const handle = await header.locator('.resizable-r').boundingBox();
+    if (!handle) throw new Error('Ledger resize handle is missing.');
+    const x = handle.x + handle.width / 2;
+    const y = handle.y + handle.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x + 46, y, { steps: 4 });
+    await page.mouse.up();
+    await expect
+      .poll(async () => (await header.boundingBox())?.width)
+      .toBeGreaterThan(originalWidth + 32);
+    return (await header.boundingBox())?.width;
+  }
+  const resizedWidth = await resize(accountHeader);
+  const firstDate = () =>
+    grid.evaluate(async (element: HTMLRevoGridElement) => {
+      const [first] = await element.getVisibleSource();
+      return first?.date;
+    });
+  const originalDate = await firstDate();
+  await grid.evaluate((element: HTMLRevoGridElement) =>
+    element.updateColumnSorting({ prop: 'date' }, 'desc', false),
+  );
+  await expect.poll(firstDate).not.toBe(originalDate);
+  const sortedDate = await firstDate();
+  const options = region.getByRole('button', { name: 'Ledger options' });
+  const showVendor = page.getByRole('checkbox', {
+    name: 'Show Vendor / customer',
+  });
+  async function openColumnChooser() {
+    await options.click();
+    await region.getByRole('button', { name: 'Columns', exact: true }).click();
+    await expect(showVendor).toBeVisible();
+  }
+  await openColumnChooser();
+  await showVendor.uncheck();
+  await expect(showVendor).not.toBeChecked();
+  await page.keyboard.press('Escape');
+
+  await page.evaluate(() => {
+    const url = new URL(location.href);
+    url.searchParams.set('workflow', 'million-ledger');
+    history.replaceState(history.state, '', url);
+    window.dispatchEvent(
+      new PopStateEvent('popstate', { state: history.state }),
+    );
+  });
+  await expect(region.getByRole('status')).toHaveText('1,000,000 postings');
+  await openColumnChooser();
+  await expect(showVendor).toBeChecked();
+  await page.keyboard.press('Escape');
+  await ledgerDataset(region, 'Reconciled books').click();
+  await openColumnChooser();
+  await expect(showVendor).not.toBeChecked();
+  await page.keyboard.press('Escape');
+  await expect.poll(width).toBe(resizedWidth);
+  await expect.poll(firstDate).toBe(sortedDate);
+
+  const widthBeforeHiding = await resize(accountHeader);
+  const showAccount = page.getByRole('checkbox', {
+    name: 'Show Account',
+    exact: true,
+  });
+  await openColumnChooser();
+  await showAccount.uncheck();
+  await page.keyboard.press('Escape');
+  await page
+    .getByRole('button', { name: 'Profit & Loss', exact: true })
+    .click();
+  await page
+    .getByRole('button', { name: 'General Ledger', exact: true })
+    .click();
+  await page.reload();
+  await openColumnChooser();
+  await expect(showVendor).not.toBeChecked();
+  await expect(showAccount).not.toBeChecked();
+  await showAccount.check();
+  await page.keyboard.press('Escape');
+  await expect.poll(width).toBe(widthBeforeHiding);
+  await expect.poll(accountPrecedesType).toBe(true);
+  await expect.poll(firstDate).toBe(sortedDate);
 });
 
 for (const size of ['book', '10000']) {

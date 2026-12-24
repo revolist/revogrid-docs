@@ -576,6 +576,39 @@ test('legacy saved preferences migrate to the display mode and whole-period pin'
   ).toBe(4);
 });
 
+test('mobile Columns exposes the optional comparison beside Actual', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await start(page);
+  const columns = menu(page, 'Columns');
+  const budget = page.getByRole('switch', { name: 'Budget', exact: true });
+  const headers = () =>
+    grid(page).evaluate(async (node) =>
+      (await (node as HTMLRevoGridElement).getColumns()).map(
+        ({ prop }) => prop,
+      ),
+    );
+  await columns.click();
+  await expect(budget).not.toBeChecked();
+  await expect.poll(headers).not.toContain('q2:comparison');
+  await budget.click();
+  await expect(budget).toBeChecked();
+  await expect
+    .poll(headers)
+    .toEqual(expect.arrayContaining(['q2:actual', 'q2:comparison']));
+  await page.reload();
+  await expect.poll(headers).toContain('q2:comparison');
+  await columns.click();
+  await expect(budget).toBeChecked();
+  await budget.click();
+  await expect(budget).not.toBeChecked();
+  await expect.poll(headers).not.toContain('q2:comparison');
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await expect.poll(headers).toContain('q2:comparison');
+});
+
 test('mobile statements can switch the visible period while keeping the account column', async ({
   page,
 }) => {

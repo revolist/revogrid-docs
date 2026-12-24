@@ -56,6 +56,7 @@ export interface Preferences {
   pinLastPeriod: boolean;
   threshold: number;
   hidden: Measure[];
+  showCompactComparison?: boolean;
   collapsed: string[];
   widths: Record<string, number>;
 }
@@ -171,6 +172,10 @@ function recover(value: unknown): Preferences {
     hidden: stringList(saved.hidden).filter((entry): entry is Measure =>
       MEASURES.includes(entry as Measure),
     ),
+    showCompactComparison:
+      typeof saved.showCompactComparison === 'boolean'
+        ? saved.showCompactComparison
+        : undefined,
     collapsed: Array.isArray(saved.collapsed)
       ? stringList(saved.collapsed)
       : defaults.collapsed,

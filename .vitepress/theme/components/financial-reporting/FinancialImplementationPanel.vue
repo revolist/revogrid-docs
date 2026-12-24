@@ -83,12 +83,13 @@ const guides: Record<ReportId, WorkspaceGuide> = {
         'AdvanceFilterPlugin / ColumnDialogPlugin',
         'RevoGrid Pro',
       ],
+      ['Saved Ledger layouts', 'GridStatePlugin', 'RevoGrid Pro'],
       ['Account scope and balancing', 'createLedgerProjection', 'Application'],
     ],
     example: [
-      "import { InfinityScrollPlugin } from '@revolist/revogrid-pro';",
+      "import { GridStatePlugin, InfinityScrollPlugin } from '@revolist/revogrid-pro';",
       '',
-      '// Register this plugin for the windowed ledger view.',
+      'const plugins = [InfinityScrollPlugin, GridStatePlugin];',
     ].join('\n'),
   },
   'period-close': {

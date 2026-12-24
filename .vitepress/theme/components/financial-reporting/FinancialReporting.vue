@@ -104,7 +104,7 @@ const gridApi = computed(() => statementGrid.value?.$el);
 const chart = ref(false);
 const bridge = ref(false);
 const workflow = ref<'ebitda-bridge'>();
-const ledgerWorkspace = ref(createLedgerWorkspaceState());
+const ledgerWorkspace = shallowRef(createLedgerWorkspaceState());
 const pivotDraft = shallowRef<PivotWorkspaceDraft>();
 const detail = ref<StatementCell>();
 let detailTrigger: HTMLElement | undefined;
@@ -192,6 +192,27 @@ const periodScope = computed<ReportPeriod>(() => {
   };
 });
 const compact = computed(() => viewportWidth.value <= 640);
+const hiddenMeasures = computed<Measure[]>(() => {
+  const hidden = prefs.value.hidden;
+  if (!compact.value) return hidden;
+  const suppressed = hidden.filter((measure) => measure !== 'comparison');
+  const showComparison =
+    prefs.value.showCompactComparison ??
+    (hidden.includes('actual') && !hidden.includes('comparison'));
+  return showComparison || suppressed.length === MEASURES.length - 1
+    ? suppressed
+    : [...suppressed, 'comparison'];
+});
+
+function setColumnVisibility(measure: Measure, visible: boolean) {
+  if (compact.value && measure === 'comparison') {
+    prefs.value.showCompactComparison = visible;
+    return;
+  }
+  prefs.value.hidden = visible
+    ? prefs.value.hidden.filter((hidden) => hidden !== measure)
+    : [...prefs.value.hidden, measure];
+}
 const expandedMonths = computed(() => {
   const expanded = reportingPeriods.value.find(
     (period) => period.id === narrowPeriod.value,
@@ -240,15 +261,10 @@ function selectionVisible(cell: StatementCell) {
   return (
     gridPeriods.value.some(({ id }) => id === cell.periodId) &&
     visible.value.some(({ id }) => id === cell.rowId) &&
-    !prefs.value.hidden.includes(cell.measure) &&
-    !(
-      compact.value &&
-      cell.measure === 'comparison' &&
-      !prefs.value.hidden.includes('actual')
-    )
+    !hiddenMeasures.value.includes(cell.measure)
   );
 }
-watch([gridPeriods, visible, () => [...prefs.value.hidden]], () => {
+watch([gridPeriods, visible, hiddenMeasures], () => {
   if (selected.value && !selectionVisible(selected.value)) {
     selected.value = undefined;
     chart.value = false;
@@ -360,13 +376,7 @@ const columns = computed(() =>
     dark: isDark.value,
     defaultCell: initialCell.value,
     periods: gridPeriods.value,
-    prefs: {
-      ...statementPrefs.value,
-      hidden:
-        compact.value && !prefs.value.hidden.includes('actual')
-          ? [...new Set([...prefs.value.hidden, 'comparison' as const])]
-          : prefs.value.hidden,
-    },
+    prefs: { ...statementPrefs.value, hidden: hiddenMeasures.value },
     currency: currency.value,
     parents: parents.value,
     toggle: toggleAccount,
@@ -805,6 +815,12 @@ watch(overridesByScenario, (value) => writeLocal('planning-overrides', value), {
 });
 watch(scenario, (value) => writeLocal('scenario', value));
 onMounted(() => {
+  const savedLedgerPin = readLocal('ledger-pin-date', true);
+  if (typeof savedLedgerPin === 'boolean')
+    ledgerWorkspace.value = {
+      ...ledgerWorkspace.value,
+      pinDate: savedLedgerPin,
+    };
   overridesByScenario.value = readLocal('planning-overrides', {});
   scenario.value = readLocal('scenario', 'Base Case');
   if (props.syncUrl !== false) {
@@ -958,6 +974,7 @@ onBeforeUnmount(() => {
         :currency="currency"
         :view="statementView"
         :compact="compact"
+        :hidden-measures="hiddenMeasures"
         :fixed-planning="report === 'budget-forecast'"
         :hide-period="report === 'pivot-analysis'"
         :close-calendar="report === 'period-close'"
@@ -969,6 +986,7 @@ onBeforeUnmount(() => {
         @apply="state.applyView"
         @reset="state.reset"
         @expand="expand"
+        @column-visibility="setColumnVisibility"
       />
       <template v-if="statement">
         <div class="fr-workspace">

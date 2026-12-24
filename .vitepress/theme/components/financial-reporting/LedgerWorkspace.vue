@@ -13,20 +13,27 @@ import {
   computed,
   nextTick,
   onBeforeUnmount,
+  onMounted,
   ref,
   shallowRef,
   watch,
 } from 'vue';
 import RevoGrid from '@revolist/vue3-datagrid';
-import type { BeforeSaveDataDetails, ColumnRegular } from '@revolist/revogrid';
+import type {
+  BeforeSaveDataDetails,
+  ColumnProp,
+  ColumnRegular,
+} from '@revolist/revogrid';
 import {
   AdvanceFilterPlugin,
   closeIcon,
   ColumnDialogPlugin,
   ExportExcelPlugin,
+  GridStatePlugin,
   InfinityScrollPlugin,
   renderBadgeValue,
   renderVisualCell,
+  type GridStateSnapshot,
   type InfinityScrollLoadData,
 } from '@revolist/revogrid-pro';
 import FinancialPopover from './FinancialPopover.vue';
@@ -42,7 +49,11 @@ import {
   ledgerMatches,
   ledgerSizes,
 } from './ledger/ledger-projection';
-import type { LedgerWorkspaceState } from './ledger/ledger-workspace-state';
+import type {
+  LedgerLayouts,
+  LedgerWorkspaceState,
+} from './ledger/ledger-workspace-state';
+import { readLocal, writeLocal } from './report-state';
 
 type LedgerGridRow = LedgerRow & {
   debit: number | null;
@@ -79,8 +90,13 @@ const localPlugins = [
   AdvanceFilterPlugin,
   ColumnDialogPlugin,
   ExportExcelPlugin,
+  GridStatePlugin,
 ];
-const remotePlugins = [InfinityScrollPlugin, ColumnDialogPlugin];
+const remotePlugins = [
+  InfinityScrollPlugin,
+  ColumnDialogPlugin,
+  GridStatePlugin,
+];
 const local = ref<{ $el: HTMLRevoGridElement }>();
 const remote = ref<{ $el: HTMLRevoGridElement }>();
 const workspace = defineModel<LedgerWorkspaceState>({ required: true });
@@ -90,8 +106,20 @@ const account = computed(() => workspace.value.account);
 const group = computed(() => workspace.value.group);
 const pin = computed({
   get: () => workspace.value.pinDate,
-  set: (pinDate) => updateWorkspace({ pinDate }),
+  set: changeDatePin,
 });
+const layoutKey = 'ledger-grid-layouts';
+const layouts = shallowRef(
+  workspace.value.layouts ?? readLocal<LedgerLayouts>(layoutKey, {}) ?? {},
+);
+interface ManagedLedgerGrid {
+  grid: HTMLRevoGridElement;
+  plugin: GridStatePlugin;
+  kind: keyof LedgerLayouts;
+  resizedWidths: Map<ColumnProp, number>;
+}
+let activeGrid: ManagedLedgerGrid | undefined;
+const restoringLayout = ref(false);
 
 function updateWorkspace(changes: Partial<LedgerWorkspaceState>) {
   workspace.value = { ...workspace.value, ...changes };
@@ -326,9 +354,97 @@ function resetRemote() {
   loading.value = remoteMode.value;
 }
 watch([mode, search, account, canonical], resetRemote);
+watch(remoteMode, () => {
+  captureLayout();
+  activeGrid = undefined;
+  restoringLayout.value = false;
+});
+onMounted(() => window.addEventListener('pagehide', captureLayout));
 onBeforeUnmount(() => {
+  updateWorkspace({ layouts: captureLayout() });
+  activeGrid = undefined;
+  window.removeEventListener('pagehide', captureLayout);
   requestEpoch.value++;
 });
+
+function captureLayout() {
+  if (!activeGrid || restoringLayout.value) return layouts.value;
+  layouts.value = {
+    ...layouts.value,
+    [activeGrid.kind]: snapshotLayout(activeGrid),
+  };
+  writeLocal(layoutKey, layouts.value);
+  return layouts.value;
+}
+
+function snapshotLayout(instance: ManagedLedgerGrid) {
+  const layout = instance.plugin.getState();
+  for (const column of layout.columns) {
+    // Hidden columns have no rendered width for GridState to read.
+    const width = instance.resizedWidths.get(column.prop);
+    if (column.hidden && width !== undefined) column.width = width;
+  }
+  return layout;
+}
+
+function rememberColumnWidths(
+  event: CustomEvent<Record<number, ColumnRegular>>,
+) {
+  if (!activeGrid || event.target !== activeGrid.grid) return;
+  for (const { prop, size } of Object.values(event.detail)) {
+    if (typeof size === 'number') activeGrid.resizedWidths.set(prop, size);
+  }
+}
+
+async function restoreLayout(
+  instance: ManagedLedgerGrid,
+  layout: GridStateSnapshot,
+  pinDate: boolean,
+) {
+  restoringLayout.value = true;
+  try {
+    await nextTick();
+    if (activeGrid !== instance || !instance.grid.isConnected) return;
+    await instance.plugin.restoreState({
+      ...layout,
+      grouping: undefined,
+      columns: layout.columns.map((column) =>
+        column.prop === 'date'
+          ? { ...column, pin: pinDate ? 'colPinStart' : undefined }
+          : column,
+      ),
+    });
+  } catch {
+    if (activeGrid === instance)
+      error.value = 'The saved Ledger layout could not be restored.';
+  } finally {
+    if (activeGrid === instance) restoringLayout.value = false;
+  }
+}
+
+async function initializeLayout(event: Event, kind: ManagedLedgerGrid['kind']) {
+  if (event.target !== event.currentTarget) return;
+  const grid = event.currentTarget as HTMLRevoGridElement;
+  const plugin = await grid.getPlugin(GridStatePlugin);
+  if (
+    !plugin ||
+    !grid.isConnected ||
+    grid !== (kind === 'book' ? local.value?.$el : remote.value?.$el)
+  )
+    return;
+  const instance = { grid, plugin, kind, resizedWidths: new Map() };
+  activeGrid = instance;
+  const layout = layouts.value[kind];
+  if (layout) await restoreLayout(instance, layout, pin.value);
+}
+
+function changeDatePin(pinDate: boolean) {
+  const instance = activeGrid;
+  const layout = instance && snapshotLayout(instance);
+  updateWorkspace({ pinDate });
+  writeLocal('ledger-pin-date', pinDate);
+  if (instance && layout) void restoreLayout(instance, layout, pinDate);
+}
 
 function applySearch() {
   updateWorkspace({ search: input.value.trim() });
@@ -465,7 +581,11 @@ async function exportBook() {
               @update:model-value="updateWorkspace({ group: $event })"
             />
           </div>
-          <UiCheckbox v-model="pin" label="Pin date" />
+          <UiCheckbox
+            v-model="pin"
+            :disabled="restoringLayout"
+            label="Pin date"
+          />
           <UiButton size="compact" type="button" @click="openColumns">
             Columns
           </UiButton>
@@ -552,6 +672,8 @@ async function exportBook() {
       range
       resize
       can-move-columns
+      @aftercolumnresize="rememberColumnWidths"
+      @aftergridinit="initializeLayout($event, 'scaled')"
       @beforecellfocus="setFocus"
     />
     <RevoGrid
@@ -570,6 +692,8 @@ async function exportBook() {
       resize
       filter
       can-move-columns
+      @aftercolumnresize="rememberColumnWidths"
+      @aftergridinit="initializeLayout($event, 'book')"
       @beforecellfocus="setFocus"
     />
     <div
