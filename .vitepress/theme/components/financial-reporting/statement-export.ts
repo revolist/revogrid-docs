@@ -24,6 +24,10 @@ function download(data: BlobPart, mime: string, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
+const accountWidth = 38;
+const amountWidth = 24;
+const percentageWidth = 14;
+
 export async function exportGrid(grid: HTMLRevoGridElement) {
   const plugin = (await grid.getPlugins()).find(
     (value): value is ExportExcelPlugin => value instanceof ExportExcelPlugin,
@@ -32,6 +36,23 @@ export async function exportGrid(grid: HTMLRevoGridElement) {
   await plugin.export({
     workbookName: 'Meridian-current-statement.xlsx',
     sheetName: 'Statement',
+    exportTransformers: [
+      ({ columns, providerOptions }) => ({
+        providerOptions: {
+          ...providerOptions,
+          columns: columns.map(({ prop, size }) => ({
+            width: Math.max(
+              Math.ceil((size ?? 0) / 8),
+              prop === 'label'
+                ? accountWidth
+                : String(prop).endsWith(':variancePercent')
+                  ? percentageWidth
+                  : amountWidth,
+            ),
+          })),
+        },
+      }),
+    ],
   });
 }
 
@@ -85,10 +106,14 @@ export async function exportWorkbook({
     const sheet = workbook.addWorksheet(name, {
       views: [{ state: 'frozen', xSplit: 1, ySplit: 2 }],
       properties: {
+        outlineLevelRow: Math.min(
+          7,
+          1 + Math.max(0, ...rows.map(({ depth }) => depth)),
+        ),
         outlineProperties: { summaryBelow: false, summaryRight: false },
       },
     });
-    sheet.getColumn(1).width = 38;
+    sheet.getColumn(1).width = accountWidth;
     sheet.mergeCells(1, 1, 2, 1);
     sheet.getCell(1, 1).value = 'Account';
     reportPeriods.forEach((period, periodIndex) => {
@@ -97,7 +122,8 @@ export async function exportWorkbook({
       sheet.getCell(1, first).value = period.label;
       MEASURES.forEach((measure, measureIndex) => {
         const col = first + measureIndex;
-        sheet.getColumn(col).width = 17;
+        sheet.getColumn(col).width =
+          measure === 'variancePercent' ? percentageWidth : amountWidth;
         const forecast = rows.some(
           (row) => row.cells[period.id]?.basis === 'forecast',
         );

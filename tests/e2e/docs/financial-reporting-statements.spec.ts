@@ -7,6 +7,7 @@ import {
 } from './financial-reporting-ui';
 import { expect, test, type Page } from '@playwright/test';
 import { readSheet } from 'read-excel-file/node';
+import ExcelJS from 'exceljs';
 import type {} from '@revolist/revogrid';
 import {
   createFinancialModel,
@@ -542,7 +543,13 @@ test('native statement XLSX preserves unscaled values as numbers', async ({
     page.waitForEvent('download', { timeout: 12_000 }),
     page.getByRole('button', { name: 'Visible statement (.xlsx)' }).click(),
   ]);
-  const gridSheet = await readSheet((await current.path())!);
+  const path = (await current.path())!;
+  const gridSheet = await readSheet(path);
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(path);
+  expect(
+    workbook.getWorksheet('Statement')?.getColumn(2).width,
+  ).toBeGreaterThanOrEqual(24);
   expect(gridSheet.find((row) => row[0] === 'Revenue')?.[1]).toBe(
     expectedEuroRevenue,
   );
@@ -583,6 +590,15 @@ test('financial workbook includes five worksheets with numeric amounts', async (
   );
   expect(details[0]).toContain('Reporting amount (EUR)');
   expect(typeof details[1][9]).toBe('number');
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(path);
+  const profitSheet = workbook.getWorksheet('Profit & Loss')!;
+  expect(profitSheet.getColumn(2).width).toBeGreaterThanOrEqual(24);
+  const subscriptionRow =
+    profit.findIndex((row) => row[0] === 'Enterprise Subscriptions') + 1;
+  expect(subscriptionRow).toBeGreaterThan(2);
+  expect(profitSheet.getRow(subscriptionRow).outlineLevel).toBe(2);
+  expect(profitSheet.getRow(subscriptionRow).collapsed).toBe(false);
 });
 
 test('local currency becomes available only for one entity and resets on consolidation', async ({
