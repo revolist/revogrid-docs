@@ -34,11 +34,17 @@ assert.equal(window.data.length, 20);
 assert.equal(window.hasMore, false);
 ```
 
-A browser provider exercises the grid and request flow locally. The source also contains an [HTTP ledger reference](https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/examples/financial-reporting-ledger) you can start and query:
+The showcase uses a browser provider. To try the standalone HTTP reference with Node 24, start it from the docs checkout and leave it running in the first terminal. [HTTP ledger reference source](https://github.com/revolist/revogrid-docs/tree/1e015075dd8bb45ddef446a253cea95528807dcb/examples/financial-reporting-ledger)
 
 ```sh
 node examples/financial-reporting-ledger/server.ts
-curl 'http://127.0.0.1:49471/ledger?size=1000000&skip=999980&limit=20&order=date:desc'
+```
+
+In a second terminal, request the last 20 postings as JSON, then download all matching Advertising postings as CSV.
+
+```sh
+curl --fail 'http://127.0.0.1:49471/ledger?size=1000000&skip=999980&limit=20&order=date:desc'
+curl --fail 'http://127.0.0.1:49471/ledger.csv?size=1000000&account=advertising&order=date:desc' -o meridian-ledger.csv
 ```
 
 For a production connection, keep sorting, filtering, permissions and scale-dependent queries behind the service. Forward the RevoGrid Pro Infinity Scroll loader’s abort signal to the fetch request. Make a query change invalidate the previous window and key cached blocks by sort, filter and scope. See the [server-side data guide](/guide/server-side-data) and [SQLite backend walkthrough](/blog/javascript-data-grid-server-side-pagination-sorting-filtering).
@@ -49,4 +55,13 @@ Open [Profit & Loss](/demo/financial-reporting) and use **Export**. **Visible st
 
 The shared statement adapter converts minor units to numeric currency units before writing Excel cells. Percentage values become fractional numbers, and differences between ratios remain percentage-point numbers. The workbook attaches number formats to those values. Display scaling in the browser has no effect on the spreadsheet’s underlying amounts.
 
-Check the workbook with a reader independent of the runtime writer. Verify numeric cell types, group headers, sheet count, freeze panes and which transaction dates fall into Supporting Details. Full-ledger export is a separate production workflow. A server export endpoint can replay the authorized query against a defined snapshot without waiting for the browser to visit each block. [RevoGrid Pro Excel export API](/guide/data-grid-export-excel)
+Check the workbook with a reader independent of the runtime writer. Verify numeric cell types, group headers, sheet count, freeze panes and which transaction dates fall into Supporting Details. [RevoGrid Pro Excel export API](/guide/data-grid-export-excel)
+
+For a complete filtered ledger export, the standalone HTTP reference streams CSV in 512-posting batches. It accepts the same size, search, account and sort criteria as the paged JSON endpoint. The CSV covers all matching rows in the local synthetic fixture and carries unscaled amounts with two decimals and explicit currency columns. It runs separately from the interactive browser demo.
+
+Install the docs workspace dependencies before running the export checks from the docs checkout. The tests use `csv-parse` to read the download independently. The optional scale test checks one million postings and reconciles their signed reporting amounts to zero.
+
+```sh
+node --test examples/financial-reporting-ledger/server.test.ts
+MERIDIAN_TEST_MILLION=1 node --test examples/financial-reporting-ledger/server.test.ts
+```
