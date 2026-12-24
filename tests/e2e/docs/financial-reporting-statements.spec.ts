@@ -233,6 +233,63 @@ test('variance drill retains actual and budget and calculated ratio exposes inpu
   ).toBeVisible();
 });
 
+test('filter and comparison changes clear journals outside the refreshed drill scope', async ({
+  page,
+}) => {
+  await open(page);
+  const comparison = dropdown(page, 'Compare against');
+  await selectDropdown(comparison, 'Prior year');
+  const panel = await inspect(page, 'advertising', 'q2:comparison');
+  const previousRows = model.drill(
+    'advertising',
+    q2,
+    { comparison: 'previous-year' },
+    'comparison',
+  ).rows;
+  const previous = previousRows[0];
+  const other = previousRows.find(
+    ({ journalId }) => journalId !== previous.journalId,
+  )!;
+  await panel.getByRole('button', { name: previous.journalId }).first().click();
+  const selected = panel.getByRole('region', { name: 'Selected journal' });
+  await expect(selected).toContainText(previous.journalId);
+  const filter = panel.getByRole('textbox', {
+    name: 'Vendor, reference or journal',
+  });
+  await filter.fill(previous.journalId);
+  await expect(selected).toContainText(previous.journalId);
+  await filter.fill(other.journalId);
+  await expect(
+    panel.getByRole('button', { name: other.journalId }).first(),
+  ).toBeVisible();
+  await expect(selected).toHaveCount(0);
+  await filter.clear();
+  await panel.getByRole('button', { name: previous.journalId }).first().click();
+  await expect(selected).toContainText(previous.journalId);
+
+  await selectDropdown(comparison, 'Prior period');
+  await expect
+    .poll(() =>
+      panel
+        .locator('revo-grid')
+        .evaluate(async (element: HTMLRevoGridElement) =>
+          (await element.getSource()).map((posting) => posting.date),
+        ),
+    )
+    .toEqual(
+      model
+        .drill(
+          'advertising',
+          q2,
+          { comparison: 'previous-period' },
+          'comparison',
+        )
+        .rows.map((posting) => posting.date),
+    );
+  await expect(selected).toHaveCount(0);
+  await expect(panel.getByRole('status')).toContainText('Statement movement');
+});
+
 test('period expansion and currency scope survive report navigation and reload', async ({
   page,
 }) => {

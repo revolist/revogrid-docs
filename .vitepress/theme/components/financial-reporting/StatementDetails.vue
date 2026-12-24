@@ -177,6 +177,13 @@ const matches = computed(() => {
         )),
   );
 });
+watch(matches, (postings) => {
+  if (
+    journal.value &&
+    !postings.some(({ journalId }) => journalId === journal.value)
+  )
+    journal.value = '';
+});
 const signedAmount = (
   value: number | null,
   kind: 'money' | 'percent' | 'points' = 'money',

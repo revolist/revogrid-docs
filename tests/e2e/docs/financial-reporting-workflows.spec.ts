@@ -84,7 +84,9 @@ test('the product page launches the shared demo and old report links retain thei
   ).toBeVisible();
   await report.getByRole('button', { name: 'Exit fullscreen' }).click();
   await expect(fullscreen).toBeVisible();
-  await page.goto('/demo/financial-reporting-app?report=cash-flow');
+  await page.goto('/demo/financial-reporting-app?report=cash-flow', {
+    waitUntil: 'commit',
+  });
   await expect(page).toHaveURL(
     /\/demo\/financial-reporting\?report=cash-flow$/,
   );
