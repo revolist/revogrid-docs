@@ -502,6 +502,17 @@ test('mobile ledger keeps dataset switching and column tools available', async (
     )
     .toBeUndefined();
   await page.keyboard.press('Escape');
+  await page
+    .getByRole('button', { name: 'Profit & Loss', exact: true })
+    .click();
+  await page
+    .getByRole('button', { name: 'General Ledger', exact: true })
+    .click();
+  await options.click();
+  await expect(
+    dialog.getByRole('checkbox', { name: 'Pin date' }),
+  ).not.toBeChecked();
+  await page.keyboard.press('Escape');
   await book.click();
   await expect(
     region.getByRole('group', { name: 'Book scope reconciliation' }),

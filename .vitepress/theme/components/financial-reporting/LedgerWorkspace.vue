@@ -88,7 +88,10 @@ const mode = computed(() => workspace.value.dataset);
 const search = computed(() => workspace.value.search);
 const account = computed(() => workspace.value.account);
 const group = computed(() => workspace.value.group);
-const pin = computed(() => workspace.value.pinDate);
+const pin = computed({
+  get: () => workspace.value.pinDate,
+  set: (pinDate) => updateWorkspace({ pinDate }),
+});
 
 function updateWorkspace(changes: Partial<LedgerWorkspaceState>) {
   workspace.value = { ...workspace.value, ...changes };
@@ -462,11 +465,7 @@ async function exportBook() {
               @update:model-value="updateWorkspace({ group: $event })"
             />
           </div>
-          <UiCheckbox
-            :model-value="pin"
-            label="Pin date"
-            @update:model-value="updateWorkspace({ pinDate: $event })"
-          />
+          <UiCheckbox v-model="pin" label="Pin date" />
           <UiButton size="compact" type="button" @click="openColumns">
             Columns
           </UiButton>
