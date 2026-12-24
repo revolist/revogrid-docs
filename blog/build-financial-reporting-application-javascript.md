@@ -12,7 +12,7 @@ tags:
 
 # How to build a financial reporting application in JavaScript
 
-A useful financial report has to answer two questions. What changed, and which records explain the change? In [Meridian Group’s financial reporting application](/demo/financial-reporting), the income statement, balance sheet, cash flow and journal view read from one deterministic model. Open [Profit & Loss](/demo/financial-reporting-app), expand **Operating Expenses**, then expand **Sales & Marketing** to compare Q2 Advertising actuals with budget.
+A useful financial report has to answer two questions. What changed, and which records explain the change? In the [RevoGrid financial reporting example](/financial-reporting), the income statement, balance sheet, cash flow and journal view read from one deterministic model. Open Meridian Group’s [Profit & Loss](/demo/financial-reporting), expand **Operating Expenses**, then expand **Sales & Marketing** to compare Q2 Advertising actuals with budget.
 
 ## Start with balanced journals
 

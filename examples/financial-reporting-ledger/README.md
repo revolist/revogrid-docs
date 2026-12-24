@@ -8,10 +8,13 @@ curl 'http://127.0.0.1:49471/ledger?size=1000000&skip=999980&limit=20&order=date
 ```
 
 The example accepts one of four sizes, a zero-based offset, a bounded page size,
-optional search, and up to three ordered sort fields. It calls the same
+optional search, an account ID or group such as `advertising` or `sales`, and
+up to three ordered sort fields. It calls the same
 deterministic journal projection as the browser demo. The 10,000-posting
 fixture can sample source journal pairs. Larger sizes split each source journal
-across smaller paired postings with integer minor units.
+across smaller paired postings with integer minor units. An account filter
+matches posting lines and preserves the original projection's journal IDs
+and split amounts.
 
 Return its JSON result from the RevoGrid Pro `InfinityScrollPlugin` loader. Serve
 the reference via a same-origin development proxy when calling it from the

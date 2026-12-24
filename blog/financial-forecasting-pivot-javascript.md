@@ -12,7 +12,7 @@ tags:
 
 # Build an editable financial forecast and pivot in JavaScript
 
-[Meridian Group’s planning workspace](/demo/financial-reporting-app?report=budget-forecast) uses RevoGrid to edit future forecast inputs by legal entity and account. A marketing team can apply a 15% Advertising increase across the remaining year, review the effects on EBITDA and net income, and reverse the change. The same scenario can drive the statements without changing historical journals.
+[Meridian Group’s planning workspace](/demo/financial-reporting?report=budget-forecast) uses RevoGrid to edit future forecast inputs by legal entity and account. A marketing team can apply a 15% Advertising increase across the remaining year, review the effects on EBITDA and net income, and reverse the change. The same scenario can drive the statements without changing historical journals.
 
 ## Give each forecast input a stable identity
 
@@ -54,7 +54,7 @@ Meridian’s planning editor evaluates expressions using the RevoGrid Pro formul
 
 ## Calculate margin after pivot aggregation
 
-Open [Pivot Analysis](/demo/financial-reporting-app?report=pivot-analysis) and choose **Profitability by Product**. The layout adds Revenue, Gross Profit and Gross Margin. The first two use sum aggregations. The margin measure uses a RevoGrid Pivot formula whose operands are the aggregated measures for the current intersection. A quarter with $54 of profit on $100 of revenue and one with $10 of profit on $50 of revenue combine to a margin of $64 ÷ $150, or 42.7%.
+Open [Pivot Analysis](/demo/financial-reporting?report=pivot-analysis) and choose **Profitability by Product**. The layout adds Revenue, Gross Profit and Gross Margin. The first two use sum aggregations. The margin measure uses a RevoGrid Pivot formula whose operands are the aggregated measures for the current intersection. A quarter with $54 of profit on $100 of revenue and one with $10 of profit on $50 of revenue combine to a margin of $64 ÷ $150, or 42.7%.
 
 Use the [RevoGrid Pivot configuration guide](/pivot/) to choose row, column and filter dimensions for the dataset. Keep formula measures and their dependencies together. Meridian removes Gross Margin from the active layout when either source measure is missing.
 

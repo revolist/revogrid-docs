@@ -16,7 +16,7 @@ A large General Ledger and a complete financial workbook use different data path
 
 ## Generate bounded ledger blocks
 
-Open the [General Ledger](/demo/financial-reporting-app?report=general-ledger) and choose the transaction count. The in-browser provider can project up to 1,000,000 postings from the same closed-period journals used by the statements. Larger datasets split the source entries. Each fragment has balanced debit and credit legs and the fragments preserve the original amount. The smallest fixture can sample whole journal pairs. Use the Reconciled Books view when you need the exact original entries.
+Open the [General Ledger](/demo/financial-reporting?report=general-ledger) and choose the transaction count. The in-browser provider can project up to 1,000,000 postings from the same closed-period journals used by the statements. Larger datasets split the source entries. Each fragment has balanced debit and credit legs and the fragments preserve the original amount. The smallest fixture can sample whole journal pairs. Use the Reconciled Books view when you need the exact original entries.
 
 The provider indexes the source postings as spans. A request seeks to the relevant span and materializes only the requested block. For example, from the docs checkout with Node 24:
 
@@ -45,7 +45,7 @@ For a production connection, keep sorting, filtering, permissions and scale-depe
 
 ## Export current grid state or a full reporting workbook
 
-Open [Profit & Loss](/demo/financial-reporting-app) and use **Export**. **Visible statement** calls the RevoGrid Pro `ExportExcelPlugin` on the mounted grid. **Financial workbook** builds five worksheets from the report scope: Profit & Loss, Balance Sheet, Cash Flow, Budget Comparison and Supporting Details. The application assembles those sheets and loads the provider on demand.
+Open [Profit & Loss](/demo/financial-reporting) and use **Export**. **Visible statement** calls the RevoGrid Pro `ExportExcelPlugin` on the mounted grid. **Financial workbook** builds five worksheets from the report scope: Profit & Loss, Balance Sheet, Cash Flow, Budget Comparison and Supporting Details. The application assembles those sheets and loads the provider on demand.
 
 The shared statement adapter converts minor units to numeric currency units before writing Excel cells. Percentage values become fractional numbers, and differences between ratios remain percentage-point numbers. The workbook attaches number formats to those values. Display scaling in the browser has no effect on the spreadsheet’s underlying amounts.
 

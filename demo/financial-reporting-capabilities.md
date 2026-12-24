@@ -27,6 +27,17 @@ The [Meridian showcase](/demo/financial-reporting/) combines a financial model, 
 | Remote workbook export                                         | 6 · Direct plugin path unavailable    | `packages/pro/plugins/export-excel/index.ts` rejects direct export while Infinity Scroll owns the source. It cannot infer unloaded rows.                                                                                                                                                                                      | Register `InfinityScrollPlugin` with `ExportExcelPlugin` and call the latter on the virtual ledger. The explicit remote source ownership error is expected.                                                                                         |
 | Native PDF and cross-viewport remote clipboard                 | 7 · Unverified                        | Pivot supplies a printable table via `buildPrintTable()`. Existing clipboard coverage uses a local grid source.                                                                                                                                                                                                               | Verify output with the chosen print/PDF adapter. For clipboard, make a selection spanning unloaded blocks and inspect the resulting TSV.                                                                                                            |
 
+### Reporting workspace integrations
+
+- **Report navigation** uses `defineWorksheetTabs` from `@revolist/revogrid-pro/worksheet-tabs`, the same component as the Excel Workbook demo. `FinancialWorkspaceTabs.vue` controls the selected report through its public API. The application maps each report ID to its URL and restores it on browser navigation.
+- **Statement and planning workspaces** mount `GridChartsPlugin`, `ExportExcelPlugin` and `ClipboardPlugin` where those interactions are used. The Pro pointer gesture helper drives dock resizing. Forecast edits and undo use application scenario state so multi-entity edits persist across report switches.
+- **General Ledger** uses `InfinityScrollPlugin` for block loading, `AdvanceFilterPlugin` for column filtering and `ColumnDialogPlugin` for column visibility. The default large-data provider runs locally, and the HTTP reference can be run separately.
+
+- **Account trends and variance bars** use the Pro `renderSparkline` and `renderVarianceBar` cell renderers. The application supplies closed-month series and a favorable/unfavorable axis based on account polarity. See `statement-grid.ts` and the desktop P&L.
+- **Variance and cash bridges** use the Charts waterfall. `statement-bridge.ts` derives movements from published report rows and checks that opening plus movements equals closing before charting. The finance tests verify both bridges to the cent in a filtered European scope.
+- **Pivot contributors and charts** use the public `resolvePivotContextMenuContext`, `loadPivotDrilldown` and `PivotChartsPlugin.createChart` APIs. Contributor records are monthly financial facts. Transaction-level investigation remains in the financial statement drill and General Ledger. The linked chart follows the current Pivot layout and reporting period. The default YTD scope includes the closed months. The quarter and full-year scopes can include future budget and forecast facts.
+- **Period close** displays eight scheduled working days with native `GanttPlugin`. The continuous calendar shades non-working days, and Revo UI shows the checklist progress and edits locally saved task status.
+
 ## Reproduce the analysis workflows
 
 ```sh
@@ -53,33 +64,39 @@ final block and a total of 1,000,000.
 | P2       | In a remote clipboard selection, choose endpoints around blocks that have never been loaded. The clipboard source would need the complete query result for that interval.                                                                                                                              | Bound copy to materialized rows or make copy an explicit provider operation with progress. A provider-aware copy contract is a medium-sized cross-feature change. Runtime behavior remains unverified.                                                                                                                                                   |
 | P2       | Remove a Pivot formula operand from a configurable layout, then try to evaluate the dependent measure. Pivot validates references before evaluation.                                                                                                                                                   | Keep dependent measures and their operands together in saved presets. A field chooser that understands measure dependencies could make this safer for self-service users.                                                                                                                                                                                |
 
-The approved budget remains an immutable comparison. Forecast edits apply to July–December 2026. A full-size browser fixture splits balanced journals into balanced postings. If the selected book exceeds the target fixture size, the fixture samples whole journals. Use **Reconciled books** for statement tie-out.
+Treasury postings scale nominal local amounts using each entity’s weight and store integer cents. Translating those postings uses the same reporting-currency path as the rest of the journal.
 
-The application exports the visible statement as XLSX, the complete statement as CSV, and a five-sheet reporting package as XLSX. Selection-only export and PDF layout have no showcase controls. The workbook carries model amounts and worksheet formatting. Planning overrides are calculated before export and do not become Excel formulas.
+The approved budget remains an immutable comparison. Forecast edits apply to July–December 2026. The default planning grid shows the consolidated P&L hierarchy and translated monthly and full-year amounts. Editing an open account month allocates the amount by each selected entity’s forecast share and stores local-currency overrides. The grid reports any residual currency rounding. Subscription growth and cost inflation apply only to the selected future month, and explicit account edits take precedence. Choose **Legal entity accounts** to edit local amounts directly. A full-size browser fixture splits balanced journals into balanced postings. If the selected book exceeds the target fixture size, the fixture samples whole journals. Use **Reconciled books** for statement tie-out. Book scope debit and credit totals use the reporting currency and account for the active book search.
+
+The application exports the visible statement as XLSX, the complete statement as CSV, and a five-sheet reporting package as XLSX. The export menu also copies the current selection as unscaled tab-separated values. A dedicated selection-only workbook and PDF layout are outside this example. The workbook carries model amounts and worksheet formatting. Planning overrides are calculated before export and do not become Excel formulas.
 
 Budget & Forecast accepts `BASELINE` and `ACTUAL` named inputs and saves the evaluated amount against its financial identity. A positional expression such as `=D3*1.15` is unavailable in this workspace. Arbitrary persisted workbook dependencies are a P1 integration gap for teams building comprehensive spreadsheet replacements. Use the existing Pro workbook APIs and validate reference behavior under the transformations your application allows.
 
 ## Production browser benchmark
 
-The VitePress production bundle ran on a MacBook Pro with Apple M1 Pro, 16 GB of RAM, and macOS 27.2.1. Playwright drove Chromium 145.0.7632.6 at 1440 × 900. Each workflow had three warm-up iterations. Timings start at the Playwright action and end at a visible grid state or completed download. Browser request routing blocked third-party resources and disabled Chromium’s HTTP cache. The application and static files were served locally.
+The redesigned workspace was measured from a VitePress production build on a MacBook Pro with Apple M1 Pro, 16 GB of RAM, and macOS 27.2.1. Playwright drove Chromium 145.0.7632.6 at 1440 × 900. Each workflow had three warm-up iterations. Timings start at the Playwright action and end at a visible grid state or completed download. Browser request routing blocked third-party resources and disabled Chromium’s HTTP cache. The application and static files were served locally.
 
 | Workflow                                                   | Samples |   Median |      p95 |
 | ---------------------------------------------------------- | ------: | -------: | -------: |
-| Warm navigation to first revenue cell                      |      20 | 407.2 ms | 445.4 ms |
-| Expand revenue hierarchy                                   |      20 |  76.7 ms |  92.1 ms |
-| Expand Q2 into months                                      |      20 |  96.8 ms | 100.2 ms |
-| Filter statements to European entities                     |      20 |  99.6 ms | 101.3 ms |
-| Scroll horizontally from January to December               |      20 |  33.4 ms |  58.6 ms |
-| Open transaction drill-through                             |      20 | 198.1 ms | 230.5 ms |
-| Download five-sheet Excel workbook                         |      10 | 473.6 ms | 482.0 ms |
-| Apply 15% forecast increase                                |      20 |  62.7 ms |  67.2 ms |
-| Pivot profitability layout                                 |      20 |  56.7 ms |  66.8 ms |
-| Load first million-posting window                          |      10 |  92.3 ms | 189.2 ms |
-| Jump to posting 999950 with the million-posting projection |      10 |  47.8 ms |  52.5 ms |
+| Warm navigation to first revenue cell                      |      20 | 717.1 ms | 861.7 ms |
+| Expand revenue hierarchy                                   |      20 | 181.0 ms | 228.4 ms |
+| Expand Q2 into months                                      |      20 | 312.2 ms | 364.3 ms |
+| Filter statements to European entities                     |      20 | 273.1 ms | 362.7 ms |
+| Scroll horizontally from January to December               |      20 |  67.5 ms |  79.5 ms |
+| Open transaction drill-through                             |      20 | 363.1 ms | 590.8 ms |
+| Download five-sheet Excel workbook                         |      10 | 462.5 ms | 483.3 ms |
+| Apply 15% forecast increase                                |      20 | 227.2 ms | 235.1 ms |
+| Pivot profitability layout                                 |      20 | 290.8 ms | 319.6 ms |
+| Load first million-posting window                          |      10 | 180.9 ms | 272.9 ms |
+| Jump to posting 999950 with the million-posting projection |      10 | 199.1 ms | 216.6 ms |
 
-The million-posting timings exercise the browser provider simulation. The first-window sample includes switching from reconciled books. The jump sample repeats the same far position after returning to the first block, so it includes warm provider and grid state. The timing does not measure a production backend.
+Median time to the first revenue cell was under the 2-second target. The measured forecast adjustment and Pivot layout change both exceeded 100 ms. Each includes the toolbar interaction and the resulting update.
 
-After warming the views, Chromium reported 35,572,460 bytes of live JavaScript heap after forced garbage collection. It reported 35,679,372 bytes after ten Profit & Loss–ledger round trips and another collection. This measures the JavaScript heap in one run. Peak browser memory and frame times during prolonged scrolling require separate profiling.
+The million-posting timings exercise the browser provider simulation. The first-window sample includes switching from reconciled books. The jump sample includes opening Ledger options and entering the target. It repeats the same far position after returning to the first block, so it includes warm provider and grid state. The timing does not measure a production backend.
+
+After warming the views, Chromium reported 43,925,784 bytes of live JavaScript heap after forced garbage collection. It reported 44,208,580 bytes after ten Profit & Loss–ledger round trips and another collection. This measures the JavaScript heap in one run. Peak browser memory and frame times during prolonged scrolling require separate profiling.
+
+The production build passed 80 Chromium workflows and six focused WebKit workflows. The separate finance and ledger model suite passed 74 checks. The local headless Firefox process timed out during startup before reaching the demo.
 
 From the docs checkout, run the application and its checks with the existing site tools.
 

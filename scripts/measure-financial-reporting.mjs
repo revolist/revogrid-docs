@@ -9,16 +9,37 @@ if (!origin) {
     'Supply the origin of a running VitePress build or dev server.',
   );
 }
-const app = new URL('/demo/financial-reporting-app', origin);
+const app = new URL('/demo/financial-reporting', origin);
 const browser = await chromium.launch();
 const viewport = { width: 1440, height: 900 };
 const grid = (page) => page.locator('.fr-statement revo-grid');
-const option = (page, name) =>
+const dropdown = (page, name) =>
   page.getByRole('combobox', { name, exact: true });
+const menu = (page, name) => page.getByRole('button', { name, exact: true });
+
+async function selectDropdown(trigger, label) {
+  await trigger.click();
+  const name = await trigger.getAttribute('aria-label');
+  await trigger
+    .page()
+    .getByRole('listbox', { name, exact: true })
+    .getByRole('option', { name: label, exact: true })
+    .click();
+}
+
 const navigation = (page) =>
   page.getByRole('navigation', { name: 'Financial reports' });
-const heading = (page, name) =>
-  page.locator('.fr-statement').getByRole('heading', { name, exact: true });
+const heading = (page, name) => page.getByRole('region', { name, exact: true });
+const ledgerDataset = (ledger, name) =>
+  ledger
+    .getByRole('radiogroup', { name: 'Ledger dataset' })
+    .getByRole('radio', { name, exact: true });
+
+async function jumpLedgerPosting(ledger, index) {
+  await ledger.getByRole('button', { name: 'Ledger options' }).click();
+  await ledger.getByRole('spinbutton', { name: 'Posting number' }).fill(index);
+  await ledger.getByRole('button', { name: 'Jump', exact: true }).click();
+}
 
 async function context(appearance) {
   const instance = await browser.newContext({
@@ -42,7 +63,7 @@ async function open(page) {
   await grid(page).getByText('Revenue', { exact: true }).waitFor();
 }
 async function tab(page, name) {
-  await navigation(page).getByRole('link', { name, exact: true }).click();
+  await navigation(page).getByRole('button', { name, exact: true }).click();
 }
 
 async function focus(page, rowId, startProp, endProp = startProp) {
@@ -77,9 +98,16 @@ async function capture(directory) {
       });
     await open(page);
     await shot('profit-loss');
+    const review = page.getByRole('button', { name: /^[0-9]+ to review$/ });
+    await review.click();
+    await page.getByRole('dialog', { name: /^[0-9]+ to review$/ }).waitFor();
+    await shot('variance-review');
+    await review.click();
+    const exportMenu = menu(page, 'Export');
+    await exportMenu.click();
+    await page.getByRole('dialog', { name: 'Export' }).waitFor();
+    await shot('export');
     if (theme === 'light') {
-      const menu = page.locator('.fr-export-menu summary');
-      await menu.click();
       const pending = page.waitForEvent('download');
       await page
         .getByRole('button', { name: 'Financial workbook (.xlsx)' })
@@ -87,14 +115,12 @@ async function capture(directory) {
       await (
         await pending
       ).saveAs(resolve(directory, 'Meridian-financial-reporting.xlsx'));
-      await menu.click();
     }
-    await page
-      .getByRole('button', { name: 'Expand Sales & Marketing' })
-      .click();
+    await exportMenu.click();
     await focus(page, 'advertising', 'q2:actual');
     await page.getByRole('button', { name: 'Inspect value' }).click();
     await page
+      .getByRole('complementary', { name: 'Financial value details' })
       .getByRole('heading', { name: 'Advertising', exact: true })
       .waitFor();
     await shot('transaction-drill');
@@ -106,6 +132,15 @@ async function capture(directory) {
       .getByText('No data in this range.', { exact: true })
       .waitFor({ state: 'hidden' });
     await shot('selection-chart');
+    await page
+      .getByRole('button', { name: 'Close chart', exact: true })
+      .click();
+    await focus(page, 'ebitda', 'q2:variance');
+    await menu(page, 'Variance bridge').click();
+    const varianceBridge = heading(page, 'Variance bridge');
+    await varianceBridge.locator('.fr-chart-canvas svg').first().waitFor();
+    await shot('variance-bridge');
+    await varianceBridge.getByRole('button', { name: 'Close bridge' }).click();
     await tab(page, 'Balance Sheet');
     await heading(page, 'Balance Sheet').waitFor();
     await page.getByText('Reconciled', { exact: true }).waitFor();
@@ -114,16 +149,18 @@ async function capture(directory) {
     await heading(page, 'Cash Flow').waitFor();
     await page.getByText('Reconciled', { exact: true }).waitFor();
     await shot('cash-flow');
+    await menu(page, 'Cash bridge').click();
+    const cashBridge = heading(page, 'Cash bridge');
+    await cashBridge.locator('.fr-chart-canvas svg').first().waitFor();
+    await shot('cash-bridge');
+    await cashBridge.getByRole('button', { name: 'Close bridge' }).click();
     await tab(page, 'Budget & Forecast');
-    await page
-      .getByRole('button', { name: 'Increase advertising 15%' })
-      .click();
+    await menu(page, 'Adjust').click();
+    await page.getByRole('button', { name: '+15%', exact: true }).click();
     await page.getByRole('button', { name: 'Undo', exact: true }).waitFor();
     await shot('forecast-edit');
     await tab(page, 'Pivot Analysis');
-    await option(page, 'Layout').selectOption({
-      label: 'Profitability by Product',
-    });
+    await selectDropdown(dropdown(page, 'Layout'), 'Profitability by Product');
     await page
       .getByRole('region', { name: 'Pivot analysis' })
       .getByText('Grand Total Gross margin', { exact: true })
@@ -131,13 +168,17 @@ async function capture(directory) {
       .waitFor();
     await shot('pivot-profitability');
     await tab(page, 'General Ledger');
-    await option(page, 'Dataset').selectOption({ label: '1,000,000 postings' });
-    await page
-      .getByRole('spinbutton', { name: 'Posting number' })
-      .fill('999950');
-    await page.getByRole('button', { name: 'Jump', exact: true }).click();
+    const ledger = heading(page, 'General ledger');
+    await ledgerDataset(ledger, '1,000,000 postings').click();
+    await ledger.getByRole('status').getByText('1,000,000 postings').waitFor();
+    await jumpLedgerPosting(ledger, '999950');
     await page.getByText('JE-016736-99', { exact: true }).first().waitFor();
     await shot('million-postings');
+    await tab(page, 'Period close');
+    await heading(page, 'Period close plan')
+      .getByRole('progressbar', { name: 'Close checklist completion' })
+      .waitFor();
+    await shot('period-close');
     await instance.close();
   }
 }
@@ -194,6 +235,8 @@ async function benchmark() {
     name: 'Enterprise Subscriptions',
     exact: true,
   });
+  await collapse.click();
+  await enterprise.waitFor({ state: 'detached' });
   await measure(
     'expand revenue hierarchy',
     async () => {
@@ -212,34 +255,36 @@ async function benchmark() {
   await measure(
     'expand Q2 into months',
     async () => {
-      await option(page, 'Expand period into months').selectOption('q2');
+      await selectDropdown(
+        dropdown(page, 'Expand period into months'),
+        'Q2 2026 months',
+      );
       await monthHeader.waitFor();
     },
     async () => {
-      await option(page, 'Expand period into months').selectOption({
-        label: 'Period groups',
-      });
+      await selectDropdown(
+        dropdown(page, 'Expand period into months'),
+        'Period groups',
+      );
       await monthHeader.waitFor({ state: 'detached' });
     },
   );
-  const filters = page
-    .locator('.fr-toolbar summary')
-    .filter({ hasText: 'Filters' });
-  const region = option(page, 'Region');
+  const filters = menu(page, 'Filters');
+  const region = dropdown(page, 'Region');
   await filters.click();
   await measure(
     'filter statements to European entities',
     async () => {
-      await region.selectOption('Europe');
+      await selectDropdown(region, 'Europe');
       await page.locator('.fr-status').getByText('3 legal entities').waitFor();
     },
     async () => {
-      await region.selectOption('');
+      await selectDropdown(region, 'All regions');
       await page.locator('.fr-status').getByText('4 legal entities').waitFor();
     },
   );
   await filters.click();
-  await option(page, 'Reporting period').selectOption('monthly');
+  await selectDropdown(dropdown(page, 'Reporting period'), 'Monthly');
   const december = grid(page).getByRole('columnheader', {
     name: 'Dec 2026',
     exact: true,
@@ -259,7 +304,7 @@ async function benchmark() {
       await december.waitFor({ state: 'detached' });
     },
   );
-  await option(page, 'Reporting period').selectOption('quarterly');
+  await selectDropdown(dropdown(page, 'Reporting period'), 'Quarterly');
   await expand.click();
   await focus(page, 'enterprise-subscriptions', 'q2:actual');
   const detail = page.getByRole('complementary', {
@@ -273,7 +318,7 @@ async function benchmark() {
     },
     () => detail.getByRole('button', { name: 'Close details' }).click(),
   );
-  const exports = page.locator('.fr-export-menu summary');
+  const exports = menu(page, 'Export');
   await exports.click();
   await measure(
     'download five-sheet Excel workbook',
@@ -289,11 +334,13 @@ async function benchmark() {
   );
   await exports.click();
   await tab(page, 'Budget & Forecast');
-  const apply = page.getByRole('button', { name: 'Increase advertising 15%' });
+  const adjust = menu(page, 'Adjust');
+  const apply = page.getByRole('button', { name: '+15%', exact: true });
   const undo = page.getByRole('button', { name: 'Undo', exact: true });
   await measure(
     'apply 15% forecast increase',
     async () => {
+      await adjust.click();
       await apply.click();
       await undo.filter({ visible: true }).waitFor();
       await page
@@ -306,7 +353,7 @@ async function benchmark() {
     () => undo.click(),
   );
   await tab(page, 'Pivot Analysis');
-  const layout = option(page, 'Layout');
+  const layout = dropdown(page, 'Layout');
   const pivot = page.getByRole('region', { name: 'Pivot analysis' });
   const margin = pivot
     .getByText('Grand Total Gross margin', { exact: true })
@@ -314,54 +361,50 @@ async function benchmark() {
   await measure(
     'pivot profitability layout',
     async () => {
-      await layout.selectOption({ label: 'Profitability by Product' });
+      await selectDropdown(layout, 'Profitability by Product');
       await margin.waitFor();
     },
     async () => {
-      await layout.selectOption({ label: 'Revenue by Region' });
+      await selectDropdown(layout, 'Revenue by Region');
       await margin.waitFor({ state: 'detached' });
     },
   );
   await tab(page, 'General Ledger');
-  const dataset = option(page, 'Dataset');
+  const ledger = heading(page, 'General ledger');
   const firstRemote = page
     .locator('.financial-ledger revo-grid revogr-data .rgCell')
     .filter({ hasText: /^JE-/ })
     .first();
-  const firstBook = page.getByText('6,688 postings', { exact: true });
-  const ledger = page.getByRole('region', { name: 'General ledger' });
+  const firstBook = ledger.getByText('6,688 postings', { exact: true });
+  const millionStatus = ledger
+    .getByRole('status')
+    .getByText('1,000,000 postings');
   await firstBook.waitFor();
   await measure(
     'load first million-posting window',
     async () => {
-      await dataset.selectOption({ label: '1,000,000 postings' });
-      await ledger
-        .locator('.ledger-status')
-        .filter({ hasText: '1,000,000 postings' })
-        .waitFor();
+      await ledgerDataset(ledger, '1,000,000 postings').click();
+      await millionStatus.waitFor();
       await firstRemote.waitFor();
     },
     async () => {
-      await dataset.selectOption('book');
+      await ledgerDataset(ledger, 'Reconciled books').click();
       await firstBook.waitFor();
     },
     10,
   );
-  await dataset.selectOption('1000000');
+  await ledgerDataset(ledger, '1,000,000 postings').click();
+  await millionStatus.waitFor();
   await firstRemote.waitFor();
-  const target = page.getByRole('spinbutton', { name: 'Posting number' });
-  const jump = page.getByRole('button', { name: 'Jump', exact: true });
   const distant = ledger.getByText('JE-016736-99', { exact: true }).first();
   await measure(
     'jump to posting 999950 with the million-posting projection',
     async () => {
-      await target.fill('999950');
-      await jump.click();
+      await jumpLedgerPosting(ledger, '999950');
       await distant.waitFor();
     },
     async () => {
-      await target.fill('1');
-      await jump.click();
+      await jumpLedgerPosting(ledger, '1');
       await distant.waitFor({ state: 'detached' });
     },
     10,
