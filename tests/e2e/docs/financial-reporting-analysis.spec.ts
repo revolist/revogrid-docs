@@ -361,6 +361,35 @@ test('linked Pivot chart follows a change of business layout', async ({
   ).toBeAttached();
 });
 
+test('linked Pivot chart puts amounts and gross margin on separate scales', async ({
+  page,
+}) => {
+  const { region } = await openReport(page, 'pivot-analysis');
+  const chart = region.getByRole('region', { name: 'Linked Pivot chart' });
+  await selectDropdown(dropdown(region, 'Layout'), 'Profitability by Product');
+  const amounts = chart.getByRole('radio', { name: 'Amounts' });
+  const ratios = chart.getByRole('radio', { name: 'Ratios' });
+  const nativeChart = chart.locator('.fr-chart-canvas svg').first();
+  await expect(amounts).toBeChecked();
+  await expect(nativeChart).toContainText('Gross profit');
+  await expect(nativeChart).not.toContainText('Gross margin');
+  await ratios.click();
+  await expect(ratios).toBeChecked();
+  await expect(nativeChart).toContainText('Gross margin');
+  await expect(nativeChart).toContainText('Percentage');
+  const ticks = nativeChart.locator(
+    'text[data-pivot-chart-axis-tick][data-axis="y"]',
+  );
+  await expect(
+    ticks.filter({ hasText: /^[1-9]\d*(?:\.\d+)?%$/ }).first(),
+  ).toBeVisible();
+  await expect(nativeChart).not.toContainText('Gross profit');
+  await selectDropdown(dropdown(region, 'Layout'), 'Revenue by Region');
+  await expect(ratios).toHaveCount(0);
+  await expect(nativeChart).toContainText('North America');
+  await expect(ticks.filter({ hasText: /%$/ })).toHaveCount(0);
+});
+
 test('book scope debit and credit split the posted amounts and reconcile', async ({
   page,
 }) => {

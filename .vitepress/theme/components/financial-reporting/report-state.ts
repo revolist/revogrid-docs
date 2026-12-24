@@ -322,6 +322,7 @@ export function useReportState(syncUrl = true) {
     if (!syncUrl) return;
     const url = new URL(location.href);
     url.searchParams.set('report', id);
+    url.searchParams.delete('workflow');
     history.pushState(history.state, '', url);
   }
 

@@ -99,6 +99,7 @@ const statementGrid = ref<{ $el: HTMLRevoGridElement }>();
 const gridApi = computed(() => statementGrid.value?.$el);
 const chart = ref(false);
 const bridge = ref(false);
+const workflow = ref<'ebitda-bridge' | 'million-ledger'>();
 const detail = ref<StatementCell>();
 const selected = ref<StatementCell>();
 const built = ref(false);
@@ -254,7 +255,8 @@ const initialCell = computed<StatementCell | undefined>(() => {
   const period = gridPeriods.value.find(({ id }) => id === 'q2');
   if (statementView.value && period && !prefs.value.query) {
     const accounts = {
-      'profit-loss': 'advertising',
+      'profit-loss':
+        workflow.value === 'ebitda-bridge' ? 'ebitda' : 'advertising',
       'balance-sheet': 'cash',
       'cash-flow': 'operating-activities',
     };
@@ -491,9 +493,16 @@ const bridgeKind = computed(() =>
 const bridgeTitle = computed(() =>
   bridgeKind.value === 'cash' ? 'Cash bridge' : 'Variance bridge',
 );
+const workflowPeriod = computed(
+  () =>
+    periods.value.find(({ id }) => id === 'q2') ??
+    periods.value.findLast(({ end }) => end <= ACTUAL_THROUGH),
+);
 const bridgePeriod = computed(
   () =>
-    contextPeriod.value ??
+    (workflow.value === 'ebitda-bridge' && !selected.value
+      ? workflowPeriod.value
+      : contextPeriod.value) ??
     periods.value.find(({ id }) => id === 'ytd') ??
     gridPeriods.value.at(-1),
 );
@@ -509,7 +518,9 @@ const bridgeData = computed(() =>
           false,
           statementView.value,
         ),
-        contextCell.value?.rowId,
+        workflow.value === 'ebitda-bridge' && !selected.value
+          ? 'ebitda'
+          : contextCell.value?.rowId,
       )
     : undefined,
 );
@@ -702,6 +713,28 @@ async function exportReport(type: 'grid' | 'workbook' | 'csv') {
     exportBusy.value = false;
   }
 }
+async function syncWorkflow() {
+  state.syncReport();
+  await nextTick();
+  const target = new URLSearchParams(location.search).get('workflow');
+  if (report.value === 'general-ledger' && target === 'million-ledger') {
+    workflow.value = target;
+  } else if (report.value === 'profit-loss' && target === 'ebitda-bridge') {
+    workflow.value = target;
+    bridge.value = true;
+  } else if (
+    report.value === 'profit-loss' &&
+    target === 'advertising-entries' &&
+    workflowPeriod.value
+  ) {
+    revealAccount('advertising');
+    inspect({
+      rowId: 'advertising',
+      periodId: workflowPeriod.value.id,
+      measure: 'actual',
+    });
+  }
+}
 function syncViewport() {
   viewportWidth.value = window.innerWidth;
 }
@@ -731,6 +764,9 @@ watch(
     chart.value = false;
   },
 );
+watch(report, () => {
+  workflow.value = undefined;
+});
 watch(overridesByScenario, (value) => writeLocal('planning-overrides', value), {
   deep: true,
 });
@@ -738,8 +774,10 @@ watch(scenario, (value) => writeLocal('scenario', value));
 onMounted(() => {
   overridesByScenario.value = readLocal('planning-overrides', {});
   scenario.value = readLocal('scenario', 'Base Case');
-  if (props.syncUrl !== false)
-    window.addEventListener('popstate', state.syncReport);
+  if (props.syncUrl !== false) {
+    void syncWorkflow();
+    window.addEventListener('popstate', syncWorkflow);
+  }
   window.addEventListener('resize', syncViewport);
   window.addEventListener('pointerdown', trackRangeAction, true);
   window.addEventListener('click', clearRangeAction, true);
@@ -748,7 +786,7 @@ onMounted(() => {
   track('showcase_opened');
 });
 onBeforeUnmount(() => {
-  window.removeEventListener('popstate', state.syncReport);
+  window.removeEventListener('popstate', syncWorkflow);
   window.removeEventListener('resize', syncViewport);
   window.removeEventListener('pointerdown', trackRangeAction, true);
   window.removeEventListener('click', clearRangeAction, true);
@@ -1143,6 +1181,7 @@ onBeforeUnmount(() => {
             <Chart
               :grid="gridApi"
               :series="chartSeries"
+              :rows="rows"
               :dark="isDark"
               @close="chart = false"
             />
@@ -1215,6 +1254,7 @@ onBeforeUnmount(() => {
           :options="options"
           :dark="isDark"
           :period="periodScope"
+          :initial-dataset="workflow === 'million-ledger' ? 1000000 : undefined"
         />
       </div>
     </div>

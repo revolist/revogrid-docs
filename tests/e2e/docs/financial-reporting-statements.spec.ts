@@ -36,9 +36,10 @@ async function selectCell(
   id: string,
   prop: string,
   endProp = prop,
+  endId = id,
 ) {
   await grid(page).evaluate(
-    async (node, { id, prop, endProp }) => {
+    async (node, { id, prop, endProp, endId }) => {
       const element = node as HTMLRevoGridElement;
       const rows = await element.getSource();
       const columns = (await element.getColumns()).filter(
@@ -47,13 +48,14 @@ async function selectCell(
       const y = rows.findIndex((row) => row.id === id);
       const x = columns.findIndex((column) => column.prop === prop);
       const x1 = columns.findIndex((column) => column.prop === endProp);
-      if (y < 0 || x < 0 || x1 < 0)
+      const y1 = rows.findIndex((row) => row.id === endId);
+      if (y < 0 || x < 0 || x1 < 0 || y1 < 0)
         throw new Error(`Missing requested cell ${id}/${prop}/${endProp}`);
       await element.scrollToRow(y);
       await element.scrollToColumnProp(prop);
-      await element.setCellsFocus({ x, y }, { x: x1, y });
+      await element.setCellsFocus({ x, y }, { x: x1, y: y1 });
     },
-    { id, prop, endProp },
+    { id, prop, endProp, endId },
   );
 }
 
@@ -760,4 +762,30 @@ test('expanded months lead their quarter and open the matching account drill', a
   await expect(
     details.getByText('Cobalt Networks', { exact: true }).first(),
   ).toBeVisible();
+});
+
+test('statement chart asks for comparable units when amounts and ratios share a selection', async ({
+  page,
+}) => {
+  await open(page);
+  await selectCell(
+    page,
+    'gross-profit',
+    'q2:actual',
+    'q2:actual',
+    'gross-margin',
+  );
+  await page.getByRole('button', { name: 'Chart', exact: true }).click();
+  const chart = page.getByRole('region', { name: 'Selection chart' });
+  await expect(chart.getByRole('status')).toContainText(
+    'Select one unit to chart',
+  );
+  await expect(chart.locator('.fr-chart-canvas')).toBeHidden();
+  await selectCell(page, 'gross-margin', 'q2:actual');
+  await expect(chart.getByRole('status')).toHaveCount(0);
+  await expect(chart.locator('.fr-chart-canvas svg').first()).toBeVisible();
+  await selectCell(page, 'gross-margin', 'q2:actual', 'q2:variance');
+  await expect(chart.getByRole('status')).toContainText(
+    'Select one unit to chart',
+  );
 });

@@ -15,6 +15,7 @@ import {
 } from 'vue';
 import { closeIcon } from '@revolist/revogrid-pro';
 import type { ChartDataset } from '@revolist/charts';
+import type { ReportRow } from './finance';
 import type {} from '@revolist/revogrid';
 import {
   GridChartsPlugin,
@@ -24,6 +25,7 @@ import {
 const props = defineProps<{
   grid: HTMLRevoGridElement;
   series: { prop: string; label: string }[];
+  rows: ReportRow[];
   dark: boolean;
 }>();
 const emit = defineEmits<{ close: [] }>();
@@ -33,6 +35,34 @@ const accounts = computed(() => dataset.value?.categories ?? []);
 const columns = computed(() =>
   accounts.value.length ? (dataset.value?.series ?? []) : [],
 );
+const ratioLabels = computed(
+  () =>
+    new Set(
+      props.rows
+        .filter(({ kind }) => kind === 'ratio')
+        .map(({ label }) => label),
+    ),
+);
+const mixedUnits = computed(() => {
+  const current = dataset.value;
+  if (!current) return false;
+  const units = new Set<string>();
+  for (const [index, category] of current.categories.entries()) {
+    const ratio = ratioLabels.value.has(category.label);
+    for (const [seriesIndex, series] of current.series.entries()) {
+      if (current.values[index]?.[seriesIndex] == null) continue;
+      units.add(
+        ratio
+          ? String(series.prop).endsWith(':variance')
+            ? 'points'
+            : 'percent'
+          : 'currency',
+      );
+      if (units.size > 1) return true;
+    }
+  }
+  return false;
+});
 const summaryLimit = 3;
 const status = ref('');
 const type = ref<'groupedColumn' | 'line'>('groupedColumn');
@@ -153,7 +183,16 @@ onBeforeUnmount(() => {
         </template>
         <p>Drag across numeric cells to update the chart.</p>
       </aside>
-      <div ref="container" class="fr-chart-canvas" />
+      <p v-if="mixedUnits" class="fr-chart-unit-note" role="status">
+        Select one unit to chart: currency, percentages, or percentage-point
+        changes.
+      </p>
+      <div
+        ref="container"
+        class="fr-chart-canvas"
+        :class="{ 'fr-chart-canvas--mixed': mixedUnits }"
+        :aria-hidden="mixedUnits || undefined"
+      />
     </div>
   </section>
 </template>
@@ -164,6 +203,7 @@ onBeforeUnmount(() => {
 }
 .fr-selection-chart-body {
   display: flex;
+  position: relative;
   flex: 1;
   min-height: 0;
 }
@@ -196,7 +236,22 @@ onBeforeUnmount(() => {
 .fr-selection-chart-body .fr-chart-canvas {
   min-width: 0;
 }
+.fr-chart-canvas--mixed {
+  visibility: hidden;
+}
+.fr-chart-unit-note {
+  position: absolute;
+  z-index: 1;
+  inset-inline: min(230px, 30%) 12px;
+  top: 42%;
+  text-align: center;
+  padding: 8px;
+  color: var(--fr-muted);
+}
 @media (max-width: 700px) {
+  .fr-chart-unit-note {
+    inset-inline: 8px;
+  }
   .fr-selection-chart-body {
     flex-direction: column;
   }

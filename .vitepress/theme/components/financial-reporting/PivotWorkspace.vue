@@ -168,6 +168,48 @@ const pivot = computed<PivotConfig>(() => ({
   mountTo: showingFields.value ? fieldsHost.value : undefined,
 }));
 
+const chartUnits = ref<'amount' | 'ratio'>('amount');
+const unitChoices = [
+  { value: 'amount', label: 'Amounts' },
+  { value: 'ratio', label: 'Ratios' },
+];
+const chartValues = computed(
+  () =>
+    formatPivotLayout(activeLayout.value ?? pivot.value, currency.value).values,
+);
+const isRatio = (value: (typeof chartValues.value)[number]) =>
+  value.format?.preset === 'percent';
+const mixedUnits = computed(
+  () =>
+    chartValues.value.some(isRatio) &&
+    chartValues.value.some((value) => !isRatio(value)),
+);
+const measureSlice = computed(() =>
+  mixedUnits.value
+    ? chartValues.value
+        .filter((value) => isRatio(value) === (chartUnits.value === 'ratio'))
+        .map(({ prop, id, aggregator }) => ({ prop, id, aggregator }))
+    : undefined,
+);
+const ratioAxis = computed(() =>
+  mixedUnits.value
+    ? chartUnits.value === 'ratio'
+    : chartValues.value.length > 0 && chartValues.value.every(isRatio),
+);
+const formatPercent = new Intl.NumberFormat('en-US', {
+  style: 'percent',
+  maximumFractionDigits: 2,
+});
+const chartOptions = computed(() => ({
+  theme: props.dark ? 'dark' : 'light',
+  chartType: chartType.value,
+  query: measureSlice.value ? { slice: { measures: measureSlice.value } } : {},
+  presentation: {
+    title: 'Financial performance by Pivot layout',
+    yAxisTitle: ratioAxis.value ? 'Percentage' : currency.value,
+  },
+}));
+
 let focusRevision = 0;
 async function focusValue(event: CustomEvent<FocusAfterRenderEvent>) {
   const request = ++focusRevision;
@@ -295,13 +337,22 @@ async function drawLinkedChart(host: HTMLElement | undefined) {
     if (request !== chartRevision) return;
     const plugin = instances.find((item) => item instanceof PivotChartsPlugin);
     if (!plugin) throw new Error('Pivot Charts unavailable');
-    element.pivotCharts = { renderer: createPivotChartsRenderer() };
+    element.pivotCharts = {
+      renderer: createPivotChartsRenderer({
+        labels: {
+          formatter: ({ kind, axis, value, defaultText }) => {
+            if (!ratioAxis.value || kind !== 'axisTick' || axis !== 'y') return;
+            // Grouped columns can supply only the default en-US tick text.
+            const numeric = value ?? Number(defaultText.replaceAll(',', ''));
+            if (Number.isFinite(numeric)) return formatPercent.format(numeric);
+          },
+        },
+      }),
+    };
     const chart = await plugin.createChart({
       container: host,
-      chartType: chartType.value,
       linked: true,
-      theme: props.dark ? 'dark' : 'light',
-      presentation: { title: 'Financial performance by Pivot layout' },
+      ...chartOptions.value,
     });
     if (request !== chartRevision) chart.destroy();
     else {
@@ -316,13 +367,24 @@ async function drawLinkedChart(host: HTMLElement | undefined) {
 watch([chartHost, gridReady], ([host]) => drawLinkedChart(host), {
   flush: 'post',
 });
-watch([() => props.dark, chartType], ([dark, type]) => {
-  void linkedChart
-    ?.update({ theme: dark ? 'dark' : 'light', chartType: type })
-    .catch(() => {
-      closeLinkedChart();
-    });
-});
+watch(
+  chartOptions,
+  (options) => {
+    const chart = linkedChart;
+    if (!chart) return;
+    void chart.update(options).then(
+      () => {
+        if (chart === linkedChart && options === chartOptions.value)
+          chartStatus.value = '';
+      },
+      () => {
+        if (chart === linkedChart && options === chartOptions.value)
+          chartStatus.value = 'This Pivot layout could not be charted.';
+      },
+    );
+  },
+  { flush: 'post' },
+);
 onBeforeUnmount(() => {
   invalidateContributors();
   closeLinkedChart();
@@ -509,6 +571,14 @@ onMounted(() => {
           <strong>Pivot chart</strong>
           <span>Follows the active layout</span>
           <UiSegmentedControl
+            v-if="mixedUnits"
+            :value="chartUnits"
+            :options="unitChoices"
+            ariaLabel="Pivot chart units"
+            role="radiogroup"
+            @change="chartUnits = $event === 'ratio' ? 'ratio' : 'amount'"
+          />
+          <UiSegmentedControl
             :value="chartType"
             :options="chartTypes"
             ariaLabel="Pivot chart type"
@@ -577,6 +647,15 @@ onMounted(() => {
 </template>
 
 <style scoped>
+@media (max-width: 700px) {
+  .fr-chart-panel .fr-chart-header {
+    flex-wrap: wrap;
+  }
+  .fr-chart-panel .fr-chart-header > span {
+    display: none;
+  }
+}
+
 .financial-pivot-workspace {
   display: flex;
   flex-direction: column;

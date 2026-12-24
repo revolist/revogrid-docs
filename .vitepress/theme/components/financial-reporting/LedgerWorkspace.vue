@@ -69,6 +69,7 @@ const props = defineProps<{
   model: ReturnType<typeof createFinancialModel>;
   options: ReportOptions;
   period?: ReportPeriod;
+  initialDataset?: LedgerSize;
   dark: boolean;
 }>();
 const emit = defineEmits<{ inspect: [row: LedgerRow] }>();
@@ -80,7 +81,13 @@ const localPlugins = [
 const remotePlugins = [InfinityScrollPlugin, ColumnDialogPlugin];
 const local = ref<{ $el: HTMLRevoGridElement }>();
 const remote = ref<{ $el: HTMLRevoGridElement }>();
-const mode = ref<'book' | LedgerSize>('book');
+const mode = ref<'book' | LedgerSize>(props.initialDataset ?? 'book');
+watch(
+  () => props.initialDataset,
+  (dataset) => {
+    if (dataset) mode.value = dataset;
+  },
+);
 const datasets = [
   { value: 'book' as const, label: 'Reconciled books' },
   ...ledgerSizes.map((value) => ({
