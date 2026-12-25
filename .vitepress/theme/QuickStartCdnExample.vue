@@ -16,6 +16,8 @@ const srcDoc = computed(() =>
     `html,body{height:100%;margin:0;background:${isDark.value ? '#161618' : '#fff'};font-family:Inter,system-ui,sans-serif;}`,
     'body{box-sizing:border-box;padding:0;}',
     'revo-grid{height:310px;min-height:0;width:100%;}',
+    // Core 4.35.0 resets the coarse-pointer filter button's opacity/width later in its CSS.
+    '@media (hover:none),(pointer:coarse){revo-grid .rgHeaderCell .rv-filter{opacity:1;width:24px;visibility:visible}}',
     '</style>',
     '</head>',
     '<body>',
