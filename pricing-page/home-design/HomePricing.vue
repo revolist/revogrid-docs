@@ -34,6 +34,7 @@
         </svg>
         <span>{{ section.note }}</span>
       </p>
+      <PricingTeamQuote @request-quote="$emit('team-quote')" />
     </div>
   </section>
 </template>
@@ -48,6 +49,7 @@ import type {
   ResolvedPricingCardData,
 } from '../types';
 import HomePricingCard from './HomePricingCard.vue';
+import PricingTeamQuote from '../PricingTeamQuote.vue';
 import PricingSectionHeader from './PricingSectionHeader.vue';
 
 const props = defineProps<{
@@ -57,6 +59,7 @@ const props = defineProps<{
 
 defineEmits<{
   (event: 'contact-sales'): void;
+  (event: 'team-quote'): void;
 }>();
 
 const resolveCard = (card: PricingCardData): ResolvedPricingCardData => {
