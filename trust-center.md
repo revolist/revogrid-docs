@@ -28,7 +28,7 @@ The [Pro security and supply-chain documentation](https://pro.rv-grid.com/legal/
 For the exact licensed release you plan to deploy:
 
 1. Confirm the package name and version exist in your authorized registry; a source tag alone does not establish package availability.
-2. Request the matching package tarball, dependency inventory and available SBOM and signature files for that version. Verify the actual installed bytes and the trusted signer identity (repository, workflow, intended release ref and issuer), not just any valid signature.
+2. Request the matching package tarball, dependency inventory and available SBOM and signature files for that version. Verify the actual installed bytes and the trusted signer identity (repository, workflow, intended release ref and issuer), not just any valid signature. Establish the expected repository, workflow and release ref independently of the supplied bundle; reject wildcard identity checks that accept other repositories or arbitrary refs.
 3. Review the [third-party libraries](/pro/policies/3rdparty) and your application's complete dependency lockfile, including framework adapters and optional integrations.
 
 The package evidence is version-specific. The complete application dependency inventory and security approval remain part of your team's own acceptance process.
