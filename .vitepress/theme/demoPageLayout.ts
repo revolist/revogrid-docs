@@ -307,7 +307,7 @@ const DEMO_PAGE_CONTENT = {
       href: '/blog/interactive-pivot-charts-javascript',
     },
     description:
-      'Filter a 20,000-row synthetic sales dataset and explore three linked charts and a Pivot report.',
+      'Filter a synthetic dataset of over 20,000 sales lines and explore three linked charts and a Pivot report.',
     implementationUrl:
       'https://github.com/revolist/pivot/blob/main/src/charts-dashboard.vue',
     featureBadges: [
