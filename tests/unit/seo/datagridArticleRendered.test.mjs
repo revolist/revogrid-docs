@@ -30,6 +30,13 @@ test('data grid article retains its canonical and both current and legacy sectio
     'javascript-data-grid-example',
     'Build-a-data-grid-in-your-framework',
     'What-Is-a-Data-Grid-Compare-It-With-an-HTML-Table',
+    'What-Is-a-Data-Grid-When-to-Use-One-vs-a-Table',
+    'CSS-HTML-Grids',
+    'Data-Grid-vs-Data-Table-1',
+    'When-an-HTML-Table-Is-Enough',
+    'Should-You-Build-Your-Own-Data-Grid-',
+    'Why-Not-Just-Generate-a-Data-Grid-With-AI-',
+    'RevoGrid-is-a-Data-Grid',
   ]) {
     assert.equal(ids.filter((actual) => actual === id).length, 1, id);
   }
