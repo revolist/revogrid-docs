@@ -74,8 +74,13 @@ Supabase project. For WebKit, install it with `pnpm exec playwright install
 webkit` and set `QA_ENGINE=webkit` (or `chromium,webkit`).
 
 The mock includes an insert that commits but returns HTTP 503. The form disables
-resubmission on unknown outcomes, asks you to close it and refresh to check
-for the committed record, and does not retry the insertion automatically. A
+resubmission on unknown outcomes. Closing the form does not unlock creation.
+Refresh searches the signed-in account for tasks with the submitted title across
+all views; inspect a possible match and explicitly confirm before creating another
+task. A matching title does not prove which request succeeded, and no match does
+not prove a delayed write will never commit. The warning is local to this mounted
+workspace and is lost on reload or account switch; production needs durable
+reconciliation. The starter does not retry the insertion automatically. A
 server-rejected validation error remains editable. The independent database
 policy test above checks real PostgreSQL constraints and owner-only access.
 For production exactly-once creation, implement an idempotency key and secure

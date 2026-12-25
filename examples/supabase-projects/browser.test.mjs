@@ -56,6 +56,7 @@ async function installMock(page, origin) {
   ];
   let next = 1000;
   let failWrite = '';
+  let failLookup = false;
   const logs = [];
   const outsiders = [];
   const unexpected = [];
@@ -113,7 +114,7 @@ async function installMock(page, origin) {
       ['id', 'status', 'priority', 'title', 'due_date'].includes(key),
     );
     if (query.and) {
-      const match = /^\((id|priority|status)\.(eq|neq)\.([^,()]+)\)$/.exec(
+      const match = /^\((id|priority|status|title)\.(eq|neq)\.([^,()]+)\)$/.exec(
         query.and,
       );
       if (!match) unexpected.push(`unsupported AND filter ${query.and}`);
@@ -130,6 +131,10 @@ async function installMock(page, origin) {
       else unexpected.push(`unsupported filter ${key}.${op}`);
     }
     if (method === 'GET') {
+      if (failLookup && query.and?.startsWith('(title.eq.')) {
+        failLookup = false;
+        return respond(route, 503, { message: 'Lookup unavailable' });
+      }
       for (const order of (query.order ?? '')
         .split(',')
         .filter(Boolean)
@@ -154,6 +159,10 @@ async function installMock(page, origin) {
     if (failWrite === 'reject') {
       failWrite = '';
       return respond(route, 400, { message: 'Invalid input', code: '23514' });
+    }
+    if (failWrite === 'before') {
+      failWrite = '';
+      return respond(route, 503, { message: 'Write response unavailable' });
     }
     const mutation =
       method === 'POST'
@@ -194,6 +203,9 @@ async function installMock(page, origin) {
     },
     failWrite(value) {
       failWrite = value;
+    },
+    failLookup() {
+      failLookup = true;
     },
   };
 }
@@ -255,10 +267,9 @@ async function scenario(browser, origin) {
     assert(mock.logs.some((r) => r.query.and === '(status.neq."done")'));
     await changeView('All tasks', 25, (r) => r.owner_id === ownerA);
 
-    const titleHeader = grid.getByRole('columnheader', {
-      name: 'Task',
-      exact: true,
-    });
+    const titleHeader = grid
+      .locator('[role=columnheader]')
+      .filter({ hasText: /^Task$/ });
     await titleHeader.click();
     await waitFor(() =>
       mock.logs.some((r) => r.query.order === 'title.asc,id.asc'),
@@ -339,13 +350,25 @@ async function scenario(browser, origin) {
     );
     await page.getByRole('button', { name: 'Cancel' }).click();
     await page.getByText(/Write outcome unknown\. Refresh/).waitFor();
-    await page.getByRole('button', { name: 'Refresh' }).click();
-    await waitFor(async () =>
-      (await current()).some((r) => r.title === 'Zzzz lost response'),
+    assert(
+      await page.getByRole('button', { name: 'New task' }).isDisabled(),
+      'unknown create must survive closing the record form',
     );
-    await grid
-      .getByRole('button', { name: 'Open Zzzz lost response', exact: true })
-      .click();
+    mock.failLookup();
+    await page.getByRole('button', { name: 'Refresh' }).click();
+    await page.getByText('Lookup unavailable', { exact: true }).waitFor();
+    assert(await page.getByRole('button', { name: 'New task' }).isDisabled());
+    // The committed candidate is excluded by this preset; search the table, not the page.
+    await changeView('High priority', 9, (r) => r.priority === 1);
+    assert(!(await current()).some((r) => r.title === 'Zzzz lost response'));
+    await page.getByRole('button', { name: 'Refresh' }).click();
+    await page.getByText(/Found 1 task\(s\) with this title across all views/).waitFor();
+    assert(mock.logs.some(r => r.method === 'GET' && r.query.and === '(title.eq."Zzzz lost response")' && r.query.limit === '1'));
+    page.once('dialog', (dialog) => dialog.dismiss());
+    await page.getByRole('button', { name: 'New task' }).click();
+    assert.equal(await page.locator('#record').isVisible(), false);
+    assert.equal(mock.logs.filter(r => r.method === 'POST').length, posts);
+    await page.getByRole('button', { name: 'Inspect possible task' }).click();
     await page
       .locator('#record-form')
       .getByLabel('Task', { exact: true })
@@ -372,6 +395,31 @@ async function scenario(browser, origin) {
     );
     await waitFor(async () => !(await current()).some((r) => r.id === lostId));
 
+    // A lack of matches is not proof of failure; explicitly resolve before any new insert.
+    page.once('dialog', (dialog) => dialog.accept());
+    await newTask('Zzzzz no commit');
+    mock.failWrite('before');
+    await save.click();
+    await page.getByText(/Write outcome unknown\. Close this form/).waitFor();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    assert.equal(mock.rows.filter(r => r.title === 'Zzzzz no commit').length, 0);
+    assert(await page.getByRole('button', { name: 'New task' }).isDisabled());
+    await page.getByRole('button', { name: 'Refresh' }).click();
+    await page.getByText(/Found 0 task\(s\) with this title across all views/).waitFor();
+    assert.equal(await page.getByRole('button', { name: 'Inspect possible task' }).isVisible(), false);
+    page.once('dialog', (dialog) => dialog.accept());
+    await newTask('Zzzzz no commit');
+    await save.click();
+    await page.locator('#record').waitFor({ state: 'hidden' });
+    assert.equal(mock.rows.filter(r => r.title === 'Zzzzz no commit').length, 1);
+
+    // No ambiguous-create warning or candidate may leak to the next owner.
+    await newTask('Owner A only reconciliation secret');
+    mock.failWrite('after');
+    await save.click();
+    await page.getByText(/Write outcome unknown\. Close this form/).waitFor();
+    await page.getByRole('button', { name: 'Cancel' }).click();
+    assert(await page.getByRole('button', { name: 'New task' }).isDisabled());
     await page.getByRole('button', { name: 'Sign out' }).click();
     await page.getByRole('button', { name: 'Sign in' }).waitFor();
     assert.equal(await grid.count(), 0);
@@ -379,6 +427,9 @@ async function scenario(browser, origin) {
     await grid.getByText('Private second 01', { exact: true }).waitFor();
     await waitFor(async () => (await current()).length === 3);
     assert((await current()).every((r) => r.owner_id === ownerB));
+    assert.equal(await page.locator('#create-warning').innerText(), '');
+    assert(await page.getByRole('button', { name: 'New task' }).isEnabled());
+    assert.equal(await page.getByRole('button', { name: 'Inspect possible task' }).isVisible(), false);
     assert.deepEqual(
       mock.rows.filter((r) => r.owner_id === ownerB),
       seed(ownerB, 3, 'Private second', 200),

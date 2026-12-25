@@ -148,7 +148,7 @@ Try clearing a task title. Rejecting that edit before the request saves a round 
 
 Cancel the default local edit synchronously, before awaiting the write. See the [RevoGrid editing guide](/guide/editing) for the cell editing lifecycle and validation hooks. When the database accepts the change, refresh the query. Sorting by priority can move an edited task to another page.
 
-Distinguish a rejected write from a failed refresh. If a save succeeded and the reload failed, retry the read. If a response is lost, the database might already have applied the write. The record form disables blind resubmission; close it, refresh and check whether your record exists before attempting another write. For exactly-once creation, add a server-side idempotency key and reconciliation policy.
+Distinguish a rejected write from a failed refresh. If a save succeeded and the reload failed, retry the read. If a response is lost, the database might already have applied the write. The record form disables blind resubmission. Closing it does not unlock creation: refresh searches all authorized tasks by the submitted title, then inspect possible matches and explicitly confirm before creating another task. A matching title is not proof of identity, and no match is not proof of a rejected write. This guard lasts only within the mounted workspace. For exactly-once creation, add a server-side idempotency key and reconciliation policy.
 
 ## 5. Create, open, and delete records in a form
 

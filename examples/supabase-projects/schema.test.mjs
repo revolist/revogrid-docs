@@ -42,6 +42,9 @@ test('owners can manage only their own valid tasks', async (t) => {
   await assert.rejects(query(`update tasks set owner_id='${other}'`), {
     code: '42501',
   });
+  await assert.rejects(query(`insert into tasks(owner_id,title) values ('${other}','forged')`), { code: '42501' });
+  await assert.rejects(query(`insert into tasks(id,title) values ('${other}','forged')`), { code: '42501' });
+  await assert.rejects(query(`update tasks set id='${other}'`), { code: '42501' });
   await db.exec(`set app.uid = '${other}'`);
   for (const sql of [
     'select * from tasks',
@@ -72,4 +75,7 @@ test('owners can manage only their own valid tasks', async (t) => {
   assert.deepEqual(await query('select * from tasks'), []);
   await db.exec('reset role; set role anon');
   await assert.rejects(query('select * from tasks'), { code: '42501' });
+  await assert.rejects(query("insert into tasks(title) values ('anon')"), { code: '42501' });
+  await assert.rejects(query("update tasks set title='anon'"), { code: '42501' });
+  await assert.rejects(query('delete from tasks'), { code: '42501' });
 });

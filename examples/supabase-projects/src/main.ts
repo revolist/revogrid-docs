@@ -41,6 +41,9 @@ const workspace = document.querySelector<HTMLElement>('#workspace')!;
 const gridHost = document.querySelector<HTMLElement>('#grid')!;
 const message = document.querySelector<HTMLElement>('#message')!;
 const readError = document.querySelector<HTMLElement>('#read-error')!;
+const newTaskButton = document.querySelector<HTMLButtonElement>('#new-task')!;
+const createWarning = document.querySelector<HTMLElement>('#create-warning')!;
+const reviewCreate = document.querySelector<HTMLButtonElement>('#review-create')!;
 
 const dialog = document.querySelector<HTMLDialogElement>('#record')!;
 const recordForm = document.querySelector<HTMLFormElement>('#record-form')!;
@@ -76,6 +79,23 @@ function mountWorkspace(
   const { signal } = lifetime;
   const tasks = connectTasks(auth, url, apiKey, userId);
   message.textContent = '';
+  readError.textContent = '';
+  // An unknown insert must not be forgotten when its form closes. Keep this
+  // account/workspace-local (not a durable exactly-once protocol).
+  let uncertainCreate:
+    | { title: string; matches?: number; candidateId?: string }
+    | undefined;
+  function updateCreateWarning() {
+    const attempt = uncertainCreate;
+    newTaskButton.disabled = !!attempt && attempt.matches === undefined;
+    reviewCreate.hidden = !attempt?.candidateId;
+    createWarning.textContent = !attempt
+      ? ''
+      : attempt.matches === undefined
+        ? `Write outcome unknown. Refresh to check for “${attempt.title}” before creating another task.`
+        : `Write outcome unknown for “${attempt.title}”. Found ${attempt.matches} task(s) with this title across all views. This does not prove which write succeeded. Check your records before creating another task.`;
+  }
+  updateCreateWarning();
   const view = createDropdownControl<View>(document, {
     value: 'all',
     source: [
@@ -308,6 +328,7 @@ function mountWorkspace(
   async function writeRecord(
     write: () => Promise<Task | null>,
     confirmation: string,
+    creationTitle?: string,
   ) {
     writing = true;
     setRecordBusy(true);
@@ -326,9 +347,15 @@ function mountWorkspace(
         recordMessage.textContent = unknownOutcome
           ? 'Write outcome unknown. Close this form, refresh and check the task before retrying. Do not submit a duplicate.'
           : errorText(error, 'Could not save this task.');
-        if (unknownOutcome)
-          message.textContent =
-            'Write outcome unknown. Refresh and check your records before retrying.';
+        if (unknownOutcome) {
+          if (creationTitle !== undefined) {
+            uncertainCreate = { title: creationTitle };
+            updateCreateWarning();
+          } else {
+            message.textContent =
+              'Write outcome unknown. Refresh and check your records before retrying.';
+          }
+        }
       }
       return;
     } finally {
@@ -357,6 +384,7 @@ function mountWorkspace(
         void writeRecord(
           () => saveRecord(task),
           currentId ? 'Task saved.' : 'Task created.',
+          currentId ? undefined : task.title,
         );
       } catch (error) {
         recordMessage.textContent = errorText(error, 'Check the task fields.');
@@ -385,15 +413,64 @@ function mountWorkspace(
     { signal },
   );
 
-  document
-    .querySelector('#new-task')!
-    .addEventListener('click', () => showRecord(null), { signal });
+  newTaskButton.addEventListener(
+    'click',
+    () => {
+      if (uncertainCreate) {
+        if (uncertainCreate.matches === undefined) return;
+        if (!window.confirm(
+          'The previous creation may have succeeded. Have you checked your records and decided to create another task?',
+        )) return;
+        uncertainCreate = undefined;
+        updateCreateWarning();
+      }
+      showRecord(null);
+    },
+    { signal },
+  );
+  reviewCreate.addEventListener(
+    'click',
+    () => {
+      const id = uncertainCreate?.candidateId;
+      if (id) void openRecord(id);
+    },
+    { signal },
+  );
   document.querySelector('#refresh')!.addEventListener(
     'click',
     async () => {
       message.textContent = 'Refreshing…';
+      const attempt = uncertainCreate;
+      if (attempt) {
+        uncertainCreate = { title: attempt.title };
+        updateCreateWarning();
+      }
+      const lookupAttempt = uncertainCreate;
       try {
         await source.invalidate();
+        if (lookupAttempt && !signal.aborted) {
+          // Search the account's whole table, not just the current page or
+          // preset. A matching title is a candidate, never proof of identity.
+          const candidates = await tasks.list(
+            {
+              offset: 0,
+              limit: 1,
+              filters: [
+                { column: 'title', operator: 'eq', value: lookupAttempt.title },
+              ],
+            },
+            { signal },
+          );
+          if (!signal.aborted && uncertainCreate === lookupAttempt) {
+            uncertainCreate = {
+              ...lookupAttempt,
+              matches: candidates.total,
+              candidateId:
+                candidates.total === 1 ? candidates.data[0]?.id : undefined,
+            };
+            updateCreateWarning();
+          }
+        }
         if (!signal.aborted) message.textContent = '';
       } catch (error) {
         if (!signal.aborted)
