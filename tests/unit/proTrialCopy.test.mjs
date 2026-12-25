@@ -53,8 +53,11 @@ test('public docs never describe the Pro trial as a request workflow', () => {
 test('Excel landing CTAs use the configured demo links', () => {
   const content = readFileSync(join(root, 'excel-data-grid.md'), 'utf8');
   assert.equal(
-    (content.match(/primary: \{ label: Demos, href: \/demo\/ \}/g) || [])
-      .length,
+    (
+      content.match(
+        /primary: \{ label: Try the Excel Workbook, href: \/demo\/excel \}/g,
+      ) || []
+    ).length,
     2,
   );
   for (const file of [
