@@ -114,3 +114,40 @@ test('mobile article content and static table do not overflow the page', async (
   );
   expect(overflow).toBe(false);
 });
+
+test('touch users can open and reset the real Status filter', async ({
+  browser,
+  baseURL,
+}) => {
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    baseURL,
+    hasTouch: true,
+    isMobile: true,
+  });
+  try {
+    const page = await context.newPage();
+    await page.goto('/blog/datagrid');
+    const iframe = page.locator('iframe[title="Interactive project task grid"]');
+    await iframe.scrollIntoViewIfNeeded();
+    const frame = iframe.contentFrame();
+    const header = frame.getByRole('columnheader', { name: /Status/i });
+    await header.scrollIntoViewIfNeeded();
+    const filter = header.getByRole('button', { name: 'Filter Status' });
+    await expect(filter).toHaveCSS('opacity', '1');
+    await filter.tap();
+    const dialog = frame.getByRole('dialog');
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole('combobox').selectOption('contains');
+    await dialog.getByPlaceholder('Enter value...').fill('Done');
+    await expect(
+      frame.getByRole('gridcell', { name: 'Done', exact: true }),
+    ).toHaveCount(3);
+    await dialog.getByRole('button', { name: 'reset' }).click();
+    await expect(
+      frame.getByRole('gridcell', { name: 'Review onboarding flow', exact: true }),
+    ).toBeVisible();
+  } finally {
+    await context.close();
+  }
+});
