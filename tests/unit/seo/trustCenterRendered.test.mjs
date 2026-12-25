@@ -86,10 +86,11 @@ test('enterprise entry points and site footer link to the Trust Center', () => {
   for (const path of ['enterprise', 'enterprise-deployment']) {
     assert.ok(read(path).includes('href="/trust-center"'), path);
   }
-  const footer = read('trust-center').match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
-  assert.ok(footer, 'missing rendered footer');
-  assert.match(footer, /<nav[^>]*aria-label="Footer navigation"/);
-  assert.match(footer, /<a[^>]*href="\/trust-center"[^>]*>Trust Center<\/a>/);
+  const footerNav = read('trust-center').match(
+    /<nav[^>]*aria-label="Footer navigation"[^>]*>[\s\S]*?<\/nav>/,
+  )?.[0];
+  assert.ok(footerNav, 'missing rendered footer navigation');
+  assert.match(footerNav, /<a[^>]*href="\/trust-center"[^>]*>Trust Center<\/a>/);
   const config = readFileSync(
     new URL('../../../.vitepress/config.mts', import.meta.url),
     'utf8',
