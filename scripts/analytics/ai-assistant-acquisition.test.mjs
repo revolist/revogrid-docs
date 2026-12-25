@@ -1,5 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { summarizeAiAcquisition } from './ai-assistant-acquisition.mjs';
 
 const metrics = (
@@ -278,4 +283,114 @@ test('absent channel, reported discrepancies and signed revenue are not backfill
   assert.equal(result.channelMinusAiMedium.purchaseRevenue, -0.3);
   assert.equal(result.allChannelMinusSource.purchaseRevenue, 0);
   assert.equal(result.knownProviderLabelsTotal.transactions, 0);
+});
+
+test('rejects malformed or coerced report identity and invalid calendars', () => {
+  for (const mutate of [
+    (x) => {
+      x.source.propertyId = ['properties/123'];
+    },
+    (x) => {
+      x.request.currencyCode = ['EUR'];
+    },
+    (x) => {
+      x.request.resolvedDateRange.startDate = ['2026-01-01'];
+    },
+    (x) => {
+      x.request.resolvedDateRange.endDate = '2026-02-29';
+    },
+    (x) => {
+      x.request.propertyTimeZone =
+        'https://example.invalid/?prompt=PRIVATE_SENTINEL';
+    },
+    (x) => {
+      x.request.metrics = x.request.metrics.join(',');
+    },
+    (x) => {
+      x.request.dimensions = { length: 1, 0: x.request.dimensions[0] };
+    },
+  ]) {
+    const source = report('source_medium', []);
+    const channels = report('channel_group', []);
+    mutate(source);
+    mutate(channels);
+    assert.throws(() => summarizeAiAcquisition(source, channels));
+  }
+  const sources = report('source_medium', []);
+  const channels = report('channel_group', []);
+  for (const x of [sources, channels]) {
+    x.request.resolvedDateRange = {
+      startDate: '2024-02-29',
+      endDate: '2024-03-01',
+    };
+    x.request.propertyTimeZone = 'UTC';
+  }
+  assert.equal(
+    summarizeAiAcquisition(sources, channels).period.startDate,
+    '2024-02-29',
+  );
+});
+
+test('rejects count and monetary overflow in totals and discrepancies', () => {
+  assert.throws(
+    () =>
+      summarize(
+        [
+          row('chatgpt / referral', Number.MAX_SAFE_INTEGER),
+          row('claude / referral', 2),
+        ],
+        [],
+      ),
+    /Aggregate total overflow/,
+  );
+  assert.throws(
+    () =>
+      summarize(
+        [
+          row('chatgpt / referral', 1, 0, 0, Number.MAX_VALUE),
+          row('claude / referral', 1, 0, 0, Number.MAX_VALUE),
+        ],
+        [],
+      ),
+    /Aggregate total overflow/,
+  );
+  assert.throws(
+    () =>
+      summarize(
+        [row('chatgpt / ai-assistant', 1, 0, 0, -Number.MAX_VALUE)],
+        [channel('AI Assistant', 1, 0, 0, Number.MAX_VALUE)],
+      ),
+    /Aggregate difference overflow/,
+  );
+});
+
+test('CLI rejects a private sentinel in malformed metadata without outputting it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'ai-acquisition-test-'));
+  try {
+    const files = ['source_medium', 'channel_group'].map((breakdown) => {
+      const fixture = report(breakdown, []);
+      fixture.request.propertyTimeZone =
+        'https://example.invalid/?prompt=PRIVATE_SENTINEL';
+      const file = join(dir, breakdown + '.json');
+      writeFileSync(file, JSON.stringify(fixture));
+      return file;
+    });
+    const result = spawnSync(
+      process.execPath,
+      [
+        fileURLToPath(
+          new URL('./ai-assistant-acquisition.mjs', import.meta.url),
+        ),
+        ...files,
+      ],
+      { encoding: 'utf8' },
+    );
+    assert.equal(result.status, 1);
+    assert.equal(result.stdout, '');
+    assert.match(result.stderr, /Missing GA4 reporting period/);
+    assert.ok(!result.stderr.includes('PRIVATE_SENTINEL'));
+    assert.ok(!result.stderr.includes(dir));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
