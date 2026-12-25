@@ -44,7 +44,7 @@
               :href="item.href"
               :class="{ active: active(item.href) }"
               :aria-current="active(item.href) ? 'page' : undefined"
-              @click="closeDrawer(active(item.href))"
+              @click="handleLinkClick($event, item.href)"
               ><ShowcaseViewIcon :view="item.icon" /><span>{{
                 item.label
               }}</span
@@ -91,7 +91,7 @@
                 :href="item.href"
                 :class="{ active: active(item.href) }"
                 :aria-current="active(item.href) ? 'page' : undefined"
-                @click="closeDrawer(active(item.href))"
+                @click="handleLinkClick($event, item.href)"
                 ><FontAwesomeSvgIcon :name="item.icon" /><span>{{
                   item.label
                 }}</span
@@ -111,7 +111,7 @@
             :href="item.href"
             :class="{ active: active(item.href) }"
             :aria-current="active(item.href) ? 'page' : undefined"
-            @click="closeDrawer(active(item.href))"
+            @click="handleLinkClick($event, item.href)"
             ><FontAwesomeSvgIcon
               :name="item.icon"
               class="demo-nav__performance-icon"
@@ -124,6 +124,7 @@
     </aside>
     <button
       v-if="open"
+      ref="scrim"
       class="demo-nav-scrim"
       type="button"
       aria-hidden="true"
@@ -156,6 +157,7 @@ const open = ref(false);
 const isDrawer = useMediaQuery('(max-width: 1099px)');
 const drawer = ref<HTMLElement | null>(null);
 const closeButton = ref<HTMLButtonElement | null>(null);
+const scrim = ref<HTMLButtonElement | null>(null);
 const query = ref('');
 const featureList = ref<HTMLElement | null>(null);
 const expandedGroups = ref<Set<string>>(new Set(['data-grid']));
@@ -202,12 +204,41 @@ function syncMenuControl() {
   menuControl?.setAttribute('aria-expanded', String(open.value));
 }
 
+// aria-modal alone does not prevent assistive technology or programmatic
+// focus from reaching the covered page. The navigation is a layout-top slot
+// sibling of the default theme chrome and content.
+const backgroundInertElements = new Set<HTMLElement>();
+
+function restoreModalBackground() {
+  for (const element of backgroundInertElements) element.inert = false;
+  backgroundInertElements.clear();
+}
+
+function syncModalBackground() {
+  if (!isDemo.value || !isDrawer.value || !open.value) {
+    restoreModalBackground();
+    return;
+  }
+  for (const element of drawer.value?.parentElement?.children ?? []) {
+    if (
+      element instanceof HTMLElement &&
+      element !== drawer.value &&
+      element !== scrim.value &&
+      !element.inert
+    ) {
+      element.inert = true;
+      backgroundInertElements.add(element);
+    }
+  }
+}
+
 watch(
   [isDemo, isDrawer, open],
   () => {
     if (!isDemo.value || !isDrawer.value) open.value = false;
     isPageScrollLocked.value = isDemo.value && isDrawer.value && open.value;
     syncMenuControl();
+    syncModalBackground();
   },
   { flush: 'post' },
 );
@@ -223,6 +254,11 @@ function closeDrawer(restoreFocus = true) {
       }
     });
   }
+}
+
+function handleLinkClick(event: MouseEvent, href: string) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  closeDrawer(active(href));
 }
 
 function openFromLocalMenu(event: MouseEvent) {
@@ -304,6 +340,7 @@ onBeforeUnmount(() => {
   document.removeEventListener('click', openFromLocalMenu, true);
   document.removeEventListener('keydown', handleDrawerKeydown, true);
   restoreMenuControl();
+  restoreModalBackground();
   isPageScrollLocked.value = false;
 });
 
@@ -962,6 +999,14 @@ function active(href: string) {
   display: none;
 }
 @media (max-width: 1099px) {
+  /* VitePress hides its sidebar Menu at 60rem (960px), before this drawer
+     becomes a permanent desktop sidebar. Keep the actual trigger available. */
+  :global(.demo-page-class:has(.demo-nav) .VPLocalNav) {
+    display: block;
+  }
+  :global(.demo-page-class:has(.demo-nav) .VPLocalNav .menu) {
+    display: flex;
+  }
   .demo-nav {
     z-index: 101;
     top: 0;
