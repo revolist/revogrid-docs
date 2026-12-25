@@ -24,6 +24,31 @@
             </ProDocButton>
           </div>
 
+          <details class="quick-start-note starter-instructions">
+            <summary>Run the starter locally</summary>
+            <p>
+              With a supported Node.js version (24 LTS recommended) and
+              Corepack installed, run:
+            </p>
+            <div class="command-block">
+              <span>Terminal</span>
+              <pre tabindex="0"><code>{{ starterCommand }}</code></pre>
+            </div>
+            <p>
+              Open the local URL printed by Vite. In the Tree example, click
+              <strong>Collapse all</strong> and then <strong>Expand all</strong>.
+              The child task “API contracts” should disappear and return.
+            </p>
+            <p>
+              Corepack uses the starter's pinned pnpm version. If you already
+              have a supported pnpm 10 installation, you may use
+              <code>pnpm</code> instead of <code>corepack pnpm</code>.
+              See the
+              <a href="https://github.com/revolist/revogrid-pro-trial#quick-start">starter prerequisites</a>
+              for setup details.
+            </p>
+          </details>
+
           <ul class="benefit-list" aria-label="Public trial access details">
             <li v-for="detail in accessDetails" :key="detail">
               <span class="benefit-icon" aria-hidden="true">
@@ -114,6 +139,23 @@
               v-if="selectedTrial.id !== 'pro'"
             > and <code>{{ selectedTrial.packageName }}/styles.css</code></span>.
           </p>
+          <details v-if="selectedTrial.id === 'pro'" class="quick-start-note">
+            <summary>Try your first Pro feature in an existing Vite app</summary>
+            <p>
+              After installing the packages above, use this complete JavaScript
+              entry file (for example, <code>main.js</code>). It creates a
+              two-row tree using the Pro trial, not just the core grid.
+            </p>
+            <div class="command-block">
+              <span>main.js</span>
+              <pre tabindex="0"><code>{{ firstProGrid }}</code></pre>
+            </div>
+            <p>
+              Start your app and click the expansion toggle beside Project
+              twice. Review should disappear on collapse and return on expand.
+              Starting from an empty project? Use the starter commands above.
+            </p>
+          </details>
           <details class="quick-start-note">
             <summary>All trial imports and migration to paid packages</summary>
             <p>
@@ -333,6 +375,25 @@ let copyConfirmationTimer: ReturnType<typeof setTimeout> | undefined;
 onBeforeUnmount(() => clearTimeout(copyConfirmationTimer));
 const registryCommand =
   'npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project';
+const starterCommand = `git clone https://github.com/revolist/revogrid-pro-trial.git
+cd revogrid-pro-trial
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev`;
+const firstProGrid = `import { defineCustomElements } from '@revolist/revogrid/loader';
+import { TreeDataPlugin } from '@revolist/rv-pro-trial';
+import '@revolist/rv-pro-trial/styles.css';
+
+await defineCustomElements();
+const grid = document.createElement('revo-grid');
+grid.style.height = '320px';
+grid.columns = [{ prop: 'name', name: 'Task', tree: true }];
+grid.plugins = [TreeDataPlugin];
+grid.tree = { expandedRowIds: new Set(['project']) };
+grid.source = [
+  { id: 'project', parentId: null, name: 'Project' },
+  { id: 'review', parentId: 'project', name: 'Review' },
+];
+document.body.append(grid);`;
 const packageInstallCommand = computed(() =>
   selectedTrial.value.commands.join('\n'),
 );
@@ -662,6 +723,21 @@ const steps = [
 .command-block pre:focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 3px;
+}
+
+.starter-instructions {
+  margin-top: 1.25rem;
+  color: var(--vp-c-text-2);
+  line-height: 1.6;
+  font-size: 0.94rem;
+}
+
+.starter-instructions .command-block {
+  margin-top: 1rem;
+}
+
+.starter-instructions p {
+  margin-top: 0.75rem;
 }
 
 .quick-start-note a {
