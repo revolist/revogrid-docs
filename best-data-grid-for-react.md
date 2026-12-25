@@ -176,7 +176,7 @@ RevoGrid is especially relevant when:
 - the roadmap includes Pivot, Gantt, formulas, export, or spreadsheet-like workflows
 - developers use Claude, ChatGPT, Cursor, Codex, or other coding agents and need structured docs, typed APIs, and examples
 
-For a broad vendor ranking, read [Best React data grids in 2026](/blog/top-5-react-datagrid-libraries-2026). For focused comparisons, use the [comparison hub](/compare/) and [AG Grid alternative guide](/compare/ag-grid-alternative).
+For a broader shortlist, read [the best React data grids compared](/blog/top-5-react-datagrid-libraries-2026). For focused comparisons, use the [comparison hub](/compare/) and [AG Grid alternative guide](/compare/ag-grid-alternative).
 
 ## FAQ
 

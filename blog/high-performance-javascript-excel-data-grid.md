@@ -840,7 +840,7 @@ Start with [RevoGrid Core](/guide/licensing) for virtualized rendering, editing,
 
 ## Related reading
 
-- [Best JavaScript Data Grids in 2026](/blog/best-js-datagrid-in-2026)
+- [Best JavaScript Data Grids](/blog/best-js-datagrid-in-2026)
 - [Build a Collaborative JavaScript Data Grid](/blog/build-collaborative-datagrid)
 - [RevoGrid Performance and Virtualization](/guide/performance)
 - [Editing and Validation Events](/guide/editing)

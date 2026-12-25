@@ -13,18 +13,17 @@ const frameworks = [
     article: 'blog/top-5-react-datagrid-libraries-2026',
     guide: 'guide/react',
     demo: 'guide/demos/react/react-datagrid',
-    articleTitle:
-      'Best React Data Grids in 2026: AG Grid vs RevoGrid vs Handsontable',
+    articleTitle: '5 Best React Data Grid Libraries for 2027 (Compared)',
   },
   {
     name: 'Angular',
-    searchTitle: 'Five Best Angular Data Grids Compared in 2026',
+    searchTitle: '5 Best Angular Data Grid Libraries in 2027',
     landing: 'angular-data-grid',
     article: 'blog/top-5-angular-data-grid-libraries-2026',
     guide: 'guide/angular',
     demo: 'guide/demos/angular/angular-datagrid',
     articleTitle:
-      'Best Angular Data Grids in 2026: AG Grid vs RevoGrid vs Kendo vs Syncfusion',
+      'Best Angular Data Grids in 2027: RevoGrid, AG Grid, Kendo, Syncfusion and DevExtreme',
   },
   {
     name: 'Vue',
@@ -32,8 +31,7 @@ const frameworks = [
     article: 'blog/top-5-vue-data-grid-libraries-2026',
     guide: 'guide/vue3',
     demo: 'guide/demos/vue/vue3-datagrid',
-    articleTitle:
-      'Best Vue Data Grids in 2026: AG Grid vs RevoGrid vs PrimeVue vs Syncfusion',
+    articleTitle: '5 Best Vue Data Grid Libraries for 2027: Features & Pricing',
   },
 ];
 
@@ -51,8 +49,17 @@ function tags(source, name) {
   );
 }
 
+function decodeHtml(text) {
+  return text
+    ?.replace(/&amp;/g, '&')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>');
+}
+
 function attr(tag, name) {
-  return tag.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1];
+  return decodeHtml(tag.match(new RegExp(`\\b${name}="([^"]*)"`, 'i'))?.[1]);
 }
 
 function heading(source, level) {
@@ -61,11 +68,13 @@ function heading(source, level) {
       new RegExp(`<h${level}\\b[^>]*>([\\s\\S]*?)<\\/h${level}>`, 'gi'),
     ),
   ].map(([, content]) =>
-    content
-      .replace(/<[^>]+>/g, '')
-      .replace(/[\u200b\u200c\u200d]/g, '')
-      .replace(/\s+/g, ' ')
-      .trim(),
+    decodeHtml(
+      content
+        .replace(/<[^>]+>/g, '')
+        .replace(/[\u200b\u200c\u200d]/g, '')
+        .replace(/\s+/g, ' ')
+        .trim(),
+    ),
   );
 }
 
@@ -88,7 +97,7 @@ test('framework pages have distinct rendered search intent and valid SEO metadat
       ['article', framework.article],
     ]) {
       const source = html(path);
-      const title = source.match(/<title>(.*?)<\/title>/)?.[1];
+      const title = decodeHtml(source.match(/<title>(.*?)<\/title>/)?.[1]);
       const description = tags(source, 'meta').filter(
         (tag) => attr(tag, 'name') === 'description',
       );

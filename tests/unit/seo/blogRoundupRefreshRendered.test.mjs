@@ -1,0 +1,227 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import test from 'node:test';
+
+const dist = process.env.DOCS_DIST_DIR
+  ? pathToFileURL(resolve(process.env.DOCS_DIST_DIR, 'blog') + '/')
+  : new URL('../../../.vitepress/dist/blog/', import.meta.url);
+
+// Keep established public URLs and legacy section links when refreshing guides.
+const articles = [
+  {
+    slug: 'best-js-datagrid-in-2026',
+    yearSensitive: true,
+    fragments: [
+      'AI-assisted-development-why-it-matters-now',
+      'Architecture-comparison',
+      'Compare-7-JavaScript-data-grid-libraries',
+      'Comparison-table',
+      'Grid-by-grid-review',
+      'Target-keywords-for-this-guide',
+      'The-short-ranking',
+      'What-makes-a-javascript-data-grid-good-in-2026-',
+      'What-survived-a-100-row-spreadsheet-round-trip-',
+    ],
+  },
+  {
+    slug: 'best-js-gantt-in-2026',
+    yearSensitive: true,
+    fragments: [
+      'Feature-and-architecture-comparison',
+      'The-short-ranking',
+      'What-is-a-JavaScript-Gantt-chart-library-',
+      'Which-JavaScript-Gantt-should-you-choose-',
+      '_1-RevoGrid-Gantt-best-for-data-heavy-planning-products',
+      '_2-Bryntum-Gantt-best-for-a-deep-dedicated-scheduling-engine',
+      '_3-DHTMLX-Gantt-best-mature-standalone-Gantt-component',
+      '_4-Syncfusion-Gantt-Chart-best-for-teams-buying-a-complete-UI-suite',
+      '_5-Webix-Gantt-best-ready-made-Gantt-application-widget',
+      '_6-Highcharts-Gantt-best-for-visualization-and-reporting',
+      '_8-Frappe-Gantt-best-lightweight-open-source-option',
+    ],
+  },
+  {
+    slug: 'best-js-scheduler-in-2026',
+    yearSensitive: true,
+    fragments: [
+      'JavaScript-scheduler-comparison',
+      'What-to-check-before-choosing-a-scheduler',
+      '_1-RevoGrid-Scheduler',
+      '_2-Bryntum-Scheduler',
+      '_3-DHTMLX-Gantt-Scheduler',
+      '_4-DayPilot-Scheduler',
+    ],
+  },
+  {
+    slug: 'best-js-pivot-in-2026',
+    yearSensitive: true,
+    fragments: [
+      'Architecture-comparison',
+      'Main-categories-of-JavaScript-pivot-tools',
+      'Pivot-Reporting-in-2026-comparison',
+      'Pricing-and-licensing-comparison',
+      'Time-to-first-JavaScript-pivot-table',
+      'What-changed-in-pivot-reporting-in-2026-',
+      'Why-RevoGrid-is-easier-to-use-with-AI',
+      'Why-reactive-pivot-is-better-for-users',
+    ],
+  },
+  {
+    slug: 'best-javascript-kanban-board-libraries-2026',
+    yearSensitive: true,
+    fragments: [
+      'Performance-comparison-what-happens-when-the-board-grows-',
+      'What-makes-a-Kanban-component-good-in-2026-',
+      '_1-RevoGrid-Kanban',
+      '_2-DHTMLX-Kanban',
+      '_3-Syncfusion-Kanban',
+      '_4-SVAR-Kanban',
+      '_5-dnd-kit-build-your-own-Kanban-board',
+      '_6-jKanban-minimal-vanilla-JavaScript-option',
+    ],
+  },
+  {
+    slug: 'best-data-grids-for-python-dash-in-2026',
+    yearSensitive: true,
+    fragments: [],
+  },
+  {
+    slug: 'best-react-chart-library',
+    yearSensitive: true,
+    fragments: [
+      'Compare-the-same-BI-dashboard-across-libraries',
+      'Which-React-chart-library-should-you-choose-',
+      'chartjs',
+      'echarts',
+      'highcharts',
+      'mui',
+      'plotly',
+      'recharts',
+      'revogrid',
+    ],
+  },
+  {
+    slug: 'top-5-angular-data-grid-libraries-2026',
+    yearSensitive: true,
+    fragments: [
+      'Angular-data-grid-selection-checklist',
+      'Comparison-table',
+      '_1-RevoGrid-best-for-performance-first-Angular-data-workflows',
+      '_2-AG-Grid-best-for-enterprise-feature-depth',
+      '_3-Kendo-UI-for-Angular-best-for-Angular-native-enterprise-teams',
+      '_4-Syncfusion-Angular-Data-Grid-best-for-suite-economics',
+      '_5-DevExtreme-Angular-DataGrid-best-for-responsive-business-apps',
+    ],
+  },
+  {
+    slug: 'revogrid-vs-bryntum-scheduler-2026',
+    yearSensitive: true,
+    fragments: [],
+  },
+  {
+    slug: 'top-5-react-datagrid-libraries-2026',
+    yearSensitive: true,
+    fragments: [
+      'Honorable-mentions',
+      'Quick-comparison',
+      'What-counts-as-a-React-data-grid-library-',
+      '_1-RevoGrid-—-best-for-product-embedded-data-grids',
+      '_2-Handsontable-—-best-for-familiar-Excel-like-editing',
+      '_3-AG-Grid-—-best-for-broad-enterprise-data-grid-requirements',
+      '_4-Jspreadsheet-—-best-for-classic-web-spreadsheet-UI',
+      '_5-SpreadJS-—-best-for-full-Excel-like-workbook-applications',
+    ],
+  },
+  {
+    slug: 'top-5-vue-data-grid-libraries-2026',
+    yearSensitive: true,
+    fragments: [
+      'What-makes-a-good-Vue-data-grid-in-2026-',
+      'Comparison-table',
+      'Honorable-mention-DevExtreme-DataGrid',
+      '_1-RevoGrid-best-for-performance-first-Vue-data-workflows',
+      '_2-AG-Grid-best-for-enterprise-feature-depth',
+      '_3-PrimeVue-DataTable-best-Vue-native-table-inside-a-UI-suite',
+      '_4-Syncfusion-Vue-Grid-best-commercial-suite-for-enterprise-teams',
+      '_5-Handsontable-best-for-spreadsheet-like-editing',
+    ],
+  },
+  {
+    slug: 'react-gantt-chart-component-build-vs-buy',
+    yearSensitive: true,
+    fragments: [
+      'RevoGrid-Gantt-vs-SVAR-React-Gantt',
+      'RevoGrid-vs-building-your-own-React-Gantt-chart',
+      'The-short-verdict',
+      'Why-building-a-React-Gantt-chart-is-deceptively-expensive',
+    ],
+  },
+  {
+    slug: 'tanstack-table-vs-ag-grid-vs-revogrid',
+    yearSensitive: false,
+    fragments: [
+      'TanStack-Table-vs-AG-Grid-vs-RevoGrid-at-a-glance',
+      'The-editable-React-table-we-are-comparing',
+      '_1-Building-the-editable-table-with-TanStack-Table',
+    ],
+  },
+];
+
+for (const { slug, yearSensitive, fragments } of articles) {
+  test(`${slug}: refresh retains canonical, metadata, and section links`, () => {
+    const html = readFileSync(new URL(`${slug}.html`, dist), 'utf8');
+    const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const url = `https://rv-grid.com/blog/${slug}`;
+    assert.ok(title, 'Missing title');
+    const canonicals = [...html.matchAll(/<link\b[^>]*rel="canonical"[^>]*>/g)];
+    assert.equal(canonicals.length, 1);
+    assert.ok(canonicals[0][0].includes(`href="${url}"`));
+    assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
+    const schemas = [
+      ...html.matchAll(
+        /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+      ),
+    ]
+      .map(([, body]) => JSON.parse(body))
+      .flatMap((node) =>
+        Array.isArray(node) ? node : node['@graph'] || [node],
+      );
+    const article = schemas.filter((node) =>
+      ['Article', 'BlogPosting', 'TechArticle'].includes(node['@type']),
+    );
+    assert.equal(article.length, 1);
+    assert.ok(article[0].datePublished, 'Missing original publication date');
+    assert.ok(article[0].dateModified, 'Missing modification date');
+    assert.ok(
+      Date.parse(article[0].dateModified) >=
+        Date.parse(article[0].datePublished),
+    );
+    assert.ok(
+      Date.parse(article[0].dateModified) <= Date.now() + 86400000,
+      'Do not future-date article',
+    );
+    assert.ok(
+      schemas.filter((node) => node['@type'] === 'FAQPage').length <= 1,
+      'Duplicate FAQ schema',
+    );
+    if (yearSensitive) {
+      assert.match(title, /20(?:2[7-9]|[3-9]\d)/);
+      assert.match(article[0].headline, /20(?:2[7-9]|[3-9]\d)/);
+      assert.doesNotMatch(title, /\b2026\b/);
+    }
+    const ids = new Set(
+      [...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => id),
+    );
+    for (const [, href] of html.matchAll(/href="#([^" ]+)"/g)) {
+      assert.ok(
+        ids.has(decodeURIComponent(href)),
+        `Broken same-page link #${href}`,
+      );
+    }
+    for (const fragment of fragments) {
+      assert.ok(ids.has(fragment), `Missing legacy section #${fragment}`);
+    }
+  });
+}

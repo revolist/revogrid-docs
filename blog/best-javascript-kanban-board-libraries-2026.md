@@ -1,8 +1,9 @@
 ---
-title: "Best JavaScript Kanban Board Libraries in 2026"
-description: "Compare the best JavaScript Kanban board libraries in 2026 for React, Vue, Angular, performance, swimlanes, WIP limits, accessibility, and pricing."
+title: "Best JavaScript Kanban Board Libraries in 2027"
+description: "Compare six JavaScript Kanban options for 2027 by framework, virtualization, swimlanes, workflow rules, accessibility, licensing, and engineering effort."
 outline: deep
 date: 2026-08-07
+dateModified: 2026-12-25
 author: RevoGrid Team
 category: Kanban
 tags:
@@ -15,17 +16,14 @@ tags:
   - Project Management
   - RevoGrid
 image: /img/kanban/overview.webp
-imageAlt: Comparison of RevoGrid, DHTMLX, Syncfusion, SVAR, and open-source JavaScript Kanban board libraries in 2026
+imageAlt: Kanban board with workflow columns, cards, and swimlanes
 head:
   - - meta
-    - name: keywords
-      content: JavaScript Kanban board, best Kanban library, Kanban component, best JavaScript Kanban board 2026, React Kanban board, Vue Kanban board, Angular Kanban board, Svelte Kanban board, open source Kanban board, Kanban swimlanes, Kanban WIP limits, virtualized Kanban board, DHTMLX Kanban alternative, Syncfusion Kanban alternative, SVAR Kanban alternative, RevoGrid Kanban
-  - - meta
     - property: og:title
-      content: "Best JavaScript Kanban Board Libraries in 2026: Developer Comparison"
+      content: "Best JavaScript Kanban Board Libraries in 2027: Developer Comparison"
   - - meta
     - property: og:description
-      content: Compare RevoGrid, DHTMLX, Syncfusion, SVAR, and open-source Kanban options across frameworks, performance, swimlanes, WIP rules, accessibility, customization, and pricing.
+      content: Compare six JavaScript Kanban options for 2027 by framework, virtualization, swimlanes, workflow rules, accessibility, licensing, and engineering effort.
   - - meta
     - property: og:type
       content: article
@@ -44,8 +42,8 @@ head:
       {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Best JavaScript Kanban Board Libraries in 2026: Developer Comparison",
-        "description": "Compare the best JavaScript Kanban board libraries in 2026 for React, Vue, Angular, performance, swimlanes, WIP limits, accessibility, and pricing.",
+        "headline": "Best JavaScript Kanban Board Libraries in 2027: Developer Comparison",
+        "description": "Compare six JavaScript Kanban options for 2027 by framework, virtualization, swimlanes, workflow rules, accessibility, licensing, and engineering effort.",
         "image": "https://rv-grid.com/img/kanban/overview.webp",
         "author": {
           "@type": "Organization",
@@ -61,7 +59,7 @@ head:
           "@id": "https://rv-grid.com/blog/best-javascript-kanban-board-libraries-2026"
         },
         "datePublished": "2026-08-07",
-        "dateModified": "2026-08-07"
+        "dateModified": "2026-12-25"
       }
   - - script
     - type: application/ld+json
@@ -72,10 +70,10 @@ head:
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "What is the best JavaScript Kanban board library in 2026?",
+            "name": "What is the best JavaScript Kanban board library in 2027?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RevoGrid is the strongest overall choice for product teams that need a framework-agnostic Kanban component, two-axis virtualization, swimlanes, enforceable WIP policies, accessible keyboard movement, and a canonical data model shared with table and planning views. DHTMLX is a strong mature standalone alternative, while Syncfusion is compelling for teams already using its UI suite."
+              "text": "There is no universal winner. Shortlist RevoGrid for data-heavy boards that share records with editable grids, DHTMLX for rich standalone task management, Syncfusion for a UI suite, SVAR for an MIT edition with optional paid features, and dnd-kit when you want to build your own board."
             }
           },
           {
@@ -83,15 +81,15 @@ head:
             "name": "Which Kanban component supports React, Vue, and Angular?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RevoGrid, DHTMLX, and Syncfusion support React, Vue, and Angular. RevoGrid and DHTMLX can also be used with Svelte, while SVAR provides native React, Vue, and Svelte editions but no Angular Kanban component."
+              "text": "RevoGrid, DHTMLX, and Syncfusion support React, Vue, and Angular. RevoGrid and DHTMLX can also be integrated with Svelte. SVAR provides native React, Vue, and Svelte editions, but no Angular Kanban edition was found."
             }
           },
           {
             "@type": "Question",
-            "name": "Which JavaScript Kanban board is best for large datasets and swimlanes?",
+            "name": "Which JavaScript Kanban board supports large datasets and swimlanes?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RevoGrid is particularly strong for large boards with swimlanes because it virtualizes both workflow columns and card rows, including the swimlane layout. Its public performance demo uses 50,000 tasks across ten columns and two collapsible swimlanes."
+              "text": "RevoGrid virtualizes the row and column layout with swimlanes. DHTMLX supports lanes with lazy card rendering. SVAR 2.7 Pro supports swimlanes and virtualizes cards inside lane cells, but not the lane rows themselves. Syncfusion does not support virtual scrolling together with swimlanes. Test the actual board size before choosing."
             }
           },
           {
@@ -99,15 +97,15 @@ head:
             "name": "Which Kanban libraries support WIP limits?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RevoGrid, DHTMLX, Syncfusion, and SVAR all provide WIP-related capabilities. RevoGrid can warn or reject an entire proposed move, including atomic multi-card moves. Syncfusion primarily provides visual min/max validation, while SVAR exposes card limits and cancellable move events for application-defined enforcement."
+              "text": "RevoGrid can warn or reject a proposed move, including a multi-card batch. DHTMLX provides column and lane limits. Syncfusion documents visual min/max validation. SVAR 2.7 provides summaries and cancellable move actions for application-defined enforcement. Server validation is still necessary when multiple users edit simultaneously."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the best open-source JavaScript Kanban component?",
+            "name": "What is a good open-source JavaScript Kanban component?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "SVAR is the most complete permissively licensed open-source Kanban component in this comparison, with MIT editions for React, Vue, and Svelte. dnd-kit is the better option when a team wants to build a completely custom board from drag-and-drop primitives rather than adopt a finished Kanban product."
+              "text": "SVAR offers an MIT-licensed finished component for React, Vue, and Svelte; its swimlanes require Pro. DHTMLX offers a GPL edition for compatible projects. dnd-kit is an MIT-licensed toolkit for building a board rather than a finished component."
             }
           },
           {
@@ -115,18 +113,20 @@ head:
             "name": "Is RevoGrid Kanban open source?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The RevoGrid data-grid core is MIT licensed, but the Kanban component is a commercial feature included in RevoGrid Pro Advanced. Pro Advanced is licensed per frontend developer without runtime royalties or deployment counting."
+              "text": "The RevoGrid data-grid core is MIT licensed, but Kanban is a commercial feature included in Pro Advanced, licensed per frontend developer without runtime royalties or deployment counting."
             }
           }
         ]
       }
 ---
 
-# Best JavaScript Kanban Board Libraries in 2026: Developer Comparison
+<span id="Best-JavaScript-Kanban-Board-Libraries-in-2026-Developer-Comparison"></span>
+
+# Best JavaScript Kanban Board Libraries in 2027: Developer Comparison
 
 ![RevoGrid JavaScript Kanban board with workflow columns and swimlanes](/img/kanban/overview.webp)
 
-Choosing a **JavaScript Kanban board** in 2026 is not just a drag-and-drop decision.
+Choosing a **JavaScript Kanban board** in 2027 is not just a drag-and-drop decision.
 
 A basic board with three columns can be built in a weekend. A production Kanban component is harder. It has to stay responsive with thousands of cards, represent swimlanes without duplicating application state, enforce WIP and transition rules, support keyboard and screen-reader users, persist exact changes, and remain maintainable when the frontend stack changes.
 
@@ -141,60 +141,45 @@ This developer comparison evaluates six practical options:
 
 The comparison focuses on the criteria that usually determine whether a Kanban library remains useful after the first demo: React, Vue, Angular, and Svelte support; rendering architecture; swimlanes; WIP limits; customization; accessibility; and commercial terms.
 
-> **Quick answer:** RevoGrid is the best overall fit for data-heavy product workflows and large boards with swimlanes. DHTMLX is the strongest mature standalone Kanban library. Syncfusion is best for teams already buying its broad UI suite or prioritizing explicit accessibility documentation. SVAR is the strongest permissively licensed open-source component for React, Vue, and Svelte. dnd-kit is best when you want to own the entire board implementation.
+> **Quick answer:** Shortlist RevoGrid if a board shares data with editable tables or needs two-axis virtualization; DHTMLX for a feature-rich standalone task board; Syncfusion if you already use Essential Studio; SVAR for an MIT component or a perpetual Pro option; and dnd-kit if the board itself is your custom product.
 
-## Target keywords for this guide
+**About this comparison:** RevoGrid publishes this guide and develops one of the products reviewed. We checked current public documentation, releases, and pricing on December 25, 2026, for 2027 planning. This is a source-based comparison, not a claim that we independently benchmarked every implementation.
 
-This guide is written for developers searching for:
+## How to choose your shortlist {#Target-keywords-for-this-guide}
 
-* JavaScript Kanban board
-* best Kanban library
-* Kanban component
-* React Kanban board
-* Vue Kanban board
-* Angular Kanban board
-* Svelte Kanban board
-* open-source Kanban board
-* Kanban swimlanes
-* Kanban WIP limits
-* virtualized Kanban component
-* DHTMLX, Syncfusion, and SVAR alternatives
+First decide whether you need a finished board, a reusable projection of your business records, or low-level drag-and-drop tools. Then rule out options that do not meet your framework, data size, accessibility, and licensing requirements.
 
-For implementation details, open the [JavaScript Kanban board component](/kanban), the [complete Kanban guide](https://pro.rv-grid.com/guides/kanban/), or the [50,000-task performance demo](https://rv-grid.com/demo/kanban-performance).
-
----
+For hands-on RevoGrid examples, see the [JavaScript Kanban component](/kanban), [implementation guide](https://pro.rv-grid.com/guides/kanban/), and [50,000-task demo](https://rv-grid.com/demo/kanban-performance).
 
 ## The short ranking
 
-| Rank | Library | Best for |
-| ---: | --- | --- |
-| 1 | **RevoGrid Kanban** | Large, data-heavy product workflows that need swimlanes, enforceable policy, and cross-framework reuse |
-| 2 | **DHTMLX Kanban** | Mature standalone project-management boards with many built-in task features |
-| 3 | **Syncfusion Kanban** | Teams already standardized on Essential Studio and requiring explicit WCAG and ARIA documentation |
-| 4 | **SVAR Kanban** | React, Vue, or Svelte teams wanting a capable MIT edition with optional perpetual Pro licensing |
-| 5 | **dnd-kit** | Teams building a custom board and willing to own Kanban behavior, state, and UI semantics |
-| 6 | **jKanban** | Small vanilla JavaScript prototypes with basic drag-and-drop requirements |
+There is no universal ranking; choose by the requirement that would be most expensive to build yourself.
 
-This is a default ranking, not a universal answer. A company already using Syncfusion may reasonably place it first. A GPL-compatible open-source project may choose DHTMLX Community. A React team building a unique interaction model may prefer dnd-kit.
-
-The important question is not which vendor has the longest feature page. It is which architecture matches the board you will need after users ask for swimlanes, permissions, bulk movement, remote persistence, accessible controls, and larger datasets.
+| Your project | Start with | What to verify |
+| --- | --- | --- |
+| Operations board that shares records with an editable grid | RevoGrid | Lane-aware virtual scrolling, policy, server reconciliation |
+| Standalone project-management board with built-in task details | DHTMLX | Editor fit, lazy rendering, distribution license |
+| Existing enterprise application built on Essential Studio | Syncfusion | Swimlane scale, accessibility requirements, suite terms |
+| Framework-native board for an MIT project | SVAR | Whether required features, including swimlanes, require Pro |
+| Unique interaction model with a custom design system | dnd-kit | Engineering cost of board state, virtual DnD, and accessible navigation |
+| Tiny vanilla JavaScript prototype | jKanban | Maintenance and eventual migration costs |
 
 ## Comparison at a glance
 
 | Library | Framework coverage | Performance model | Swimlanes | WIP capability | Accessibility position | License / starting cost* |
 | --- | --- | --- | --- | --- | --- | --- |
-| **RevoGrid** | JS/TS, React, Vue, Angular, Svelte via Web Component | Native row and column virtualization | Yes, explicit or derived; collapsible | Warn or atomically block; lane-specific rules | Focusable cards, keyboard pickup, live announcements, reduced motion | Pro Advanced: $499/dev/year; $375 promotion through Aug 31, 2026 |
+| **RevoGrid** | JS/TS, React, Vue, Angular, Svelte via Web Component | Native row and column virtualization | Yes, explicit or derived; collapsible | Warn or atomically block; lane-specific rules | Focusable cards, keyboard pickup, live announcements, reduced motion | Pro Advanced: $499/frontend developer/year |
 | **DHTMLX** | JS/TS plus React, Vue, Angular, Svelte examples | Lazy card rendering and independent column scrolling | Yes; rows and columns can be rearranged | Limits for columns and swimlanes | Keyboard navigation and touch are documented; no equivalent Kanban-specific conformance matrix found | GPL v2 for compatible projects; commercial from $389 |
-| **Syncfusion** | JS/TS, React, Vue, Angular | Virtualization inside columns | Yes, but not together with virtualization | Min/max validation for columns or lane cells; app logic for hard rejection | Explicit WAI-ARIA, WCAG 2.2, Section 508, screen-reader, and keyboard documentation | Community License if eligible; otherwise custom quote |
-| **SVAR** | Native React, Vue 3, Svelte 5 editions | Card and column virtualization; dynamic loading in Pro | No first-class two-dimensional swimlane API found | `cardLimit` state plus cancellable move actions | No Kanban-specific compliance matrix found in reviewed docs | MIT edition free; Pro from $549 perpetual |
+| **Syncfusion** | JS/TS, React, Vue, Angular | Virtualization inside columns | Yes, but not together with virtualization | Min/max validation for columns or lane cells; app logic for hard rejection | Explicit WAI-ARIA, WCAG 2.2, Section 508, screen-reader, and keyboard documentation | Community License if eligible; otherwise UI suite pricing |
+| **SVAR** | Native React, Vue 3, Svelte 5 editions | Card and column virtualization; dynamic loading in Pro | Yes, Pro 2.7; cards virtualized inside cells | Summaries and cancellable move actions | No Kanban-specific compliance matrix found in reviewed docs | MIT edition free; Pro from $549 perpetual |
 | **dnd-kit** | Vanilla/TS, React, Vue, Svelte, Solid | High-performance DnD primitives; virtualization integration is app-owned | Build it yourself | Build it yourself | Strong keyboard, ARIA, instructions, and live-region primitives | MIT |
 | **jKanban** | Vanilla JavaScript | Simple DOM rendering | No | Custom logic only | No formal accessibility guidance | Apache-2.0; legacy maintenance profile |
 
-\* Pricing and public terms were checked on August 7, 2026. Vendor pricing changes; verify the linked pricing page before purchasing.
+\* Pricing and public terms were checked on December 25, 2026. Vendor pricing changes; verify the linked pricing page before purchasing.
 
 ---
 
-## What makes a Kanban component good in 2026?
+## What makes a Kanban component good in 2027? {#What-makes-a-Kanban-component-good-in-2026-}
 
 Most JavaScript libraries can render columns and let a user drag a card. That is only the visible layer.
 
@@ -319,11 +304,11 @@ Lanes can be supplied explicitly or derived from source data. They can represent
 
 A column can define a `wipLimit`, while `wipBehavior` controls whether an over-capacity move is allowed with a warning or rejected.
 
-Multi-card moves are validated as a complete proposed batch. This is important for predictable product behavior: a rejected operation does not partially reorganize the board.
+The [WIP limits guide](https://pro.rv-grid.com/guides/kanban/build/wip-limits/) documents whole-batch rejection on the client and counting loaded records even when filtering hides them. This is not a distributed transaction: when multiple users can move cards, persist and validate the changes on the server.
 
 #### One policy path for every input method
 
-Cards can move through pointer, touch, keyboard, context-menu, or public API workflows. Transition and permission rules can validate the same operation regardless of how it started.
+Cards can move through pointer, touch, keyboard, context-menu, or public API workflows. The [movement guide](https://pro.rv-grid.com/guides/kanban/build/moving-cards/) describes Space to pick up, arrows to move, Enter to drop, and Escape to cancel; test the same transition policy across input methods.
 
 #### Product-grade customization
 
@@ -395,15 +380,15 @@ A fair comparison should also state the trade-offs:
 * Kanban is part of Pro Advanced; it is not included in the MIT data-grid core.
 * RevoGrid's public ecosystem and third-party tutorial volume are smaller than Syncfusion's or DHTMLX's.
 * Its architecture is ideal for embedded product workflows, but may be more infrastructure than a small marketing-site task board needs.
-* Lane order is currently data/configuration driven rather than a drag-reorderable board feature.
+* Lane order is controlled through data and configuration. On touch devices, native scrolling can take priority over vertical reordering; verify the alternate menu and keyboard/API movement paths in your application.
+* The client can validate known records; server-side validation is still necessary when data is partially loaded or concurrent users can move cards.
 * Teams that want a complete standalone project-management application still need to build the surrounding product, backend, identity, notifications, and collaboration layer.
 
 ### Pricing
 
-At publication, RevoGrid Kanban is included in **Pro Advanced**:
+As reviewed on December 25, RevoGrid Kanban is included in **Pro Advanced**:
 
 * regular price: **$499 per frontend developer per year**;
-* summer promotion: **$375 per developer through August 31, 2026**;
 * unlimited product usage;
 * no runtime royalties or deployment counting;
 * original source access and priority support;
@@ -413,7 +398,7 @@ See the current [RevoGrid pricing page](https://rv-grid.com/pricing/) before pur
 
 ### Verdict
 
-**RevoGrid is the best overall JavaScript Kanban board for teams building a workflow surface inside a serious data application.**
+**Shortlist RevoGrid when a workflow board is part of a larger data application.**
 
 It stands out when the hard requirements are two-dimensional virtualization, true swimlanes, enforceable WIP behavior, shared records across multiple views, and a consistent component model across frontend frameworks.
 
@@ -438,7 +423,7 @@ It is written in JavaScript and CSS, supports TypeScript, and provides integrati
 
 ### Performance model
 
-DHTMLX uses lazy rendering so it does not have to mount every card at once. It also provides independent column scrolling, which keeps long columns manageable.
+DHTMLX uses [lazy rendering](https://docs.dhtmlx.com/kanban/guides/configuration/) so it does not have to mount every card at once. The documented release is [1.7.3](https://docs.dhtmlx.com/kanban/news/whats_new/), with GPL package `@dhtmlx/kanban`. It also provides independent column scrolling, which keeps long columns manageable.
 
 When lazy rendering is combined with board or per-column scrolling, DHTMLX recommends a static `cardHeight`. For variable custom templates, developers can instead supply a `getCardHeight` estimator. Either way, teams with highly variable card layouts should test scrolling and drag behavior carefully.
 
@@ -458,7 +443,7 @@ That does not prove the component is inaccessible. It means teams with formal ac
 
 ### Pricing
 
-DHTMLX Kanban's public commercial prices at publication are:
+DHTMLX Kanban's [public commercial prices](https://dhtmlx.com/docs/products/licenses.shtml?expand=1) on the review date are:
 
 | License | Developers | Projects | Price |
 | --- | ---: | ---: | ---: |
@@ -467,11 +452,11 @@ DHTMLX Kanban's public commercial prices at publication are:
 | Enterprise | 20 | 5 | $1,499 |
 | Ultimate | Custom scope | Custom scope | $2,999 |
 
-The commercial packages include one year of updates and a defined support allowance. DHTMLX also offers a GPL v2 edition for GPL-compatible open-source use. GPL v2 is not the same as MIT: confirm that its copyleft obligations fit the way you distribute your application.
+The commercial packages include one year of updates and a defined support allowance. DHTMLX also offers a GPL v2 edition for GPL-compatible open-source use. GPL v2 is not the same as MIT: confirm that its copyleft obligations fit your distribution. The starter Individual price should not be treated as a SaaS/OEM quote; confirm the applicable distribution rights with DHTMLX.
 
 ### Verdict
 
-**DHTMLX is the best mature standalone Kanban library in this comparison.**
+**Shortlist DHTMLX for a standalone task board with built-in editor and task details.**
 
 Choose it when you want a feature-rich task-management board with editor, toolbar, task metadata, swimlanes, and DHTMLX ecosystem integration. Choose RevoGrid instead when the board must share a canonical model with an editable grid and preserve virtualization across both columns and swimlane rows.
 
@@ -497,7 +482,7 @@ Syncfusion's main advantage is breadth. A team buying its suite also gets grids,
 
 Syncfusion virtualizes cards inside each column. Only the cards around the visible area are rendered, and remote data can be fetched for virtual scrolling.
 
-The important documented limitation is that **virtualization is not supported when swimlanes are enabled**.
+The [virtual-scrolling documentation](https://ej2.syncfusion.com/react/documentation/kanban/virtual-scrolling) for `@syncfusion/ej2-react-kanban` states that **virtualization is not supported when swimlanes are enabled**.
 
 There are two more details to test:
 
@@ -534,18 +519,18 @@ Syncfusion marks color contrast and its accessibility-checker result as “Inter
 
 Syncfusion does not sell Kanban as an isolated component. It is part of the UI Component Suite.
 
-Current [UI Component Suite pricing](https://www.syncfusion.com/sales/pricing) is **custom quote**. A free [Community License](https://www.syncfusion.com/products/communitylicense) is available when all eligibility conditions are met, including:
+See [UI Component Suite pricing](https://www.syncfusion.com/sales/pricing) for current plans and team terms; obtain a quote if needed. A free [Community License](https://www.syncfusion.com/products/communitylicense) is available when all eligibility conditions are met, including:
 
 * less than $1 million in annual gross revenue;
 * no more than five developers;
 * no more than ten total employees;
-* no more than $3 million in outside capital received.
+* not having received more than $3 million in outside capital.
 
 The Community License can be excellent for a qualifying small company. Teams outside the thresholds should request a quote and compare the suite's total value rather than attempting to assign the entire subscription cost to Kanban alone.
 
 ### Verdict
 
-**Syncfusion is the best Kanban component for teams already committed to the Essential Studio ecosystem or prioritizing explicit accessibility documentation.**
+**Shortlist Syncfusion for Essential Studio teams or procurement that needs specific accessibility documentation.**
 
 Its biggest trade-off for this comparison is architectural: virtual scrolling cannot be combined with swimlanes. Its WIP functionality is also primarily visual validation unless the application adds hard rejection logic.
 
@@ -575,15 +560,11 @@ This is a strong performance story for a new open-source component. As with any 
 
 ### Swimlanes
 
-SVAR supports grouping by status, assignee, priority, and custom fields. In the public Kanban documentation reviewed for this article, we did not find a first-class two-dimensional swimlane API equivalent to RevoGrid, DHTMLX, or Syncfusion.
-
-Grouping can re-project a board, but it is not automatically the same as rendering every workflow stage across persistent horizontal lanes with lane headers, collapse state, and lane-specific WIP policy.
+[SVAR 2.7](https://svar.dev/blog/svar-kanban-2-7-released-for-react-svelte-vue/) adds native swimlanes in Pro for React, Vue, and Svelte. The [swimlane guide](https://docs.svar.dev/react/kanban/advanced-features/swimlanes/) documents explicit or derived lanes, collapse, and movement between lane cells. Cards can be virtualized inside cells; lane rows and their containers remain mounted, so a board with many lanes and columns needs its own scale test.
 
 ### WIP limits
 
-SVAR columns can expose `cardLimit` and over-limit state styling. Because card movement emits a cancellable `move-card` action, an application can implement strict enforcement by rejecting the action.
-
-This is flexible, but the product team owns more of the policy layer than it does with RevoGrid's built-in warn/block model.
+The [2.7 changelog](https://docs.svar.dev/react/kanban/changelog/) records removal of the earlier `cardLimit` and `overLimit` fields. Use column summaries for capacity feedback and [intercept](https://docs.svar.dev/react/kanban/api/methods/intercept/) the `move-card` action to enforce application-defined limits. Validate batch behavior and concurrent server updates yourself.
 
 ### Accessibility
 
@@ -593,7 +574,7 @@ Before using it in an accessibility-sensitive product, test keyboard-only moveme
 
 ### Pricing
 
-SVAR's MIT edition is free with unlimited developers, projects, and SaaS use.
+SVAR's [MIT edition](https://svar.dev/vue/kanban/pricing/) is free with unlimited developers, projects, and SaaS use. PRO licensing is required for swimlanes.
 
 Commercial Pro licenses are perpetual and include one year of support and updates:
 
@@ -608,9 +589,9 @@ There are no additional deployment fees. Renewal is optional for continued suppo
 
 ### Verdict
 
-**SVAR is the best permissively licensed open-source Kanban component in this comparison.**
+**Shortlist SVAR when a framework-native, MIT-licensed starting point matters.**
 
-It gives React, Vue, and Svelte teams a credible production starting point without forcing them to assemble an editor, filtering, REST integration, and virtualization from unrelated packages. Its main gaps are no Angular edition, a younger ecosystem, and no verified first-class two-dimensional swimlane model.
+It gives React, Vue, and Svelte teams a credible production starting point without forcing them to assemble an editor, filtering, REST integration, and virtualization from unrelated packages. Its trade-offs are no Angular edition, paid swimlanes, and lane containers that remain mounted in virtual mode.
 
 ---
 
@@ -645,7 +626,7 @@ A real Kanban product still needs:
 * board-specific keyboard navigation and announcements;
 * testing across every input method.
 
-The toolkit's accessibility defaults are a strong starting point, not a finished accessible Kanban experience. The application must customize instructions and announcements around the actual workflow, position, column, and lane.
+For modern React integration, follow the current `@dnd-kit/react` API rather than assuming it is interchangeable with legacy `@dnd-kit/core`. The toolkit's [accessibility defaults](https://dndkit.com/extend/plugins/accessibility/) are a useful starting point, not a finished accessible Kanban experience. The application must customize instructions and announcements around the actual workflow, position, column, and lane.
 
 ### Verdict
 
@@ -675,7 +656,7 @@ Its simplicity can be useful for a prototype or a small internal page that needs
 
 There is no built-in virtualization, swimlane model, WIP system, editor, filtering, undo/redo, persistence, remote data provider, or formal accessibility model.
 
-The repository's latest commit was in December 2021 at the time of review. The project is not archived, but that maintenance profile makes it a risky default for a new production dependency in 2026.
+The [repository package manifest](https://github.com/riktar/jkanban/blob/master/package.json) identifies version 1.3.1. Inspect its release cadence and dependencies before selecting it for a long-lived product.
 
 ### Verdict
 
@@ -720,6 +701,10 @@ SVAR does not provide an Angular Kanban edition, and dnd-kit's current first-par
 
 ---
 
+## Honorable mention: Bryntum Task Board
+
+Bryntum 8 introduced a free MIT Community tier alongside paid Core and Enterprise. Its [Task Board](https://bryntum.com/products/taskboard/) is worth evaluating if you need custom cards, workflow columns and optional swimlanes alongside other Bryntum planning components. The [tier feature matrix](https://bryntum.com/products/taskboard/features/) places partial virtual rendering for large boards in Enterprise. Check the exact tier, data-sharing needs, and [internal-use versus OEM licensing](https://bryntum.com/licensing/) when comparing it with the six detailed options above. We have not run the same large-board test against Bryntum 8.
+
 ## Performance comparison: what happens when the board grows?
 
 There is no honest universal “fastest Kanban” answer without a shared benchmark application.
@@ -731,9 +716,13 @@ Card templates, shadows, images, lane count, filters, remote data, drag previews
 | **RevoGrid** | Virtualized card rows | Virtualized workflow columns | Both axes remain virtualized with lanes | Commercial; custom card complexity still matters |
 | **DHTMLX** | Lazy card rendering per board/column | Independent column scrolling | Native lanes with lazy rendering | Static or estimated card height is needed for lazy calculations |
 | **Syncfusion** | Virtual cards inside each column | Standard board columns | Swimlanes supported, but not with virtualization | Fixed-height and drag-index limitations in virtual mode |
-| **SVAR** | Card virtualization | Column virtualization; Pro dynamic loading | No first-class lane model found | Newer library; validate edge cases with custom cards |
+| **SVAR** | Card virtualization | Column virtualization; Pro dynamic loading | Pro 2.7 virtualizes cards within lane cells | Lane containers stay mounted; measure lanes × columns |
 | **dnd-kit** | Depends on your windowing integration | Depends on your implementation | Entirely application-owned | Virtual DnD and off-screen targets require careful engineering |
 | **jKanban** | Full DOM | Full DOM | No native lane model | DOM and interaction cost grows with the board |
+
+### A reproducible evaluation for your own workload
+
+Run the same dataset on each shortlisted implementation: 2,000, 20,000, and 50,000 cards across ten columns, then repeat with ten swimlanes. Use identical card content, available viewport, build mode, browser, and hardware. Report exact versions, cold mount, DOM node count, memory, scroll-frame and long-task timings, and whether a successful drop persists the right card ID, lane, and position. Include keyboard movement, a full WIP destination, collapsed lanes, filtered cards, and a rejected concurrent server move. Repeat on your lowest supported device. Record unsupported configurations instead of substituting a simpler workload.
 
 ### Why RevoGrid's model is different
 
@@ -752,7 +741,7 @@ This is why RevoGrid is particularly strong for a board that is both wide and ta
 | **RevoGrid** | Yes, explicit or derived | Yes | Yes | Yes |
 | **DHTMLX** | Yes | Yes | Yes, limits can target rows/lanes | Yes, through its lazy-rendering model |
 | **Syncfusion** | Yes | Yes, including frozen lane headers | Yes, validation can target swimlane cells | No |
-| **SVAR** | No first-class two-dimensional lane API found | Not applicable | Custom | Not established |
+| **SVAR** | Pro 2.7 | Yes | Application-owned | Cards within cells; lane rows not virtualized |
 | **dnd-kit** | Custom implementation | Custom implementation | Custom implementation | Depends on your implementation |
 | **jKanban** | No | No | No | No |
 
@@ -769,7 +758,7 @@ Treat them as an architectural requirement early. Adding lanes later can change 
 | **RevoGrid** | Yes | Built in | Built in | Built in |
 | **DHTMLX** | Yes | Configurable through component/API behavior | Validate required behavior in your selected configuration | Validate for your use case |
 | **Syncfusion** | Yes | Visual min/max validation | Application/event logic required | Application-owned |
-| **SVAR** | Yes, `cardLimit` and over-limit state | Application-owned | Cancel `move-card` action | Application-owned |
+| **SVAR** | Column summaries (2.7) | Application-owned | Intercept `move-card` | Application-owned |
 | **dnd-kit** | Build it | Build it | Build it | Build it |
 | **jKanban** | Build it | Build it | Build it | Build it |
 
@@ -798,7 +787,7 @@ For strict operational workflows, test these cases:
 | **dnd-kit** | Strong keyboard sensor primitives | Built-in customizable live regions | Detailed accessibility primitives, not a complete Kanban claim | Application owns board semantics and workflow messages |
 | **jKanban** | No complete model documented | No | No | Application owns accessibility |
 
-Syncfusion has the strongest explicit compliance documentation. RevoGrid has the strongest documented board-specific movement model in this comparison. dnd-kit provides excellent low-level accessible drag-and-drop primitives, but a custom board can still be inaccessible if the product does not design focus order, lane semantics, instructions, and messages correctly.
+Syncfusion publishes an explicit accessibility matrix. RevoGrid documents a board-specific keyboard movement model and live announcements. dnd-kit provides excellent low-level accessible drag-and-drop primitives, but a custom board can still be inaccessible if the product does not design focus order, lane semantics, instructions, and messages correctly.
 
 Accessibility should be tested with the exact custom card template. Replacing a vendor's default card with nested buttons, menus, links, and editable controls can change keyboard and screen-reader behavior substantially.
 
@@ -836,9 +825,9 @@ Easy to style with HTML and CSS, but customization is at a much lower abstractio
 
 | Library | Free option | Commercial model | SaaS / deployment notes |
 | --- | --- | --- | --- |
-| **RevoGrid** | MIT data-grid core, but Kanban is commercial | $499/dev/year regular; $375 promo through Aug 31, 2026 | Unlimited product usage; no runtime royalties or deployment counting |
+| **RevoGrid** | MIT data-grid core, but Kanban is commercial | $499/frontend developer/year | Unlimited product usage; no runtime royalties or deployment counting |
 | **DHTMLX** | GPL v2 for compatible projects | $389 to $2,999 public tiers | Project/developer scope varies by tier; inspect SaaS terms |
-| **Syncfusion** | Community License for eligible organizations | Current UI suite pricing is custom quote | Kanban is part of the suite, not sold alone |
+| **Syncfusion** | Community License for eligible organizations | UI suite plans; verify current pricing | Kanban is part of the suite, not sold alone |
 | **SVAR** | MIT Kanban edition | $549 to $4,899 perpetual | SaaS allowed in MIT and Application/Team/Enterprise Pro; no deployment fees |
 | **dnd-kit** | MIT | None | Application code and maintenance are your cost |
 | **jKanban** | Apache-2.0 | None | Application code and maintenance are your cost |
@@ -900,7 +889,7 @@ A company already licensed for Essential Studio can adopt Kanban without adding 
 
 ### Choose SVAR for a permissive open-source finished component
 
-SVAR's MIT edition offers far more than a drag-and-drop demo. It is the strongest free default here for React, Vue, or Svelte teams that do not require Angular or true two-dimensional swimlanes.
+SVAR's MIT edition offers far more than a drag-and-drop demo. It is a practical free option for React, Vue, or Svelte teams. Native swimlanes in 2.7 require Pro, so check that tier if lanes are mandatory.
 
 ### Choose dnd-kit when custom interaction is the product
 
@@ -914,7 +903,7 @@ jKanban can still be useful for a simple vanilla page. Its limited feature and m
 
 ## Final verdict
 
-The **best Kanban library** in 2026 is not the one that renders the prettiest three-column demo.
+The **best Kanban library** in 2027 is not the one that renders the prettiest three-column demo.
 
 The strongest long-term choice is the one that matches the shape of your product:
 
@@ -928,9 +917,9 @@ The strongest long-term choice is the one that matches the shape of your product
 * customization depth;
 * licensing and redistribution model.
 
-For a modern, data-heavy web application, **RevoGrid is the best overall JavaScript Kanban board in this comparison**. It combines true row-and-column virtualization, swimlanes, hard or soft WIP policy, accessible multi-input movement, and a canonical record model that can power more than one view.
+For a data-heavy web application with editable grid and board views, **RevoGrid is worth shortlisting**. It combines true row-and-column virtualization, swimlanes, hard or soft WIP policy, accessible multi-input movement, and a canonical record model that can power more than one view.
 
-DHTMLX is the strongest mature standalone alternative. Syncfusion is compelling inside its broad UI suite and has the clearest public accessibility conformance documentation. SVAR is the best MIT-first finished component for React, Vue, and Svelte. dnd-kit is the right foundation when building a custom board is the actual goal.
+DHTMLX provides substantial standalone task functionality. Syncfusion is compelling inside its UI suite and publishes detailed accessibility documentation. SVAR is an MIT-first component for React, Vue, and Svelte with paid swimlanes. dnd-kit is a foundation when building a custom board is the goal.
 
 Start with the [interactive RevoGrid Kanban page](https://rv-grid.com/kanban), inspect the [complete implementation guide](https://pro.rv-grid.com/guides/kanban/), and test the [50,000-task virtualized board](https://rv-grid.com/demo/kanban-performance) before making the decision from a feature matrix alone.
 
@@ -947,17 +936,43 @@ Start with the [interactive RevoGrid Kanban page](https://rv-grid.com/kanban), i
 * [RevoGrid Pivot](https://rv-grid.com/pivot/)
 * [RevoGrid pricing](https://rv-grid.com/pricing/)
 
+## Frequently asked questions
+
+### What is the best JavaScript Kanban board library in 2027?
+
+There is no universal winner. Shortlist RevoGrid for data-heavy boards that share records with editable grids, DHTMLX for rich standalone task management, Syncfusion for a UI suite, SVAR for an MIT edition with optional paid features, and dnd-kit when you want to build your own board.
+
+### Which Kanban component supports React, Vue, and Angular?
+
+RevoGrid, DHTMLX, and Syncfusion support React, Vue, and Angular. RevoGrid and DHTMLX can also be integrated with Svelte. SVAR provides native React, Vue, and Svelte editions, but no Angular Kanban edition was found.
+
+### Which JavaScript Kanban board supports large datasets and swimlanes?
+
+RevoGrid virtualizes the row and column layout with swimlanes. DHTMLX supports lanes with lazy card rendering. SVAR 2.7 Pro supports swimlanes and virtualizes cards inside lane cells, but not the lane rows themselves. Syncfusion does not support virtual scrolling together with swimlanes. Test the actual board size before choosing.
+
+### Which Kanban libraries support WIP limits?
+
+RevoGrid can warn or reject a proposed move, including a multi-card batch. DHTMLX provides column and lane limits. Syncfusion documents visual min/max validation. SVAR 2.7 provides summaries and cancellable move actions for application-defined enforcement. Server validation is still necessary when multiple users edit simultaneously.
+
+### What is a good open-source JavaScript Kanban component?
+
+SVAR offers an MIT-licensed finished component for React, Vue, and Svelte; its swimlanes require Pro. DHTMLX offers a GPL edition for compatible projects. dnd-kit is an MIT-licensed toolkit for building a board rather than a finished component.
+
+### Is RevoGrid Kanban open source?
+
+The RevoGrid data-grid core is MIT licensed, but Kanban is a commercial feature included in Pro Advanced, licensed per frontend developer without runtime royalties or deployment counting.
+
 ## Methodology and source notes
 
-This article was reviewed against public product pages, documentation, repositories, and pricing pages available on **August 7, 2026**.
+This article was reviewed against public product pages, documentation, repositories, and pricing pages available on **December 25, 2026**.
 
 The primary comparison sources were:
 
 * [RevoGrid Kanban product page](https://rv-grid.com/kanban) and [Kanban documentation](https://pro.rv-grid.com/guides/kanban/)
 * [DHTMLX Kanban product page](https://dhtmlx.com/docs/products/dhtmlxKanban/) and [documentation](https://docs.dhtmlx.com/kanban/)
 * [Syncfusion Kanban documentation](https://ej2.syncfusion.com/javascript/documentation/kanban/), including [virtual scrolling](https://ej2.syncfusion.com/react/documentation/kanban/virtual-scrolling), [validation](https://ej2.syncfusion.com/react/documentation/kanban/validation), and [accessibility](https://ej2.syncfusion.com/javascript/documentation/kanban/accessibility)
-* [SVAR React Kanban](https://svar.dev/react/kanban/), [Vue Kanban](https://svar.dev/vue/kanban/), [Svelte Kanban](https://svar.dev/svelte/kanban/), and [pricing](https://svar.dev/vue/kanban/pricing/)
+* [SVAR release 2.7](https://svar.dev/blog/svar-kanban-2-7-released-for-react-svelte-vue/), [changelog](https://docs.svar.dev/react/kanban/changelog/), [swimlanes](https://docs.svar.dev/react/kanban/advanced-features/swimlanes/), and [pricing](https://svar.dev/vue/kanban/pricing/)
 * [dnd-kit documentation](https://dndkit.com/) and [accessibility plugin](https://dndkit.com/extend/plugins/accessibility/)
 * [jKanban repository](https://github.com/riktar/jkanban) and [Apache-2.0 license](https://github.com/riktar/jkanban/blob/master/LICENSE)
 
-Performance statements describe documented rendering strategies and public demos. They are not the result of a single controlled cross-vendor benchmark. Before committing to a Kanban component, benchmark the shortlisted libraries with your real data shape, custom card UI, target devices, and required interaction paths.
+Version references describe documented releases or package manifests, not installations or measured test results. Performance statements describe documented rendering strategies and public demos. They are not the result of a single controlled cross-vendor benchmark. Before committing to a Kanban component, benchmark the shortlisted libraries with your real data shape, custom card UI, target devices, and required interaction paths.
