@@ -94,7 +94,7 @@ The grid offers virtual rendering and common table and spreadsheet interactions 
 
 ### Editions and integration boundaries
 
-Core is the MIT-licensed data grid. Pro adds commercial grid features, including Excel workflows and additional editing and formatting capabilities. Pivot, Charts, Kanban, Gantt and Scheduler are Advanced modules. Check the current [feature comparison](/pro/feature-table) and [licensing guide](/guide/licensing) for the applicable package and tier.
+Core is the MIT-licensed data grid. Pro Lite adds commercial grid features, including Excel workflows, Charts and additional editing and formatting capabilities. Pivot, Kanban, Gantt and Scheduler require Pro Advanced. Check the current [feature comparison](/pro/feature-table) and [licensing guide](/guide/licensing) for the applicable package and tier.
 
 For an enterprise evaluation:
 

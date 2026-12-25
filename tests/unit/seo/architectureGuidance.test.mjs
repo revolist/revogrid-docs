@@ -192,3 +192,20 @@ test('architecture guidance distinguishes supported operations from guarantees',
   assert.match(security, /fresh unpredictable nonce/);
   assert.match(security, /not an authorization boundary/);
 });
+
+test('architecture and commercial catalog agree on package and export boundaries', () => {
+  const overview = source('guide/overview.md');
+  const catalog = source('commercial/productCatalog.ts');
+  assert.match(catalog, /\['charts', 'Charts', 'pro-lite', 'stable'\]/);
+  assert.match(overview, /Pro Lite adds.*Charts/);
+  assert.match(overview, /Pivot, Kanban, Gantt and Scheduler require Pro Advanced/);
+  const marketing = source('pro/features.pro.ts');
+  const entry = marketing.match(/title: 'Excel Export\/Import',[\s\S]*?videoUrl:/)?.[0];
+  assert.ok(entry);
+  assert.match(entry, /XLSX/);
+  assert.doesNotMatch(entry, /Supported formats include xlsx, xlsm|Import flows through the same pipeline/);
+  const excel = source('guide/data-grid-export-excel.md');
+  assert.match(excel, /importFile\(\).*handles CSV, not XLSX/);
+  assert.match(excel, /external writer, such as the optional SheetJS adapter/);
+  assert.match(excel, /direct Excel export rejects when `InfinityScrollPlugin` owns the source/);
+});
