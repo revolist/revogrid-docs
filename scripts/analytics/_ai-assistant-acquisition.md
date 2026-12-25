@@ -23,7 +23,9 @@ telemetry to the grid packages.
 4. Use the same date range, dimensions and currency in every comparison.
    Engage, trial and purchase have different definitions. Do not treat all
    key events as sales, sum active users across source rows, or divide
-   transactions by sessions and describe that as a user conversion rate.
+   transactions by sessions and describe that as a user conversion rate. GA4
+   purchase revenue is measured in the report currency and is not Stripe
+   settlement or net collected revenue.
 
 ### Reproduce the report from OpenSEO GA4 exports
 
@@ -31,6 +33,8 @@ Use the project's read-only `get_analytics_traffic_acquisition` action twice:
 `breakdown: "source_medium"` and `breakdown: "channel_group"`, identical
 explicit dates, all channels, offset 0, sufficient limit for all rows. Save
 each returned structured JSON report privately, without its tool wrapper.
+Keep the resulting scorecard private too: it includes the property ID and
+business acquisition and revenue totals.
 The command expects the complete OpenSEO export shape, not a CSV or native
 Data API response. It rejects partial, sampled, thresholded, duplicate,
 incompatible and currency-mismatched reports rather than inventing totals.
