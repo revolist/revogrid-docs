@@ -161,6 +161,7 @@ const props = withDefaults(
     subtitle?: string;
     submitLabel?: string;
     initialApplicationInfo?: string;
+    contactPurpose?: 'team-quote';
     successTitle?: string;
     successMessage?: string;
     requestType?: RequestType;
@@ -277,7 +278,10 @@ const handleSubmit = async () => {
   const payload: TrialRequestPayload = {
     ...form.value,
     requestType: props.requestType,
-    requestLabel: requestLabels[props.requestType],
+    requestLabel:
+      props.requestType === 'contact' && props.contactPurpose === 'team-quote'
+        ? 'Team quotation request'
+        : requestLabels[props.requestType],
   };
 
   try {
