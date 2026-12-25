@@ -30,6 +30,9 @@ test("Dashboard description states its capabilities without depending on panel o
   assert.match(config.description, /synthetic dataset of over 20,000 sales lines/);
   assert.match(config.description, /linked charts and a Pivot report/);
   assert.doesNotMatch(config.description, /above|below/);
+  assert.ok(config.featureBadges.some(({ label, source }) =>
+    label === "Linked charts" && source === "PivotChartsPlugin.createChart",
+  ));
   assert.match(config.primaryCtaUrl, /demo_id=pivot-charts/);
 });
 

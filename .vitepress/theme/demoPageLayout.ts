@@ -311,7 +311,7 @@ const DEMO_PAGE_CONTENT = {
     implementationUrl:
       'https://github.com/revolist/pivot/blob/main/src/charts-dashboard.vue',
     featureBadges: [
-      { label: 'Linked charts', source: 'PivotChartsPlugin + mountPivotChart' },
+      { label: 'Linked charts', source: 'PivotChartsPlugin.createChart' },
       { label: 'Shared filters', source: 'PivotConfig + filtered source rows' },
     ],
   },
