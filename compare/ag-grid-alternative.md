@@ -144,7 +144,7 @@ Both grids can power serious data-heavy applications. For a spreadsheet-style ap
 |---|---|---|
 | Core positioning | Mature enterprise JavaScript data grid | High-performance, extensible data grid for complex web apps |
 | Free version | Community edition available for production use | MIT-licensed Community core |
-| Commercial version | Enterprise (Integrated Charts requires Bundle) | Pro Lite and Pro Advanced |
+| Commercial version | Enterprise (Community chart types); Bundle adds AG Charts Enterprise | Pro Lite and Pro Advanced |
 | Framework support | JavaScript, React, Angular, Vue | Web Component foundation with React, Vue, Angular, Svelte, and JavaScript support |
 | Large datasets | Strong virtualization and enterprise row models | Virtualized rendering for large row and column counts |
 | Spreadsheet UX | Available through Community and Enterprise features depending on requirement | Editing, keyboard navigation, range workflows, formulas, Excel import/export, smart autofill, and advanced Pro modules |
@@ -188,9 +188,9 @@ If these are not your priorities and AG Grid already works well for your team, s
 | Fill handle / autofill | Core (basic), Lite (smart) | Enterprise | Test pattern fill, formula reference shifting and behavior across read-only cells. |
 | Multiple non-contiguous cell ranges | Lite | Enterprise | Verify selection across pinned panes, ordering and clipboard semantics. |
 | Inline cell editing | Core | Community | Validate server-directed edits, rejected changes and keyboard focus. |
-| Undo / redo | Lite | Community | AG Grid has a built-in undo/redo stack for cell editing. Neither should be assumed to provide persistent audit history. |
+| Undo / redo | Lite | Community | AG Grid has a built-in undo/redo stack for cell editing; sorting, filtering, grouping and non-edit data updates clear it. Neither stack is persistent audit history. [Undo/redo docs](https://www.ag-grid.com/javascript-data-grid/undo-redo-edits/) |
 | Audit trail | Lite | App code | AG Grid exposes events; persistent audit storage, identity and authorization remain app/backend responsibilities for both. |
-| Cell formulas | Lite | Enterprise | RevoGrid documents Excel-like references and functions; AG Grid uses a long-hand formula representation with stable row and column IDs. Translate expressions and test recalculation, not just syntax. [AG formula docs](https://www.ag-grid.com/javascript-data-grid/formulas/) |
+| Cell formulas | Lite | Enterprise | RevoGrid documents Excel-like references and functions; AG Grid uses a long-hand formula representation with stable row and column IDs. AG Grid cell formulas do not support tree data, row grouping, pivoting, aggregation, master-detail or remote row models; calculated columns have different support. Translate expressions and test recalculation and feature combinations, not just syntax. [AG formula docs](https://www.ag-grid.com/javascript-data-grid/formulas/) |
 | Style and conditional formatting | Lite | Community (style rules) | RevoGrid provides formatting controls/conditional-formatting tools. AG Grid offers programmable cell styling; user-facing rule editors are not implied. |
 | Cell spanning and merges | Lite (merge) | Community (spanning) | AG Grid supports column and row spanning. Verify the semantics of arbitrary merged regions and editing instead of treating these as identical. |
 | CSV export | Core | Community | Both support CSV. Test filter scope, data types and escaping. |
@@ -206,15 +206,16 @@ If these are not your priorities and AG Grid already works well for your team, s
 | Grouping aggregates / grouping UI | Lite | Enterprise | Both have aggregation facilities; verify count, sum, weighted measures and empty groups. |
 | Tree data and master-detail | Lite | Enterprise | Both support hierarchical records/detail layouts. Validate identity, lazy loading, row height and expansion. |
 | Application-owned remote loading | Core + app code | Community | RevoGrid's core accepts source windows; AG Grid supports Infinite Row Model for block loading. |
+| Built-in local pagination | Lite | Community | RevoGrid Core can be paginated with application-owned state and controls, but the native pagination plugin is Pro. [RevoGrid definitions](/guide/defs) |
 | Remote pagination and infinite loading plugins | Lite | Community (Infinite Row Model) | AG Grid Community has basic remote sort/filter/pagination; the RevoGrid Pro loader provides additional integration behavior. |
 | Server grouping / tree loading | Lite | Enterprise | RevoGrid offers separate query and hierarchy plugins; AG Grid offers a Server-Side Row Model. They are not interchangeable datasource APIs. |
 | Viewport Row Model | App code / Pro loading integration | Enterprise | AG Grid's dedicated live viewport model is an Enterprise feature, distinct from its Community Infinite Row Model. [Row models](https://www.ag-grid.com/javascript-data-grid/row-models/) |
 | Pivot tables and server-side pivot | Advanced | Enterprise | RevoGrid Pivot is an Advanced module; AG Grid pivots within its Enterprise grid. Test returned column schema, totals and saved report state. |
 | Saved grid layout state | Core + app code; Pro feature state | Community | AG Grid provides [Grid State](https://www.ag-grid.com/javascript-data-grid/grid-state/); RevoGrid exposes [state persistence primitives](/guide/state-persistence). Both need app-owned durable storage. |
 | In-cell charts and sparklines | Lite | Enterprise | RevoGrid's inline charts and AG Grid's sparklines differ in renderer types and interactions. |
-| User-created range charts | Licensed Charts access; see catalog | Bundle | AG Grid Integrated Charts require the Enterprise Bundle. RevoGrid has charts/grid integration; validate chart construction, range mapping and synchronization. |
-| Standalone chart library | Licensed Charts access | AG Charts (separate product) | Compare chart entitlements independently of the grid. |
-| Pivot charts | Advanced | Bundle | RevoGrid Pivot integrates Pivot Charts; AG Grid's pivot charts are Integrated Charts. |
+| User-created range charts | Licensed Charts access; see catalog | Enterprise (Community chart types); Bundle for Enterprise chart types | AG Grid Integrated Charts support AG Charts Community with Grid Enterprise; Enterprise chart types require AG Charts Enterprise access. [AG installation docs](https://www.ag-grid.com/javascript-data-grid/integrated-charts-installation/) RevoGrid has charts/grid integration; validate chart construction, range mapping and synchronization. |
+| Standalone chart library | Licensed Charts access | AG Charts Community (MIT) or Enterprise (separate product) | Compare chart entitlements independently of the grid. |
+| Pivot charts | Advanced | Enterprise (Community chart types); Bundle for Enterprise chart types | RevoGrid Pivot integrates Pivot Charts; AG Grid's pivot charts use Integrated Charts and AG Charts Community or Enterprise. [AG pivot solution](https://www.ag-grid.com/solutions/javascript-pivot-table/) |
 | Gantt / Scheduler / Kanban | Advanced | Separate products or app code | Not grid features in AG Grid. Its vendor ecosystem offers separate Bryntum products; evaluate them under their own license/API. |
 
 ### Product integration and maintenance
@@ -709,13 +710,14 @@ RevoGrid provides the actual grid engine.
 
 | Product constraint | Strong first candidate |
 |---|---|
-| MIT-only inline editing, ordinary filtering and pagination | Both; test the API fit |
+| MIT-only inline editing and ordinary filtering | Both; test the API fit |
+| MIT-only built-in pagination | AG Grid Community; RevoGrid Core needs app-owned pagination |
 | MIT-only spreadsheet range and clipboard workflows | RevoGrid Core |
 | Built-in cell-edit undo/redo in a free grid | AG Grid Community |
 | Existing AG Grid saved state, transactions and complex SSRM implementation | AG Grid; quantify migration before replacing it |
 | Workbook-oriented editing plus formulas and formatting | RevoGrid Pro Lite; test XLSX fidelity with actual files |
 | Dedicated pivot, planning, scheduling and Kanban in one product ecosystem | RevoGrid Pro Advanced; compare separately licensed alternatives too |
-| User-created Integrated Charts and AG Charts Enterprise in an existing AG Grid application | AG Grid Enterprise Bundle |
+| User-created Integrated Charts | AG Grid Enterprise for Community chart types; add AG Charts Enterprise (e.g. Bundle) for Enterprise chart types |
 
 Before deciding, perform the same four tasks on the shortlisted package: restore a saved view after a refresh, edit and reject a business record with the keyboard, export typed numeric values after a filter, and load new server rows during fast scrolling. Measure correctness first and performance second. If either candidate fails a mandatory acceptance criterion, mark it as a migration blocker rather than assuming a checkmark means parity.
 

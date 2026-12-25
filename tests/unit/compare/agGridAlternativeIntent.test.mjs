@@ -345,7 +345,17 @@ test('minimum tiers are explicit, accurate and sourced', () => {
     ],
     ['Viewport Row Model', 'App code / Pro loading integration', 'Enterprise'],
     ['Pivot tables and server-side pivot', 'Advanced', 'Enterprise'],
-    ['Pivot charts', 'Advanced', 'Bundle'],
+    ['Built-in local pagination', 'Lite', 'Community'],
+    [
+      'User-created range charts',
+      'Licensed Charts access; see catalog',
+      'Enterprise (Community chart types); Bundle for Enterprise chart types',
+    ],
+    [
+      'Pivot charts',
+      'Advanced',
+      'Enterprise (Community chart types); Bundle for Enterprise chart types',
+    ],
     ['Gantt / Scheduler / Kanban', 'Advanced', 'Separate products or app code'],
   ]) {
     assert.deepEqual(
@@ -372,8 +382,13 @@ test('minimum tiers are explicit, accurate and sourced', () => {
   );
   assert.match(
     articleSource,
-    /Integrated Charts require the Enterprise Bundle/,
+    /AG Grid Integrated Charts support AG Charts Community with Grid Enterprise/,
   );
+  assert.match(
+    articleSource,
+    /AG Grid cell formulas do not support tree data, row grouping, pivoting, aggregation, master-detail or remote row models/,
+  );
+  assert.match(articleSource, /MIT-only built-in pagination \| AG Grid Community/);
   assert.doesNotMatch(
     articleSource,
     /Recommended RevoGrid messaging|RevoGrid should emphasize|RevoGrid differentiator/,
