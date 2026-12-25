@@ -43,6 +43,7 @@ head:
 ---
 
 <a id="What-Is-a-Data-Grid-Compare-It-With-an-HTML-Table"></a>
+<a id="What-Is-a-Data-Grid-When-to-Use-One-vs-a-Table"></a>
 
 # What Is a Data Grid? Live Example & HTML Table Comparison
 
@@ -98,9 +99,11 @@ The distinction is the behavior, not whether the library renders a `<table>` or 
 <a id="html-tables"></a>
 <a id="HTML-Tables"></a>
 <a id="css-html-grids"></a>
+<a id="CSS-HTML-Grids"></a>
 <a id="data-grid"></a>
 <a id="Data-Grid"></a>
 <a id="data-grid-vs-data-table-1"></a>
+<a id="Data-Grid-vs-Data-Table-1"></a>
 
 ## When to Use a Data Grid?
 
@@ -110,7 +113,9 @@ The distinction is the behavior, not whether the library renders a `<table>` or 
 - **Finance workbook:** if formulas or Excel export are essential, evaluate those explicitly. A basic editable grid does not prove that the workbook workflow fits.
 
 <a id="when-an-html-table-is-enough"></a>
+<a id="When-an-HTML-Table-Is-Enough"></a>
 <a id="should-you-build-your-own-data-grid"></a>
+<a id="Should-You-Build-Your-Own-Data-Grid-"></a>
 
 ## Common Data Grid Features
 
@@ -180,7 +185,9 @@ Still comparing libraries? See the [JavaScript data grid comparison](/blog/best-
 Virtual scrolling renders the visible part of the grid plus a small buffer. It does not remove the cost of loading data, filtering it, or rendering expensive custom cells. Test with your row count, column count, and custom cells. Decide separately whether loading, filtering, and sorting should happen in the browser or on your server. See the [performance guide](/guide/performance) and [benchmark methodology](/benchmarks).
 
 <a id="why-not-just-generate-a-data-grid-with-ai"></a>
+<a id="Why-Not-Just-Generate-a-Data-Grid-With-AI-"></a>
 <a id="revogrid-is-a-data-grid"></a>
+<a id="RevoGrid-is-a-Data-Grid"></a>
 
 ## Conclusion: Data Grid or Data Table?
 
