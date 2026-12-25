@@ -32,13 +32,17 @@ function key(value) {
 }
 
 function normalized(row) {
+  if (row === null || typeof row !== 'object' || Array.isArray(row)) {
+    throw new Error('Expected an event row object');
+  }
   const stage = row.stage;
   if (!STAGES.includes(stage)) throw new Error('Unexpected funnel stage');
   const timestamp = Number(row.event_timestamp);
   if (
     !['string', 'number'].includes(typeof row.event_timestamp) ||
+    (typeof row.event_timestamp === 'string' && !/^[1-9]\d*$/.test(row.event_timestamp)) ||
     !Number.isSafeInteger(timestamp) ||
-    timestamp <= 0
+    timestamp <= 0 || timestamp > Number.MAX_SAFE_INTEGER - 90 * DAY_US
   ) {
     throw new Error('Expected positive event_timestamp in integer microseconds');
   }
@@ -121,6 +125,9 @@ export function analyzeJourney(rows, configuration) {
   const windowUs = days * DAY_US;
   const inPeriod = (row) => row.eventDate >= start && row.eventDate <= end;
   const latestMatureEntryDate = addDays(scanThrough, -days - 1);
+  // A date-labelled mature entry may have been received late. The start
+  // of the finalized cutoff day in UTC is conservative for Europe/Tallinn.
+  const conservativeReceiptCutoff = Date.parse(scanThrough) * 1000;
   const entryEnd = latestMatureEntryDate < start
     ? null
     : latestMatureEntryDate < end ? latestMatureEntryDate : end;
@@ -185,6 +192,7 @@ export function analyzeJourney(rows, configuration) {
     converted: 0,
     prospectBrowsers: 0,
     prospectConverted: 0,
+    immatureReceiptBrowsers: 0,
     paths: {},
     byEntry: {},
   };
@@ -198,7 +206,9 @@ export function analyzeJourney(rows, configuration) {
 
   for (const records of byBrowser.values()) {
     const first = records.find(inEntryPeriod);
-    if (first) {
+    if (first && first.timestamp + windowUs > conservativeReceiptCutoff) {
+      cohort.immatureReceiptBrowsers++;
+    } else if (first) {
       const firstPurchase = records.find(
         (row) =>
           row.stage === 'purchase' &&
@@ -261,7 +271,7 @@ export function analyzeJourney(rows, configuration) {
       scanThrough,
       days,
       identity: 'explicit-consent browser pseudonym; not a person',
-      timestamps: 'elapsed microseconds; simultaneous distinct stages grouped, not ordered',
+      timestamps: 'GA4 receipt-time elapsed microseconds; simultaneous distinct stages grouped, not ordered',
     },
     coverage,
     quality,

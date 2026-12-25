@@ -165,3 +165,61 @@ test('rejects invalid data, missing lookback, out-of-range events, and never emi
   // Denied consent never attempts to parse (let alone join) these identifiers.
   assert.equal(run([{ ...e, analytics_storage: 'No', browser_key: 'not-read' }]).cohort.browsers, 0);
 });
+
+test('rejects non-decimal string timestamps and non-object input without leaking values', () => {
+  const e = event('checkout', 'a', '2026-10-01');
+  for (const timestamp of ['0x123', '1e12', ' 123', '123.0', '00123', '9007199254740991']) {
+    assert.throws(() => run([{ ...e, event_timestamp: timestamp }]), /microseconds/);
+  }
+  for (const row of [null, [], 42, 'raw-private-row']) {
+    assert.throws(() => run([row]), /^Error: Expected an event row object$/);
+  }
+});
+
+test('late receipt for a date-mature entry cannot enter denominator without complete follow-up', () => {
+  const logged = event('demo', 'late', '2026-11-21');
+  const actualReceipt = event('demo', 'late', '2026-11-24');
+  const result = run([
+    { ...logged, event_timestamp: actualReceipt.event_timestamp },
+    event('demo', 'on-time', '2026-11-21'),
+    purchase('on-time', '2026-11-22', 0, 'paid'),
+  ]);
+  assert.equal(result.cohort.browsers, 1);
+  assert.equal(result.cohort.prospectBrowsers, 1);
+  assert.equal(result.cohort.prospectConverted, 1);
+  assert.equal(result.cohort.immatureReceiptBrowsers, 1);
+  assert.equal(result.transactions.uniqueLinkedPurchases, 1);
+});
+
+test('SQL stage CASE excludes unrelated checkouts and purchases but keeps locationless purchases', async () => {
+  // Execute the actual stage CASE over synthetic pre-cleaned rows. SQLite is
+  // used only for this common SQL subset, not as a BigQuery validation.
+  const { readFileSync } = await import('node:fs');
+  const { DatabaseSync } = await import('node:sqlite');
+  const sql = readFileSync(new URL('./events.sql', import.meta.url), 'utf8');
+  const stageCase = sql.match(/classified AS \(\s*SELECT \*, (CASE[\s\S]*?END) AS stage/)[1]
+    .replace(/r'([^']*)'/g, "'$1'");
+  const db = new DatabaseSync(':memory:');
+  db.function('REGEXP_CONTAINS', (value, pattern) =>
+    value === null ? null : Number(new RegExp(pattern).test(value)));
+  const classify = db.prepare(`WITH cleaned(event_name,page_location,page_host,page_path)
+    AS (VALUES (?, ?, ?, ?)) SELECT ${stageCase} AS stage FROM cleaned`);
+  try {
+    for (const host of ['next.rv-grid.com', 'localhost', 'other.example', 'rv-grid.com.example']) {
+      assert.equal(classify.get('begin_checkout', 'https://' + host, host, '/').stage, null);
+      assert.equal(classify.get('purchase', 'https://' + host, host, '/').stage, null);
+    }
+    assert.equal(classify.get('begin_checkout', null, null, '/').stage, null);
+    assert.equal(classify.get('purchase', 'not-an-absolute-url', null, '/').stage, null);
+    assert.equal(classify.get('purchase', null, null, '/').stage, 'purchase');
+    assert.equal(classify.get('begin_checkout', 'https://rv-grid.com/pricing', 'rv-grid.com', '/pricing').stage, 'checkout');
+    assert.equal(classify.get('begin_checkout', 'https://www.rv-grid.com', 'www.rv-grid.com', '/').stage, 'checkout');
+    assert.equal(classify.get('purchase', 'https://pro.rv-grid.com', 'pro.rv-grid.com', '/').stage, 'purchase');
+    assert.equal(classify.get('page_view', 'https://demo.rv-grid.com', 'demo.rv-grid.com', '/').stage, 'demo');
+    assert.equal(classify.get('page_view', 'https://rv-grid.com/demo', 'rv-grid.com', '/demo').stage, 'demo');
+    assert.equal(classify.get('page_view', 'https://rv-grid.com/pricing', 'rv-grid.com', '/pricing').stage, 'pricing');
+    assert.equal(classify.get('page_view', 'https://rv-grid.com/trial', 'rv-grid.com', '/trial').stage, 'trial');
+  } finally {
+    db.close();
+  }
+});

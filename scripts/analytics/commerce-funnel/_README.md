@@ -11,11 +11,13 @@ create a BigQuery link, send analytics events, or reconcile revenue with Stripe.
 | Demo | `page_view` on `rv-grid.com/demo[/...]`, dedicated production demo/showcase hosts, or `pro.rv-grid.com/demos[/...]` | Exposure, not proof of interaction |
 | Pricing | `page_view` on marketing `/pricing` | Pricing exposure |
 | Trial | `page_view` on marketing `/trial` | Trial page exposure, not installation |
-| Checkout | `begin_checkout` | Checkout start, not payment |
+| Checkout | `begin_checkout` on marketing production hosts | Checkout start, not payment |
 | Purchase | `purchase` with an observed transaction ID | GA purchase event, not independently reconciled Stripe revenue |
 
 Canonical paths strip trailing slashes and `.html`; the extraction filters the known web
-stream and excludes explicit preview-host commerce events. `buy_click` repeats the checkout
+stream; it accepts Checkout only on the canonical marketing hostnames. Purchase accepts
+known production hosts or an omitted location (server-side Measurement Protocol);
+explicit unrelated, preview, or unparseable nonempty locations are excluded. `buy_click` repeats the checkout
 signal for legacy reporting, so it is not counted. `feature_interest`, `demo_trial_click`,
 `trial_install_click`, `trial_starter_click` and registry events are not additional visits or
 verified installations. Report click engagement separately. Do not mix the legacy Ads lead
@@ -68,7 +70,10 @@ purchases through December 22. If every entry is immature, its cohort end is `nu
   no identity is hashed or linked.
 - `cohort`: one observed browser pseudonym per mature entry interval. The first qualifying
   event within that interval anchors the path, not necessarily its first-ever interaction.
-  Follow the actual chronology until its first identified purchase or window end. `byEntry`
+  Follow the observed GA receipt-time chronology until its first identified purchase
+  or window end. A date-qualified entry whose receipt timestamp does not leave a
+  full elapsed window before the conservative UTC cutoff is excluded and counted in
+  `immatureReceiptBrowsers`. `byEntry`
   reports distinct browser counts and converted counts: divide only within the same entry
   group and time window. For a combined observed-prospect rate, use prospectConverted /
   prospectBrowsers, which excludes entries tied with or beginning at a purchase.
@@ -96,6 +101,12 @@ Example (synthetic): if three observed browsers follow `demo > checkout > purcha
 `pricing > trial`, and `purchase`, there are two converted browsers out of three observed
 entries, but the useful per-entry denominators are Demo 1/1 and Pricing 0/1. A purchase-only
 entry is a separate category, not evidence that a visitor skipped the entire site.
+
+GA4's exported `event_timestamp` is receipt time, not necessarily device occurrence
+time. Upload delays can reorder events and the property-local `event_date` may differ
+from the receipt-time date. The tool measures receipt-time paths, not guaranteed
+actual interaction order. Use this limitation when interpreting inferred paths and
+mature cohorts; late arrivals beyond finalized coverage are not measured.
 
 Purchases may be missed because of denied or unknown analytics storage, absent or expired
 attribution references, ad blocking, cross-device use, or missing GA events. Matching
