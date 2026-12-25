@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import {
   existsSync,
+  mkdirSync,
+  symlinkSync,
   mkdtempSync,
   readFileSync,
   readdirSync,
@@ -103,4 +105,78 @@ test('rerunning is deterministic and removes stale generated split pages', () =>
   assert.equal(existsSync(stale), false);
   assert.equal(output('llms-full.txt'), full);
   assert.equal(output('llms.txt'), index);
+});
+
+test('only public reference sources can be expanded, including nested and symlink references', () => {
+  const isolate = mkdtempSync(join(tmpdir(), 'revogrid-llms-boundary-'));
+  const fixture = join(isolate, 'docs');
+  const fixtureOut = join(isolate, 'out');
+  const sentinel = 'SYNTHETIC_NON_PUBLIC_REFERENCE';
+  try {
+    mkdirSync(join(fixture, 'scripts'), { recursive: true });
+    mkdirSync(join(fixture, 'guide'));
+    mkdirSync(join(fixture, 'demo'));
+    mkdirSync(join(fixture, 'gantt'));
+    mkdirSync(join(fixture, 'blog'));
+    // The generator checks its tutorial index against real article filenames.
+    for (const file of readdirSync(join(root, 'blog'))) {
+      if (file.endsWith('.md')) writeFileSync(join(fixture, 'blog', file), '');
+    }
+    mkdirSync(join(fixture, 'pro', 'policies'), { recursive: true });
+    writeFileSync(
+      join(fixture, 'scripts', 'generate-llms.mjs'),
+      source('scripts/generate-llms.mjs'),
+    );
+    symlinkSync(
+      join(root, 'node_modules'),
+      join(fixture, 'node_modules'),
+      'junction',
+    );
+    writeFileSync(join(isolate, 'outside.txt'), sentinel);
+    writeFileSync(join(fixture, 'pro', 'policies', 'private.md'), sentinel);
+    writeFileSync(join(fixture, 'demo', '.secret.ts'), sentinel);
+    symlinkSync(join(isolate, 'outside.txt'), join(fixture, 'demo', 'link.ts'));
+    writeFileSync(join(fixture, 'demo', 'public.ts'), 'const example = 42;');
+    const page = join(fixture, 'index.md');
+    const run = () =>
+      execFileSync(process.execPath, ['scripts/generate-llms.mjs'], {
+        cwd: fixture,
+        env: {
+          ...process.env,
+          DOCS_SITE_URL: site,
+          DOCS_LLMS_OUT_DIR: fixtureOut,
+        },
+        encoding: 'utf8',
+        stdio: 'pipe',
+      });
+    writeFileSync(page, '# Test\n\n<<< @/demo/public.ts\n');
+    run();
+    const previous = readFileSync(join(fixtureOut, 'llms-full.txt'), 'utf8');
+    assert.match(previous, /const example = 42;/);
+    for (const directive of [
+      '<<< ../outside.txt',
+      '<!-- @include: ../outside.txt -->',
+      '<<< @/demo/link.ts',
+      '<<< @/demo/.secret.ts',
+      '<!-- @include: @/pro/policies/private.md -->',
+      '<!-- @include: @/guide/_nested.md -->',
+    ]) {
+      writeFileSync(
+        join(fixture, 'guide', '_nested.md'),
+        '<!-- @include: ../../outside.txt -->',
+      );
+      writeFileSync(page, `# Test\n\n${directive}\n`);
+      assert.throws(run, /Disallowed LLM documentation reference/, directive);
+      assert.equal(
+        readFileSync(join(fixtureOut, 'llms-full.txt'), 'utf8'),
+        previous,
+      );
+      assert.doesNotMatch(
+        readFileSync(join(fixtureOut, 'llms/index.md'), 'utf8'),
+        new RegExp(sentinel),
+      );
+    }
+  } finally {
+    rmSync(isolate, { recursive: true, force: true });
+  }
 });

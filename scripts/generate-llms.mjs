@@ -3,6 +3,7 @@ import {
   mkdirSync,
   readdirSync,
   readFileSync,
+  realpathSync,
   rmSync,
   writeFileSync,
 } from 'node:fs';
@@ -308,12 +309,49 @@ const renderer = await createMarkdownRenderer(rootDir, {
   },
 });
 
+// Only public documentation fragments and example sources may enter the
+// retrieval corpus. VitePress records each dependency before opening it, so
+// enforce this boundary on its own resolved paths (including nested includes).
+const publicReferenceRoots = new Set(['guide', 'demo', 'json', 'pro']);
+function publicReferences(source) {
+  const includes = [];
+  includes.push = (...paths) => {
+    for (const reference of paths) {
+      const relative = path.relative(rootDir, reference);
+      const segments = relative.split(path.sep);
+      const allowed =
+        publicReferenceRoots.has(segments[0]) &&
+        segments.every(
+          (part) => !part.startsWith('.') && part !== 'node_modules',
+        ) &&
+        !/^pro[\\/]policies[\\/]/.test(relative) &&
+        /\.(?:md|ts|tsx|js|jsx|vue|svelte|json|html|css|scss|sql)$/i.test(
+          relative,
+        );
+      if (!allowed) {
+        throw new Error(`Disallowed LLM documentation reference in ${source}`);
+      }
+      // Reject symlinks, including symlinked ancestors, before content is read.
+      // Let the renderer report missing files using its normal diagnostics.
+      if (
+        existsSync(reference) &&
+        realpathSync(reference) !== path.join(realpathSync(rootDir), relative)
+      ) {
+        throw new Error(`Disallowed LLM documentation reference in ${source}`);
+      }
+    }
+    return Array.prototype.push.apply(includes, paths);
+  };
+  return includes;
+}
+
 async function expandMarkdown(content, source) {
   const env = {
     path: path.join(rootDir, source),
     relativePath: source,
     cleanUrls: true,
     snippets: new Map(),
+    includes: publicReferences(source),
   };
   // Tabs are presentation-only. Turn headings into standalone Markdown blocks
   // so a snippet directly after a tab label is parsed as a snippet.
