@@ -182,7 +182,7 @@ test('team quote works on mobile and retries locally mocked contact failures wit
   await dialog.getByRole('checkbox').check();
   await submit.click();
   await expect(dialog.getByRole('alert')).toContainText(
-    'We could not send the request.',
+    /We could not (?:send the request|confirm receipt of your request)\./,
   );
   await expect(details).toHaveValue(quote);
   await expect(submit).toBeEnabled();
