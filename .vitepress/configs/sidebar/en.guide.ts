@@ -349,6 +349,10 @@ export const sidebarGuideEn: DefaultTheme.SidebarItem[] = withProBadges([
         'Data Filter': 'Filtering',
         'Excel Export': 'Export Excel',
       }),
+      {
+        text: 'Financial Reporting',
+        link: '/guide/financial-reporting-capabilities',
+      },
     ],
   },
   ...sidebarProEn.filter((section) => section !== dataGrid),

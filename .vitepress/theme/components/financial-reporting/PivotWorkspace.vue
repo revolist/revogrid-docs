@@ -18,12 +18,16 @@ import {
   type PivotDrilldownResponse,
 } from '@revolist/pivot';
 import type { ColumnData, FocusAfterRenderEvent } from '@revolist/revogrid';
+import { closeIcon } from '@revolist/revogrid-pro';
 import {
   Button as UiButton,
+  IconButton as UiIconButton,
   SegmentedControl as UiSegmentedControl,
+  SvgIcon as UiSvgIcon,
 } from '@revolist/ui/vue';
 import '@revolist/pivot/styles.css';
 import FinancialSelect from './FinancialSelect.vue';
+import FinancialReportLoader from './FinancialReportLoader.vue';
 import FinancialDock from './FinancialDock.vue';
 import {
   makePeriods,
@@ -42,6 +46,9 @@ import {
   type PivotPreset,
   type PivotWorkspaceDraft,
 } from './pivot-config';
+
+const loadingChartLabel = 'Loading Pivot chart…';
+const loadingContributorsLabel = 'Loading contributors…';
 
 const props = defineProps<{
   model: ReturnType<typeof createFinancialModel>;
@@ -120,12 +127,27 @@ const selected = shallowRef<{
   cell: PivotDrilldownCellRef;
   label: string;
   measure: string;
+  amount: string;
 }>();
 const contributors = shallowRef<PivotDrilldownResponse>();
 const contributorsOpen = ref(false);
 const contributorsStatus = ref('');
 const contributorOffset = ref(0);
 const contributorPageSize = 100;
+const contributorGroup = ref<'department' | 'entity' | 'account'>('department');
+const contributorGroups = [
+  { value: 'department' as const, label: 'Department' },
+  { value: 'entity' as const, label: 'Entity' },
+  { value: 'account' as const, label: 'Account' },
+];
+const contributorCounts = computed(() => {
+  const counts = new Map<string, number>();
+  for (const fact of contributors.value?.data ?? []) {
+    const name = String(fact[contributorGroup.value] || 'Unassigned');
+    counts.set(name, (counts.get(name) ?? 0) + 1);
+  }
+  return [...counts].sort((a, b) => b[1] - a[1]);
+});
 let contributorRequest: AbortController | undefined;
 const contributorDimensions = [
   'month',
@@ -164,7 +186,7 @@ const pivot = computed<PivotConfig>(() => ({
   ),
   dimensions: pivotFields,
   aggregationSemantics: 'local',
-  collapsed: true,
+  collapsed: false,
   groupAggregations: true,
   totals: { grandTotal: true, subtotals: true },
   hasConfigurator: showingFields.value && !!fieldsHost.value,
@@ -208,7 +230,6 @@ const chartOptions = computed(() => ({
   chartType: chartType.value,
   query: measureSlice.value ? { slice: { measures: measureSlice.value } } : {},
   presentation: {
-    title: 'Financial performance by Pivot layout',
     yAxisTitle: ratioAxis.value ? 'Percentage' : currency.value,
   },
 }));
@@ -251,6 +272,20 @@ async function focusValue(event: CustomEvent<FocusAfterRenderEvent>) {
   if (!context?.rowMeta || !context.columnMeta || !context.measure)
     return invalidateContributors();
   const { rowMeta: row, columnMeta, measure } = context;
+  const value = model[column.prop];
+  const format =
+    context.valueIndex === undefined
+      ? undefined
+      : chartValues.value[context.valueIndex]?.format;
+  const amount =
+    typeof value === 'number'
+      ? format?.preset === 'percent'
+        ? formatPercent.format(value)
+        : new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: currency.value,
+          }).format(value)
+      : '';
 
   selected.value = {
     cell: {
@@ -260,6 +295,7 @@ async function focusValue(event: CustomEvent<FocusAfterRenderEvent>) {
     },
     label: [...row.labels, ...columnMeta.labels, measure.label].join(' · '),
     measure: String(measure.prop),
+    amount,
   };
   if (contributorsOpen.value) void loadContributors();
 }
@@ -287,7 +323,7 @@ async function loadContributors(offset = 0) {
   contributorRequest = controller;
   contributorsOpen.value = true;
   contributors.value = undefined;
-  contributorsStatus.value = 'Loading contributors…';
+  contributorsStatus.value = loadingContributorsLabel;
   try {
     const instances = await grid.value?.$el.getPlugins();
     const plugin = instances?.find((item) => item instanceof PivotPlugin);
@@ -331,7 +367,7 @@ async function drawLinkedChart(host: HTMLElement | undefined) {
   if (!host || !gridReady.value) return;
   const element = grid.value?.$el;
   if (!element) return;
-  chartStatus.value = 'Loading Pivot chart…';
+  chartStatus.value = loadingChartLabel;
   try {
     const [instances, { createPivotChartsRenderer }] = await Promise.all([
       element.getPlugins(),
@@ -476,6 +512,7 @@ onMounted(() => {
         <FinancialSelect
           :model-value="preset"
           label="Layout"
+          borderless
           :source="presets"
           @update:model-value="applyPreset"
         />
@@ -485,58 +522,223 @@ onMounted(() => {
         <FinancialSelect
           v-model="periodSelection"
           label="Pivot period"
+          borderless
           :source="periodChoices"
         />
       </div>
       <UiButton
         size="compact"
+        variant="ghost"
         type="button"
         :aria-expanded="showingFields"
         @click="toggleFields"
       >
         Pivot fields
       </UiButton>
-      <UiButton size="compact" type="button" @click="saveLayout">
+      <UiButton size="compact" variant="ghost" type="button" @click="saveLayout">
         Save layout
       </UiButton>
-      <UiButton size="compact" type="button" @click="exportPivot">
+      <UiButton
+        size="compact"
+        variant="ghost"
+        type="button"
+        @click="exportPivot"
+      >
         Export pivot XLSX
       </UiButton>
       <UiButton
         size="compact"
+        variant="ghost"
         :disabled="!selected"
         :aria-expanded="contributorsOpen"
         @click="loadContributors()"
       >
         Inspect contributors
       </UiButton>
-      <UiButton size="compact" :aria-expanded="chartOpen" @click="toggleChart">
+      <UiButton
+        size="compact"
+        variant="ghost"
+        :aria-expanded="chartOpen"
+        @click="toggleChart"
+      >
         {{ chartOpen ? 'Close Pivot chart' : 'Chart Pivot' }}
       </UiButton>
       <span v-if="announcement" role="status">{{ announcement }}</span>
     </div>
-    <p class="pivot-scope">
-      Actuals through June 2026. Budget and forecast cover the selected period.
-    </p>
+    <div class="pivot-scope">
+      <template v-if="selected">
+        <strong>{{ selected.label }}</strong>
+        <strong>{{ selected.amount }}</strong>
+      </template>
+      <span v-else
+        >Actuals through June 2026. Budget and forecast cover the selected
+        period.</span
+      >
+    </div>
     <div class="pivot-body">
-      <RevoGrid
-        ref="grid"
-        class="pivot-grid"
-        :theme="dark ? 'darkCompact' : 'compact'"
-        :source="source"
-        :plugins="plugins"
-        :pivot.prop="pivot"
-        :row-size="24"
-        :col-size="132"
-        hide-attribution
-        readonly
-        range
-        resize
-        @aftergridinit="gridReady = true"
-        @afterfocus="focusValue"
-        @pivot-model-changed="invalidateContributors"
-        @pivot-config-update="updateLayout"
-      />
+      <div class="pivot-output">
+        <RevoGrid
+          ref="grid"
+          class="pivot-grid"
+          :theme="dark ? 'darkCompact' : 'compact'"
+          :source="source"
+          :plugins="plugins"
+          :pivot.prop="pivot"
+          :row-size="24"
+          :col-size="132"
+          hide-attribution
+          readonly
+          range
+          resize
+          @aftergridinit="gridReady = true"
+          @afterfocus="focusValue"
+          @pivot-model-changed="invalidateContributors"
+          @pivot-config-update="updateLayout"
+        />
+        <FinancialDock
+          v-if="chartOpen || contributorsOpen"
+          v-model="dockHeight"
+          :label="
+            chartOpen ? 'Resize Pivot chart' : 'Resize Pivot contributors'
+          "
+        >
+          <section
+            v-if="chartOpen"
+            class="fr-chart-panel"
+            aria-label="Linked Pivot chart"
+          >
+            <header class="fr-chart-header">
+              <strong>Pivot chart</strong>
+              <span>{{ preset }}</span>
+              <UiSegmentedControl
+                v-if="mixedUnits"
+                :value="chartUnits"
+                :options="unitChoices"
+                ariaLabel="Pivot chart units"
+                role="radiogroup"
+                @change="chartUnits = $event === 'ratio' ? 'ratio' : 'amount'"
+              />
+              <UiSegmentedControl
+                :value="chartType"
+                :options="chartTypes"
+                ariaLabel="Pivot chart type"
+                role="radiogroup"
+                @change="
+                  chartType = $event === 'line' ? 'line' : 'groupedColumn'
+                "
+              />
+            </header>
+            <FinancialReportLoader
+              v-if="chartStatus === loadingChartLabel"
+              :label="loadingChartLabel"
+            />
+            <p v-else-if="chartStatus" role="status">{{ chartStatus }}</p>
+            <div ref="chartHost" class="fr-chart-canvas" />
+          </section>
+          <section
+            v-else
+            class="pivot-contributors"
+            aria-label="Pivot contributors"
+          >
+            <header class="fr-chart-header">
+              <strong>{{ selected?.label }}</strong>
+              <strong v-if="selected?.amount">{{ selected.amount }}</strong>
+              <span v-if="contributors?.totalCount"
+                >{{ contributors.totalCount.toLocaleString('en-US') }} monthly
+                source facts · {{ currency }}</span
+              >
+              <UiIconButton
+                size="compact"
+                variant="ghost"
+                label="Close contributors"
+                title="Close contributors"
+                @click="closeContributors"
+                ><UiSvgIcon :svg="closeIcon" :size="14"
+              /></UiIconButton>
+            </header>
+            <FinancialReportLoader
+              v-if="contributorsStatus === loadingContributorsLabel"
+              :label="loadingContributorsLabel"
+            />
+            <p v-else-if="contributorsStatus" role="status">
+              {{ contributorsStatus }}
+            </p>
+            <div
+              v-if="contributors?.data.length"
+              class="pivot-contributor-body"
+            >
+              <aside
+                class="pivot-contributor-summary"
+                aria-label="Current page fact counts"
+              >
+                <UiSegmentedControl
+                  :value="contributorGroup"
+                  :options="contributorGroups"
+                  ariaLabel="Group fact counts by"
+                  role="radiogroup"
+                  @change="
+                    contributorGroup =
+                      $event === 'entity' || $event === 'account'
+                        ? $event
+                        : 'department'
+                  "
+                />
+                <dl>
+                  <template
+                    v-for="[name, count] in contributorCounts"
+                    :key="name"
+                  >
+                    <dt :title="name">{{ name }}</dt>
+                    <dd>{{ count }}</dd>
+                  </template>
+                </dl>
+                <small>Facts on this page</small>
+              </aside>
+              <RevoGrid
+                aria-label="Contributing financial facts"
+                class="contributors-grid"
+                :theme="dark ? 'darkCompact' : 'compact'"
+                :source="contributors.data"
+                :columns="contributorColumns"
+                :row-size="24"
+                hide-attribution
+                readonly
+              />
+            </div>
+            <footer
+              v-if="
+                contributors && contributors.totalCount > contributorPageSize
+              "
+              class="fr-chart-header"
+            >
+              <UiButton
+                size="compact"
+                :disabled="contributorOffset === 0"
+                @click="
+                  loadContributors(contributorOffset - contributorPageSize)
+                "
+                >Previous facts</UiButton
+              >
+              <span
+                >{{ contributorOffset + 1 }}–{{
+                  contributorOffset + contributors.data.length
+                }}</span
+              >
+              <UiButton
+                size="compact"
+                :disabled="
+                  contributorOffset + contributors.data.length >=
+                  contributors.totalCount
+                "
+                @click="
+                  loadContributors(contributorOffset + contributorPageSize)
+                "
+                >Next facts</UiButton
+              >
+            </footer>
+          </section>
+        </FinancialDock>
+      </div>
       <aside
         v-show="showingFields"
         ref="fieldsHost"
@@ -544,93 +746,6 @@ onMounted(() => {
         aria-label="Configure pivot fields"
       />
     </div>
-    <FinancialDock
-      v-if="chartOpen || contributorsOpen"
-      v-model="dockHeight"
-      :label="chartOpen ? 'Resize Pivot chart' : 'Resize Pivot contributors'"
-      :report-space="245"
-    >
-      <section
-        v-if="chartOpen"
-        class="fr-chart-panel"
-        aria-label="Linked Pivot chart"
-      >
-        <header class="fr-chart-header">
-          <strong>Pivot chart</strong>
-          <span>Follows the active layout</span>
-          <UiSegmentedControl
-            v-if="mixedUnits"
-            :value="chartUnits"
-            :options="unitChoices"
-            ariaLabel="Pivot chart units"
-            role="radiogroup"
-            @change="chartUnits = $event === 'ratio' ? 'ratio' : 'amount'"
-          />
-          <UiSegmentedControl
-            :value="chartType"
-            :options="chartTypes"
-            ariaLabel="Pivot chart type"
-            role="radiogroup"
-            @change="chartType = $event === 'line' ? 'line' : 'groupedColumn'"
-          />
-        </header>
-        <p v-if="chartStatus" role="status">{{ chartStatus }}</p>
-        <div ref="chartHost" class="fr-chart-canvas" />
-      </section>
-      <section
-        v-else
-        class="pivot-contributors"
-        aria-label="Pivot contributors"
-      >
-        <header class="fr-chart-header">
-          <strong>{{ selected?.label }}</strong>
-          <span v-if="contributors?.totalCount"
-            >{{ contributors.totalCount.toLocaleString('en-US') }} monthly
-            source facts · {{ currency }}</span
-          >
-          <UiButton size="compact" @click="closeContributors"
-            >Close contributors</UiButton
-          >
-        </header>
-        <p v-if="contributorsStatus" role="status">{{ contributorsStatus }}</p>
-        <RevoGrid
-          v-if="contributors?.data.length"
-          aria-label="Contributing financial facts"
-          class="contributors-grid"
-          :theme="dark ? 'darkCompact' : 'compact'"
-          :source="contributors.data"
-          :columns="contributorColumns"
-          :row-size="24"
-          hide-attribution
-          readonly
-        />
-        <footer
-          v-if="contributors && contributors.totalCount > contributorPageSize"
-          class="fr-chart-header"
-        >
-          <UiButton
-            size="compact"
-            :disabled="contributorOffset === 0"
-            @click="loadContributors(contributorOffset - contributorPageSize)"
-            >Previous facts</UiButton
-          >
-          <span
-            >{{ contributorOffset + 1 }}–{{
-              contributorOffset + contributors.data.length
-            }}</span
-          >
-          <UiButton
-            size="compact"
-            :disabled="
-              contributorOffset + contributors.data.length >=
-              contributors.totalCount
-            "
-            @click="loadContributors(contributorOffset + contributorPageSize)"
-            >Next facts</UiButton
-          >
-        </footer>
-      </section>
-    </FinancialDock>
   </section>
 </template>
 
@@ -652,18 +767,29 @@ onMounted(() => {
 }
 .workspace-controls {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   align-items: center;
-  padding: 8px;
+  padding: 5px 8px;
   flex-wrap: wrap;
 }
 .workspace-controls [role='status'] {
   font-size: 12px;
 }
 .pivot-scope {
+  display: flex;
+  gap: 5px 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 28px;
   color: var(--fr-muted);
-  font-size: 11px;
-  padding: 0 8px 5px !important;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-block: 1px solid var(--fr-line);
+}
+.pivot-scope strong,
+.fr-chart-header strong {
+  color: var(--fr-text);
+  font-weight: 500;
 }
 .pivot-grid {
   --revo-grid-cell-padding: 0 8px;
@@ -676,11 +802,51 @@ onMounted(() => {
 }
 .contributors-grid {
   flex: 1 1 0;
+  min-width: 0;
   min-height: 0;
+}
+.pivot-contributor-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.pivot-contributor-summary {
+  flex: 0 0 min(238px, 30%);
+  min-width: 0;
+  padding: 8px;
+  overflow: auto;
+  border-inline-end: 1px solid var(--fr-line);
+  font-size: 12px;
+}
+.pivot-contributor-summary dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 5px 8px;
+  margin: 8px 0;
+}
+.pivot-contributor-summary dt {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.pivot-contributor-summary dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.pivot-contributor-summary small {
+  color: var(--fr-muted);
 }
 .pivot-body {
   display: flex;
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
+}
+.pivot-output {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
   min-height: 160px;
 }
 .pivot-grid {
@@ -689,18 +855,26 @@ onMounted(() => {
   min-height: 0;
 }
 .pivot-fields {
-  flex: 0 0 min(300px, 42%);
-  max-height: 60vh;
+  flex: 0 0 min(360px, 52%);
+  min-height: 0;
   overflow: auto;
   border-inline-start: 1px solid var(--fr-line);
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .pivot-contributor-summary {
+    display: none;
+  }
   .pivot-body {
     flex-direction: column;
   }
   .pivot-fields {
     flex: 0 0 auto;
     max-height: 18rem;
+    border-block-start: 1px solid var(--fr-line);
+    border-inline-start: 0;
+  }
+  .pivot-output:has(.fr-dock) {
+    min-height: 340px;
   }
 }
 </style>

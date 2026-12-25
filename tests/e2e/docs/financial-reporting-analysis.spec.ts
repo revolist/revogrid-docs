@@ -260,7 +260,7 @@ test('ledger releases its inactive grid and restores dataset, account and search
   const id = await journal.innerText();
   const search = region.getByRole('searchbox', { name: 'Search ledger' });
   await search.fill(id);
-  await region.getByRole('button', { name: 'Search', exact: true }).click();
+  await search.press('Enter');
   await expect(region.getByRole('status')).toContainText('1 posting');
 
   await page
@@ -400,14 +400,11 @@ for (const size of ['book', '10000']) {
       await expect(region.getByRole('status')).toContainText('10,000 postings');
     }
     const search = region.getByRole('searchbox', { name: 'Search ledger' });
-    const submit = region.getByRole('button', { name: 'Search', exact: true });
     await search.fill('___absent___');
-    await submit.click();
     await expect(region.getByRole('status')).toContainText(
       'No postings match these filters',
     );
     await search.clear();
-    await submit.click();
     await expect
       .poll(() =>
         grid.evaluate(
@@ -431,7 +428,6 @@ test('scaled ledger finds a copied projected journal identifier', async ({
     async (element: LedgerGrid) => (await element.getSource())[0].account,
   );
   await region.getByRole('searchbox', { name: 'Search ledger' }).fill(id);
-  await region.getByRole('button', { name: 'Search', exact: true }).click();
   await expect(region.getByRole('status')).toHaveText('2 postings');
   await expect(grid.getByText(id, { exact: true })).toHaveCount(2);
   await selectDropdown(dropdown(region, 'Account'), account);
@@ -471,9 +467,8 @@ test('ledger account and search filters keep the selected posting and its balanc
   expect(id).toMatch(/^JE-/);
   await firstPosting.click();
   await expect(context.getByText(id!, { exact: true })).toBeVisible();
-  await region.getByRole('searchbox', { name: 'Search ledger' }).fill(id!);
   await expect(context.getByText('Debits equal credits')).toBeVisible();
-  await region.getByRole('button', { name: 'Search', exact: true }).click();
+  await region.getByRole('searchbox', { name: 'Search ledger' }).fill(id!);
   await expect(region.getByRole('status')).toHaveText('1 posting');
   await firstPosting.click();
   await region.getByRole('button', { name: 'Inspect journal' }).click();
@@ -508,6 +503,10 @@ test('Pivot contributor dock queries monthly facts from the selected value', asy
   await expect(
     dock.getByRole('gridcell', { name: /2026-0[1-6]/ }).first(),
   ).toBeVisible();
+  await dock.getByRole('button', { name: 'Close contributors' }).click();
+  await expect(dock).toHaveCount(0);
+  await inspect.click();
+  await expect(dock).toBeVisible();
   await selectDropdown(dropdown(region, 'Layout'), 'Expenses by Department');
   await expect(dock).toHaveCount(0);
 });

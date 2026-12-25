@@ -663,9 +663,10 @@ test('variance trends use the comparable monthly offsets within the selected per
   const options = { ...scope, comparison: 'previous-period' as const };
   const rows = model.report('profit-loss', [q2], options);
   const expected = rows.find(({ id }) => id === 'revenue')!.cells[q2.id];
-  const months = model
-    .statementTrend('profit-loss', 'revenue', q2, options)
-    .slice(-3);
+  const trend = model.statementTrend('profit-loss', 'revenue', q2, options);
+  assert.equal(trend.length, 12);
+  assert.equal(trend[0].label, 'Jul 2025');
+  const months = trend.slice(-3);
   assert.deepEqual(
     months.map(({ label }) => label),
     ['Apr 2026', 'May 2026', 'Jun 2026'],

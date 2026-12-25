@@ -7,11 +7,14 @@ import {
   IconButton as UiIconButton,
   Input as UiInput,
   NumberStepper as UiNumberStepper,
-  SearchInput as UiSearchInput,
+  SearchActionBar as UiSearchActionBar,
   SegmentedControl as UiSegmentedControl,
   SvgIcon as UiSvgIcon,
   Switch as UiSwitch,
 } from '@revolist/ui/vue';
+import { filterIcon } from '@revolist/ui/icons/filter';
+import expandIcon from '@fortawesome/fontawesome-free/svgs/solid/angles-down.svg?raw';
+import collapseIcon from '@fortawesome/fontawesome-free/svgs/solid/angles-up.svg?raw';
 import { ICON_TOOLBAR_ICONS } from '@revolist/ui/icon-toolbar';
 import {
   layersIcon,
@@ -47,6 +50,7 @@ const props = defineProps<{
   fixedPlanning: boolean;
   compact: boolean;
   hiddenMeasures: Measure[];
+  allAccountsExpanded: boolean;
   hidePeriod?: boolean;
   closeCalendar?: boolean;
   status: string;
@@ -54,6 +58,9 @@ const props = defineProps<{
   scenario: string;
   scenarioNames: string[];
 }>();
+const expansionLabel = computed(() =>
+  props.allAccountsExpanded ? 'Collapse all accounts' : 'Expand all accounts',
+);
 const settingsInPopover = computed(() => props.compact || Boolean(props.view));
 const comparison = computed<Comparison>({
   get: () => reportComparison(prefs.value, props.view),
@@ -214,18 +221,23 @@ function clearFilters() {
 </script>
 
 <template>
-  <div class="fr-toolbar" aria-label="Report settings">
+  <div
+    class="fr-toolbar"
+    :class="{ 'fr-toolbar--close': props.closeCalendar }"
+    aria-label="Report settings"
+  >
     <strong v-if="props.closeCalendar" class="fr-field">Close calendar</strong>
     <FinancialPopover
       v-if="!props.closeCalendar"
       ref="viewPopover"
       v-model:open="viewsOpen"
       label="Saved views"
+      borderless
       :description="props.activeView ?? undefined"
       class="fr-views-menu"
     >
       <template #trigger>
-        <UiSvgIcon :svg="layersIcon" :size="14" />
+        <UiSvgIcon :svg="layersIcon" :size="12" />
         <span class="fr-view-name">{{
           props.activeView ?? 'Saved views'
         }}</span>
@@ -288,6 +300,7 @@ function clearFilters() {
       <FinancialSelect
         v-model="prefs.mode"
         label="Reporting period"
+        borderless
         :source="periodChoices"
       />
     </label>
@@ -296,64 +309,13 @@ function clearFilters() {
       <FinancialSelect
         v-model="comparison"
         label="Compare against"
+        borderless
         :source="comparisonChoices"
       />
     </label>
-    <FinancialPopover label="Filters">
-      <template #trigger>
-        Filters
-        <UiBadge v-if="active" variant="accent" shape="rounded">
-          {{ active }}
-        </UiBadge>
-      </template>
-      <div class="fr-menu-content">
-        <label class="fr-popover-field"
-          >Region
-          <FinancialSelect
-            v-model="prefs.region"
-            label="Region"
-            :source="[{ value: '', label: 'All regions' }, ...choices(regions)]"
-            @update:model-value="prefs.entities = []"
-          />
-        </label>
-        <fieldset>
-          <legend>Legal entities</legend>
-          <label v-for="entity in entityList" :key="entity.id" class="fr-check">
-            <UiCheckbox
-              :checked="prefs.entities.includes(entity.id)"
-              @change="
-                prefs.entities = setChecked(prefs.entities, entity.id, $event)
-              "
-            />
-            {{ entity.name }}
-          </label>
-        </fieldset>
-        <fieldset v-if="!props.closeCalendar">
-          <legend>Departments</legend>
-          <label v-for="dept in DEPARTMENTS" :key="dept" class="fr-check"
-            ><UiCheckbox
-              :checked="prefs.departments.includes(dept)"
-              @change="
-                prefs.departments = setChecked(prefs.departments, dept, $event)
-              "
-            />
-            {{ dept }}</label
-          >
-        </fieldset>
-        <label v-if="view" class="fr-popover-field fr-filter-account-search"
-          >Find account
-          <UiSearchInput
-            v-model="prefs.query"
-            type="search"
-            aria-label="Find account"
-            placeholder="Search account names"
-        /></label>
-        <UiButton size="compact" @click="clearFilters">Clear filters</UiButton>
-      </div>
-    </FinancialPopover>
     <component
       :is="settingsInPopover ? FinancialPopover : 'div'"
-      v-bind="settingsInPopover ? { label: 'Settings' } : {}"
+      v-bind="settingsInPopover ? { label: 'Settings', borderless: true } : {}"
       class="fr-extra-settings"
     >
       <div :class="settingsInPopover ? 'fr-menu-content' : 'fr-extra-fields'">
@@ -362,6 +324,7 @@ function clearFilters() {
           <FinancialSelect
             v-model="prefs.year"
             label="Fiscal year"
+            :borderless="!settingsInPopover"
             :source="choices([2026, 2025, 2024])"
           />
         </label>
@@ -379,44 +342,25 @@ function clearFilters() {
           <FinancialSelect
             v-model="prefs.currency"
             label="Reporting currency"
+            :borderless="!settingsInPopover"
             :source="currencyChoices"
           />
         </label>
       </div>
     </component>
-    <div v-if="view && !compact" class="fr-account-actions">
-      <UiSearchInput
-        v-model="prefs.query"
-        rootClassName="fr-toolbar-search"
-        type="search"
-        aria-label="Find account"
-        placeholder="Find an account"
-      />
-      <div class="fr-account-expansion">
-        <UiIconButton
-          size="compact"
-          label="Expand all accounts"
-          title="Expand all accounts"
-          :icon="ICON_TOOLBAR_ICONS.plus"
-          @click="emit('expand', true)"
-        />
-        <UiIconButton
-          size="compact"
-          label="Collapse all accounts"
-          title="Collapse all accounts"
-          :icon="ICON_TOOLBAR_ICONS.minus"
-          @click="emit('expand', false)"
-        />
-      </div>
-    </div>
     <FinancialPopover
       v-if="view"
       label="Display"
+      borderless
       :description="displayUnit"
       class="fr-display-menu"
     >
       <template #trigger>
-        <UiSvgIcon :svg="slidersIcon" :size="14" />
+        <UiSvgIcon
+          :svg="slidersIcon"
+          :size="10"
+          className="rv-svg-icon fr-format-icon"
+        />
         {{ displayUnit }}
       </template>
       <div class="fr-menu-content fr-display-controls">
@@ -480,42 +424,127 @@ function clearFilters() {
             "
           />
         </div>
-        <div class="fr-actions fr-compact-expansion">
-          <UiButton size="compact" @click="emit('expand', true)"
-            >Expand all accounts</UiButton
-          >
-          <UiButton size="compact" @click="emit('expand', false)"
-            >Collapse all accounts</UiButton
-          >
-        </div>
       </div>
     </FinancialPopover>
-    <FinancialPopover v-if="view" label="Columns" class="fr-columns-menu">
-      <template #trigger>
-        <UiSvgIcon :svg="tableCellsIcon" :size="14" />
+    <FinancialPopover
+      label="Filters"
+      borderless
+      :class="{ 'fr-toolbar-tools': view }"
+    >
+      <template v-if="view" #control="{ open, toggle }">
+        <UiSearchActionBar
+          v-model="prefs.query"
+          className="fr-account-search"
+          type="search"
+          aria-label="Find account"
+          placeholder="Find an account"
+        >
+          <template #actions>
+            <UiIconButton
+              class="fr-search-action fr-expand-action"
+              size="compact"
+              :label="expansionLabel"
+              :title="expansionLabel"
+              :icon="allAccountsExpanded ? collapseIcon : expandIcon"
+              :disabled="Boolean(prefs.query.trim())"
+              @click="emit('expand', !allAccountsExpanded)"
+            />
+            <UiIconButton
+              class="fr-search-action"
+              size="compact"
+              label="Filters"
+              title="Filters"
+              :icon="filterIcon"
+              aria-haspopup="dialog"
+              :aria-expanded="open"
+              :aria-description="
+                active ? `${active} active filters` : undefined
+              "
+              @click="toggle"
+            />
+            <FinancialPopover label="Columns" class="fr-columns-menu">
+              <template #control="{ open, toggle }">
+                <UiIconButton
+                  class="fr-search-action"
+                  size="compact"
+                  label="Columns"
+                  title="Grid settings"
+                  :icon="tableCellsIcon"
+                  aria-haspopup="dialog"
+                  :aria-expanded="open"
+                  @click="toggle"
+                />
+              </template>
+              <div class="fr-menu-content fr-display-controls">
+                <UiSwitch
+                  v-for="measure in MEASURES"
+                  :key="measure"
+                  :checked="!hiddenMeasures.includes(measure)"
+                  :label="columnLabel(measure)"
+                  labelPosition="before"
+                  :disabled="
+                    hiddenMeasures.length >= MEASURES.length - 1 &&
+                    !hiddenMeasures.includes(measure)
+                  "
+                  @change="emit('column-visibility', measure, $event)"
+                />
+                <UiSwitch
+                  v-if="!compact"
+                  v-model="prefs.pinLastPeriod"
+                  className="fr-pin-period"
+                  label="Pin the last period"
+                  labelPosition="before"
+                />
+              </div>
+            </FinancialPopover>
+            <slot name="export" />
+          </template>
+        </UiSearchActionBar>
       </template>
-      <div class="fr-menu-content fr-display-controls">
-        <UiSwitch
-          v-for="measure in MEASURES"
-          :key="measure"
-          :checked="!hiddenMeasures.includes(measure)"
-          :label="columnLabel(measure)"
-          labelPosition="before"
-          :disabled="
-            hiddenMeasures.length >= MEASURES.length - 1 &&
-            !hiddenMeasures.includes(measure)
-          "
-          @change="emit('column-visibility', measure, $event)"
-        />
-        <UiSwitch
-          v-if="!compact"
-          v-model="prefs.pinLastPeriod"
-          className="fr-pin-period"
-          label="Pin the last period"
-          labelPosition="before"
-        />
+      <template #trigger>
+        Filters
+        <UiBadge v-if="active" variant="accent" shape="rounded">
+          {{ active }}
+        </UiBadge>
+      </template>
+      <div class="fr-menu-content">
+        <label class="fr-popover-field"
+          >Region
+          <FinancialSelect
+            v-model="prefs.region"
+            label="Region"
+            :source="[{ value: '', label: 'All regions' }, ...choices(regions)]"
+            @update:model-value="prefs.entities = []"
+          />
+        </label>
+        <fieldset>
+          <legend>Legal entities</legend>
+          <label v-for="entity in entityList" :key="entity.id" class="fr-check">
+            <UiCheckbox
+              :checked="prefs.entities.includes(entity.id)"
+              @change="
+                prefs.entities = setChecked(prefs.entities, entity.id, $event)
+              "
+            />
+            {{ entity.name }}
+          </label>
+        </fieldset>
+        <fieldset v-if="!props.closeCalendar">
+          <legend>Departments</legend>
+          <label v-for="dept in DEPARTMENTS" :key="dept" class="fr-check"
+            ><UiCheckbox
+              :checked="prefs.departments.includes(dept)"
+              @change="
+                prefs.departments = setChecked(prefs.departments, dept, $event)
+              "
+            />
+            {{ dept }}</label
+          >
+        </fieldset>
+        <UiButton size="compact" @click="clearFilters">Clear filters</UiButton>
       </div>
     </FinancialPopover>
+    <slot name="summary" />
     <div v-if="active" class="fr-active-filters" aria-label="Active filters">
       <UiBadge v-if="prefs.region" variant="accent" shape="rounded">
         {{ prefs.region }}
@@ -556,36 +585,63 @@ function clearFilters() {
 </template>
 
 <style scoped>
-.fr-account-actions {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.fr-toolbar {
+  padding-block: 6px;
+}
+
+.fr-toolbar:has(.fr-toolbar-tools),
+.fr-toolbar--close {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+
+.fr-toolbar :deep(.fr-format-icon) {
+  color: var(--fr-muted);
+}
+
+.fr-toolbar--close .fr-extra-settings {
+  order: 0;
+}
+
+.fr-toolbar-tools {
   margin-inline-start: auto;
 }
 
-.fr-account-expansion,
-.fr-filter-account-search {
-  display: none;
+.fr-toolbar :deep(.fr-account-search) {
+  --rv-search-action-height: 26px;
+  --rv-search-action-bg: var(--fr-surface);
+  --rv-search-action-border: var(--fr-line);
+  width: 294px;
 }
 
-@media (max-width: 900px) {
-  .fr-account-actions {
-    display: none;
-  }
-
-  .fr-filter-account-search {
-    display: grid;
-  }
+.fr-toolbar :deep(.fr-account-search .fr-search-action) {
+  height: 100%;
+  min-width: 26px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
-@media (min-width: 1280px) {
-  .fr-account-expansion {
-    display: inline-flex;
-    gap: 2px;
+.fr-toolbar :deep(.fr-account-search .fr-search-action:not(:disabled):hover) {
+  background: var(--rv-ui-surface-hover);
+}
+
+.fr-toolbar :deep(.fr-account-search .fr-expand-action svg) {
+  width: 12px;
+  height: 12px;
+}
+
+.fr-toolbar :deep(.fr-account-search .fr-export-menu .fr-search-action) {
+  border-radius: 0 8px 8px 0;
+}
+
+@media (max-width: 640px) {
+  .fr-toolbar-tools {
+    order: 6;
   }
 
-  .fr-compact-expansion {
-    display: none;
+  .fr-active-filters {
+    order: 7;
   }
 }
 

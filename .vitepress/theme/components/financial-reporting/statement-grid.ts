@@ -3,11 +3,11 @@ import type {
   ColumnGrouping,
   ColumnProperties,
   ColumnRegular,
+  DimensionCols,
+  Group,
 } from '@revolist/revogrid';
 import {
   chevronDownIcon,
-  renderCellAction,
-  renderExpandIcon,
   renderGroupCell,
   renderHeatmap,
   renderSparkline,
@@ -157,8 +157,21 @@ export function measureLabel(
   return measure === 'variance' ? 'Variance' : 'Var %';
 }
 
-const accountWidth = (width: number) =>
-  width <= 640 ? 172 : width >= 1366 ? 284 : 236;
+function accountWidth({ viewportWidth, gridWidth }: ColumnOptions) {
+  if (viewportWidth <= 640) return 170;
+  const width = gridWidth || viewportWidth;
+  if (width < 850) return Math.min(256, Math.floor(width * 0.34));
+  return Math.max(214, Math.min(284, Math.floor(width * 0.215)));
+}
+
+const compactAccountLabels: Record<string, string> = {
+  'enterprise-subscriptions': 'Enterprise',
+  'self-service': 'Self-service',
+  'professional-services': 'Services',
+  research: 'R&D',
+  sales: 'Sales & Marketing',
+  admin: 'General & Admin',
+};
 
 function numberColumn(
   period: ReportPeriod,
@@ -169,17 +182,20 @@ function numberColumn(
   const { prefs, currency, forecast, inspect, viewportWidth } = options;
   const prop = cellKey(period.id, measure);
   const delta = measure === 'variance' || measure === 'variancePercent';
+  const width = options.gridWidth || viewportWidth;
+  const visibleQuarterGroups = width >= 1080 ? 4 : width >= 900 ? 3 : 2;
+  const accountSize = prefs.widths.label ?? accountWidth(options);
   const size =
-    viewportWidth >= 1200 && prefs.mode === 'quarterly'
+    viewportWidth > 640 && prefs.mode === 'quarterly'
       ? Math.max(
-          65,
+          53,
           Math.min(
             93,
-            Math.floor((viewportWidth - accountWidth(viewportWidth) - 30) / 16),
+            Math.floor((width - accountSize - 12) / (visibleQuarterGroups * 4)),
           ),
         )
       : viewportWidth <= 640
-        ? Math.max(70, Math.floor((viewportWidth - 174) / 3))
+        ? Math.max(65, Math.floor((width - accountSize - 2) / 3))
         : 95;
   return {
     prop,
@@ -191,7 +207,6 @@ function numberColumn(
     cellProperties: ({ model }) => ({
       class: {
         'fr-number-cell': true,
-        'fr-period-start': measure === 'actual',
         'fr-forecast-cell': measure === 'actual' && forecast(period),
         'fr-default-context-cell':
           options.defaultCell?.measure === measure &&
@@ -327,10 +342,9 @@ interface ColumnOptions {
   currency: Currency;
   parents: Set<string>;
   viewportWidth: number;
+  gridWidth?: number;
   trends?: ReadonlyMap<string, number[]>;
-  detailPeriods?: ReadonlySet<string>;
-  expandedPeriod?: string;
-  togglePeriod?: (id: string) => void;
+  monthsByQuarter?: ReadonlyMap<string, ReportPeriod[]>;
   forecast: (period: ReportPeriod) => boolean;
   toggle: (id: string) => void;
   inspect: (cell: StatementCell) => void;
@@ -339,13 +353,11 @@ interface ColumnOptions {
 export function statementColumns(options: ColumnOptions): ColumnData {
   const { periods, prefs, parents, toggle } = options;
   const pinnedPeriod =
-    prefs.pinLastPeriod && periods.length > 1
-      ? periods.findLast(({ id }) => !options.detailPeriods?.has(id))
-      : undefined;
+    prefs.pinLastPeriod && periods.length > 1 ? periods.at(-1) : undefined;
   const account: ColumnRegular = {
     prop: 'label',
     name: 'Account',
-    size: prefs.widths.label ?? accountWidth(options.viewportWidth),
+    size: prefs.widths.label ?? accountWidth(options),
     pin: 'colPinStart',
     cellProperties: ({ model }) => ({
       class: {
@@ -356,6 +368,7 @@ export function statementColumns(options: ColumnOptions): ColumnData {
     }),
     cellTemplate: (h, { model: record }) => {
       const model = record as StatementRow;
+      const compact = options.viewportWidth <= 640;
       const trend = options.trends?.get(model.id);
       const expandable = parents.has(model.id);
       const expanded =
@@ -364,13 +377,15 @@ export function statementColumns(options: ColumnOptions): ColumnData {
         'div',
         {
           class: `fr-account fr-account--${model.kind}`,
-          style: { paddingInlineStart: `${model.depth * 15 + 8}px` },
+          style: {
+            paddingInlineStart: `${model.depth * (compact ? 13 : 15) + 8}px`,
+          },
           title: model.label,
         },
         renderGroupCell(h, {
           variant: 'tree',
           expandIcon: 'chevron',
-          label: model.label,
+          label: (compact && compactAccountLabels[model.id]) || model.label,
           labelClassName: 'fr-account-label',
           actionClassName: 'fr-tree-button',
           actionLabel: `${expanded ? 'Collapse' : 'Expand'} ${model.label}`,
@@ -405,58 +420,46 @@ export function statementColumns(options: ColumnOptions): ColumnData {
       }),
     },
   };
-  const expandedGroup = periods.find(({ id }) => id === options.expandedPeriod);
-  const detailColumns = expandedGroup
-    ? periods
-        .filter(({ id }) => options.detailPeriods?.has(id))
-        .map((month) => ({
-          ...numberColumn(month, 'actual', options, false),
-          name: month.label,
-        }))
-    : [];
-  const summaryPeriods = expandedGroup
-    ? periods.filter(({ id }) => !options.detailPeriods?.has(id))
-    : periods;
-  const groups = summaryPeriods.map(
-    (period): ColumnGrouping & ColumnProperties => {
-      const details = options.detailPeriods?.has(period.id);
-      const expanded = period.id === options.expandedPeriod;
-      const togglePeriod = details ? undefined : options.togglePeriod;
+  const groups = periods.map(
+    (
+      period,
+    ): ColumnGrouping &
+      ColumnProperties &
+      Pick<Group, 'collapsible' | 'collapsed'> => {
+      const months = options.monthsByQuarter?.get(period.id);
+      const pin = period === pinnedPeriod;
+      const totals = MEASURES.filter(
+        (measure) =>
+          !prefs.hidden.includes(measure) ||
+          (prefs.hidden.length >= MEASURES.length && measure === 'actual'),
+      ).map((measure) => ({
+        ...numberColumn(period, measure, options, pin),
+        sealed: Boolean(months),
+      }));
+      const details = (months ?? []).map((month) => ({
+        ...numberColumn(month, 'actual', options, pin),
+        name: month.label,
+      }));
       return {
         name: period.label,
         columnProperties: () => ({ 'aria-label': period.label }),
-        columnTemplate: togglePeriod
-          ? (h) =>
-              h('span', { class: 'fr-period-group' }, [
-                h('span', null, period.label),
-                renderCellAction(h, {
-                  className: 'fr-period-expand',
-                  expanded,
-                  label: `${expanded ? 'Hide' : 'Show'} months in ${period.label}`,
-                  content: (h) => renderExpandIcon(h, expanded, 'chevron'),
-                  onActivate: (event) => {
-                    event.stopPropagation();
-                    togglePeriod(period.id);
-                  },
-                }),
-              ])
-          : undefined,
-        children: [
-          ...(expanded ? detailColumns : []),
-          ...MEASURES.filter((measure) => !details || measure === 'actual')
-            .filter(
-              (measure) =>
-                !prefs.hidden.includes(measure) ||
-                details ||
-                (prefs.hidden.length >= MEASURES.length &&
-                  measure === 'actual'),
-            )
-            .map((measure) =>
-              numberColumn(period, measure, options, period === pinnedPeriod),
-            ),
-        ],
+        collapsible: Boolean(months),
+        collapsed: Boolean(months),
+        children:
+          options.viewportWidth <= 640
+            ? [...totals, ...details]
+            : [...details, ...totals],
       };
     },
   );
   return [account, ...groups];
+}
+
+export async function visibleStatementColumns(
+  grid: HTMLRevoGridElement,
+  type: DimensionCols,
+) {
+  const store = await grid.getColumnStore(type);
+  const source = store.get('source');
+  return store.get('items').map((index) => source[index]);
 }

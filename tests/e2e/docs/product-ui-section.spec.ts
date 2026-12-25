@@ -144,7 +144,7 @@ test('Excel Revo UI section aligns with the comparison above', async ({
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/excel-data-grid');
     const comparison = await page
-      .locator('.excel-plan-comparison__inner')
+      .locator('#matrix .plan-comparison__inner')
       .boundingBox();
     const section = await page.locator('.excel-ui-section').boundingBox();
     expect(comparison).not.toBeNull();

@@ -7,6 +7,7 @@ import {
   SearchInput as UiSearchInput,
   SegmentedControl as UiSegmentedControl,
   StatusBadge as UiStatusBadge,
+  Spinner as UiSpinner,
   SvgIcon as UiSvgIcon,
 } from '@revolist/ui/vue';
 import {
@@ -180,10 +181,35 @@ const columnDialog = computed(() => ({
   theme: props.dark ? ('darkCompact' as const) : ('compact' as const),
 }));
 const formats = new Map<string, Intl.NumberFormat>();
+// Match the soft category palette in the Excel Workbook demo.
+const workbookTones = {
+  green: ['#dcf3e5', '#11633c'],
+  blue: ['#ddeafe', '#1e4fa8'],
+  pink: ['#fbe1ec', '#9b1f55'],
+  amber: ['#fcefc9', '#8a5300'],
+  purple: ['#eae4fd', '#5b33b6'],
+  teal: ['#d6f2ee', '#0f5f57'],
+  gray: ['#ecedf0', '#374151'],
+} as const;
+const transactionTones: Partial<Record<string, keyof typeof workbookTones>> = {
+  'Capital expenditure': 'teal',
+  'Disposal at carrying value': 'teal',
+  'Loan repayment': 'purple',
+  'Loan proceeds': 'purple',
+  Dividend: 'purple',
+  'Customer invoice': 'blue',
+  'Customer receipt': 'green',
+  'Interest receipt': 'green',
+  'Stock purchase': 'amber',
+  'Supplier payment': 'amber',
+  'Cash disbursement': 'amber',
+  'Expense accrual': 'amber',
+  'Campaign true-up': 'pink',
+};
 const fields = [
   ['date', 'Date', 108],
   ['journalId', 'Journal entry', 155],
-  ['type', 'Type', 116],
+  ['type', 'Type', 158],
   ['account', 'Account', 183],
   ['debit', 'Debit', 116],
   ['credit', 'Credit', 116],
@@ -217,8 +243,17 @@ const columns = computed<ColumnRegular[]>(() =>
     if (prop === 'type')
       return {
         ...base,
-        cellTemplate: (h, { value }) =>
-          value == null ? '' : renderBadgeValue(h, { value }),
+        cellTemplate: (h, { value }) => {
+          if (value == null) return '';
+          const [background, foreground] =
+            workbookTones[transactionTones[String(value)] ?? 'gray'];
+          return renderBadgeValue(h, {
+            value,
+            backgroundColor: `light-dark(${background}, color-mix(in srgb, ${foreground} 30%, var(--rv-ui-surface)))`,
+            color: `light-dark(${foreground}, ${background})`,
+            classes: { 'ledger-type-badge': true },
+          });
+        },
       };
     if (!amount) return base;
     return {
@@ -447,8 +482,13 @@ function changeDatePin(pinDate: boolean) {
 }
 
 function applySearch() {
-  updateWorkspace({ search: input.value.trim() });
+  const query = input.value.trim();
+  if (query !== search.value) updateWorkspace({ search: query });
 }
+watch(input, (_, __, onCleanup) => {
+  const timer = setTimeout(applySearch, 250);
+  onCleanup(() => clearTimeout(timer));
+});
 
 function changeDataset(value: unknown) {
   const dataset = datasets.find((choice) => choice.value === value);
@@ -534,6 +574,7 @@ async function exportBook() {
         :model-value="account"
         class="ledger-account-filter"
         label="Account"
+        borderless
         :source="ledgerAccountChoices"
         search
         @update:model-value="updateWorkspace({ account: $event })"
@@ -546,12 +587,12 @@ async function exportBook() {
           aria-label="Search ledger"
           placeholder="Search ledger"
         />
-        <UiButton size="compact" type="submit">Search</UiButton>
       </form>
       <FinancialPopover
         ref="ledgerActions"
         v-model:open="actionsOpen"
         label="Ledger options"
+        borderless
       >
         <template #trigger>Options</template>
         <div class="fr-menu-content">
@@ -600,11 +641,6 @@ async function exportBook() {
         </div>
       </FinancialPopover>
     </div>
-    <p v-if="remoteMode" class="ledger-note">
-      Browser data-provider simulation. Source journals are sampled or split
-      into balanced postings for scale testing. Each page contains the posting
-      lines that match the report scope, account, and search filters.
-    </p>
     <p v-if="error" class="ledger-note" role="alert">
       {{ error }}
       <UiButton
@@ -615,16 +651,6 @@ async function exportBook() {
       >
         Retry
       </UiButton>
-    </p>
-    <p class="ledger-note ledger-status" role="status">
-      {{
-        loading
-          ? 'Loading ledger blocks…'
-          : `${postingCount.toLocaleString()} ${postingCount === 1 ? 'posting' : 'postings'}`
-      }}
-      <template v-if="!loading && !postingCount">
-        · No postings match these filters.</template
-      >
     </p>
     <div
       class="ledger-context"
@@ -644,12 +670,18 @@ async function exportBook() {
         >
         <div class="ledger-context-actions">
           <UiStatusBadge
+            className="ledger-balance-badge"
             :tone="journalBalanced ? 'success' : 'warning'"
             :label="
               journalBalanced ? 'Debits equal credits' : 'Journal needs review'
             "
           />
-          <UiButton size="compact" type="button" @click="inspectPosting">
+          <UiButton
+            size="compact"
+            variant="ghost"
+            type="button"
+            @click="inspectPosting"
+          >
             Inspect journal
           </UiButton>
         </div>
@@ -696,37 +728,50 @@ async function exportBook() {
       @aftergridinit="initializeLayout($event, 'book')"
       @beforecellfocus="setFocus"
     />
-    <div
-      v-if="!remoteMode && rows.length"
-      class="fr-status ledger-totals"
-      role="group"
-      :aria-label="
-        filterActive ? 'Filtered posting totals' : 'Book scope reconciliation'
-      "
-    >
-      <span
-        >{{ filterActive ? 'Filtered postings' : 'Book scope' }} ·
-        {{ ledgerCurrency }}</span
+    <footer class="ledger-footer fr-status">
+      <UiSpinner v-if="loading" label="Loading ledger blocks…" />
+      <p v-else class="ledger-note ledger-status" role="status">
+        {{ postingCount.toLocaleString() }}
+        {{ postingCount === 1 ? 'posting' : 'postings' }}
+        <template v-if="!postingCount"
+          >· No postings match these filters.</template
+        >
+      </p>
+      <p v-if="remoteMode" class="ledger-note ledger-simulation">
+        Browser data-provider simulation
+      </p>
+      <div
+        v-if="!remoteMode && rows.length"
+        class="ledger-totals"
+        role="group"
+        :aria-label="
+          filterActive ? 'Filtered posting totals' : 'Book scope reconciliation'
+        "
       >
-      <span
-        >Debit
-        <strong>{{
-          formatAmount(bookTotals.debit, ledgerCurrency)
-        }}</strong></span
-      >
-      <span
-        >Credit
-        <strong>{{
-          formatAmount(bookTotals.credit, ledgerCurrency)
-        }}</strong></span
-      >
-      <span v-if="bookTotals.debit !== bookTotals.credit"
-        >Net
-        <strong>{{
-          formatAmount(bookTotals.debit - bookTotals.credit, ledgerCurrency)
-        }}</strong></span
-      >
-    </div>
+        <span
+          >{{ filterActive ? 'Filtered postings' : 'Book scope' }} ·
+          {{ ledgerCurrency }}</span
+        >
+        <span
+          >Debit
+          <strong>{{
+            formatAmount(bookTotals.debit, ledgerCurrency)
+          }}</strong></span
+        >
+        <span
+          >Credit
+          <strong>{{
+            formatAmount(bookTotals.credit, ledgerCurrency)
+          }}</strong></span
+        >
+        <span v-if="bookTotals.debit !== bookTotals.credit"
+          >Net
+          <strong>{{
+            formatAmount(bookTotals.debit - bookTotals.credit, ledgerCurrency)
+          }}</strong></span
+        >
+      </div>
+    </footer>
     <aside
       v-if="journalOpen && selected"
       ref="journalDetails"
@@ -774,6 +819,7 @@ async function exportBook() {
           }}</strong></span
         >
         <UiStatusBadge
+          className="ledger-balance-badge"
           :tone="journalBalanced ? 'success' : 'warning'"
           :label="
             journalBalanced ? 'Debits equal credits' : 'Journal needs review'
@@ -841,12 +887,28 @@ async function exportBook() {
   color: var(--vp-c-text-2);
 }
 .ledger-totals {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 13px;
   justify-content: flex-end;
-  overflow-x: auto;
-  white-space: nowrap;
+  margin-inline-start: auto;
 }
 .ledger-status {
-  min-height: 22px;
+  flex: none;
+  padding-inline: 0;
+}
+.ledger-footer {
+  flex-wrap: wrap;
+  gap: 3px 12px;
+}
+.ledger-simulation {
+  margin-inline-start: auto;
+}
+.ledger-footer strong,
+.ledger-context strong,
+.journal-title strong {
+  font-weight: 500;
 }
 .ledger-context,
 .ledger-context-actions,
@@ -857,7 +919,7 @@ async function exportBook() {
 }
 .ledger-context {
   flex-wrap: wrap;
-  min-height: 40px;
+  min-height: 33px;
   padding: 5px 8px;
   border-block: 1px solid var(--fr-line);
   font-size: 12px;
@@ -883,6 +945,18 @@ async function exportBook() {
   justify-content: flex-end;
   margin-block-start: 8px;
 }
+.financial-ledger :deep(.ledger-balance-badge) {
+  gap: 4px;
+  padding: 2px 6px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.financial-ledger :deep(.ledger-balance-badge .rv-status-feedback__icon) {
+  inline-size: 11px;
+  block-size: 11px;
+}
 .ledger-grid {
   min-height: 330px;
   flex: 1;
@@ -891,6 +965,20 @@ async function exportBook() {
 .ledger-grid :deep(.ledger-amount) {
   text-align: right;
   font-variant-numeric: tabular-nums;
+}
+.ledger-grid :deep(.ledger-type-badge) {
+  display: inline-block;
+  max-width: 100%;
+  height: 17px;
+  padding: 0 7px;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 17px;
+  letter-spacing: normal;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+  white-space: nowrap;
 }
 .journal-details {
   border-top: 1px solid var(--vp-c-divider);

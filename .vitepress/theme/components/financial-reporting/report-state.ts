@@ -61,6 +61,7 @@ export interface Preferences {
   widths: Record<string, number>;
 }
 
+export const DEFAULT_VARIANCE_THRESHOLD = 5;
 export const DEFAULT_COLLAPSED = ['cost-of-revenue', 'research', 'admin'];
 const defaults: Preferences = {
   mode: 'quarterly',
@@ -78,7 +79,7 @@ const defaults: Preferences = {
   zeroAsDash: true,
   varianceMode: 'highlight',
   pinLastPeriod: false,
-  threshold: 5,
+  threshold: DEFAULT_VARIANCE_THRESHOLD,
   hidden: [],
   collapsed: DEFAULT_COLLAPSED,
   widths: {},

@@ -2,7 +2,7 @@
   <RevoUiSection product="excel" class="excel-ui-section" />
   <HomeFaq
     id="excel-data-grid-faq"
-    class="excel-faq-section"
+    class="excel-faq-section rg-faq-section--band"
     :section="faqSection"
     answers-are-html
   />
@@ -44,6 +44,8 @@ const faqSection = computed(() => ({
 
 <style scoped>
 .excel-faq-section {
+  --rg-faq-band-bg: var(--xl-bg);
+  --rg-faq-band-border: var(--xl-line-soft);
   --rg-font-green: var(--xl-accent);
   --rg-text: var(--xl-text);
   --rg-text-2: var(--xl-muted);

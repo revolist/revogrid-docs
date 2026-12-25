@@ -22,6 +22,10 @@ import {
   type GridChartsPluginConfig,
 } from '@revolist/charts/grid';
 
+import FinancialReportLoader from './FinancialReportLoader.vue';
+
+const loadingLabel = 'Loading chart…';
+
 const props = defineProps<{
   grid: HTMLRevoGridElement;
   series: { prop: string; label: string }[];
@@ -35,6 +39,25 @@ const accounts = computed(() => dataset.value?.categories ?? []);
 const columns = computed(() =>
   accounts.value.length ? (dataset.value?.series ?? []) : [],
 );
+const monthlyPeriod = (prop: unknown) =>
+  /^\d{4}-\d{2}(?=:)/.exec(String(prop))?.[0];
+const monthFormat = new Intl.DateTimeFormat('en', {
+  month: 'short',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+const monthLabel = (month: string) =>
+  monthFormat.format(new Date(`${month}-01`));
+const periodCaption = computed(() => {
+  const months = columns.value.flatMap(({ prop }) => {
+    const month = monthlyPeriod(prop);
+    return month ? [month] : [];
+  });
+  if (!months.length) return '';
+  const first = monthLabel(months[0]);
+  const last = monthLabel(months.at(-1)!);
+  return first === last ? first : `${first} to ${last}`;
+});
 const ratioLabels = computed(
   () =>
     new Set(
@@ -87,7 +110,7 @@ async function draw() {
     status.value = 'Show a numeric column to chart its values.';
     return;
   }
-  status.value = 'Loading chart…';
+  status.value = loadingLabel;
   try {
     const [runtime, plugins] = await Promise.all([
       import('@revolist/charts'),
@@ -97,7 +120,46 @@ async function draw() {
     const plugin = plugins.find((item) => item instanceof GridChartsPlugin);
     if (!plugin) throw new Error('Grid charts plugin is unavailable.');
     configuration = {
-      runtime,
+      runtime: {
+        createChart: runtime.createChart,
+        createChartDataset(rows, mapping) {
+          const selection = runtime.createChartDataset(rows, mapping);
+          if (revision === id) dataset.value = selection;
+          const months = selection.series.map(({ prop }) =>
+            monthlyPeriod(prop),
+          );
+          if (
+            !months.every(Boolean) ||
+            new Set(months).size < 2 ||
+            !selection.categories.length
+          ) {
+            return selection;
+          }
+          const oneMeasure =
+            new Set(
+              selection.series.map(({ prop }) =>
+                String(prop).split(':').at(-1),
+              ),
+            ).size === 1;
+          const records = selection.series.map((series, column) => ({
+            key: series.id,
+            label: oneMeasure ? monthLabel(months[column]!) : series.label,
+            ...Object.fromEntries(
+              selection.categories.map((_, account) => [
+                `account${account}`,
+                selection.values[account][column],
+              ]),
+            ),
+          }));
+          return runtime.createChartDataset(records, {
+            category: { field: 'key', label: 'label' },
+            series: selection.categories.map(({ label }, account) => ({
+              field: `account${account}`,
+              label,
+            })),
+          });
+        },
+      },
       charts: [
         {
           container: container.value,
@@ -105,16 +167,12 @@ async function draw() {
           theme: props.dark ? 'dark' : 'light',
           scope: 'selection',
           mapping: { category: { prop: 'label' }, series: props.series },
-          onChange: ({ dataset: current }) => {
-            if (revision === id) dataset.value = current;
-          },
         },
       ],
     };
     props.grid.gridCharts = configuration;
     await plugin.ready;
     if (revision === id) {
-      dataset.value = plugin.connections[0]?.chart.getDataset();
       status.value = '';
     }
   } catch {
@@ -139,7 +197,10 @@ onBeforeUnmount(() => {
     data-fr-keep-grid-range
   >
     <header class="fr-chart-header">
-      <strong>Selected values</strong>
+      <div class="fr-selection-chart-title">
+        <strong>Chart of the selection</strong>
+        <span v-if="periodCaption">{{ periodCaption }}</span>
+      </div>
       <UiSegmentedControl
         :value="type"
         :options="types"
@@ -156,7 +217,11 @@ onBeforeUnmount(() => {
         ><UiSvgIcon :svg="closeIcon" :size="14"
       /></UiIconButton>
     </header>
-    <p v-if="status" role="status">{{ status }}</p>
+    <FinancialReportLoader
+      v-if="status === loadingLabel"
+      :label="loadingLabel"
+    />
+    <p v-else-if="status" role="status">{{ status }}</p>
     <div class="fr-selection-chart-body">
       <aside class="fr-selection-chart-rail" aria-label="Chart selection">
         <template v-if="accounts.length">
@@ -199,8 +264,18 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.fr-selection-chart .fr-chart-header > strong {
+.fr-selection-chart-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
   flex: 1;
+}
+.fr-selection-chart-title strong {
+  font-weight: 500;
+}
+.fr-selection-chart-title span {
+  color: var(--fr-muted);
+  font-size: 11px;
 }
 .fr-selection-chart-body {
   display: flex;

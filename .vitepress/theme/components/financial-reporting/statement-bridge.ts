@@ -2,7 +2,11 @@ import { explainStatement } from './finance/explanation.ts';
 import type { ReportRow } from './finance/types.ts';
 
 export type BridgeKind = 'variance' | 'cash';
-export type BridgeStep = { label: string; cents: number };
+export type BridgeStep = {
+  label: string;
+  cents: number;
+  favorable?: boolean;
+};
 export type BridgeData = {
   account: string;
   summary: BridgeStep[];
@@ -10,11 +14,11 @@ export type BridgeData = {
 };
 
 const cashMovements = [
-  'operating-activities',
-  'investing-activities',
-  'financing-activities',
-  'fx-effect',
-];
+  ['operating-activities', 'Operating'],
+  ['investing-activities', 'Investing'],
+  ['financing-activities', 'Financing'],
+  ['fx-effect', 'Exchange rates'],
+] as const;
 
 export function makeStatementBridge(
   rows: readonly ReportRow[],
@@ -30,11 +34,10 @@ export function makeStatementBridge(
     if (opening == null || closing == null) return;
 
     const movements: BridgeStep[] = [];
-    for (const id of cashMovements) {
-      const row = byId.get(id);
-      const cents = row?.cells[periodId]?.actual;
-      if (!row || cents == null) return;
-      movements.push({ label: row.label, cents });
+    for (const [id, label] of cashMovements) {
+      const cents = byId.get(id)?.cells[periodId]?.actual;
+      if (cents == null) return;
+      movements.push({ label, cents, favorable: cents >= 0 });
     }
     const movement = movements.reduce((sum, step) => sum + step.cents, 0);
     if (opening + movement !== closing) return;
@@ -83,7 +86,16 @@ export function makeStatementBridge(
       difference,
     ],
     steps: [
-      ...drivers.map(({ label, value }) => ({ label, cents: value })),
+      ...drivers.map(({ label, value }) => ({
+        label,
+        cents: value,
+        favorable:
+          subtotal.polarity === 'neutral'
+            ? undefined
+            : subtotal.polarity === 'lower'
+              ? value <= 0
+              : value >= 0,
+      })),
       difference,
     ],
   };

@@ -70,9 +70,9 @@ async function focus(page, rowId, startProp, endProp = startProp) {
   await grid(page).evaluate(
     async (element, { rowId, startProp, endProp }) => {
       const rows = await element.getSource();
-      const columns = (await element.getColumns()).filter(
-        (column) => !column.pin,
-      );
+      const store = await element.getColumnStore('rgCol');
+      const source = store.get('source');
+      const columns = store.get('items').map((index) => source[index]);
       const y = rows.findIndex((row) => row.id === rowId);
       const x = columns.findIndex((column) => column.prop === startProp);
       const x1 = columns.findIndex((column) => column.prop === endProp);

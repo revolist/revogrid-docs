@@ -17,8 +17,13 @@ const props = defineProps<{
   dark: boolean;
   data?: BridgeData;
   kind: BridgeKind;
+  standalone?: boolean;
 }>();
 const emit = defineEmits<{ close: [] }>();
+const compactAmount = new Intl.NumberFormat('en-US', {
+  notation: 'compact',
+  maximumFractionDigits: 1,
+});
 const host = ref<HTMLDivElement>();
 const error = ref(false);
 const metrics = computed(() =>
@@ -53,11 +58,38 @@ async function draw() {
     const closing = dataset.categories.at(-1);
     if (closing) closing.kind = 'grandTotal';
     delete dataset.analyticalFrame;
+    const colors = getComputedStyle(host.value);
+    const favorable = colors.getPropertyValue('--fr-up').trim();
+    const unfavorable = colors.getPropertyValue('--fr-down').trim();
+    const total = colors.getPropertyValue('--fr-muted').trim();
     const instance = await createChart({
       container: host.value,
       chartType: 'waterfall',
       theme: props.dark ? 'dark' : 'light',
       presentation: { legendPosition: 'none' },
+      rendererOptions: {
+        labels: {
+          formatter: ({ kind, axis, value }) =>
+            kind === 'axisTick' && axis === 'y' && value != null
+              ? compactAmount.format(value)
+              : undefined,
+        },
+        elements: {
+          formatter: ({ kind, categoryIndex }) => {
+            if (kind !== 'mark' || categoryIndex === undefined) return;
+            const step = steps[categoryIndex];
+            if (!step) return;
+            return {
+              fill:
+                step.favorable === undefined
+                  ? total
+                  : step.favorable
+                    ? favorable
+                    : unfavorable,
+            };
+          },
+        },
+      },
       dataset,
     });
     if (revision === id) chart = instance;
@@ -83,6 +115,7 @@ onBeforeUnmount(() => {
         {{ currency }}</span
       >
       <UiIconButton
+        v-if="!standalone"
         size="compact"
         variant="ghost"
         label="Close bridge"
@@ -98,11 +131,11 @@ onBeforeUnmount(() => {
     <div v-show="data && !error" class="fr-bridge-body">
       <aside class="fr-bridge-rail" aria-label="Bridge totals">
         <UiMetricPanel :items="metrics" label="Bridge values" />
-        <p v-if="kind === 'variance'">
+        <p v-if="kind === 'variance' && !standalone">
           Select a subtotal such as EBITDA and a period. The bars show which
           accounts drove the difference.
         </p>
-        <p v-else>
+        <p v-else-if="kind === 'cash'">
           Select a period to see how operating, investing, financing and
           exchange rate movements changed cash.
         </p>
@@ -117,6 +150,9 @@ onBeforeUnmount(() => {
   display: flex;
   flex: 1;
   min-height: 0;
+}
+.fr-bridge .fr-chart-header strong {
+  font-weight: 500;
 }
 .fr-bridge-rail {
   flex: 0 0 230px;
@@ -143,6 +179,7 @@ onBeforeUnmount(() => {
 }
 .fr-bridge-rail :deep(.rv-metric-tile__value) {
   font-size: inherit;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
 .fr-bridge-rail p {

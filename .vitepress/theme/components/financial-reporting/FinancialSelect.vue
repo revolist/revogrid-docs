@@ -8,6 +8,7 @@ const props = defineProps<{
   source: readonly { value: T; label: string; disabled?: boolean }[];
   portalTarget?: HTMLElement | null;
   search?: boolean;
+  borderless?: boolean;
 }>();
 const options = computed(() => [...props.source]);
 
@@ -20,6 +21,7 @@ function select(value: unknown) {
 <template>
   <UiDropdown
     class="rv-select fr-select"
+    :class="{ 'fr-select--borderless': borderless }"
     :value="model"
     :source="options"
     :trigger-attributes="{ 'data-value': String(model) }"

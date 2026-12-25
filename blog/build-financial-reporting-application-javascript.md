@@ -58,7 +58,7 @@ Actual Advertising is $966,100.15, $81,499.55 above plan. The difference is nume
 
 ## Reproduce the integration
 
-- [Read the capability audit](/demo/financial-reporting-capabilities) for the application’s RevoGrid APIs and integration boundaries.
+- [Read the capability audit](/guide/financial-reporting-capabilities) for the application’s RevoGrid APIs and integration boundaries.
 - [Open the Vue wrapper starter](/guide/demos/vue/vue3-datagrid), [React starter](/guide/demos/react/react-datagrid), or [Angular starter](/guide/demos/angular/angular-datagrid) to render the same typed columns and source in your preferred framework.
 - [Edit forecasts and build financial pivots](/blog/financial-forecasting-pivot-javascript) for the planning model and aggregate margins.
 - [Build a ledger and export a reporting workbook](/blog/financial-ledger-excel-export-javascript) for the data provider and export path.

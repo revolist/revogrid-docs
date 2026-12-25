@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, ref } from 'vue';
 import { ProgressBar as UiProgressBar } from '@revolist/ui/vue';
 import RevoGrid, { useTemplates } from '@revolist/vue3-datagrid';
 import {
@@ -11,72 +11,27 @@ import {
 import type { CellTemplateProp, ColumnRegular } from '@revolist/revogrid';
 import FinancialSelect from './FinancialSelect.vue';
 import { ENTITIES } from './finance';
-import { readLocal, writeLocal } from './report-state';
+import {
+  closeSchedule,
+  closeStatuses,
+  type CloseStatus,
+} from './close-schedule';
 import '@revolist/gantt/styles.css';
 
 const props = defineProps<{
   dark: boolean;
   entities: readonly string[];
   year: number;
+  summaryTarget?: HTMLElement;
 }>();
-const statuses = ['Planned', 'In progress', 'Late', 'Done'] as const;
-type Status = (typeof statuses)[number];
-const statusOptions = statuses.map((value) => ({ value, label: value }));
-const statusColors: Record<Status, string> = {
+const statusOptions = closeStatuses.map((value) => ({ value, label: value }));
+const statusColors: Record<CloseStatus, string> = {
   Planned: '#5f6773',
   'In progress': '#1a7f52',
   Late: '#b0380f',
   Done: '#1a7f52',
 };
 
-const schedule = [
-  ['ap', 'Close accounts payable', 'Accounts payable', 0, 0, 'Done'],
-  ['ar', 'Close accounts receivable', 'Accounts receivable', 0, 0, 'Done'],
-  ['payroll', 'Post payroll journals', 'Payroll', 0, 1, 'Done'],
-  ['assets', 'Post depreciation', 'Fixed assets', 1, 1, 'Done'],
-  ['lock', 'Subledgers locked', 'Controller', 2, 2, 'Done'],
-  ['cash', 'Reconcile cash to bank', 'Treasury', 1, 2, 'Done'],
-  ['accrual', 'Book expense accruals', 'General ledger', 2, 3, 'In progress'],
-  [
-    'vendor',
-    'Review exceptional vendor accrual',
-    'General ledger',
-    2,
-    3,
-    'Late',
-    'de',
-  ],
-  ['revenue', 'Recognize deferred revenue', 'Revenue', 2, 4, 'In progress'],
-  [
-    'intercompany',
-    'Match intercompany balances',
-    'Group accounting',
-    3,
-    4,
-    'In progress',
-  ],
-  [
-    'currency',
-    'Revalue foreign currency balances',
-    'Treasury',
-    3,
-    4,
-    'Planned',
-  ],
-  [
-    'consolidate',
-    'Translate and consolidate',
-    'Group accounting',
-    4,
-    5,
-    'Planned',
-  ],
-  ['tax', 'Book income tax provision', 'Tax', 5, 5, 'Planned'],
-  ['variance', 'Analyze variances to budget', 'Planning', 5, 6, 'Planned'],
-  ['review', 'Controller review', 'Controller', 6, 6, 'Planned'],
-  ['signoff', 'Finance director sign-off', 'Finance director', 7, 7, 'Planned'],
-  ['issue', 'Board pack issued', 'Planning', 7, 7, 'Planned'],
-] as const;
 const phases = [
   { id: 'subledgers', name: 'Subledgers', startTask: 'ap' },
   {
@@ -98,21 +53,18 @@ const phases = [
 ] as const;
 const plugins = [GanttPlugin];
 const workspace = ref<HTMLElement>();
-const storedStatuses = readLocal<unknown>('period-close-status', {});
-const overrides = ref<Record<string, Status>>(
-  storedStatuses && typeof storedStatuses === 'object'
-    ? Object.fromEntries(
-        Object.entries(storedStatuses).filter(
-          (entry): entry is [string, Status] =>
-            statuses.includes(entry[1] as Status),
-        ),
-      )
-    : {},
-);
-watch(overrides, (value) => writeLocal('period-close-status', value));
+const overrides = defineModel<Record<string, CloseStatus>>('overrides', {
+  required: true,
+});
 
 type CloseDate = NonNullable<GanttPluginConfig['statusDate']>;
 const statusIndex = 3;
+const dayMs = 86_400_000;
+const dayLabel = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'short',
+  day: 'numeric',
+  timeZone: 'UTC',
+});
 const days = computed(() => {
   const date = new Date(Date.UTC(props.year, 7, 1));
   const result: CloseDate[] = [];
@@ -123,36 +75,48 @@ const days = computed(() => {
   }
   return result;
 });
+const statusDate = computed(() => days.value[statusIndex]);
+const timelineRange = computed(() => ({
+  startDate: days.value[0],
+  endDate: days.value[days.value.length - 1],
+}));
+const futureOffset = computed(() => {
+  const start = Date.parse(timelineRange.value.startDate);
+  const end = Date.parse(timelineRange.value.endDate) + dayMs;
+  return (Date.parse(statusDate.value) - start) / (end - start);
+});
 const tasks = computed(() => {
   let phaseId = '';
-  return schedule.flatMap(([id, name, owner, start, end, initial, entity]) => {
-    const phase = phases.find(({ startTask }) => id === startTask);
-    if (phase) phaseId = phase.id;
-    if (entity && !props.entities.includes(entity)) return [];
-    const key = `${props.year}:${id}`;
-    const status = overrides.value[key] ?? initial;
-    const type = id === 'lock' || id === 'issue' ? 'milestone' : 'task';
-    return [
-      {
-        id: key,
-        parentId: `${props.year}:${phaseId}`,
-        name,
-        owner,
-        entities: entity
-          ? (ENTITIES.find((item) => item.id === entity)?.country ?? entity)
-          : props.entities.length === ENTITIES.length
-            ? 'Group'
-            : String(props.entities.length),
-        startDate: days.value[start],
-        endDate: days.value[end],
-        due: days.value[end].slice(5),
-        closeStatus: status,
-        progress: status === 'Done' ? 100 : status === 'Planned' ? 0 : 50,
-        color: statusColors[status],
-        type,
-      },
-    ];
-  });
+  return closeSchedule.flatMap(
+    ([id, name, owner, start, end, initial, entity]) => {
+      const phase = phases.find(({ startTask }) => id === startTask);
+      if (phase) phaseId = phase.id;
+      if (entity && !props.entities.includes(entity)) return [];
+      const key = `${props.year}:${id}`;
+      const status = overrides.value[key] ?? initial;
+      const type = id === 'lock' || id === 'issue' ? 'milestone' : 'task';
+      return [
+        {
+          id: key,
+          parentId: `${props.year}:${phaseId}`,
+          name,
+          owner,
+          entities: entity
+            ? (ENTITIES.find((item) => item.id === entity)?.country ?? entity)
+            : props.entities.length === ENTITIES.length
+              ? 'Group'
+              : String(props.entities.length),
+          startDate: days.value[start],
+          endDate: days.value[end],
+          due: dayLabel.format(new Date(days.value[end])),
+          closeStatus: status,
+          progress: status === 'Done' ? 100 : status === 'Planned' ? 0 : 50,
+          color: statusColors[status],
+          type,
+        },
+      ];
+    },
+  );
 });
 const rows = computed(() =>
   phases.flatMap((phase) => {
@@ -177,11 +141,6 @@ const rows = computed(() =>
     ];
   }),
 );
-const dayLabel = new Intl.DateTimeFormat('en-GB', {
-  weekday: 'short',
-  day: 'numeric',
-  timeZone: 'UTC',
-});
 const config = computed<GanttPluginConfig>(() => ({
   id: `meridian-close-${props.year}`,
   name: `July ${props.year} close`,
@@ -189,7 +148,7 @@ const config = computed<GanttPluginConfig>(() => ({
   currency: 'USD',
   timeZone: 'UTC',
   updatedAt: `${days.value[0]}T00:00:00.000Z`,
-  statusDate: days.value[statusIndex],
+  statusDate: statusDate.value,
   primaryCalendarId: 'close-week',
   fields: {
     id: 'id',
@@ -199,7 +158,7 @@ const config = computed<GanttPluginConfig>(() => ({
     progress: 'progress',
     color: 'color',
   },
-  timelineRange: { startDate: days.value[0], endDate: days.value[7] },
+  timelineRange: timelineRange.value,
   initialTimelineWidth: (width) => Math.max(width * 0.36, width - 645),
   zoom: {
     defaultLevelId: 'day-week',
@@ -207,16 +166,13 @@ const config = computed<GanttPluginConfig>(() => ({
       level.id === 'day-week'
         ? {
             ...level,
-            tickWidth: 76,
-            headerRows: level.headerRows.map((row) =>
-              row.unit === 'day'
-                ? {
-                    ...row,
-                    formatter: (date: string) =>
-                      dayLabel.format(new Date(date)),
-                  }
-                : row,
-            ),
+            tickWidth: 62,
+            headerRows: level.headerRows
+              .filter(({ unit }) => unit === 'day')
+              .map((row) => ({
+                ...row,
+                formatter: (date: string) => dayLabel.format(new Date(date)),
+              })),
           }
         : level,
     ),
@@ -227,13 +183,37 @@ const config = computed<GanttPluginConfig>(() => ({
   visuals: {
     showTaskLabels: false,
     shadeNonWorkingTime: true,
-    projectLineDate: days.value[statusIndex],
+    projectLineDate: statusDate.value,
+    taskBarContentHook: ({ h, row, defaultContent }) => {
+      if (
+        row.ganttLayout.kind !== 'task' ||
+        row.percentDone === 0 ||
+        row.percentDone === 100
+      ) {
+        return defaultContent;
+      }
+
+      // The timeline uses UTC days and renders task end dates inclusively.
+      // Keep native progress for the tooltip and shade the bar by date.
+      const start = Date.parse(row.startDate);
+      const end = Date.parse(row.endDate) + dayMs;
+      const elapsed = (Date.parse(statusDate.value) - start) / (end - start);
+      const cutoff = Math.max(0, Math.min(1, elapsed)) * 100;
+      return [
+        ...defaultContent,
+        h('span', {
+          class: 'fr-close-elapsed',
+          'aria-hidden': 'true',
+          style: { '--fr-close-cutoff': `${cutoff}%` },
+        }),
+      ];
+    },
     timeRanges: [
       {
-        id: 'close-status-day',
-        startDate: days.value[statusIndex],
-        endDate: days.value[statusIndex],
-        color: 'var(--fr-accent-soft)',
+        id: 'close-future-days',
+        startDate: statusDate.value,
+        endDate: timelineRange.value.endDate,
+        color: 'var(--fr-close-future-shade)',
       },
     ],
   },
@@ -259,7 +239,7 @@ const statusCell = useTemplates().template<CellTemplateProp>(FinancialSelect, {
     portalTarget: workspace.value,
     onMousedown: (event: MouseEvent) => event.stopPropagation(),
     onKeydown: (event: KeyboardEvent) => event.stopPropagation(),
-    'onUpdate:modelValue': (status: Status) => {
+    'onUpdate:modelValue': (status: CloseStatus) => {
       overrides.value = { ...overrides.value, [String(model.id)]: status };
     },
   }),
@@ -274,13 +254,17 @@ const columns: ColumnRegular[] = [
     name: 'Status',
     size: 124,
     cellTemplate: (h, cell, extra) =>
-      cell.model.type === 'summary'
-        ? h(
-            'span',
-            { class: 'fr-close-phase-count' },
-            `${cell.model.phaseDone} of ${cell.model.phaseTotal}`,
-          )
-        : statusCell(h, cell, extra),
+      h(
+        'div',
+        { class: 'fr-close-status-cell' },
+        cell.model.type === 'summary'
+          ? h(
+              'span',
+              { class: 'fr-close-phase-count' },
+              `${cell.model.phaseDone} of ${cell.model.phaseTotal}`,
+            )
+          : statusCell(h, cell, extra),
+      ),
   },
 ];
 const done = computed(
@@ -297,20 +281,20 @@ const late = computed(
     class="fr-close-workspace"
     aria-label="Period close plan"
   >
-    <header class="fr-statement-header">
-      <div class="fr-statement-title">
+    <Teleport :to="summaryTarget ?? 'body'" :disabled="!summaryTarget">
+      <header class="fr-close-summary">
         <h2>July {{ year }} close</h2>
         <span>Working day {{ statusIndex + 1 }} of {{ days.length }}</span>
-        <span>{{ done }} of {{ tasks.length }} tasks complete</span>
         <UiProgressBar
           :value="done"
           :max="tasks.length"
           ariaLabel="Close checklist completion"
           className="fr-close-progress"
         />
+        <span>{{ done }} of {{ tasks.length }} tasks complete</span>
         <span v-if="late" class="fr-kpi-bad">{{ late }} late</span>
-      </div>
-    </header>
+      </header>
+    </Teleport>
     <RevoGrid
       :key="year"
       :plugins="plugins"
@@ -318,7 +302,7 @@ const late = computed(
       :source="rows"
       :gantt.prop="config"
       :theme="dark ? 'darkCompact' : 'compact'"
-      :row-size="30"
+      :row-size="27"
       resize
       hide-attribution
       aria-label="July close timeline"
@@ -343,23 +327,93 @@ const late = computed(
   width: 100%;
 }
 .fr-close-workspace :deep(revo-grid.gantt-plugin) {
+  --gantt-task-height: 7px;
   --gantt-summary-bg: var(--fr-muted);
   --gantt-project-line: var(--fr-accent);
+  --fr-close-future-shade: color-mix(in srgb, var(--fr-text) 8%, transparent);
 }
-.fr-close-workspace .fr-statement-header {
+/* Stack the gray band above the task bars and the status line above the band. */
+.fr-close-workspace :deep(.gantt-native-background) {
+  z-index: auto !important;
+}
+.fr-close-workspace :deep(.gantt-timeline-background-layer-root),
+.fr-close-workspace :deep(.gantt-timeline-background-layer) {
+  z-index: auto;
+}
+.fr-close-workspace :deep(.gantt-background__range--time) {
+  z-index: 4;
+  opacity: 1;
+  backdrop-filter: grayscale(1);
+}
+.fr-close-workspace :deep(.gantt-background__project-line) {
+  z-index: 5;
+}
+.fr-close-workspace :deep(.gantt-header)::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: calc(var(--gantt-timeline-width) * v-bind(futureOffset));
+  inline-size: calc(var(--gantt-timeline-width) * (1 - v-bind(futureOffset)));
+  z-index: 3;
+  background: var(--fr-close-future-shade);
+  backdrop-filter: grayscale(1);
+  pointer-events: none;
+}
+.fr-close-workspace :deep(revo-grid.gantt-plugin .gantt-bar--task) {
+  min-height: var(--gantt-task-height);
+}
+.fr-close-workspace
+  :deep(.gantt-bar--task:has(> .fr-close-elapsed) > .gantt-bar__progress) {
+  visibility: hidden;
+}
+.fr-close-workspace :deep(.fr-close-elapsed) {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    to right,
+    var(--gantt-bar-color) var(--fr-close-cutoff),
+    transparent var(--fr-close-cutoff)
+  );
+  pointer-events: none;
+}
+.fr-close-workspace :deep(revo-grid.gantt-plugin .gantt-bar--milestone) {
+  width: var(--gantt-task-height);
+  height: var(--gantt-task-height);
+}
+.fr-close-summary {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
-  min-height: 40px;
+  gap: 2px 8px;
+  color: var(--fr-muted);
+  font-size: 11px;
 }
-.fr-close-workspace :deep(.fr-close-progress) {
+.fr-close-summary h2 {
+  color: var(--fr-text);
+  font-size: 13px;
+}
+.fr-close-summary h2 {
+  font-weight: 500;
+}
+.fr-close-summary :deep(.fr-close-progress) {
   width: 84px;
   --rv-progress-bar-fill: var(--fr-accent);
 }
+.fr-close-workspace :deep(.fr-close-status-cell) {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
 .fr-close-workspace :deep(.fr-close-status) {
   max-width: 100%;
-  --rv-control-height: 23px;
+  --rv-control-height: 21px;
 }
 .fr-close-workspace :deep(.fr-close-phase-count) {
   color: var(--fr-muted);
+  font-size: 11px;
   font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
 </style>

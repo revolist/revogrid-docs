@@ -262,6 +262,7 @@ html:has(.demo-page-class) {
 
 :root {
   --rg-green: var(--vp-c-brand-3);
+  --rg-showcase-rail: #0d1210;
   --rg-font-green: var(--vp-badge-tip-text);
   --rg-green-dim: var(--vp-c-brand-2);
   --rg-green-bg: color-mix(in srgb, var(--rg-green) 8%, transparent);

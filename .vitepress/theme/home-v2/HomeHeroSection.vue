@@ -1,6 +1,6 @@
 <template>
   <section
-    class="rg-hero"
+    class="rg-hero rg-hero-dotted"
     :class="{ 'rg-hero-framework-page': frameworkId }"
     :style="frameworkColors"
     aria-labelledby="rg-hero-title"
@@ -8,7 +8,7 @@
     @focusout="onHeroFocusOut"
   >
     <div class="rg-container rg-hero-grid">
-      <div class="rg-hero-copy">
+      <div class="rg-hero-copy rg-hero-intro">
         <div v-if="frameworkDetails" class="rg-hero-framework-label">
           <span class="rg-hero-framework-icon">
             <img
@@ -35,7 +35,7 @@
         />
         <p class="rg-hero-sub">
           <span v-if="hero?.benchmarkClaim" class="rg-hero-performance">
-            <a :href="linkOf('/benchmarks#Results')">{{
+            <a class="rg-hero-lead" :href="linkOf('/benchmarks#Results')">{{
               hero.benchmarkClaim
             }}</a><br />
           </span>
@@ -138,6 +138,7 @@ import { computed, defineAsyncComponent, ref } from 'vue';
 import { getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs';
 import { VPButton } from 'vitepress/theme';
 import '@revolist/ui/styles.css';
+import './hero/hero-intro.css';
 import HomeChevron from './HomeChevron.vue';
 import FrameworkHeroPreview from './hero/FrameworkHeroPreview.vue';
 import {
@@ -277,32 +278,7 @@ async function copyInstallCommand() {
 }
 
 .rg-hero {
-  position: relative;
-  isolation: isolate;
   padding: 56px 0 28px;
-}
-
-.rg-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    rgb(15 23 42 / 16%) 1.2px,
-    transparent 1.2px
-  );
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to top, #000, transparent);
-}
-
-.dark .rg-hero::before {
-  background-image: radial-gradient(
-    circle,
-    rgb(255 255 255 / 16%) 1.2px,
-    transparent 1.2px
-  );
 }
 
 .rg-hero-grid {
@@ -318,47 +294,13 @@ async function copyInstallCommand() {
   text-align: center;
 }
 
-.rg-hero-eyebrow {
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-}
-
-.rg-hero-sub {
-  max-width: 820px;
-  margin: auto;
-  color: var(--vp-c-text-2);
-  font-size: 16px;
-  line-height: 1.8;
-  padding: 10px 0;
-}
-
 .rg-hero-performance a {
-  color: var(--vp-c-text-1);
   font-weight: inherit;
   text-decoration: none;
 }
 
-.rg-actions,
 .rg-frameworks {
   justify-content: center;
-}
-
-.rg-actions {
-  gap: 12px;
-  margin: 16px 0;
-}
-
-.rg-actions :deep(.VPButton) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.rg-frameworks {
   margin-top: 0;
   gap: 8px 18px;
 }
@@ -415,19 +357,6 @@ async function copyInstallCommand() {
     padding-bottom: 0;
   }
 
-  .rg-hero-sub {
-    font-size: 16px;
-  }
-  .rg-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .rg-actions :deep(.VPButton) {
-    min-height: 44px;
-    padding-inline: 8px;
-    font-size: 12px;
-  }
   .rg-hero-tertiary {
     grid-column: 1 / -1;
   }

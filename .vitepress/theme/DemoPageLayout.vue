@@ -1107,6 +1107,11 @@ $max-content-width: 1240px;
     border-radius: var(--demo-panel-content-radius);
     background: var(--vp-c-bg);
   }
+
+  .demo-page-layout--embedded
+    :deep(.financial-reporting-shell > .demo-shell__body) {
+    border: 0;
+  }
 }
 @media (min-width: 651px) {
   .demo-page-layout--embedded :deep(.workbench-header-host-actions) {

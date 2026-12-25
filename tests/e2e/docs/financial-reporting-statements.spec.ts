@@ -43,9 +43,9 @@ async function selectCell(
     async (node, { id, prop, endProp, endId }) => {
       const element = node as HTMLRevoGridElement;
       const rows = await element.getSource();
-      const columns = (await element.getColumns()).filter(
-        (column) => !column.pin,
-      );
+      const store = await element.getColumnStore('rgCol');
+      const source = store.get('source');
+      const columns = store.get('items').map((index) => source[index]);
       const y = rows.findIndex((row) => row.id === id);
       const x = columns.findIndex((column) => column.prop === prop);
       const x1 = columns.findIndex((column) => column.prop === endProp);
@@ -138,6 +138,19 @@ test('quarterly advertising actual reconciles to filtered postings and a complet
   await expect(panel.getByRole('status')).toContainText(
     formatValue(total, { currency: 'USD', decimals: 2 }),
   );
+  const breakdown = panel.getByRole('region', { name: 'Posting breakdown' });
+  await expect(breakdown.locator('.fr-drill-group-amount').first()).toHaveCSS(
+    'font-weight',
+    '400',
+  );
+  const resize = panel.getByRole('separator', {
+    name: 'Resize posting breakdown',
+  });
+  const originalWidth = (await breakdown.boundingBox())!.width;
+  await resize.press('ArrowRight');
+  await expect
+    .poll(async () => (await breakdown.boundingBox())?.width)
+    .toBeGreaterThan(originalWidth);
   const first = drillRows[0];
   const vendor = panel.getByRole('textbox', {
     name: 'Vendor, reference or journal',
@@ -177,12 +190,20 @@ test('variance drill retains actual and budget and calculated ratio exposes inpu
   let panel = await inspect(page, 'revenue', 'q2:variance');
   const drivers = panel.getByRole('region', { name: 'What drives it' });
   await expect(drivers.getByRole('button').first()).toBeVisible();
+  const trend = panel.getByRole('region', { name: 'Monthly comparison trend' });
+  await expect(trend.getByRole('heading')).toContainText(
+    'Jul 2025 to Jun 2026',
+  );
   await expect(
-    panel
-      .getByRole('region', { name: 'Monthly comparison trend' })
-      .locator('svg, canvas')
-      .first(),
-  ).toBeVisible();
+    trend.locator('[data-pivot-chart-combination-mark="column"]'),
+  ).toHaveCount(12);
+  await expect(
+    trend.locator('[data-pivot-chart-combination-line]'),
+  ).toHaveAttribute('stroke-dasharray', /\d/);
+  await expect(panel.locator('.fr-drill-grid')).toHaveCSS(
+    'min-height',
+    '250px',
+  );
   const equation = panel.getByRole('group', { name: 'Calculation equation' });
   await expect(
     equation.getByRole('button', { name: /^Actual/ }),
@@ -589,7 +610,7 @@ async function openEuroExports(page: Page) {
     await option('EUR').click();
     await option('Thousands').click();
   });
-  await menu(statement(page), 'Export').click();
+  await menu(page, 'Export').click();
 }
 
 test('native statement XLSX preserves unscaled values as numbers', async ({
@@ -598,7 +619,7 @@ test('native statement XLSX preserves unscaled values as numbers', async ({
   await openEuroExports(page);
   const [current] = await Promise.all([
     page.waitForEvent('download', { timeout: 12_000 }),
-    page.getByRole('button', { name: 'Visible statement (.xlsx)' }).click(),
+    page.getByRole('button', { name: 'Current report .xlsx' }).click(),
   ]);
   const path = (await current.path())!;
   const gridSheet = await readSheet(path);
@@ -610,6 +631,26 @@ test('native statement XLSX preserves unscaled values as numbers', async ({
   expect(gridSheet.find((row) => row[0] === 'Revenue')?.[1]).toBe(
     expectedEuroRevenue,
   );
+  expect(gridSheet[0][1]).toBe('Q1 2026');
+  expect(gridSheet[1]).not.toContain('Jan 2026');
+
+  await grid(page).getByRole('button', { name: 'Expand Q1 2026' }).click();
+  await menu(page, 'Export').click();
+  const [expanded] = await Promise.all([
+    page.waitForEvent('download', { timeout: 12_000 }),
+    page.getByRole('button', { name: 'Current report .xlsx' }).click(),
+  ]);
+  const expandedSheet = await readSheet((await expanded.path())!);
+  expect(expandedSheet[0][1]).toBe('Q1 2026');
+  expect(expandedSheet[1].slice(1, 5)).toEqual([
+    'Jan 2026',
+    'Feb 2026',
+    'Mar 2026',
+    'Actual',
+  ]);
+  expect(expandedSheet.find((row) => row[0] === 'Revenue')?.[4]).toBe(
+    expectedEuroRevenue,
+  );
 });
 
 test('financial workbook includes five worksheets with numeric amounts', async ({
@@ -618,7 +659,7 @@ test('financial workbook includes five worksheets with numeric amounts', async (
   await openEuroExports(page);
   const [file] = await Promise.all([
     page.waitForEvent('download'),
-    page.getByRole('button', { name: 'Financial workbook (.xlsx)' }).click(),
+    page.getByRole('button', { name: 'Excel workbook' }).click(),
   ]);
   const path = (await file.path())!;
   const [profit, balance, cash, comparison, details] = await Promise.all(
@@ -670,7 +711,9 @@ test('local currency becomes available only for one entity and resets on consoli
   await menu(page, 'Filters').click();
   await withDisplay(page, async (option) => option('Local').click());
   await expect(menu(page, 'Display')).toHaveText('GBP thousands');
-  await expect(statement(page)).toContainText('GBP · thousands');
+  await expect(
+    statement(page).locator('.fr-statement-title'),
+  ).not.toContainText('thousands');
   await menu(page, 'Filters').click();
   await page.getByRole('checkbox', { name: 'Meridian DACH GmbH' }).check();
   await menu(page, 'Filters').click();
@@ -681,24 +724,26 @@ test('local currency becomes available only for one entity and resets on consoli
   await disabledLocal();
 });
 
-test('account expansion stays available beside search and inside compact Display', async ({
+test('the account search bar keeps the hierarchy toggle and report actions together', async ({
   page,
 }) => {
   await open(page);
-  const search = page.getByRole('searchbox', { name: 'Find account' });
-  const collapse = page.getByRole('button', { name: 'Collapse all accounts' });
-  const expand = page.getByRole('button', { name: 'Expand all accounts' });
+  const tools = page.locator('.fr-toolbar .rv-search-action-bar');
+  const search = tools.getByRole('searchbox', { name: 'Find account' });
+  const collapse = tools.getByRole('button', { name: 'Collapse all accounts' });
+  const expand = tools.getByRole('button', { name: 'Expand all accounts' });
   await expect(search).toBeVisible();
+  await expand.click();
   await collapse.click();
   await expect(
     grid(page).getByRole('button', { name: 'Expand Revenue', exact: true }),
   ).toBeVisible();
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(search).toBeHidden();
-  await expect(expand).toBeHidden();
-  await menu(page, 'Display').click();
+  await expect(search).toBeVisible();
+  for (const action of ['Filters', 'Columns', 'Export']) {
+    await expect(menu(tools, action)).toBeVisible();
+  }
   await expand.click();
-  await menu(page, 'Display').click();
   await expect(
     grid(page).getByRole('button', { name: 'Collapse Revenue', exact: true }),
   ).toBeVisible();
@@ -757,7 +802,7 @@ test('closing a period expansion returns the inspector to a visible quarter', as
 }) => {
   await open(page);
   await grid(page)
-    .getByRole('button', { name: 'Show months in Q2 2026' })
+    .getByRole('button', { name: 'Expand Q2 2026', exact: true })
     .click();
   await selectCell(page, 'gross-margin', '2026-04:actual');
   await expect(statement(page).locator('.fr-statement-title')).toContainText(
@@ -808,24 +853,38 @@ test('expanded months lead their quarter and open the matching account drill', a
   page,
 }) => {
   await open(page);
-  await selectDropdown(
-    dropdown(page, 'Expand period into months'),
-    'Q2 2026 months',
-  );
+  const visibleProperties = () =>
+    grid(page).evaluate(async (element) => {
+      const store = await (element as HTMLRevoGridElement).getColumnStore(
+        'rgCol',
+      );
+      const columns = store.get('source');
+      return store.get('items').map((index) => columns[index].prop);
+    });
+  const totals = [
+    'q2:actual',
+    'q2:comparison',
+    'q2:variance',
+    'q2:variancePercent',
+  ];
+  await expect.poll(visibleProperties).toEqual(expect.arrayContaining(totals));
+  await expect.poll(visibleProperties).not.toContain('2026-04:actual');
+  await grid(page)
+    .getByRole('button', { name: 'Expand Q2 2026', exact: true })
+    .press('Enter');
   await expect(
     grid(page).getByRole('columnheader', { name: 'Apr 2026' }),
   ).toBeVisible();
-  const properties = await grid(page).evaluate(async (element) =>
-    (await (element as HTMLRevoGridElement).getColumns()).map(
-      ({ prop }) => prop,
-    ),
-  );
+  await expect(
+    grid(page).getByRole('button', { name: 'Collapse Q2 2026', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'true');
+  const properties = await visibleProperties();
   const summary = properties.indexOf('q2:actual');
-  expect(properties.slice(summary - 3, summary + 1)).toEqual([
+  expect(properties.slice(summary - 3, summary + totals.length)).toEqual([
     '2026-04:actual',
     '2026-05:actual',
     '2026-06:actual',
-    'q2:actual',
+    ...totals,
   ]);
   await page.getByRole('button', { name: 'Inspect Apr actual' }).click();
   const details = page.getByRole('complementary', {
@@ -835,6 +894,50 @@ test('expanded months lead their quarter and open the matching account drill', a
   await expect(
     details.getByText('Cobalt Networks', { exact: true }).first(),
   ).toBeVisible();
+});
+
+test('mobile cash flow expands its quarter with the total still visible', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await open(page, 'cash-flow');
+  const statementGrid = grid(page);
+  const expand = statementGrid.getByRole('button', {
+    name: 'Expand Q2 2026',
+    exact: true,
+  });
+  const collapse = statementGrid.getByRole('button', {
+    name: 'Collapse Q2 2026',
+    exact: true,
+  });
+  const actual = statementGrid.getByRole('columnheader', {
+    name: 'Actual',
+    exact: true,
+  });
+  const columns = () =>
+    statementGrid.evaluate(async (element: HTMLRevoGridElement) => {
+      const store = await element.getColumnStore('rgCol');
+      const source = store.get('source');
+      return store.get('items').map((index) => source[index].prop);
+    });
+  await expect(actual).toBeInViewport();
+  await expect.poll(columns).not.toContain('2026-04:actual');
+  await expand.click();
+  await expect(collapse).toHaveAttribute('aria-expanded', 'true');
+  await expect(actual).toBeInViewport();
+  await expect
+    .poll(columns)
+    .toEqual(
+      expect.arrayContaining([
+        'q2:actual',
+        '2026-04:actual',
+        '2026-05:actual',
+        '2026-06:actual',
+      ]),
+    );
+  await collapse.click();
+  await expect.poll(columns).not.toContain('2026-04:actual');
+  await expect(actual).toBeInViewport();
 });
 
 test('statement chart asks for comparable units when amounts and ratios share a selection', async ({

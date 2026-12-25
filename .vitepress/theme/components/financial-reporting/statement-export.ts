@@ -1,5 +1,8 @@
 import type {} from '@revolist/revogrid';
-import { ExportExcelPlugin } from '@revolist/revogrid-pro';
+import {
+  ExportExcelPlugin,
+  type ExcelExportCellData,
+} from '@revolist/revogrid-pro';
 import { balanceSheetPeriods } from './finance';
 import type {
   createFinancialModel,
@@ -13,7 +16,11 @@ import {
   type Preferences,
   type StatementId,
 } from './report-state';
-import { measureLabel, numericValue } from './statement-grid';
+import {
+  measureLabel,
+  numericValue,
+  visibleStatementColumns,
+} from './statement-grid';
 
 function download(data: BlobPart, mime: string, name: string) {
   const url = URL.createObjectURL(new Blob([data], { type: mime }));
@@ -28,30 +35,63 @@ const accountWidth = 38;
 const amountWidth = 24;
 const percentageWidth = 14;
 
+function projectHeaderRow(row: ExcelExportCellData[], visible: boolean[]) {
+  const result: ExcelExportCellData[] = [];
+  for (let index = 0; index < row.length; ) {
+    const cell = row[index];
+    const span = cell?.columnSpan ?? 1;
+    const width = visible.slice(index, index + span).filter(Boolean).length;
+    if (width > 0) {
+      result.push(cell && span > 1 ? { ...cell, columnSpan: width } : cell);
+      for (let offset = 1; offset < width; offset++) result.push(null);
+    }
+    index += span;
+  }
+  return result;
+}
+
 export async function exportGrid(grid: HTMLRevoGridElement) {
   const plugin = (await grid.getPlugins()).find(
     (value): value is ExportExcelPlugin => value instanceof ExportExcelPlugin,
   );
   if (!plugin) throw new Error('The worksheet is still loading.');
+  const segments = await Promise.all([
+    visibleStatementColumns(grid, 'colPinStart'),
+    visibleStatementColumns(grid, 'rgCol'),
+    visibleStatementColumns(grid, 'colPinEnd'),
+  ]);
+  const visibleProps = new Set(segments.flat().map(({ prop }) => prop));
   await plugin.export({
     workbookName: 'Meridian-current-statement.xlsx',
     sheetName: 'Statement',
     exportTransformers: [
-      ({ columns, providerOptions }) => ({
-        providerOptions: {
-          ...providerOptions,
-          columns: columns.map(({ prop, size }) => ({
-            width: Math.max(
-              Math.ceil((size ?? 0) / 8),
-              prop === 'label'
-                ? accountWidth
-                : String(prop).endsWith(':variancePercent')
-                  ? percentageWidth
-                  : amountWidth,
-            ),
-          })),
-        },
-      }),
+      ({ columns, cellRows, headerRowsCount, providerOptions }) => {
+        const visible = columns.map(({ prop }) => visibleProps.has(prop));
+        return {
+          cellRows: cellRows.map((row, index) =>
+            index < headerRowsCount
+              ? projectHeaderRow(row, visible)
+              : columns.flatMap((_, column) =>
+                  visible[column] ? [row[column]] : [],
+                ),
+          ),
+          providerOptions: {
+            ...providerOptions,
+            columns: columns
+              .filter((_, index) => visible[index])
+              .map(({ prop, size }) => ({
+                width: Math.max(
+                  Math.ceil((size ?? 0) / 8),
+                  prop === 'label'
+                    ? accountWidth
+                    : String(prop).endsWith(':variancePercent')
+                      ? percentageWidth
+                      : amountWidth,
+                ),
+              })),
+          },
+        };
+      },
     ],
   });
 }

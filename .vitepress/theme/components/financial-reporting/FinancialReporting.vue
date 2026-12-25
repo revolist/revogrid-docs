@@ -2,7 +2,6 @@
 import {
   computed,
   defineAsyncComponent,
-  inject,
   nextTick,
   onBeforeUnmount,
   onMounted,
@@ -11,6 +10,7 @@ import {
   watch,
 } from 'vue';
 import { useData } from 'vitepress';
+import { useElementSize } from '@vueuse/core';
 import RevoGrid from '@revolist/vue3-datagrid';
 import {
   Button as UiButton,
@@ -19,8 +19,19 @@ import {
   SegmentedControl as UiSegmentedControl,
   SvgIcon as UiSvgIcon,
 } from '@revolist/ui/vue';
-import type { ColumnRegular, FocusAfterRenderEvent } from '@revolist/revogrid';
-import { downloadIcon, ExportExcelPlugin } from '@revolist/revogrid-pro';
+import type {
+  ColumnRegular,
+  FocusAfterRenderEvent,
+  Group,
+} from '@revolist/revogrid';
+import {
+  ClipboardPlugin,
+  ColumnCollapsePlugin,
+  downloadIcon,
+  ExportExcelPlugin,
+  serializeDelimitedText,
+  tableCellsIcon,
+} from '@revolist/revogrid-pro';
 import { GridChartsPlugin } from '@revolist/charts/grid';
 import { hasAnalyticsConsent } from '../../analyticsConsent';
 import { trackSiteAnalytics } from '../../siteAnalytics';
@@ -30,6 +41,7 @@ import {
   balanceSheetPeriods,
   createFinancialModel,
   ENTITIES,
+  formatValue,
   makeMonth,
   makePeriods,
   MONTHS,
@@ -54,6 +66,7 @@ import {
   gridRows,
   measureLabel,
   statementColumns,
+  visibleStatementColumns,
   visibleRows,
   type StatementCell,
 } from './statement-grid';
@@ -71,9 +84,15 @@ import {
 import { makeStatementBridge } from './statement-bridge';
 import { createLedgerWorkspaceState } from './ledger/ledger-workspace-state';
 import type { PivotWorkspaceDraft } from './pivot-config';
+import {
+  closeSchedule,
+  closeStatuses,
+  type CloseStatus,
+} from './close-schedule';
 import '@revolist/revogrid-pro/styles.css';
 import '@revolist/ui/styles.css';
 import '../../styles/workbook-font.css';
+import { adjustForecast } from './planning-state';
 import './financial-reporting.css';
 
 const Planning = defineAsyncComponent(() => import('./PlanningWorkspace.vue'));
@@ -91,15 +110,16 @@ const props = defineProps<{
   headerActions?: HTMLElement;
   syncUrl?: boolean;
 }>();
+const emit = defineEmits<{ reportChanged: [] }>();
 const { isDark } = useData();
-const toggleAppearance = inject('toggle-appearance', () => {
-  isDark.value = !isDark.value;
-});
 const model = createFinancialModel();
 const state = useReportState(props.syncUrl !== false);
 const { report, preferences: prefs, views, activeView } = state;
 const root = ref<HTMLElement>();
+const closeSummary = ref<HTMLElement>();
 const statementGrid = ref<{ $el: HTMLRevoGridElement }>();
+const reportCard = ref<HTMLElement>();
+const { width: statementWidth } = useElementSize(reportCard);
 const gridApi = computed(() => statementGrid.value?.$el);
 const chart = ref(false);
 const bridge = ref(false);
@@ -107,6 +127,7 @@ const workflow = ref<'ebitda-bridge'>();
 const ledgerWorkspace = shallowRef(createLedgerWorkspaceState());
 const pivotDraft = shallowRef<PivotWorkspaceDraft>();
 const detail = ref<StatementCell>();
+const detailJournal = ref<{ id: string }>();
 let detailTrigger: HTMLElement | undefined;
 const selected = ref<StatementCell>();
 const built = ref(false);
@@ -125,7 +146,12 @@ const viewportWidth = ref(
 const scenarioNames = computed(() => [
   ...new Set([...SCENARIOS, ...Object.keys(overridesByScenario.value)]),
 ]);
-const plugins = [ExportExcelPlugin, GridChartsPlugin];
+const plugins = [
+  ColumnCollapsePlugin,
+  ClipboardPlugin,
+  ExportExcelPlugin,
+  GridChartsPlugin,
+];
 const detailHeight = ref(316);
 const chartHeight = ref(280);
 const bridgeHeight = ref(340);
@@ -213,39 +239,109 @@ function setColumnVisibility(measure: Measure, visible: boolean) {
     ? prefs.value.hidden.filter((hidden) => hidden !== measure)
     : [...prefs.value.hidden, measure];
 }
-const expandedMonths = computed(() => {
-  const expanded = reportingPeriods.value.find(
-    (period) => period.id === narrowPeriod.value,
-  );
-  return expanded
-    ? monthsBetween(expanded.start, expanded.end).map(makeMonth)
-    : [];
-});
-const periods = computed(() => {
-  if (compact.value && expandedMonths.value.length) return expandedMonths.value;
-  return reportingPeriods.value.flatMap((period) =>
+const quarters = computed(() =>
+  statementView.value &&
+  statementView.value !== 'balance-sheet' &&
+  prefs.value.mode === 'quarterly'
+    ? reportingPeriods.value.filter(({ id }) => /^q[1-4]$/.test(id))
+    : [],
+);
+const monthsByQuarter = computed(
+  () =>
+    new Map(
+      quarters.value.map(({ id, start, end }) => [
+        id,
+        monthsBetween(start, end).map(makeMonth),
+      ]),
+    ),
+);
+const expandedMonths = computed(
+  () => monthsByQuarter.value.get(narrowPeriod.value ?? '') ?? [],
+);
+const periods = computed(() =>
+  reportingPeriods.value.flatMap((period) =>
     period.id === narrowPeriod.value
       ? [period, ...expandedMonths.value]
       : [period],
+  ),
+);
+const dataPeriods = computed(() => [
+  ...reportingPeriods.value,
+  ...[...monthsByQuarter.value.values()].flat(),
+]);
+function selectPeriodExpansion(id: string) {
+  narrowPeriod.value = id || undefined;
+  if (compact.value && id) compactPeriod.value = id;
+}
+function periodExpansionChanged(
+  event: CustomEvent<{ group: Group }>,
+  expanded: boolean,
+) {
+  const quarter = quarters.value.find(
+    ({ label }) => label === event.detail.group.name,
   );
-});
+  if (!quarter) return;
+  if (expanded) narrowPeriod.value = quarter.id;
+  else if (narrowPeriod.value === quarter.id) narrowPeriod.value = undefined;
+}
 const activeCompactPeriod = computed(
   () =>
-    periods.value.find(({ id }) => id === compactPeriod.value)?.id ??
-    periods.value.find(({ id }) => id === 'q2')?.id ??
-    periods.value[0]?.id,
+    reportingPeriods.value.find(({ id }) => id === compactPeriod.value)?.id ??
+    reportingPeriods.value.find(({ id }) => id === 'q2')?.id ??
+    reportingPeriods.value[0]?.id,
+);
+const summaryGridPeriods = computed(() =>
+  compact.value
+    ? reportingPeriods.value.filter(
+        ({ id }) => id === activeCompactPeriod.value,
+      )
+    : reportingPeriods.value,
+);
+watch(
+  [narrowPeriod, gridApi, summaryGridPeriods],
+  async ([expanded, element], _, onCleanup) => {
+    if (!element || !quarters.value.length) return;
+    let stale = false;
+    onCleanup(() => (stale = true));
+    await nextTick();
+    const dimensions = ['rgCol', 'colPinEnd'] as const;
+    const [plugin, stores] = await Promise.all([
+      element.getPlugin(ColumnCollapsePlugin),
+      Promise.all(dimensions.map((type) => element.getColumnStore(type))),
+    ]);
+    if (stale || !plugin || !element.isConnected) return;
+    const expandedLabel = quarters.value.find(
+      ({ id }) => id === expanded,
+    )?.label;
+    stores.forEach((store, index) => {
+      for (const group of Object.values(store.get('groups') ?? {}).flat()) {
+        if (group.collapsible)
+          plugin.setGroupCollapsed(
+            group,
+            dimensions[index],
+            group.name !== expandedLabel,
+          );
+      }
+    });
+  },
 );
 const gridPeriods = computed(() =>
   compact.value
-    ? periods.value.filter(({ id }) => id === activeCompactPeriod.value)
+    ? activeCompactPeriod.value === narrowPeriod.value
+      ? [...summaryGridPeriods.value, ...expandedMonths.value]
+      : summaryGridPeriods.value
     : periods.value,
 );
 const periodChoices = computed(() =>
-  periods.value.map(({ id, label }) => ({ value: id, label })),
+  reportingPeriods.value.map(({ id, label }) => ({ value: id, label })),
 );
 const rows = computed(() =>
   statement.value
-    ? model.report(report.value as StatementId, periods.value, options.value)
+    ? model.report(
+        report.value as StatementId,
+        dataPeriods.value,
+        options.value,
+      )
     : [],
 );
 const parents = computed(
@@ -255,13 +351,14 @@ const parents = computed(
 const visible = computed(() =>
   visibleRows(rows.value, prefs.value.collapsed, prefs.value.query),
 );
-const source = computed(() => gridRows(visible.value, periods.value));
+const source = computed(() => gridRows(visible.value, dataPeriods.value));
 const byId = computed(() => new Map(rows.value.map((row) => [row.id, row])));
 function selectionVisible(cell: StatementCell) {
   return (
     gridPeriods.value.some(({ id }) => id === cell.periodId) &&
     visible.value.some(({ id }) => id === cell.rowId) &&
-    !hiddenMeasures.value.includes(cell.measure)
+    (!hiddenMeasures.value.includes(cell.measure) ||
+      expandedMonths.value.some(({ id }) => id === cell.periodId))
   );
 }
 watch([gridPeriods, visible, hiddenMeasures], () => {
@@ -276,7 +373,7 @@ watch([gridPeriods, visible, hiddenMeasures], () => {
     detail.value = undefined;
 });
 const initialCell = computed<StatementCell | undefined>(() => {
-  const period = gridPeriods.value.find(({ id }) => id === 'q2');
+  const period = summaryGridPeriods.value.find(({ id }) => id === 'q2');
   if (statementView.value && period && !prefs.value.query) {
     const accounts = {
       'profit-loss':
@@ -289,7 +386,11 @@ const initialCell = computed<StatementCell | undefined>(() => {
       periodId: period.id,
       measure: 'actual',
     } as const;
-    if (selectionVisible(defaultCell)) return defaultCell;
+    if (
+      !hiddenMeasures.value.includes('actual') &&
+      visible.value.some(({ id }) => id === defaultCell.rowId)
+    )
+      return defaultCell;
   }
 });
 const contextCell = computed(() =>
@@ -309,7 +410,6 @@ const contextMonths = computed(() => {
   if (
     report.value !== 'profit-loss' ||
     compact.value ||
-    period?.id !== narrowPeriod.value ||
     contextCell.value?.measure !== 'actual' ||
     !period ||
     !row ||
@@ -375,7 +475,7 @@ const columns = computed(() =>
     view: statementView.value,
     dark: isDark.value,
     defaultCell: initialCell.value,
-    periods: gridPeriods.value,
+    periods: summaryGridPeriods.value,
     prefs: { ...statementPrefs.value, hidden: hiddenMeasures.value },
     currency: currency.value,
     parents: parents.value,
@@ -383,32 +483,73 @@ const columns = computed(() =>
     inspect,
     forecast,
     viewportWidth: viewportWidth.value,
+    gridWidth: Math.floor(statementWidth.value),
     trends: accountTrends.value,
-    expandedPeriod: narrowPeriod.value,
-    togglePeriod:
-      !compact.value &&
-      statementView.value !== 'balance-sheet' &&
-      prefs.value.mode === 'quarterly'
-        ? (id) => {
-            narrowPeriod.value = narrowPeriod.value === id ? undefined : id;
-          }
-        : undefined,
-    detailPeriods: compact.value
-      ? undefined
-      : new Set(expandedMonths.value.map(({ id }) => id)),
+    monthsByQuarter: monthsByQuarter.value,
   }),
 );
 const reviewPopover = ref<InstanceType<typeof FinancialPopover>>();
+const storedCloseStatuses = readLocal<unknown>('period-close-status', {});
+const closeOverrides = ref<Record<string, CloseStatus>>(
+  storedCloseStatuses && typeof storedCloseStatuses === 'object'
+    ? Object.fromEntries(
+        Object.entries(storedCloseStatuses).filter(
+          (entry): entry is [string, CloseStatus] =>
+            closeStatuses.includes(entry[1] as CloseStatus),
+        ),
+      )
+    : {},
+);
+watch(closeOverrides, (value) => writeLocal('period-close-status', value));
 const reviewPeriod = computed(() =>
   report.value === 'profit-loss'
-    ? (gridPeriods.value.find(({ id }) => id === 'ytd') ??
-      gridPeriods.value.findLast(({ end }) => end <= ACTUAL_THROUGH))
+    ? (summaryGridPeriods.value.find(({ id }) => id === 'ytd') ??
+      summaryGridPeriods.value.findLast(({ end }) => end <= ACTUAL_THROUGH))
     : undefined,
 );
-const reviewItems = computed(() => {
+interface ReviewItem {
+  id: string;
+  label: string;
+  description: string;
+  urgent: boolean;
+  delta?: string;
+  cell?: StatementCell;
+  journalId?: string;
+}
+const reviewItems = computed<ReviewItem[]>(() => {
   const period = reviewPeriod.value;
   if (!period) return [];
-  return rows.value
+  const exceptions: ReviewItem[] = [];
+  const entry = model
+    .drill('advertising', period, options.value, 'actual')
+    .rows.find(({ type }) => type === 'Campaign true-up');
+  if (entry)
+    exceptions.push({
+      id: entry.journalId,
+      label: `Unusual entry from ${entry.counterparty}`,
+      description: `${entry.date} · ${entry.journalId}`,
+      urgent: true,
+      delta: formatValue(entry.reportingAmount, {
+        currency: currency.value,
+        decimals: 2,
+      }),
+      cell: { rowId: entry.accountId, periodId: period.id, measure: 'actual' },
+      journalId: entry.journalId,
+    });
+  for (const [id, label, owner, , , initial, entity] of closeSchedule) {
+    if (entity && !entityIds.value.includes(entity)) continue;
+    if (
+      (closeOverrides.value[`${prefs.value.year}:${id}`] ?? initial) !== 'Late'
+    )
+      continue;
+    exceptions.push({
+      id: `close:${id}`,
+      label: 'Close task is late',
+      description: `${label} · ${owner}`,
+      urgent: false,
+    });
+  }
+  const variances = rows.value
     .flatMap((row) => {
       const cell = row.cells[period.id];
       if (
@@ -419,11 +560,15 @@ const reviewItems = computed(() => {
         return [];
       return [
         {
-          rowId: row.id,
-          periodId: period.id,
-          measure: 'variance' as const,
+          id: row.id,
+          cell: {
+            rowId: row.id,
+            periodId: period.id,
+            measure: 'variance' as const,
+          },
           label: row.label,
           amount: Math.abs(cell.variance),
+          urgent: Math.abs(cell.variancePercent ?? 0) >= 500,
           rate: financialFormat(row, period.id, 'variancePercent', {
             ...prefs.value,
             decimals: 1,
@@ -439,12 +584,23 @@ const reviewItems = computed(() => {
       ];
     })
     .sort((a, b) => b.amount - a.amount)
-    .slice(0, 5);
+    .slice(0, Math.max(0, 5 - exceptions.length))
+    .map(({ rate, ...item }) => ({
+      ...item,
+      description:
+        rate === '—' ? 'Unfavorable variance' : `Unfavorable · ${rate}`,
+    }));
+  return [...variances, ...exceptions];
 });
-function reviewIssue(cell: StatementCell) {
+function reviewIssue(item: ReviewItem) {
   reviewPopover.value?.closeWithFocus();
-  revealAccount(cell.rowId);
-  inspect(cell);
+  if (!item.cell) {
+    report.value = 'period-close';
+    return;
+  }
+  revealAccount(item.cell.rowId);
+  inspect(item.cell);
+  if (item.journalId) detailJournal.value = { id: item.journalId };
 }
 const highlights = computed(() => {
   const ids =
@@ -606,6 +762,7 @@ function inspect(cell?: StatementCell, event?: Event) {
         : undefined;
   chart.value = false;
   bridge.value = false;
+  detailJournal.value = undefined;
   detail.value = cell;
   track('drill_down_opened');
 }
@@ -638,16 +795,16 @@ async function closeDetails() {
   }
   element?.focus({ preventScroll: true });
   if (!cell || !element) return;
-  const [rows, columns] = await Promise.all([
+  const [rows, regular, pinned] = await Promise.all([
     element.getVisibleSource(),
-    element.getColumns(),
+    visibleStatementColumns(element, 'rgCol'),
+    visibleStatementColumns(element, 'colPinEnd'),
   ]);
   const column = cellKey(cell.periodId, cell.measure);
-  const pinned = columns.some((item) => item.prop === column && item.pin);
-  const colType = pinned ? 'colPinEnd' : 'rgCol';
-  const x = columns
-    .filter((item) => (pinned ? item.pin === colType : !item.pin))
-    .findIndex((item) => item.prop === column);
+  const pinIndex = pinned.findIndex(({ prop }) => prop === column);
+  const colType = pinIndex >= 0 ? 'colPinEnd' : 'rgCol';
+  const x =
+    pinIndex >= 0 ? pinIndex : regular.findIndex(({ prop }) => prop === column);
   const y = rows.findIndex((row) => row.id === cell.rowId);
   if (x >= 0 && y >= 0)
     await element.setCellsFocus({ x, y }, { x, y }, colType);
@@ -661,6 +818,7 @@ function resize(event: CustomEvent<Record<number, ColumnRegular>>) {
   prefs.value.widths = widths;
 }
 function choose(reportId: ReportId) {
+  if (report.value !== reportId) emit('reportChanged');
   state.selectReport(reportId);
   track(`report_${reportId}`);
 }
@@ -689,22 +847,22 @@ async function copyStatementSelection() {
     }
     const [rows, columns] = await Promise.all([
       grid.getVisibleSource(range.rowType),
-      grid.getColumns(),
+      visibleStatementColumns(grid, range.colType),
     ]);
-    const visibleColumns = columns
-      .filter(({ pin }) => (pin || 'rgCol') === range.colType)
-      .slice(Math.min(range.x, range.x1), Math.max(range.x, range.x1) + 1);
+    const visibleColumns = columns.slice(
+      Math.min(range.x, range.x1),
+      Math.max(range.x, range.x1) + 1,
+    );
     const clipboard = rows
       .slice(Math.min(range.y, range.y1), Math.max(range.y, range.y1) + 1)
-      .map((row) =>
-        visibleColumns.map(({ prop }) => String(row[prop] ?? '')).join('\t'),
-      )
-      .join('\n');
+      .map((row) => visibleColumns.map(({ prop }) => row[prop]));
     if (!visibleColumns.length || !rows.length) {
       exportStatus.value = 'Select the report cells to copy.';
       return;
     }
-    await navigator.clipboard.writeText(clipboard);
+    await navigator.clipboard.writeText(
+      serializeDelimitedText(clipboard, '\t'),
+    );
     exportStatus.value = 'Selection copied with full numerical values.';
   } catch {
     exportStatus.value =
@@ -732,7 +890,7 @@ async function exportReport(type: 'grid' | 'workbook' | 'csv') {
       });
     } else
       exportCsv(
-        rows.value,
+        visibleRows(rows.value, [], prefs.value.query),
         periods.value,
         statementPrefs.value,
         statementView.value,
@@ -749,7 +907,9 @@ async function exportReport(type: 'grid' | 'workbook' | 'csv') {
 async function syncWorkflow() {
   state.syncReport();
   await nextTick();
-  const target = new URLSearchParams(location.search).get('workflow');
+  applyWorkflow(new URLSearchParams(location.search).get('workflow'));
+}
+function applyWorkflow(target: string | null) {
   if (report.value === 'general-ledger' && target === 'million-ledger') {
     ledgerWorkspace.value = { ...ledgerWorkspace.value, dataset: 1_000_000 };
   } else if (report.value === 'profit-loss' && target === 'ebitda-bridge') {
@@ -768,6 +928,45 @@ async function syncWorkflow() {
     });
   }
 }
+async function runPreviewWorkflow(
+  target:
+    | 'advertising-entries'
+    | 'ebitda-bridge'
+    | 'advertising-forecast'
+    | 'pivot'
+    | 'million-ledger'
+    | 'export',
+) {
+  const reports = {
+    'advertising-entries': 'profit-loss',
+    'ebitda-bridge': 'profit-loss',
+    'advertising-forecast': 'budget-forecast',
+    pivot: 'pivot-analysis',
+    'million-ledger': 'general-ledger',
+    export: 'profit-loss',
+  } as const;
+
+  detail.value = undefined;
+  detailJournal.value = undefined;
+  selected.value = undefined;
+  chart.value = false;
+  bridge.value = false;
+  choose(reports[target]);
+  await nextTick();
+  if (target === 'export') {
+    await exportReport('workbook');
+  } else if (target === 'advertising-forecast') {
+    scenario.value = 'Advertising +15%';
+    const rows = model
+      .planning({ ...options.value, scenario: 'Base Case', overrides: {} })
+      .filter(({ accountId }) => accountId === 'advertising');
+    setOverrides(adjustForecast({}, rows, 1500));
+  } else {
+    applyWorkflow(target);
+  }
+}
+defineExpose({ runPreviewWorkflow });
+
 function syncViewport() {
   viewportWidth.value = window.innerWidth;
 }
@@ -810,10 +1009,16 @@ watch(
 watch(report, () => {
   workflow.value = undefined;
 });
-watch(overridesByScenario, (value) => writeLocal('planning-overrides', value), {
-  deep: true,
+watch(
+  overridesByScenario,
+  (value) => {
+    if (props.syncUrl !== false) writeLocal('planning-overrides', value);
+  },
+  { deep: true },
+);
+watch(scenario, (value) => {
+  if (props.syncUrl !== false) writeLocal('scenario', value);
 });
-watch(scenario, (value) => writeLocal('scenario', value));
 onMounted(() => {
   const savedLedgerPin = readLocal('ledger-pin-date', true);
   if (typeof savedLedgerPin === 'boolean')
@@ -863,30 +1068,31 @@ onBeforeUnmount(() => {
       :disabled="!props.headerControls || fullscreen"
     >
       <div
+        v-if="highlights.length"
         class="fr-app-header workbook-typography"
         :data-rv-color-scheme="isDark ? 'dark' : 'light'"
       >
-        <section
-          v-if="highlights.length"
-          class="fr-metrics"
-          aria-label="Report highlights"
-        >
-          <UiMetricTile
+        <section class="fr-metrics" aria-label="Report highlights">
+          <div
             v-for="item in highlights"
             :key="item.id"
-            className="fr-metric"
-            :label="`${item.label} ${item.periodLabel}`"
-            :value="item.value"
-            valueTone="neutral"
-            :detail="item.delta"
-            :detailTone="
-              item.favorable === true
-                ? 'positive'
-                : item.favorable === false
-                  ? 'negative'
-                  : 'neutral'
-            "
-          />
+            class="fr-metric-group"
+          >
+            <UiMetricTile
+              className="fr-metric"
+              :label="`${item.label} ${item.periodLabel}`"
+              :value="item.value"
+              valueTone="neutral"
+              :detail="item.delta"
+              :detailTone="
+                item.favorable === true
+                  ? 'positive'
+                  : item.favorable === false
+                    ? 'negative'
+                    : 'neutral'
+              "
+            />
+          </div>
         </section>
       </div>
     </Teleport>
@@ -902,6 +1108,7 @@ onBeforeUnmount(() => {
           v-if="reviewItems.length"
           ref="reviewPopover"
           :label="`${reviewItems.length} to review`"
+          borderless
           class="fr-review-menu"
         >
           <div class="fr-menu-content fr-review-actions">
@@ -911,30 +1118,26 @@ onBeforeUnmount(() => {
             </p>
             <UiButton
               v-for="item in reviewItems"
-              :key="item.rowId"
+              :key="item.id"
               size="compact"
+              variant="ghost"
               @click="reviewIssue(item)"
             >
+              <span
+                class="fr-review-severity"
+                :class="{ 'is-urgent': item.urgent }"
+                aria-hidden="true"
+              />
               <span class="fr-review-label">
                 <strong>{{ item.label }}</strong>
-                <small
-                  >Unfavorable
-                  {{ item.rate === '—' ? 'variance' : `· ${item.rate}` }}</small
-                >
+                <small>{{ item.description }}</small>
               </span>
-              <span class="fr-review-delta">{{ item.delta }}</span>
+              <span v-if="item.delta" class="fr-review-delta">{{
+                item.delta
+              }}</span>
             </UiButton>
           </div>
         </FinancialPopover>
-        <UiIconButton
-          class="fr-theme-button"
-          variant="ghost"
-          size="large"
-          :label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
-          @click="toggleAppearance"
-        >
-          <span :class="isDark ? 'vpi-sun' : 'vpi-moon'" aria-hidden="true" />
-        </UiIconButton>
         <UiIconButton
           class="fr-built-action"
           variant="ghost"
@@ -957,7 +1160,7 @@ onBeforeUnmount(() => {
         /></UiIconButton>
       </div>
     </Teleport>
-    <div class="fr-report-card">
+    <div ref="reportCard" class="fr-report-card">
       <FinancialWorkspaceTabs :report="report" @select="choose" />
       <FinancialImplementationPanel
         v-if="built"
@@ -975,6 +1178,7 @@ onBeforeUnmount(() => {
         :view="statementView"
         :compact="compact"
         :hidden-measures="hiddenMeasures"
+        :all-accounts-expanded="!prefs.collapsed.some((id) => parents.has(id))"
         :fixed-planning="report === 'budget-forecast'"
         :hide-period="report === 'pivot-analysis'"
         :close-calendar="report === 'period-close'"
@@ -987,7 +1191,85 @@ onBeforeUnmount(() => {
         @reset="state.reset"
         @expand="expand"
         @column-visibility="setColumnVisibility"
-      />
+      >
+        <template #summary>
+          <div
+            v-if="report === 'period-close'"
+            ref="closeSummary"
+            class="fr-close-summary-slot"
+          />
+        </template>
+        <template #export>
+          <FinancialPopover
+            label="Export"
+            class="fr-export-menu"
+            data-fr-keep-grid-range
+          >
+            <template #control="{ open, toggle }">
+              <UiIconButton
+                class="fr-search-action"
+                size="compact"
+                label="Export"
+                title="Export"
+                :icon="downloadIcon"
+                aria-haspopup="dialog"
+                :aria-expanded="open"
+                @click="toggle"
+              />
+            </template>
+            <div class="fr-menu-content fr-export-actions">
+              <UiButton
+                class="fr-export-primary"
+                size="compact"
+                variant="ghost"
+                aria-label="Excel workbook"
+                :disabled="exportBusy"
+                @click="exportReport('workbook')"
+              >
+                <UiSvgIcon :svg="tableCellsIcon" :size="14" />
+                <span class="fr-export-workbook">
+                  <strong>Excel workbook</strong>
+                  <small
+                    >Profit &amp; Loss, Balance Sheet, Cash Flow, Budget
+                    Comparison, and Supporting Details</small
+                  >
+                </span>
+              </UiButton>
+              <div class="fr-export-formats">
+                <UiButton
+                  size="compact"
+                  variant="ghost"
+                  :disabled="exportBusy"
+                  @click="exportReport('grid')"
+                >
+                  <span>Current report</span>
+                  <small>.xlsx</small>
+                </UiButton>
+                <UiButton
+                  size="compact"
+                  variant="ghost"
+                  @click="copyStatementSelection"
+                >
+                  <span>Copy selection</span>
+                  <small aria-hidden="true">Full values</small>
+                </UiButton>
+                <UiButton
+                  size="compact"
+                  variant="ghost"
+                  :disabled="exportBusy"
+                  @click="exportReport('csv')"
+                >
+                  <span>Filtered data</span>
+                  <small>.csv</small>
+                </UiButton>
+              </div>
+              <p class="fr-export-format">
+                Exports use full numeric values. Excel retains number formats.
+              </p>
+            </div>
+          </FinancialPopover>
+        </template>
+      </ReportToolbar>
       <template v-if="statement">
         <div class="fr-workspace">
           <section class="fr-statement" :aria-label="reportTitle">
@@ -1034,11 +1316,7 @@ onBeforeUnmount(() => {
                 </template>
                 <template v-else>
                   <h2>{{ reportTitle }}</h2>
-                  <span
-                    >{{ currency }} · {{ prefs.scale }} · FY{{
-                      prefs.year
-                    }}</span
-                  >
+                  <span>FY{{ prefs.year }}</span>
                 </template>
                 <span v-if="contextMonths.length" class="fr-month-trace">
                   <span aria-hidden="true">=</span>
@@ -1068,21 +1346,21 @@ onBeforeUnmount(() => {
                     >
                   </template>
                 </span>
-                <span v-if="contextCell" class="fr-statement-scale"
-                  >{{ currency }} · {{ prefs.scale }}</span
-                >
               </div>
               <UiButton
                 v-if="compact && contextCell"
                 class="fr-mobile-inspect"
                 size="compact"
+                variant="ghost"
                 data-fr-keep-grid-range
                 @click="inspect(contextCell, $event)"
                 >Inspect value</UiButton
               >
               <component
                 :is="compact ? FinancialPopover : 'div'"
-                v-bind="compact ? { label: 'Report actions' } : {}"
+                v-bind="
+                  compact ? { label: 'Report actions', borderless: true } : {}
+                "
                 :class="{ 'fr-mobile-actions': compact }"
                 data-fr-keep-grid-range
               >
@@ -1095,30 +1373,30 @@ onBeforeUnmount(() => {
                   "
                 >
                   <FinancialSelect
-                    v-if="
-                      prefs.mode === 'quarterly' &&
-                      statementView !== 'balance-sheet'
-                    "
+                    v-if="quarters.length"
                     :model-value="narrowPeriod ?? ''"
                     :source="[
                       { value: '', label: 'Period groups' },
-                      ...reportingPeriods.map(({ id, label }) => ({
+                      ...quarters.map(({ id, label }) => ({
                         value: id,
                         label: label + ' months',
                       })),
                     ]"
                     label="Expand period into months"
-                    @update:model-value="narrowPeriod = $event || undefined"
+                    :borderless="!compact"
+                    @update:model-value="selectPeriodExpansion"
                   />
                   <UiButton
                     v-if="!compact"
                     size="compact"
+                    variant="ghost"
                     :disabled="!contextCell"
                     @click="inspect(contextCell, $event)"
                     >Inspect value</UiButton
                   >
                   <UiButton
                     size="compact"
+                    variant="ghost"
                     :disabled="!selected && !chart"
                     :aria-expanded="chart"
                     @click="
@@ -1132,6 +1410,7 @@ onBeforeUnmount(() => {
                   <UiButton
                     v-if="report !== 'balance-sheet'"
                     size="compact"
+                    variant="ghost"
                     :aria-expanded="bridge"
                     @click="
                       bridge = !bridge;
@@ -1141,52 +1420,6 @@ onBeforeUnmount(() => {
                   >
                     {{ bridgeTitle }}
                   </UiButton>
-                  <FinancialPopover label="Export" class="fr-export-menu">
-                    <template #trigger
-                      ><UiSvgIcon :svg="downloadIcon" :size="12" />
-                      Export</template
-                    >
-                    <div class="fr-menu-content fr-export-actions">
-                      <UiButton
-                        size="compact"
-                        aria-label="Financial workbook (.xlsx)"
-                        :disabled="exportBusy"
-                        @click="exportReport('workbook')"
-                      >
-                        <span class="fr-export-workbook">
-                          <strong>Financial workbook (.xlsx)</strong>
-                          <small
-                            >Profit &amp; Loss, Balance Sheet, Cash Flow, Budget
-                            Comparison, and Supporting Details</small
-                          >
-                        </span>
-                      </UiButton>
-                      <UiButton
-                        size="compact"
-                        variant="ghost"
-                        :disabled="exportBusy"
-                        @click="exportReport('grid')"
-                        >Visible statement (.xlsx)</UiButton
-                      >
-                      <UiButton
-                        size="compact"
-                        variant="ghost"
-                        @click="copyStatementSelection"
-                        >Copy selection</UiButton
-                      >
-                      <UiButton
-                        size="compact"
-                        variant="ghost"
-                        :disabled="exportBusy"
-                        @click="exportReport('csv')"
-                        >Full statement (.csv)</UiButton
-                      >
-                      <p class="fr-export-format">
-                        Exports use full numeric values. Excel retains number
-                        formats.
-                      </p>
-                    </div>
-                  </FinancialPopover>
                 </div>
               </component>
             </header>
@@ -1199,7 +1432,7 @@ onBeforeUnmount(() => {
                 :columns="columns"
                 :plugins="plugins"
                 :theme="isDark ? 'darkCompact' : 'compact'"
-                :row-size="viewportWidth <= 640 ? 36 : 24"
+                :row-size="compact ? 34 : 24"
                 hide-attribution
                 readonly
                 range
@@ -1207,6 +1440,8 @@ onBeforeUnmount(() => {
                 @afterfocus="focus"
                 @beforefocuslost="beforeFocusLost"
                 @aftercolumnresize="resize"
+                @column-expand="periodExpansionChanged($event, true)"
+                @column-collapse="periodExpansionChanged($event, false)"
               />
               <p v-else role="status" class="fr-empty">
                 No accounts match your search.
@@ -1251,6 +1486,7 @@ onBeforeUnmount(() => {
               :row="detailRow"
               :period="detailPeriod"
               :measure="detail.measure"
+              :initial-journal="detailJournal"
               :model="model"
               :rows="rows"
               :view="report as StatementId"
@@ -1300,9 +1536,11 @@ onBeforeUnmount(() => {
         />
         <PeriodClose
           v-else-if="report === 'period-close'"
+          v-model:overrides="closeOverrides"
           :dark="isDark"
           :entities="entityIds"
           :year="prefs.year"
+          :summary-target="closeSummary"
         />
         <Ledger
           v-else

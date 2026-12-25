@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue';
+import { useElementSize } from '@vueuse/core';
 import RevoGrid from '@revolist/vue3-datagrid';
 import {
   chevronDownIcon,
@@ -9,9 +10,11 @@ import {
   renderVisualCell,
 } from '@revolist/revogrid-pro';
 import {
+  Badge as UiBadge,
   Button as UiButton,
   IconButton as UiIconButton,
   ProgressBar as UiProgressBar,
+  ResizeHandle as UiResizeHandle,
   SegmentedControl as UiSegmentedControl,
   SvgIcon as UiSvgIcon,
   TextInput as UiTextInput,
@@ -47,6 +50,7 @@ const props = defineProps<{
   dark: boolean;
   compact: boolean;
   view: StatementId;
+  initialJournal?: { id: string };
 }>();
 const emit = defineEmits<{
   close: [];
@@ -63,6 +67,26 @@ const groupingOptions = [
 type PostingGroup = (typeof groupingOptions)[number]['value'];
 const groupBy = ref<PostingGroup>('vendor');
 const groupFilter = ref('');
+const postingLayout = ref<HTMLElement>();
+const { width: postingLayoutWidth } = useElementSize(postingLayout);
+const preferredPostingPaneWidth = ref<number>();
+const postingPaneMinimum = 210;
+const postingPaneMaximum = computed(() =>
+  Math.max(
+    postingPaneMinimum,
+    Math.min(440, Math.floor(postingLayoutWidth.value) - 240),
+  ),
+);
+const postingPaneWidth = computed(() =>
+  Math.min(
+    postingPaneMaximum.value,
+    preferredPostingPaneWidth.value ??
+      Math.max(
+        postingPaneMinimum,
+        Math.min(255, Math.round(postingLayoutWidth.value * 0.2)),
+      ),
+  ),
+);
 const entityCountries = new Map(
   ENTITIES.map(({ id, country }) => [id, country]),
 );
@@ -80,19 +104,23 @@ const journalTrigger = ref<HTMLElement>();
 const journalPanel = ref<HTMLElement>();
 const basis = ref<'actual' | 'comparison'>('actual');
 
-watch(basis, () => {
-  journal.value = '';
-  groupFilter.value = '';
-});
+watch(
+  basis,
+  () => {
+    journal.value = '';
+    groupFilter.value = '';
+  },
+  { flush: 'sync' },
+);
 const panel = ref<HTMLElement>();
 const isDelta = computed(
   () => props.measure === 'variance' || props.measure === 'variancePercent',
 );
 watch(
-  () => [props.row.id, props.period.id, props.measure],
+  () => [props.row.id, props.period.id, props.measure, props.initialJournal],
   () => {
     basis.value = props.measure === 'comparison' ? 'comparison' : 'actual';
-    journal.value = '';
+    journal.value = props.initialJournal?.id ?? '';
     query.value = '';
     department.value = '';
     groupFilter.value = '';
@@ -101,7 +129,7 @@ watch(
 );
 watch(panel, async () => {
   await nextTick();
-  panel.value?.focus();
+  (journalPanel.value ?? panel.value)?.focus();
 });
 const details = computed(() =>
   props.model.drill(
@@ -197,6 +225,12 @@ const signedAmount = (
 const filteredTotal = computed(() =>
   matches.value.reduce((sum, row) => sum + row.reportingAmount, 0),
 );
+const postingDifference = computed(() => {
+  const { rows, total, opening } = details.value;
+  if (!rows.length || total === null) return null;
+  const movement = rows.reduce((sum, row) => sum + row.reportingAmount, 0);
+  return total - (opening ?? 0) - movement;
+});
 const displayedValue = computed(() =>
   financialFormat(
     props.row,
@@ -419,21 +453,34 @@ const desktopPostingPlugins = [];
           }}
         </p>
       </div>
+      <UiBadge
+        v-if="postingDifference !== null && !compact"
+        class="fr-posting-reconciliation"
+        :variant="postingDifference === 0 ? 'accent' : 'neutral'"
+        shape="rounded"
+      >
+        {{ postingDifference === 0 ? 'Reconciled:' : 'Check:' }}
+        {{ details.rows.length.toLocaleString() }} postings, difference
+        {{ signedAmount(postingDifference) }}
+      </UiBadge>
       <UiIconButton
+        class="fr-inspector-close"
         size="compact"
         variant="ghost"
         label="Close details"
         title="Close details"
         @click="emit('close')"
-        ><UiSvgIcon :svg="closeIcon" :size="14"
+        ><UiSvgIcon :svg="closeIcon" :size="11"
       /></UiIconButton>
     </header>
     <div class="fr-inspector-content">
-      <p class="fr-inspector-value">{{ displayedValue }}</p>
-      <p v-if="comparisonDate">Comparison balance {{ comparisonDate }}</p>
-      <p v-if="details.opening !== undefined">
-        Opening balance {{ signedAmount(details.opening) }}
-      </p>
+      <div class="fr-inspector-balances">
+        <p class="fr-inspector-value">{{ displayedValue }}</p>
+        <p v-if="comparisonDate">Comparison balance {{ comparisonDate }}</p>
+        <p v-if="details.opening !== undefined">
+          Opening balance {{ signedAmount(details.opening) }}
+        </p>
+      </div>
       <div
         v-if="explanation.operands.length"
         class="fr-explanation-layout"
@@ -566,26 +613,22 @@ const desktopPostingPlugins = [];
           >
         </dl>
       </template>
-      <template v-if="details.rows.length">
+      <div v-if="details.rows.length" class="fr-posting-toolbar">
         <div class="fr-drill-controls">
-          <label
-            >Vendor, reference or journal
-            <UiTextInput
-              v-model="query"
-              aria-label="Vendor, reference or journal"
-              placeholder="Search transactions"
-          /></label>
-          <div class="fr-field">
-            Department
-            <FinancialSelect
-              v-model="department"
-              label="Department"
-              :source="[
-                { value: '', label: 'All departments' },
-                ...departments.map((value) => ({ value, label: value })),
-              ]"
-            />
-          </div>
+          <UiTextInput
+            v-model="query"
+            aria-label="Vendor, reference or journal"
+            placeholder="Search transactions"
+          />
+          <FinancialSelect
+            v-model="department"
+            label="Department"
+            borderless
+            :source="[
+              { value: '', label: 'All departments' },
+              ...departments.map((value) => ({ value, label: value })),
+            ]"
+          />
         </div>
         <p v-if="journal" role="status">
           Journal {{ journal }} · {{ journalRows.length }} posting lines
@@ -600,14 +643,16 @@ const desktopPostingPlugins = [];
           }}
           {{ signedAmount(filteredTotal) }}
         </p>
-      </template>
+      </div>
       <p v-if="!details.rows.length && !details.breakdown.length">
         No posted transactions for this value and reporting context.
       </p>
     </div>
     <div
       v-if="details.rows.length || matches.length"
+      ref="postingLayout"
       class="fr-inspector-layout"
+      :style="{ '--fr-posting-pane-width': `${postingPaneWidth}px` }"
     >
       <section
         v-if="groups.length && !journalSummary"
@@ -615,6 +660,7 @@ const desktopPostingPlugins = [];
         aria-label="Posting breakdown"
       >
         <UiSegmentedControl
+          className="fr-drill-grouping"
           :value="groupBy"
           :options="[...groupingOptions]"
           aria-label="Group postings by"
@@ -627,11 +673,14 @@ const desktopPostingPlugins = [];
         <UiButton
           v-for="[name, amount] in groups"
           :key="name"
+          class="fr-drill-group"
           size="compact"
+          variant="ghost"
           :aria-pressed="groupFilter === name"
           @click="groupFilter = groupFilter === name ? '' : name"
         >
-          <span>{{ name }}</span><span>{{ signedAmount(amount) }}</span>
+          <span class="fr-drill-group-name" :title="name">{{ name }}</span>
+          <span class="fr-drill-group-amount">{{ signedAmount(amount) }}</span>
         </UiButton>
       </section>
       <section
@@ -688,6 +737,17 @@ const desktopPostingPlugins = [];
           {{ journalSummary.first.reference }}
         </p>
       </section>
+      <UiResizeHandle
+        v-if="!compact && matches.length && (groups.length || journalSummary)"
+        :label="
+          journalSummary ? 'Resize journal summary' : 'Resize posting breakdown'
+        "
+        :value="postingPaneWidth"
+        :min="postingPaneMinimum"
+        :max="postingPaneMaximum"
+        :step="16"
+        @change="preferredPostingPaneWidth = $event"
+      />
       <RevoGrid
         v-if="matches.length"
         class="fr-drill-grid"
@@ -710,6 +770,107 @@ const desktopPostingPlugins = [];
 </template>
 
 <style scoped>
+.fr-inspector :is(strong, h2, h3) {
+  font-weight: 500;
+}
+.fr-inspector-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 1;
+  flex: none;
+  min-height: 32px;
+  padding-block: 3px;
+}
+.fr-inspector-header :deep(.fr-inspector-close) {
+  --rv-icon-action-size: 26px;
+  --rv-icon-button-size: 26px;
+}
+.fr-inspector-balances {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+}
+.fr-inspector-content {
+  padding-block: 3px;
+}
+.fr-inspector-content .fr-inspector-value {
+  font-weight: 400;
+}
+.fr-posting-reconciliation {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+@media (min-width: 641px) {
+  .fr-inspector-content:has(> .fr-posting-toolbar):not(
+      :has(> .fr-explanation-layout, > .fr-breakdown, > .fr-delta-details)
+    ) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+  .fr-inspector-layout > .fr-drill-groups {
+    flex-basis: var(--fr-posting-pane-width);
+  }
+  .fr-inspector-layout:has(.rv-resize-handle) > .fr-drill-groups {
+    border-inline-end: 0;
+  }
+}
+
+.fr-posting-toolbar {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 12px;
+  min-width: 0;
+}
+.fr-drill-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 174px) max-content;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  max-width: 100%;
+}
+.fr-drill-groups:has(.fr-drill-grouping) {
+  overflow-x: hidden;
+}
+.fr-drill-groups :deep(.fr-drill-grouping) {
+  width: 100%;
+  min-width: 0;
+  flex: none;
+}
+.fr-drill-groups :deep(.fr-drill-grouping button) {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline: 4px;
+  font-size: 11px;
+}
+.fr-drill-groups :deep(.fr-drill-group) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+  text-align: start;
+  font-size: 11px;
+}
+.fr-drill-group-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fr-drill-group-amount {
+  text-align: end;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
 .fr-inspector-header > .fr-detail-heading {
   min-width: 0;
   flex-direction: row;
@@ -780,7 +941,7 @@ const desktopPostingPlugins = [];
 }
 .fr-equation-operator {
   color: var(--fr-muted);
-  font-weight: 550;
+  font-weight: 500;
 }
 .fr-variance-drivers {
   display: grid;

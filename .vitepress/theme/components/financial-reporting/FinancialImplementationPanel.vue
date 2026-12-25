@@ -5,6 +5,7 @@ import { closeIcon } from '@revolist/revogrid-pro';
 import {
   Badge as UiBadge,
   Button as UiButton,
+  FieldGroupHeading as UiFieldGroupHeading,
   IconButton as UiIconButton,
   SvgIcon as UiSvgIcon,
 } from '@revolist/ui/vue';
@@ -30,17 +31,35 @@ const statementGuide: WorkspaceGuide = {
     ],
   ],
   example: [
-    "import { ExportExcelPlugin } from '@revolist/revogrid-pro';",
+    "import { ClipboardPlugin, ExportExcelPlugin } from '@revolist/revogrid-pro';",
     "import { GridChartsPlugin } from '@revolist/charts/grid';",
     '',
-    'const plugins = [ExportExcelPlugin, GridChartsPlugin];',
+    'const plugins = [ClipboardPlugin, ExportExcelPlugin, GridChartsPlugin];',
+  ].join('\n'),
+};
+
+const quarterlyStatementGuide: WorkspaceGuide = {
+  ...statementGuide,
+  capabilities: [
+    ...statementGuide.capabilities,
+    [
+      'Quarter expansion with sealed totals',
+      'ColumnCollapsePlugin',
+      'RevoGrid Pro',
+    ],
+  ],
+  example: [
+    "import { ColumnCollapsePlugin } from '@revolist/revogrid-pro';",
+    '',
+    'const plugins = [ColumnCollapsePlugin];',
+    '// Mark the quarter group as collapsible and its totals as sealed.',
   ].join('\n'),
 };
 
 const guides: Record<ReportId, WorkspaceGuide> = {
-  'profit-loss': statementGuide,
+  'profit-loss': quarterlyStatementGuide,
   'balance-sheet': statementGuide,
-  'cash-flow': statementGuide,
+  'cash-flow': quarterlyStatementGuide,
   'budget-forecast': {
     description:
       'The editable workspace validates a complete change before applying it to the scenario. Overrides are keyed by legal entity, account, and month.',
@@ -128,7 +147,10 @@ onMounted(() => panel.value?.focus());
     @keydown.esc.prevent.stop="emit('close')"
   >
     <header class="fr-built-header">
-      <strong>{{ title }}</strong>
+      <div class="fr-built-title">
+        <h2>How this report is built</h2>
+        <p>{{ title }}</p>
+      </div>
       <UiIconButton
         size="compact"
         variant="ghost"
@@ -138,57 +160,92 @@ onMounted(() => panel.value?.focus());
         ><UiSvgIcon :svg="closeIcon" :size="14"
       /></UiIconButton>
     </header>
-    <p>{{ guide.description }}</p>
-    <dl class="fr-workspace-capabilities">
-      <div
-        v-for="[workflow, api, edition] in guide.capabilities"
-        :key="workflow"
-      >
-        <dt>{{ workflow }}</dt>
-        <dd>
-          <code>{{ api }}</code>
-        </dd>
-        <dd>
-          <UiBadge variant="neutral" shape="rounded">{{ edition }}</UiBadge>
-        </dd>
-      </div>
-      <div>
-        <dt>Shared report navigation</dt>
-        <dd><code>defineWorksheetTabs</code></dd>
-        <dd>
-          <UiBadge variant="neutral" shape="rounded">RevoGrid Pro</UiBadge>
-        </dd>
-      </div>
-    </dl>
-    <strong>Install the trial</strong>
-    <pre
-      class="fr-workspace-example fr-trial-command"
-    ><code>{{ trialInstall }}</code></pre>
-    <strong>Showcase plugin configuration</strong>
-    <pre class="fr-workspace-example"><code>{{ guide.example }}</code></pre>
+    <div class="fr-built-body">
+      <p>{{ guide.description }}</p>
+      <dl class="fr-workspace-capabilities">
+        <div
+          v-for="[workflow, api, edition] in guide.capabilities"
+          :key="workflow"
+        >
+          <dt>{{ workflow }}</dt>
+          <dd>
+            <code>{{ api }}</code>
+          </dd>
+          <dd>
+            <UiBadge variant="neutral" shape="rounded">{{ edition }}</UiBadge>
+          </dd>
+        </div>
+        <div>
+          <dt>Shared report navigation</dt>
+          <dd><code>defineWorksheetTabs</code></dd>
+          <dd>
+            <UiBadge variant="neutral" shape="rounded">RevoGrid Pro</UiBadge>
+          </dd>
+        </div>
+      </dl>
+      <UiFieldGroupHeading>Install the trial</UiFieldGroupHeading>
+      <pre
+        class="fr-workspace-example fr-trial-command"
+      ><code>{{ trialInstall }}</code></pre>
+      <UiFieldGroupHeading>Showcase plugin configuration</UiFieldGroupHeading>
+      <pre class="fr-workspace-example"><code>{{ guide.example }}</code></pre>
+    </div>
     <footer class="fr-built-links">
-      <UiButton
-        class="fr-trial-cta"
-        size="compact"
-        variant="primary"
-        href="/trial"
+      <UiButton size="compact" variant="primary" href="/trial"
         >Start free trial</UiButton
       >
-      <a href="/financial-reporting">Implementation guide</a>
-      <a :href="getDemoPageConfig('financial-reporting').implementationUrl"
-        >View source</a
+      <UiButton size="compact" variant="link" href="/financial-reporting"
+        >Implementation guide</UiButton
       >
-      <a href="/guide/">View documentation</a>
-      <a
+      <UiButton
+        size="compact"
+        variant="link"
+        :href="getDemoPageConfig('financial-reporting').implementationUrl"
+        >View source</UiButton
+      >
+      <UiButton size="compact" variant="link" href="/guide/"
+        >View documentation</UiButton
+      >
+      <UiButton
+        size="compact"
+        variant="link"
         href="mailto:contact@revolist.eu?subject=RevoGrid%20enterprise%20review"
         @click="emit('sales')"
-        >Contact sales</a
+        >Contact sales</UiButton
       >
     </footer>
   </section>
 </template>
 
 <style scoped>
+.fr-built {
+  overflow: hidden;
+  gap: 0;
+  padding: 0;
+}
+.fr-built-header {
+  flex: none;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--fr-line);
+}
+.fr-built-title > h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.fr-built-title > p {
+  color: var(--fr-muted);
+}
+.fr-built-body {
+  display: grid;
+  align-content: start;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: 10px;
+  padding: 10px 14px;
+  overflow: auto;
+}
 .fr-workspace-capabilities {
   display: grid;
   margin: 0;
@@ -197,7 +254,7 @@ onMounted(() => panel.value?.focus());
 .fr-workspace-capabilities > div {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 2px 6px;
+  gap: 1px 6px;
   padding-bottom: 6px;
   border-bottom: 1px solid var(--fr-line);
 }
@@ -224,9 +281,8 @@ onMounted(() => panel.value?.focus());
 .fr-built-links {
   align-items: center;
   flex: none;
-}
-.fr-built-links :deep(.fr-trial-cta) {
-  color: var(--rv-ui-accent-fg);
-  text-decoration: none;
+  gap: 5px 12px;
+  padding: 8px 14px;
+  border-top: 1px solid var(--fr-line);
 }
 </style>

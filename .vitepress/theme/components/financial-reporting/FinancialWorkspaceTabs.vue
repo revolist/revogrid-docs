@@ -11,7 +11,20 @@ const props = defineProps<{ report: ReportId }>();
 const emit = defineEmits<{ select: [report: ReportId] }>();
 const host = ref<HTMLElement>();
 let tabs: WorksheetTabsHandle | undefined;
-const sheets = REPORTS.map(([id, name]) => ({ id, name }));
+const reportColors: Record<ReportId, string> = {
+  'profit-loss': '#2563eb',
+  'balance-sheet': '#6366f1',
+  'cash-flow': '#00897b',
+  'budget-forecast': '#1a7f52',
+  'pivot-analysis': '#7c3aed',
+  'general-ledger': '#64748b',
+  'period-close': '#c2410c',
+};
+const sheets = REPORTS.map(([id, name]) => ({
+  id,
+  name,
+  color: reportColors[id],
+}));
 const localeText = {
   worksheets: 'Financial reports',
   allWorksheets: 'All financial reports',

@@ -8,10 +8,15 @@ import {
 } from '@revolist/revogrid-pro';
 import {
   Button as UiButton,
+  IconButton as UiIconButton,
   NumberInput as UiNumberInput,
   SearchInput as UiSearchInput,
+  SvgIcon as UiSvgIcon,
   TextInput as UiTextInput,
 } from '@revolist/ui/vue';
+import undoIcon from '@fortawesome/fontawesome-free/svgs/solid/rotate-left.svg?raw';
+import redoIcon from '@fortawesome/fontawesome-free/svgs/solid/rotate-right.svg?raw';
+import helpIcon from '@fortawesome/fontawesome-free/svgs/regular/circle-question.svg?raw';
 import FinancialSelect from './FinancialSelect.vue';
 import FinancialPopover from './FinancialPopover.vue';
 import type {
@@ -131,6 +136,7 @@ const comparisonScenarios = computed(() => [
 ]);
 const adjustmentMenu = ref(false);
 const targetedRow = ref<string>();
+const targetedMonth = ref<string>();
 const adjustmentPercent = ref<number | undefined>(15);
 const comparisonOptions = computed(() => {
   const choice = comparisonScenarios.value.find(
@@ -218,6 +224,28 @@ const adjustmentLabel = computed(() => {
 });
 const forecastTotals = computed(() => totalRows(forecastOptions.value));
 const comparisonTotals = computed(() => totalRows(comparisonOptions.value));
+const selectedForecast = computed(() => {
+  const month = targetedMonth.value;
+  const row = source.value.find(({ id }) => id === targetedRow.value) as
+    (GridRow & { kind?: string }) | undefined;
+  if (!row || !month || typeof row[month] !== 'number') return;
+  const isPercent = row.kind === 'ratio' || row.kind === 'driver';
+  return {
+    name: row.account,
+    label: `${makeMonth(month).label}, ${month <= ACTUAL_THROUGH ? 'actual' : 'forecast'}`,
+    amount: formatValue(
+      Math.round(row[month] * (row.kind === 'ratio' ? 10_000 : 100)),
+      {
+        currency:
+          layout.value === 'entity'
+            ? (row.currency as typeof reporting.value)
+            : reporting.value,
+        kind: isPercent ? 'percent' : 'money',
+        decimals: 2,
+      },
+    ),
+  };
+});
 const money = (value: number | null) =>
   formatValue(value, {
     currency: reporting.value,
@@ -729,6 +757,8 @@ function resetScenario() {
 
 function focusAccount(event: CustomEvent<FocusAfterRenderEvent>) {
   targetedRow.value = String(event.detail.model?.id ?? '');
+  const prop = String(event.detail.column?.prop ?? '');
+  targetedMonth.value = monthKeys.includes(prop) ? prop : undefined;
 }
 
 function applyAdjustment(percent: number | undefined) {
@@ -780,6 +810,7 @@ function keyboard(event: KeyboardEvent) {
         <FinancialSelect
           :model-value="scenario"
           label="Forecast scenario"
+          borderless
           :source="availableScenarios.map((value) => ({ value, label: value }))"
           @update:model-value="emit('scenario', $event)"
         />
@@ -789,31 +820,34 @@ function keyboard(event: KeyboardEvent) {
         <FinancialSelect
           v-model="compare"
           label="Compare forecast to"
+          borderless
           :source="
             comparisonScenarios.map(({ id, label }) => ({ value: id, label }))
           "
         />
       </div>
-      <FinancialPopover v-model:open="adjustmentMenu" label="Adjust">
+      <FinancialPopover v-model:open="adjustmentMenu" label="Adjust" borderless>
         <div class="fr-menu-content fr-adjustment-popover">
           <strong>{{ adjustmentLabel }}</strong>
-          <p>Changes July through December in the active scenario.</p>
+          <p>Changes every open month, Jul to Dec</p>
           <div class="fr-adjustment-presets">
             <UiButton
               v-for="preset in [-10, -5, 5, 15]"
               :key="preset"
               size="compact"
+              :aria-label="`${preset > 0 ? '+' : '−'}${Math.abs(preset)}%`"
               :disabled="!adjustmentRows.length"
               @click="applyAdjustment(preset)"
-              >{{ preset > 0 ? '+' : '−' }}{{ Math.abs(preset) }}%</UiButton
+              >{{
+                preset < 0 ? `(${Math.abs(preset)}%)` : `${preset}%`
+              }}</UiButton
             >
           </div>
           <form
             class="fr-adjustment-presets"
             @submit.prevent="applyAdjustment(adjustmentPercent)"
           >
-            <label class="fr-popover-field">
-              Percent change
+            <label class="fr-adjustment-input">
               <UiNumberInput
                 v-model="adjustmentPercent"
                 min="-100"
@@ -822,29 +856,41 @@ function keyboard(event: KeyboardEvent) {
                 required
                 aria-label="Percent change"
               />
+              <span aria-hidden="true">%</span>
             </label>
             <UiButton
               type="submit"
               size="compact"
+              variant="primary"
               :disabled="!adjustmentRows.length"
               >Apply</UiButton
             >
           </form>
         </div>
       </FinancialPopover>
-      <UiButton
+      <UiIconButton
         size="compact"
+        variant="ghost"
+        label="Undo"
+        title="Undo"
         :disabled="!undoAvailable"
         @click="restore('undo')"
-        >Undo</UiButton
-      >
-      <UiButton
+        ><UiSvgIcon :svg="undoIcon" :size="13"
+      /></UiIconButton>
+      <UiIconButton
         size="compact"
+        variant="ghost"
+        label="Redo"
+        title="Redo"
         :disabled="!redoAvailable"
         @click="restore('redo')"
-        >Redo</UiButton
+        ><UiSvgIcon :svg="redoIcon" :size="13"
+      /></UiIconButton>
+      <FinancialPopover
+        v-model:open="scenarioMenu"
+        label="Manage scenario"
+        borderless
       >
-      <FinancialPopover v-model:open="scenarioMenu" label="Manage scenario">
         <div class="fr-menu-content">
           <form class="fr-plan-create" @submit.prevent="addScenario">
             <label class="fr-popover-field"
@@ -863,6 +909,18 @@ function keyboard(event: KeyboardEvent) {
         </div>
       </FinancialPopover>
       <FinancialPopover label="Editing help">
+        <template #control="{ open, toggle }">
+          <UiIconButton
+            size="compact"
+            variant="ghost"
+            label="Editing help"
+            title="Editing help"
+            :icon="helpIcon"
+            aria-haspopup="dialog"
+            :aria-expanded="open"
+            @click="toggle"
+          />
+        </template>
         <div class="fr-menu-content fr-plan-help">
           <p>
             Enter full amounts in the currency shown, paste rectangular ranges,
@@ -889,6 +947,7 @@ function keyboard(event: KeyboardEvent) {
         <FinancialSelect
           v-model="layout"
           label="Planning layout"
+          borderless
           :source="layouts"
           @update:model-value="targetedRow = undefined"
         />
@@ -901,21 +960,27 @@ function keyboard(event: KeyboardEvent) {
         placeholder="Find an account"
       />
     </div>
-    <dl
-      class="fr-plan-totals"
-      aria-label="FY 2026 forecast in reporting currency, millions"
-    >
-      <div v-for="(total, index) in forecastTotals" :key="total.id">
-        <dt>
-          {{ total.label }} <small>FY26 · {{ reporting }}m</small>
-        </dt>
-        <dd>
-          <strong>{{ money(total.amount) }}</strong><small
-            >vs {{ money(comparisonTotals[index].amount) }}</small
-          >
-        </dd>
+    <div class="fr-plan-context">
+      <div v-if="selectedForecast" class="fr-plan-selection">
+        <strong>{{ selectedForecast.name }}</strong>
+        <span>{{ selectedForecast.label }}</span>
+        <strong>{{ selectedForecast.amount }}</strong>
       </div>
-    </dl>
+      <dl
+        class="fr-plan-totals"
+        aria-label="FY 2026 forecast in reporting currency, millions"
+      >
+        <div v-for="(total, index) in forecastTotals" :key="total.id">
+          <dt>
+            {{ total.label }} <small>FY26 · {{ reporting }}m</small>
+          </dt>
+          <dd>
+            <strong>{{ money(total.amount) }}m</strong
+            ><small>vs {{ money(comparisonTotals[index].amount) }}m</small>
+          </dd>
+        </div>
+      </dl>
+    </div>
     <RevoGrid
       v-if="source.length"
       class="fr-plan-grid"
@@ -928,7 +993,7 @@ function keyboard(event: KeyboardEvent) {
       :columns="columns"
       :plugins="plugins"
       :theme="dark ? 'darkCompact' : 'compact'"
-      :row-size="28"
+      :row-size="26"
       :frame-size="3"
       :use-clipboard="{ rangeFill: true }"
       range
@@ -955,7 +1020,7 @@ function keyboard(event: KeyboardEvent) {
 
 <style scoped>
 .fr-adjustment-popover {
-  min-width: 260px;
+  width: min(280px, 85vw);
 }
 .fr-adjustment-popover p {
   margin: 0;
@@ -969,6 +1034,13 @@ function keyboard(event: KeyboardEvent) {
 .fr-adjustment-presets input {
   width: 108px;
 }
+.fr-adjustment-input {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-inline-end: auto;
+  color: var(--fr-muted);
+}
 .fr-planning {
   display: grid;
   grid-template-rows: auto auto minmax(0, 1fr) auto;
@@ -977,9 +1049,9 @@ function keyboard(event: KeyboardEvent) {
 .fr-plan-toolbar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  align-items: flex-end;
-  padding: 10px 12px;
+  gap: 6px;
+  align-items: center;
+  padding: 5px 8px;
 }
 .fr-plan-toolbar .fr-menu {
   margin-bottom: 1px;
@@ -987,13 +1059,42 @@ function keyboard(event: KeyboardEvent) {
 .fr-plan-totals {
   display: flex;
   flex-wrap: wrap;
+  gap: 8px 14px;
   margin: 0;
+  margin-inline-start: auto;
+}
+.fr-plan-context {
+  display: flex;
+  gap: 4px 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  min-height: 34px;
+  padding: 4px 9px;
   border-block: 1px solid var(--vp-c-divider);
 }
+.fr-plan-selection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+.fr-plan-selection span {
+  color: var(--fr-muted);
+}
 .fr-plan-totals div {
-  padding: 8px 14px;
-  min-width: 154px;
-  border-inline-end: 1px solid var(--vp-c-divider);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  font-size: 12px;
+}
+.fr-plan-totals dt small {
+  display: none;
+}
+.fr-plan-context strong,
+.fr-adjustment-popover strong {
+  font-weight: 500;
 }
 .fr-plan-totals dt,
 .fr-plan-status {

@@ -7,7 +7,6 @@ import {
 } from './generator.ts';
 import {
   ACTUAL_THROUGH,
-  MONTHS,
   comparisonPeriod,
   makeMonth,
   monthCount,
@@ -259,8 +258,7 @@ export function createFinancialModel(seed = 20261223) {
       comparison,
     );
     const offset = 1 - monthCount(compared.start, period.start);
-    const minimumStart = shiftMonth(period.end, -5);
-    const start = minimumStart < period.start ? minimumStart : period.start;
+    const start = shiftMonth(period.end, -11);
     const openingBalance =
       view === 'balance-sheet' && comparison === 'previous-period';
     const opening = openingBalance
@@ -268,22 +266,20 @@ export function createFinancialModel(seed = 20261223) {
         null)
       : null;
 
-    return MONTHS.filter((month) => month >= start && month <= period.end).map(
-      (month) => {
-        const point = makeMonth(month);
-        const counterpart = makeMonth(shiftMonth(month, offset));
-        return {
-          label: point.label,
-          actual:
-            valuesAt(view, point, options, actualVersion)?.get(rowId) ?? null,
-          comparison: openingBalance
-            ? opening
-            : (valuesAt(view, counterpart, options, comparisonVersion)?.get(
-                rowId,
-              ) ?? null),
-        };
-      },
-    );
+    return monthsBetween(start, period.end).map((month) => {
+      const point = makeMonth(month);
+      const counterpart = makeMonth(shiftMonth(month, offset));
+      return {
+        label: point.label,
+        actual:
+          valuesAt(view, point, options, actualVersion)?.get(rowId) ?? null,
+        comparison: openingBalance
+          ? opening
+          : (valuesAt(view, counterpart, options, comparisonVersion)?.get(
+              rowId,
+            ) ?? null),
+      };
+    });
   }
 
   function drill(

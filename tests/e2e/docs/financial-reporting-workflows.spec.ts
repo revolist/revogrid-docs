@@ -50,9 +50,9 @@ test('the product page launches the shared demo and old report links retain thei
   await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
   await page.goto('/financial-reporting');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Build enterprise financial reporting applications with RevoGrid',
+    'Review performance. Explain what changed.',
   );
-  await page.getByRole('link', { name: 'Open the application' }).click();
+  await page.getByRole('link', { name: 'Open the live application' }).click();
   await expect(page).toHaveURL(/\/demo\/financial-reporting$/);
   const shell = page.locator('[data-demo-id="financial-reporting"]');
   const header = shell.locator('header.demo-shell__heading');
@@ -141,6 +141,14 @@ test('the details dock resizes from the keyboard and pointer while leaving the s
   const startHeight = Number(await handle.getAttribute('aria-valuemin'));
   await handle.press('Home');
   await expect(handle).toHaveAttribute('aria-valuenow', String(startHeight));
+  const close = dock.getByRole('button', { name: 'Close details' });
+  const closeTop = (await close.boundingBox())?.y;
+  const scrollTop = await dock.evaluate((panel) => {
+    panel.scrollTop = panel.scrollHeight;
+    return panel.scrollTop;
+  });
+  expect(scrollTop).toBeGreaterThan(0);
+  await expect.poll(async () => (await close.boundingBox())?.y).toBe(closeTop);
   await handle.press('ArrowUp');
   await expect(handle).toHaveAttribute(
     'aria-valuenow',
@@ -163,7 +171,7 @@ test('the details dock resizes from the keyboard and pointer while leaving the s
   await expect(
     grid(page).getByRole('columnheader', { name: 'Account' }),
   ).toBeVisible();
-  await dock.getByRole('button', { name: 'Close details' }).click();
+  await close.click();
   await page.getByRole('button', { name: 'Inspect value' }).click();
   await expect(handle).toHaveAttribute('aria-valuenow', maximum!);
 });
@@ -201,10 +209,43 @@ for (const [width, height] of [
     });
     await expect(report).toHaveAttribute('data-rv-color-scheme', 'light');
     await expect(report).toHaveCSS('font-family', /Geist/);
-    await page
-      .locator('header.demo-shell__heading')
-      .getByRole('button', { name: 'Switch to dark theme' })
-      .click();
+    const shell = page.locator('.financial-reporting-shell');
+    await expect(shell.locator('.embedded-shell__body')).toHaveCSS(
+      'border-top-width',
+      '0px',
+    );
+    await expect(report.locator('.fr-report-card')).toHaveCSS(
+      'border-top-width',
+      '1px',
+    );
+    await expect(
+      shell.getByRole('button', { name: /Switch to (light|dark) theme/ }),
+    ).toHaveCount(0);
+
+    const siteNav = page.locator('.VPNav');
+    const appearance = siteNav.getByRole('switch', { name: 'Appearance' });
+    const mobileMenu = siteNav.getByRole('button', {
+      name: 'Menu',
+      exact: true,
+    });
+    if (await mobileMenu.isVisible()) {
+      await mobileMenu.click();
+      await appearance.click();
+      await mobileMenu.click();
+    } else {
+      const inlineAppearance = siteNav
+        .locator('.VPNavBarAppearance:not(.collapsed)')
+        .getByRole('switch', { name: 'Appearance' });
+      if (await inlineAppearance.isVisible()) {
+        await inlineAppearance.click();
+      } else {
+        await siteNav
+          .getByRole('button', { name: 'More options' })
+          .press('Enter');
+        await appearance.click();
+        await page.keyboard.press('Escape');
+      }
+    }
     await expect(report).toHaveAttribute('data-rv-color-scheme', 'dark');
     await expect(
       grid(page).getByRole('columnheader', { name: 'Account' }),
@@ -386,7 +427,7 @@ test('CSV export includes the collapsed children and unscaled currency values', 
   await expect(menu(page, 'Display')).toHaveText('GBP millions');
   await menu(page, 'Export').click();
   const pending = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Full statement (.csv)' }).click();
+  await page.getByRole('button', { name: 'Filtered data .csv' }).click();
   const path = await (await pending).path();
   expect(path).toBeTruthy();
   const contents = await readFile(path!, 'utf8');
@@ -656,19 +697,47 @@ test('Period close opens in Gantt and saves checklist status', async ({
   );
   await page.getByRole('button', { name: 'Filters', exact: true }).click();
   const close = page.getByRole('region', { name: 'Period close plan' });
+  const summary = page.locator('.fr-toolbar');
   await expect(
-    close.getByRole('heading', { name: 'July 2026 close' }),
+    summary.getByRole('heading', { name: 'July 2026 close' }),
   ).toBeVisible();
   const gantt = close.locator('revo-grid[aria-label="July close timeline"]');
   await expect(
-    gantt.getByText('Mon, Aug 03, 2026', { exact: true }),
+    gantt.getByRole('columnheader').getByText('Mon 3', { exact: true }),
   ).toBeVisible();
   await expect(gantt.getByText('Sat 8', { exact: true })).toBeVisible();
-  await expect(close.getByText('Working day 4 of 8')).toBeVisible();
+  await expect(summary.getByText('Working day 4 of 8')).toBeVisible();
   await expect(
-    close.getByRole('progressbar', { name: 'Close checklist completion' }),
+    summary.getByRole('progressbar', { name: 'Close checklist completion' }),
   ).toBeVisible();
+  await expect(summary.getByText('6 of 17 tasks complete')).toBeVisible();
   await expect(close.getByText('5 of 5', { exact: true })).toBeVisible();
+  const marker = await gantt
+    .locator('.gantt-background__project-line')
+    .boundingBox();
+  expect(marker).not.toBeNull();
+  const future = gantt.locator('.gantt-background__range--time');
+  await expect(future).toHaveCSS('backdrop-filter', 'grayscale(1)');
+  const shadedRange = await future.boundingBox();
+  expect(shadedRange).not.toBeNull();
+  expect(Math.abs(shadedRange!.x - marker!.x)).toBeLessThanOrEqual(1);
+  for (const name of [
+    'Review exceptional vendor accrual',
+    'Recognize deferred revenue',
+  ]) {
+    const fill = gantt
+      .getByRole('img', { name, exact: true })
+      .locator('.fr-close-elapsed');
+    const seam = await fill.evaluate((element) => {
+      const { left, width } = element.getBoundingClientRect();
+      const cutoff = parseFloat(
+        element.style.getPropertyValue('--fr-close-cutoff'),
+      );
+      return left + (width * cutoff) / 100;
+    });
+    expect(seam).toBeGreaterThanOrEqual(marker!.x);
+    expect(seam).toBeLessThanOrEqual(marker!.x + marker!.width);
+  }
   const status = dropdown(close, 'Status for Close accounts payable');
   await expect(status).toHaveAttribute('data-value', 'Done');
   await status.click();
@@ -678,7 +747,7 @@ test('Period close opens in Gantt and saves checklist status', async ({
     .locator(`[id="${popupId}"]`)
     .getByRole('option', { name: 'In progress', exact: true })
     .click();
-  await expect(close.getByText('5 of 17 tasks complete')).toBeVisible();
+  await expect(summary.getByText('5 of 17 tasks complete')).toBeVisible();
   await expect(status).toHaveAttribute('data-value', 'In progress');
   await page.reload();
   await expect(status).toHaveAttribute('data-value', 'In progress');
@@ -796,4 +865,16 @@ test('review list shares the period and opens the flagged account variance', asy
   ).toBeVisible();
   await expect(inspector).toContainText('YTD 2026');
   await expect(review).toHaveAttribute('aria-expanded', 'false');
+  await review.click();
+  await issues
+    .getByRole('button', { name: /^Unusual entry from Brightline Media/ })
+    .click();
+  await expect(
+    inspector.getByRole('region', { name: 'Selected journal' }),
+  ).toBeVisible();
+  await review.click();
+  await issues.getByRole('button', { name: /^Close task is late/ }).click();
+  await expect(
+    page.getByRole('region', { name: 'Period close plan' }),
+  ).toBeVisible();
 });
