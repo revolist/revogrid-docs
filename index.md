@@ -9,13 +9,14 @@ commercialFaqKeys:
   - build-vs-buy
   - deployment-fees
   - plan-difference
+  - open-source-production
   - trial
   - application-limits
 
 head:
   - - meta
     - name: description
-      content: Build spreadsheet-grade data grids with Vue, React, Angular, Svelte, Dash, Python, and JavaScript apps.
+      content: Build editable JavaScript data grids with row and column virtualization in React, Vue, Angular, Svelte or vanilla JS. MIT core, optional Pro plugins.
   - - meta
     - name: keywords
       content: RevoGrid, JavaScript Data Grid, React Data Grid, Vue Data Grid, Angular Data Grid, Svelte Data Grid, Dash Data Grid, Python Data Grid, Virtual Scrolling, Editable Grid, Data Table, JavaScript Pivot Table Component, Pivot Grid, Gantt Grid, Excel
@@ -32,7 +33,7 @@ hero:
     - Scheduler
     - Kanban
   benchmarkClaim: Our 1M-row grid scrolled at 59 FPS (median).
-  tagline: Inline editing, virtual scroll, and custom cells for every major framework.
+  tagline: MIT-licensed JavaScript grid core with inline editing, virtual scrolling and custom cells. Add Pro plugins as needed.
   primaryAction:
     text: Try live demo
     link: /demo/
@@ -250,7 +251,7 @@ buildComparison:
         - Paste data from spreadsheets and other apps
         - Catch invalid values in cell edits, bulk changes, and pasted data
         - Undo and redo edits, and review the audit trail
-        - Smooth scrolling through millions of rows and columns
+        - Virtualized scrolling across large row and column sets
         - Excel-style formulas with cross-sheet references
         - Grid fixes from the RevoGrid team
       note: We’ve spent 10 years building high-performance data grids and working through thousands of edge cases.
@@ -586,7 +587,7 @@ comparison:
     - Enterprise suites
     - Custom in-house
   rows:
-    - [Virtualized row rendering 1M+ Rows and Columns, no, yes, yes, partial]
+    - [Row and column virtualization, no, yes, yes, partial]
     - [Spreadsheet-style UX, no, yes, yes, partial]
     - [Custom cell renderers, partial, yes, yes, yes]
     - [Plugin architecture, no, yes, partial, partial]
