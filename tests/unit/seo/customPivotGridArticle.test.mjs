@@ -47,6 +47,18 @@ test('duplicate and negative facts aggregate; arbitrary product names cannot ove
   assert.throws(() => buildCrossTab([{ region: 'A', product: 'X', revenue: NaN }]), /safe integer/);
 });
 
+test('safe integer facts cannot silently overflow group, row, product or report sums', () => {
+  const max = Number.MAX_SAFE_INTEGER;
+  const fact = (region, product, revenue) => ({ region, product, revenue });
+  // Group overflow followed by cancellation would otherwise incorrectly return 1, not 2.
+  assert.throws(() => buildCrossTab([fact('A', 'X', max), fact('A', 'X', 2), fact('A', 'X', -max)]), /safe integer range/);
+  assert.throws(() => buildCrossTab([fact('A', 'X', -max), fact('A', 'Y', -2)]), /safe integer range/);
+  assert.throws(() => buildCrossTab([fact('A', 'X', max), fact('B', 'X', 2)]), /safe integer range/);
+  assert.throws(() => buildCrossTab([fact('A', 'X', max), fact('B', 'Y', 2)]), /safe integer range/);
+  assert.deepEqual(buildCrossTab([fact('A', 'X', max), fact('A', 'X', -max)]).pinnedBottomSource,
+    [{ region: 'Grand total', value0: 0, total: 0 }]);
+});
+
 test('article distinguishes Core and Trial evaluation, with one evergreen canonical', () => {
   assert.equal((article.match(/href: https:\/\/rv-grid\.com\/blog\/build-pivot-grid/g) ?? []).length, 1);
   assert.equal((article.match(/^# /gm) ?? []).length, 1);
