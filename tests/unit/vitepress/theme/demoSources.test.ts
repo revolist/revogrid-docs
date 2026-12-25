@@ -447,7 +447,7 @@ test('locks page scrolling while the mobile demo drawer is open', () => {
   );
   assert.match(
     navigation,
-    /watch\(open,\s*\(?value\)?\s*=>\s*\(isPageScrollLocked\.value = value\)\)/,
+    /isPageScrollLocked\.value = isDemo\.value && isDrawer\.value && open\.value/,
   );
 });
 
@@ -531,7 +531,7 @@ test('keeps onboarding demos inside the navigation scroll region before collapsi
   assert.match(navigation, /ref="featureList"/);
   assert.match(
     navigation,
-    /<nav ref="featureList">[\s\S]*?class="demo-nav__pinned"[\s\S]*?>Explore demos<\/p>/,
+    /<nav ref="featureList">[\s\S]*?class="demo-nav__pinned"[\s\S]*?>Product demos<\/p>/,
   );
   assert.match(navigation, /class="demo-nav__group-toggle"/);
   assert.match(navigation, /:aria-expanded="isGroupExpanded\(group\)"/);
@@ -552,7 +552,7 @@ test('uses the compact explorer hierarchy in demo navigation', () => {
     new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
     'utf8',
   );
-  assert.match(navigation, />Explore demos<\/p>/);
+  assert.match(navigation, />Product demos<\/p>/);
   assert.match(navigation, /new Set\(\['data-grid'\]\)/);
   assert.match(navigation, /<ShowcaseViewIcon\s+v-if="group\.productIcon"/);
   assert.match(navigation, /class="demo-nav__children"/);

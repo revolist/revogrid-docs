@@ -182,12 +182,11 @@ test.describe('shared docs shell scenarios', () => {
     const navigation = page.getByRole('complementary', {
       name: 'Demo examples',
     });
-    const showcases = navigation.locator('section').filter({
-      has: page.getByRole('button', { name: 'Showcases', exact: true }),
-    });
-    const firstShowcase = showcases.getByRole('link').first();
-    await expect(firstShowcase).toHaveText(/Excel Workbook/);
-    await expect(firstShowcase).toHaveAttribute('href', '/demo/excel');
+    const workbookLink = navigation
+      .locator('.demo-nav__pinned')
+      .getByRole('link', { name: /Excel Workbook/ });
+    await expect(workbookLink).toHaveAttribute('href', '/demo/excel');
+    await expect(workbookLink).toHaveAttribute('aria-current', 'page');
   });
 
   test('demo search lists Excel Workbook and Collaboration separately', async ({
