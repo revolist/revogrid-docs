@@ -22,6 +22,7 @@
     <TrialRequestForm
       :submit-label="isTeamQuote ? 'Send quote request' : 'Submit'"
       :initial-application-info="isTeamQuote ? TEAM_QUOTE_DETAILS : ''"
+      :contact-purpose="isTeamQuote ? 'team-quote' : undefined"
       request-type="contact"
       @submit="handleSubmit"
     />
