@@ -4,14 +4,16 @@ import { useData } from 'vitepress';
 import { DEMOS_PORTAL_ORIGIN } from '../configs/demoPortal';
 
 type DemoWidgetTheme = 'dark' | 'light' | 'auto';
+type DemoWidgetView = 'preview' | 'code' | 'split';
+type DemoWidgetFramework = 'ts' | 'js' | 'react' | 'vue' | 'angular';
 
 type DemoWidgetResizeMessage = {
-  source?: string;
-  type?: string;
-  demo?: string;
-  framework?: string;
-  view?: string;
-  height?: number;
+  source: 'revogrid-demos';
+  type: 'revogrid-demo-widget:resize';
+  demo: string;
+  framework: DemoWidgetFramework;
+  view: DemoWidgetView;
+  height: number;
 };
 
 const props = withDefaults(
@@ -37,7 +39,7 @@ const props = withDefaults(
 );
 
 const iframeRef = ref<HTMLIFrameElement>();
-const iframeHeight = ref(props.initialHeight);
+const iframeHeight = ref(clampHeight(props.initialHeight));
 const widgetView = ref(props.view);
 const iframeSrc = ref('');
 const { isDark } = useData();
@@ -79,17 +81,34 @@ function isResizeMessage(data: unknown): data is DemoWidgetResizeMessage {
     return false;
   }
 
-  const message = data as DemoWidgetResizeMessage;
+  const message = data as Partial<DemoWidgetResizeMessage>;
   return (
     message.source === 'revogrid-demos' &&
     message.type === 'revogrid-demo-widget:resize' &&
+    message.demo === props.demo &&
+    (message.framework === 'ts' ||
+      message.framework === 'js' ||
+      message.framework === 'react' ||
+      message.framework === 'vue' ||
+      message.framework === 'angular') &&
+    (message.view === 'preview' ||
+      message.view === 'split' ||
+      message.view === 'code') &&
     typeof message.height === 'number' &&
-    Number.isFinite(message.height)
+    Number.isFinite(message.height) &&
+    message.height > 0
   );
 }
 
 function handleMessage(event: MessageEvent) {
-  if (event.source !== iframeRef.value?.contentWindow) {
+  // A WindowProxy stays the same when its iframe navigates; check the origin
+  // as well as the window before accepting any state from the hosted demo.
+  if (
+    !iframeSrc.value ||
+    !iframeRef.value?.contentWindow ||
+    event.source !== iframeRef.value.contentWindow ||
+    event.origin !== new URL(iframeSrc.value).origin
+  ) {
     return;
   }
 
@@ -99,9 +118,7 @@ function handleMessage(event: MessageEvent) {
 
   iframeHeight.value = clampHeight(Math.ceil(event.data.height));
 
-  if (event.data.view) {
-    widgetView.value = event.data.view;
-  }
+  widgetView.value = event.data.view;
 }
 
 watch(
@@ -110,6 +127,10 @@ watch(
     iframeHeight.value = clampHeight(height);
   },
 );
+
+watch([() => props.minHeight, () => props.maxHeight], () => {
+  iframeHeight.value = clampHeight(iframeHeight.value);
+});
 
 watch(
   () => props.view,
@@ -143,6 +164,7 @@ onBeforeUnmount(() => {
       class="demo-widget-frame"
       :style="{ height: `${iframeHeight}px` }"
       loading="lazy"
+      referrerpolicy="strict-origin-when-cross-origin"
       allowfullscreen
     ></iframe>
   </ClientOnly>
