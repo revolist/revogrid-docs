@@ -102,7 +102,7 @@ export function installEmbeddedDemoAnalytics(
     }
   };
 
-  const consent = () => {
+  const readConsent = () => {
     const enabled = hasAnalyticsConsent(target.document.cookie);
     if (!enabled) {
       pending = undefined;
@@ -111,10 +111,9 @@ export function installEmbeddedDemoAnalytics(
     return enabled;
   };
 
-  const syncConsent = (force = false) => {
+  const syncConsent = (force = false, enabled = readConsent()) => {
     const widget = getWidget();
     if (!widget || stopped) return;
-    const enabled = consent();
     const key = `${widget.demo}:${enabled}`;
     if (!force && lastWindow === widget.window && lastConsent === key) return;
     lastWindow = widget.window;
@@ -128,6 +127,14 @@ export function installEmbeddedDemoAnalytics(
       },
       DEMO_ORIGIN,
     );
+  };
+
+  // The consent cookie can change in another tab without a CookieYes event
+  // in this document. Whenever we observe a change, also update the child.
+  const consent = () => {
+    const enabled = readConsent();
+    syncConsent(false, enabled);
+    return enabled;
   };
 
   const emit = (
@@ -264,12 +271,13 @@ export function installEmbeddedDemoAnalytics(
     pending = undefined;
   };
 
-  const consentChanged = () => {
-    consent();
-    syncConsent(true);
-  };
+  const consentChanged = () => syncConsent(true);
+  const refreshConsent = () => syncConsent();
   target.addEventListener('message', receive);
   target.document.addEventListener('cookieyes_consent_update', consentChanged);
+  target.addEventListener('focus', refreshConsent);
+  target.document.addEventListener('visibilitychange', refreshConsent);
+  target.addEventListener('pageshow', refreshConsent);
   target.addEventListener('pointerdown', prepareFollow, true);
   target.addEventListener('pointercancel', cancelFollow, true);
   target.addEventListener('keydown', prepareFollow, true);
@@ -308,6 +316,9 @@ export function installEmbeddedDemoAnalytics(
         'cookieyes_consent_update',
         consentChanged,
       );
+      target.removeEventListener('focus', refreshConsent);
+      target.document.removeEventListener('visibilitychange', refreshConsent);
+      target.removeEventListener('pageshow', refreshConsent);
       pending = undefined;
       target.removeEventListener('pointerdown', prepareFollow, true);
       target.removeEventListener('pointercancel', cancelFollow, true);

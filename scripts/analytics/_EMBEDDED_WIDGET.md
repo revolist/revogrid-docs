@@ -23,8 +23,11 @@ height messages remain display metadata only.
   after a pointer or keyboard action is emitted, even if the VitePress
   router already started navigation. The parent rereads consent at emission.
   Unmounting the widget, changing pages and withdrawing consent clear the
-  applicable context. Each demo/action emits once per page visit, even after
-  repeated gestures or frame reloads.
+  applicable context. Cookie changes in other tabs are rechecked on focus,
+  visibility/page restoration and subsequent eligible input; the parent
+  forwards the updated grant without emitting a passive analytics event. Each
+  demo/action emits once per page visit, even after repeated gestures or frame
+  reloads.
 
 ## Reporting contract
 

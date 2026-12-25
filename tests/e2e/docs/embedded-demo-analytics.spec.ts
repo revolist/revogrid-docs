@@ -272,6 +272,51 @@ parent.postMessage({source:'revogrid-demos',type:'revogrid-demo-widget:resize',d
       path: '/',
     },
   ]);
+  // The shared cookie can also be withdrawn in another tab, without an
+  // event in this document. A received action must fail closed *and* revoke
+  // the grant in the child rather than leaving its bridge enabled.
+  const beforeSilentRevocation = await messageCount();
+  await (await child())!.evaluate(() =>
+    (window as WidgetTestWindow).testSend('widget_source_request'),
+  );
+  await expect.poll(messageCount).toBe(beforeSilentRevocation + 1);
+  await expect
+    .poll(async () =>
+      (await child())!.evaluate(() =>
+        (window as WidgetTestWindow).testConsent(),
+      ),
+    )
+    .toBe(false);
+  expect((await actions()).map((e) => e.action_id)).toEqual(expected);
+
+  // A normal consent change must still reach a mounted child, regardless of
+  // whether the last grant was rescinded by an observed cookie change.
+  await context.addCookies([
+    {
+      name: 'cookieyes-consent',
+      value: 'analytics:yes',
+      domain: 'rv-grid.com',
+      path: '/',
+    },
+  ]);
+  await page.evaluate(() =>
+    document.dispatchEvent(new Event('cookieyes_consent_update')),
+  );
+  await expect
+    .poll(async () =>
+      (await child())!.evaluate(() =>
+        (window as WidgetTestWindow).testConsent(),
+      ),
+    )
+    .toBe(true);
+  await context.addCookies([
+    {
+      name: 'cookieyes-consent',
+      value: 'analytics:no',
+      domain: 'rv-grid.com',
+      path: '/',
+    },
+  ]);
   await page.evaluate(() =>
     document.dispatchEvent(new Event('cookieyes_consent_update')),
   );
