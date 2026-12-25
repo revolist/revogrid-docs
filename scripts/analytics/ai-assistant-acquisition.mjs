@@ -24,9 +24,43 @@ const sourceLabels = new Map(
   ),
 );
 const keys = ['sessions', 'engagedSessions', 'transactions', 'purchaseRevenue'];
+class ReportError extends Error {}
+
+function validMetric(key, value) {
+  return (
+    typeof value === 'number' &&
+    Number.isFinite(value) &&
+    (key === 'purchaseRevenue' || (Number.isSafeInteger(value) && value >= 0))
+  );
+}
+
+function validDate(value) {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value))
+    return false;
+  const date = new Date(value);
+  return (
+    Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value
+  );
+}
+
+function validTimeZone(value) {
+  if (typeof value !== 'string' || !value) return false;
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: value });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 const zero = () => Object.fromEntries(keys.map((key) => [key, 0]));
 const add = (target, metrics) => {
-  for (const key of keys) target[key] += metrics[key];
+  for (const key of keys) {
+    const total = target[key] + metrics[key];
+    if (!validMetric(key, total))
+      throw new ReportError('Aggregate total overflow');
+    target[key] = total;
+  }
   return target;
 };
 
@@ -34,12 +68,8 @@ function reportMetrics(row) {
   const values = {};
   for (const key of keys) {
     const value = row?.[key];
-    if (
-      typeof value !== 'number' ||
-      !Number.isFinite(value) ||
-      (key !== 'purchaseRevenue' && (!Number.isSafeInteger(value) || value < 0))
-    ) {
-      throw new Error('Invalid aggregate metrics');
+    if (!validMetric(key, value)) {
+      throw new ReportError('Invalid aggregate metrics');
     }
     values[key] = value;
   }
@@ -58,17 +88,20 @@ function readReport(report, breakdown, dimension) {
   if (
     report?.status !== 'ok' ||
     source?.provider !== 'google_analytics' ||
-    !/^properties\/\d+$/.test(source.propertyId ?? '') ||
+    typeof source.propertyId !== 'string' ||
+    !/^properties\/\d+$/.test(source.propertyId) ||
     request?.reportKind !== 'traffic_acquisition' ||
     request?.breakdown !== breakdown ||
     request?.channel !== 'all' ||
     request?.flags?.includeDate !== false ||
-    request?.dimensions?.length !== 1 ||
+    !Array.isArray(request?.dimensions) ||
+    request.dimensions.length !== 1 ||
     request.dimensions[0] !== dimension ||
     !Array.isArray(rows) ||
-    !keys.every((key) => request.metrics?.includes(key))
+    !Array.isArray(request.metrics) ||
+    !keys.every((key) => request.metrics.includes(key))
   ) {
-    throw new Error('Expected all-channel GA4 traffic acquisition JSON');
+    throw new ReportError('Expected all-channel GA4 traffic acquisition JSON');
   }
   if (
     pageInfo?.offset !== 0 ||
@@ -88,24 +121,28 @@ function readReport(report, breakdown, dimension) {
     !Array.isArray(reportMetadata.restrictedMetrics) ||
     reportMetadata.restrictedMetrics.length
   ) {
-    throw new Error('Incomplete or limited report; obtain a complete export');
+    throw new ReportError(
+      'Incomplete or limited report; obtain a complete export',
+    );
   }
   const { startDate, endDate } = request.resolvedDateRange ?? {};
   if (
-    !/^\d{4}-\d{2}-\d{2}$/.test(startDate ?? '') ||
-    !/^\d{4}-\d{2}-\d{2}$/.test(endDate ?? '') ||
+    !validDate(startDate) ||
+    !validDate(endDate) ||
     startDate > endDate ||
-    typeof request.propertyTimeZone !== 'string' ||
-    !request.propertyTimeZone ||
-    !/^[A-Z]{3}$/.test(request.currencyCode ?? '')
+    !validTimeZone(request.propertyTimeZone) ||
+    typeof request.currencyCode !== 'string' ||
+    !/^[A-Z]{3}$/.test(request.currencyCode)
   ) {
-    throw new Error('Missing GA4 reporting period, time zone or currency');
+    throw new ReportError(
+      'Missing GA4 reporting period, time zone or currency',
+    );
   }
   const seen = new Set();
   for (const row of rows) {
     const label = row?.[dimension];
     if (typeof label !== 'string' || seen.has(label)) {
-      throw new Error('Invalid or duplicate aggregate row');
+      throw new ReportError('Invalid or duplicate aggregate row');
     }
     seen.add(label);
     reportMetrics(row);
@@ -162,6 +199,8 @@ const difference = (first, second) =>
         key === 'purchaseRevenue'
           ? Number((first[key] - second[key]).toFixed(6))
           : first[key] - second[key];
+      if (!Number.isFinite(delta))
+        throw new ReportError('Aggregate difference overflow');
       return [key, delta === 0 ? 0 : delta];
     }),
   );
@@ -182,7 +221,9 @@ export function summarizeAiAcquisition(sourceReport, channelReport) {
     'sessionDefaultChannelGroup',
   );
   if (JSON.stringify(source.period) !== JSON.stringify(channels.period)) {
-    throw new Error('Reports must have matching property, period and currency');
+    throw new ReportError(
+      'Reports must have matching property, period and currency',
+    );
   }
 
   const sourceTotals = zero();
@@ -270,7 +311,7 @@ if (
 ) {
   try {
     if (process.argv.length !== 4)
-      throw new Error(
+      throw new ReportError(
         'Usage: node ai-assistant-acquisition.mjs source-medium.json channel-group.json',
       );
     const [sourcePath, channelPath] = process.argv.slice(2);
@@ -289,7 +330,9 @@ if (
         ? 'Invalid JSON export'
         : error.code
           ? 'Could not read export'
-          : error.message,
+          : error instanceof ReportError
+            ? error.message
+            : 'Invalid report export',
     );
     process.exitCode = 1;
   }
