@@ -258,7 +258,7 @@ const DEMO_PAGE_CONTENT = {
   excel: {
     title: 'Collaboration Demo',
     description:
-      'Edit formulas, validation, formatting, presence, and Excel files in a spreadsheet workspace.',
+      'Edit cells and formulas, validate input, format data and export XLSX. Collaborator presence and remote edits are simulated (no multi-user server).',
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/blob/main/pro-excel/src/excel.vue',
     featureBadges: [
@@ -267,10 +267,13 @@ const DEMO_PAGE_CONTENT = {
         source: 'RevoGrid Pro workbook configuration',
       },
       {
-        label: 'Excel import and export',
-        source: 'Excel import/export plugin',
+        label: 'Excel export',
+        source: 'ExportExcelPlugin',
       },
-      { label: 'Presence', source: 'Shared spreadsheet presence model' },
+      {
+        label: 'Simulated presence',
+        source: 'CollaborativePresencePlugin + local scenario',
+      },
     ],
   },
   'excel-workbook': {
@@ -304,7 +307,7 @@ const DEMO_PAGE_CONTENT = {
       href: '/blog/interactive-pivot-charts-javascript',
     },
     description:
-      'Filter a 20,000-row synthetic sales dataset and explore three linked charts above a Pivot report.',
+      'Filter a 20,000-row synthetic sales dataset and explore three linked charts and a Pivot report.',
     implementationUrl:
       'https://github.com/revolist/pivot/blob/main/src/charts-dashboard.vue',
     featureBadges: [
