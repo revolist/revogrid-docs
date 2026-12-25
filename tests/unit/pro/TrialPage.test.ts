@@ -140,3 +140,16 @@ test('lists direct trial imports and distinguishes starter aliases', () => {
   assert.ok(trialPage.includes('{{ selectedTrial.packageName }}/styles.css'));
   assert.ok(trialPage.includes('starter uses npm aliases'));
 });
+
+test('provides an executable anonymous starter path and a verifiable Pro feature', () => {
+  assert.match(trialPage, /git clone https:\/\/github\.com\/revolist\/revogrid-pro-trial\.git\ncd revogrid-pro-trial\ncorepack pnpm install --frozen-lockfile\ncorepack pnpm dev/);
+  assert.match(trialPage, /Run the starter locally/);
+  assert.match(trialPage, /\{\{ starterCommand \}\}/);
+  assert.match(trialPage, /\{\{ firstProGrid \}\}/);
+  assert.match(trialPage, /import \{ TreeDataPlugin \} from '@revolist\/rv-pro-trial'/);
+  assert.match(trialPage, /grid\.plugins = \[TreeDataPlugin\]/);
+  assert.match(trialPage, /grid\.tree = \{ expandedRowIds: new Set\(\['project'\]\) \}/);
+  assert.match(trialPage, /Review should disappear on collapse and return on expand/);
+  assert.ok(trialPage.indexOf('Run the starter locally') < trialPage.indexOf('<TrialRequestForm'));
+  assert.ok(trialPage.indexOf('Try your first Pro feature') < trialPage.indexOf('<TrialRequestForm'));
+});
