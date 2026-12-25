@@ -60,6 +60,7 @@
             ></a
           >
           <span
+            v-if="frontmatter.demoFeedbackButton !== false"
             id="demo-feedback-trigger-host"
             :data-ui-buttons="embeddedHeader || undefined"
           />
@@ -158,7 +159,7 @@ const workspaceRef = ref<HTMLElement>();
 const primaryCtaHref = ref(config.value.primaryCtaUrl);
 const sourceOpen = ref(false);
 const sourceButtonRef = ref<HTMLButtonElement>();
-const { isDark } = useData();
+const { frontmatter, isDark } = useData();
 const sources = computed(() => getDemoSources(props.demoId));
 
 const observedGrids = new Set<HTMLElement>();

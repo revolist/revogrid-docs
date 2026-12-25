@@ -8,6 +8,7 @@ footer: false
 prev: false
 next: false
 editLink: false
+demoFeedbackButton: false
 ---
 
 <script setup lang="ts">
