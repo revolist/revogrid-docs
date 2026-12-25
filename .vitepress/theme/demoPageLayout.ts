@@ -312,6 +312,19 @@ const DEMO_PAGE_CONTENT = {
       { label: 'Shared filters', source: 'PivotConfig + filtered source rows' },
     ],
   },
+  'financial-reporting': {
+    title: 'Financial Reporting',
+    description: 'Meridian Group reports.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/.vitepress/theme/components/financial-reporting',
+    featureBadges: [
+      {
+        label: 'Financial statements',
+        source: 'RevoGrid and the report model',
+      },
+      { label: 'Budget variance', source: 'Financial calculations' },
+    ],
+  },
   'pivot-financial': {
     title: 'Pivot Financial Analysis Demo',
     description:

@@ -1048,21 +1048,6 @@ body:has(.excel-data-grid-doc) {
 .excel-code-panel__bar a {
   color: var(--xl-accent);
 }
-.excel-code-panel__sample {
-  min-height: 286px;
-  flex: 1;
-}
-.excel-code-panel__sample .shiki {
-  min-height: 286px;
-  padding: 22px 24px !important;
-}
-.excel-install-line {
-  flex: none;
-  border-top: 1px solid var(--vp-code-block-divider-color);
-}
-.excel-install-line .shiki {
-  padding: 12px 18px !important;
-}
 .excel-highlighted-code {
   min-width: 0;
   margin: 0 !important;
@@ -1267,27 +1252,6 @@ body:has(.excel-data-grid-doc) {
 }
 .excel-license-note strong {
   color: var(--xl-text);
-}
-
-.excel-faq-section {
-  border-bottom: 1px solid var(--xl-line-soft);
-  padding: 34px 0 74px;
-  background: var(--xl-bg);
-}
-.excel-faq-section .commercial-faq {
-  margin: 0;
-}
-.excel-faq-section .commercial-faq__heading h2,
-.excel-faq-section .commercial-faq__item button {
-  color: var(--xl-text);
-}
-.excel-faq-section .commercial-faq__item {
-  border-color: var(--xl-line);
-  background: var(--xl-surface);
-}
-.excel-faq-section .commercial-faq__answer {
-  border-color: var(--xl-line);
-  color: var(--xl-muted);
 }
 
 .excel-final-cta {
@@ -1621,8 +1585,7 @@ body:has(.excel-data-grid-doc) {
   padding: 96px 0;
   background: var(--xl-bg);
 }
-.excel-story-body > .excel-story-section + .excel-story-section,
-.excel-story-body > .excel-faq-section {
+.excel-story-body > .excel-story-section + .excel-story-section {
   border-top: 1px solid var(--xl-line);
 }
 .excel-scale-section {

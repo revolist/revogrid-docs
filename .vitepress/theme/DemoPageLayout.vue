@@ -64,6 +64,7 @@
             :data-ui-buttons="embeddedHeader || undefined"
           />
           <a
+            v-if="!hidePrimaryCta"
             :class="
               embeddedHeader
                 ? 'rv-btn rv-btn-lg rv-btn-primary'
@@ -143,7 +144,11 @@ interface EmbeddedHeaderSlots {
   actions: HTMLElement;
 }
 
-const props = defineProps<{ demoId: DemoId; embeddedHeader?: boolean }>();
+const props = defineProps<{
+  demoId: DemoId;
+  embeddedHeader?: boolean;
+  hidePrimaryCta?: boolean;
+}>();
 const embeddedHeaderSlots = shallowRef<EmbeddedHeaderSlots | null>(null);
 const setHeaderSlots = (slots: EmbeddedHeaderSlots) => {
   embeddedHeaderSlots.value = slots;
@@ -1101,6 +1106,11 @@ $max-content-width: 1240px;
     border: 1px solid var(--vp-c-divider);
     border-radius: var(--demo-panel-content-radius);
     background: var(--vp-c-bg);
+  }
+
+  .demo-page-layout--embedded
+    :deep(.financial-reporting-shell > .demo-shell__body) {
+    border: 0;
   }
 }
 @media (min-width: 651px) {

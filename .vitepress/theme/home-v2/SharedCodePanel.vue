@@ -30,7 +30,7 @@
     <div class="shared-code-footer">
       <span>{{ activeTab?.filename || 'Example' }}</span><span
         class="shared-code-types"
-        >TypeScript types included</span
+        >{{ footerBadge }}</span
       ><slot name="footer" />
     </div>
   </div>
@@ -45,7 +45,10 @@ type CodeTab = {
   lang?: string;
   filename?: string;
 };
-const props = defineProps<{ tabs: CodeTab[]; modelValue: string }>();
+const props = withDefaults(
+  defineProps<{ tabs: CodeTab[]; modelValue: string; footerBadge?: string }>(),
+  { footerBadge: 'TypeScript types included' },
+);
 defineEmits<{ 'update:modelValue': [value: string] }>();
 const activeTab = computed(
   () => props.tabs.find((tab) => tab.id === props.modelValue) ?? props.tabs[0],
@@ -169,6 +172,9 @@ async function copy() {
   background: transparent !important;
   color: #e8ecea;
   font: 13px/22px var(--vp-font-family-mono, monospace);
+}
+.shared-code-panel--inset .shared-code-source :deep(pre) {
+  padding: 22px 24px;
 }
 .shared-code-source :deep(.line) {
   display: inline-block;

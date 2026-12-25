@@ -4,7 +4,7 @@
       <slot name="leading" />
       <div class="embedded-shell__title">
         <div class="workbench-header-title-row">
-          <h1>{{ title }}</h1>
+          <component :is="headingTag">{{ title }}</component>
           <span ref="titleSuffix" class="workbench-header-title-suffix" />
         </div>
         <p>{{ description }}</p>
@@ -21,7 +21,14 @@ import { onMounted, ref } from 'vue';
 import '@revogrid-demos/composables/demo-palette.scss';
 import '@revogrid-demos/pro-advanced-grids/src/styles/workbench.scss';
 
-defineProps<{ title: string; description: string }>();
+withDefaults(
+  defineProps<{
+    title: string;
+    description: string;
+    headingTag?: 'h1' | 'h2';
+  }>(),
+  { headingTag: 'h1' },
+);
 const emit = defineEmits<{
   headerSlotsReady: [slots: { titleSuffix: HTMLElement; actions: HTMLElement }];
 }>();

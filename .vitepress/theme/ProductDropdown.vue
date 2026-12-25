@@ -55,6 +55,10 @@ const details: Record<
     view: 'scheduler',
     description: 'Schedule events, teams, and resources.',
   },
+  '/financial-reporting': {
+    view: 'charts',
+    description: 'Build financial statements, budgets, and forecasts.',
+  },
 };
 const frameworkIcons: Record<string, string> = {
   React: '/react.svg',

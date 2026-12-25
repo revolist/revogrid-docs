@@ -1,5 +1,5 @@
 <template>
-  <div class="excel-workbook-demo">
+  <div class="excel-workbook-demo workbook-typography">
     <ClientOnly>
       <ExcelWorkbook />
     </ClientOnly>
@@ -9,6 +9,7 @@
 <script setup lang="ts">
 import { defineAsyncComponent } from 'vue';
 import '@revolist/revogrid-pro/styles.css';
+import '../.vitepress/theme/styles/workbook-font.css';
 
 const ExcelWorkbook = defineAsyncComponent(
   () => import('@revogrid-demos/pro-excel-workbook/src/workbook.vue'),
@@ -16,19 +17,10 @@ const ExcelWorkbook = defineAsyncComponent(
 </script>
 
 <style scoped>
-@font-face {
-  font-family: Geist;
-  src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-display: swap;
-}
-
 .excel-workbook-demo {
-  --workbook-font: Geist, system-ui, sans-serif;
   --northstar-filter-top: calc(var(--vp-nav-height, 64px) + 8px);
   height: 100%;
   min-height: 0;
-  font-family: var(--workbook-font);
 }
 
 .excel-workbook-demo :deep(.northstar) {

@@ -1,0 +1,56 @@
+export const closeStatuses = [
+  'Planned',
+  'In progress',
+  'Late',
+  'Done',
+] as const;
+export type CloseStatus = (typeof closeStatuses)[number];
+
+export const closeSchedule = [
+  ['ap', 'Close accounts payable', 'Accounts payable', 0, 0, 'Done'],
+  ['ar', 'Close accounts receivable', 'Accounts receivable', 0, 0, 'Done'],
+  ['payroll', 'Post payroll journals', 'Payroll', 0, 1, 'Done'],
+  ['assets', 'Post depreciation', 'Fixed assets', 1, 1, 'Done'],
+  ['lock', 'Subledgers locked', 'Controller', 2, 2, 'Done'],
+  ['cash', 'Reconcile cash to bank', 'Treasury', 1, 2, 'Done'],
+  ['accrual', 'Book expense accruals', 'General ledger', 2, 3, 'In progress'],
+  [
+    'vendor',
+    'Review exceptional vendor accrual',
+    'General ledger',
+    2,
+    3,
+    'Late',
+    'de',
+  ],
+  ['revenue', 'Recognize deferred revenue', 'Revenue', 2, 4, 'In progress'],
+  [
+    'intercompany',
+    'Match intercompany balances',
+    'Group accounting',
+    3,
+    4,
+    'In progress',
+  ],
+  [
+    'currency',
+    'Revalue foreign currency balances',
+    'Treasury',
+    3,
+    4,
+    'Planned',
+  ],
+  [
+    'consolidate',
+    'Translate and consolidate',
+    'Group accounting',
+    4,
+    5,
+    'Planned',
+  ],
+  ['tax', 'Book income tax provision', 'Tax', 5, 5, 'Planned'],
+  ['variance', 'Analyze variances to budget', 'Planning', 5, 6, 'Planned'],
+  ['review', 'Controller review', 'Controller', 6, 6, 'Planned'],
+  ['signoff', 'Finance director sign-off', 'Finance director', 7, 7, 'Planned'],
+  ['issue', 'Board pack issued', 'Planning', 7, 7, 'Planned'],
+] as const;

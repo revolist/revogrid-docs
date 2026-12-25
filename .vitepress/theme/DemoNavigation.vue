@@ -135,14 +135,16 @@ import { getDemoPageConfig } from './demoPageLayout';
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
 import ShowcaseViewIcon from './home-v2/hero/showcase/ShowcaseViewIcon.vue';
 const route = useRoute();
-const { isDark } = useData();
+const { isDark, frontmatter } = useData();
 const open = ref(false);
 const query = ref('');
 const featureList = ref<HTMLElement | null>(null);
 const expandedGroups = ref<Set<string>>(new Set(['data-grid']));
 const manuallyCollapsedGroups = ref<Set<string>>(new Set());
 const isDemo = computed(
-  () => route.path === '/demo' || route.path.startsWith('/demo/'),
+  () =>
+    frontmatter.value.demoNavigation !== false &&
+    (route.path === '/demo' || route.path.startsWith('/demo/')),
 );
 const isPageScrollLocked = useScrollLock(inBrowser ? document.body : null);
 const expandedGroupsStorageKey = 'revogrid-demo-navigation-expanded-groups';
@@ -256,6 +258,13 @@ const technicalGroup = {
   ],
 };
 const showcaseItems = [
+  createItem(
+    'financial-reporting',
+    'Financial Reporting',
+    PRODUCT_CATALOG.demos['financial-reporting'].pageUrl,
+    'chartColumn',
+    ['Finance', 'Profit & Loss', 'Budget', 'Forecast', 'General Ledger'],
+  ),
   ...ADVANCED_GRID_SHOWCASES.filter(
     ({ id }) =>
       id !== 'service-visits' &&

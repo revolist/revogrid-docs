@@ -89,6 +89,12 @@ function toggleFaq(index: number) {
 .rg-faq-section {
   padding: 88px 0;
 }
+.rg-faq-section.rg-faq-section--band {
+  padding: 34px 0 74px;
+  background: var(--rg-faq-band-bg, var(--rg-bg-2));
+  border-top: 1px solid var(--rg-border);
+  border-bottom: 1px solid var(--rg-faq-band-border, var(--rg-border));
+}
 .rg-faq-section .rg-container {
   max-width: 1200px;
   margin: 0 auto;
@@ -107,6 +113,8 @@ function toggleFaq(index: number) {
   margin-bottom: 12px;
 }
 .rg-faq-section :deep(.rg-section-title) {
+  border: 0;
+  padding: 0;
   color: var(--rg-text, var(--vp-c-text-1));
   font-size: clamp(26px, 3vw, 38px);
   font-weight: 500;

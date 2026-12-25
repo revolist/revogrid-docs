@@ -13,7 +13,7 @@ for (const failHighlighting of [false, true]) {
       waitUntil: 'domcontentloaded',
     });
     const section = page.locator('#developers');
-    const sample = section.locator('.excel-code-panel__sample');
+    const sample = section.locator('.shared-code-panel');
     await expect(sample).toContainText("from '@revolist/react-datagrid'");
     for (const [framework, packageName] of [
       ['Vue', '@revolist/vue3-datagrid'],
@@ -58,10 +58,10 @@ for (const failHighlighting of [false, true]) {
           ? `/guide/${frameworkPath}/#event-handling`
           : '/guide/events-guide',
       );
-      await expect(section.locator('.excel-install-line')).toContainText(
+      await expect(section.locator('.integration__install-line')).toContainText(
         packageName,
       );
-      await expect(section.locator('.excel-install-line')).toContainText(
+      await expect(section.locator('.integration__install-line')).toContainText(
         '@revolist/rv-pro-trial',
       );
       await expect(sample).toContainText('@revolist/rv-pro-trial');

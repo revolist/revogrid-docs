@@ -301,6 +301,10 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
         link: '/demo/',
       },
       {
+        text: demoSidebarText('financial-reporting'),
+        link: PRODUCT_CATALOG.demos['financial-reporting'].pageUrl,
+      },
+      {
         text: 'Pivot table',
         collapsed: false,
         items: [
