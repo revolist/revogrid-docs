@@ -5,8 +5,8 @@ import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 
 const dist = process.env.DOCS_DIST_DIR
-  ? pathToFileURL(resolve(process.env.DOCS_DIST_DIR, 'blog') + '/')
-  : new URL('../../../.vitepress/dist/blog/', import.meta.url);
+  ? pathToFileURL(resolve(process.env.DOCS_DIST_DIR) + '/')
+  : new URL('../../../.vitepress/dist/', import.meta.url);
 
 // Keep established public URLs and legacy section links when refreshing guides.
 const articles = [
@@ -23,6 +23,47 @@ const articles = [
       'The-short-ranking',
       'What-makes-a-javascript-data-grid-good-in-2026-',
       'What-survived-a-100-row-spreadsheet-round-trip-',
+      'Pros',
+      'Cons',
+      'Best-fit',
+      'Verdict',
+      'Pros-1',
+      'Cons-1',
+      'Best-fit-1',
+      'Verdict-1',
+      'Pros-2',
+      'Cons-2',
+      'Best-fit-2',
+      'Verdict-2',
+      'Pros-3',
+      'Cons-3',
+      'Best-fit-3',
+      'Verdict-3',
+      'Pros-4',
+      'Cons-4',
+      'Best-fit-4',
+      'Verdict-4',
+      'Pros-5',
+      'Cons-5',
+      'Best-fit-5',
+      'Verdict-5',
+      'Pros-6',
+      'Cons-6',
+      'Best-fit-6',
+      'Verdict-6',
+      '_1-Cross-framework-products',
+      '_2-Complex-data-applications',
+      '_3-Performance-sensitive-interfaces',
+      '_4-Long-term-customization',
+      '_5-AI-assisted-development',
+      '_6-Simpler-commercial-adoption',
+      'AG-Grid-if-you-need-maximum-enterprise-feature-breadth',
+      'Handsontable-if-you-are-building-a-spreadsheet-clone',
+      'MUI-X-Data-Grid-if-you-are-fully-committed-to-React-and-MUI',
+      'Tabulator-if-you-need-a-simple-free-table-quickly',
+      'Glide-Data-Grid-if-canvas-scrolling-is-the-main-priority',
+      'SlickGrid-if-your-team-wants-low-level-control',
+      'UI-suite-if-your-team-wants-one-vendor-for-many-components',
     ],
   },
   {
@@ -169,9 +210,21 @@ const articles = [
   },
 ];
 
+const sitemap = readFileSync(new URL('sitemap.xml', dist), 'utf8');
+const sitemapEntries = new Map(
+  [...sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, entry]) => [
+    entry.match(/<loc>(.*?)<\/loc>/)?.[1],
+    entry.match(/<lastmod>(.*?)<\/lastmod>/)?.[1],
+  ]),
+);
+const comparisonSection = readFileSync(new URL('llms.txt', dist), 'utf8')
+  .split(/^## Library comparisons\s*$/m)[1]
+  ?.split(/^## /m)[0];
+const comparisonLinks = comparisonSection?.split('\n') ?? [];
+
 for (const { slug, yearSensitive, fragments } of articles) {
   test(`${slug}: refresh retains canonical, metadata, and section links`, () => {
-    const html = readFileSync(new URL(`${slug}.html`, dist), 'utf8');
+    const html = readFileSync(new URL(`blog/${slug}.html`, dist), 'utf8');
     const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
     const url = `https://rv-grid.com/blog/${slug}`;
     assert.ok(title, 'Missing title');
@@ -194,6 +247,16 @@ for (const { slug, yearSensitive, fragments } of articles) {
     assert.equal(article.length, 1);
     assert.ok(article[0].datePublished, 'Missing original publication date');
     assert.ok(article[0].dateModified, 'Missing modification date');
+    assert.equal(
+      sitemapEntries.get(url)?.slice(0, 10),
+      article[0].dateModified.slice(0, 10),
+      'Sitemap lastmod must match the article modification date',
+    );
+    assert.equal(
+      comparisonLinks.filter((line) => line.endsWith(`](${url})`)).length,
+      1,
+      'Expected one canonical link in the AI index comparison section',
+    );
     assert.ok(
       Date.parse(article[0].dateModified) >=
         Date.parse(article[0].datePublished),

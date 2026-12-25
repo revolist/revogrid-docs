@@ -65,6 +65,22 @@ const tutorialPages = [
   ['Headless Pivot aggregation and export in Node.js', 'headless-pivot-nodejs'],
 ];
 
+const comparisonArticles = [
+  'best-js-datagrid-in-2026',
+  'top-5-react-datagrid-libraries-2026',
+  'top-5-angular-data-grid-libraries-2026',
+  'top-5-vue-data-grid-libraries-2026',
+  'best-data-grids-for-python-dash-in-2026',
+  'tanstack-table-vs-ag-grid-vs-revogrid',
+  'best-react-chart-library',
+  'best-js-pivot-in-2026',
+  'best-js-gantt-in-2026',
+  'react-gantt-chart-component-build-vs-buy',
+  'best-js-scheduler-in-2026',
+  'revogrid-vs-bryntum-scheduler-2026',
+  'best-javascript-kanban-board-libraries-2026',
+];
+
 const excludedSourcePatterns = [
   /^blog\//,
   /^compare\//,
@@ -582,6 +598,19 @@ function buildLlmsIndex(pages) {
       throw new Error(`Missing tutorial source: ${slug}`);
     }
     lines.push(`- [${title}](${siteUrl}/blog/${slug})`);
+  }
+  lines.push('');
+
+  lines.push('## Library comparisons', '');
+  for (const slug of comparisonArticles) {
+    const route = `/blog/${slug}`;
+    const source = routeToSource(route);
+    if (!source) throw new Error(`Missing comparison article: ${route}`);
+    const { attrs } = parseFrontmatter(
+      readFileSync(path.join(rootDir, source), 'utf8'),
+    );
+    if (!attrs.title) throw new Error(`Missing comparison title: ${source}`);
+    lines.push(`- [${attrs.title}](${routeToUrl(route)})`);
   }
   lines.push('');
 
