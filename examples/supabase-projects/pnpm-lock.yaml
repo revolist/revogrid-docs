@@ -12,11 +12,11 @@ importers:
         specifier: 4.34.0
         version: 4.34.0
       '@revolist/revogrid-pro':
-        specifier: npm:@revolist/rv-pro-trial@4.13.2
-        version: '@revolist/rv-pro-trial@4.13.2(bare-buffer@3.7.4)'
+        specifier: npm:@revolist/rv-pro-trial@4.13.4
+        version: '@revolist/rv-pro-trial@4.13.4(bare-buffer@3.7.4)'
       '@revolist/ui':
-        specifier: 4.13.2
-        version: 4.13.2
+        specifier: 4.13.4
+        version: 4.13.4
       '@supabase/supabase-js':
         specifier: ^2.90.0
         version: 2.121.0
@@ -65,11 +65,11 @@ packages:
   '@revolist/revogrid@4.34.0':
     resolution: {integrity: sha512-KipxCK9uxVZw7yfKPOLt2v8qPlAIQemkll+KZqDIalWV2T4KjNJhn+PonInTNsyUncaeaEkV7Dl5Pr41VLMJ5Q==}
 
-  '@revolist/rv-pro-trial@4.13.2':
-    resolution: {integrity: sha512-BJFBmklw9VW/v922R3JB8cLavjmwK1QqhH5SdnnDYUBRWuNSlP1rICulSpecbly0bmdbyZOZkqra7M1vxMsldg==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/2c3f94a3aca5903d96e9eb14db82abdb5e02aae0}
+  '@revolist/rv-pro-trial@4.13.4':
+    resolution: {integrity: sha512-qdHuN3xl7buVxsRNxZsoYcdv9DuK1DnsODSNTCOjdFjRHX32KdlLqk7vUthebVjGOpRuQQvpL9gkDAyvcuF3ng==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/dafabdc1d56c67e49a380bb6d0e8aa94faaf342e}
 
-  '@revolist/ui@4.13.2':
-    resolution: {integrity: sha512-2eOg7IUY96llf9q8114pDKsQFxyM8MYa5h8OiE9DzWHEWM0hytyXZge5TiZ3jDNoOhDe/Dgpfljwupp34akQzw==}
+  '@revolist/ui@4.13.4':
+    resolution: {integrity: sha512-9oNkHS7bkGFZqGOP22ztynVWue6JqURyENqIM3AzHzSR9jdCJzVuezWky6mYP8uX9pDDgPT/l+gzkIkQACBoDw==}
     peerDependencies:
       '@angular/core': '>=20'
       pdfjs-dist: ^6.4.299
@@ -608,7 +608,7 @@ snapshots:
 
   '@revolist/revogrid@4.34.0': {}
 
-  '@revolist/rv-pro-trial@4.13.2(bare-buffer@3.7.4)':
+  '@revolist/rv-pro-trial@4.13.4(bare-buffer@3.7.4)':
     dependencies:
       '@formulajs/formulajs': 4.6.1
       '@revolist/revogrid': 4.34.0
@@ -619,7 +619,7 @@ snapshots:
       - bare-buffer
       - react-native-b4a
 
-  '@revolist/ui@4.13.2': {}
+  '@revolist/ui@4.13.4': {}
 
   '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true

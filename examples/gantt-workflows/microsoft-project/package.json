@@ -11,11 +11,11 @@
     "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
-    "@revolist/gantt": "4.13.2",
+    "@revolist/gantt": "4.13.4",
     "@revolist/revogrid-gantt-msp": "file:./vendor/revolist-revogrid-gantt-msp.tgz",
     "@revolist/react-datagrid": "4.34.0",
     "@revolist/revogrid": "4.34.0",
-    "@revolist/revogrid-pro": "4.13.2",
+    "@revolist/revogrid-pro": "4.13.4",
     "react": "19.2.7",
     "react-dom": "19.2.7"
   },

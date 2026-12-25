@@ -15,6 +15,6 @@ Open the local URL shown by Vite for the invoice dashboard. Add `?example=quick-
 
 The weekly planner uses `TimeGrid`, `Avatar`, `Checkbox`, `Legend`, `ProgressBar`, and `SegmentedSwitch` with React state. Select time blocks with a click or keyboard; this React adaptation uses individual selection rather than drag painting. The invoice example derives its summary cards, area chart, and read-only grid from the same filtered records. Search, the SegmentedSwitch status filter, reset, and theme are controlled by React. The grid uses its own theme property while Revo UI uses `data-theme`.
 
-The project pins `pdfjs-dist` because Vite's dependency optimizer resolves the optional PDF viewer assets through `@revolist/ui@4.13.2` even though these examples do not render a PDF viewer. No PDF worker setup is needed.
+The project pins `pdfjs-dist` because Vite's dependency optimizer resolves the optional PDF viewer assets through `@revolist/ui@4.13.4` even though these examples do not render a PDF viewer. No PDF worker setup is needed.
 
 Load `@revolist/ui/styles.css` once before the example stylesheet. The Vite build uses relative asset paths so its `dist/` directory can also be served from a nested website path.
