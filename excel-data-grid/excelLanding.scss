@@ -203,8 +203,9 @@ body:has(.excel-data-grid-doc) {
   display: inline-flex;
   align-items: center;
   gap: 0.1em;
+  margin-block-start: 0.45em;
   margin-inline-start: 0.04em;
-  vertical-align: middle;
+  vertical-align: top;
   white-space: nowrap;
 }
 

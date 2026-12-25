@@ -13,6 +13,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
           page,
         }) => {
           await page.setViewportSize({ width, height: 900 });
+          await page.emulateMedia({ colorScheme, reducedMotion });
           await page.goto('/excel-data-grid');
           if (colorScheme === 'dark') {
             await expect(page.locator('html')).toHaveClass(/\bdark\b/);
@@ -22,11 +23,22 @@ for (const colorScheme of ['light', 'dark'] as const) {
           const snap = page.locator('.excel-hero-title__snap');
           await expect(snap).toBeVisible();
           await page.evaluate(() => document.fonts.ready);
-          expect(
-            await snap.evaluate(
-              (element) => getComputedStyle(element).animationName,
-            ),
-          ).toBe(reducedMotion === 'reduce' ? 'none' : 'excel-snap-pop');
+          const motion = await snap.evaluate((element) => ({
+            prefersReduced: matchMedia('(prefers-reduced-motion: reduce)')
+              .matches,
+            name: getComputedStyle(element).animationName,
+            durationMs:
+              parseFloat(getComputedStyle(element).animationDuration) * 1000,
+          }));
+          expect(motion.prefersReduced).toBe(reducedMotion === 'reduce');
+          if (reducedMotion === 'reduce') {
+            expect(motion.name === 'none' || motion.durationMs <= 0.01).toBe(
+              true,
+            );
+          } else {
+            expect(motion.name).toBe('excel-snap-pop');
+            expect(motion.durationMs).toBeGreaterThan(0);
+          }
           await snap.evaluate(async (element) => {
             await Promise.all(
               element.getAnimations().map((animation) => animation.finished),
