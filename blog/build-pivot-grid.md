@@ -70,6 +70,14 @@ export const facts = [
   { region: 'US', product: 'SaaS', revenue: 16000 },
 ];
 
+function addRevenue(left, right) {
+  const sum = left + right;
+  if (!Number.isSafeInteger(sum)) {
+    throw new Error('Revenue sum exceeds the safe integer range');
+  }
+  return sum;
+}
+
 export function buildCrossTab(records) {
   const products = [...new Set(records.map(record => record.product))].sort();
   const groups = new Map();
@@ -80,7 +88,7 @@ export function buildCrossTab(records) {
     }
     if (!groups.has(region)) groups.set(region, new Map());
     const group = groups.get(region);
-    group.set(product, (group.get(product) ?? 0) + revenue);
+    group.set(product, addRevenue(group.get(product) ?? 0, revenue));
   }
 
   const total = { region: 'Grand total', total: 0 };
@@ -97,17 +105,17 @@ export function buildCrossTab(records) {
       const prop = `value${index}`;
       const value = group.get(product) ?? 0;
       row[prop] = value;
-      row.total += value;
-      total[prop] = (total[prop] ?? 0) + value;
+      row.total = addRevenue(row.total, value);
+      total[prop] = addRevenue(total[prop] ?? 0, value);
     });
-    total.total += row.total;
+    total.total = addRevenue(total.total, row.total);
     return row;
   });
   return { columns, rows, pinnedBottomSource: [total] };
 }
 ```
 
-For this small dataset, each intermediate sum and the grand total fit within JavaScript's safe integer range. For larger financial amounts, use a representation and overflow/rounding strategy suitable for your domain rather than silently accepting imprecise sums.
+The model rejects unsafe inputs and fails if any intermediate sum exceeds JavaScript's safe integer range, even if later facts would bring the total back into range. For larger financial amounts, use a representation and overflow/rounding strategy suitable for your domain rather than silently accepting imprecise sums.
 
 ### Render the model and update its filter
 
