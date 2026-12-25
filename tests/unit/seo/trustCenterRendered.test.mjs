@@ -71,8 +71,14 @@ test('trust references resolve to existing policy and deployment pages and exact
     html,
     /source tag alone does not establish package availability/,
   );
-  assert.match(html, /Establish the expected repository, workflow and release ref independently of the supplied bundle/);
-  assert.match(html, /reject wildcard identity checks that accept other repositories or arbitrary refs/);
+  assert.match(
+    html,
+    /Establish the expected repository, workflow and release ref independently of the supplied bundle/,
+  );
+  assert.match(
+    html,
+    /reject wildcard identity checks that accept other repositories or arbitrary refs/,
+  );
   assert.match(html, /Repeat with your licensed artifacts before approval/);
 });
 
@@ -80,6 +86,10 @@ test('enterprise entry points and site footer link to the Trust Center', () => {
   for (const path of ['enterprise', 'enterprise-deployment']) {
     assert.ok(read(path).includes('href="/trust-center"'), path);
   }
+  const footer = read('trust-center').match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer, 'missing rendered footer');
+  assert.match(footer, /<nav[^>]*aria-label="Footer navigation"/);
+  assert.match(footer, /<a[^>]*href="\/trust-center"[^>]*>Trust Center<\/a>/);
   const config = readFileSync(
     new URL('../../../.vitepress/config.mts', import.meta.url),
     'utf8',
