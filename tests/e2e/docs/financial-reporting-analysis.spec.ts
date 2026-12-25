@@ -266,10 +266,23 @@ test('ledger releases its inactive grid and restores dataset, account and search
     .first();
   await expect(journal).toBeVisible();
   const id = await journal.innerText();
+  const sourceIdentity = () =>
+    grid.evaluate(async (element: LedgerGrid) =>
+      (await element.getSource()).map((row) => ({
+        id: row?.id,
+        accountId: row?.accountId,
+        journalId: row?.journalId,
+      })),
+    );
   const search = region.getByRole('searchbox', { name: 'Search ledger' });
   await search.fill(id);
   await search.press('Enter');
-  await expect(region.getByRole('status')).toContainText('1 posting');
+  await expect(region.getByRole('status')).toHaveText('1 posting');
+  await expect(journal).toHaveText(id);
+  await expect.poll(sourceIdentity).toEqual([
+    { id: expect.any(String), accountId: 'advertising', journalId: id },
+  ]);
+  const postingIdentity = await sourceIdentity();
 
   await page
     .getByRole('button', { name: 'Profit & Loss', exact: true })
@@ -282,8 +295,9 @@ test('ledger releases its inactive grid and restores dataset, account and search
   await expect(dataset).toBeChecked();
   await expect(dropdown(region, 'Account')).toHaveText('Advertising');
   await expect(search).toHaveValue(id);
-  await expect(region.getByRole('status')).toContainText('1 posting');
+  await expect(region.getByRole('status')).toHaveText('1 posting');
   await expect(journal).toHaveText(id);
+  await expect.poll(sourceIdentity).toEqual(postingIdentity);
 });
 
 test('Ledger retains its native column layout and sorting across reports and reloads', async ({
