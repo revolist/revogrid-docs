@@ -32,4 +32,4 @@ Check background traffic and any diagnostics separately. Include a cold start an
 
 Define whether your requirement covers build time, runtime or both. List allowed internal services, prohibited destinations, required features and supported browsers. Request a version-specific review for offline use, telemetry restrictions or zero external traffic.
 
-See the [security policy](/pro/policies/security) for vulnerability reporting. For purchasing questions, return to the [enterprise evaluation guide](/enterprise).
+See the [security policy](/pro/policies/security) for vulnerability reporting and the [Trust Center](/trust-center) for public policies, package provenance and procurement resources. For purchasing questions, return to the [enterprise evaluation guide](/enterprise).

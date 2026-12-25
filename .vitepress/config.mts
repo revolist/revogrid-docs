@@ -581,6 +581,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           title: 'Legal',
           links: [
             {
+              link: '/trust-center',
+              text: 'Trust Center',
+            },
+            {
               link: '/pro/policies/license',
               text: 'License',
             },
