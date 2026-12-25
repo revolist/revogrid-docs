@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useData } from 'vitepress';
 import { DEMOS_PORTAL_ORIGIN } from '../configs/demoPortal';
+import { installEmbeddedDemoAnalytics } from './embeddedDemoAnalytics';
 
 type DemoWidgetTheme = 'dark' | 'light' | 'auto';
 
@@ -41,6 +42,9 @@ const iframeHeight = ref(props.initialHeight);
 const widgetView = ref(props.view);
 const iframeSrc = ref('');
 const { isDark } = useData();
+let widgetAnalytics:
+  | ReturnType<typeof installEmbeddedDemoAnalytics>
+  | undefined;
 
 const resolvedTheme = computed(() => {
   if (props.theme !== 'auto') {
@@ -127,9 +131,16 @@ watch(
 
 onMounted(() => {
   window.addEventListener('message', handleMessage);
+  widgetAnalytics = installEmbeddedDemoAnalytics({
+    getFrame: () => iframeRef.value,
+    getDemo: () => props.demo,
+    getOrigin: () => props.origin,
+  });
 });
 
 onBeforeUnmount(() => {
+  widgetAnalytics?.stop();
+  widgetAnalytics = undefined;
   window.removeEventListener('message', handleMessage);
 });
 </script>
@@ -138,6 +149,7 @@ onBeforeUnmount(() => {
   <ClientOnly>
     <iframe
       ref="iframeRef"
+      @load="widgetAnalytics?.onLoad()"
       :src="iframeSrc"
       :title="frameTitle"
       class="demo-widget-frame"
