@@ -12,6 +12,7 @@ import {
 } from '@supabase/supabase-js';
 import {
   connectTasks,
+  isUnknownWriteOutcome,
   parseDueDate,
   parseEdit,
   parsePriority,
@@ -204,17 +205,29 @@ function mountWorkspace(
       const { model, prop, val } = event.detail;
       const { id } = model as Task;
       if (!id || pending.has(id)) return;
+      let changes: ReturnType<typeof parseEdit>;
+      try {
+        changes = parseEdit(String(prop), val);
+      } catch (error) {
+        message.textContent = errorText(error, 'Check the task field.');
+        return;
+      }
       pending.add(id);
       try {
-        const changes = parseEdit(String(prop), val);
         message.textContent = 'Saving…';
         const saved = await tasks.update(id, changes, { signal });
-        if (!saved)
-          throw new Error('Task is unavailable or can no longer be edited.');
+        if (!saved) {
+          if (!signal.aborted)
+            message.textContent =
+              'Task is unavailable or can no longer be edited.';
+          return;
+        }
         await acceptWrite('Task saved.');
       } catch (error) {
         if (!signal.aborted)
-          message.textContent = errorText(error, 'Could not save this task.');
+          message.textContent = isUnknownWriteOutcome(error)
+            ? 'Save outcome unknown. Refresh and check the task before retrying.'
+            : errorText(error, 'Could not save this task.');
       } finally {
         pending.delete(id);
       }
@@ -299,19 +312,28 @@ function mountWorkspace(
     writing = true;
     setRecordBusy(true);
     recordMessage.textContent = 'Saving…';
+    let unknownOutcome = false;
     try {
-      if (!(await write()))
-        throw new Error('Task is unavailable or can no longer be edited.');
+      if (!(await write())) {
+        if (!signal.aborted)
+          recordMessage.textContent =
+            'Task is unavailable or can no longer be edited.';
+        return;
+      }
     } catch (error) {
-      if (!signal.aborted)
-        recordMessage.textContent = errorText(
-          error,
-          'Could not save this task.',
-        );
+      unknownOutcome = isUnknownWriteOutcome(error);
+      if (!signal.aborted) {
+        recordMessage.textContent = unknownOutcome
+          ? 'Write outcome unknown. Close this form, refresh and check the task before retrying. Do not submit a duplicate.'
+          : errorText(error, 'Could not save this task.');
+        if (unknownOutcome)
+          message.textContent =
+            'Write outcome unknown. Refresh and check your records before retrying.';
+      }
       return;
     } finally {
       writing = false;
-      if (!signal.aborted) setRecordBusy(false);
+      if (!signal.aborted) setRecordBusy(unknownOutcome);
     }
     if (signal.aborted) return;
     dialog.close();

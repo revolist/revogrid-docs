@@ -9,7 +9,8 @@
     "test": "node --test schema.test.mjs",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:browser": "node --test browser.test.mjs"
   },
   "dependencies": {
     "@revolist/revogrid": "4.34.0",
@@ -19,6 +20,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "0.6.4",
+    "playwright": "1.62.1",
     "typescript": "5.9.3",
     "vite": "8.3.5"
   }
