@@ -89,7 +89,8 @@
           />
           <span>
             I give my consent to the processing of my personal data for the
-            purpose of addressing this inquiry.
+            purpose of addressing this inquiry. We include the current page and,
+            if enabled in your cookie preferences, a limited referral category.
           </span>
         </label>
 
@@ -134,12 +135,20 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
+import { useData } from 'vitepress';
 import { VPButton } from 'vitepress/theme';
 import successIcon from '../.vitepress/theme/images/wcag.svg';
 import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics';
+import { createContactRequestPayload } from '../.vitepress/theme/leadAttribution';
+import {
+  currentLeadAttribution,
+  leadAnalyticsAllowed,
+} from '../.vitepress/theme/leadAttributionBrowser';
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = (import.meta.env.VITE_API_URL || '').trim();
+const { page } = useData();
+const formLifecycle = useId();
 type RequestType = 'contact' | 'trial';
 type AnalyticsAction =
   | 'started'
@@ -212,9 +221,9 @@ const isFormValid = computed(() => {
     isTrialRequest.value || Boolean(form.value.companyName);
   return Boolean(
     hasRequiredName &&
-    hasRequiredCompany &&
-    form.value.businessEmail &&
-    form.value.consent,
+      hasRequiredCompany &&
+      form.value.businessEmail &&
+      form.value.consent,
   );
 });
 
@@ -222,18 +231,27 @@ const pushAnalytics = (
   action: AnalyticsAction,
   properties: Record<string, string | number | boolean | undefined> = {},
 ) => {
+  if (!leadAnalyticsAllowed()) return;
   const event =
     props.requestType === 'trial' && action === 'submitted'
       ? 'trial_contact_submit'
       : `${props.requestType}_request_form_${action}`;
-  trackSiteAnalytics(event, {
-    request_type: props.requestType,
-    ...(props.demoId ? { demo_id: props.demoId } : {}),
-    ...(props.experimentVariant
-      ? { experiment_variant: props.experimentVariant }
-      : {}),
-    ...properties,
-  });
+  try {
+    trackSiteAnalytics(
+      event,
+      {
+        request_type: props.requestType,
+        ...(props.demoId ? { demo_id: props.demoId } : {}),
+        ...(props.experimentVariant
+          ? { experiment_variant: props.experimentVariant }
+          : {}),
+        ...properties,
+      },
+      `lead-form:${formLifecycle}:${event}:${JSON.stringify(properties)}`,
+    );
+  } catch {
+    // A measurement failure is not a failed inquiry.
+  }
 };
 
 const handleFormStart = () => {
@@ -259,7 +277,7 @@ const handleInvalid = (event: Event) => {
 };
 
 const handleSubmit = async () => {
-  if (isSubmitting.value) return;
+  if (isSubmitting.value || isSent.value) return;
 
   handleFormStart();
   if (!isFormValid.value) {
@@ -270,6 +288,12 @@ const handleSubmit = async () => {
   }
 
   errorMessage.value = '';
+  if (!API_URL) {
+    pushAnalytics('submit_failed');
+    errorMessage.value =
+      'We could not send the request. Please try again or email contact@revolist.eu.';
+    return;
+  }
   isSubmitting.value = true;
   const payload: TrialRequestPayload = {
     ...form.value,
@@ -283,16 +307,24 @@ const handleSubmit = async () => {
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(
+        createContactRequestPayload(
+          payload,
+          currentLeadAttribution(
+            isTrialRequest.value ? 'trial-contact-form' : 'contact-form',
+            page.value.relativePath,
+          ),
+        ),
+      ),
     });
 
     if (!response.ok) {
       throw new Error(response.statusText || 'Request failed');
     }
 
+    isSent.value = true;
     emit('submit', payload);
     pushAnalytics('submitted');
-    isSent.value = true;
   } catch (error) {
     console.error('Error sending trial request:', error);
     pushAnalytics('submit_failed');

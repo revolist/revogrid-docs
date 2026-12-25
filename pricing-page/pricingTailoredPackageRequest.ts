@@ -1,3 +1,8 @@
+import {
+  formatLeadAttribution,
+  type LeadAttribution,
+} from '../.vitepress/theme/leadAttribution.ts';
+
 export type TailoredCapabilitySelection = {
   id: string;
   name: string;
@@ -8,7 +13,7 @@ export type TailoredPackageRequestInput = {
   message: string;
   selectedCapabilities: TailoredCapabilitySelection[];
   describeItMyself: boolean;
-  pageUrl: string;
+  leadAttribution: LeadAttribution;
 };
 
 const SOURCE = 'pricing-tailored-package';
@@ -23,6 +28,10 @@ export const createTailoredPackageRequestPayload = (
   const capabilitySummary = selectedCapabilityNames.length
     ? selectedCapabilityNames.map((name) => `- ${name}`).join('\n')
     : 'None — described in own words';
+  const pageUrl = new URL(
+    input.leadAttribution.inquiry_page,
+    'https://rv-grid.com',
+  ).href;
   const message = [
     'Request details:',
     input.message,
@@ -32,7 +41,9 @@ export const createTailoredPackageRequestPayload = (
     '',
     `Describe it myself: ${input.describeItMyself ? 'Yes' : 'No'}`,
     `Source: ${SOURCE}`,
-    `Page URL: ${input.pageUrl}`,
+    `Page URL: ${pageUrl}`,
+    '',
+    formatLeadAttribution(input.leadAttribution),
   ].join('\n');
 
   return {
@@ -47,7 +58,8 @@ export const createTailoredPackageRequestPayload = (
     selectedCapabilityNames,
     describeItMyself: input.describeItMyself,
     source: SOURCE,
-    pageUrl: input.pageUrl,
+    pageUrl,
+    leadAttribution: input.leadAttribution,
     // Existing lead-form aliases retained for compatibility with the shared endpoint.
     businessEmail: input.email,
     applicationInfo: message,

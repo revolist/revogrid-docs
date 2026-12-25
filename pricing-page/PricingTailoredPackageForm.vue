@@ -167,7 +167,9 @@
 
           <p class="privacy-note">
             We’ll use your request to understand demand for flexible packages
-            and contact you about relevant options. No purchase commitment.
+            and contact you about relevant options. We include the current page
+            and, if enabled in your cookie preferences, a limited referral
+            category. No purchase commitment.
           </p>
           <p v-if="validationMessage" class="form-error" role="alert">
             {{ validationMessage }}
@@ -210,6 +212,13 @@ import { computed, nextTick, ref, watch } from 'vue';
 import ModalDialog from '../.vitepress/theme/ModalDialog.vue';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import { createTailoredPackageRequestPayload } from './pricingTailoredPackageRequest';
+import { useData } from 'vitepress';
+import {
+  currentLeadAttribution,
+  leadAnalyticsAllowed,
+} from '../.vitepress/theme/leadAttributionBrowser';
+
+const { page } = useData();
 
 type Capability = {
   id: string;
@@ -320,10 +329,14 @@ const pushAnalytics = (
   event: TailoredPackageAnalyticsEvent,
   properties: Record<string, unknown> = {},
 ) => {
-  if (typeof window === 'undefined') return;
-  const analyticsWindow = window as DataLayerWindow;
-  analyticsWindow.dataLayer ??= [];
-  analyticsWindow.dataLayer.push({ event, ...properties });
+  if (!leadAnalyticsAllowed()) return;
+  try {
+    const analyticsWindow = window as DataLayerWindow;
+    analyticsWindow.dataLayer ??= [];
+    analyticsWindow.dataLayer.push({ event, ...properties });
+  } catch {
+    // A measurement failure is not a failed inquiry.
+  }
 };
 
 const resetForm = () => {
@@ -383,7 +396,7 @@ const chooseFreeform = () => {
 };
 
 const submitRequest = async () => {
-  if (isSubmitting.value) return;
+  if (submissionState.value !== 'idle') return;
 
   validationMessage.value = '';
   submissionError.value = '';
@@ -414,7 +427,10 @@ const submitRequest = async () => {
     message: trimmedMessage,
     selectedCapabilities: selectedCapabilityDetails.value,
     describeItMyself: usedFreeform.value,
-    pageUrl: window.location.href,
+    leadAttribution: currentLeadAttribution(
+      'pricing-tailored-package',
+      page.value.relativePath,
+    ),
   });
 
   try {
