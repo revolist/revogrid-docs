@@ -1,6 +1,7 @@
 <template>
   <ModalDialog
     :is-visible="isVisible"
+    :close-disabled="isSubmitting"
     title-id="tailored-package-dialog-title"
     description-id="tailored-package-dialog-description"
     close-label="Close tailored package request"
@@ -216,6 +217,7 @@ import { useData } from 'vitepress';
 import {
   currentLeadAttribution,
   leadAnalyticsAllowed,
+  postLeadRequest,
 } from '../.vitepress/theme/leadAttributionBrowser';
 
 const { page } = useData();
@@ -422,24 +424,20 @@ const submitRequest = async () => {
   }
 
   submissionState.value = 'submitting';
-  const payload = createTailoredPackageRequestPayload({
-    email: email.value,
-    message: trimmedMessage,
-    selectedCapabilities: selectedCapabilityDetails.value,
-    describeItMyself: usedFreeform.value,
-    leadAttribution: currentLeadAttribution(
-      'pricing-tailored-package',
-      page.value.relativePath,
-    ),
-  });
-
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!response.ok) throw new Error(response.statusText || 'Request failed');
+    await postLeadRequest(
+      API_URL,
+      createTailoredPackageRequestPayload({
+        email: email.value,
+        message: trimmedMessage,
+        selectedCapabilities: selectedCapabilityDetails.value,
+        describeItMyself: usedFreeform.value,
+        leadAttribution: currentLeadAttribution(
+          'pricing-tailored-package',
+          page.value.relativePath,
+        ),
+      }),
+    );
 
     submissionState.value = 'succeeded';
     pushAnalytics('tailored_package_submitted', {

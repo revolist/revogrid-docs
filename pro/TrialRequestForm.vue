@@ -144,6 +144,7 @@ import { createContactRequestPayload } from '../.vitepress/theme/leadAttribution
 import {
   currentLeadAttribution,
   leadAnalyticsAllowed,
+  postLeadRequest,
 } from '../.vitepress/theme/leadAttributionBrowser';
 
 const API_URL = (import.meta.env.VITE_API_URL || '').trim();
@@ -198,6 +199,7 @@ type TrialRequestPayload = {
 
 const emit = defineEmits<{
   (event: 'submit', formData: TrialRequestPayload): void;
+  (event: 'submitting', pending: boolean): void;
 }>();
 
 const formElement = ref<HTMLFormElement | null>(null);
@@ -295,6 +297,7 @@ const handleSubmit = async () => {
     return;
   }
   isSubmitting.value = true;
+  emit('submitting', true);
   const payload: TrialRequestPayload = {
     ...form.value,
     requestType: props.requestType,
@@ -302,25 +305,16 @@ const handleSubmit = async () => {
   };
 
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(
-        createContactRequestPayload(
-          payload,
-          currentLeadAttribution(
-            isTrialRequest.value ? 'trial-contact-form' : 'contact-form',
-            page.value.relativePath,
-          ),
+    await postLeadRequest(
+      API_URL,
+      createContactRequestPayload(
+        payload,
+        currentLeadAttribution(
+          isTrialRequest.value ? 'trial-contact-form' : 'contact-form',
+          page.value.relativePath,
         ),
       ),
-    });
-
-    if (!response.ok) {
-      throw new Error(response.statusText || 'Request failed');
-    }
+    );
 
     isSent.value = true;
     emit('submit', payload);
@@ -332,6 +326,7 @@ const handleSubmit = async () => {
       'We could not send the request. Please try again or email contact@revolist.eu.';
   } finally {
     isSubmitting.value = false;
+    emit('submitting', false);
   }
 };
 </script>

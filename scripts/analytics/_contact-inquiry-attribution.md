@@ -29,6 +29,11 @@ only to the existing inquiry endpoint; it is not included in analytics events.
 The existing successful-submit event names are retained, emitted only on HTTP
 success and under analytics consent. Failed attempts are not successful leads.
 Distinct successful contact-form mounts are not accidentally deduplicated.
+While an inquiry is being sent, both dialogs temporarily prevent dismissal to
+avoid reopening an in-flight form and submitting it twice. The network wait is
+bounded to 30 seconds; rejection or timeout allows retry. A timeout does not
+prove that the server did not receive the request: true retry deduplication
+requires idempotency at the receiving endpoint.
 
 ## Verification
 

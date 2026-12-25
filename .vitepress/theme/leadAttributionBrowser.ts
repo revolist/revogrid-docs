@@ -2,8 +2,34 @@ import { firstAcquisitionContext } from './acquisitionContext';
 import { hasAnalyticsConsent } from './analyticsConsent';
 import { createLeadAttribution, type InquiryOrigin } from './leadAttribution';
 
-export const leadAnalyticsAllowed = () =>
-  typeof document !== 'undefined' && hasAnalyticsConsent(document.cookie);
+export function leadAnalyticsAllowed() {
+  try {
+    return (
+      typeof document !== 'undefined' && hasAnalyticsConsent(document.cookie)
+    );
+  } catch {
+    // Sandboxed/blocked cookie access is never permission to track.
+    return false;
+  }
+}
+
+// A bounded wait avoids trapping users in the disabled pending dialog. Use
+// AbortController directly for browsers without AbortSignal.timeout.
+export async function postLeadRequest(endpoint: string, payload: unknown) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30_000);
+  try {
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      signal: controller.signal,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) throw new Error(response.statusText || 'Request failed');
+  } finally {
+    clearTimeout(timeout);
+  }
+}
 
 export function currentLeadAttribution(
   origin: InquiryOrigin,

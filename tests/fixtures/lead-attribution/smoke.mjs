@@ -70,7 +70,7 @@ const successEvents = (page, name) =>
     name,
   );
 
-async function fixturePage(analytics = true, failures = 0) {
+async function fixturePage(analytics = true, failures = 0, beforeResponse = () => {}) {
   const context = await browser.newContext();
   if (analytics)
     await context.addCookies([
@@ -90,6 +90,7 @@ async function fixturePage(analytics = true, failures = 0) {
     }
     assert.equal(route.request().method(), 'POST');
     requests.push(route.request().postDataJSON());
+    await beforeResponse();
     const status = requests.length <= failures ? 503 : 200;
     return route.fulfill({
       status,
@@ -302,8 +303,71 @@ try {
     assertNoLeakedAcquisition(requests[0]);
     await finish();
   }
+  // A denied cookie getter must fail closed, not block a customer inquiry.
+  {
+    const { page, requests, finish } = await fixturePage(true);
+    await page.addInitScript(() => {
+      Object.defineProperty(document, 'cookie', {
+        get() { throw new DOMException('Cookie access denied', 'SecurityError'); },
+      });
+    });
+    await page.goto(origin + '/pricing?utm_source=github');
+    const dialog = await fillContact(page);
+    await dialog.getByRole('button', { name: 'Submit' }).click();
+    await dialog.getByRole('status').waitFor();
+    assert.equal(requests.length, 1);
+    assert.deepEqual(requests[0].leadAttribution, {
+      inquiry_origin: 'contact-form',
+      inquiry_page: '/pricing',
+      attribution_status: 'not_consented',
+    });
+    assert.equal((await successEvents(page, 'contact_request_form_submitted')).length, 0);
+    await finish();
+  }
+  // Pending inquiries cannot be reopened as a second submission until the
+  // first response settles. Escape/backdrop/close must obey the same guard.
+  for (const tailored of [false, true]) {
+    let releaseResponse;
+    const pending = new Promise((resolve) => { releaseResponse = resolve; });
+    const { page, requests, finish } = await fixturePage(true, 0, () => pending);
+    try {
+      await page.goto(origin + '/pricing');
+      let dialog;
+      if (tailored) {
+        await page.getByRole('button', { name: 'Tell us what you need' }).click();
+        dialog = page.getByRole('dialog');
+        await dialog.locator('#tailored-capability-advanced-editing').check();
+        await dialog.getByRole('button', { name: /Continue/ }).click();
+        await dialog.locator('#tailored-request-message').fill('Need advanced editing.');
+        await dialog.locator('#tailored-request-email').fill('synthetic@example.test');
+        await dialog.getByRole('button', { name: 'Send request' }).click();
+      } else {
+        dialog = await fillContact(page);
+        await dialog.getByRole('button', { name: 'Submit' }).click();
+      }
+      await page.waitForFunction(() => document.querySelector('.modal-dialog-content button[type=submit]:disabled'));
+      await page.keyboard.press('Escape');
+      assert.equal(await dialog.count(), 1, 'pending inquiry must not disappear on Escape');
+      assert.equal(await dialog.locator('.modal-dialog-close').isDisabled(), true);
+      await page.locator('.modal-dialog-backdrop').click({ position: { x: 1, y: 1 } });
+      assert.equal(await dialog.count(), 1, 'pending inquiry must not disappear on backdrop');
+      releaseResponse();
+      await dialog.getByRole('status').waitFor();
+      assert.equal(requests.length, 1);
+      await page.keyboard.press('Tab');
+      assert.equal(
+        await dialog.evaluate((element) => element.contains(document.activeElement)),
+        true,
+        'keyboard focus remains trapped after submission',
+      );
+      assert.equal(await dialog.locator('.modal-dialog-close').isEnabled(), true);
+    } finally {
+      releaseResponse();
+      await finish();
+    }
+  }
   console.log(
-    `5/5 synthetic form workflows passed in ${engine.name()} ${browser.version()}`,
+    `8/8 synthetic form workflows passed in ${engine.name()} ${browser.version()}`,
   );
 } finally {
   await browser.close();
