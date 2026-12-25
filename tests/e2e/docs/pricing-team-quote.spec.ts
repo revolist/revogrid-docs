@@ -189,7 +189,7 @@ test('team quote works on mobile and retries locally mocked contact failures wit
   expect(requests).toHaveLength(1);
   expect(requests[0]).toMatchObject({
     requestType: 'contact',
-    requestLabel: 'Contact request',
+    requestLabel: 'Team quotation request',
     consent: true,
   });
   // The optional attribution enrichment retains the original requestMessage
@@ -209,4 +209,78 @@ test('team quote works on mobile and retries locally mocked contact failures wit
   expect(requests).toHaveLength(2);
   expectQuoteDetails(requests[1]);
   expect(pageErrors).toEqual([]);
+});
+
+test('quote purpose survives clearing or replacing the editable draft, without changing generic contact', async ({
+  page,
+  baseURL,
+}) => {
+  const allowedOrigin = new URL(baseURL!).origin;
+  const requests: Record<string, unknown>[] = [];
+  await page.route('**/*', async (route) => {
+    const request = route.request();
+    const url = new URL(request.url());
+    if (url.origin !== allowedOrigin) return route.abort();
+    if (url.pathname === '/__e2e_contact__' && request.method() === 'POST') {
+      requests.push(request.postDataJSON());
+      return route.fulfill({
+        status: 200,
+        contentType: 'application/json',
+        body: '{}',
+      });
+    }
+    return request.method() === 'GET' ? route.continue() : route.abort();
+  });
+  await page.goto('/pricing');
+  const quoteButton = page.getByRole('button', {
+    name: 'Request a team quote',
+  });
+  const genericButton = page.getByRole('button', { name: 'Talk to sales' });
+  for (const [trigger, dialogName, submitName, message, requestLabel] of [
+    [
+      quoteButton,
+      'Request a team quote',
+      'Send quote request',
+      '',
+      'Team quotation request',
+    ],
+    [
+      quoteButton,
+      'Request a team quote',
+      'Send quote request',
+      'Please quote four seats.',
+      'Team quotation request',
+    ],
+    [
+      genericButton,
+      'Contact the RevoGrid team',
+      'Submit',
+      'General question.',
+      'Contact request',
+    ],
+  ] as const) {
+    await trigger.click();
+    const dialog = page.getByRole('dialog', { name: dialogName });
+    await dialog
+      .getByRole('textbox', { name: 'Business Email' })
+      .fill('test@example.invalid');
+    await dialog
+      .getByRole('textbox', { name: 'Full Name' })
+      .fill('Synthetic Tester');
+    await dialog
+      .getByRole('textbox', { name: 'Company Name' })
+      .fill('Example Fixture');
+    await dialog
+      .getByRole('textbox', { name: 'Tell us more about your application' })
+      .fill(message);
+    await dialog.getByRole('checkbox').check();
+    await dialog.getByRole('button', { name: submitName }).click();
+    await expect(dialog.getByRole('status')).toContainText('Thank you');
+    const payload = requests.at(-1)!;
+    expect(payload).toMatchObject({ requestType: 'contact', requestLabel });
+    expect(payload.requestMessage ?? payload.applicationInfo).toBe(message);
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+  }
+  expect(requests).toHaveLength(3);
 });
