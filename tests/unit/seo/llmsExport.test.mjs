@@ -120,7 +120,11 @@ test('only public reference sources can be expanded, including nested and symlin
     mkdirSync(join(fixture, 'blog'));
     // The generator checks its tutorial index against real article filenames.
     for (const file of readdirSync(join(root, 'blog'))) {
-      if (file.endsWith('.md')) writeFileSync(join(fixture, 'blog', file), '');
+      if (file.endsWith('.md'))
+        writeFileSync(
+          join(fixture, 'blog', file),
+          '---\ntitle: Fixture article\n---\n',
+        );
     }
     mkdirSync(join(fixture, 'pro', 'policies'), { recursive: true });
     writeFileSync(

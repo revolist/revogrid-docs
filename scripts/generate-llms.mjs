@@ -146,6 +146,11 @@ function sourceToUrl(source) {
   return `${siteUrl}/${cleanPath}`;
 }
 
+function routeToUrl(route) {
+  const source = routeToSource(route);
+  return source ? sourceToUrl(source) : `${siteUrl}${route}`;
+}
+
 function shouldIncludeSource(source) {
   return (
     Boolean(source) &&
@@ -560,7 +565,7 @@ async function readPage(page) {
     title,
     description: attrs.description || '',
     content,
-    url: sourceToUrl(page.source),
+    url: routeToUrl(page.route),
     markdownUrl: `${siteUrl}/llms/${page.source}`,
   };
 }
