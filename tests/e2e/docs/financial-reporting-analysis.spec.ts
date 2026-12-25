@@ -255,7 +255,15 @@ test('ledger releases its inactive grid and restores dataset, account and search
   const dataset = ledgerDataset(region, '100,000 postings');
   await dataset.click();
   await selectDropdown(dropdown(region, 'Account'), 'Advertising');
-  const journal = grid.getByText(/^JE-\d+-\d+$/, { exact: true }).first();
+  // The remote grid can briefly render the previous query while the next block
+  // loads. Read a journal only from a row in the requested account.
+  const journal = grid
+    .getByRole('row')
+    .filter({
+      has: page.getByRole('gridcell', { name: 'Advertising', exact: true }),
+    })
+    .getByRole('gridcell', { name: /^JE-\d+-\d+$/, exact: true })
+    .first();
   await expect(journal).toBeVisible();
   const id = await journal.innerText();
   const search = region.getByRole('searchbox', { name: 'Search ledger' });
