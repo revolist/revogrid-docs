@@ -591,6 +591,12 @@ A normal RevoGrid edit writes to the model passed in `source`. Do not pass read-
 - **App-owned immutable state:** if the old grid used AG Grid's [`readOnlyEdit` / `cellEditRequest`](https://www.ag-grid.com/javascript-data-grid/value-setters/), use a cancelable `beforeedit` handler and an equivalent `beforerangeedit` handler to prevent the default write and dispatch a store update instead; then refresh the grid-facing `source`. Keep permission checks, conflict recovery and rejected writes in the application. Do not equate this mode with RevoGrid `readonly`, which disables editing entirely.
 - **Application-owned mutable store:** see [Proxy Source Editing](/guide/proxy-source) and [Connect RevoGrid to an external store](/guide/external-data) for intentionally routed writes and subscriptions.
 
+::: warning Remote refreshes during editing
+In Core 4.35.0, single-cell commits yield after `beforeedit` and apply the write using the current virtual row index. Replacing or reordering `source` between validation and commit can therefore write into a different record while `afteredit` still reports the original model ID. A stable ID in the event is necessary for persistence, but does not by itself protect the grid's local write.
+
+Keep the row window and ordering stable through the commit when using grid-owned edits. For asynchronously refreshed grids, prefer app-owned writes: call `preventDefault()` synchronously in both edit hooks, snapshot the requested IDs and values, validate and dispatch those requests by ID, and refresh the view from authoritative state. Do not rely on `afteredit` for canceled writes. A backend must independently authorize the requested records and fields.
+:::
+
 For a mutable grid-facing copy, the following helper normalizes `afteredit` details into stable-ID updates. Commit these to your application's persistence layer; `afteredit` itself is not a server acknowledgement. It covers both single cells and range writes; range models and changes use matching row indexes within that event only.
 
 ```ts
@@ -918,12 +924,12 @@ Before migration, classify your data strategy:
 | Large local array | Move to `source`, then profile custom renderers and formatting. |
 | Backend pagination | Keep pagination in the app and feed visible rows into RevoGrid. |
 | Infinite loading | Keep a request/cache layer outside the grid and update `source` as pages load. |
-| Remote filtering/sorting | Listen to grid events, send query to backend, replace `source`. |
+| Remote filtering/sorting | Intercept `beforefilterapply` / `beforesortingapply`, prevent local application, then send the translated query and replace `source` safely. |
 | Server-side grouping or pivoting | Define a backend contract and migrate that workflow separately. |
 
 Do not copy an AG Grid [`getRows(params)` datasource](https://www.ag-grid.com/javascript-data-grid/server-side-model-datasource/) into a RevoGrid `source`. AG Grid's Client-Side Row Model and Infinite Row Model differ from its Enterprise SSRM. For RevoGrid, see [Server-side data, pagination, sorting and filtering](/guide/server-side-data) and use the explicit query contract for the chosen [Pro server loaders](https://pro.rv-grid.com/guides/server-data-queries/).
 
-Define a backend query model from your business fields; map sort/filter operators and grouping routes to it rather than storing either library's payload verbatim. Validate allowed fields, operators and values on the server. Abort or ignore stale responses when the user changes filters quickly, keep stable IDs across pages, and verify exact totals against source data rather than totals derived from the currently loaded rows.
+Define a backend query model from your business fields; map sort/filter operators and grouping routes to it rather than storing either library's payload verbatim. Validate allowed fields, operators and values on the server. Abort or ignore stale responses when the user changes filters quickly, keep stable IDs across pages, and verify exact totals against source data rather than totals derived from the currently loaded rows. Prevent the built-in local sort and filter when the backend owns those operations, and follow the edit/refresh boundary in Step 5 before applying a remote response.
 
 For saved views, export the AG Grid column order, widths, pinning, sort/filter definitions and selection IDs into a versioned application model. Reconstruct the corresponding RevoGrid columns and filters using [state persistence](/guide/state-persistence); do not feed AG Grid state blobs directly into RevoGrid. Restore selection by record ID when rows are filtered or reordered.
 
@@ -1078,7 +1084,7 @@ Before removing AG Grid, test real user journeys instead of only checking screen
 | Clipboard | Paste a multi-row rectangle from Excel containing disallowed and allowed cells, verify exact persisted records and atomicity policy, then undo/redo if the chosen tier supports it. |
 | Performance | Large data first paint, scroll performance, renderer cost. |
 | Accessibility | Keyboard navigation, focus visibility, screen-reader labels if required. |
-| Integration | Reopen a saved view after a schema change, refetch after a rejected save, test out-of-order remote results, and read exported files independently for IDs, totals and types. |
+| Integration | Reopen a saved view after a schema change, refetch after a rejected save, test out-of-order remote results and source replacement during a pending edit (no wrong-record write), and read exported files independently for IDs, totals and types. |
 
 ## Common pitfalls
 
@@ -1119,7 +1125,7 @@ RevoGrid is a strong fit when your product needs:
 - custom cells and editors;
 - React, Vue, Angular, Svelte, or Web Component usage;
 - a grid core that can be extended with plugins;
-- advanced workflows such as pivot, Gantt, scheduling, tree, master-detail, audit history, or Excel-oriented workflows through RevoGrid Pro.
+- advanced workflows such as pivot, Gantt, scheduling, tree, master-detail, edit history, or Excel-oriented workflows through RevoGrid Pro.
 
 It is also a good fit when your team wants the grid to be a foundation for complex product UI rather than just a table replacement.
 
