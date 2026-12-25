@@ -560,7 +560,7 @@ RevoGrid is built for developers who need more than a table: row and column virt
 - [RevoGrid](https://rv-grid.com/)
 - [RevoGrid Angular guide](https://rv-grid.com/guide/angular/)
 - [RevoGrid performance guide](https://rv-grid.com/guide/performance/)
-- [RevoGrid accessibility](https://rv-grid.com/guide/accessibility/)
+- [RevoGrid keyboard and screen reader guidance](/guide/wcag)
 - [RevoGrid pricing](https://rv-grid.com/pricing)
 - [AG Grid Angular documentation](https://www.ag-grid.com/angular-data-grid/)
 - [AG Grid DOM virtualization](https://www.ag-grid.com/angular-data-grid/dom-virtualisation/)

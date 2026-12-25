@@ -3,6 +3,7 @@ title: Best JavaScript Scheduler Libraries in 2027
 description: Compare 7 JavaScript scheduler libraries for 2027 by resource timelines, recurring events, licensing, framework support and backend integration.
 date: 2026-05-01
 dateModified: 2026-12-25
+author: RevoGrid Team
 category: Scheduler
 tags:
   - Scheduler
@@ -188,7 +189,7 @@ For RevoGrid, start with the [Scheduler demos](/demo/event-scheduler?source=best
 5. Check narrow screens, keyboard use, time-zone boundaries, and loading states.
 6. Confirm licensing and deployment terms for the exact features you selected.
 
-A useful acceptance test is to book the same room from two browser sessions, then save both requests against the same backend revision. Only one should persist if your domain disallows overlaps. Check the rejected user's screen, the server's final record and a fresh reload. A client-side validation rule is useful feedback, but it does not prevent concurrent writes by itself.
+In the [React resource booking example](/blog/react-resource-booking-calendar), try booking the same room for the same time from two browser sessions. Submit both requests before either view refreshes. Only one should persist if your domain disallows overlaps. Check the rejected user's screen, the server's final record and a fresh reload. A client-side validation rule is useful feedback, but it does not prevent concurrent writes by itself.
 
 Use the [Scheduler integration documentation](https://pro.rv-grid.com/guides/event-scheduler/introduction) to configure the component and connect your application data. Review the [RevoGrid Scheduler overview](/jsscheduler) for features and commercial terms.
 

@@ -377,6 +377,8 @@ Test server pagination, request cancellation, filter/sort changes and scroll res
 
 Implement one realistic editor, a read-only permission case, validation and keyboard cancellation. Paste a multi-row clipboard sample, sort/filter, and confirm the right records were edited.
 
+If two grids share a toolbar, switch between them and unmount one. Check that Undo affects only the active grid and that its buttons still reflect the current history. The [Vue toolbar example](/blog/custom-data-grid-toolbar-frameworks) shows how to follow a changing grid ref and release old listeners.
+
 ### 5. Does licensing match your business model?
 
 Identify each required plugin, whether business use is allowed in the free plan, and which developer/deployment rights must be purchased. Record the exact package versions and lock them for your comparison.

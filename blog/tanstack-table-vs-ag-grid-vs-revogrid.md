@@ -791,7 +791,7 @@ The linked example is a small v8 integration: it supplies TanStack row objects t
 
 Our four-row example deliberately avoids turning this article into an artificial benchmark.
 
-Performance claims based on four rows tell you nothing.
+Four rows are enough to catch an identity bug. Edit one customer, sort the table so that customer moves, then undo the change. Verify the original customer ID received the update. The [React undo and redo example](/blog/data-grid-undo-redo-external-store) shows how to replay edits against an external store.
 
 The architectural difference is still relevant, though.
 

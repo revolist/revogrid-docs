@@ -105,6 +105,8 @@ We tested Handsontable 18.1.3 using its documented evaluation setting. Handsonta
 [Download the input workbook](/benchmarks/spreadsheet-round-trip/orders.xlsx) · [Plain-text clipboard fixture](/benchmarks/spreadsheet-round-trip/orders.tsv) · [Raw results](/benchmarks/spreadsheet-round-trip/results.json) · [Eight exported workbooks (ZIP)](/benchmarks/spreadsheet-round-trip/exports.zip) · [Run the test locally](https://github.com/revolist/revogrid-docs/tree/main/examples/spreadsheet-round-trip)
 
 
+For a server-backed grid, also check which rows the export includes. The [financial ledger example](/blog/financial-ledger-excel-export-javascript) separates the rows loaded in the browser from the full reporting workbook. Filter the ledger, export it and reconcile the totals against the expected reporting scope.
+
 <span id="What-makes-a-javascript-data-grid-good-in-2026-"></span>
 
 ## What makes a JavaScript data grid good in 2027?

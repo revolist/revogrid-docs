@@ -327,6 +327,8 @@ The host application can remain the source of truth. RevoGrid can accept event a
 
 Remote hooks can load only the visible range and can validate, accept, reject, canonicalize, or roll back a mutation. This is useful when the backend—not the frontend component—owns scheduling authority.
 
+Test a lost response after the server saves a move. Reload the affected date range and verify the booking appears exactly once at its new time. The [Scheduler API example](/blog/javascript-scheduler-api-optimistic-updates) covers recovery after an uncertain save and rollback after an explicit rejection.
+
 ### Flexible operational rules
 
 Not every operational scheduler should automatically move a booking because a calendar says it is invalid.

@@ -724,6 +724,8 @@ Card templates, shadows, images, lane count, filters, remote data, drag previews
 
 Run the same dataset on each shortlisted implementation: 2,000, 20,000, and 50,000 cards across ten columns, then repeat with ten swimlanes. Use identical card content, available viewport, build mode, browser, and hardware. Report exact versions, cold mount, DOM node count, memory, scroll-frame and long-task timings, and whether a successful drop persists the right card ID, lane, and position. Include keyboard movement, a full WIP destination, collapsed lanes, filtered cards, and a rejected concurrent server move. Repeat on your lowest supported device. Record unsupported configurations instead of substituting a simpler workload.
 
+Start with the [50,000-task Kanban example](/blog/virtualized-kanban-board-50000-tasks). Compare the number of mounted cards before and after scrolling, then move a card and check its saved position after reload.
+
 ### Why RevoGrid's model is different
 
 Traditional Kanban implementations often create a scroll container for every column. With swimlanes, they may introduce another nesting layer. That can work well, but focus, auto-scroll, drop targets, and virtualization become more complex as the board grows in both directions.

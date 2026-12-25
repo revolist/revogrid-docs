@@ -245,6 +245,7 @@ for (const { slug, yearSensitive, fragments } of articles) {
       ['Article', 'BlogPosting', 'TechArticle'].includes(node['@type']),
     );
     assert.equal(article.length, 1);
+    assert.ok(article[0].author?.name, 'Missing article author');
     assert.ok(article[0].datePublished, 'Missing original publication date');
     assert.ok(article[0].dateModified, 'Missing modification date');
     assert.equal(

@@ -287,6 +287,8 @@ Use the same dataset and workflow for two or three shortlisted libraries. For an
 4. Test keyboard-only editing, cancellation, focus restoration, screen-reader announcements and clipboard behavior on supported browsers.
 5. Where workbook fidelity matters, import a multi-sheet XLSX with formulas and formatting, make a controlled change, export and verify the resulting file independently.
 
+Try a [batch save with a conflicting edit](/blog/data-grid-batch-editing-conflict-resolution). Change a record on the server while a local edit is pending. The reviewer should be able to compare the original, local and server values before retrying. Repeat with a second server update during review.
+
 Record the package versions, edition, enabled modules, device and browser. Avoid comparing a local array in one library to a remote query in another, or drawing conclusions from a single idealized demo.
 
 ## Frequently asked questions

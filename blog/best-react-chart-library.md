@@ -453,6 +453,8 @@ For larger or permission-sensitive reports, use the same principle on the server
 
 When integrating an imperative chart engine, manage creation, updates, and cleanup deliberately. [React's Effect documentation][react-effects] explains this external-system lifecycle, including the extra setup-and-cleanup cycle used by Strict Mode in development.
 
+Try the [editable React dashboard](/blog/editable-data-grid-dashboard). Change one revenue value and compare the chart, total and target indicator. Repeat after filtering to check whether all three use the same set of rows.
+
 ## How to compare performance without misleading yourself
 
 This article does not identify a fastest library. That conclusion requires a controlled benchmark of your actual dashboard.

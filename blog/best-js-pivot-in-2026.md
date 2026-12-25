@@ -170,6 +170,8 @@ We do not publish estimated setup minutes without comparable measurements. Inste
 3. Add a filter, save and reopen the report, and inspect its grand total and exported data.
 4. If you need server-side calculation, repeat with paged results and validate that the totals cover all authorized records, not just visible data.
 
+Check a total that can look plausible even when it is wrong. In the [financial forecast example](/blog/financial-forecasting-pivot-javascript), two quarters earn $54 on $100 of revenue and $10 on $50. The combined margin should be **42.7%** ($64 divided by $150). Averaging the two percentages gives 37%. Verify the combined margin in both the pivot and its export.
+
 Record setup time, code you had to write, dependencies, and UI capabilities that require custom implementation. A convenient first demo is useful, but it does not establish integration cost or correctness as the project grows.
 
 ## Architecture comparison

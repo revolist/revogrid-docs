@@ -838,7 +838,7 @@ Before committing to a JavaScript Gantt library, build one representative workfl
 
 * Can a task have multiple assignments?
 * Can resources use different calendars and capacities?
-* How are overloads displayed and resolved?
+* Assign two overlapping tasks to one person. Does the chart flag the conflict, or can it [level the workload by moving a task](/blog/javascript-gantt-resource-leveling)? Check which task moves when you reverse their priorities.
 * Does the library provide workload views or only task labels?
 
 ### Performance

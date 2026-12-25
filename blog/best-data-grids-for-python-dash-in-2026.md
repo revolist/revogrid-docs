@@ -497,6 +497,8 @@ RevoGrid virtualizes rows and columns and can render datasets far larger than th
 
 For truly large or remote data, pair virtualization with a sensible data-loading strategy. Keep filtering, aggregation, or paging on the server when sending the entire dataset to the browser would be wasteful.
 
+Use the [Dash callback example](/guide/dash/getting-started) to inspect the payload for one cell edit. Repeat with ten times as many rows and compare the request sizes. If the callback also sends the full dataset, include that transfer in your latency measurements.
+
 ## A practical migration path from Dash DataTable
 
 If you are replacing Dash DataTable, avoid trying to translate every property one by one.

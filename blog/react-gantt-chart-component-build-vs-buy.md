@@ -455,6 +455,8 @@ Assign a second overlapping task to a resource, change its availability and insp
 
 Save the complete change set, reload in a fresh session and compare stable IDs and exact date values. Simulate a rejected mutation and a concurrent edit. These are application responsibilities even if a library offers data-binding helpers.
 
+For Microsoft Project workflows, use the [React import and export example](/blog/react-gantt-microsoft-project-import) to check which fields survive. Import XML or MPP14, move a task across a holiday, export XML and reopen it. Compare dates, dependencies and resource assignments with the edited plan.
+
 ### 5. Grid foundation
 
 Filter or collapse rows, scroll to a later task, edit a custom column and check that the correct record updates. Use the same dataset to compare responsiveness of the alternatives.
