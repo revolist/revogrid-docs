@@ -60,6 +60,11 @@
   text-wrap: balance;
 }
 
+.fr-landing-hero-intro .rg-hero-eyebrow,
+.fr-landing-hero-intro .rg-actions .VPButton {
+  font-weight: 400;
+}
+
 .fr-landing-actions {
   display: flex;
   flex-wrap: wrap;
