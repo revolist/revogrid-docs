@@ -323,7 +323,7 @@ const handleSubmit = async () => {
     console.error('Error sending trial request:', error);
     pushAnalytics('submit_failed');
     errorMessage.value =
-      'We could not send the request. Please try again or email contact@revolist.eu.';
+      'We could not confirm receipt of your request. Retrying may send it twice. You can also email contact@revolist.eu.';
   } finally {
     isSubmitting.value = false;
     emit('submitting', false);

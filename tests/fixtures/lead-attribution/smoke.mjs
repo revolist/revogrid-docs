@@ -366,8 +366,55 @@ try {
       await finish();
     }
   }
+  // Simulate the real 30s abort timer without waiting 30s or sending a lead.
+  // The held POST may have reached the endpoint: report ambiguity, do not
+  // count a late response as success, reenable close and restore trigger focus.
+  for (const tailored of [false, true]) {
+    let releaseResponse;
+    const pending = new Promise((resolve) => { releaseResponse = resolve; });
+    const { page, requests, finish } = await fixturePage(true, 0, () => pending);
+    try {
+      await page.addInitScript(() => {
+        const original = window.setTimeout;
+        window.setTimeout = (handler, delay, ...args) =>
+          original(handler, delay === 30000 ? 600 : delay, ...args);
+      });
+      await page.goto(origin + '/pricing');
+      const trigger = page.getByRole('button', {
+        name: tailored ? 'Tell us what you need' : 'Contact Sales',
+      });
+      await trigger.focus();
+      let dialog;
+      if (tailored) {
+        await trigger.click();
+        dialog = page.getByRole('dialog');
+        await dialog.locator('#tailored-capability-advanced-editing').check();
+        await dialog.getByRole('button', { name: /Continue/ }).click();
+        await dialog.locator('#tailored-request-message').fill('Need advanced editing.');
+        await dialog.locator('#tailored-request-email').fill('synthetic@example.test');
+        await dialog.getByRole('button', { name: 'Send request' }).click();
+      } else {
+        dialog = await fillContact(page);
+        await dialog.getByRole('button', { name: 'Submit' }).click();
+      }
+      await dialog.getByRole('alert').waitFor();
+      assert.match(await dialog.getByRole('alert').textContent(), /Retrying may send it twice/);
+      assert.equal(requests.length, 1);
+      const event = tailored ? 'tailored_package_submitted' : 'contact_request_form_submitted';
+      assert.equal((await successEvents(page, event)).length, 0);
+      assert.equal(await dialog.locator('.modal-dialog-close').isEnabled(), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await dialog.count(), 0);
+      assert.equal(await trigger.evaluate((element) => element === document.activeElement), true);
+      releaseResponse();
+      assert.equal((await successEvents(page, event)).length, 0);
+    } finally {
+      releaseResponse();
+      await finish();
+    }
+  }
   console.log(
-    `8/8 synthetic form workflows passed in ${engine.name()} ${browser.version()}`,
+    `10/10 synthetic form workflows passed in ${engine.name()} ${browser.version()}`,
   );
 } finally {
   await browser.close();

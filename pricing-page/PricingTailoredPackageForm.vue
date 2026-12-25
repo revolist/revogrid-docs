@@ -448,7 +448,7 @@ const submitRequest = async () => {
     console.error('Error sending tailored package request:', error);
     submissionState.value = 'idle';
     submissionError.value =
-      'We could not send the request. Please try again or email contact@revolist.eu.';
+      'We could not confirm receipt of your request. Retrying may send it twice. You can also email contact@revolist.eu.';
     pushAnalytics('tailored_package_submit_failed', {
       selected_capabilities: [...selectedCapabilities.value],
       describe_it_myself: usedFreeform.value,
