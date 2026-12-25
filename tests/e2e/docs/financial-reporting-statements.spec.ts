@@ -6,6 +6,7 @@ import {
   withReportPopover,
 } from './financial-reporting-ui';
 import { expect, test, type Page } from '@playwright/test';
+import { assertFinancialWorkbookReconciles } from './financial-reporting-export-assertions';
 import { readSheet } from 'read-excel-file/node';
 import ExcelJS from 'exceljs';
 import type {} from '@revolist/revogrid';
@@ -688,6 +689,7 @@ test('financial workbook includes five worksheets with numeric amounts', async (
   );
   expect(details[0]).toContain('Reporting amount (EUR)');
   expect(typeof details[1][9]).toBe('number');
+  assertFinancialWorkbookReconciles(profit, balance, cash, comparison, details);
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(path);
   const profitSheet = workbook.getWorksheet('Profit & Loss')!;
