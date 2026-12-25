@@ -122,3 +122,42 @@ test('mobile navigation to a different showcase and a desktop resize release the
   await expect(navigation).toBeHidden();
   await expect(menu).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('modal navigation isolates the covered page and remains available through the tablet breakpoint', async ({
+  page,
+}) => {
+  const menu = page.locator(menuSelector);
+  const navigation = page.locator(navigationSelector);
+  const background = page.locator('.VPNavBarTitle a').first();
+  for (const width of [390, 960, 1099]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto('/demo/');
+    await expect(menu).toBeVisible();
+    await expect(navigation).toBeHidden();
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await menu.click();
+    const dialog = page.getByRole('dialog', { name: 'Demo examples' });
+    const close = dialog.getByRole('button', { name: 'Close examples' });
+    await expect(close).toBeFocused();
+    expect(
+      await background.evaluate((element) => Boolean(element.closest('[inert]'))),
+    ).toBe(true);
+    // A real focus attempt must be rejected, not merely erased by a later Tab.
+    await background.evaluate((element: HTMLElement) => element.focus());
+    await expect(close).toBeFocused();
+    await close.press('Escape');
+    await expect(menu).toBeFocused();
+    expect(
+      await background.evaluate((element) => Boolean(element.closest('[inert]'))),
+    ).toBe(false);
+  }
+  await menu.click();
+  await page.setViewportSize({ width: 1100, height: 844 });
+  await expect(navigation).toBeVisible();
+  await expect(navigation).not.toHaveAttribute('aria-modal', 'true');
+  await expect(menu).toBeHidden();
+  expect(
+    await background.evaluate((element) => Boolean(element.closest('[inert]'))),
+  ).toBe(false);
+  await expect(page.locator('body')).not.toHaveCSS('overflow', 'hidden');
+});
