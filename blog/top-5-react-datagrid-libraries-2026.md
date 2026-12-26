@@ -147,7 +147,7 @@ For server-rendered React applications, render the browser-dependent grid in a c
 
 RevoGrid Core is MIT-licensed and can be used commercially. The base grid supports virtual rendering, editable cells, sorting/filtering, pinned rows and columns, and range and clipboard workflows. Pro adds advanced controls such as formula calculation, filtering, validation, conditional formatting, undo/redo history, Excel import/export and workbook capabilities. The Advanced tier also covers capabilities such as Pivot and separate planning components including Gantt, Scheduler and Kanban.
 
-For a React store that owns the records, Pro Lite can [replay undo and redo through your store](https://pro.rv-grid.com/guides/data-manage/external-edit-history/) and [resolve remote batch conflicts](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/). Check that a rejected save leaves pending edits available for review. Shared editing and presence are a separate beta workflow.
+For a React store that owns the records, Pro Lite can [replay undo and redo through your store](https://pro.rv-grid.com/guides/data-manage/external-edit-history/) and [resolve remote batch conflicts](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/). Check that a rejected save leaves pending edits available for review. Shared editing and presence use the separate Collaborative Editing package.
 
 Consider an operations dashboard where users paste a block of purchase orders, validate amounts, edit a custom status cell, group orders by supplier and save changes to a remote API. The grid can remain part of that workflow without forcing the entire application into a workbook model.
 

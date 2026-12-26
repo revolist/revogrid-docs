@@ -176,7 +176,7 @@ The Python import is deliberately small:
 from dash_datagrid import RevoGrid
 ```
 
-The [PyPI package](https://pypi.org/project/dash-datagrid/4.35.0/) is MIT-licensed and version 4.35.0 (published December 15, 2026) documents Python 3.10+ and Dash 3.x or 4.x compatibility. It is the Core component; PyPI classifies the wrapper as beta.
+The [PyPI package](https://pypi.org/project/dash-datagrid/4.35.0/) is MIT-licensed and version 4.35.0 (published December 15, 2026) documents Python 3.10+ and Dash 3.x or 4.x compatibility. The wrapper exposes the Core component in Dash.
 
 RevoGrid was built for dense, interactive data applications rather than static reporting tables. Its virtualized viewports render the visible rows and columns instead of building a DOM element for every logical cell. That makes it a strong fit for operational dashboards, scientific tools, financial applications, admin systems, and Python products where the grid becomes a real workspace.
 

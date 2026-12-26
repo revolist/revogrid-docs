@@ -357,7 +357,7 @@ test('minimum tiers are explicit, accurate and sourced', () => {
       'Confirm Integrated Charts entitlement',
     ],
     ['Gantt / Scheduler / Kanban', 'Advanced', 'Separate products or app code'],
-    ['Collaborative editing and presence', 'Lite (beta, separate package)', 'App/backend integration'],
+    ['Collaborative editing and presence', 'Lite (separate package)', 'App/backend integration'],
     ['AI developer tooling', 'Public Agent Skills and MCP', 'Public MCP'],
   ]) {
     assert.deepEqual(
