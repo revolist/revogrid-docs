@@ -375,6 +375,8 @@ For an editable dashboard, [grid-connected Charts](https://pro.rv-grid.com/guide
 
 [Pivot Charts][revo-pivot-charts] adds the reporting connection: chart data derived from the Pivot result, drill-down, synchronization, and the optional chart-editing UI.
 
+The [Pivot Charts AI assistant](https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/) can preview changes to a chart configuration before users apply them. Connect the assistant to your application's API client to enable those actions.
+
 For the sales dashboard, this matters when a user wants to change the report itself—for example, moving from revenue by region to revenue by region and product—rather than merely selecting a point in a fixed chart.
 
 A linked chart follows committed Pivot changes. That gives the report and chart a documented connection instead of requiring the application to infer analytical meaning from displayed grid cells.
@@ -391,7 +393,9 @@ Follow the [engine access instructions][revo-install] to configure the `@revolis
 pnpm add https://registry.npmjs.org/@revolist/react-charts/-/react-charts-4.13.4.tgz
 ```
 
-The tarball is pinned to the same public wrapper version used by the documentation examples. A licensed installation also resolves its matching commercial engine dependency. See the [framework guide][revo-wrappers] for registry configuration, component options, and server-rendered SVG guidance.
+The tarball is pinned to the same public wrapper version used by the documentation examples. A licensed installation also resolves its matching commercial engine dependency. See the [framework guide][revo-wrappers] for registry configuration and component options.
+
+[Server-rendered Charts](https://pro.rv-grid.com/guides/charts/server-rendering/) generate SVG in Node.js. Use the SVG in server-rendered pages, static sites, or reports.
 
 ### What remains your responsibility
 

@@ -224,6 +224,10 @@ export const chartFeatureDetails = {
       title: 'Interactive charts from application data or a saved chart model',
     },
     { title: 'Chart-to-chart synchronization for zoom, axes, and crosshairs' },
+    {
+      title: 'Server-rendered Charts (SVG) for pages and reports',
+      link: 'https://pro.rv-grid.com/guides/charts/server-rendering/',
+    },
   ],
   grid: [
     { title: 'Charts update after grid edits and source changes' },
@@ -249,6 +253,10 @@ export const chartFeatureDetails = {
     {
       title: 'Chart configurator for fields, measures, and appearance',
       link: 'https://pro.rv-grid.com/guides/pivot-charts/configurator/',
+    },
+    {
+      title: 'AI-assisted Pivot Charts with previews of chart changes',
+      link: 'https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/',
     },
     {
       title: 'Chart-local filters, totals, and measures',
