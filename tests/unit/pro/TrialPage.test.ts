@@ -20,7 +20,7 @@ test('keeps immediate public trial access ahead of the optional contact form', (
   assert.doesNotMatch(trialPage, /Install Pro Trial|installation-npm-trial/);
   assert.match(
     trialPage,
-    /<ProDocButton[\s\S]*?href="https:\/\/github\.com\/revolist\/revogrid-pro-trial"[\s\S]*?variant="primary"[\s\S]*?>\s*Clone Trial Starter\s*<\/ProDocButton>/,
+    /<ProDocButton[\s\S]*?href="https:\/\/github\.com\/revolist\/revogrid-pro-trial"[\s\S]*?>\s*<FontAwesomeSvgIcon name="github" \/>\s*Clone Trial Starter\s*<\/ProDocButton>/,
   );
   assert.match(
     trialPage,

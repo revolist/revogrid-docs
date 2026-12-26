@@ -67,7 +67,7 @@ test('the trial setup stays usable on a narrow viewport when clipboard access is
 });
 
 for (const width of [1440, 390]) {
-  test(`the starter and Vite examples can be opened and copied at ${width}px`, async ({
+  test(`trial setup examples and migration guidance can be opened at ${width}px`, async ({
     page,
     context,
   }) => {
@@ -75,20 +75,46 @@ for (const width of [1440, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto('/trial');
 
+    const starterLink = page.getByRole('link', { name: 'Clone Trial Starter' });
+    const starterButton = page.getByRole('button', {
+      name: 'Run the starter locally',
+    });
+    await expect(starterLink).toHaveAttribute(
+      'href',
+      'https://github.com/revolist/revogrid-pro-trial',
+    );
+    const [linkBox, buttonBox] = await Promise.all([
+      starterLink.boundingBox(),
+      starterButton.boundingBox(),
+    ]);
+    expect(buttonBox!.height).toBe(linkBox!.height);
+    if (width === 1440) {
+      expect(buttonBox!.y).toBe(linkBox!.y);
+      expect(buttonBox!.x).toBeGreaterThan(linkBox!.x + linkBox!.width);
+    } else {
+      expect(buttonBox!.y).toBeGreaterThan(linkBox!.y + linkBox!.height);
+      expect(buttonBox!.width).toBe(linkBox!.width);
+    }
+    await expect(starterButton).toHaveAttribute('aria-expanded', 'false');
+
     const examples = [
-      ['Run the starter locally', 'Terminal', 'corepack pnpm dev'],
+      [starterButton, 'Terminal', 'corepack pnpm dev'],
       [
-        'Run a Tree example in Vite',
+        page
+          .locator('summary')
+          .filter({ hasText: 'Run a Tree example in Vite' }),
         'main.js',
         'grid.plugins = [TreeDataPlugin]',
       ],
     ] as const;
-    for (const [title, label, expectedCode] of examples) {
-      const trigger = page.locator('summary').filter({ hasText: title });
+    for (const [trigger, label, expectedCode] of examples) {
       const block = page.getByRole('group', { name: label });
       await expect(block).toBeHidden();
       await trigger.press('Enter');
       await expect(block).toBeVisible();
+      if (trigger === starterButton) {
+        await expect(starterButton).toHaveAttribute('aria-expanded', 'true');
+      }
 
       const source = await block.locator('pre code').textContent();
       expect(source).toContain(expectedCode);
@@ -101,5 +127,19 @@ for (const width of [1440, 390]) {
       await trigger.press('Space');
       await expect(block).toBeHidden();
     }
+
+    const migration = page
+      .locator('details')
+      .filter({ hasText: 'All trial imports and migration to paid packages' });
+    const migrationTrigger = migration.locator('summary');
+    const migrationGuide = migration.getByRole('link', {
+      name: 'paid installation guide',
+    });
+    await expect(migrationGuide).toBeHidden();
+    await migrationTrigger.press('Enter');
+    await expect(migrationGuide).toBeVisible();
+    await expect(migration.getByRole('listitem')).toHaveCount(5);
+    await migrationTrigger.press('Space');
+    await expect(migrationGuide).toBeHidden();
   });
 }

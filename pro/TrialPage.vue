@@ -16,17 +16,30 @@
               href="https://github.com/revolist/revogrid-pro-trial"
               target="_blank"
               rel="noopener noreferrer"
-              variant="primary"
-              arrow
+              variant="secondary"
               @click="trackTrialClick('trial_starter_click', 'hero_starter')"
             >
+              <FontAwesomeSvgIcon name="github" />
               Clone Trial Starter
             </ProDocButton>
+            <button
+              class="rg-btn rg-btn-secondary"
+              type="button"
+              :aria-expanded="starterInstructionsOpen"
+              aria-controls="trial-starter-instructions"
+              @click="starterInstructionsOpen = !starterInstructionsOpen"
+            >
+              <FontAwesomeSvgIcon
+                :name="starterInstructionsOpen ? 'chevronDown' : 'chevronRight'"
+              />
+              Run the starter locally
+            </button>
           </div>
 
-          <CollapsibleSection
-            title="Run the starter locally"
-            class-name="trial-example"
+          <div
+            v-show="starterInstructionsOpen"
+            id="trial-starter-instructions"
+            class="trial-example trial-starter-instructions"
           >
             <p>
               Use a supported Node.js version (24 LTS recommended) with Corepack
@@ -57,7 +70,7 @@
                 See the starter prerequisites.
               </a>
             </p>
-          </CollapsibleSection>
+          </div>
 
           <ul class="benefit-list" aria-label="Public trial access details">
             <li v-for="detail in accessDetails" :key="detail">
@@ -161,15 +174,17 @@
               and <code>{{ selectedTrial.packageName }}/styles.css</code></span
             >.
           </p>
-          <details class="quick-start-note">
-            <summary>All trial imports and migration to paid packages</summary>
+          <CollapsibleSection
+            title="All trial imports and migration to paid packages"
+            class-name="trial-example"
+          >
             <p>
               Install <code>@revolist/revogrid</code> and the Pro trial for
               every example. Add only the product you need. For each package
               below, import its stylesheet by appending
               <code>/styles.css</code>.
             </p>
-            <ul>
+            <ul class="trial-migration-packages">
               <li v-for="option in trialOptions" :key="option.id">
                 {{ option.shortName }} <code>{{ option.packageName }}</code> →
                 <code>{{ option.paidPackage }}</code>
@@ -189,7 +204,7 @@
               existing paid imports. Refresh the lockfile, check for residual
               trial packages and run a clean production build before deploying.
             </p>
-          </details>
+          </CollapsibleSection>
           <p class="quick-start-note">
             The starter demonstrates Tree, Pivot, Gantt and Scheduler. Kanban
             requires a separate install.
@@ -374,6 +389,7 @@ const trialOptions: TrialOption[] = [
   },
 ];
 
+const starterInstructionsOpen = ref(false);
 const selectedTrial = ref<TrialOption>(trialOptions[0]);
 const demoId = ref<string>();
 const experimentVariant = ref<string>();
@@ -584,16 +600,16 @@ const steps = [
 
 .trial-actions :deep(.rg-btn) {
   min-height: 46px;
-  justify-content: center;
-  border-color: var(--vp-button-alt-border);
-  background: var(--vp-button-alt-bg);
-  color: var(--vp-button-alt-text);
 }
 
-.trial-actions :deep(.rg-btn:hover) {
-  border-color: var(--vp-button-alt-hover-border);
-  background: var(--vp-button-alt-hover-bg);
-  color: var(--vp-button-alt-hover-text);
+.trial-actions :deep(.rg-btn:focus-visible) {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
+
+.trial-actions button :deep(.fa-svg-icon) {
+  width: 12px;
+  height: 12px;
 }
 
 .benefit-list {
@@ -660,8 +676,14 @@ const steps = [
   line-height: 1.65;
 }
 
-.quick-start-panel code {
-  font-size: 0.92em;
+.trial-page :not(pre) > code {
+  border-radius: 0.25rem;
+  padding: 0.1875rem 0.375rem;
+  background-color: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  font-size: var(--vp-code-font-size);
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
 }
 
 .trial-build-notice {
@@ -717,6 +739,7 @@ const steps = [
   border-radius: 4px;
 }
 
+.trial-starter-instructions,
 .trial-page :deep(.trial-example .rv-collapsible-section__content) {
   gap: 0.875rem;
   color: var(--vp-c-text-2);
@@ -724,14 +747,19 @@ const steps = [
   line-height: 1.55;
 }
 
+.trial-starter-instructions {
+  display: grid;
+  padding-block: 1rem;
+}
+
 .trial-page :deep(.trial-example p a) {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
-.quick-start-note a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.trial-migration-packages {
+  display: grid;
+  gap: 0.5rem;
 }
 
 .quick-start-panel .quick-start-note {
