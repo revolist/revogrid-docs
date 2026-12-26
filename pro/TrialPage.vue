@@ -24,6 +24,41 @@
             </ProDocButton>
           </div>
 
+          <CollapsibleSection
+            title="Run the starter locally"
+            class-name="trial-example"
+          >
+            <p>
+              Use a supported Node.js version (24 LTS recommended) with Corepack
+              installed.
+            </p>
+            <TrialCodeBlock
+              label="Terminal"
+              language="bash"
+              :code="starterCommand"
+              :feedback="
+                copyFeedback?.placement === 'starter'
+                  ? copyFeedback.status
+                  : undefined
+              "
+              @copy="copyCommand(starterCommand, 'starter')"
+            />
+            <p>
+              Open the URL printed by Vite. In the Tree example,
+              <strong>Collapse all</strong> hides “API contracts” and
+              <strong>Expand all</strong> brings it back.
+            </p>
+            <p>
+              Corepack uses the starter’s pinned pnpm version. If you have a
+              supported pnpm 10 version, you can use <code>pnpm</code> directly.
+              <a
+                href="https://github.com/revolist/revogrid-pro-trial#quick-start"
+              >
+                See the starter prerequisites.
+              </a>
+            </p>
+          </CollapsibleSection>
+
           <ul class="benefit-list" aria-label="Public trial access details">
             <li v-for="detail in accessDetails" :key="detail">
               <span class="benefit-icon" aria-hidden="true">
@@ -42,89 +77,102 @@
             <code>@revolist</code> npm scope to the public trial registry. No
             login or token is needed.
           </p>
-          <aside class="trial-build-notice" aria-labelledby="trial-build-notice-title">
+          <aside
+            class="trial-build-notice"
+            aria-labelledby="trial-build-notice-title"
+          >
             <h3 id="trial-build-notice-title">Before you evaluate</h3>
             <p>
-              Trial packages contain obfuscated JavaScript. Their packaging can affect runtime
-              performance, build time, memory usage, bundle optimization, and debugging.
-              Trial protection may also trigger <code>eval</code>-related Content Security Policy
-              (CSP) restrictions or Electron security warnings.
+              Trial packages contain obfuscated JavaScript. Their packaging can
+              affect runtime performance, build time, memory usage, bundle
+              optimization, and debugging. Trial protection may also trigger
+              <code>eval</code>-related Content Security Policy (CSP)
+              restrictions or Electron security warnings.
             </p>
             <p>
-              Use the trial to explore features and integration. For final performance and security
-              validation, use the licensed packages.
-              <a href="https://pro.rv-grid.com/legal/trial/#trial-build-limitations">Read about trial build limitations.</a>
+              Use the trial to explore features and integration. For final
+              performance and security validation, use the licensed packages.
+              <a
+                href="https://pro.rv-grid.com/legal/trial/#trial-build-limitations"
+                >Read about trial build limitations.</a
+              >
             </p>
           </aside>
-          <div class="command-block">
-            <span>Registry setup command</span>
-            <div class="command-block-heading">
-              <span
-                v-if="copiedPlacement === 'registry'"
-                class="copy-confirmation"
-                role="status"
-                aria-live="polite"
-              >
-                <FontAwesomeSvgIcon name="check" />Copied
-              </span>
-              <UiButton
-                type="button"
-                size="compact"
-                :on-click="() => copyCommand(registryCommand, 'registry')"
-              >
-                Copy
-              </UiButton>
-            </div>
-            <pre tabindex="0"><code>{{ registryCommand }}</code></pre>
-          </div>
-          <div class="command-block">
-            <span>{{ selectedTrial.name }} packages</span>
-            <div class="command-block-heading">
-              <span
-                v-if="copiedPlacement === 'packages'"
-                class="copy-confirmation"
-                role="status"
-                aria-live="polite"
-              >
-                <FontAwesomeSvgIcon name="check" />Copied
-              </span>
-              <UiButton
-                type="button"
-                size="compact"
-                :on-click="() => copyCommand(packageInstallCommand, 'packages')"
-              >
-                Copy
-              </UiButton>
-            </div>
-            <pre tabindex="0"><code>{{ packageInstallCommand }}</code></pre>
-          </div>
-          <p v-if="copyStatus" class="copy-status" role="alert">
-            {{ copyStatus }}
-          </p>
+          <TrialCodeBlock
+            class="trial-install-code"
+            label="Registry setup command"
+            language="bash"
+            :code="registryCommand"
+            :feedback="
+              copyFeedback?.placement === 'registry'
+                ? copyFeedback.status
+                : undefined
+            "
+            @copy="copyCommand(registryCommand, 'registry')"
+          />
+          <TrialCodeBlock
+            class="trial-install-code"
+            :label="`${selectedTrial.name} packages`"
+            language="bash"
+            :code="packageInstallCommand"
+            :feedback="
+              copyFeedback?.placement === 'packages'
+                ? copyFeedback.status
+                : undefined
+            "
+            @copy="copyCommand(packageInstallCommand, 'packages')"
+          />
+          <CollapsibleSection
+            v-if="selectedTrial.id === 'pro'"
+            title="Run a Tree example in Vite"
+            class-name="trial-example"
+          >
+            <p>
+              In an existing Vite app, use this JavaScript entry file after
+              installing the packages above.
+            </p>
+            <TrialCodeBlock
+              label="main.js"
+              language="js"
+              :code="firstProGrid"
+              :feedback="
+                copyFeedback?.placement === 'vite'
+                  ? copyFeedback.status
+                  : undefined
+              "
+              @copy="copyCommand(firstProGrid, 'vite')"
+            />
+            <p>
+              Start your app and toggle <strong>Project</strong>. The
+              <strong>Review</strong> row disappears on collapse and returns on
+              expand.
+            </p>
+          </CollapsibleSection>
           <p v-if="selectedTrial.id !== 'pro'" class="quick-start-note">
             Standalone product trials build on the Pro trial, so keep
             <code>@revolist/revogrid</code> and
             <code>@revolist/rv-pro-trial</code> installed with
-            <code>{{ selectedTrial.packageName }}</code
-            >.
+            <code>{{ selectedTrial.packageName }}</code>.
           </p>
           <p class="quick-start-note">
             Import from <code>{{ selectedTrial.packageName }}</code> and load
-            <code>@revolist/rv-pro-trial/styles.css</code><span
-              v-if="selectedTrial.id !== 'pro'"
-            > and <code>{{ selectedTrial.packageName }}/styles.css</code></span>.
+            <code>@revolist/rv-pro-trial/styles.css</code
+            ><span v-if="selectedTrial.id !== 'pro'">
+              and <code>{{ selectedTrial.packageName }}/styles.css</code></span
+            >.
           </p>
           <details class="quick-start-note">
             <summary>All trial imports and migration to paid packages</summary>
             <p>
               Install <code>@revolist/revogrid</code> and the Pro trial for
               every example. Add only the product you need. For each package
-              below, import its stylesheet by appending <code>/styles.css</code>.
+              below, import its stylesheet by appending
+              <code>/styles.css</code>.
             </p>
             <ul>
               <li v-for="option in trialOptions" :key="option.id">
-                {{ option.shortName }} <code>{{ option.packageName }}</code>
-                → <code>{{ option.paidPackage }}</code>
+                {{ option.shortName }} <code>{{ option.packageName }}</code> →
+                <code>{{ option.paidPackage }}</code>
               </li>
             </ul>
             <p>
@@ -132,8 +180,8 @@
               registry and configure access using the
               <a href="https://pro.rv-grid.com/guides/installation-npm/"
                 >paid installation guide</a
-              >. Keep tokens out of source control. Replace the trial dependencies
-              and update JavaScript and CSS imports together.
+              >. Keep tokens out of source control. Replace the trial
+              dependencies and update JavaScript and CSS imports together.
             </p>
             <p>
               The starter uses npm aliases. Replace the trial aliases in
@@ -143,8 +191,8 @@
             </p>
           </details>
           <p class="quick-start-note">
-            The starter demonstrates Tree, Pivot, Gantt and Scheduler.
-            Kanban requires a separate install.
+            The starter demonstrates Tree, Pivot, Gantt and Scheduler. Kanban
+            requires a separate install.
           </p>
 
           <nav
@@ -240,7 +288,8 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
-import { Button as UiButton } from '@revolist/ui/vue';
+import { CollapsibleSection } from '@revolist/ui/vue';
+import '@revolist/ui/styles.css';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import {
   getAnalyticsExperimentVariant,
@@ -250,6 +299,7 @@ import TrustedLogoStrip from '../.vitepress/theme/TrustedLogoStrip.vue';
 import { getPlan } from '../commercial/productCatalog';
 import CommercialFaq from './CommercialFaq.vue';
 import ProDocButton from './ProDocButton.vue';
+import TrialCodeBlock from './TrialCodeBlock.vue';
 import TrialRequestForm from './TrialRequestForm.vue';
 
 const litePlan = getPlan('pro-lite');
@@ -327,12 +377,39 @@ const trialOptions: TrialOption[] = [
 const selectedTrial = ref<TrialOption>(trialOptions[0]);
 const demoId = ref<string>();
 const experimentVariant = ref<string>();
-const copyStatus = ref('');
-const copiedPlacement = ref<'registry' | 'packages'>();
+type CopyPlacement = 'registry' | 'packages' | 'starter' | 'vite';
+
+const copyFeedback = ref<{
+  placement: CopyPlacement;
+  status: 'copied' | 'unavailable';
+}>();
+let copyRequest = 0;
 let copyConfirmationTimer: ReturnType<typeof setTimeout> | undefined;
-onBeforeUnmount(() => clearTimeout(copyConfirmationTimer));
+onBeforeUnmount(() => {
+  copyRequest += 1;
+  clearTimeout(copyConfirmationTimer);
+});
 const registryCommand =
   'npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project';
+const starterCommand = `git clone https://github.com/revolist/revogrid-pro-trial.git
+cd revogrid-pro-trial
+corepack pnpm install --frozen-lockfile
+corepack pnpm dev`;
+const firstProGrid = `import { defineCustomElements } from '@revolist/revogrid/loader';
+import { TreeDataPlugin } from '@revolist/rv-pro-trial';
+import '@revolist/rv-pro-trial/styles.css';
+
+await defineCustomElements();
+const grid = document.createElement('revo-grid');
+grid.style.height = '320px';
+grid.columns = [{ prop: 'name', name: 'Task', tree: true }];
+grid.plugins = [TreeDataPlugin];
+grid.tree = { expandedRowIds: new Set(['project']) };
+grid.source = [
+  { id: 'project', parentId: null, name: 'Project' },
+  { id: 'review', parentId: 'project', name: 'Review' },
+];
+document.body.append(grid);`;
 const packageInstallCommand = computed(() =>
   selectedTrial.value.commands.join('\n'),
 );
@@ -383,23 +460,26 @@ function trackTrialClick(
   );
 }
 
-async function copyCommand(
-  command: string,
-  placement: 'registry' | 'packages',
-) {
+async function copyCommand(command: string, placement: CopyPlacement) {
+  const request = ++copyRequest;
   clearTimeout(copyConfirmationTimer);
-  copiedPlacement.value = undefined;
-  copyStatus.value = '';
+  copyFeedback.value = undefined;
   try {
     await navigator.clipboard.writeText(command);
-    copiedPlacement.value = placement;
-    copyConfirmationTimer = setTimeout(() => {
-      copiedPlacement.value = undefined;
-    }, 2000);
-    trackSiteAnalytics('trial_command_copy', { placement });
   } catch {
-    copyStatus.value =
-      'Copy is unavailable in this browser. Select the command and copy it manually.';
+    if (request === copyRequest) {
+      copyFeedback.value = { placement, status: 'unavailable' };
+    }
+    return;
+  }
+
+  if (request !== copyRequest) return;
+  copyFeedback.value = { placement, status: 'copied' };
+  copyConfirmationTimer = setTimeout(() => {
+    copyFeedback.value = undefined;
+  }, 2000);
+  if (placement === 'registry' || placement === 'packages') {
+    trackSiteAnalytics('trial_command_copy', { placement });
   }
 }
 
@@ -611,57 +691,42 @@ const steps = [
   text-underline-offset: 3px;
 }
 
-.command-block {
-  margin-top: 2rem;
+.trial-install-code {
+  margin-top: 1.25rem;
 }
 
-.command-block > span {
-  display: block;
-  margin-bottom: 0.65rem;
-  color: var(--vp-c-text-3);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.command-block-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: flex-end;
-  margin: -1.55rem 0 0.65rem;
-}
-
-.copy-confirmation {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-}
-
-.copy-confirmation :deep(svg) {
-  width: 12px;
-  height: 12px;
-}
-
-.command-block pre {
-  overflow-x: auto;
-  margin: 0;
-  border: 1px solid color-mix(in srgb, var(--vp-c-divider), transparent 15%);
+.trial-page :deep(.trial-example) {
+  margin-top: 1.25rem;
+  padding-inline: 1rem;
+  border: 1px solid var(--vp-c-divider);
   border-radius: 9px;
-  background: var(--vp-code-block-bg);
-  color: var(--vp-code-block-color);
-  font-size: 0.88rem;
-  line-height: 1.65;
-  padding: 1rem 1.1rem;
-  white-space: pre;
+  background: var(--vp-c-bg-soft);
+  --rv-configurator-text: var(--vp-c-text-1);
+  --rv-configurator-accent-text: var(--vp-c-brand-1);
 }
 
-.command-block pre:focus-visible {
+.trial-page :deep(.trial-example > summary) {
+  min-height: 46px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.trial-page :deep(.trial-example summary:focus-visible) {
   outline: 2px solid var(--vp-c-brand-1);
   outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.trial-page :deep(.trial-example .rv-collapsible-section__content) {
+  gap: 0.875rem;
+  color: var(--vp-c-text-2);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.trial-page :deep(.trial-example p a) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .quick-start-note a {
@@ -671,13 +736,6 @@ const steps = [
 
 .quick-start-panel .quick-start-note {
   font-size: 0.9rem;
-}
-
-.copy-status {
-  min-height: 1.4em;
-  margin: 0.75rem 0 0;
-  color: var(--vp-c-text-2);
-  font-size: 0.82rem;
 }
 
 .package-options {
@@ -929,10 +987,6 @@ const steps = [
 
   .quick-start-panel {
     padding: 1.4rem;
-  }
-
-  .command-block pre {
-    font-size: 0.78rem;
   }
 
   .trial-form-panel {
