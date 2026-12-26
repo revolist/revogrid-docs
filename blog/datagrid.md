@@ -57,7 +57,7 @@ Try the interactive example below to see how a data grid works, then learn when 
 
 **Quick decision:** Use an HTML table for a report people mostly read. Start with a grid when they need to edit cells, move through them with the keyboard, or work on many rows without leaving the view.
 
-[Jump to the side-by-side comparison](#data-grid-vs-data-table) · [See the copy-and-run HTML example](#javascript-data-grid-example)
+[Jump to the side-by-side comparison](#Data-Grid-vs-Data-Table) · [See the copy-and-run HTML example](#JavaScript-Data-Grid-Example)
 
 ## Try an interactive data grid
 
