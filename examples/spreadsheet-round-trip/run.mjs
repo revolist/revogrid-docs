@@ -10,6 +10,7 @@ const firstCells = {
   revo: 'revogr-data .rgCell[data-rgrow="0"][data-rgcol="0"]',
   revoTyped: 'revogr-data .rgCell[data-rgrow="0"][data-rgcol="0"]',
   ag: '[role="gridcell"][col-id="item"]',
+  agTyped: '[role="gridcell"][col-id="item"]',
   mui: '[data-rowindex="0"] [data-field="item"]',
   muiTyped: '[data-rowindex="0"] [data-field="item"]',
   glide: '#grid .dvn-scroller',
@@ -18,7 +19,11 @@ const firstCells = {
   tabulator: '.tabulator-row:first-child [tabulator-field="item"]',
 };
 const names = process.argv.slice(2);
-const typedPages = { revoTyped: 'revo.html?typed', muiTyped: 'mui.html?typed' };
+const typedPages = {
+  revoTyped: 'revo.html?typed',
+  muiTyped: 'mui.html?typed',
+  agTyped: 'ag.html?typed',
+};
 const server = createServer(async (req, res) => {
   const name = new URL(req.url, 'http://localhost').pathname.slice(1);
   if (!/^[a-zA-Z]+\.(js|css|html)$/.test(name)) {

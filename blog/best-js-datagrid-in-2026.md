@@ -83,20 +83,34 @@ This guide compares seven libraries for developers choosing a grid in 2027. Star
 
 Paste here means filling multiple grid cells from the clipboard, not just copying values. Workbook export means producing an `.xlsx` file that users can reopen. It does not necessarily mean preserving formulas or round-tripping an arbitrary multi-sheet Excel workbook.
 
-**Workbook test:** all seven original setups preserved the values from a 100-row paste and export. A five-run follow-up checked which column configurations also preserved Excel numbers and dates. [See the results and download the workbooks](#What-survived-a-100-row-spreadsheet-round-trip-).
+**Workbook test:** all seven original setups kept the values from a 100-row paste and export. With numeric and date columns configured, RevoGrid, AG Grid, and MUI X also kept all 100 amounts as Excel numbers and all 100 order dates as Excel dates. [See the results and download the workbooks](#What-survived-a-100-row-spreadsheet-round-trip-).
+
+### Free range paste and editing existing Excel files
+
+**RevoGrid Core 4.35.0 pasted the full 100-row range.** In the same browser test, AG Grid Community 37.0.0 accepted an ordinary cell edit, while the range paste left the rows empty. AG Grid lists [range clipboard paste](https://www.ag-grid.com/javascript-data-grid/clipboard/) as an Enterprise feature. [Browser test setup](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#check-free-range-paste-and-existing-workbook-editing)
+
+**RevoGrid Pro 4.13.4 opened, edited, and saved an existing three-sheet XLSX.** We followed a formula to its input on another worksheet, changed the input from 4 to 7, and saw the total update from 8 to 14. The editor kept a locked cell read-only and rejected 99 in a cell whose workbook rule accepted only integers from 1 to 10. The saved file retained the formula, date format, validation rule, merged cells, and named range. We reopened it and confirmed the total was still 14. RevoGrid's workbook plugin uses ExcelJS. AG Grid's [Excel import guide](https://www.ag-grid.com/javascript-data-grid/excel-import/) shows how application code can parse a workbook with a third-party library and load its rows into the grid. [Download the edited workbook](/benchmarks/spreadsheet-round-trip/revogrid-workbook-feature-check.xlsx) · [Workbook browser test](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/feature-checks.mjs)
 
 ## What survived a 100-row spreadsheet round trip?
 
-**With paste parsers, RevoGrid Pro 4.13.4 exported all 100 amounts as Excel numbers and all 100 order dates as Excel dates.** In the December 26, 2026 rerun, we pasted the same 100-row plain-text fixture, corrected the first order label, and downloaded the workbook using the Pro Excel export plugin. We reopened it with SheetJS and ExcelJS and checked the raw Excel date serials. All 100 rows matched the expected values.
+In the December 26, 2026 rerun, we pasted the same 100-row plain-text fixture, corrected the first order label with a second paste, then reopened the downloaded workbooks. All six runs kept the expected values. In the typed setups, all three libraries also wrote the amounts and dates with the expected Excel cell types.
+
+| Grid, configured for typed export | Numeric amounts | Excel dates |
+| --- | ---: | ---: |
+| RevoGrid Pro 4.13.4, Core 4.35.0 | 100/100 | 100/100 |
+| AG Grid Enterprise 37.0.0 | 100/100 | 100/100 |
+| MUI X Premium 9.19.0 | 100/100 | 100/100 |
+
+{tabindex="0" aria-label="Typed Excel export results"}
+
+The RevoGrid test parses amounts and ISO dates in a range-edit handler and sets the Excel date format. AG Grid uses number and date-string columns with a DateTime export style. MUI X uses numeric and date paste parsers. In the text-column runs, RevoGrid and MUI X exported both fields as text. AG Grid exported the amounts as numbers and the dates as text. All runs used Chrome 159 in UTC. We verified all 100 AG Grid dates in the workbook XML and with SheetJS. ExcelJS 4.4.0 misread the ISO date cells in that file. It read all 100 RevoGrid and MUI X dates correctly. If your pipeline reads exported files with ExcelJS, test that path with the downloadable workbooks.
 
 <figure class="article-evidence">
-  <img src="/blog/spreadsheet-round-trip-results.webp" alt="Five workbook export runs. With typed columns, RevoGrid and MUI X each exported 100 numbers and 100 dates. With text columns they exported both fields as text. AG Grid’s text-column run exported 100 numbers and no dates." width="1440" height="756" loading="lazy" decoding="async" />
-  <figcaption>In RevoGrid and MUI X, paste parsers preserved number and date types. <a href="/blog/spreadsheet-round-trip-results.webp">Open the full-size results figure</a>.</figcaption>
+  <img src="/blog/javascript-grid-excel-cell-types.webp" alt="The first RevoGrid row has the same amount and date in both exports. Without parsers Excel stores both as text. With parsers Excel stores a number and a date." width="1440" height="763" loading="lazy" decoding="async" />
+  <figcaption>The first row in the two RevoGrid exports. Cell types determine whether Excel can sum the amounts and filter the dates as dates.</figcaption>
 </figure>
 
-In the RevoGrid Core 4.35.0 adapter, a range-edit handler converts the pasted amount to a number and the ISO date to a JavaScript date. The Pro exporter applies the Excel format `yyyy-mm-dd`. MUI X Premium 9.19.0 also exported 100 numbers and 100 dates with its numeric and date paste parsers. With text columns, both wrote the amounts and dates as text. The five-run rerun used Chrome 159 in UTC.
-
-[Download the verified RevoGrid workbook](/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) · [Test setup and commands](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#repeat-the-typed-revogrid-run) · [Rerun results](/benchmarks/spreadsheet-round-trip/typed-rerun-results.json) · [See the same exported cells in Excel](/blog/javascript-grid-excel-cell-types.webp)
+[RevoGrid typed workbook](/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) · [AG Grid typed workbook](/benchmarks/spreadsheet-round-trip/ag-grid-37-typed-export.xlsx) · [Test setup and commands](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#repeat-the-typed-export-comparison) · [All six rerun results](/benchmarks/spreadsheet-round-trip/typed-rerun-results.json)
 
 ### Original seven-library results
 
@@ -180,7 +194,7 @@ The rendering model changes customization decisions. DOM-based grids let you wor
 | --- | --- |
 | Paste and edit records | MIT Core provides range selection, fill, clipboard and custom editors. Pro Lite adds paste validation, multiple disjoint ranges, full-row and form editing, lookup editors and [bulk updates](/blog/data-grid-batch-editing-conflict-resolution). |
 | Work with an existing Excel file | Pro Lite can [open, edit and save XLSX workbooks](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/). Test worksheet tabs, table changes, protected cells, cross-sheet references, spilled arrays and [formula auditing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/formula-auditing/) against a real file. |
-| Review changes | Pro Lite supports history, [audit and restore](https://pro.rv-grid.com/guides/audit-trail/restore/), and staged edits with conflict review. [Collaborative editing](https://pro.rv-grid.com/guides/data-manage/collaborative-editing/) is in beta. Your service controls permissions and commits. |
+| Review changes | Pro Lite supports history, [audit and restore](https://pro.rv-grid.com/guides/audit-trail/restore/), and [review of server-reported conflicts before retrying staged edits](/blog/data-grid-batch-editing-conflict-resolution). [Collaborative editing](https://pro.rv-grid.com/guides/data-manage/collaborative-editing/) is in beta. Your service controls permissions and commits. |
 | Query a large dataset | Pro Lite supports remote paging, infinite scrolling, grouping, tree loading and selection across pages. Compare [exporting every matching record](https://pro.rv-grid.com/guides/grid-utilities/grid-remote-export/) with exporting the rows already in memory. |
 | Analyze and plan | Pro Lite includes conditional formatting, in-cell charts and an [AI assistant with approval controls](/blog/revogrid-ai-assistant-approved-edits). Pro Advanced adds Pivot, Pivot Charts, Gantt, Scheduler and Kanban. Standalone [RevoGrid Charts](/charts/) requires licensed package access. |
 
