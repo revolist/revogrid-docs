@@ -1,11 +1,25 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import {
+  existsSync,
+  mkdirSync,
+  lstatSync,
+  readdirSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createMarkdownRenderer } from 'vitepress';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const outDir = path.join(rootDir, '.vitepress', 'dist');
-const siteUrl = process.env.DOCS_SITE_URL || 'https://rv-grid.com';
+const outDir =
+  process.env.DOCS_LLMS_OUT_DIR || path.join(rootDir, '.vitepress', 'dist');
+const siteUrl = (process.env.DOCS_SITE_URL || 'https://rv-grid.com').replace(
+  /\/+$/,
+  '',
+);
 
 const sidebarFiles = [
   '.vitepress/configs/sidebar/en.guide.ts',
@@ -47,7 +61,10 @@ const tutorialPages = [
     'react-gantt-microsoft-project-import',
   ],
   ['How Gantt scheduling works', 'how-scheduling-works'],
-  ['JavaScript Gantt dependency types and lag', 'javascript-gantt-chart-dependencies'],
+  [
+    'JavaScript Gantt dependency types and lag',
+    'javascript-gantt-chart-dependencies',
+  ],
   ['JavaScript Gantt resource leveling', 'javascript-gantt-resource-leveling'],
   [
     'Pivot weighted averages, percentages and running totals',
@@ -88,7 +105,7 @@ const titleFallbacks = new Map([
 ]);
 
 function normalizeRoute(link) {
-  if (!link || link.startsWith('http') || link.startsWith('#')) {
+  if (!link || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) {
     return '';
   }
 
@@ -105,32 +122,49 @@ function normalizeRoute(link) {
   return withoutIndex.replace(/\/$/, '');
 }
 
+// The route is a public documentation identifier, not a filesystem path.
+// Resolve only plain relative segments. Check source ancestry before reading
+// so neither page discovery nor index metadata may follow a linked file.
+function validRelativePath(relative) {
+  return (
+    Boolean(relative) &&
+    !/[\\:%\u0000-\u001f]/.test(relative) &&
+    relative.split('/').every((part) => part && !part.startsWith('.'))
+  );
+}
+
+function sourceFile(relative) {
+  if (!validRelativePath(relative) && !sidebarFiles.includes(relative))
+    return '';
+  let candidate = rootDir;
+  let stat;
+  for (const part of relative.split('/')) {
+    if (stat && !stat.isDirectory()) return '';
+    candidate = path.join(candidate, part);
+    stat = lstatSync(candidate, { throwIfNoEntry: false });
+    if (!stat) return '';
+    if (stat.isSymbolicLink()) {
+      throw new Error('Linked documentation sources are not supported');
+    }
+  }
+  return stat?.isFile() ? candidate : '';
+}
+
 function routeToSource(route) {
-  if (route === '/') {
-    return 'index.md';
-  }
-
+  if (route === '/') return sourceFile('index.md') ? 'index.md' : '';
   const normalized = route.replace(/^\//, '');
-  const direct = `${normalized}.md`;
-  const index = `${normalized}/index.md`;
+  if (!validRelativePath(normalized)) return '';
+  return [`${normalized}.md`, `${normalized}/index.md`].find(sourceFile) || '';
+}
 
-  if (existsSync(path.join(rootDir, direct))) {
-    return direct;
-  }
-
-  if (existsSync(path.join(rootDir, index))) {
-    return index;
-  }
-
-  return '';
+function sourceToUrl(source) {
+  const cleanPath = source.replace(/\.md$/, '').replace(/(^|\/)index$/, '$1');
+  return `${siteUrl}/${cleanPath}`;
 }
 
 function routeToUrl(route) {
-  if (route === '/' || route === '/build-vs-buy') {
-    return `${siteUrl}${route.replace(/\/$/, '')}/`;
-  }
-
-  return `${siteUrl}${route}`;
+  const source = routeToSource(route);
+  return source ? sourceToUrl(source) : `${siteUrl}${route}`;
 }
 
 function shouldIncludeSource(source) {
@@ -148,9 +182,9 @@ function cleanSidebarText(text) {
 }
 
 function extractSidebarLinks(file) {
-  const filePath = path.join(rootDir, file);
+  const filePath = sourceFile(file);
 
-  if (!existsSync(filePath)) {
+  if (!filePath) {
     return [];
   }
 
@@ -193,6 +227,9 @@ function collectPages() {
     ...sidebarFiles.flatMap((file) => extractSidebarLinks(file)),
   ]) {
     const route = normalizeRoute(item.link);
+    if (route && route !== '/' && !validRelativePath(route.slice(1))) {
+      throw new Error('Invalid public documentation route');
+    }
     const source = routeToSource(route);
 
     if (!route || seenRoutes.has(route) || !shouldIncludeSource(source)) {
@@ -265,95 +302,175 @@ function unquoteYaml(value) {
   return value.trim().replace(/^['"]|['"]$/g, '');
 }
 
-function expandIncludes(content, source, stack = []) {
-  return content.replace(
-    /<!--\s*@include:\s*([^>]+?)\s*-->/g,
-    (_match, includePath) => {
-      const cleanIncludePath = includePath.trim();
-      const resolved = path.normalize(
-        path.join(path.dirname(path.join(rootDir, source)), cleanIncludePath),
+// Use the pinned VitePress renderer, not a second implementation of its
+// include/region/snippet grammar. Capture the resolved snippet fence before
+// rendering and retain the expanded source (without HTML or highlighting).
+const renderer = await createMarkdownRenderer(rootDir, {
+  highlight: () => '',
+  preWrapper: false,
+  // Match the case-preserving heading IDs used by .vitepress/config.mts.
+  anchor: {
+    slugify: (value) =>
+      value
+        .normalize('NFKD')
+        .replace(/[\u0300-\u036F]/g, '')
+        .replace(/[\u0000-\u001f]/g, '')
+        .replace(/[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g, '-')
+        .replace(/^(\d)/, '_$1'),
+  },
+  preConfig(md) {
+    const renderFence = md.renderer.rules.fence;
+    md.renderer.rules.fence = (tokens, index, options, env, self) => {
+      const token = tokens[index];
+      if (token.meta?.src) {
+        env.snippets.set(token.map[0], {
+          language: token.info.split(/\s/)[0],
+          content: token.content,
+        });
+      }
+      return renderFence(tokens, index, options, env, self);
+    };
+  },
+});
+
+// Only public documentation fragments and example sources may enter the
+// retrieval corpus. VitePress records each dependency before opening it, so
+// enforce this boundary on its own resolved paths (including nested includes).
+const publicReferenceRoots = new Set(['guide', 'demo', 'json', 'pro']);
+function publicReferences(source) {
+  const includes = [];
+  includes.push = (...paths) => {
+    for (const reference of paths) {
+      const relative = path.relative(rootDir, reference);
+      const segments = relative.split(path.sep);
+      const allowed =
+        publicReferenceRoots.has(segments[0]) &&
+        segments.every(
+          (part) => !part.startsWith('.') && part !== 'node_modules',
+        ) &&
+        !/^pro[\\/]policies[\\/]/.test(relative) &&
+        /\.(?:md|ts|tsx|js|jsx|vue|svelte|json|html|css|scss|sql)$/i.test(
+          relative,
+        );
+      if (!allowed) {
+        throw new Error(`Disallowed LLM documentation reference in ${source}`);
+      }
+      // Reject symlinks, including symlinked ancestors, before content is read.
+      // Let the renderer report missing files using its normal diagnostics.
+      if (
+        existsSync(reference) &&
+        realpathSync(reference) !== path.join(realpathSync(rootDir), relative)
+      ) {
+        throw new Error(`Disallowed LLM documentation reference in ${source}`);
+      }
+    }
+    return Array.prototype.push.apply(includes, paths);
+  };
+  return includes;
+}
+
+async function expandMarkdown(content, source) {
+  const env = {
+    path: path.join(rootDir, source),
+    relativePath: source,
+    cleanUrls: true,
+    snippets: new Map(),
+    includes: publicReferences(source),
+  };
+  // Tabs are presentation-only. Turn headings into standalone Markdown blocks
+  // so a snippet directly after a tab label is parsed as a snippet.
+  const markdown = splitFencedMarkdown(content)
+    .map((part) =>
+      part.type === 'code'
+        ? part.value
+        : part.value.replace(/^== (.+)$/gm, '### $1\n'),
+    )
+    .join('\n');
+  await renderer.renderAsync(markdown, env);
+  return env.src
+    .split('\n')
+    .map((line, index) => {
+      const snippet = env.snippets.get(index);
+      if (!snippet) return line;
+      if (!/^\s*<<</.test(line)) {
+        throw new Error(`Unexpected snippet mapping in ${source}:${index + 1}`);
+      }
+      const fence = '`'.repeat(
+        Math.max(
+          3,
+          ...[...snippet.content.matchAll(/`+/g)].map(
+            (match) => match[0].length + 1,
+          ),
+        ),
       );
-      const relative = path.relative(rootDir, resolved);
-
-      if (!relative || relative.startsWith('..') || !existsSync(resolved)) {
-        return '';
-      }
-
-      if (stack.includes(relative)) {
-        return '';
-      }
-
-      const raw = readFileSync(resolved, 'utf8');
-      const { body } = relative.endsWith('.md')
-        ? parseFrontmatter(raw)
-        : { body: raw };
-
-      return expandIncludes(body, relative, [...stack, relative]);
-    },
-  );
+      const indent = line.match(/^\s*/)[0];
+      return `${indent}${fence}${snippet.language}\n${snippet.content
+        .replace(/\n$/, '')
+        .split('\n')
+        .map((value) => indent + value)
+        .join('\n')}\n${indent}${fence}`;
+    })
+    .join('\n');
 }
 
 function splitFencedMarkdown(content) {
   const parts = [];
-  const fencePattern = /^```[\s\S]*?^```[ \t]*$/gm;
-  let lastIndex = 0;
-  let match;
-
-  while ((match = fencePattern.exec(content))) {
-    if (match.index > lastIndex) {
-      parts.push({
-        type: 'text',
-        value: content.slice(lastIndex, match.index),
-      });
+  let current = [];
+  let fence = '';
+  for (const line of content.split('\n')) {
+    const marker = line.match(/^ {0,3}(`{3,}|~{3,})(.*)$/);
+    if (marker && !fence) {
+      if (current.length)
+        parts.push({ type: 'text', value: current.join('\n') });
+      current = [line];
+      fence = marker[1];
+    } else if (
+      marker &&
+      marker[1][0] === fence[0] &&
+      marker[1].length >= fence.length &&
+      !marker[2].trim()
+    ) {
+      current.push(line);
+      parts.push({ type: 'code', value: current.join('\n') });
+      current = [];
+      fence = '';
+    } else {
+      current.push(line);
     }
-
-    parts.push({ type: 'code', value: match[0] });
-    lastIndex = match.index + match[0].length;
   }
-
-  if (lastIndex < content.length) {
-    parts.push({ type: 'text', value: content.slice(lastIndex) });
-  }
-
+  if (current.length)
+    parts.push({ type: fence ? 'code' : 'text', value: current.join('\n') });
   return parts;
 }
 
-function relativeLinkToUrl(source, target) {
-  if (!target.startsWith('./') && !target.startsWith('../')) {
-    return target;
-  }
-
-  const [targetPath, anchor = ''] = target.split('#');
-  const sourceDir = path.posix.dirname(source);
-  let route = path.posix.normalize(path.posix.join('/', sourceDir, targetPath));
-
-  route = route.replace(/\.md$/, '').replace(/\/index$/, '/');
-
-  if (route !== '/') {
-    route = route.replace(/\/$/, '');
-  }
-
-  return `${siteUrl}${route}${anchor ? `#${anchor}` : ''}`;
+function linkToUrl(sourceDir, target, pageUrl) {
+  if (!target || /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(target)) return target;
+  if (target.startsWith('#') || target.startsWith('?'))
+    return `${pageUrl}${target}`;
+  const [, targetPath, suffix] = target.match(/^([^?#]*)([?#].*)?$/) || [];
+  if (targetPath === undefined) return target;
+  const route = path.posix.normalize(
+    targetPath.startsWith('/')
+      ? targetPath
+      : path.posix.join('/', sourceDir, targetPath),
+  );
+  const source = routeToSource(normalizeRoute(route));
+  if (source) return `${sourceToUrl(source)}${suffix || ''}`;
+  const cleanRoute = route.replace(/\/index\.md$/, '/').replace(/\.md$/, '');
+  return `${siteUrl}${cleanRoute}${suffix || ''}`;
 }
 
-function normalizeMarkdownLinks(content, source) {
+function normalizeMarkdownLinks(content, sourceDir, pageUrl) {
   return content
     .replace(
-      /(!?\[[^\]]*?\]\()\/([^)\s]+)(\))/g,
-      (_match, prefix, route, suffix) => {
-        return `${prefix}${siteUrl}/${route}${suffix}`;
-      },
+      /(!?\[[^\]]*?\]\()([^\s)]+)(\))/g,
+      (_match, prefix, target, suffix) =>
+        `${prefix}${linkToUrl(sourceDir, target, pageUrl)}${suffix}`,
     )
     .replace(
-      /(!?\[[^\]]*?\]\()((?:\.\.?\/)[^)\s]+)(\))/g,
-      (_match, prefix, target, suffix) => {
-        return `${prefix}${relativeLinkToUrl(source, target)}${suffix}`;
-      },
-    )
-    .replace(/\bhref="\/([^"]+)"/g, `href="${siteUrl}/$1"`)
-    .replace(
-      /\bhref="((?:\.\.?\/)[^"]+)"/g,
-      (_match, target) => `href="${relativeLinkToUrl(source, target)}"`,
+      /\b(href|src)=(['"])([^'"\s]+)\2/g,
+      (_match, attr, quote, target) =>
+        `${attr}=${quote}${linkToUrl(sourceDir, target, pageUrl)}${quote}`,
     );
 }
 
@@ -394,31 +511,69 @@ function stripComponentBlocks(content) {
 }
 
 function normalizePageContent(content, source) {
+  const sourceDirs = [path.posix.dirname(source)];
+  const pageUrl = sourceToUrl(source);
   return splitFencedMarkdown(content)
     .map((part) => {
-      if (part.type === 'code') {
-        return part.value;
-      }
-
-      return normalizeMarkdownLinks(
-        stripComponentBlocks(stripVueBlocks(part.value)),
-        source,
-      );
+      if (part.type === 'code') return part.value;
+      // VitePress emits these markers for nested Markdown includes. Resolve
+      // relative links from the included file, not from its host page.
+      return part.value
+        .split(/^\s*<!-- @include-(?:start: (.*)|end) -->\s*$/m)
+        .map((chunk, index) => {
+          // split captures undefined for the end marker; the alternating slots
+          // hold marker values rather than authored text.
+          if (index % 2) {
+            if (chunk)
+              sourceDirs.push(
+                path.relative(rootDir, chunk).split(path.sep).join('/'),
+              );
+            else if (sourceDirs.length > 1) sourceDirs.pop();
+            return '';
+          }
+          return normalizeMarkdownLinks(
+            stripComponentBlocks(stripVueBlocks(chunk))
+              .replace(
+                /^[ \t]*:{3,}[ \t]*(\w*)[ \t]*(.*)$/gm,
+                (_match, kind, title) => {
+                  if (
+                    !/^(details|info|tip|warning|danger|note|important|caution)$/.test(
+                      kind,
+                    )
+                  )
+                    return '';
+                  const label = title.replace(/<[^>]*>/g, '').trim();
+                  return `**${label || kind}**`;
+                },
+              )
+              .replace(/\n{3,}/g, '\n\n'),
+            sourceDirs.at(-1),
+            pageUrl,
+          );
+        })
+        .join('\n');
     })
-    .join('')
-    .replace(/\n{3,}/g, '\n\n')
+    .join('\n')
     .trim();
 }
 
-function readPage(page) {
-  const sourcePath = path.join(rootDir, page.source);
+async function readPage(page) {
+  const sourcePath = sourceFile(page.source);
+  if (!sourcePath) throw new Error('Missing documentation source');
   const raw = readFileSync(sourcePath, 'utf8');
   const { attrs, body } = parseFrontmatter(raw);
-  const expanded = expandIncludes(body, page.source, [page.source]);
+  const expanded = await expandMarkdown(body, page.source);
   const content = removeDuplicateTitleHeading(
     normalizePageContent(expanded, page.source),
     attrs.title,
   );
+  if (
+    splitFencedMarkdown(content).some(
+      (part) => part.type === 'text' && /^\s*<<<\s/m.test(part.value),
+    )
+  ) {
+    throw new Error(`Unexpanded code snippet in ${page.source}`);
+  }
   const title =
     attrs.title ||
     firstHeading(content) ||
@@ -431,6 +586,7 @@ function readPage(page) {
     description: attrs.description || '',
     content,
     url: routeToUrl(page.route),
+    markdownUrl: `${siteUrl}/llms/${page.source}`,
   };
 }
 
@@ -476,7 +632,10 @@ function pageGroup(page) {
     return 'Overview and Framework Landing Pages';
   }
 
-  if (page.route.startsWith('/guide/ai-agents') || page.route === '/guide/mcp') {
+  if (
+    page.route.startsWith('/guide/ai-agents') ||
+    page.route === '/guide/mcp'
+  ) {
     return 'AI Agents';
   }
 
@@ -538,7 +697,7 @@ function buildLlmsIndex(pages) {
     '',
     '> RevoGrid is a high-performance JavaScript data grid for Vue, React, Angular, Svelte, and plain JavaScript apps.',
     '',
-    'Use this file as a compact map for AI agents. For full normalized Markdown context, fetch /llms-full.txt.',
+    'Use this file as a compact map for AI agents. Linked Markdown pages include the corresponding website Source URL. For full normalized Markdown context, fetch /llms-full.txt. Check the installed package version before applying an example.',
     '',
     '## Agent and MCP Context',
     '',
@@ -552,7 +711,7 @@ function buildLlmsIndex(pages) {
     '',
     ...essentials.map(
       (page) =>
-        `- [${page.title}](${page.url})${page.description ? ` - ${page.description}` : ''}`,
+        `- [${page.title}](${page.content ? page.markdownUrl : page.url})${page.description ? ` - ${page.description}` : ''}`,
     ),
     '',
   ];
@@ -561,16 +720,23 @@ function buildLlmsIndex(pages) {
     lines.push(`## ${group}`, '');
 
     for (const page of groupPages) {
-      lines.push(`- [${page.title}](${page.url})`);
+      lines.push(
+        `- [${page.title}](${page.content ? page.markdownUrl : page.url})`,
+      );
     }
 
     lines.push('');
   }
 
   lines.push('## Gantt implementation and industry guides', '');
-  for (const file of readdirSync(path.join(rootDir, 'gantt')).sort()) {
+  const guides = path.join(rootDir, 'gantt');
+  if (!lstatSync(guides).isDirectory())
+    throw new Error('Invalid Gantt guide directory');
+  for (const file of readdirSync(guides).sort()) {
     if (!file.endsWith('.md') || file.startsWith('_')) continue;
-    const raw = readFileSync(path.join(rootDir, 'gantt', file), 'utf8');
+    const source = sourceFile(`gantt/${file}`);
+    if (!source) throw new Error('Missing Gantt documentation source');
+    const raw = readFileSync(source, 'utf8');
     const { attrs } = parseFrontmatter(raw);
     lines.push(`- [${attrs.title}](${siteUrl}/gantt/${file.slice(0, -3)})`);
   }
@@ -602,35 +768,36 @@ function buildLlmsFull(pages) {
   ];
 
   for (const page of pages) {
-    lines.push('---', '', `# ${page.title}`, '', `Source: ${page.url}`);
-
-    if (page.description) {
-      lines.push('', `Description: ${page.description}`);
-    }
-
-    if (page.content) {
-      lines.push('', page.content, '');
-    } else {
-      lines.push(
-        '',
-        'This page is rendered from VitePress frontmatter and Vue components; no standalone Markdown body is available in the normalized export.',
-        '',
-      );
-    }
+    lines.push('---', '', buildPageMarkdown(page));
   }
 
-  return `${lines
-    .join('\n')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim()}\n`;
+  return `${lines.join('\n').trim()}\n`;
 }
 
-function main() {
+function buildPageMarkdown(page) {
+  return (
+    [
+      `# ${page.title}`,
+      '',
+      `Source: ${page.url}`,
+      '',
+      page.description ? `Description: ${page.description}\n` : '',
+      page.content ||
+        'This page is rendered from VitePress frontmatter and Vue components; no standalone Markdown body is available in the normalized export.',
+    ]
+      .join('\n')
+      .trim() + '\n'
+  );
+}
+
+async function main() {
   mkdirSync(outDir, { recursive: true });
 
-  const pages = collectPages()
-    .map(readPage)
-    .filter((page) => page.content || page.description);
+  const pages = [];
+  for (const item of collectPages()) {
+    const page = await readPage(item);
+    if (page.content || page.description) pages.push(page);
+  }
   const duplicateRoutes = pages
     .map((page) => page.route)
     .filter((route, index, routes) => routes.indexOf(route) !== index);
@@ -641,16 +808,39 @@ function main() {
     );
   }
 
-  writeFileSync(path.join(outDir, 'llms.txt'), buildLlmsIndex(pages), 'utf8');
-  writeFileSync(
-    path.join(outDir, 'llms-full.txt'),
-    buildLlmsFull(pages),
-    'utf8',
-  );
+  // The split corpus is entirely generated; a direct rerun must not retain
+  // Markdown files for removed or renamed pages.
+  const splitRoot = path.join(outDir, 'llms');
+  const index = buildLlmsIndex(pages);
+  const full = buildLlmsFull(pages);
+  for (const [file, kind] of [
+    ['llms', 'directory'],
+    ['llms.txt', 'file'],
+    ['llms-full.txt', 'file'],
+  ]) {
+    const stat = lstatSync(path.join(outDir, file), { throwIfNoEntry: false });
+    if (stat && (kind === 'directory' ? !stat.isDirectory() : !stat.isFile())) {
+      throw new Error('Invalid generated documentation destination');
+    }
+  }
+  for (const page of pages) {
+    if (!validRelativePath(page.source))
+      throw new Error('Invalid generated documentation path');
+  }
+  rmSync(splitRoot, { recursive: true, force: true });
+  for (const page of pages) {
+    if (!page.content) continue;
+    const output = path.join(splitRoot, page.source);
+    mkdirSync(path.dirname(output), { recursive: true });
+    writeFileSync(output, buildPageMarkdown(page), 'utf8');
+  }
+
+  writeFileSync(path.join(outDir, 'llms.txt'), index, 'utf8');
+  writeFileSync(path.join(outDir, 'llms-full.txt'), full, 'utf8');
 
   console.log(
     `Generated llms.txt and llms-full.txt with ${pages.length} pages`,
   );
 }
 
-main();
+await main();
