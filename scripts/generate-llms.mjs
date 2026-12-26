@@ -1,6 +1,7 @@
 import {
   existsSync,
   mkdirSync,
+  lstatSync,
   readdirSync,
   readFileSync,
   realpathSync,
@@ -104,7 +105,7 @@ const titleFallbacks = new Map([
 ]);
 
 function normalizeRoute(link) {
-  if (!link || link.startsWith('http') || link.startsWith('#')) {
+  if (!link || /^(?:[a-z][a-z\d+.-]*:|\/\/|#)/i.test(link)) {
     return '';
   }
 
@@ -121,24 +122,39 @@ function normalizeRoute(link) {
   return withoutIndex.replace(/\/$/, '');
 }
 
+// The route is a public documentation identifier, not a filesystem path.
+// Resolve only plain relative segments. Check source ancestry before reading
+// so neither page discovery nor index metadata may follow a linked file.
+function validRelativePath(relative) {
+  return (
+    Boolean(relative) &&
+    !/[\\:%\u0000-\u001f]/.test(relative) &&
+    relative.split('/').every((part) => part && !part.startsWith('.'))
+  );
+}
+
+function sourceFile(relative) {
+  if (!validRelativePath(relative) && !sidebarFiles.includes(relative))
+    return '';
+  let candidate = rootDir;
+  let stat;
+  for (const part of relative.split('/')) {
+    if (stat && !stat.isDirectory()) return '';
+    candidate = path.join(candidate, part);
+    stat = lstatSync(candidate, { throwIfNoEntry: false });
+    if (!stat) return '';
+    if (stat.isSymbolicLink()) {
+      throw new Error('Linked documentation sources are not supported');
+    }
+  }
+  return stat?.isFile() ? candidate : '';
+}
+
 function routeToSource(route) {
-  if (route === '/') {
-    return 'index.md';
-  }
-
+  if (route === '/') return sourceFile('index.md') ? 'index.md' : '';
   const normalized = route.replace(/^\//, '');
-  const direct = `${normalized}.md`;
-  const index = `${normalized}/index.md`;
-
-  if (existsSync(path.join(rootDir, direct))) {
-    return direct;
-  }
-
-  if (existsSync(path.join(rootDir, index))) {
-    return index;
-  }
-
-  return '';
+  if (!validRelativePath(normalized)) return '';
+  return [`${normalized}.md`, `${normalized}/index.md`].find(sourceFile) || '';
 }
 
 function sourceToUrl(source) {
@@ -166,9 +182,9 @@ function cleanSidebarText(text) {
 }
 
 function extractSidebarLinks(file) {
-  const filePath = path.join(rootDir, file);
+  const filePath = sourceFile(file);
 
-  if (!existsSync(filePath)) {
+  if (!filePath) {
     return [];
   }
 
@@ -211,6 +227,9 @@ function collectPages() {
     ...sidebarFiles.flatMap((file) => extractSidebarLinks(file)),
   ]) {
     const route = normalizeRoute(item.link);
+    if (route && route !== '/' && !validRelativePath(route.slice(1))) {
+      throw new Error('Invalid public documentation route');
+    }
     const source = routeToSource(route);
 
     if (!route || seenRoutes.has(route) || !shouldIncludeSource(source)) {
@@ -539,7 +558,8 @@ function normalizePageContent(content, source) {
 }
 
 async function readPage(page) {
-  const sourcePath = path.join(rootDir, page.source);
+  const sourcePath = sourceFile(page.source);
+  if (!sourcePath) throw new Error('Missing documentation source');
   const raw = readFileSync(sourcePath, 'utf8');
   const { attrs, body } = parseFrontmatter(raw);
   const expanded = await expandMarkdown(body, page.source);
@@ -709,9 +729,14 @@ function buildLlmsIndex(pages) {
   }
 
   lines.push('## Gantt implementation and industry guides', '');
-  for (const file of readdirSync(path.join(rootDir, 'gantt')).sort()) {
+  const guides = path.join(rootDir, 'gantt');
+  if (!lstatSync(guides).isDirectory())
+    throw new Error('Invalid Gantt guide directory');
+  for (const file of readdirSync(guides).sort()) {
     if (!file.endsWith('.md') || file.startsWith('_')) continue;
-    const raw = readFileSync(path.join(rootDir, 'gantt', file), 'utf8');
+    const source = sourceFile(`gantt/${file}`);
+    if (!source) throw new Error('Missing Gantt documentation source');
+    const raw = readFileSync(source, 'utf8');
     const { attrs } = parseFrontmatter(raw);
     lines.push(`- [${attrs.title}](${siteUrl}/gantt/${file.slice(0, -3)})`);
   }
@@ -785,20 +810,33 @@ async function main() {
 
   // The split corpus is entirely generated; a direct rerun must not retain
   // Markdown files for removed or renamed pages.
-  rmSync(path.join(outDir, 'llms'), { recursive: true, force: true });
+  const splitRoot = path.join(outDir, 'llms');
+  const index = buildLlmsIndex(pages);
+  const full = buildLlmsFull(pages);
+  for (const [file, kind] of [
+    ['llms', 'directory'],
+    ['llms.txt', 'file'],
+    ['llms-full.txt', 'file'],
+  ]) {
+    const stat = lstatSync(path.join(outDir, file), { throwIfNoEntry: false });
+    if (stat && (kind === 'directory' ? !stat.isDirectory() : !stat.isFile())) {
+      throw new Error('Invalid generated documentation destination');
+    }
+  }
+  for (const page of pages) {
+    if (!validRelativePath(page.source))
+      throw new Error('Invalid generated documentation path');
+  }
+  rmSync(splitRoot, { recursive: true, force: true });
   for (const page of pages) {
     if (!page.content) continue;
-    const output = path.join(outDir, 'llms', page.source);
+    const output = path.join(splitRoot, page.source);
     mkdirSync(path.dirname(output), { recursive: true });
     writeFileSync(output, buildPageMarkdown(page), 'utf8');
   }
 
-  writeFileSync(path.join(outDir, 'llms.txt'), buildLlmsIndex(pages), 'utf8');
-  writeFileSync(
-    path.join(outDir, 'llms-full.txt'),
-    buildLlmsFull(pages),
-    'utf8',
-  );
+  writeFileSync(path.join(outDir, 'llms.txt'), index, 'utf8');
+  writeFileSync(path.join(outDir, 'llms-full.txt'), full, 'utf8');
 
   console.log(
     `Generated llms.txt and llms-full.txt with ${pages.length} pages`,

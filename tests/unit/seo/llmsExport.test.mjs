@@ -157,6 +157,44 @@ test('only public reference sources can be expanded, including nested and symlin
     run();
     const previous = readFileSync(join(fixtureOut, 'llms-full.txt'), 'utf8');
     assert.match(previous, /const example = 42;/);
+    // Route discovery must only accept direct, ordinary documentation files.
+    // An internal symlink is intentionally rejected even if its target is public.
+    const sidebar = join(fixture, '.vitepress', 'configs', 'sidebar');
+    mkdirSync(sidebar, { recursive: true });
+    const links = join(sidebar, 'en.guide.ts');
+    const setRoute = (link) =>
+      writeFileSync(links, `[{ text: 'Example guide', link: '${link}' }]`);
+    writeFileSync(join(fixture, 'guide', 'ordinary.md'), '# Ordinary guide\n');
+    setRoute('/guide/ordinary');
+    run();
+    assert.match(
+      readFileSync(join(fixtureOut, 'llms/guide/ordinary.md'), 'utf8'),
+      /Ordinary guide/,
+    );
+    const validOutput = readFileSync(join(fixtureOut, 'llms-full.txt'), 'utf8');
+    symlinkSync(
+      join(fixture, 'guide', 'ordinary.md'),
+      join(fixture, 'guide', 'linked.md'),
+    );
+    setRoute('/guide/linked');
+    assert.throws(run, /Linked documentation sources/);
+    assert.equal(
+      readFileSync(join(fixtureOut, 'llms-full.txt'), 'utf8'),
+      validOutput,
+    );
+    setRoute('/guide//ordinary');
+    assert.throws(run, /Invalid public documentation route/);
+    assert.equal(
+      readFileSync(join(fixtureOut, 'llms-full.txt'), 'utf8'),
+      validOutput,
+    );
+    rmSync(links);
+    run();
+    assert.equal(
+      readFileSync(join(fixtureOut, 'llms-full.txt'), 'utf8'),
+      previous,
+    );
+
     for (const directive of [
       '<<< ../outside.txt',
       '<!-- @include: ../outside.txt -->',
