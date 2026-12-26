@@ -28,18 +28,11 @@ This guide helps you choose between seven JavaScript scheduler libraries for 202
 
 **How we compared:** we reviewed product documentation, release notes, license and pricing pages on December 25, 2026. Features below refer to documented capabilities, not a head-to-head benchmark. We distinguish free basic calendars from free resource timelines and paid scheduling engines. Confirm the exact package version and edition before procurement. Prices below are published USD figures, not equivalent quotes; tax, renewal, support or redistribution terms can vary.
 
-Evaluate RevoGrid Pro, including Scheduler, in your own application for 30 days. No form, npm login, or license key required.
-
-<CompareCta
-  primary-href="/trial?source=best-js-scheduler-in-2026"
-  primary-label="Try RevoGrid Scheduler free for 30 days"
-  secondary-href="/demo/event-scheduler?source=best-js-scheduler-in-2026"
-  secondary-label="Open Scheduler demo"
-/>
-
 ## JavaScript scheduler comparison
 
 A resource timeline places people, rooms or equipment in rows and bookings against a time axis. A calendar typically starts with a day, week or month view. Some components cover both. Choose based on your actual workflow, not the number of views in a product brochure.
+
+Start with DayPilot Lite or Bryntum Community if you need a free resource timeline. For bookings alongside editable records, compare RevoGrid Scheduler and Bryntum Scheduler. For appointments, start with a calendar-first tool. If moving one item must recalculate other dates, evaluate an automatic scheduling engine.
 
 | Library | Best fit | Frameworks | Resource timeline and license |
 | --- | --- | --- | --- |
@@ -51,13 +44,27 @@ A resource timeline places people, rooms or equipment in rows and bookings again
 | [FullCalendar](https://fullcalendar.io/docs/timeline-view) | Calendar-first apps that also need resource timelines | JavaScript, React, Vue, Angular | MIT Standard calendar; resource and timeline plugins require Premium. [Plugin index](https://fullcalendar.io/docs/plugin-index) |
 | [KendoReact Scheduler](https://www.telerik.com/kendo-react-ui/components/scheduler) | React applications already using KendoReact forms and themes | React | Premium component, including resource grouping. [Licensing](https://www.telerik.com/kendo-react-ui/components/getting-started/free-vs-premium) |
 
-**Shortlist by requirement:** for an open-source resource timeline, start with DayPilot Lite or Bryntum Community. For a scheduling screen with editable resource data, compare RevoGrid Scheduler and Bryntum Scheduler. For appointments or calendar-first products, evaluate FullCalendar, DHTMLX, Syncfusion and KendoReact. If dates must recalculate from dependencies, effort or working-time constraints, examine a scheduling engine such as Bryntum Enterprise rather than assuming ordinary drag-and-drop editing includes automatic scheduling.
+{tabindex="0" aria-label="Scheduler frameworks and resource timeline editions"}
 
 ::: tip Scheduler or Gantt?
 Use a resource scheduler for shifts, appointments, reservations, and capacity over time. If your main requirements are task dependencies, baselines, critical path, and project delivery dates, evaluate a Gantt component instead. RevoGrid provides separate [Scheduler](/jsscheduler) and [Gantt](/gantt) products, with separate [Scheduler](/demo/event-scheduler?source=best-js-scheduler-in-2026) and [Gantt](/demo/gantt) demos.
 :::
 
-[![RevoGrid resource scheduler with staff assignments and availability](/img/scheduler-features/resource-timeline.png)](/demo/event-scheduler?source=best-js-scheduler-in-2026)
+<figure class="article-evidence">
+  <a href="/demo/event-scheduler?source=best-js-scheduler-in-2026">
+    <img src="/img/scheduler-features/resource-timeline.png" alt="RevoGrid resource scheduler with staff assignments along a timeline" width="1152" height="489" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Open the resource timeline to compare an event’s owner and time before and after a reassignment. Use the overlap example below to test a booking rule.</figcaption>
+</figure>
+
+Evaluate RevoGrid Pro, including Scheduler, in your own application for 30 days. No form, npm login, or license key required.
+
+<CompareCta
+  primary-href="/trial?source=best-js-scheduler-in-2026"
+  primary-label="Try RevoGrid Scheduler free for 30 days"
+  secondary-href="/demo/event-scheduler?source=best-js-scheduler-in-2026"
+  secondary-label="Open Scheduler demo"
+/>
 
 ## What to check before choosing a scheduler
 

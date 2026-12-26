@@ -184,6 +184,8 @@ For teams embedding project planning in an operations platform, construction too
 
 ## The short verdict
 
+Before choosing a library, move one predecessor in the [linked-task demo](/blog/best-js-gantt-in-2026#Try-the-same-linked-task-edit-across-libraries). If your application must also shift successors, honor calendars, and persist the resulting dates, include the scheduling engine in the build estimate. The [JavaScript Gantt library comparison](/blog/best-js-gantt-in-2026) covers the broader shortlist.
+
 | Your situation | Start here |
 | --- | --- |
 | Read-only roadmap or specialized timeline | Build a focused React visualization |

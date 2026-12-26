@@ -13,7 +13,8 @@ const frameworks = [
     article: 'blog/top-5-react-datagrid-libraries-2026',
     guide: 'guide/react',
     demo: 'guide/demos/react/react-datagrid',
-    articleTitle: '5 Best React Data Grid Libraries for 2027 (Compared)',
+    articleTitle:
+      '5 Best React Data Grid Libraries in 2027: Editing & Licensing',
   },
   {
     name: 'Angular',

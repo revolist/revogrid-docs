@@ -92,7 +92,7 @@ head:
           "@id": "https://rv-grid.com/blog/high-performance-javascript-excel-data-grid"
         },
         "datePublished": "2026-08-26",
-        "dateModified": "2026-09-03"
+        "dateModified": "2026-12-26"
       }
 ---
 
@@ -112,7 +112,7 @@ That combination is harder than rendering a table. It requires a grid architectu
 
 > **Quick answer:** Use a [virtualized data grid](/guide/performance) that renders only the visible rows and columns, keeps [data updates incremental](/guide/realtime-updates), and exposes [editing](/guide/editing) and [clipboard events](/guide/clipboard) to your application. Start with the [MIT-licensed RevoGrid Core](/guide/licensing) for the performance and editing foundation, then add [RevoGrid Pro](/pro/) when you need formulas, autofill, formatting, history, collaboration, or Excel export.
 
-This guide explains the architecture, provides a working JavaScript example with 100,000 rows, and shows how to add the Excel-like features that production applications actually need.
+The walkthrough below generates 100,000 forecast rows and shows how to edit, validate and save them. [Open the grid performance examples](/guide/performance) to try scrolling and keyboard navigation. The benchmark later in the article measures its own dataset and interactions.
 
 ## What is a JavaScript Excel data grid?
 

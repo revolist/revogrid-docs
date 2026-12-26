@@ -97,7 +97,7 @@ head:
 
 # The Best Data Grids for Python Dash in 2027
 
-![Comparison of five data grids for Python Dash](/blog/best-dash-data-grids-2026.png)
+**Migrating from Dash DataTable?** Plotly recommends Dash AG Grid as DataTable’s replacement. If you also need Excel-style range editing, compare the Python callbacks and clipboard behavior of Dash AG Grid and RevoGrid before migrating. [See the migration checklist](#A-practical-migration-path-from-Dash-DataTable).
 
 Dash makes it remarkably easy to turn Python data into an interactive web application. The table is often where that simplicity ends.
 
@@ -126,6 +126,8 @@ The comparison covers rendering architecture, editing, callback behavior, licens
 | **Dash Glide Grid** | You want to prototype a canvas spreadsheet | Its maintainers warn against production use before v1.0 |
 | **Dash DataTable** | You maintain an app that already uses it | Plan migration before Dash 5.0 |
 | **Dash Tabulator** | You maintain a simple, existing Tabulator integration | Verify the wrapper's coverage and compatibility |
+
+{tabindex="0" aria-label="Python Dash grids by workflow and migration needs"}
 
 There is no universal winner. Start with RevoGrid and Dash AG Grid if you are evaluating a new editable business application; decide using your own workflow and license requirements.
 

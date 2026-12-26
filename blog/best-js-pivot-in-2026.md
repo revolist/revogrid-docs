@@ -22,23 +22,11 @@ head:
 
 # The Best JavaScript Pivot Table Components in 2027
 
-![RevoGrid Pivot analytics preview](/blog/pivot.png)
-
 A JavaScript pivot table helps users turn detailed records into an interactive report by grouping dimensions, aggregating measures and changing the view without writing a new query for every question.
 
 The best choice for your application depends on where the data lives and what users need to do after they see a number. Choose a grid-first component such as RevoGrid Pivot or AG Grid Enterprise if reports belong alongside operational tables. Consider Flexmonster or Syncfusion PivotView for a dedicated reporting surface, SpreadJS for workbook-native pivot tables, and WebDataRocks or PivotTable.js for smaller projects.
 
 **About this comparison:** RevoGrid publishes this guide and develops one of the products discussed. We reviewed official documentation, pricing and licensing on December 25, 2026 for teams planning their 2027 projects. This is a documented capability and architecture comparison, not a head-to-head performance benchmark or a ranking based on popularity.
-
-## What changed in pivot/reporting in 2026?
-
-Three decisions matter particularly when selecting a library for 2027:
-
-- **Analytical correctness:** a report needs correct totals, custom measures, date comparisons and consistent drill-through when filters and grouping change.
-- **Data ownership:** distinguish virtualization of rendered cells from aggregate computation. If tenant authorization or data volume prevents sending all transactions to the browser, the backend needs ownership of filtering, grouping and totals.
-- **Deployment:** check whether a license permits customer-facing usage and whether charts, native Excel pivot tables, export or server adapters require a separate package or commercial agreement.
-
-Recent changes worth checking include DHTMLX Pivot's GPL v2 edition, AG Grid's current Enterprise Bundle requirements for integrated charts, and RevoGrid Pivot's exact-calendar-period comparison in its opt-in V2 report configuration. Don't assume that a previous member in a sorted result is the same as the previous calendar month.
 
 ## Main categories of JavaScript pivot tools
 
@@ -64,6 +52,18 @@ Recent changes worth checking include DHTMLX Pivot's GPL v2 edition, AG Grid's c
 | [Syncfusion PivotView](#Syncfusion-PivotView) | Relational/OLAP pivot widget; documented server engine | Existing suite users: does the backend stack fit your application? |
 | [DHTMLX Pivot](#DHTMLX-Pivot) | Client aggregation with JSON integration | Standalone pivot: do the GPL or commercial terms fit? |
 | [PivotTable.js](#PivotTable-js) | Browser-side cross-tab with jQuery-based UI | Simple OSS reports: can you maintain the integration yourself? |
+
+{tabindex="0" aria-label="Pivot libraries by aggregation model and workflow"}
+
+## What changed in pivot/reporting in 2026?
+
+Three decisions matter particularly when selecting a library for 2027:
+
+- **Analytical correctness:** a report needs correct totals, custom measures, date comparisons and consistent drill-through when filters and grouping change.
+- **Data ownership:** distinguish virtualization of rendered cells from aggregate computation. If tenant authorization or data volume prevents sending all transactions to the browser, the backend needs ownership of filtering, grouping and totals.
+- **Deployment:** check whether a license permits customer-facing usage and whether charts, native Excel pivot tables, export or server adapters require a separate package or commercial agreement.
+
+Recent changes worth checking include DHTMLX Pivot's GPL v2 edition, AG Grid's current Enterprise Bundle requirements for integrated charts, and RevoGrid Pivot's exact-calendar-period comparison in its opt-in V2 report configuration. Don't assume that a previous member in a sorted result is the same as the previous calendar month.
 
 ### AG Grid Enterprise Pivot
 
@@ -186,13 +186,13 @@ For an embedded application, distinguish three independent responsibilities:
 
 A workbook engine owns workbook and sheet semantics. A dedicated reporting component supplies a report UI and analytical model. A grid-first pivot can form part of a wider operational workspace, but those categories overlap. Choose by your actual workflow, not by whether a vendor calls its product a grid or a BI tool.
 
-## Why reactive pivot is better for users
+## Check that edits and filters update the report {#Why-reactive-pivot-is-better-for-users}
 
 Predictable updates are more useful than an architectural label. Test editing a source record, changing a filter, expanding a group and switching a measure while the report is visible. Check that the selected field layout persists and that results, chart views and exports agree.
 
 For performance, use your real number of source records and distinct dimension members. A virtualized grid may render only a small portion of the result, but calculating the complete pivot can still be expensive. Measure browser memory, time to first useful render and interaction latency under the same test conditions for each shortlisted library.
 
-## Why lightweight cache is better for SaaS
+## Who owns the totals and cache? {#Why-lightweight-cache-is-better-for-SaaS}
 
 For backend-owned reporting, scope cache entries to the authorized data and the analytical operation. For example:
 
@@ -208,7 +208,7 @@ tenantId
 
 This is an illustrative application pattern, not a component API. The server must check access before looking up or returning a cached analytical result. Verify that caching and paging do not change measures, membership or totals. The [SQL server-side example](/blog/server-side-javascript-pivot-sql) demonstrates a bounded request and matching result.
 
-## Why RevoGrid is easier to use with AI
+## Building a report definition with a coding assistant {#Why-RevoGrid-is-easier-to-use-with-AI}
 
 Typed and documented configuration can help an AI assistant propose a pivot layout without calling arbitrary UI methods. It does not by itself establish better model accuracy or make an application secure.
 
@@ -241,6 +241,13 @@ function applyPivotIntent(intent: PivotIntent) {
 ```
 
 Here `validateFields` is application logic. Validate permissions again on the server for remote requests, enforce allowed aggregation semantics and obtain approval before making persistent edits or exposing sensitive data.
+
+<figure class="article-evidence">
+  <a href="/demo/financial-reporting?report=pivot-analysis">
+    <img src="/img/pivot-features/fields-panel.png" alt="RevoGrid Pivot report alongside its field layout controls" width="1280" height="672" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>In the financial reporting demo, choose Profitability by Product and compare the gross margin with the sum of gross profit divided by the sum of revenue.</figcaption>
+</figure>
 
 ## Recommendation by use case
 

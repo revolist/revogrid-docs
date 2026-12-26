@@ -196,6 +196,77 @@ const faqItems = [
 
 If your users need to edit a task and recalculate the entire project, choose a scheduling component, not just a chart that draws dependency arrows. For a dashboard that already receives calculated dates from a backend, a lighter visualization library may be a better fit. This 2027 guide compares eight options across those use cases using product documentation checked on December 25, 2026. [Try the same task edit in RevoGrid and Frappe Gantt](#Try-the-same-linked-task-edit-across-libraries) to see how each handles a delayed release.
 
+::: info Editorial note
+This comparison is published by the RevoGrid team. We develop one of the products reviewed. The recommendations reflect different planning requirements and editions. The two interactive examples use the same release handoff to show how the configuration affects the successor task.
+:::
+
+## Shortlist by planning workflow {#The-short-ranking}
+
+| Library | Best for | Main trade-off |
+| --- | --- | --- |
+| **RevoGrid Gantt** | Data-heavy SaaS, ERP, PPM, operations, and planning products | Commercial Pro Advanced; newer Gantt layer than dedicated incumbents |
+| **Bryntum Gantt** | Deep enterprise project scheduling | Broad engine and API require a larger implementation commitment |
+| **DHTMLX Gantt** | Mature standalone Gantt applications | Advanced planning features are concentrated in the commercial edition |
+| **Syncfusion Gantt** | Teams already standardizing on a broad UI suite | Most attractive when the wider Syncfusion ecosystem is also valuable |
+| **Webix Gantt** | Ready-made project-management UI within the Webix ecosystem | More opinionated application structure |
+| **Highcharts Gantt** | Interactive project visualization and reporting | Not primarily a full scheduling engine |
+| **AnyGantt** | Project and resource timeline visualization | Less suitable for workflow-heavy planning automation |
+| **Frappe Gantt** | Lightweight open-source timelines | Limited advanced scheduling and enterprise project controls |
+
+{tabindex="0" aria-label="Gantt libraries by planning workflow"}
+
+For project scheduling alone, Bryntum or DHTMLX may be a better fit. If users only need to view or adjust a small roadmap, Frappe Gantt may be more economical. For a modern 2027 evaluation, shortlist the edition rather than only the vendor name: Bryntum 8 and DHTMLX 10 both offer MIT Community products alongside paid scheduling features.
+
+## Try the same linked-task edit across libraries
+
+The release plan starts with **Review release** on Monday, August 3, 2026 for two working days, followed by **Launch release** on Wednesday, August 5. The tasks have a finish-to-start dependency with zero lag and a Monday–Friday calendar.
+
+In the RevoGrid example, drag **Review release** one day to the right. **Launch release** moves from August 5 to August 6. Select **Reset project** to repeat the edit.
+
+<ReleaseHandoffDemo />
+
+::: details Run the example in a TypeScript app
+Set up the packages using the [RevoGrid Pro trial instructions](/trial?source=best-js-gantt-in-2026). Add a `<div id="release-handoff"></div>` to your page and save the source below as `release-handoff.ts`. Import and mount the project from your browser entry point.
+
+```ts
+import { mountReleaseHandoff } from './release-handoff';
+
+const host = document.getElementById('release-handoff');
+if (host) mountReleaseHandoff(host);
+```
+
+<<< ./best-js-gantt-in-2026/release-handoff.ts
+:::
+
+In **Frappe Gantt 1.4.2**, drag **Review release** one day to the right with **Move dependent tasks** checked. Reset the project, clear the checkbox and repeat the drag. Compare where Launch starts.
+
+<FrappeHandoffDemo />
+
+::: details Run the Frappe example locally
+Install `frappe-gantt@1.4.2`, save the source below as `index.html` beside `node_modules`, and serve the project directory with a local HTTP server.
+
+<<< ./best-js-gantt-in-2026/frappe-release-handoff.html
+:::
+
+Use the same dates, calendar and zero-lag link in each vendor’s example. Check whether moving the predecessor changes the successor’s stored dates or only redraws the dependency line. Record the edition and configuration alongside the result.
+
+| Library | How to reproduce the same task link | What to check |
+| --- | --- | --- |
+| **Bryntum Gantt** | Give Review ID 1 and Launch ID 2. Add `{ fromTask: 1, toTask: 2 }` to the quick start’s `dependencies`. [Bryntum quick start](https://bryntum.com/docs/guide/Gantt/quick-start/javascript-npm) | Compare date changes in Community with the full scheduling engine in Core or Enterprise. |
+| **DHTMLX Gantt** | Add a link from ID 1 to ID 2 with `type: gantt.config.links.finish_to_start`. [DHTMLX auto-scheduling example](https://docs.dhtmlx.com/gantt/guides/auto-scheduling/) | Run once in Community and once with the Pro auto-scheduling plugin enabled. |
+| **Syncfusion Gantt** | Put `1FS` in the successor’s field mapped by `taskFields.dependency`. [Syncfusion live dependency example](https://help.syncfusion.com/gantt-sdk/javascript/gantt-chart/task-dependency) | With taskbar editing enabled, check what the edit does to the successor’s start date and dependency offset. |
+| **Webix Gantt** | Use its live demo to make a finish-to-start link between two tasks. [Webix demo](https://webix.com/demos/gantt/) | Compare the successor's displayed start date before and after the edit. |
+| **Highcharts Gantt** | Give Review the point ID `review` and set `dependency: 'review'` on Launch. [Highcharts runnable example](https://www.highcharts.com/docs/gantt/gantt-task-dependencies) | With taskbar dragging enabled, check which dates change and whether your application must reschedule Launch. |
+| **AnyGantt** | On Review, set `connectTo: 'launch'` and `connectorType: 'finish-start'`. [AnyGantt connector example](https://docs.anychart.com/Gantt_Chart/Project_Chart#connectors) | In Live Edit mode, check whether dragging Review also changes the dates held for Launch. |
+| **Frappe Gantt** | Put `dependencies: 'review'` on Launch. [Frappe example and source](https://github.com/frappe/gantt) | Try the drag with `move_dependencies` enabled and disabled. |
+
+<figure class="article-evidence">
+  <img src="/blog/gantt-pr4.png" alt="Editable RevoGrid task table beside a Gantt project timeline" width="4106" height="1936" loading="lazy" decoding="async" />
+  <figcaption>Use the larger planning demo to check whether task edits stay synchronized between the table and timeline.</figcaption>
+</figure>
+
+For complete features, framework examples, pricing, and trial terms, visit the [RevoGrid Gantt product page](/gantt).
+
 Evaluate RevoGrid Pro, including Gantt, in your own application for 30 days. No form, npm login, or license key required.
 
 <CompareCta
@@ -204,29 +275,6 @@ Evaluate RevoGrid Pro, including Gantt, in your own application for 30 days. No 
   secondary-href="/demo/gantt-big-data?source=best-js-gantt-in-2026"
   secondary-label="Open the 10,000-task demo"
 />
-
-::: info Editorial note
-This comparison is published by the RevoGrid team. The order reflects our editorial focus on editable, data-heavy planning applications, not a measured ranking or an independent review. Competitor strengths and RevoGrid limitations are included below.
-:::
-
-## The short ranking
-
-| Rank | Library | Best for | Main trade-off |
-| ---: | --- | --- | --- |
-| 1 | **RevoGrid Gantt** | Data-heavy SaaS, ERP, PPM, operations, and planning products | Commercial Pro Advanced; newer Gantt layer than dedicated incumbents |
-| 2 | **Bryntum Gantt** | Deep enterprise project scheduling | Broad engine and API require a larger implementation commitment |
-| 3 | **DHTMLX Gantt** | Mature standalone Gantt applications | Advanced planning features are concentrated in the commercial edition |
-| 4 | **Syncfusion Gantt** | Teams already standardizing on a broad UI suite | Most attractive when the wider Syncfusion ecosystem is also valuable |
-| 5 | **Webix Gantt** | Ready-made project-management UI within the Webix ecosystem | More opinionated application structure |
-| 6 | **Highcharts Gantt** | Interactive project visualization and reporting | Not primarily a full scheduling engine |
-| 7 | **AnyGantt** | Project and resource timeline visualization | Less suitable for workflow-heavy planning automation |
-| 8 | **Frappe Gantt** | Lightweight open-source timelines | Limited advanced scheduling and enterprise project controls |
-
-For project scheduling alone, Bryntum or DHTMLX may be a better fit. If users only need to view or adjust a small roadmap, Frappe Gantt may be more economical. For a modern 2027 evaluation, shortlist the edition rather than only the vendor name: Bryntum 8 and DHTMLX 10 both offer MIT Community products alongside paid scheduling features.
-
-![RevoGrid Gantt JavaScript Gantt chart with an editable task grid and project timeline](/blog/gantt-pr4.png)
-
-For complete features, framework examples, pricing, and trial terms, visit the [RevoGrid Gantt product page](/gantt).
 
 ## What is a JavaScript Gantt chart library?
 
@@ -312,7 +360,7 @@ The [Gantt documentation](https://pro.rv-grid.com/guides/gantt/) describes suppo
 
 Because the underlying grid is a Web Component, teams can use the same core model across [React](/guide/react/), [Vue](/guide/vue3/), [Angular](/guide/angular/), [Svelte](/guide/svelte/), TypeScript, and vanilla JavaScript.
 
-### Why RevoGrid ranks first
+### Where RevoGrid fits editable planning {#Why-RevoGrid-ranks-first}
 
 #### The grid and timeline belong to one component model
 
@@ -393,49 +441,6 @@ Test that fit with your own task hierarchy: edit dates in the grid, drag a depen
 />
 
 ---
-
-## Try the same linked-task edit across libraries
-
-The release plan starts with **Review release** on Monday, August 3, 2026 for two working days, followed by **Launch release** on Wednesday, August 5. The tasks have a finish-to-start dependency with zero lag and a Monday–Friday calendar.
-
-In the RevoGrid example, drag **Review release** one day to the right. **Launch release** moves from August 5 to August 6. Select **Reset project** to repeat the edit.
-
-<ReleaseHandoffDemo />
-
-::: details Run the example in a TypeScript app
-Set up the packages using the [RevoGrid Pro trial instructions](/trial?source=best-js-gantt-in-2026). Add a `<div id="release-handoff"></div>` to your page and save the source below as `release-handoff.ts`. Import and mount the project from your browser entry point.
-
-```ts
-import { mountReleaseHandoff } from './release-handoff';
-
-const host = document.getElementById('release-handoff');
-if (host) mountReleaseHandoff(host);
-```
-
-<<< ./best-js-gantt-in-2026/release-handoff.ts
-:::
-
-In **Frappe Gantt 1.4.2**, drag **Review release** one day to the right with **Move dependent tasks** checked. Reset the project, clear the checkbox and repeat the drag. Compare where Launch starts.
-
-<FrappeHandoffDemo />
-
-::: details Run the Frappe example locally
-Install `frappe-gantt@1.4.2`, save the source below as `index.html` beside `node_modules`, and serve the project directory with a local HTTP server.
-
-<<< ./best-js-gantt-in-2026/frappe-release-handoff.html
-:::
-
-Use the same dates, calendar and zero-lag link in each vendor’s example. Check whether moving the predecessor changes the successor’s stored dates or only redraws the dependency line. Record the edition and configuration alongside the result.
-
-| Library | How to reproduce the same task link | What to check |
-| --- | --- | --- |
-| **Bryntum Gantt** | Give Review ID 1 and Launch ID 2. Add `{ fromTask: 1, toTask: 2 }` to the quick start’s `dependencies`. [Bryntum quick start](https://bryntum.com/docs/guide/Gantt/quick-start/javascript-npm) | Compare date changes in Community with the full scheduling engine in Core or Enterprise. |
-| **DHTMLX Gantt** | Add a link from ID 1 to ID 2 with `type: gantt.config.links.finish_to_start`. [DHTMLX auto-scheduling example](https://docs.dhtmlx.com/gantt/guides/auto-scheduling/) | Run once in Community and once with the Pro auto-scheduling plugin enabled. |
-| **Syncfusion Gantt** | Put `1FS` in the successor’s field mapped by `taskFields.dependency`. [Syncfusion live dependency example](https://help.syncfusion.com/gantt-sdk/javascript/gantt-chart/task-dependency) | With taskbar editing enabled, check what the edit does to the successor’s start date and dependency offset. |
-| **Webix Gantt** | Use its live demo to make a finish-to-start link between two tasks. [Webix demo](https://webix.com/demos/gantt/) | Compare the successor's displayed start date before and after the edit. |
-| **Highcharts Gantt** | Give Review the point ID `review` and set `dependency: 'review'` on Launch. [Highcharts runnable example](https://www.highcharts.com/docs/gantt/gantt-task-dependencies) | With taskbar dragging enabled, check which dates change and whether your application must reschedule Launch. |
-| **AnyGantt** | On Review, set `connectTo: 'launch'` and `connectorType: 'finish-start'`. [AnyGantt connector example](https://docs.anychart.com/Gantt_Chart/Project_Chart#connectors) | In Live Edit mode, check whether dragging Review also changes the dates held for Launch. |
-| **Frappe Gantt** | Put `dependencies: 'review'` on Launch. [Frappe example and source](https://github.com/frappe/gantt) | Try the drag with `move_dependencies` enabled and disabled. |
 
 ## 2. Bryntum Gantt: best for a deep dedicated scheduling engine
 

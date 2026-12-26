@@ -127,6 +127,8 @@ This comparison is published by RevoGrid, not an independent testing laboratory.
 
 The original `13/13` versus `8/13` score is historical. The RevoGrid implementation examined in our July review mounted `GanttPlugin`, not `EventSchedulerPlugin`. That score cannot establish the capabilities of all current scheduling components.
 
+To compare the two schedulers, run the [shared event-timeline fixture](https://github.com/revolist/revogrid-vs-bryntum-scheduling) and try the same reassignment and availability rule on both. The repository records the versions and includes a separate Gantt reference for the historical scheduling questions.
+
 ## Versions and editions for 2027 {#what-is-being-compared-now}
 
 | Evidence layer | RevoGrid | Bryntum |

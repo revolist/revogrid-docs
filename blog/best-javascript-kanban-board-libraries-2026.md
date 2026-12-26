@@ -124,8 +124,6 @@ head:
 
 # Best JavaScript Kanban Board Libraries in 2027: Developer Comparison
 
-![RevoGrid JavaScript Kanban board with workflow columns and swimlanes](/img/kanban/overview.webp)
-
 Choosing a **JavaScript Kanban board** in 2027 is not just a drag-and-drop decision.
 
 A basic board with three columns can be built in a weekend. A production Kanban component is harder. It has to stay responsive with thousands of cards, represent swimlanes without duplicating application state, enforce WIP and transition rules, support keyboard and screen-reader users, persist exact changes, and remain maintainable when the frontend stack changes.
@@ -151,9 +149,9 @@ First decide whether you need a finished board, a reusable projection of your bu
 
 For hands-on RevoGrid examples, see the [JavaScript Kanban component](/kanban), [implementation guide](https://pro.rv-grid.com/guides/kanban/), and [50,000-task demo](https://rv-grid.com/demo/kanban-performance).
 
-## The short ranking
+## Shortlist by workflow {#The-short-ranking}
 
-There is no universal ranking; choose by the requirement that would be most expensive to build yourself.
+Start with a finished board for standard workflows, a shared record model for boards and grids, or drag-and-drop primitives for bespoke interactions. In the [RevoGrid Kanban demo](/demo/kanban), try moving a card with the keyboard and check that focus follows it.
 
 | Your project | Start with | What to verify |
 | --- | --- | --- |
@@ -279,6 +277,13 @@ Compare more than the headline price. Check:
 * whether the Kanban is sold alone or only inside a suite.
 
 ---
+
+<figure class="article-evidence">
+  <a href="/demo/kanban">
+    <img src="/img/kanban/overview.webp" alt="RevoGrid Kanban board organized into workflow columns and swimlanes" width="1440" height="900" loading="lazy" decoding="async" />
+  </a>
+  <figcaption>Open the board and move a card between workflow columns. Check the destination and focus before trying the same move with the keyboard.</figcaption>
+</figure>
 
 ## 1. RevoGrid Kanban
 

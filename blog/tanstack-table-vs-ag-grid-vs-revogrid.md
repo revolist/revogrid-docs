@@ -28,33 +28,6 @@ head:
 
 **TanStack Table is a headless table library; AG Grid and RevoGrid are rendered data grids.** Choose TanStack Table when you want to own the markup and interaction design. Choose AG Grid or RevoGrid when you want built-in cell editing, filter controls, keyboard navigation, and virtualization as a starting point for an editable React table.
 
-<figure>
-  <img src="/blog/tanstack-table-vs-ag-grid-vs-revogrid/cover.webp" alt="Conceptual comparison of TanStack Table's headless approach, AG Grid's rendered grid, and RevoGrid's virtualized grid" width="1536" height="1024" fetchpriority="high" />
-  <figcaption>One editable React table, three approaches to rendering and interaction. Conceptual illustration.</figcaption>
-</figure>
-
-TanStack Table, AG Grid, and RevoGrid can all be used to build data-heavy React interfaces, but they approach the problem differently.
-
-**TanStack Table is headless.** It provides table state and data-processing primitives while your application owns the markup, styling, editors, and much of the interaction layer.
-
-**AG Grid is a full data-grid component.** Editing, filtering, grid navigation, and many other interactions are implemented by the grid itself.
-
-**RevoGrid is also a rendered data grid**, with virtualized rows and columns, editing, filtering, and spreadsheet-style keyboard interaction in its open-source core.
-
-This comparison follows the same customer-table requirements through all three libraries, focusing on the code and behavior each application must own.
-
-The application needs to:
-
-- display the same customer data;
-- let users edit cells;
-- filter records;
-- support keyboard-driven editing;
-- save the current data.
-
-The snippets are focused implementation excerpts, not three complete runnable applications. Shared React state, layout, validation, and save feedback still need to be connected. **Reviewed December 25, 2026.** AG Grid setup follows its [v37 documentation](https://www.ag-grid.com/react-data-grid/upgrading-to-ag-grid-37/); RevoGrid examples use Core v4. TanStack Table v9 is now available, but this walkthrough deliberately pins v8 because the linked RevoGrid integration demo still uses `useReactTable`. For a new TanStack project, start with the [v9 React quick start](https://tanstack.com/table/latest/docs/framework/react/quick-start). These are documentation-checked snippets, not newly executed comparative benchmarks.
-
-> **Disclosure:** RevoGrid publishes this comparison. The goal is not to pretend every project should use RevoGrid. TanStack Table and AG Grid are good choices for different architectures, and we will call those situations out directly.
-
 ## TanStack Table vs AG Grid vs RevoGrid at a glance
 
 For ordinary text editing, client-side filtering, and application-owned saving:
@@ -73,6 +46,20 @@ For ordinary text editing, client-side filtering, and application-owned saving:
 TanStack Table deliberately separates table state from rendering. Its [v8 virtualization guide](https://tanstack.com/table/v8/docs/guide/virtualization) makes the distinction explicit: virtualization is not supplied by TanStack Table itself; applications can pair it with TanStack Virtual or another virtualization implementation.
 
 AG Grid and RevoGrid own the grid viewport and much of the interaction model.
+
+This comparison follows the same customer-table requirements through all three libraries, focusing on the code and behavior each application must own.
+
+The application needs to:
+
+- display the same customer data;
+- let users edit cells;
+- filter records;
+- support keyboard-driven editing;
+- save the current data.
+
+The snippets are focused implementation excerpts, not three complete runnable applications. Shared React state, layout, validation, and save feedback still need to be connected. **Reviewed December 25, 2026.** AG Grid setup follows its [v37 documentation](https://www.ag-grid.com/react-data-grid/upgrading-to-ag-grid-37/); RevoGrid examples use Core v4. TanStack Table v9 is now available, but this walkthrough deliberately pins v8 because the linked RevoGrid integration demo still uses `useReactTable`. For a new TanStack project, start with the [v9 React quick start](https://tanstack.com/table/latest/docs/framework/react/quick-start). These are documentation-checked snippets, not newly executed comparative benchmarks.
+
+> **Disclosure:** RevoGrid publishes this comparison. The goal is not to pretend every project should use RevoGrid. TanStack Table and AG Grid are good choices for different architectures, and we will call those situations out directly.
 
 ## The editable React table we are comparing
 

@@ -177,6 +177,8 @@ Versions below were checked against public npm registry metadata on December 25,
 | **MUI X Charts** | Your application uses Material UI, particularly with MUI's premium reporting components. | [9.20.0](https://www.npmjs.com/package/@mui/x-charts/v/9.20.0) | React components. | [Community is MIT; Pro and Premium are commercial][mui-licensing]. |
 | **RevoGrid Charts** | Charts need to work independently today and connect to Pivot reporting when required. | React wrapper [4.13.4](https://www.npmjs.com/package/@revolist/react-charts/v/4.13.4); matching engine dependency | React component from `@revolist/react-charts`. | [Commercial chart engine][revo-install]; confirm the required Pivot entitlements separately. |
 
+{tabindex="0" aria-label="React chart libraries by reporting workflow, package and license"}
+
 Compare the cost of the **complete reporting workflow**, not only the chart package: grid or Pivot licenses, adapter compatibility, accessibility work, data aggregation and export. A free renderer can be a great choice for a fixed dashboard and still require substantial application code for ad-hoc reporting. Check the package peer dependencies against your React version before installing.
 
 

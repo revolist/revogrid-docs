@@ -11,8 +11,8 @@ tags:
   - Data Grid
   - TypeScript
   - RevoGrid
-image: /blog/vue-bubbles.png
-imageAlt: RevoGrid Vue data grid preview
+image: /blog/vue-data-grid-comparison.webp
+imageAlt: Editable grid in the RevoGrid Vue demo
 outline: deep
 head:
   - - meta
@@ -54,7 +54,7 @@ head:
           "@type": "WebPage",
           "@id": "https://rv-grid.com/blog/top-5-vue-data-grid-libraries-2026"
         },
-        "image": "https://rv-grid.com/blog/vue-bubbles.png",
+        "image": "https://rv-grid.com/blog/vue-data-grid-comparison.webp",
         "datePublished": "2026-06-20",
         "dateModified": "2026-12-26"
       }

@@ -12,8 +12,9 @@ tags:
   - Web Components
   - Performance
   - RevoGrid
-image: /blog/daragrid.png
-imageAlt: RevoGrid JavaScript data grid preview
+image: /blog/javascript-data-grid-cover.webp
+socialImage: /blog/javascript-data-grid-social.webp
+imageAlt: Frosted grid panel with a selected block of cells and a dark column
 head:
   - - script
     - type: application/ld+json
@@ -78,20 +79,24 @@ This guide compares seven libraries for developers choosing a grid in 2027. Star
 | SlickGrid with Slickgrid-Universal | Plain JavaScript or framework wrappers | [Open-source editors](https://github.com/ghiscoding/slickgrid-universal) | [Excel Copy Buffer plugin](https://ghiscoding.gitbook.io/slickgrid-universal/grid-functionalities/excel-copy-buffer) | [Optional Excel export service](https://ghiscoding.gitbook.io/slickgrid-universal/grid-functionalities/export-to-excel) |
 | Glide Data Grid | React | [Free editors](https://docs.grid.glideapps.com/api/dataeditor/editing); app saves edits | [Enable paste and handle cell edits](https://docs.grid.glideapps.com/extended-quickstart-guide/copy-and-paste-support) | Plan to write the workbook from app data; [DataEditor API](https://docs.grid.glideapps.com/api/dataeditor) documents no built-in workbook exporter |
 
+{tabindex="0" aria-label="JavaScript grid features and editions"}
+
 Paste here means filling multiple grid cells from the clipboard, not just copying values. Workbook export means producing an `.xlsx` file that users can reopen. It does not necessarily mean preserving formulas or round-tripping an arbitrary multi-sheet Excel workbook.
+
+**Workbook test:** all seven original setups preserved the values from a 100-row paste and export. A five-run follow-up checked which column configurations also preserved Excel numbers and dates. [See the results and download the workbooks](#What-survived-a-100-row-spreadsheet-round-trip-).
 
 ## What survived a 100-row spreadsheet round trip?
 
 **With paste parsers, RevoGrid Pro 4.13.4 exported all 100 amounts as Excel numbers and all 100 order dates as Excel dates.** In the December 26, 2026 rerun, we pasted the same 100-row plain-text fixture, corrected the first order label, and downloaded the workbook using the Pro Excel export plugin. We reopened it with SheetJS and ExcelJS and checked the raw Excel date serials. All 100 rows matched the expected values.
 
-<figure>
-  <img src="/blog/javascript-grid-excel-cell-types.webp" alt="The same first row exported two ways. With text columns the amount and date are text. With paste parsers the amount is an Excel number and the order date is an Excel date." width="1440" height="763" loading="lazy" decoding="async" />
-  <figcaption>In RevoGrid, both setups kept the displayed values. Parsing the pasted cells lets Excel sum the amounts and filter the dates as dates.</figcaption>
+<figure class="article-evidence">
+  <img src="/blog/spreadsheet-round-trip-results.webp" alt="Five workbook export runs. With typed columns, RevoGrid and MUI X each exported 100 numbers and 100 dates. With text columns they exported both fields as text. AG Grid’s text-column run exported 100 numbers and no dates." width="1440" height="756" loading="lazy" decoding="async" />
+  <figcaption>All five December 26 runs matched the expected values. In RevoGrid and MUI X, adding paste parsers preserved the number and date types in Excel.</figcaption>
 </figure>
 
 In the RevoGrid Core 4.35.0 adapter, a range-edit handler converts the pasted amount to a number and the ISO date to a JavaScript date. The Pro exporter applies the Excel format `yyyy-mm-dd`. MUI X Premium 9.19.0 also exported 100 numbers and 100 dates with its numeric and date paste parsers. With text columns, both wrote the amounts and dates as text. The five-run rerun used Chrome 159 in UTC.
 
-[Download the verified RevoGrid workbook](/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) · [Test setup and commands](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#repeat-the-typed-revogrid-run) · [Rerun results](/benchmarks/spreadsheet-round-trip/typed-rerun-results.json)
+[Download the verified RevoGrid workbook](/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) · [Test setup and commands](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#repeat-the-typed-revogrid-run) · [Rerun results](/benchmarks/spreadsheet-round-trip/typed-rerun-results.json) · [See the same exported cells in Excel](/blog/javascript-grid-excel-cell-types.webp)
 
 ### Original seven-library results
 
@@ -108,6 +113,8 @@ We started with a workbook containing numeric amounts and date-formatted cells. 
 | Tabulator 6.7.1 | Download module with SheetJS | 100/100 | 0/100 | 0/100 |
 | Slickgrid-Universal 11.2.0 | Excel export service | 100/100 | 0/100 | 0/100 |
 | Glide Data Grid 6.0.3 | Our app wrote the workbook with SheetJS | 100/100 | 0/100 | 0/100 |
+
+{tabindex="0" aria-label="Spreadsheet round-trip results by grid"}
 
 We tested Handsontable 18.1.3 using its documented evaluation setting. Handsontable 19 was outside this run; current evaluation requires an issued trial key. [Handsontable 18.1 evaluation docs](https://handsontable.com/docs/18.1/javascript-data-grid/license-key/) · [Current licensing](https://handsontable.com/docs/javascript-data-grid/license-key/)
 
@@ -131,9 +138,9 @@ Start with a short acceptance checklist for your own app:
 
 If a table only displays a handful of records and links, a regular HTML table may be enough. See [what is a data grid?](/blog/datagrid) for an interactive comparison.
 
-## The short ranking
+## Shortlist by requirement {#The-short-ranking}
 
-Rather than award arbitrary scores, shortlist based on the hardest requirement in your project.
+Start with the requirement that would be most expensive to build or change later.
 
 | If your main requirement is… | Evaluate first | Verify before choosing |
 | --- | --- | --- |

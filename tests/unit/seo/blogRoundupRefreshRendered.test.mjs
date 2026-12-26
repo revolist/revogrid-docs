@@ -289,3 +289,48 @@ for (const { slug, yearSensitive, fragments } of articles) {
     }
   });
 }
+
+test('article covers, workbook evidence, and revision dates are published', () => {
+  const covers = [
+    ['best-js-datagrid-in-2026', 'javascript-data-grid-social.webp'],
+    ['top-5-react-datagrid-libraries-2026', 'react-data-grid-comparison.webp'],
+    ['top-5-vue-data-grid-libraries-2026', 'vue-data-grid-comparison.webp'],
+  ];
+  for (const [slug, image] of covers) {
+    const html = readFileSync(new URL(`blog/${slug}.html`, dist), 'utf8');
+    assert.ok(
+      html.includes(
+        `property="og:image" content="https://rv-grid.com/blog/${image}"`,
+      ),
+      `Missing social cover for ${slug}`,
+    );
+    assert.ok(readFileSync(new URL(`blog/${image}`, dist)).length);
+  }
+
+  const roundup = readFileSync(
+    new URL('blog/best-js-datagrid-in-2026.html', dist),
+    'utf8',
+  );
+  assert.match(
+    roundup,
+    /<img[^>]+spreadsheet-round-trip-results\.webp[^>]+alt="/,
+  );
+  assert.match(
+    roundup,
+    /<table[^>]+tabindex="0"[^>]+aria-label="Spreadsheet round-trip results by grid"/,
+  );
+  assert.ok(
+    readFileSync(new URL('blog/spreadsheet-round-trip-results.webp', dist))
+      .length,
+  );
+
+  const guide = 'blog/high-performance-javascript-excel-data-grid';
+  const guideHtml = readFileSync(new URL(`${guide}.html`, dist), 'utf8');
+  assert.match(guideHtml, /"dateModified":"2026-12-26"/);
+  assert.match(guideHtml, /"datePublished":"2026-08-26"/);
+  assert.ok(
+    sitemapEntries
+      .get(`https://rv-grid.com/${guide}`)
+      ?.startsWith('2026-12-26'),
+  );
+});

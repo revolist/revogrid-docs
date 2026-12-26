@@ -300,7 +300,7 @@ comparison:
     - [Production SaaS licensing, not applicable, per-developer Pro plans, per-developer paid tiers, Enterprise license]
     - [Advanced modules, no, Pro plans, paid tiers, Enterprise modules]
   action:
-    text: Compare the best React data grids
+    text: Compare React data grid libraries
     link: /blog/top-5-react-datagrid-libraries-2026
 
 faq:

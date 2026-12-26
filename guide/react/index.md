@@ -9,7 +9,7 @@ head:
 
 # React Data Grid: Installation and Getting Started
 
-[Explore the React Data Grid](/react-data-grid) · [Try the React demo](/guide/demos/react/react-datagrid) · [Review Pro pricing](/pricing)
+[Explore the React Data Grid](/react-data-grid) · [Try the React demo](/guide/demos/react/react-datagrid) · [Compare React data grid libraries](/blog/top-5-react-datagrid-libraries-2026) · [Review Pro pricing](/pricing)
 
 RevoGrid gives React applications a fast virtualized [React data grid](/react-data-grid) without changing the core grid behavior. You pass `columns` and `source` as props, then use a ref when you need to call instance methods such as `setCellEdit`, `scrollToRow`, or `getVisibleSource`.
 
