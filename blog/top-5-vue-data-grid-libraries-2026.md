@@ -3,7 +3,7 @@ title: "5 Best Vue Data Grid Libraries for 2027: Features & Pricing"
 titleTemplate: false
 description: "Choosing a Vue 3 data grid? Compare RevoGrid, AG Grid, PrimeVue DataTable, Syncfusion and Handsontable by editing, virtualization, licenses and pricing."
 date: 2026-06-20
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Vue
 tags:
@@ -56,7 +56,7 @@ head:
         },
         "image": "https://rv-grid.com/blog/vue-bubbles.png",
         "datePublished": "2026-06-20",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
   - - script
     - type: application/ld+json
@@ -137,7 +137,7 @@ If you're building a Vue 3 app with thousands of editable records, you probably 
 
 Here are five Vue data grid components worth evaluating for 2027, with specific trade-offs for Vue integration, large datasets, editing and production licensing.
 
-**Updated December 25, 2026.** This guide is published by the RevoGrid team, which develops one of the products compared. We reviewed the vendors' public documentation, packages and licensing information. This is a practical shortlist, not an independently measured performance ranking. Prices are published USD terms where available, before taxes and applicable discounts; verify the terms for your organization.
+**Updated December 26, 2026.** This guide is published by the RevoGrid team, which develops one of the products compared. We reviewed the vendors' public documentation, packages and licensing information. This is a practical shortlist, not an independently measured performance ranking. Prices are published USD terms where available, before taxes and applicable discounts; verify the terms for your organization.
 
 ## Comparison table
 
@@ -180,6 +180,8 @@ Consider it for logistics dispatch, inventory editors, Airtable-like products, b
 - Row and column virtualization, pinned columns, sorting, editing and custom rendering in the core product.
 - Commercial plugins for advanced selection, tree/grouping, spreadsheet workflows, validation, export and server-backed data management; confirm which plan covers the plugins you need.
 - One underlying grid engine for Vue, vanilla JavaScript and other supported frameworks.
+
+For a Vue operations screen, [Pro Lite](/pro/feature-table) adds a column configurator, saved filter presets, master-detail rows, nested grids and [live row updates keyed by ID](https://pro.rv-grid.com/guides/data-manage/live-row-updates/). Try a price update while a detail row is open, then restore the saved view and verify the same record stays selected.
 
 ### Vue 3 example
 

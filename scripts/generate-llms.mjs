@@ -1,3 +1,4 @@
+import { featureTableGroups } from '../pro/featureTableData.ts';
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -426,13 +427,35 @@ function normalizePageContent(content, source) {
     .trim();
 }
 
+function featureTableMarkdown() {
+  const lines = [];
+  for (const group of featureTableGroups) {
+    lines.push('## ' + group.name, '');
+    for (const feature of group.features) {
+      const access = feature.accessNote || feature.supported.join(', ');
+      const status =
+        feature.status && feature.status !== 'stable' ? ` (${feature.status})` : '';
+      const name = feature.parent
+        ? feature.parent + ' — ' + feature.name
+        : feature.name;
+      lines.push(`- ${name}${status} — ${access}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
 function readPage(page) {
   const sourcePath = path.join(rootDir, page.source);
   const raw = readFileSync(sourcePath, 'utf8');
   const { attrs, body } = parseFrontmatter(raw);
   const expanded = expandIncludes(body, page.source, [page.source]);
+  const markdown =
+    page.route === '/pro/feature-table'
+      ? expanded.replace(/<Table\b[^>]*\/>/, featureTableMarkdown)
+      : expanded;
   const content = removeDuplicateTitleHeading(
-    normalizePageContent(expanded, page.source),
+    normalizePageContent(markdown, page.source),
     attrs.title,
   );
   const title =
@@ -469,6 +492,7 @@ const planGuidance = [
   '## Packages and licensing',
   '',
   '- The core data grid is MIT-licensed. Check the [feature table](https://rv-grid.com/pro/feature-table) before choosing a paid grid plan.',
+  '- Pro Lite includes workbook editing, formulas, advanced filters, remote data, batch editing, audit history, in-cell charts and the in-grid AI assistant. Standalone Charts requires licensed package access.',
   '- Pivot, Gantt, Scheduler and Kanban require Pro Advanced or Enterprise. Check [current plans and per-developer pricing](https://rv-grid.com/pricing).',
   '- For a [public trial](https://rv-grid.com/trial), run `npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project` in the project root, then `npm install @revolist/revogrid @revolist/rv-pro-trial`. No login or key is needed. Evaluation only.',
   '- Import FormulaPlugin or PaginationPlugin from `@revolist/rv-pro-trial`. Load `@revolist/rv-pro-trial/styles.css`. The Core loader is `@revolist/revogrid/loader`.',

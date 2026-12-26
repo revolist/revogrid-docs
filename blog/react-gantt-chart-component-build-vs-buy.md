@@ -55,7 +55,7 @@ head:
           "@id": "https://rv-grid.com/blog/react-gantt-chart-component-build-vs-buy"
         },
         "datePublished": "2026-07-09",
-        "dateModified": "2026-12-25",
+        "dateModified": "2026-12-26",
         "image": "https://rv-grid.com/blog/gantt-build-buy.png"
       }
   - - script
@@ -255,6 +255,8 @@ Rendering task cells, virtualizing rows and timeline columns, drawing links, cal
 ### RevoGrid Gantt feature overview
 
 The [product page](/gantt/) and [Gantt documentation](https://pro.rv-grid.com/guides/gantt/) describe hierarchical task editing, dependencies with lead and lag, calendar-aware scheduling, baselines, critical path, resources and workload visualization, and timeline controls. The grid foundation provides virtualization and editable cells. Check plugin interoperability, your exact scheduling policy and persistence separately.
+
+Include the scheduling engine in your build estimate. Assign a second person to a task and compare the resulting duration under [fixed work, fixed units and fixed duration](https://pro.rv-grid.com/guides/gantt/scheduling/effort-modes/). For a paged hierarchy, [server-side Gantt loading](https://pro.rv-grid.com/guides/gantt/server-side/loading/) expects your backend to supply the schedule across the full dependency graph.
 
 ## React example: RevoGrid Gantt as a planning surface
 

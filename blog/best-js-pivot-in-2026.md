@@ -3,7 +3,7 @@ title: Best JavaScript Pivot Table Components in 2027
 description: "Compare 9 JavaScript pivot table and spreadsheet libraries for embedded analytics: data models, server-side aggregation, charts, export and licensing."
 outline: deep
 date: 2026-06-01
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Pivot
 tags:
@@ -134,6 +134,8 @@ DHTMLX Pivot offers field configuration, aggregations, filters, custom rendering
 [RevoGrid Pivot](/pivot/) is a commercial Pivot plugin built on the open-source RevoGrid Web Component grid core, usable with JavaScript, TypeScript, React, Vue, Angular and Svelte.
 
 It supports interactive row/column/value/filter configuration, nested groups, multiple aggregations, derived and calculated values, linked charts, saved layouts and report export. You can execute the same analytical model in a local [headless controller](https://rv-grid.com/blog/headless-pivot-nodejs) or supply a [remote engine](https://pro.rv-grid.com/guides/pivot/server-side/server-side/) for backend-owned calculation.
+
+Pro Advanced supports [portable report definitions](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications/), named views, undo and redo, and [OLAP integration through an application API](https://pro.rv-grid.com/guides/pivot/server-side/connect-olap-backend/). For reports larger than the loaded window, use the [complete server export contract](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) to obtain one authorized snapshot of the filtered report. Compare its totals with the on-screen report before distributing it.
 
 An example of why calculation semantics matter: if April sales are 50 and June sales are 80, but May is missing, a month-over-month comparison should be missing, not +30. V2 reporting's exact-calendar comparison handles the missing calendar peer separately from the previous-member comparison. This client-side operation is available in the 4.13.4 Trial; it is not automatically implemented by the SQLite reference backend. See the [calculated values guide](https://pro.rv-grid.com/guides/pivot/concepts/calculations/) for the calculation model.
 

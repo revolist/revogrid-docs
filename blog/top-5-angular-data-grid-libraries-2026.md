@@ -45,7 +45,7 @@ head:
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rv-grid.com/blog/top-5-angular-data-grid-libraries-2026" },
         "image": "https://rv-grid.com/blog/angular-data-grid.png",
         "datePublished": "2026-07-03",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
   - - script
     - type: application/ld+json
@@ -193,7 +193,7 @@ RevoGrid does not try to sell an entire general-purpose UI suite. It focuses on 
 
 That distinction becomes important as requirements expand. A basic table often grows into a workflow with custom status cells, inline actions, pinned totals, role-based editing, saved column state, server-side operations, audit history, formulas, pivot analysis, or scheduling. Starting with a grid foundation can be less expensive than rebuilding those interactions around a display-oriented table.
 
-The open-source core is MIT-licensed and remains useful on its own. RevoGrid Pro adds advanced workflows and modules for teams that need more than the core grid. This lets teams prototype with the real grid architecture before deciding whether the commercial layer is necessary.
+For an Angular order queue, Pro Lite can send [structured filters to your API](https://pro.rv-grid.com/guides/data-filter/filter-ast-remote/) before paging. Users can [select all matching orders](https://pro.rv-grid.com/guides/data-manage/server-row-selection/), exclude individual IDs and review a bulk update. Your backend must enforce permissions and apply the same filter to reads and writes.
 
 ### Angular standalone example
 

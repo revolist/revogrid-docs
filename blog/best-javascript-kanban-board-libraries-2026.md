@@ -3,7 +3,7 @@ title: "Best JavaScript Kanban Board Libraries in 2027"
 description: "Compare six JavaScript Kanban options for 2027 by framework, virtualization, swimlanes, workflow rules, accessibility, licensing, and engineering effort."
 outline: deep
 date: 2026-08-07
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Kanban
 tags:
@@ -59,7 +59,7 @@ head:
           "@id": "https://rv-grid.com/blog/best-javascript-kanban-board-libraries-2026"
         },
         "datePublished": "2026-08-07",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
   - - script
     - type: application/ld+json
@@ -372,6 +372,8 @@ flowchart LR
   D --> H[Exact changed-card events]
   B --> I[Gantt, Pivot, or Scheduler views]
 ```
+
+Choose the saving model to match how much of the board is loaded. With a complete dataset, [managed saving](https://pro.rv-grid.com/guides/kanban/advanced/managed-persistence/) supports approval, version checks, explicit retry and server-approved history. With [paged cards](https://pro.rv-grid.com/guides/kanban/server-side/pagination/), use [application events to save moves](https://pro.rv-grid.com/guides/kanban/server-side/saving/) and enforce capacity against all cards on the server.
 
 ### RevoGrid limitations
 

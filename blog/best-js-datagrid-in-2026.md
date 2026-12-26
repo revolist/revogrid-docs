@@ -3,7 +3,7 @@ title: "Best JavaScript Data Grid Libraries in 2027"
 description: "Compare seven JavaScript data grids for 2027: framework support, editing, Excel export, licensing and real clipboard test results."
 outline: deep
 date: 2026-06-04
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -158,6 +158,16 @@ The rendering model changes customization decisions. DOM-based grids let you wor
 
 [RevoGrid](/) uses a Web Component as its core engine, with integrations for React, Angular, Vue, Svelte and plain JavaScript. The MIT-licensed core supports [editing](/guide/editing/), [virtual scrolling](/guide/performance/), [pinned areas](/guide/column/pin/), custom cells and clipboard workflows. Pro extends it with advanced filters, selection, Excel export/import, formulas and other business tools, as listed in the [feature comparison](/pro/feature-table).
 
+**Which RevoGrid edition fits the workflow?**
+
+| Requirement | What to evaluate |
+| --- | --- |
+| Paste and edit records | MIT Core provides range selection, fill, clipboard and custom editors. Pro Lite adds paste validation, multiple disjoint ranges, full-row and form editing, lookup editors and [bulk updates](/blog/data-grid-batch-editing-conflict-resolution). |
+| Work with an existing Excel file | Pro Lite can [open, edit and save XLSX workbooks](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/). Test worksheet tabs, table changes, protected cells, cross-sheet references, spilled arrays and [formula auditing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/formula-auditing/) against a real file. |
+| Review changes | Pro Lite supports history, [audit and restore](https://pro.rv-grid.com/guides/audit-trail/restore/), and staged edits with conflict review. [Collaborative editing](https://pro.rv-grid.com/guides/data-manage/collaborative-editing/) is in beta. Your service controls permissions and commits. |
+| Query a large dataset | Pro Lite supports remote paging, infinite scrolling, grouping, tree loading and selection across pages. Compare [exporting every matching record](https://pro.rv-grid.com/guides/grid-utilities/grid-remote-export/) with exporting the rows already in memory. |
+| Analyze and plan | Pro Lite includes conditional formatting, in-cell charts and an [AI assistant with approval controls](/blog/revogrid-ai-assistant-approved-edits). Pro Advanced adds Pivot, Pivot Charts, Gantt, Scheduler and Kanban. Standalone [RevoGrid Charts](/charts/) requires licensed package access. |
+
 ![RevoGrid JavaScript data grid preview](/img/pro-demo.png)
 
 - <span id="Best-fit"></span><span id="Verdict"></span>**Best fit:** an application where a grid is central to the product, such as a financial workspace, operations dashboard or editable catalog. Particularly useful when teams use more than one frontend framework.
@@ -306,7 +316,7 @@ Pricing and license terms can change. If you're shipping a customer-facing app, 
 
 RevoGrid's clearest advantage is **cross-framework portability with a free editable core**. A team building an Angular operations tool and a React reporting screen can start with the same core column definitions, editing patterns and grid API while using framework-specific integrations as needed. Its [advanced filters](/guide/filters/), [Excel export](/guide/data-grid-export-excel/) and [tree data](/guide/tree-data/) extend this base when products require more.
 
-The product ecosystem also includes [Pivot](/pivot/), [Gantt](/gantt/) and [Scheduler](/jsscheduler) for apps that need specialized analytics and planning. Evaluate the actual Pro plan required for those tools; they are not all part of MIT Core.
+For a suite purchase, check product scope as well as developer seats. [Pro Lite covers one product and Pro Advanced covers unlimited products](/pricing). Advanced also includes priority support and access to the original private source repository.
 
 ## When another grid may be better
 

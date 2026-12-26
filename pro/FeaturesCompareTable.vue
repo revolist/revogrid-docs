@@ -59,7 +59,8 @@
           </tr>
           <template v-if="expandedGroups[groupIndex]">
             <tr
-              v-for="feature in visibleFeatures(group)"
+              v-for="feature in group.features"
+              v-show="!feature.parent || isFeatureExpanded(group.name, feature.parent)"
               :key="feature.id ?? feature.name"
               :class="{
                 'nested-feature': feature.nesting > 0,
@@ -134,7 +135,7 @@
                 <td v-for="plan in plans" :key="plan.name">
                   <VPImage
                     v-if="feature.supported.includes(plan.name)"
-                    :image="{ src: 'check.svg' }"
+                    :image="{ src: 'check.svg', alt: 'Included' }"
                   />
                   <span v-else>-</span>
                 </td>
@@ -262,13 +263,6 @@ const isFeatureExpanded = (groupName: string, featureName: string) => {
 const toggleFeature = (groupName: string, featureName: string) => {
   const key = getFeatureKey(groupName, featureName);
   expandedFeatures.value[key] = !isFeatureExpanded(groupName, featureName);
-};
-
-const visibleFeatures = (group: FeatureGroup) => {
-  return group.features.filter((feature) => {
-    if (!feature.parent) return true;
-    return isFeatureExpanded(group.name, feature.parent);
-  });
 };
 
 const hasFeatureActions = (feature: Feature) =>

@@ -2,7 +2,7 @@
 title: "Best Data Grids for Python Dash in 2027"
 description: "Compare five Python Dash data grids for 2027 by editing, licensing, callbacks, and migration from Dash DataTable. Choose the right grid for your app."
 date: 2026-07-26
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -56,7 +56,7 @@ head:
         },
         "image": "https://rv-grid.com/blog/best-dash-data-grids-2026.png",
         "datePublished": "2026-07-26",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
   - - script
     - type: application/ld+json
@@ -333,7 +333,7 @@ A Python component cannot carry arbitrary JavaScript functions across the Dash b
 
 RevoGrid properties made from strings, numbers, booleans, lists, and dictionaries work naturally. JavaScript function-based cell renderers, custom editor constructors, comparators, and synchronous event cancellation need a browser-side integration rather than a Python callback.
 
-This matters when a design depends on custom behavior inside each cell. The wrapper supports additional Core and runtime plugin events through `eventListeners` and `eventData`; that does not activate plugins. Commercial features require the appropriate [license](/pricing) and browser-side activation. See the [Dash configuration and events documentation](/guide/dash/).
+If a requirement includes [Pro workbook editing, audit history or server-side grouping](/pro/feature-table), budget for JavaScript integration. The Python wrapper exposes Core. Its `eventListeners` and `eventData` properties forward events. Commercial plugins require a [license](/pricing) and browser-side registration. See the [Dash configuration and events documentation](/guide/dash/).
 
 ### Best fit
 

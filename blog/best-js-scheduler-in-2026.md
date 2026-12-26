@@ -2,7 +2,7 @@
 title: Best JavaScript Scheduler Libraries in 2027
 description: Compare 7 JavaScript scheduler libraries for 2027 by resource timelines, recurring events, licensing, framework support and backend integration.
 date: 2026-05-01
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Scheduler
 tags:
@@ -81,6 +81,8 @@ Start with a small, realistic schedule and the rules your users actually follow.
 [RevoGrid Scheduler](/jsscheduler) combines day, week, month, and year calendars with a horizontal resource timeline. It uses RevoGrid as its rendering and interaction surface, with JavaScript and TypeScript support and integrations for React, Vue, Angular, and Svelte.
 
 Its resource timeline can keep fields such as a person's role, team, or location beside their assignments. The dedicated `EventSchedulerPlugin` from `@revolist/scheduler` supports event editing, resources, assignments, availability, conflict rules, recurrence helpers and remote data. See the [Scheduler setup guide](https://pro.rv-grid.com/guides/event-scheduler/introduction/). This is not Gantt: the application still owns persistence, authorization and business constraints. For recurring bookings, the [recurrence helpers](https://pro.rv-grid.com/guides/event-scheduler/templates-recurrence) generate daily or weekly events with series metadata; check the rules you need for editing exceptions and whole series.
+
+Use [week view](https://pro.rv-grid.com/guides/event-scheduler/week-view/) for appointments and a resource timeline for dispatch. Pro Advanced supports [templates and recurring events](https://pro.rv-grid.com/guides/event-scheduler/templates-recurrence/), resource calendars, unassigned work, multi-event moves and coverage summaries. For large rosters, [page resources and load the visible date range](https://pro.rv-grid.com/guides/event-scheduler/remote-data/) with caching and cancellation.
 
 Two working examples show different scheduling needs:
 

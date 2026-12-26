@@ -28,7 +28,7 @@ faq:
       a: >-
         This comparison does not establish a fastest library. Measure the same dashboard workload, including queries, aggregation, chart updates, interaction, memory, and export. A result for one renderer, chart type, or dataset is not a universal ranking.
 date: '2026-10-16'
-dateModified: '2026-12-25'
+dateModified: '2026-12-26'
 author: RevoGrid Team
 category: Charts & Analytics
 image: /blog/react-chart-library/cover.png
@@ -69,7 +69,7 @@ head:
     content: '2026-10-16'
 - - meta
   - property: article:modified_time
-    content: '2026-12-25'
+    content: '2026-12-26'
 - - meta
   - name: twitter:card
     content: summary_large_image
@@ -91,7 +91,7 @@ head:
       "image": "https://rv-grid.com/blog/react-chart-library/cover.png",
       "description": "Compare 7 React chart libraries for 2027, from Recharts and Chart.js to integrated BI reporting. See current versions, licenses, trade-offs and live React examples.",
       "datePublished": "2026-10-16",
-      "dateModified": "2026-12-25",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -370,6 +370,8 @@ To run it in your app, [configure package access and install the React wrapper](
 ### Keep Charts and Pivot responsibilities separate
 
 The [standalone Charts package][revo-overview] supplies visualization and local chart interactions. Its [shared tools][revo-tools] cover features such as navigation, annotations, selection, linking, and exports, with support depending on the chart type and renderer.
+
+For an editable dashboard, [grid-connected Charts](https://pro.rv-grid.com/guides/charts/grid-integration/) can follow filters, sorting or a selected range. A user can also [open the source cell editor from a bar](https://pro.rv-grid.com/guides/charts/edit-grid-records/). This works with Core and licensed Charts access. Pro Lite includes in-cell visuals such as sparklines and bullet charts. [Pro Advanced](/pro/feature-table) includes Pivot Charts for report-driven views.
 
 [Pivot Charts][revo-pivot-charts] adds the reporting connection: chart data derived from the Pivot result, drill-down, synchronization, and the optional chart-editing UI.
 

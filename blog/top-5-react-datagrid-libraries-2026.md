@@ -3,7 +3,7 @@ title: "5 Best React Data Grid Libraries for 2027 (Compared)"
 titleTemplate: false
 description: "Compare React data grids for 2027: RevoGrid, AG Grid, Handsontable, Jspreadsheet and SpreadJS. Choose by editing, Excel support, scale and licensing."
 date: 2026-06-18
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: React
 tags:
@@ -46,12 +46,12 @@ head:
       content: '2026-06-18'
   - - meta
     - property: article:modified_time
-      content: '2026-12-25'
+      content: '2026-12-26'
   - - script
     - type: application/ld+json
       id: blog-posting-json-ld
     - >-
-      {"@context":"https://schema.org","@type":"BlogPosting","headline":"5 Best React Data Grid Libraries for 2027 (Compared)","description":"Compare React data grids for 2027: RevoGrid, AG Grid, Handsontable, Jspreadsheet and SpreadJS. Choose by editing, Excel support, scale and licensing.","datePublished":"2026-06-18","dateModified":"2026-12-25","author":{"@type":"Organization","name":"RevoGrid Team","url":"https://rv-grid.com/"},"publisher":{"@type":"Organization","name":"Revolist OU","url":"https://revolist.eu/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://rv-grid.com/blog/top-5-react-datagrid-libraries-2026"}}
+      {"@context":"https://schema.org","@type":"BlogPosting","headline":"5 Best React Data Grid Libraries for 2027 (Compared)","description":"Compare React data grids for 2027: RevoGrid, AG Grid, Handsontable, Jspreadsheet and SpreadJS. Choose by editing, Excel support, scale and licensing.","datePublished":"2026-06-18","dateModified":"2026-12-26","author":{"@type":"Organization","name":"RevoGrid Team","url":"https://rv-grid.com/"},"publisher":{"@type":"Organization","name":"Revolist OU","url":"https://revolist.eu/"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://rv-grid.com/blog/top-5-react-datagrid-libraries-2026"}}
 ---
 
 <script lang="ts" setup>
@@ -146,6 +146,8 @@ For server-rendered React applications, render the browser-dependent grid in a c
 ### What makes it different
 
 RevoGrid Core is MIT-licensed and can be used commercially. The base grid supports virtual rendering, editable cells, sorting/filtering, pinned rows and columns, and range and clipboard workflows. Pro adds advanced controls such as formula calculation, filtering, validation, conditional formatting, undo/redo history, Excel import/export and workbook capabilities. The Advanced tier also covers capabilities such as Pivot and separate planning components including Gantt, Scheduler and Kanban.
+
+For a React store that owns the records, Pro Lite can [replay undo and redo through your store](https://pro.rv-grid.com/guides/data-manage/external-edit-history/) and [resolve remote batch conflicts](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/). Check that a rejected save leaves pending edits available for review. Shared editing and presence are a separate beta workflow.
 
 Consider an operations dashboard where users paste a block of purchase orders, validate amounts, edit a custom status cell, group orders by supplier and save changes to a remote API. The grid can remain part of that workflow without forcing the entire application into a workbook model.
 

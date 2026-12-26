@@ -5,7 +5,7 @@ description: "Build the same editable React table with TanStack Table, AG Grid, 
 slug: "tanstack-table-vs-ag-grid-vs-revogrid"
 outline: deep
 date: 2026-10-16
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -773,7 +773,7 @@ For applications such as:
 
 starting with a rendered virtualized grid can remove a significant amount of interaction code.
 
-RevoGrid Core is MIT-licensed. Compare [Core and commercial plans](/pricing) if your requirements extend to Pro modules.
+This example uses MIT Core. With [Pro Lite](/pro/feature-table), you can stage changes on [infinite or grouped server rows](https://pro.rv-grid.com/guides/data-manage/remote-batch-editing/), compare pending values with a newer server revision and retry a batch. Keep the record ID and revision in your API contract. [Audit history](https://pro.rv-grid.com/guides/audit-trail/) can then help reviewers inspect who changed a value and restore earlier data.
 
 ---
 

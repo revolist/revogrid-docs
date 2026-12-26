@@ -4,7 +4,7 @@ title: Best JavaScript Gantt Chart Libraries in 2027
 description: "Compare 8 JavaScript Gantt libraries for 2027 by scheduling, editable grids, frameworks, licensing and resource planning. Try two interactive examples."
 outline: deep
 date: 2026-07-10
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Gantt Charts
 tags:
@@ -53,7 +53,7 @@ head:
           "@id": "https://rv-grid.com/blog/best-js-gantt-in-2026"
         },
         "datePublished": "2026-07-10",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
   - - script
     - type: application/ld+json
@@ -353,7 +353,9 @@ That balance is the main reason to choose it over a visualization-only chart or 
 * Baselines, progress tracking, resources, workload, and capacity warnings
 * Drag, resize, progress editing, timeline zoom, and configurable markers
 * Undo/redo and structured project snapshots
-* Natural fit with the wider RevoGrid data workflow ecosystem
+* [Automatic resource leveling](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/) and fixed-work, fixed-duration and fixed-units scheduling
+* [Schedule quality checks](https://pro.rv-grid.com/guides/gantt/scheduling/schedule-quality/) for missing links, high float, long tasks and hard constraints
+* Optional [Microsoft Project converter](https://pro.rv-grid.com/guides/gantt/features/microsoft-project/) for XML and MPP14 input and XML output
 
 ### RevoGrid Gantt limitations
 
@@ -905,7 +907,7 @@ Review the [RevoGrid Gantt overview](/gantt) and [Gantt implementation guides](h
 
 ## Methodology and official product sources
 
-Published July 10, 2026. Updated December 25, 2026 for teams planning their 2027 technology choices. Edition, release and licensing details were reviewed against the current official product pages linked below. The interactive examples retain their original scenario dates and pinned Frappe version; the RevoGrid performance figures come from the separate December 10, 2026 benchmark linked above. We have not rerun that benchmark or performed a new eight-vendor test.
+Published July 10, 2026. Updated December 26, 2026 for teams planning their 2027 technology choices. Edition, release and licensing details were reviewed against the current official product pages linked below. The interactive examples retain their original scenario dates and pinned Frappe version; the RevoGrid performance figures come from the separate December 10, 2026 benchmark linked above. We have not rerun that benchmark or performed a new eight-vendor test.
 
 * [RevoGrid Gantt documentation](https://pro.rv-grid.com/guides/gantt)
 * [Bryntum Gantt product page](https://bryntum.com/products/gantt)

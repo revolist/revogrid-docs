@@ -2,7 +2,7 @@
 title: "RevoGrid Scheduler vs Bryntum Scheduler: 2027 Comparison"
 description: Compare RevoGrid Scheduler and Bryntum Scheduler 8 for resource timelines, drag-and-drop, calendars, recurring events, licensing and backend integration.
 date: 2026-07-31
-dateModified: 2026-12-25
+dateModified: 2026-12-26
 category: Scheduler
 tags:
   - Scheduler
@@ -59,7 +59,7 @@ head:
           "@id": "https://rv-grid.com/blog/revogrid-vs-bryntum-scheduler-2026"
         },
         "datePublished": "2026-07-31",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
 ---
 
@@ -104,7 +104,7 @@ const faqItems = [
 
 # RevoGrid Scheduler vs Bryntum Scheduler: 2027 Comparison
 
-*Originally published July 31, 2026. Updated December 25, 2026 for 2027 evaluations.*
+*Originally published July 31, 2026. Updated December 26, 2026 for 2027 evaluations.*
 
 If you are building a dispatch board, a staff rota, a booking system or a resource planner, both RevoGrid Scheduler and Bryntum Scheduler deserve a look. The difference is not simply how many features each lists. It is whether you want a scheduler embedded in a wider data application or a specialist scheduling engine to calculate plans for you.
 
@@ -328,6 +328,8 @@ The host application can remain the source of truth. RevoGrid can accept event a
 Remote hooks can load only the visible range and can validate, accept, reject, canonicalize, or roll back a mutation. This is useful when the backend—not the frontend component—owns scheduling authority.
 
 Test a lost response after the server saves a move. Reload the affected date range and verify the booking appears exactly once at its new time. The [Scheduler API example](/blog/javascript-scheduler-api-optimistic-updates) covers recovery after an uncertain save and rollback after an explicit rejection.
+
+The [Scheduler AI assistant](https://pro.rv-grid.com/guides/event-scheduler/ai-assistant/) can preview a reassignment and apply native conflict checks. Limit which fields the assistant can read, then test a move into a blocked shift. The same server authorization and availability rules should apply to manual and assisted edits.
 
 ### Flexible operational rules
 
