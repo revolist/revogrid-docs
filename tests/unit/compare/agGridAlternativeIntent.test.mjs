@@ -82,7 +82,7 @@ test('opens the AG Grid comparison with a clear search and decision promise', ()
     articleSource,
     /"@id": "https:\/\/rv-grid\.com\/compare\/ag-grid-alternative"/,
   );
-  assert.match(articleSource, /"dateModified": "2026-12-25"/);
+  assert.match(articleSource, /"dateModified": "2026-12-26"/);
   assert.match(
     articleSource,
     /^# AG Grid Alternative: RevoGrid vs AG Grid \(2027\)$/m,
@@ -348,15 +348,17 @@ test('minimum tiers are explicit, accurate and sourced', () => {
     ['Built-in local pagination', 'Lite', 'Community'],
     [
       'User-created range charts',
-      'Licensed Charts access; see catalog',
-      'Enterprise (Community chart types); Bundle for Enterprise chart types',
+      'Licensed Charts access; works with Core',
+      'Confirm entitlement; pricing lists Enterprise Bundle',
     ],
     [
       'Pivot charts',
       'Advanced',
-      'Enterprise (Community chart types); Bundle for Enterprise chart types',
+      'Confirm Integrated Charts entitlement',
     ],
     ['Gantt / Scheduler / Kanban', 'Advanced', 'Separate products or app code'],
+    ['Collaborative editing and presence', 'Lite (beta, separate package)', 'App/backend integration'],
+    ['AI developer tooling', 'Public Agent Skills and MCP', 'Public MCP'],
   ]) {
     assert.deepEqual(
       [rows.get(feature)?.revoGrid, rows.get(feature)?.agGrid],
