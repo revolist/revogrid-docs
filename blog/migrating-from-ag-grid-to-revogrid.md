@@ -51,7 +51,7 @@ head:
           "@id": "https://rv-grid.com/blog/migrating-from-ag-grid-to-revogrid"
         },
         "datePublished": "2026-06-17",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
   - - script
     - type: application/ld+json
@@ -124,7 +124,7 @@ head:
 
 Migrating from AG Grid to RevoGrid is usually a migration of **grid configuration and user workflows**, not a rewrite of your business data. The most important trap is editability: [AG Grid columns are read-only by default](https://www.ag-grid.com/javascript-data-grid/cell-editing/); [RevoGrid columns are editable unless locked](/guide/editing).
 
-**Verified December 25, 2026:** the runnable client-side example below uses AG Grid Community `37.0.0` and RevoGrid Core `4.35.0`. Pro workflow notes are migration guidance, not a claim that every Enterprise API or paid package was tested. Check the [feature table](/pro/feature-table) and [licensing](/guide/licensing) for the applicable package and tier.
+**Versions checked December 26, 2026:** AG Grid Community `37.0.0`, RevoGrid Core and its React, Vue 3, Angular, and Svelte wrappers `4.35.0`, and the public RevoGrid Pro Trial `4.13.4`. The client-side examples below were tested on the current Community and Core builds on December 25. The Pro steps use documented capabilities. Verify your workflow with the plan and paid packages you will deploy. See the [feature table](/pro/feature-table) and [licensing](/guide/licensing).
 
 If your current AG Grid implementation uses plain row objects and column definitions, your first RevoGrid version can often keep the same row array, map `columnDefs` to `columns`, and replace `rowData` with `source`. Use separate copies of mutable row objects while comparing screens; otherwise edits in one grid can affect the other. After that, migrate editing, validation, renderers, filtering, sorting, selection, export, and advanced grid workflows in controlled steps.
 
@@ -887,11 +887,14 @@ If your AG Grid implementation uses Enterprise features, migrate by user workflo
 | Excel-like editing | Core editing plus Pro spreadsheet workflows. |
 | Row grouping | Core grouping patterns or Pro grouping depending on UX. |
 | Tree data | Core tree pattern or Pro TreeDataPlugin for richer hierarchy controls. |
-| Pivot analytics | [RevoGrid Pivot](/pivot/) and Pivot docs. |
-| Gantt or scheduling | [RevoGrid Gantt](/gantt/) and scheduler pages. |
-| Excel import/export | Pro workbook editing/import/export and XLSX export workflows. Test formulas, typed values, formats, and sheet structure; do not assume full workbook fidelity. |
-| Undo/redo and edit history | Pro history workflows; durable, user-attributed audit trails require your application persistence. |
-| Server-side data | Application-owned pagination/infinite loading; Pro server-query and grouping/Pivot contracts for supported workflows. Not a drop-in AG Grid SSRM adapter. |
+| Pivot analytics | Pro Advanced [Pivot](/pivot/). Rebuild saved report definitions and test totals, drill-down, and opt-in V2 exact-calendar comparisons when a prior period is missing. |
+| Integrated Charts | Use licensed Charts for a [grid-linked chart](https://pro.rv-grid.com/guides/charts/grid-integration/) or Pro Advanced Pivot Charts for a linked Pivot report. Rebuild range bindings, filter scope and chart options. Use the [Node.js SVG renderer](https://pro.rv-grid.com/guides/charts/server-rendering) if the report needs a static chart before hydration. |
+| Gantt, scheduling and Kanban | Pro Advanced modules. Test dependency shifts and calendars in [Gantt](/gantt/), event reassignment and availability in [Scheduler](/jsscheduler), and transitions and work-in-progress limits in [Kanban](/kanban). |
+| Excel import/export | Pro Lite [workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/). Reopen a multi-sheet file and check cross-sheet formulas, named ranges, table references, styles and protected cells. Use formula auditing to trace references. |
+| Batch editing, undo and audit | Pro Lite. Test staged writes and [remote conflict review](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/) against the backend’s revision. Use [external-store history](https://pro.rv-grid.com/guides/data-manage/external-edit-history/) when the store owns writes. Durable audit attribution requires application persistence. |
+| Live collaboration | Pro Lite [Collaborative Editing](https://pro.rv-grid.com/guides/data-manage/collaborative-editing/) is a separately installed beta package. Verify presence, conflicting edits, and permissions with the provider and backend you intend to use. |
+| In-app AI actions | The Pro assistant needs an application interpreter and policy. For supported [Pivot Charts actions](https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/), test preview, cancel and apply with the required modules. [Public Agent Skills](/guide/ai-agents/) help developers check access and APIs during migration. |
+| Server-side data | Application-owned pagination and infinite loading, or Pro server loaders for supported workflows. Translate the query contract and verify export scope independently of the loaded viewport. |
 | Master-detail | RevoGrid master-detail workflows or custom row/detail layouts. |
 
 This is usually where a migration becomes product-specific. RevoGrid Core and AG Grid Community are both MIT; commercial features require the applicable RevoGrid Pro or AG Grid Enterprise license. Check your [RevoGrid plan and license](/guide/licensing), the [feature matrix](/pro/feature-table) and [AG Grid licensing](https://www.ag-grid.com/license-pricing/) before estimating. An existing AG Grid Enterprise license does not convey RevoGrid Pro rights. Get the basic grid running first, then migrate each advanced workflow with a focused acceptance test. If the required workload relies on AG Grid-specific integrated chart configuration, SSRM grouping/pivot state, or an exact Excel export contract, defer cutover until equivalent behavior is proven.
@@ -910,7 +913,7 @@ Feature: Order grouping
 - Export includes the visible grouped structure.
 ```
 
-This is better than writing “replace AG Grid row grouping” because it describes the workflow your users care about.
+Use the [Core 4.35.0 and licensed Pro 4.13.4 workbook results](https://rv-grid.com/benchmarks/spreadsheet-round-trip/typed-rerun-results.json) and [download the verified XLSX](https://rv-grid.com/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) as a fixture for numeric and date types. Repeat the check with the migrated application and the workbooks your users actually open and save. For server reports, compare loaded-row exports with the total authorized filtered result. [Remote grid export](https://pro.rv-grid.com/guides/grid-utilities/grid-remote-export/) · [Complete server Pivot export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/)
 
 ## Step 10: Handle server-side and remote data carefully
 
@@ -924,14 +927,18 @@ Before migration, classify your data strategy:
 | Large local array | Move to `source`, then profile custom renderers and formatting. |
 | Backend pagination | Keep pagination in the app and feed visible rows into RevoGrid. |
 | Infinite loading | Keep a request/cache layer outside the grid and update `source` as pages load. |
-| Remote filtering/sorting | Intercept `beforefilterapply` / `beforesortingapply`, prevent local application, then send the translated query and replace `source` safely. |
+| Remote filtering/sorting | Route header sorting, initial load, saved views, and programmatic changes through the same app query or configured Pro loader. Prevent local application for interactions the backend owns. |
 | Server-side grouping or pivoting | Define a backend contract and migrate that workflow separately. |
 
 Do not copy an AG Grid [`getRows(params)` datasource](https://www.ag-grid.com/javascript-data-grid/server-side-model-datasource/) into a RevoGrid `source`. AG Grid's Client-Side Row Model and Infinite Row Model differ from its Enterprise SSRM. For RevoGrid, see [Server-side data, pagination, sorting and filtering](/guide/server-side-data) and use the explicit query contract for the chosen [Pro server loaders](https://pro.rv-grid.com/guides/server-data-queries/).
 
 Define a backend query model from your business fields; map sort/filter operators and grouping routes to it rather than storing either library's payload verbatim. Validate allowed fields, operators and values on the server. Abort or ignore stale responses when the user changes filters quickly, keep stable IDs across pages, and verify exact totals against source data rather than totals derived from the currently loaded rows. Prevent the built-in local sort and filter when the backend owns those operations, and follow the edit/refresh boundary in Step 5 before applying a remote response.
 
-For saved views, export the AG Grid column order, widths, pinning, sort/filter definitions and selection IDs into a versioned application model. Reconstruct the corresponding RevoGrid columns and filters using [state persistence](/guide/state-persistence); do not feed AG Grid state blobs directly into RevoGrid. Restore selection by record ID when rows are filtered or reordered.
+In Core 4.35.0, `beforesortingapply` covers a [sortable header click](https://github.com/revolist/revogrid/blob/v4.35.0/src/plugins/sorting/sorting.plugin.ts#L48-L55). Use that event and `beforefilterapply` for the relevant UI interactions if your application owns queries. Cancel local application synchronously and dispatch the normalized query. Initial loads, saved-view restores, and programmatic sort changes should call the same query function directly or use the chosen Pro loader’s contract. Avoid separately applying local sort state to a server-owned row window.
+
+For saved views, export the AG Grid column order, widths, pinning, sort/filter definitions and selection IDs into a versioned application model. Reconstruct the corresponding RevoGrid columns and filters using [state persistence](/guide/state-persistence). Restore selection by record ID when rows are filtered or reordered.
+
+Verify this with two requests: restore a saved sort, then change it again before the first response returns. Deliver the first response last and confirm it cannot replace the newest rows. For an edit in flight, reorder the window between edit validation and commit. Check the requested record ID, the visible row values, and the backend write. Repeat with a paste into two independent records and a rejected value.
 
 Do not hide backend state inside cell renderers. Remote data is easier to maintain when request state, cache state, grid state, and row data are separate.
 
