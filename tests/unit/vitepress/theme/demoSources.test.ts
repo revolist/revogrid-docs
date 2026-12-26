@@ -2,18 +2,24 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PRODUCT_CATALOG } from '../../../../commercial/productCatalog';
+import { getDemoPageConfig } from '../../../../.vitepress/theme/demoPageLayout';
 import {
   DEMO_SOURCE_REGISTRY,
   getDemoSources,
   getRegisteredDemoSourcePaths,
 } from '../../../../.vitepress/theme/demoSources';
 
-test('registers four real framework entries for every docs demo', () => {
+test('registers every docs demo with four real framework entries or its explicit link-only implementation', () => {
   assert.deepEqual(
     Object.keys(DEMO_SOURCE_REGISTRY).sort(),
     Object.keys(PRODUCT_CATALOG.demos).sort(),
   );
+  const linkOnly = Object.entries(DEMO_SOURCE_REGISTRY)
+    .filter(([, sources]) => sources === null)
+    .map(([demoId]) => demoId);
+  assert.deepEqual(linkOnly, ['financial-reporting']);
   for (const [demoId, frameworks] of Object.entries(DEMO_SOURCE_REGISTRY)) {
+    if (frameworks === null) continue;
     assert.deepEqual(
       Object.keys(frameworks),
       ['vue', 'ts', 'react', 'angular'],
@@ -34,6 +40,36 @@ test('registers four real framework entries for every docs demo', () => {
       assert.match(entry.documentationUrl, /^\//);
     }
   }
+});
+
+test('financial reporting links the actual docs-local Vue implementation instead of fictitious framework examples', () => {
+  assert.equal(getDemoSources('financial-reporting'), null);
+  const source = new URL(
+    getDemoPageConfig('financial-reporting').implementationUrl,
+  );
+  assert.equal(source.origin, 'https://github.com');
+  assert.equal(
+    source.pathname,
+    '/revolist/revogrid-docs/tree/7202aa909b7414cf01a25c9af843f0f671015f0e/.vitepress/theme/components/financial-reporting',
+  );
+  const path = '../../../../.vitepress/theme/components/financial-reporting/';
+  for (const file of [
+    'FinancialReportingShowcase.vue',
+    'FinancialReporting.vue',
+    'finance/index.ts',
+  ]) {
+    assert.ok(existsSync(new URL(path + file, import.meta.url)), file);
+  }
+  const page = readFileSync(
+    new URL('../../../../demo/financial-reporting.md', import.meta.url),
+    'utf8',
+  );
+  assert.match(
+    page,
+    /components\/financial-reporting\/FinancialReportingShowcase\.vue/,
+  );
+  assert.match(page, /<DemoPageLayout demo-id="financial-reporting"/);
+  assert.match(page, /<FinancialReportingShowcase/);
 });
 
 test('points every source panel file at an existing local source file', () => {

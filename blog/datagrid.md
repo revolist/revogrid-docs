@@ -3,6 +3,7 @@ title: "What Is a Data Grid? Live Example & HTML Table Comparison"
 titleTemplate: false
 description: "Learn what a data grid is, try editing, sorting and filtering a live example, compare it with an HTML table, and build your own JavaScript data grid."
 date: 2025-03-18
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -38,7 +39,7 @@ head:
         "publisher": { "@type": "Organization", "name": "RevoGrid", "url": "https://rv-grid.com/" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rv-grid.com/blog/datagrid" },
         "datePublished": "2025-03-18",
-        "dateModified": "2026-12-25"
+        "dateModified": "2026-12-26"
       }
 ---
 
@@ -51,7 +52,7 @@ A **data grid (datagrid)** is an interactive table of rows and columns. It lets 
 
 Developers use data grid components for inventory management, administration panels, financial tools, project planning, and spreadsheet-like applications.
 
-**Quick decision:** Use an HTML table for a report that people mostly read. Choose a data grid if users update records repeatedly, need spreadsheet-style navigation, or work with large datasets.
+**Quick decision:** Use an HTML table for a report people mostly read. Start with a grid when they need to edit cells, move through them with the keyboard, or work on many rows without leaving the view.
 
 [Compare a data grid and an HTML table](#Data-Grid-vs-Data-Table) · [Copy a working JavaScript example](#JavaScript-Data-Grid-Example)
 

@@ -95,6 +95,6 @@ For a working example with save conflict recovery, see how to [mount an editable
 - [Advanced Configuration](/guide/advanced-configuration)
 - [Grid Performance and Virtualization](/guide/performance)
 
-If you are choosing a library, [compare React data grids](/blog/top-5-react-datagrid-libraries-2026) by features, integration and licensing.
+[Compare React data grids](/blog/top-5-react-datagrid-libraries-2026) by editing, Excel support, and licensing.
 
 <!--@include: ./_examples.md-->

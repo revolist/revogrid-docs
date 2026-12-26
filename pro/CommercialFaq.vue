@@ -5,6 +5,7 @@
     class="commercial-faq"
     :section="section"
     :heading-anchor="headingAnchor"
+    :article-layout="isArticle"
     answers-are-html
   >
     <template v-if="$slots.heading" #heading><slot name="heading" /></template>
@@ -35,6 +36,11 @@ const props = withDefaults(
   { data: undefined, id: 'commercial-faq' },
 );
 const { frontmatter } = useData();
+const isArticle = computed(
+  () =>
+    frontmatter.value.pageClass?.split(/\s+/).includes('blog-article-page') ??
+    false,
+);
 const slots = useSlots();
 const faq = computed(() => {
   const source =

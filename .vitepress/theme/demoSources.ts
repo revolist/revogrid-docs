@@ -2233,11 +2233,18 @@ const workbookSource = (
   ],
 });
 
-export const DEMO_SOURCE_REGISTRY: Record<
-  DemoId,
-  Record<DemoSourceFramework, DemoSourceEntry>
-> = {
+// Full framework examples live in revogrid-demos. The financial reporting
+// application instead lives in the docs repository and links its real Vue
+// implementation through DemoPageLayout's GitHub action.
+type DemoSourceRegistry = {
+  [Id in DemoId]: Id extends 'financial-reporting'
+    ? null
+    : Record<DemoSourceFramework, DemoSourceEntry>;
+};
+
+export const DEMO_SOURCE_REGISTRY: DemoSourceRegistry = {
   ...advancedGridSources,
+  'financial-reporting': null,
   'excel-workbook': {
     vue: workbookSource('vue', 'Vue', 'workbook.vue'),
     ts: workbookSource('ts', 'TypeScript', 'workbook.ts'),
@@ -4925,12 +4932,15 @@ export const DEMO_SOURCE_REGISTRY: Record<
   },
 };
 
-export const getDemoSources = (demoId: DemoId) => DEMO_SOURCE_REGISTRY[demoId];
+export const getDemoSources = <Id extends DemoId>(demoId: Id) =>
+  DEMO_SOURCE_REGISTRY[demoId];
 export const loadDemoSource = (source: DemoSourceFile): Promise<string> =>
   source.load();
 export const getRegisteredDemoSourcePaths = () =>
   Object.values(DEMO_SOURCE_REGISTRY).flatMap((group) =>
-    Object.values(group).flatMap((entry) =>
-      entry.files.map((item) => item.path),
-    ),
+    group
+      ? Object.values(group).flatMap((entry) =>
+          entry.files.map((item) => item.path),
+        )
+      : [],
   );

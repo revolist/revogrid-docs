@@ -6,7 +6,7 @@ cardTitle: "Weighted averages and running totals"
 date: 2026-12-01
 author: RevoGrid Team
 category: Pivot
-dateModified: 2026-12-09
+dateModified: 2026-12-26
 publicationOrder: 6
 tags:
   - Pivot Table
@@ -181,6 +181,23 @@ These are portable-report measures, so their calculation uses `fieldId`. A nativ
 The second percentage is `(60 - 190) / 190`. Q1's comparison is `null`, not a decline of 100%. The example disables the grand-total row for this period-comparison view because a “change from previous grand total” does not answer the question shown by the table.
 
 Sequence calculations require an intentional analytical order. The fixture supplies Q1 before Q2 with unambiguous period keys and asserts the resulting sequence. Localized display labels such as “January” and “February,” or a user's presentation sort, are not a substitute for defining the business calendar. Supply and verify the desired ordering when adapting the report to months, fiscal periods or multiple years.
+
+## Compare exact calendar months when data has gaps
+
+In Pivot 4.13.4, a local V2 report can match the exact prior calendar period. Put a month-start field with ISO civil dates such as `2026-06-01` on the row axis. On a revenue measure in a portable V2 report, use this calculation:
+
+```js
+const monthOverMonth = {
+  type: 'differenceFrom',
+  axis: 'rows',
+  fieldId: 'monthStart',
+  base: { kind: 'previousCalendarPeriod', unit: 'month' },
+};
+```
+
+With April revenue of 50 and June revenue of 80, June's result is `null` if May is missing. In the same ordered report, `base: 'previous'` compares June with April and yields 30. Add May with an explicit zero and the exact calendar comparison yields 80. Decide whether an absent period means missing data or whether your data preparation should supply a zero.
+
+Use `field` instead of `fieldId` in a native `PivotConfig`. When passing a portable V2 report to the headless controller, set `reportVersion: 2`. For database-owned analytics, verify that your engine supports the calculation. The SQLite reference rejects exact calendar comparisons in server analytical requests. See [the V2 report guide](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications/) and [calculation configuration](https://pro.rv-grid.com/guides/pivot/concepts/calculations/).
 
 ## Run the calculations in Node.js
 

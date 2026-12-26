@@ -4,6 +4,8 @@ description: Build a hierarchical income statement from double-entry journals, r
 date: 2026-12-23
 author: RevoGrid Team
 category: Data Grid
+image: /blog/build-financial-reporting-application-javascript.webp
+imageAlt: Profit and loss statement with an advertising variance and its supporting transactions
 tags:
   - Financial Reporting
   - TypeScript

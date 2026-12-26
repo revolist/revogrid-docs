@@ -5,6 +5,7 @@ image: "/blog/nextjs-editable-data-table/initial.png"
 imageAlt: "Next.js order editor with twenty synthetic rows and Save and Cancel controls."
 outline: deep
 date: 2026-11-10
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags: ["Next.js", "React", "Data Grid", "Editing", "TypeScript"]
@@ -59,7 +60,7 @@ NEXT_TELEMETRY_DISABLED=1 pnpm build
 DEMO_ACTIONS=1 NEXT_TELEMETRY_DISABLED=1 pnpm start
 ```
 
-Open **http://127.0.0.1:49302**. `pnpm dev` runs development mode; `pnpm test` runs the focused model/database checks. The verified stack is Next.js **16.4.6**, React/React DOM **19.2.7**, RevoGrid Core/React wrapper **4.31.4**, Revo UI **4.0.6**, and TypeScript **5.9.3**, tested on Node **24.22.1**. The source and lockfile are included.
+Open **http://127.0.0.1:49302**. `pnpm dev` runs development mode; `pnpm test` runs the focused model/database checks. The starter pins Next.js **16.4.6**, React/React DOM **19.2.7**, RevoGrid Core/React wrapper **4.35.0**, Revo UI **4.13.4**, and TypeScript **5.9.3**, tested on Node **24.22.1**. The source and lockfile are included.
 
 `pnpm seed` resets only this example's synthetic database. Normal restarts preserve existing rows in `.data/orders.sqlite`. `DEMO_ACTIONS=1` enables the reset and external-writer controls on loopback; omit it when those controls are unwanted. This tutorial has a fixed server-owned demo workspace and no login. A public deployment needs its own authenticated scope and durable database hosting.
 
@@ -156,7 +157,7 @@ RevoGrid’s [React documentation](https://rv-grid.com/guide/react/) recommends 
 Install the wrapper in your Next.js application:
 
 ```sh
-pnpm add @revolist/react-datagrid@4.31.4 @revolist/revogrid@4.31.4
+pnpm add @revolist/react-datagrid@4.35.0 @revolist/revogrid@4.35.0
 ```
 
 The actual binding lives in `app/OrdersGrid.tsx` in the source download. Columns are created once, and the grid edits a stable draft source. The central binding uses the wrapper's typed events:

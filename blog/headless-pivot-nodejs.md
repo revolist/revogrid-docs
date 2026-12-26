@@ -4,7 +4,7 @@ description: "Build a headless Pivot table in Node.js, calculate regional sales,
 excerpt: "Four orders become a regional sales report. Run the same calculation in a Node job, a downloadable workbook, and a custom report preview."
 cardTitle: "Run Pivot reports without a browser"
 date: 2026-11-27
-dateModified: 2026-12-09
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Pivot
 publicationOrder: 10
@@ -202,6 +202,23 @@ const next = createPivotController({ report: restored, source: authorizedRows })
 The application still resolves the authorized source and any runtime bindings. A saved report is not permission to access a field, tenant or database. Store your application's dataset version or job watermark separately when the output needs an audit trail.
 
 If a report comes from an untrusted user, apply your field and operation policy as well as parser validation. A structurally valid report can still request work that your product should not expose.
+
+### Restore an opt-in V2 report
+
+The runnable job above uses V1. For a local report that needs [exact calendar comparisons](/blog/javascript-pivot-calculations#Compare-exact-calendar-months-when-data-has-gaps), round-trip a V2 definition explicitly:
+
+```js
+import { createPivotController, parsePivotReport } from '@revolist/pivot/headless';
+
+const report = parsePivotReport(savedJson, { version: 2 });
+const controller = createPivotController({
+  reportVersion: 2,
+  report,
+  source: authorizedRows,
+});
+```
+
+Use the same refresh and disposal steps as in the V1 job. Persist the V2 JSON through your application's storage. The library's saved-report envelope helpers accept V1. Match the reader and writer versions when restoring a report. See the [portable report guide](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications/).
 
 ## Where headless Pivot fits
 

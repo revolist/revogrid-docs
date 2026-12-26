@@ -5,6 +5,7 @@ import {
   featureInterestGroup,
 } from './interestTaxonomy';
 import { hasAnalyticsConsent } from './analyticsConsent';
+import { getExcelLandingCta } from './excelLandingAnalytics';
 
 let recentInterest: ReturnType<typeof classifyInterestScreen> | undefined;
 export const getRecentInterest = () => recentInterest;
@@ -130,6 +131,21 @@ export function installInterestAnalytics() {
         : null;
     lastInput = lastInputGrid ? Date.now() : 0;
   };
+  const excelCta = (event: MouseEvent) => {
+    const cta = getExcelLandingCta(event, current, location.origin);
+    if (!cta || !hasAnalyticsConsent(document.cookie)) return;
+    const context = {
+      ...classifyInterestScreen(current),
+      feature_id: 'excel-import-export',
+      feature_group: featureInterestGroup('excel-import-export'),
+      interest_category: 'grid_feature',
+    };
+    emit(
+      'feature_interest',
+      { ...context, interest_stage: cta.stage, action_status: 'requested' },
+      cta.action,
+    );
+  };
   const click = (event: MouseEvent) => {
     if (!event.isTrusted || !(event.target instanceof Element)) return;
     const demoAction =
@@ -219,6 +235,9 @@ export function installInterestAnalytics() {
       };
     if (!context) return;
     if (hasAnalyticsConsent(document.cookie)) rememberInterest(context);
+    // The capture-phase CTA event records intent without changing existing
+    // last-interest attribution. Suppress only the duplicate generic event.
+    if (getExcelLandingCta(event, current, location.origin)) return;
     emit(
       'feature_interest',
       {
@@ -269,6 +288,8 @@ export function installInterestAnalytics() {
   };
   document.addEventListener('click', click);
   // The rendered route remains the source while the router loads the next page.
+  document.addEventListener('click', excelCta, true);
+  document.addEventListener('auxclick', excelCta, true);
   document.addEventListener('click', ganttLink, true);
   document.addEventListener('auxclick', ganttLink, true);
   document.addEventListener('pointerdown', input, true);
@@ -282,6 +303,8 @@ export function installInterestAnalytics() {
     view,
     stop() {
       document.removeEventListener('click', click);
+      document.removeEventListener('click', excelCta, true);
+      document.removeEventListener('auxclick', excelCta, true);
       document.removeEventListener('click', ganttLink, true);
       document.removeEventListener('auxclick', ganttLink, true);
       document.removeEventListener('pointerdown', input, true);

@@ -8,7 +8,7 @@ faq:
     - q: Can a React Pivot Table handle 350,000 rows in the browser?
       a: Yes, for data shapes and devices that fit a client-side model. Run the included browser benchmark and use the server engine when measured latency or memory misses your target.
     - q: How do I export the Pivot result to Excel?
-      a: Generate UTF-8 CSV from the committed Pivot columns, body source, and pinned grand-total rows. Add a native XLSX provider when workbook-specific structure or styling is required.
+      a: Generate UTF-8 CSV from the committed Pivot result as shown here, or use the Pivot plugin’s report XLSX exporter for an Excel file with numeric values and supported measure formats.
     - q: Why not build the Pivot with nested React components?
       a: React should own the product shell and state while RevoGrid virtualizes the high-frequency analytical viewport, limiting reconciliation and DOM work to the visible grid surface.
     - q: Does this work with Next.js App Router?
@@ -68,7 +68,7 @@ head:
         "description": "Build a typed React pivot table with drag-and-drop fields, totals, a custom aggregation, a linked chart, Excel-friendly CSV export, saved state, and a 350,000-row benchmark.",
         "image": "https://rv-grid.com/img/react-pivot-table-large-datasets.webp",
         "datePublished": "2026-08-06",
-        "dateModified": "2026-08-06",
+        "dateModified": "2026-12-26",
         "author": { "@type": "Organization", "name": "RevoGrid" },
         "publisher": { "@type": "Organization", "name": "RevoGrid", "url": "https://rv-grid.com/" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rv-grid.com/blog/react-pivot-table-large-datasets" },
@@ -561,7 +561,7 @@ Export the generated Pivot model, not the original records. The visible model co
 
 `exportVisiblePivotToCsv` flattens grouped headers into readable paths and accepts a UTF-8 BOM. That produces a dependable CSV download for Microsoft Excel, Google Sheets, Numbers, and data pipelines.
 
-CSV is the correct default for this tutorial because it proves the Pivot-specific result faithfully. Use RevoGrid Pro's Excel export provider when the acceptance criteria require a native `.xlsx` workbook with workbook metadata, styled cells, multiple sheets, formulas, or Excel-specific number formats. Treat that as a separate workbook-rendering layer and test the exact Pivot header and total fidelity your product needs.
+The runnable sample uses CSV. For an Excel report, the Pivot plugin's `exportXlsx()` provides workbook bytes for the loaded logical result and preserves numeric values and supported native Excel measure formats. It exports a report as worksheet data. Use a separate workbook authoring flow if your users require an editable native Excel PivotTable, workbook formulas, or custom workbook structure. See [Pivot report exports](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/).
 
 Microsoft documents a worksheet limit of 1,048,576 rows and separate PivotTable/PivotChart constraints that depend heavily on available memory. A browser Pivot and an Excel workbook also have different memory models, so “Excel can hold the rows” is not a browser performance guarantee. See [Excel specifications and limits](https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3).
 
@@ -619,6 +619,8 @@ Choose RevoGrid's server-side Pivot model when:
 The client still owns field configuration and renders the returned analytical model. The server owns filtering, grouping, aggregation, paging, and drill-down requests. This is a workflow decision, not a failure of virtualization: virtualization reduces rendered DOM, while remote analytics reduces client computation and data transfer.
 
 Across the React Pivot market, this division is familiar. AG Grid documents both [client-side Pivot UI](https://www.ag-grid.com/react-data-grid/pivoting/) and [server-side Pivot requests](https://www.ag-grid.com/react-data-grid/server-side-model-pivoting/); MUI X describes a controlled [Rows/Columns/Values Pivot model](https://mui.com/x/react-data-grid/pivoting/); Syncfusion documents [virtual scrolling for React Pivot Table](https://ej2.syncfusion.com/react/documentation/pivotview/virtual-scrolling); and Flexmonster positions its [Pivot component](https://www.flexmonster.com/doc/) around embedded analytical reports. The consistent lesson is to evaluate the engine, field UI, persistence, chart/export workflow, and data-loading model together—not as isolated checkboxes.
+
+For a server-backed version of this app, request [a complete filtered export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) from an adapter that advertises `fullExport`. If a user filters to one region and exports while viewing page two, the workbook should include the entire authorized filtered result.
 
 ## 10. Integrate the Pivot Table with Next.js
 

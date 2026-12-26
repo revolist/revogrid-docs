@@ -12,8 +12,8 @@
     "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
-    "@revolist/react-datagrid": "4.34.0",
-    "@revolist/revogrid": "4.34.0",
+    "@revolist/react-datagrid": "4.35.0",
+    "@revolist/revogrid": "4.35.0",
     "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.13.4",
     "@revolist/scheduler": "npm:@revolist/scheduler-trial@4.13.4",
     "react": "18.3.1",

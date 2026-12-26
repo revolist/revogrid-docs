@@ -1,8 +1,7 @@
 ---
-title: Best React Chart Library for BI Dashboards (2026)
+title: Best React Chart Library for BI Dashboards (2027)
 titleTemplate: false
-description: 'Compare 7 React chart libraries for BI dashboards: Recharts, Chart.js, ECharts, Highcharts,
-  Plotly.js, MUI X, and RevoGrid. See features and trade-offs.'
+description: 'Compare 7 React chart libraries for 2027, from Recharts and Chart.js to integrated BI reporting. See current versions, licenses, trade-offs and live React examples.'
 outline: deep
 faq:
   heading: Frequently asked questions
@@ -22,10 +21,14 @@ faq:
     - q: "Which libraries have permissively licensed chart engines?"
       a: >-
         Recharts, Chart.js, and Plotly.js use MIT licenses; Apache ECharts uses Apache-2.0. MUI X Charts Community is MIT, while its Pro and Premium packages are commercial. RevoGrid Charts is commercial, and Highcharts requires commercial licensing for business use. Check the actual engine, wrapper, plugins, and any grid integration you intend to distribute. <a href="https://recharts.github.io/">Recharts</a> · <a href="https://github.com/chartjs/Chart.js/blob/master/LICENSE.md">Chart.js</a> · <a href="https://github.com/plotly/plotly.js">Plotly</a> · <a href="https://echarts.apache.org/en/download.html">ECharts</a> · <a href="https://mui.com/x/introduction/licensing/">MUI</a> · <a href="https://pro.rv-grid.com/guides/charts/installation/">RevoGrid</a> · <a href="https://www.highcharts.com/education/">Highcharts</a>
+    - q: "Which React chart library should I use for an Excel-like reporting dashboard?"
+      a: >-
+        Evaluate the full grid, chart, and reporting integration rather than a standalone chart library alone. RevoGrid Charts with Pivot and MUI X Premium both have documented grid-connected reporting paths; Highcharts Dashboards supports coordinated components. Verify user-controlled grouping, drill-down, source records, export scope, and licensing with your own dataset.
     - q: "Which React chart library is fastest?"
       a: >-
         This comparison does not establish a fastest library. Measure the same dashboard workload, including queries, aggregation, chart updates, interaction, memory, and export. A result for one renderer, chart type, or dataset is not a universal ranking.
 date: '2026-10-16'
+dateModified: '2026-12-26'
 author: RevoGrid Team
 category: Charts & Analytics
 image: /blog/react-chart-library/cover.png
@@ -51,11 +54,10 @@ head:
     content: article
 - - meta
   - property: og:title
-    content: Best React Chart Library for BI Dashboards (2026)
+    content: Best React Chart Library for BI Dashboards (2027)
 - - meta
   - property: og:description
-    content: 'Compare 7 React chart libraries for BI dashboards: Recharts, Chart.js, ECharts, Highcharts,
-      Plotly.js, MUI X, and RevoGrid. See features and trade-offs.'
+    content: 'Compare 7 React chart libraries for 2027, from Recharts and Chart.js to integrated BI reporting. See current versions, licenses, trade-offs and live React examples.'
 - - meta
   - property: og:url
     content: https://rv-grid.com/blog/best-react-chart-library
@@ -67,17 +69,16 @@ head:
     content: '2026-10-16'
 - - meta
   - property: article:modified_time
-    content: '2026-10-16'
+    content: '2026-12-26'
 - - meta
   - name: twitter:card
     content: summary_large_image
 - - meta
   - name: twitter:title
-    content: Best React Chart Library for BI Dashboards (2026)
+    content: Best React Chart Library for BI Dashboards (2027)
 - - meta
   - name: twitter:description
-    content: 'Compare 7 React chart libraries for BI dashboards: Recharts, Chart.js, ECharts, Highcharts,
-      Plotly.js, MUI X, and RevoGrid. See features and trade-offs.'
+    content: 'Compare 7 React chart libraries for 2027, from Recharts and Chart.js to integrated BI reporting. See current versions, licenses, trade-offs and live React examples.'
 - - script
   - type: application/ld+json
     id: react-bi-charts-article-schema
@@ -86,11 +87,11 @@ head:
       "@context": "https://schema.org",
       "@type": "Article",
       "@id": "https://rv-grid.com/blog/best-react-chart-library#article",
-      "headline": "Best React Chart Library for BI Dashboards: 7 Libraries Compared",
+      "headline": "Best React Chart Library for BI Dashboards in 2027: 7 Libraries Compared",
       "image": "https://rv-grid.com/blog/react-chart-library/cover.png",
-      "description": "Compare 7 React chart libraries for BI dashboards: Recharts, Chart.js, ECharts, Highcharts, Plotly.js, MUI X, and RevoGrid. See features and trade-offs.",
+      "description": "Compare 7 React chart libraries for 2027, from Recharts and Chart.js to integrated BI reporting. See current versions, licenses, trade-offs and live React examples.",
       "datePublished": "2026-10-16",
-      "dateModified": "2026-10-16",
+      "dateModified": "2026-12-26",
       "inLanguage": "en",
       "author": {
         "@type": "Organization",
@@ -128,6 +129,8 @@ head:
 import LibraryChooser from './react-chart-library/LibraryChooser.vue'
 import ReactChartExample from './react-chart-library/ReactChartExample.vue'
 import CommercialFaq from '../pro/CommercialFaq.vue'
+import { Button as UiButton } from '@revolist/ui/vue'
+import '@revolist/ui/styles.css'
 import { hasAnalyticsConsent } from '../.vitepress/theme/analyticsConsent'
 import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics'
 
@@ -141,9 +144,11 @@ function trackPivotCta(event, actionId) {
 }
 </script>
 
-# Best React Chart Library for BI Dashboards: 7 Libraries Compared
+# Best React Chart Library for BI Dashboards in 2027: 7 Libraries Compared
 
-**Start with Recharts for a conventional React dashboard, ECharts or Plotly.js for specialized analysis, and a grid-connected stack when users need to change the report itself.** The best choice depends on the workflow, the React integration, and the package tiers you need.
+<a id="Best-React-Chart-Library-for-BI-Dashboards-7-Libraries-Compared"></a>
+
+**Start with RevoGrid Charts for grid-connected reporting, Recharts for a conventional React dashboard, and ECharts or Plotly.js for specialized analysis.** The best choice depends on the workflow, the React integration, and the package tiers you need.
 
 A useful BI dashboard connects the revenue trend, regional breakdown, and records behind the numbers. Selecting a region or period should keep those views consistent. That reporting workflow is the basis for this comparison of seven libraries.
 
@@ -160,33 +165,32 @@ Choose a workflow to narrow the shortlist. Each card links to the detailed evalu
 
 <LibraryChooser />
 
-<details>
-<summary>Compare all seven integrations and licensing boundaries</summary>
+### React chart library comparison: current packages and licenses
 
+Versions below were checked against public npm registry metadata on December 25, 2026. They are a reproducible snapshot for planning a 2027 project, not a prediction of future releases.
 
-| Library | Start here when… | React integration | Licensing boundary |
-| --- | --- | --- | --- |
-| **Recharts** | You want composable charts for a React product dashboard. | React components. | [MIT][recharts]. |
-| **Chart.js** | You want Canvas-based charts and will own the reporting logic. | Commonly through [react-chartjs-2][react-chartjs]. | Chart.js is [MIT][chartjs-license]. |
-| **Apache ECharts** | You need a broad visualization toolkit, data transforms, and renderer choice. | JavaScript engine integrated with React's lifecycle or an adapter. | [Apache-2.0][echarts-license]. |
-| **Highcharts** | You need a commercial charting ecosystem with documented accessibility and dashboard tools. | Official [Highcharts React][highcharts-react] integration. | Commercial licensing for business use; check the products covered. |
-| **Plotly.js** | Statistical, scientific, or multidimensional analysis is central to the application. | [react-plotly.js][plotly-react]. | Plotly.js is [MIT][plotly-repo]; commercial Plotly offerings are separate. |
-| **MUI X Charts** | Your application uses Material UI, particularly with MUI's premium reporting components. | React components. | [Community is MIT; Pro and Premium are commercial][mui-licensing]. |
-| **RevoGrid Charts** | Charts need to work independently today and connect to Pivot reporting when required. | React component from `@revolist/react-charts`. | [Commercial chart engine][revo-install]; confirm the required Pivot entitlements separately. |
+| Library | Start here when… | Version checked | React integration | Licensing boundary |
+| --- | --- | --- | --- | --- |
+| **RevoGrid Charts** | Charts need to work independently today and connect to Pivot reporting when required. | React wrapper [4.13.4](https://www.npmjs.com/package/@revolist/react-charts/v/4.13.4); matching engine dependency | React component from `@revolist/react-charts`. | [Commercial chart engine][revo-install]; confirm the required Pivot entitlements separately. |
+| **Recharts** | You want composable charts for a React product dashboard. | [3.11.3](https://www.npmjs.com/package/recharts/v/3.11.3) | React components. | [MIT][recharts]. |
+| **Chart.js** | You want Canvas-based charts and will own the reporting logic. | [4.6.4](https://www.npmjs.com/package/chart.js/v/4.6.4); wrapper [6.0.2](https://www.npmjs.com/package/react-chartjs-2/v/6.0.2) | [react-chartjs-2][react-chartjs]. | Both MIT. |
+| **Apache ECharts** | You need a broad visualization toolkit, data transforms, and renderer choice. | [6.1.0](https://www.npmjs.com/package/echarts/v/6.1.0) | JavaScript engine integrated with React's lifecycle or an adapter. | [Apache-2.0][echarts-license]. |
+| **Highcharts** | You need a commercial charting ecosystem with documented accessibility and dashboard tools. | [13.1.1](https://www.npmjs.com/package/highcharts/v/13.1.1); React [5.5.0](https://www.npmjs.com/package/@highcharts/react/v/5.5.0) | Official [@highcharts/react][highcharts-react]. | Commercial licensing for business use; check the products covered. |
+| **Plotly.js** | Statistical, scientific, or multidimensional analysis is central to the application. | [4.4.0](https://www.npmjs.com/package/plotly.js/v/4.4.0); wrapper [4.1.0](https://www.npmjs.com/package/react-plotly.js/v/4.1.0) | [react-plotly.js][plotly-react]. | Both MIT; commercial Plotly offerings are separate. |
+| **MUI X Charts** | Your application uses Material UI, particularly with MUI's premium reporting components. | [9.20.0](https://www.npmjs.com/package/@mui/x-charts/v/9.20.0) | React components. | [Community is MIT; Pro and Premium are commercial][mui-licensing]. |
 
-</details>
+{tabindex="0" aria-label="React chart libraries by reporting workflow, package and license"}
+
+Compare the cost of the **complete reporting workflow**, not only the chart package: grid or Pivot licenses, adapter compatibility, accessibility work, data aggregation and export. A free renderer can be a great choice for a fixed dashboard and still require substantial application code for ad-hoc reporting. Check the package peer dependencies against your React version before installing.
+
 
 **[Run the React example](#try-the-reporting-workflow)** to filter a sales Pivot table and drill into its linked Pivot Chart.
-
-For a straightforward React dashboard, we would usually evaluate **Recharts first**. For a more specialized open-source visualization toolkit, we would shortlist **Apache ECharts or Plotly.js**. For users who need to change report dimensions and inspect the data behind charts, we would compare **RevoGrid Charts with Pivot, MUI's Premium integration, and Highcharts' dashboard stack**.
-
-The sections below explain the trade-offs behind those recommendations.
 
 ### How this comparison was prepared
 
 **Disclosure:** RevoGrid publishes this article and develops RevoGrid Charts. The recommendations are organized around application requirements, including situations where another library is the better fit.
 
-**Documentation reviewed: October 16, 2026.** This is a documentation-based architecture and feature comparison, using one reference dashboard. It is not a benchmark, a report of seven tested implementations, or a claim that every chart type supports every capability. Edition, module, and integration boundaries matter.
+**Last reviewed: December 25, 2026.** We checked published package metadata, official documentation and licensing guidance, and the source of the two RevoGrid examples on this page. The comparison uses a shared reference dashboard and links to the vendors' own examples. It is not a benchmark or a report of seven independently implemented and tested dashboards; the commercial engine was not independently installed for this review. Edition, module, and integration boundaries matter.
 
 ## Compare the same BI dashboard across libraries
 
@@ -213,12 +217,12 @@ The React grid and Pivot Chart share a report built from **18 fictional order li
   <template #fallback><p>Loading the interactive sales report…</p></template>
 </ClientOnly>
 
-<p>
-  <a class="rg-btn" href="/trial?source=best-react-chart-library" @click="trackPivotCta('demo_trial_click', 'try_pivot_charts')">Try Pivot Charts free</a>
-</p>
+<div class="chart-example-actions">
+  <UiButton href="/trial?source=best-react-chart-library" @click="trackPivotCta('demo_trial_click', 'try_pivot_charts')">Try Pivot Charts free</UiButton>
+</div>
 
-<details @toggle="$event.currentTarget.open && trackPivotCta('demo_implementation_open', 'view_react_source')">
-<summary>View React source</summary>
+<details class="rv-disclosure chart-source" @toggle="$event.currentTarget.open && trackPivotCta('demo_implementation_open', 'view_react_source')">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View React source</summary>
 
 <<< @/blog/react-chart-library/SalesPivotChart.tsx
 
@@ -228,7 +232,76 @@ The React component renders `<RevoGrid>` from `@revolist/react-datagrid` and `<P
 
 These requirements prevent misleading feature comparisons. A synchronized tooltip is useful, but it is not cross-filtering. A click callback can initiate drill-down, but the application may still need to construct and authorize the query.
 
-## 1. Recharts: a natural starting point for React product dashboards {#recharts}
+## 1. RevoGrid Charts: standalone charts with a path to Pivot reporting {#revogrid}
+
+[RevoGrid Charts](/charts/) is a standalone JavaScript and TypeScript chart library. You can use it without a data grid and connect it to [RevoGrid Pivot](/pivot/) for a report-driven workflow.
+
+**Our recommended fit:** applications in which users need to move between a visual summary, configurable report dimensions, and more detailed analytical views.
+
+### Try a standalone React chart
+
+Compare actual monthly revenue with the target and forecast. Hover or focus a chart mark to inspect its value.
+
+<ClientOnly>
+  <ReactChartExample standalone />
+  <template #fallback><p>Loading the standalone React chart…</p></template>
+</ClientOnly>
+
+To run it in your app, [configure package access and install the React wrapper](#React-integration-and-package-access). Pass your data and field mapping to `RevoChart`:
+
+<details class="rv-disclosure chart-source">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View standalone chart source</summary>
+
+<<< @/blog/react-chart-library/StandaloneRevenueChart.tsx
+
+</details>
+
+[Explore more chart types in the interactive gallery](/charts/#chart-gallery), or [return to the linked report example](#try-the-reporting-workflow).
+
+### Keep Charts and Pivot responsibilities separate
+
+The [standalone Charts package][revo-overview] supplies visualization and local chart interactions. Its [shared tools][revo-tools] cover features such as navigation, annotations, selection, linking, and exports, with support depending on the chart type and renderer.
+
+For an editable dashboard, [grid-connected Charts](https://pro.rv-grid.com/guides/charts/grid-integration/) can follow filters, sorting or a selected range. A user can also [open the source cell editor from a bar](https://pro.rv-grid.com/guides/charts/edit-grid-records/). This works with Core and licensed Charts access. Pro Lite includes in-cell visuals such as sparklines and bullet charts. [Pro Advanced](/pro/feature-table) includes Pivot Charts for report-driven views.
+
+[Pivot Charts][revo-pivot-charts] adds the reporting connection: chart data derived from the Pivot result, drill-down, synchronization, and the optional chart-editing UI.
+
+The [Pivot Charts AI assistant](https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/) can preview changes to a chart configuration before users apply them. Connect the assistant to your application's API client to enable those actions.
+
+For the sales dashboard, this matters when a user wants to change the report itself—for example, moving from revenue by region to revenue by region and product—rather than merely selecting a point in a fixed chart.
+
+A linked chart follows committed Pivot changes. That gives the report and chart a documented connection instead of requiring the application to infer analytical meaning from displayed grid cells.
+
+The distinction is not that other libraries cannot build this experience. MUI and Highcharts also have documented integration paths. RevoGrid's proposition is its particular combination of standalone charting and Pivot-based reporting within the RevoGrid ecosystem.
+
+### React integration and package access
+
+The React wrapper checked here (4.13.4) declares React and React DOM `^19.2.0` as peer dependencies. The React wrapper is available on public npm. Its chart engine is commercial and requires licensed read access to GitHub Packages.
+
+Follow the [engine access instructions][revo-install] to configure the `@revolist` scope and package-read token in your project's `.npmrc`. Then install the public wrapper by its npm tarball URL. Its dependency brings in the matching engine from GitHub Packages.
+
+<details class="rv-disclosure chart-source">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View the React wrapper install command</summary>
+
+```sh
+pnpm add https://registry.npmjs.org/@revolist/react-charts/-/react-charts-4.13.4.tgz
+```
+
+</details>
+
+The tarball is pinned to the same public wrapper version used by the documentation examples. A licensed installation also resolves its matching commercial engine dependency. See the [framework guide][revo-wrappers] for registry configuration and component options.
+
+[Server-rendered Charts](https://pro.rv-grid.com/guides/charts/server-rendering/) generate SVG in Node.js. Use the SVG in server-rendered pages, static sites, or reports.
+
+### What remains your responsibility
+
+Your application still owns authentication, authorization, trusted queries, and persistence of business records. A library's server-side contracts are not a hosted query service.
+
+Export scope also needs a product decision. RevoGrid's [standalone export documentation][revo-export] distinguishes the visible view from canonical chart data already loaded into the controller. An “all” chart-data export does not fetch every unloaded transaction from your backend.
+
+**Choose RevoGrid Charts with Pivot when** the reporting workspace is the central requirement. **Choose a simpler alternative when** you only need a few React charts, have no Pivot workflow, and prefer a permissively licensed public npm package.
+
+## 2. Recharts: a natural starting point for React product dashboards {#recharts}
 
 **[Explore interactive examples ↗](https://recharts.github.io/en-US/examples/)** — Try synchronized charts or a brush, then identify which interactions your application must supply.
 
@@ -242,11 +315,13 @@ Recharts also provides real coordination features. Compatible charts using the s
 
 The boundary is the reporting layer. Do not treat tooltip synchronization as a server query, pivot engine, or transaction explorer. You still need to define how a selection changes filters, totals, and the detail table.
 
+Recharts also documents a [theming API][recharts-theming] for shared chart styling, including light and dark themes. Evaluate whether this fits your product's design system instead of styling each chart independently.
+
 Accessibility deserves an implementation review rather than an assumption based on SVG. Recharts documents an [`accessibilityLayer`][recharts-accessibility], enabled by default from version 3, that adds roles, labels, and keyboard controls.
 
 **Choose Recharts when** JSX composition and control over the surrounding dashboard are your priorities. **Evaluate another option first when** your core requirement is an integrated, user-configurable reporting workspace rather than chart components.
 
-## 2. Chart.js: Canvas charts with application-owned reporting {#chartjs}
+## 3. Chart.js: Canvas charts with application-owned reporting {#chartjs}
 
 **[Explore interactive examples ↗](https://www.chartjs.org/docs/latest/samples/bar/vertical.html)** — Add a dataset or randomize values to see configuration-driven updates.
 
@@ -264,7 +339,7 @@ The important accessibility boundary is explicit in its documentation: Canvas co
 
 **Choose Chart.js when** you prefer Canvas and a configuration-driven chart layer. **Look elsewhere first when** detailed keyboard exploration or a ready-made reporting workspace is the primary requirement and you do not want to assemble those layers yourself.
 
-## 3. Apache ECharts: a broad toolkit for analytical dashboards {#echarts}
+## 4. Apache ECharts: a broad toolkit for analytical dashboards {#echarts}
 
 **[Explore interactive examples ↗](https://echarts.apache.org/examples/en/index.html)** — Open a relevant chart and edit its configuration to match your data shape.
 
@@ -284,11 +359,11 @@ ECharts documents renderer trade-offs, [ARIA descriptions and decals][echarts-ac
 
 **Choose ECharts when** you need a configurable visualization toolkit under Apache-2.0. **Choose a more React-centric alternative when** your chart requirements are modest and your team strongly prefers composing the visualization through React components.
 
-## 4. Highcharts: a commercial charting and dashboard ecosystem {#highcharts}
+## 5. Highcharts: a commercial charting and dashboard ecosystem {#highcharts}
 
 **[Explore interactive examples ↗](https://www.highcharts.com/demo)** — Explore tooltips and legend controls, then test the dashboard components separately.
 
-[Highcharts React][highcharts-react] provides an official React integration, including components for chart elements and modules. Highcharts also documents dedicated [accessibility functionality][highcharts-accessibility], including keyboard navigation and support for assistive technology.
+[Highcharts React][highcharts-react] provides an official JSX-native React integration through `@highcharts/react`, including components for chart elements and modules. For an existing installation of `highcharts-react-official`, review the [current integration guidance](https://www.highcharts.com/integrations/react/) before migrating; the wrappers are not interchangeable APIs. Highcharts also documents dedicated [accessibility functionality][highcharts-accessibility], including keyboard navigation and support for assistive technology.
 
 **Our recommended fit:** business applications that want a commercial charting supplier and are willing to evaluate its modules and related products as a stack.
 
@@ -304,7 +379,7 @@ Highcharts' published licensing guidance requires a [commercial license for comp
 
 **Choose Highcharts when** its commercial ecosystem, accessibility tooling, and dashboard components match your requirements. **Start elsewhere when** your requirement is an entirely permissive open-source charting stack.
 
-## 5. Plotly.js: a strong candidate for deeper analytical views {#plotly}
+## 6. Plotly.js: a strong candidate for deeper analytical views {#plotly}
 
 **[Explore interactive examples ↗](https://plotly.com/javascript/)** — Start with a statistical or scientific chart that matches your analytical task.
 
@@ -324,7 +399,7 @@ Plotly.js itself is MIT-licensed. Do not confuse adopting the JavaScript library
 
 **Choose Plotly.js when** the analytical visualization requirements justify its figure model. **Prefer a simpler shortlist when** your application only needs a small set of conventional charts and none of those specialized capabilities.
 
-## 6. MUI X Charts: especially relevant inside the MUI ecosystem {#mui}
+## 7. MUI X Charts: especially relevant inside the MUI ecosystem {#mui}
 
 **[Explore interactive examples ↗](https://mui.com/x/react-charts/overview/)** — Explore the live charts and inspect their React source; check which package tier each feature needs.
 
@@ -336,7 +411,7 @@ It is important to compare the current product rather than an older feature list
 
 For our reference dashboard, that puts MUI on the integrated-reporting shortlist—not just the standalone-chart shortlist.
 
-The trade-off is the package boundary. Do not infer from the MIT license of Community Charts that the grid-connected analytical workflow is also included in Community. The documented integration uses `@mui/x-data-grid-premium` and `@mui/x-charts-premium`.
+The trade-off is the package boundary. Do not infer from the MIT license of Community Charts that the grid-connected analytical workflow is also included in Community. The documented integration uses `@mui/x-data-grid-premium` and `@mui/x-charts-premium`. In MUI X v9, enable it with the `chartsIntegration` prop; the older experimental flag is no longer needed, according to the [v8-to-v9 migration guide](https://mui.com/x/migration/migration-data-grid-v8/).
 
 Renderer comparisons need the same care. The Charts overview describes SVG-rendered components, while [Premium adds WebGL capabilities for supported workloads][mui-overview]. Calling every MUI chart “SVG only” would miss that distinction.
 
@@ -344,64 +419,14 @@ MUI also documents [keyboard navigation and screen-reader behavior][mui-accessib
 
 **Choose MUI X Charts when** it fits the component ecosystem you already maintain. **Compare other integrated options when** the reporting experience must span frameworks or you do not otherwise benefit from adopting MUI's grid and chart stack.
 
-## 7. RevoGrid Charts: standalone charts with a path to Pivot reporting {#revogrid}
-
-[RevoGrid Charts](/charts/) is a standalone JavaScript and TypeScript chart library. You can use it without a data grid and connect it to [RevoGrid Pivot](/pivot/) for a report-driven workflow.
-
-**Our recommended fit:** applications in which users need to move between a visual summary, configurable report dimensions, and more detailed analytical views.
-
-### Try a standalone React chart
-
-Compare actual monthly revenue with the target and forecast. Hover or focus a chart mark to inspect its value.
-
-<ClientOnly>
-  <ReactChartExample standalone />
-  <template #fallback><p>Loading the standalone React chart…</p></template>
-</ClientOnly>
-
-To run it in your app, [configure package access and install the React wrapper](#React-integration-and-package-access). Pass your data and field mapping to `RevoChart`:
-
-<<< @/blog/react-chart-library/StandaloneRevenueChart.tsx
-
-[Explore more chart types in the interactive gallery](/charts/#chart-gallery), or [return to the linked report example](#try-the-reporting-workflow).
-
-### Keep Charts and Pivot responsibilities separate
-
-The [standalone Charts package][revo-overview] supplies visualization and local chart interactions. Its [shared tools][revo-tools] cover features such as navigation, annotations, selection, linking, and exports, with support depending on the chart type and renderer.
-
-[Pivot Charts][revo-pivot-charts] adds the reporting connection: chart data derived from the Pivot result, drill-down, synchronization, and the optional chart-editing UI.
-
-For the sales dashboard, this matters when a user wants to change the report itself—for example, moving from revenue by region to revenue by region and product—rather than merely selecting a point in a fixed chart.
-
-A linked chart follows committed Pivot changes. That gives the report and chart a documented connection instead of requiring the application to infer analytical meaning from displayed grid cells.
-
-The distinction is not that other libraries cannot build this experience. MUI and Highcharts also have documented integration paths. RevoGrid's proposition is its particular combination of standalone charting and Pivot-based reporting within the RevoGrid ecosystem.
-
-### React integration and package access
-
-Use React and React DOM 19.2 or compatible later 19.x releases. The React wrapper is available on public npm. Its chart engine is commercial and requires licensed read access to GitHub Packages.
-
-Follow the [engine access instructions][revo-install] to configure the `@revolist` scope and package-read token in your project's `.npmrc`. Then install the public wrapper by its npm tarball URL. Its dependency brings in the matching engine from GitHub Packages.
-
-```sh
-pnpm add https://registry.npmjs.org/@revolist/react-charts/-/react-charts-4.7.1.tgz
-```
-
-See the [framework guide][revo-wrappers] for registry configuration and component options.
-
-### What remains your responsibility
-
-Your application still owns authentication, authorization, trusted queries, and persistence of business records. A library's server-side contracts are not a hosted query service.
-
-Export scope also needs a product decision. RevoGrid's [standalone export documentation][revo-export] distinguishes the visible view from canonical chart data already loaded into the controller. An “all” chart-data export does not fetch every unloaded transaction from your backend.
-
-**Choose RevoGrid Charts with Pivot when** the reporting workspace is the central requirement. **Choose a simpler alternative when** you only need a few React charts, have no Pivot workflow, and prefer a permissively licensed public npm package.
-
 ## The implementation detail that matters most: one report definition
 
 Regardless of the renderer, define a single report state: date range, selected dimensions, measures, filters, and drill path. Then derive the charts and table from that state.
 
 For a small, already-authorized client-side dataset, a shared data function makes the principle concrete. This example assumes one currency, unique transaction records, and pre-bucketed `YYYY-MM` month values. It is an application helper—not an API supplied by any chart library.
+
+<details class="rv-disclosure chart-source">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View the shared report calculation</summary>
 
 ```ts
 export type Sale = Readonly<{
@@ -443,6 +468,8 @@ export function buildRevenueView(
 }
 ```
 
+</details>
+
 The trend chart consumes `monthly`; the detail table consumes `filteredRows`. Changing the region changes both through the same calculation. Each library needs only an adapter from this result into its preferred series format.
 
 This helper intentionally does not implement the whole reference dashboard. Date-range filtering, region-breakdown semantics, drill paths, loading, and persistence still need application code. It also leaves absent months absent: decide explicitly whether they represent zero sales or unknown data before filling gaps.
@@ -450,6 +477,8 @@ This helper intentionally does not implement the whole reference dashboard. Date
 For larger or permission-sensitive reports, use the same principle on the server: request aggregates and authorized detail records for the same scope. **Do not calculate a full-report total from only the currently loaded table page.**
 
 When integrating an imperative chart engine, manage creation, updates, and cleanup deliberately. [React's Effect documentation][react-effects] explains this external-system lifecycle, including the extra setup-and-cleanup cycle used by Strict Mode in development.
+
+Try the [editable React dashboard](/blog/editable-data-grid-dashboard). Change one revenue value and compare the chart, total and target indicator. Repeat after filtering to check whether all three use the same set of rows.
 
 ## How to compare performance without misleading yourself
 
@@ -501,9 +530,10 @@ Our strongest reason to recommend RevoGrid is not a universal claim about render
 
 ---
 
-*Product names and trademarks belong to their respective owners. Capability and licensing references reflect the documentation reviewed on October 16, 2026; confirm the exact packages and terms before adoption.*
+*Product names and trademarks belong to their respective owners. Capability and licensing references reflect the documentation reviewed on December 25, 2026; confirm the exact packages and terms before adoption.*
 
 [recharts]: https://recharts.github.io/
+[recharts-theming]: https://recharts.github.io/en-US/guide/theming/
 [recharts-sync]: https://recharts.github.io/en-US/api/
 [recharts-accessibility]: https://github.com/recharts/recharts/wiki/Recharts-and-accessibility
 [chartjs]: https://www.chartjs.org/docs/latest/

@@ -174,7 +174,7 @@ RevoGrid Pro 2+ highlights several areas here:
 - **History** supports undo and redo operations.
 - **Event Manager** gives developers a structured place to handle, customize, and optimize grid events.
 - **Cell Flash** helps users notice live data updates.
-- **Collaborative Editing** is listed as a beta Pro capability for real-time multi-user editing, live cursors, cell highlights, and conflict-aware shared updates.
+- **Collaborative Editing** provides real-time multi-user editing, live cursors, cell highlights, and conflict-aware shared updates.
 
 For teams building finance, healthcare, operations, or admin products, these capabilities reduce the amount of custom infrastructure needed around the grid.
 
@@ -208,7 +208,7 @@ Try it on the [Pivot demo page](/demo/pivot/) or read more on the [Pivot product
 
 The key idea is that Gantt should not feel like a disconnected widget bolted onto the page. It should share the same application data mindset: editable rows, configurable columns, task hierarchy, custom rendering, and product-controlled behavior.
 
-The Gantt module is marked as beta in the current Pro catalog and already covers a broad scheduling surface:
+The Gantt module covers these scheduling workflows:
 
 - project, task, dependency, calendar, resource, assignment, and baseline models
 - summary tasks, regular tasks, and milestones

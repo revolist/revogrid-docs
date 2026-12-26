@@ -57,7 +57,7 @@ const reportingFaq = {
   items: [
     {
       q: 'How do I build a financial reporting application in JavaScript?',
-      a: 'Keep journal generation, financial calculations, and grid rendering in separate modules. Use the same typed statement and ledger identities to connect an amount to its source postings. <a href="/blog/build-financial-reporting-application-javascript">Read the implementation guide</a>.',
+      a: 'Keep your accounting model and grid rendering separate. Your application owns the journal data, chart of accounts, financial calculations, authorization and persistence. RevoGrid presents the resulting statements and connects report amounts to source postings through application-defined identities. <a href="/blog/build-financial-reporting-application-javascript">Read the implementation guide</a>.',
     },
     {
       q: 'How can I create a hierarchical income statement?',
@@ -69,7 +69,7 @@ const reportingFaq = {
     },
     {
       q: 'How can I handle a million financial transactions?',
-      a: 'Load bounded windows and keep the rendered viewport small. The demo generates its large ledger locally. A production service can filter, sort, and page results through the same provider contract. <a href="/guide/server-side-data">See the server-side data guide</a>.',
+      a: 'The demo has a separate synthetic million-posting ledger for testing on-demand loading; it is not the reconciled statement dataset. A production service can filter, sort, and page results through the provider contract. This is a windowed browsing example, not a production memory or throughput guarantee. The separate HTTP reference streams filtered CSV; exporting unloaded rows to Excel requires an application or server export. <a href="/guide/server-side-data">See the server-side data guide</a>.',
     },
     {
       q: 'Does it work with React, Angular, and Vue?',
@@ -81,7 +81,7 @@ const reportingFaq = {
     },
     {
       q: 'Is the data real?',
-      a: 'Meridian Group is fictional. Its journal entries are generated, and the accounting model is simplified for this demonstration.',
+      a: 'Meridian Group is fictional. The statements and journal drill-down share generated data. The separate large-ledger fixture tests scalable browsing. The accounting model uses simplified rules and rates; production reporting, approvals and reconciliation remain your responsibility.',
     },
   ],
 }
@@ -97,8 +97,8 @@ const reportingFaq = {
   <div class="rg-hero-eyebrow">Interactive Finance Applications</div>
   <HomeHeroHeadline title="Build Enterprise Financial Reporting" heading-id="fr-landing-title" />
   <p class="rg-hero-sub">
-    <span class="rg-hero-lead">Statements, forecasts, pivots, and a ledger of a million lines, all on one set of numbers.</span><br />
-    Try each report below.
+    <span class="rg-hero-lead">Reconcile statements, compare forecasts, and drill into journal entries.</span><br />
+    Explore a separate million-posting ledger simulation below.
   </p>
   <div class="rg-actions">
     <VPButton size="big" theme="brand" href="/demo/financial-reporting">Open the application</VPButton>
@@ -121,7 +121,7 @@ const reportingFaq = {
   v-model="integrationFramework"
   class="vp-raw"
   title="Build reports with your own data"
-  description="Bring balanced journal entries from your ledger or ERP. Use the same finance rules and grid configuration to turn them into a working income statement."
+  description="Start with the demo’s generated journal data and typed financial model. Reuse its grid configuration with your own ledger or ERP data and application-defined accounting rules."
   :steps="financialIntegrationSteps"
   :tabs="financialIntegrationTabs"
   package-manager="npm"
@@ -135,7 +135,7 @@ const reportingFaq = {
 
 <div class="fr-adapter-intro">
 
-Place this adapter alongside the finance module. Use TypeScript 5.7+ with `rewriteRelativeImportExtensions` if your build emits JavaScript.
+Place this adapter alongside the finance module. It renders a read-only statement with Core using the generated sample; the Pro trial enables the additional features in the full reporting application. Replace the sample data model in your own integration. Use TypeScript 5.7+ with `rewriteRelativeImportExtensions` if your build emits JavaScript.
 
 </div>
 
