@@ -24,7 +24,7 @@ test('financial reporting exposes its actual implementation repository without a
   await expect(github).toBeVisible();
   await expect(github).toHaveAttribute(
     'href',
-    /^https:\/\/github\.com\/revolist\/revogrid-docs\/tree\/[a-f0-9]{40}\/\.vitepress\/theme\/components\/financial-reporting(?:\?|$)/,
+    /^https:\/\/github\.com\/revolist\/revogrid-docs\/tree\/7202aa909b7414cf01a25c9af843f0f671015f0e\/\.vitepress\/theme\/components\/financial-reporting(?:\?|$)/,
   );
   await expect(
     layout.getByRole('button', { name: 'Code', exact: true }),
