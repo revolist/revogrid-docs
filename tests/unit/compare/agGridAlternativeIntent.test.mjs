@@ -22,8 +22,12 @@ const commercialFaqSource = readFileSync(
   new URL('../../../pro/CommercialFaq.vue', import.meta.url),
   'utf8',
 );
+const homeFaqSource = readFileSync(
+  new URL('../../../.vitepress/theme/home-v2/HomeFaq.vue', import.meta.url),
+  'utf8',
+);
 const featureTableHeader =
-  '| Feature | RevoGrid | AG Grid Community | AG Grid Enterprise / Bundle | Notes |';
+  '| Feature | RevoGrid minimum tier | AG Grid minimum tier | What matters in practice |';
 
 function parseFeatureTables(source) {
   const lines = source.split('\n');
@@ -35,17 +39,15 @@ function parseFeatureTables(source) {
     const rows = [];
     index += 2;
     while (lines[index]?.startsWith('|')) {
-      const [feature, revoGrid, agGridCommunity, agGridEnterprise, notes] =
-        lines[index]
-          .split('|')
-          .slice(1, -1)
-          .map((cell) => cell.trim());
+      const [feature, revoGrid, agGrid, notes] = lines[index]
+        .split('|')
+        .slice(1, -1)
+        .map((cell) => cell.trim());
 
       rows.push({
         feature,
         revoGrid,
-        agGridCommunity,
-        agGridEnterprise,
+        agGrid,
         notes,
       });
       index++;
@@ -54,18 +56,6 @@ function parseFeatureTables(source) {
   }
 
   return tables;
-}
-
-function advantageTier(row) {
-  if (!row.revoGrid.startsWith('✅')) return 4;
-  if (row.agGridEnterprise.startsWith('—')) return 0;
-  if (row.agGridEnterprise.startsWith('⚠️')) return 1;
-  if (
-    row.agGridCommunity.startsWith('—') ||
-    row.agGridCommunity.startsWith('⚠️')
-  )
-    return 2;
-  return 3;
 }
 
 function parseH2Headings(source) {
@@ -78,7 +68,7 @@ function parseH2Headings(source) {
 test('opens the AG Grid comparison with a clear search and decision promise', () => {
   assert.match(
     articleSource,
-    /^title: "AG Grid Alternative: RevoGrid vs AG Grid \(2026\)"$/m,
+    /^title: "AG Grid Alternative: RevoGrid vs AG Grid \(2027\)"$/m,
   );
   assert.match(
     articleSource,
@@ -92,10 +82,10 @@ test('opens the AG Grid comparison with a clear search and decision promise', ()
     articleSource,
     /"@id": "https:\/\/rv-grid\.com\/compare\/ag-grid-alternative"/,
   );
-  assert.match(articleSource, /"dateModified": "2026-08-13"/);
+  assert.match(articleSource, /"dateModified": "2026-12-26"/);
   assert.match(
     articleSource,
-    /^# AG Grid Alternative: RevoGrid vs AG Grid \(2026\)$/m,
+    /^# AG Grid Alternative: RevoGrid vs AG Grid \(2027\)$/m,
   );
   assert.match(
     articleSource,
@@ -109,7 +99,10 @@ test('opens the AG Grid comparison with a clear search and decision promise', ()
 
 test('preserves the indexed URL, search coverage, and long-form comparison', () => {
   assert.doesNotMatch(articleSource, /noindex/i);
-  assert.ok(articleSource.split(/\s+/).length > 9_000);
+  assert.match(
+    articleSource,
+    /id="AG-Grid-Alternative-RevoGrid-vs-AG-Grid-2026-"/,
+  );
 
   for (const heading of [
     '## Advanced feature support matrix',
@@ -316,81 +309,101 @@ test('uses the standard trial and blog FAQ component with one content source', (
   assert.doesNotMatch(articleSource, /^## FAQ$/m);
   assert.doesNotMatch(articleSource, /"@type": "FAQPage"/);
 
-  assert.match(commercialFaqSource, /v-for="\(item, index\) in faq\.items"/);
-  assert.match(commercialFaqSource, /:aria-expanded="openItem === index"/);
-  assert.match(commercialFaqSource, /role="region"/);
+  assert.match(commercialFaqSource, /<HomeFaq/);
+  assert.match(commercialFaqSource, /items: faq\.value\.items/);
+  assert.match(homeFaqSource, /v-for="\(item, index\) in section\?\.items"/);
+  assert.match(homeFaqSource, /:aria-expanded="!!openFaqs\[index\]"/);
   assert.match(
-    commercialFaqSource,
-    /const openItem = ref<number \| null>\(0\)/,
+    homeFaqSource,
+    /:aria-controls="`\$\{faqId\}-answer-\$\{index\}`"/,
+  );
+  assert.match(
+    homeFaqSource,
+    /const openFaqs = ref<Record<number, boolean>>\(\{ 0: true \}\)/,
   );
 });
 
-test('labels the MIT license as a Core capability', () => {
+test('minimum tiers are explicit, accurate and sourced', () => {
+  const tables = parseFeatureTables(articleSource);
+  assert.equal(tables.length, 3);
+  const rows = new Map(tables.flat().map((row) => [row.feature, row]));
+  for (const [feature, revoGrid, agGrid] of [
+    ['MIT-licensed core', 'Core', 'Community'],
+    ['CSV export', 'Core', 'Community'],
+    ['Undo / redo', 'Lite', 'Community'],
+    ['Single rectangular cell range', 'Core', 'Enterprise'],
+    ['Grid-aware clipboard copy/paste', 'Core', 'Enterprise'],
+    ['Local grouping and expansion', 'Core', 'Enterprise'],
+    ['Row selection with checkboxes', 'Lite', 'Community'],
+    ['Cell formulas', 'Lite', 'Enterprise'],
+    ['XLSX export', 'Lite', 'Enterprise'],
+    ['XLSX input/workbook editing', 'Lite', 'App code'],
+    [
+      'Remote pagination and infinite loading plugins',
+      'Lite',
+      'Community (Infinite Row Model)',
+    ],
+    ['Viewport Row Model', 'App code / Pro loading integration', 'Enterprise'],
+    ['Pivot tables and server-side pivot', 'Advanced', 'Enterprise'],
+    ['Built-in local pagination', 'Lite', 'Community'],
+    [
+      'User-created range charts',
+      'Licensed Charts access; works with Core',
+      'Confirm entitlement; pricing lists Enterprise Bundle',
+    ],
+    [
+      'Pivot charts',
+      'Advanced',
+      'Confirm Integrated Charts entitlement',
+    ],
+    ['Gantt / Scheduler / Kanban', 'Advanced', 'Separate products or app code'],
+    ['Collaborative editing and presence', 'Lite (beta, separate package)', 'App/backend integration'],
+    ['AI developer tooling', 'Public Agent Skills and MCP', 'Public MCP'],
+  ]) {
+    assert.deepEqual(
+      [rows.get(feature)?.revoGrid, rows.get(feature)?.agGrid],
+      [revoGrid, agGrid],
+      feature,
+    );
+    assert.ok(rows.get(feature)?.notes, `Missing practical scope: ${feature}`);
+  }
+  assert.equal(rows.size, tables.flat().length, 'Duplicate capability rows');
+  assert.match(articleSource, /AG Grid Community\/Enterprise \*\*37\.0\.0\*\*/);
+  assert.match(articleSource, /RevoGrid Core \*\*4\.35\.0\*\*/);
+  assert.match(articleSource, /public RevoGrid Pro Trial \*\*4\.13\.4\*\*/);
+  assert.match(articleSource, /published by RevoGrid/);
+  assert.match(articleSource, /not independently measured parity/);
   assert.match(
     articleSource,
-    /\| MIT-licensed core \| ✅ Core \| ✅ \| — Commercial EULA \|/,
+    /Paid RevoGrid packages were not independently exercised/,
   );
-});
-
-test('puts RevoGrid advantages before shared baseline features in every comparison block', () => {
-  const tables = parseFeatureTables(articleSource);
-
-  assert.equal(tables.length, 20);
-  assert.equal(tables.flat().length, 292);
-
-  for (const rows of tables) {
-    const tiers = rows.map(advantageTier);
-    assert.deepEqual(
-      tiers,
-      [...tiers].sort((left, right) => left - right),
-    );
-  }
-});
-
-test('marks and prioritizes performance caching and mini filtering', () => {
-  const tables = parseFeatureTables(articleSource);
-  const performanceRows = tables.find((rows) =>
-    rows.some((row) => row.feature === 'Value cache / performance cache'),
+  assert.match(articleSource, /https:\/\/www\.ag-grid\.com\/license-pricing\//);
+  assert.match(
+    articleSource,
+    /https:\/\/www\.ag-grid\.com\/javascript-data-grid\/row-models\//,
   );
-  const filteringRows = tables.find((rows) =>
-    rows.some((row) => row.feature === 'Mini filter'),
+  assert.match(
+    articleSource,
+    /AG Grid Integrated Charts support AG Charts Community with Grid Enterprise/,
   );
-
-  assert.ok(performanceRows);
-  assert.ok(filteringRows);
-  assert.deepEqual(
-    performanceRows.slice(0, 3).map((row) => row.feature),
-    ['Trimmed rows', 'Infinite scroll', 'Value cache / performance cache'],
+  assert.match(
+    articleSource,
+    /AG Grid cell formulas do not support tree data, row grouping, pivoting, aggregation, master-detail or remote row models/,
   );
-  assert.deepEqual(
-    filteringRows.slice(0, 3).map((row) => row.feature),
-    ['Selection filter cascade', 'Advanced slider filtering', 'Mini filter'],
-  );
-  assert.equal(
-    performanceRows.find(
-      (row) => row.feature === 'Value cache / performance cache',
-    ).revoGrid,
-    '✅ Core',
-  );
-  assert.equal(
-    filteringRows.find((row) => row.feature === 'Mini filter').revoGrid,
-    '✅ Pro',
+  assert.match(articleSource, /MIT-only built-in pagination \| AG Grid Community/);
+  assert.doesNotMatch(
+    articleSource,
+    /Recommended RevoGrid messaging|RevoGrid should emphasize|RevoGrid differentiator/,
   );
 });
 
 test('distinguishes Core last-column stretch from Advanced Column Stretching', () => {
-  assert.match(
-    articleSource,
-    /\| Column stretch \/ last column stretch \| ✅ Core \| ✅ Column sizing \| ✅ Column sizing \|/,
-  );
+  assert.match(articleSource, /\| Last-column stretch \| Core \| Community \|/);
   assert.match(
     articleSource,
     /\[Core last-column stretch option\]\(\/guide\/column\/stretch\)/,
   );
-  assert.match(
-    articleSource,
-    /\| Advanced column stretching \| ✅ Pro \| ⚠️ Sizing APIs \| ⚠️ Sizing APIs \|/,
-  );
+  assert.match(articleSource, /Lite adds selected\/all-column stretching/);
 });
 
 test('cross-links each major evaluation topic to a relevant internal resource', () => {
@@ -444,8 +457,16 @@ test('cross-links each major evaluation topic to a relevant internal resource', 
   const internalLinks = [
     ...articleSource.matchAll(/\[([^\]]+)\]\((\/[^)]+)\)/g),
   ];
-  assert.equal(internalLinks.length, 22);
-  assert.equal(new Set(internalLinks.map((match) => match[2])).size, 22);
+  for (const [, label, href] of internalLinks) {
+    const path = href.split('#')[0].replace(/^\//, '').replace(/\/$/, '');
+    const candidates = [`../../../${path}.md`, `../../../${path}/index.md`];
+    assert.ok(
+      candidates.some((candidate) =>
+        existsSync(new URL(candidate, import.meta.url)),
+      ),
+      `Missing ${href} linked by ${label}`,
+    );
+  }
   assert.doesNotMatch(
     articleSource,
     /\[(click here|read more|learn more)\]\(/i,
