@@ -91,7 +91,7 @@ Paste here means filling multiple grid cells from the clipboard, not just copyin
 
 <figure class="article-evidence">
   <img src="/blog/spreadsheet-round-trip-results.webp" alt="Five workbook export runs. With typed columns, RevoGrid and MUI X each exported 100 numbers and 100 dates. With text columns they exported both fields as text. AG Grid’s text-column run exported 100 numbers and no dates." width="1440" height="756" loading="lazy" decoding="async" />
-  <figcaption>All five December 26 runs matched the expected values. In RevoGrid and MUI X, adding paste parsers preserved the number and date types in Excel.</figcaption>
+  <figcaption>In RevoGrid and MUI X, paste parsers preserved number and date types. <a href="/blog/spreadsheet-round-trip-results.webp">Open the full-size results figure</a>.</figcaption>
 </figure>
 
 In the RevoGrid Core 4.35.0 adapter, a range-edit handler converts the pasted amount to a number and the ISO date to a JavaScript date. The Pro exporter applies the Excel format `yyyy-mm-dd`. MUI X Premium 9.19.0 also exported 100 numbers and 100 dates with its numeric and date paste parsers. With text columns, both wrote the amounts and dates as text. The five-run rerun used Chrome 159 in UTC.
