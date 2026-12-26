@@ -17,10 +17,22 @@ test('the pinned Pivot source wires report presets, view controls and the compac
   assert.match(header, /ariaLabel: 'Financial report presets'/);
   assert.match(header, /nativeTabNavigation: true/);
   assert.match(header, /source: presets\.map\(\(preset\) => \(/);
-  assert.match(header, /this\.emit\(FINANCIAL_PIVOT_PRESET_EVENT, value\)/);
+  assert.match(
+    header,
+    /if \(!Array\.isArray\(value\) && value !== state\.activePreset\)\s*this\.emit\(FINANCIAL_PIVOT_PRESET_EVENT, value\)/,
+  );
   assert.match(host, /@financial-pivot-preset-select="onPresetSelect"/);
   assert.match(header, /\['Pivot', false,/);
   assert.match(header, /\['Chart', true,/);
+  assert.match(
+    header,
+    /const selected = !!state\.chartVisible === chartVisible;[\s\S]*?if \(!selected\) this\.emit\(FINANCIAL_PIVOT_ACTION_EVENT, 'chart'\)/,
+  );
+  assert.match(host, /@financial-pivot-action="onAction"/);
+  assert.match(
+    host,
+    /if \(action === 'chart'\) \{\s*chartVisible\.value = !chartVisible\.value;\s*\}/,
+  );
   assert.match(
     header,
     /'Configurator',\s*\(\) => this\.emit\(FINANCIAL_PIVOT_CONFIGURATOR_EVENT\),\s*'fields',\s*state\.configuratorVisible/,
@@ -62,7 +74,10 @@ test('the pinned Pivot source wires report presets, view controls and the compac
   // Pivot commit 099260379087097776935dec3dcf1053ec7bbc60 deliberately
   // removed saved-layout and Reset actions when the export menu was simplified.
   // Preserve that explicit product contract until the Pivot demo changes it.
-  assert.doesNotMatch(header, /'Reset'|'Restore saved report'/);
+  assert.doesNotMatch(
+    header,
+    /'Reset'|'Restore saved report'|'Save this report'|'Save named report'/,
+  );
 });
 
 test('the demo sidebar links all focused Pivot demos', () => {
