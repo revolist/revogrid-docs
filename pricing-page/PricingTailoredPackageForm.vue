@@ -1,6 +1,7 @@
 <template>
   <ModalDialog
     :is-visible="isVisible"
+    :close-disabled="isSubmitting"
     title-id="tailored-package-dialog-title"
     description-id="tailored-package-dialog-description"
     close-label="Close tailored package request"
@@ -167,7 +168,9 @@
 
           <p class="privacy-note">
             We’ll use your request to understand demand for flexible packages
-            and contact you about relevant options. No purchase commitment.
+            and contact you about relevant options. We include the current page
+            and, if enabled in your cookie preferences, a limited referral
+            category. No purchase commitment.
           </p>
           <p v-if="validationMessage" class="form-error" role="alert">
             {{ validationMessage }}
@@ -210,6 +213,14 @@ import { computed, nextTick, ref, watch } from 'vue';
 import ModalDialog from '../.vitepress/theme/ModalDialog.vue';
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import { createTailoredPackageRequestPayload } from './pricingTailoredPackageRequest';
+import { useData } from 'vitepress';
+import {
+  currentLeadAttribution,
+  leadAnalyticsAllowed,
+  postLeadRequest,
+} from '../.vitepress/theme/leadAttributionBrowser';
+
+const { page } = useData();
 
 type Capability = {
   id: string;
@@ -320,10 +331,14 @@ const pushAnalytics = (
   event: TailoredPackageAnalyticsEvent,
   properties: Record<string, unknown> = {},
 ) => {
-  if (typeof window === 'undefined') return;
-  const analyticsWindow = window as DataLayerWindow;
-  analyticsWindow.dataLayer ??= [];
-  analyticsWindow.dataLayer.push({ event, ...properties });
+  if (!leadAnalyticsAllowed()) return;
+  try {
+    const analyticsWindow = window as DataLayerWindow;
+    analyticsWindow.dataLayer ??= [];
+    analyticsWindow.dataLayer.push({ event, ...properties });
+  } catch {
+    // A measurement failure is not a failed inquiry.
+  }
 };
 
 const resetForm = () => {
@@ -383,7 +398,7 @@ const chooseFreeform = () => {
 };
 
 const submitRequest = async () => {
-  if (isSubmitting.value) return;
+  if (submissionState.value !== 'idle') return;
 
   validationMessage.value = '';
   submissionError.value = '';
@@ -409,21 +424,20 @@ const submitRequest = async () => {
   }
 
   submissionState.value = 'submitting';
-  const payload = createTailoredPackageRequestPayload({
-    email: email.value,
-    message: trimmedMessage,
-    selectedCapabilities: selectedCapabilityDetails.value,
-    describeItMyself: usedFreeform.value,
-    pageUrl: window.location.href,
-  });
-
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
-    });
-    if (!response.ok) throw new Error(response.statusText || 'Request failed');
+    await postLeadRequest(
+      API_URL,
+      createTailoredPackageRequestPayload({
+        email: email.value,
+        message: trimmedMessage,
+        selectedCapabilities: selectedCapabilityDetails.value,
+        describeItMyself: usedFreeform.value,
+        leadAttribution: currentLeadAttribution(
+          'pricing-tailored-package',
+          page.value.relativePath,
+        ),
+      }),
+    );
 
     submissionState.value = 'succeeded';
     pushAnalytics('tailored_package_submitted', {
@@ -434,7 +448,7 @@ const submitRequest = async () => {
     console.error('Error sending tailored package request:', error);
     submissionState.value = 'idle';
     submissionError.value =
-      'We could not send the request. Please try again or email contact@revolist.eu.';
+      'We could not confirm receipt of your request. Retrying may send it twice. You can also email contact@revolist.eu.';
     pushAnalytics('tailored_package_submit_failed', {
       selected_capabilities: [...selectedCapabilities.value],
       describe_it_myself: usedFreeform.value,
