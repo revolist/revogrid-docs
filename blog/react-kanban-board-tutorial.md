@@ -18,6 +18,7 @@ faq:
     - q: Is Kanban part of the MIT core?
       a: RevoGrid Core is MIT licensed. The Kanban plugin and packaged editor are commercial modules with a public trial.
 date: 2026-08-09
+dateModified: 2026-12-26
 updated: 2026-10-22
 author: RevoGrid Team
 category: Kanban
@@ -70,7 +71,7 @@ head:
           "@id": "https://rv-grid.com/blog/react-kanban-board-tutorial"
         },
         "datePublished": "2026-08-09",
-        "dateModified": "2026-10-22",
+        "dateModified": "2026-12-26",
         "proficiencyLevel": "Intermediate",
         "dependencies": "React, TypeScript, Vite, RevoGrid Kanban"
       }
@@ -89,8 +90,7 @@ projects those records into workflow columns and provides movement, WIP rules
 and a packaged editor. React owns the surrounding controls and the grid lifetime.
 
 ::: info Note
-This example uses the **public APIs** in Kanban/Pro **4.0.1** and Core/React
-wrapper **4.29.0**. Kanban and its editor are commercial modules; the steps below
+This example uses public APIs in Kanban and Pro **4.13.4** and the Core and React packages **4.35.0**. Kanban and its editor are commercial modules; the steps below
 use public trial aliases.
 :::
 
@@ -103,13 +103,13 @@ browser snapshot as a production backend.
 
 Start with a Vite React + TypeScript project containing `index.html` with
 `<div id="root"></div>` and a module script pointing to `/src/main.tsx`.
-Install React 18 and its types if they are not already present:
+This example uses React 18 and its TypeScript types:
 
 ```bash
 pnpm add react@18.3.1 react-dom@18.3.1
 pnpm add -D typescript@5.9.3 @types/react@18 @types/react-dom@18
 pnpm config set @revolist:registry https://trial.rv-grid.com --location=project
-pnpm add @revolist/revogrid@4.29.0 @revolist/react-datagrid@4.29.0 @revolist/revogrid-pro@npm:@revolist/rv-pro-trial@4.0.1 @revolist/kanban@npm:@revolist/kanban-trial@4.0.1
+pnpm add @revolist/revogrid@4.35.0 @revolist/react-datagrid@4.35.0 @revolist/revogrid-pro@npm:@revolist/rv-pro-trial@4.13.4 @revolist/kanban@npm:@revolist/kanban-trial@4.13.4
 ```
 
 The trial registry needs no login. Application imports use the production names

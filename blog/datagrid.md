@@ -3,6 +3,7 @@ title: "What Is a Data Grid? Compare It With an HTML Table"
 titleTemplate: false
 description: "Compare data grids and HTML tables side by side for editing, sorting, keyboard navigation, and large datasets. Try a live grid before choosing."
 date: 2025-03-18
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -41,7 +42,7 @@ head:
         "publisher": { "@type": "Organization", "name": "RevoGrid", "url": "https://rv-grid.com/" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rv-grid.com/blog/datagrid" },
         "datePublished": "2025-03-18",
-        "dateModified": "2026-12-18"
+        "dateModified": "2026-12-26"
       }
 ---
 
@@ -56,7 +57,7 @@ Try the interactive example below to see how a data grid works, then learn when 
 
 **Quick decision:** Use an HTML table for a report people mostly read. Start with a grid when they need to edit cells, move through them with the keyboard, or work on many rows without leaving the view.
 
-[Jump to the side-by-side comparison](#data-grid-vs-data-table) · [See the copy-and-run HTML example](#javascript-data-grid-example)
+[Jump to the side-by-side comparison](#Data-Grid-vs-Data-Table) · [See the copy-and-run HTML example](#JavaScript-Data-Grid-Example)
 
 ## Try an interactive data grid
 
@@ -123,7 +124,7 @@ Save this as `grid.html` and open it in a browser with internet access. It uses 
     <revo-grid style="display: block; height: 240px"></revo-grid>
 
     <script type="module">
-      import { defineCustomElement } from 'https://cdn.jsdelivr.net/npm/@revolist/revogrid@4.28.0/standalone/revo-grid.js/+esm';
+      import { defineCustomElement } from 'https://cdn.jsdelivr.net/npm/@revolist/revogrid@4.35.0/standalone/revo-grid.js/+esm';
 
       defineCustomElement();
 

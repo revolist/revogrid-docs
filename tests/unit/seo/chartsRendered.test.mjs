@@ -69,7 +69,17 @@ test('product and FAQ structured data describe the visible Charts page', () => {
   assert.equal(products[0].name, 'RevoGrid Charts');
   assert.equal(products[0]['@id'], 'https://rv-grid.com/charts/#software');
   const faq = schemas.find((item) => item['@type'] === 'FAQPage');
-  assert.equal(faq.mainEntity.length, 5);
+  assert.deepEqual(
+    faq.mainEntity.map((question) => question.name),
+    [
+      'What is RevoGrid Charts?',
+      'Can I use these charts with React, Vue, or Angular?',
+      'What chart examples can I explore on this page?',
+      'How do I connect charts to an interactive report?',
+      'Can I download a chart as SVG?',
+      'Should I build my own data grid?',
+    ],
+  );
   for (const question of faq.mainEntity)
     assert.ok(html.includes(question.name));
 });

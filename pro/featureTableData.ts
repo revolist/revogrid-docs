@@ -7,13 +7,13 @@ import {
   getProduct,
   resolvePlanPrice,
   type PlanId,
-} from '../commercial/productCatalog';
+} from '../commercial/productCatalog.ts';
 import {
   additionalCoreFeatures,
   catalogFeatureDetails,
   chartFeatureDetails,
   proFeatureFamilies,
-} from './featureTableDetails';
+} from './featureTableDetails.ts';
 
 const lightPrice = resolvePlanPrice('pro-lite');
 const advancedPrice = resolvePlanPrice('pro-advanced');
@@ -117,6 +117,7 @@ function appendFeature(
       id: `${feature.id ?? feature.name}:${title}`,
       name: title,
       supported: feature.supported,
+      status: feature.status,
       accessNote: feature.accessNote,
       nesting: feature.nesting + 1,
       parent: feature.name,

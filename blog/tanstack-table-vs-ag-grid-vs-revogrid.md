@@ -5,7 +5,7 @@ description: "Build the same editable React table with TanStack Table, AG Grid, 
 slug: "tanstack-table-vs-ag-grid-vs-revogrid"
 outline: deep
 date: 2026-10-16
-dateModified: 2026-10-16
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -28,33 +28,6 @@ head:
 
 **TanStack Table is a headless table library; AG Grid and RevoGrid are rendered data grids.** Choose TanStack Table when you want to own the markup and interaction design. Choose AG Grid or RevoGrid when you want built-in cell editing, filter controls, keyboard navigation, and virtualization as a starting point for an editable React table.
 
-<figure>
-  <img src="/blog/tanstack-table-vs-ag-grid-vs-revogrid/cover.webp" alt="Conceptual comparison of TanStack Table's headless approach, AG Grid's rendered grid, and RevoGrid's virtualized grid" width="1536" height="1024" fetchpriority="high" />
-  <figcaption>One editable React table, three approaches to rendering and interaction. Conceptual illustration.</figcaption>
-</figure>
-
-TanStack Table, AG Grid, and RevoGrid can all be used to build data-heavy React interfaces, but they approach the problem differently.
-
-**TanStack Table is headless.** It provides table state and data-processing primitives while your application owns the markup, styling, editors, and much of the interaction layer.
-
-**AG Grid is a full data-grid component.** Editing, filtering, grid navigation, and many other interactions are implemented by the grid itself.
-
-**RevoGrid is also a rendered data grid**, with virtualized rows and columns, editing, filtering, and spreadsheet-style keyboard interaction in its open-source core.
-
-This comparison follows the same customer-table requirements through all three libraries, focusing on the code and behavior each application must own.
-
-The application needs to:
-
-- display the same customer data;
-- let users edit cells;
-- filter records;
-- support keyboard-driven editing;
-- save the current data.
-
-The snippets are focused implementation excerpts, not three complete runnable applications. Shared React state, layout, validation, and save feedback still need to be connected. TanStack examples below use the **v8 API**; AG Grid setup follows its **v36 React documentation**; RevoGrid examples use the **Core v4 API**. Use the linked guides for complete setup.
-
-> **Disclosure:** RevoGrid publishes this comparison. The goal is not to pretend every project should use RevoGrid. TanStack Table and AG Grid are good choices for different architectures, and we will call those situations out directly.
-
 ## TanStack Table vs AG Grid vs RevoGrid at a glance
 
 For ordinary text editing, client-side filtering, and application-owned saving:
@@ -73,6 +46,20 @@ For ordinary text editing, client-side filtering, and application-owned saving:
 TanStack Table deliberately separates table state from rendering. Its [v8 virtualization guide](https://tanstack.com/table/v8/docs/guide/virtualization) makes the distinction explicit: virtualization is not supplied by TanStack Table itself; applications can pair it with TanStack Virtual or another virtualization implementation.
 
 AG Grid and RevoGrid own the grid viewport and much of the interaction model.
+
+This comparison follows the same customer-table requirements through all three libraries, focusing on the code and behavior each application must own.
+
+The application needs to:
+
+- display the same customer data;
+- let users edit cells;
+- filter records;
+- support keyboard-driven editing;
+- save the current data.
+
+The snippets are focused implementation excerpts, not three complete runnable applications. Shared React state, layout, validation, and save feedback still need to be connected. **Reviewed December 25, 2026.** AG Grid setup follows its [v37 documentation](https://www.ag-grid.com/react-data-grid/upgrading-to-ag-grid-37/); RevoGrid examples use Core v4. TanStack Table v9 is now available, but this walkthrough deliberately pins v8 because the linked RevoGrid integration demo still uses `useReactTable`. For a new TanStack project, start with the [v9 React quick start](https://tanstack.com/table/latest/docs/framework/react/quick-start). These are documentation-checked snippets, not newly executed comparative benchmarks.
+
+> **Disclosure:** RevoGrid publishes this comparison. The goal is not to pretend every project should use RevoGrid. TanStack Table and AG Grid are good choices for different architectures, and we will call those situations out directly.
 
 ## The editable React table we are comparing
 
@@ -162,7 +149,7 @@ Now the implementations diverge.
 
 ## 1. Building the editable table with TanStack Table
 
-Install TanStack Table:
+For the v8-compatible walkthrough, install TanStack Table:
 
 ```bash
 npm install @tanstack/react-table@8
@@ -171,6 +158,8 @@ npm install @tanstack/react-table@8
 The [TanStack Table v8 editable-data example](https://tanstack.com/table/v8/docs/framework/react/examples/editable-data) demonstrates its **headless table** approach. It provides table state and APIs, but deliberately does not render a finished table interface for you.
 
 That distinction becomes important as soon as we add editing.
+
+**What changed in v9?** The current React adapter uses `useTable`, explicit feature registration with `tableFeatures`, and reactive subscriptions backed by TanStack Store. These changes can improve the way an application composes and updates its table, but do not supply a ready-made grid renderer or editing interface. Existing v8 projects can follow the [React migration guide](https://tanstack.com/table/latest/docs/framework/react/guide/migrating), including the compatibility hook `useLegacyTable`. Do not mix the v9 install with the v8 snippets below.
 
 ### Rendering the table
 
@@ -246,7 +235,7 @@ function EditableCell({
 
   const commit = () => {
     table.options.meta?.updateData(
-      row.index,
+      row.id,
       column.id,
       value,
     )
@@ -254,7 +243,7 @@ function EditableCell({
 
   return (
     <input
-      aria-label={`Edit ${column.id} for row ${row.index + 1}`}
+      aria-label={`Edit ${column.id} for ${row.original.name}`}
       value={value ?? ''}
       onChange={event => setValue(event.target.value)}
       onBlur={commit}
@@ -280,13 +269,14 @@ const table = useReactTable({
     { accessorKey: 'status', header: 'Status' },
   ],
   defaultColumn: { cell: EditableCell },
+  getRowId: row => String(row.id),
   getCoreRowModel: getCoreRowModel(),
   getFilteredRowModel: getFilteredRowModel(),
   meta: {
-    updateData: (rowIndex, columnId, value) => {
+    updateData: (rowId, columnId, value) => {
       setData(old =>
-        old.map((row, index) =>
-          index === rowIndex ? { ...row, [columnId]: value } : row,
+        old.map(row =>
+          String(row.id) === rowId ? { ...row, [columnId]: value } : row,
         ),
       )
     },
@@ -294,7 +284,7 @@ const table = useReactTable({
 })
 ```
 
-Import `useReactTable`, `getCoreRowModel`, and `getFilteredRowModel` from `@tanstack/react-table`. In TypeScript, declare the `updateData` extension to `TableMeta` as shown in the official editable-data example. Keep column definitions stable in a production component.
+Import `useReactTable`, `getCoreRowModel`, and `getFilteredRowModel` from `@tanstack/react-table`. In TypeScript, declare the `updateData` extension to `TableMeta` as shown in the official editable-data example. Keep column definitions stable in a production component. We use [`getRowId`](https://tanstack.com/table/v8/docs/guide/rows) to commit edits to the same customer even if the data array changes position. The example commits on blur or Enter; Escape cancellation, invalid inputs and focus restoration are additional application responsibilities.
 
 The important point is architectural:
 
@@ -369,7 +359,7 @@ No commercial edition is required. TanStack Table is MIT-licensed.
 Install AG Grid for React:
 
 ```bash
-npm install ag-grid-react@36
+npm install ag-grid-react@37 ag-grid-community@37
 ```
 
 AG Grid takes a very different approach.
@@ -419,7 +409,11 @@ import { AgGridProvider, AgGridReact } from 'ag-grid-react'
 
 <AgGridProvider modules={[AllCommunityModule]}>
   <div style={{ height: 400 }}>
-    <AgGridReact rowData={data} columnDefs={columnDefs} />
+    <AgGridReact
+      rowData={data}
+      columnDefs={columnDefs}
+      getRowId={({ data }) => String(data.id)}
+    />
   </div>
 </AgGridProvider>
 ```
@@ -445,13 +439,15 @@ For the simple version:
 
 For these text fields, use the Community Text Filter. Explicitly set `filter: 'agTextColumnFilter'` if the application also loads Enterprise modules and you want to retain that filter type.
 
-An optional Quick Filter searches across columns; `search` is application-owned text input state. The `onCellValueChanged` callback is defined below. Place this grid inside the provider and sized container above:
+An optional Quick Filter searches across columns; `search` is application-owned text input state. The `onCellEditRequest` callback is defined below. Place this grid inside the provider and sized container above:
 
 ```tsx
 <AgGridReact
   rowData={data}
   columnDefs={columnDefs}
-  onCellValueChanged={onCellValueChanged}
+  getRowId={({ data }) => String(data.id)}
+  readOnlyEdit={true}
+  onCellEditRequest={onCellEditRequest}
   quickFilterText={search}
 />
 ```
@@ -467,11 +463,14 @@ Persistence still belongs to the application.
 For example:
 
 ```tsx
-const onCellValueChanged = event => {
+const onCellEditRequest = event => {
+  const field = event.colDef.field
+  if (!field || field === 'id') return
+
   setData(current =>
     current.map(row =>
       row.id === event.data.id
-        ? { ...event.data }
+        ? { ...row, [field]: event.newValue }
         : row,
     ),
   )
@@ -486,7 +485,7 @@ Then:
 </button>
 ```
 
-AG Grid emits editing events including `cellValueChanged`, allowing application code to react when values are committed.
+AG Grid normally writes edited values into the supplied row object and then emits `cellValueChanged`. For an equivalent React-owned state model, this example uses [`readOnlyEdit` with `onCellEditRequest`](https://www.ag-grid.com/react-data-grid/value-setters/), so only the application commits the change. Despite its name, this option keeps the editor interactive. This also gives you a single place to validate the update before changing React state.
 
 ### Keyboard behavior
 
@@ -506,7 +505,10 @@ Examples of current Enterprise functionality include:
 
 - [Excel-like Set Filter](https://www.ag-grid.com/react-data-grid/filter-set/);
 - [cell-range selection](https://www.ag-grid.com/react-data-grid/cell-selection/);
-- [batch editing](https://www.ag-grid.com/react-data-grid/cell-editing-batch/).
+- [batch editing](https://www.ag-grid.com/react-data-grid/cell-editing-batch/);
+- [Excel export](https://www.ag-grid.com/react-data-grid/excel-export/).
+
+Check the current edition matrix before adopting advanced functionality; the simple table does not require these features.
 
 So the licensing question should be based on the actual capabilities your application needs—not simply whether you need an editable React table.
 
@@ -635,6 +637,7 @@ Inside a component with `const [data, setData] = useState(initialData)`:
 Import `useState` from React and define `handleBeforeEdit` inside that component. This pattern covers individual cell edits. Bulk paste and range updates need their own `beforerangeedit` handling. If you use `afteredit` instead, narrow its payload before reading `model`: the event also represents range edits. See the [editing lifecycle guide](/guide/editing#Editing-lifecycle-events).
 
 For large datasets, choose explicitly between React-owned commits and grid-owned drafts rather than replacing the full source unnecessarily.
+
 ### RevoGrid filtering
 
 RevoGrid Core includes [standard text and number filtering](/guide/filters).
@@ -757,7 +760,7 @@ For applications such as:
 
 starting with a rendered virtualized grid can remove a significant amount of interaction code.
 
-RevoGrid Core is MIT-licensed. Compare [Core and commercial plans](/pricing) if your requirements extend to Pro modules.
+This example uses MIT Core. With [Pro Lite](/pro/feature-table), you can stage changes on [infinite or grouped server rows](https://pro.rv-grid.com/guides/data-manage/remote-batch-editing/), compare pending values with a newer server revision and retry a batch. Keep the record ID and revision in your API contract. [Audit history](https://pro.rv-grid.com/guides/audit-trail/) can then help reviewers inspect who changed a value and restore earlier data.
 
 ---
 
@@ -767,7 +770,7 @@ Adopting RevoGrid does not necessarily mean throwing away every piece of TanStac
 
 The [TanStack integration guide](/guide/tanstack/) and [integration demo with React source](/guide/demos/tanstack/) show how to use TanStack's model with RevoGrid rendering. The column-conversion utility in that demo is example code, not a built-in RevoGrid export.
 
-Choose one owner for sorting, filtering, and committed edits. For a new screen that does not need TanStack state, RevoGrid's native APIs avoid maintaining that adapter.
+The linked example is a small v8 integration: it supplies TanStack row objects to the grid, converts column definitions and forwards `beforeedit` to the table's update handler. It is not a full migration layer; the sample uses index-based writes and only the core row model. For a production adaptation, use durable customer IDs, explicitly connect filtering and sorting to one owner, and handle paste and range edits. The sample does not establish v9 compatibility. For a new screen that does not need TanStack state, RevoGrid's native APIs avoid maintaining that adapter.
 
 ---
 
@@ -775,7 +778,7 @@ Choose one owner for sorting, filtering, and committed edits. For a new screen t
 
 Our four-row example deliberately avoids turning this article into an artificial benchmark.
 
-Performance claims based on four rows tell you nothing.
+Four rows are enough to catch an identity bug. Edit one customer, sort the table so that customer moves, then undo the change. Verify the original customer ID received the update. The [React undo and redo example](/blog/data-grid-undo-redo-external-store) shows how to replay edits against an external store.
 
 The architectural difference is still relevant, though.
 
@@ -844,6 +847,8 @@ Add:
 
 Then look at how much application code you own and whether that is the architecture you want to maintain.
 
+A useful acceptance test is to filter to Active customers, change Daniel's role, clear the filter, and verify that customer ID 2 alone changed. Cancel a second edit with Escape and check that the original value remains. Save the complete four-row dataset (not just the filtered rows), reload it from the API, and simulate a failed save to confirm changes are not silently lost. Repeat with sorting, a much larger dataset and your real keyboard workflow. These are suggested checks for your prototype, not reported comparative test results.
+
 For a headless, fully composed table UI, start with TanStack Table.
 
 For the AG Grid model, test the Community features you need and identify any Enterprise dependencies before committing.
@@ -852,6 +857,6 @@ For a virtualized editable grid with editing, filtering, and keyboard interactio
 
 [Start the RevoGrid React guide](/guide/react/) or [open the interactive React data-grid demo](/guide/demos/react/react-datagrid).
 
-For the other implementations, use the [TanStack v8 editable-data example](https://tanstack.com/table/v8/docs/framework/react/examples/editable-data) and [AG Grid React quick start](https://www.ag-grid.com/react-data-grid/getting-started/).
+For the other implementations, use the [TanStack v9 React examples](https://tanstack.com/table/latest/docs/framework/react/examples) (or the [v8 editable-data example](https://tanstack.com/table/v8/docs/framework/react/examples/editable-data) for the code above) and [AG Grid React quick start](https://www.ag-grid.com/react-data-grid/getting-started/).
 
 For a broader library shortlist, see [React data-grid libraries compared](/blog/top-5-react-datagrid-libraries-2026).

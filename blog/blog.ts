@@ -113,13 +113,13 @@ const editorial: Record<string, { title?: string; excerpt?: string }> = {
       'Compare framework support, workflow controls, performance, and licensing.',
   },
   'top-5-react-datagrid-libraries-2026': {
-    title: 'The best React data grids in 2026',
+    title: 'The best React data grids in 2027',
   },
   'top-5-angular-data-grid-libraries-2026': {
-    title: 'The best Angular data grids in 2026',
+    title: 'The best Angular data grids in 2027',
   },
   'top-5-vue-data-grid-libraries-2026': {
-    title: 'The best Vue data grids in 2026',
+    title: 'The best Vue data grids in 2027',
   },
   'best-js-datagrid-in-2026': { title: 'JavaScript data grids compared' },
   'best-js-gantt-in-2026': { title: 'JavaScript Gantt libraries compared' },
