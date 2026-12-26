@@ -1,8 +1,22 @@
 <template>
   <template v-if="isDemo">
-    <aside class="demo-nav" :class="{ open }" aria-label="Demo examples">
+    <aside
+      id="demo-examples-navigation"
+      ref="drawer"
+      class="demo-nav"
+      :class="{ open }"
+      :role="isDrawer && open ? 'dialog' : undefined"
+      :aria-modal="isDrawer && open ? true : undefined"
+      :inert="isDrawer && !open"
+      aria-label="Demo examples"
+    >
       <header>
-        <button type="button" aria-label="Close examples" @click="open = false">
+        <button
+          ref="closeButton"
+          type="button"
+          aria-label="Close examples"
+          @click="closeDrawer()"
+        >
           ×
         </button>
       </header>
@@ -29,7 +43,8 @@
               :key="item.id"
               :href="item.href"
               :class="{ active: active(item.href) }"
-              @click="open = false"
+              :aria-current="active(item.href) ? 'page' : undefined"
+              @click="handleLinkClick($event, item.href)"
               ><ShowcaseViewIcon :view="item.icon" /><span>{{
                 item.label
               }}</span
@@ -53,10 +68,8 @@
                 :view="group.productIcon"
               />
               <FontAwesomeSvgIcon v-else :name="group.icon" />
-              <span>{{ group.label }}</span><span
-                aria-hidden="true"
-                class="demo-nav__chevron"
-              />
+              <span>{{ group.label }}</span
+              ><span aria-hidden="true" class="demo-nav__chevron" />
             </button>
           </h2>
           <div
@@ -77,7 +90,8 @@
               <a
                 :href="item.href"
                 :class="{ active: active(item.href) }"
-                @click="open = false"
+                :aria-current="active(item.href) ? 'page' : undefined"
+                @click="handleLinkClick($event, item.href)"
                 ><FontAwesomeSvgIcon :name="item.icon" /><span>{{
                   item.label
                 }}</span
@@ -96,7 +110,8 @@
             :key="item.id"
             :href="item.href"
             :class="{ active: active(item.href) }"
-            @click="open = false"
+            :aria-current="active(item.href) ? 'page' : undefined"
+            @click="handleLinkClick($event, item.href)"
             ><FontAwesomeSvgIcon
               :name="item.icon"
               class="demo-nav__performance-icon"
@@ -109,17 +124,19 @@
     </aside>
     <button
       v-if="open"
+      ref="scrim"
       class="demo-nav-scrim"
       type="button"
-      aria-label="Close examples"
-      @click="open = false"
+      aria-hidden="true"
+      tabindex="-1"
+      @click="closeDrawer()"
     />
   </template>
 </template>
 <script setup lang="ts">
 import { SearchInput } from '@revolist/ui/vue';
 import '@revolist/ui/styles.css';
-import { useScrollLock } from '@vueuse/core';
+import { useMediaQuery, useScrollLock } from '@vueuse/core';
 import {
   computed,
   nextTick,
@@ -137,6 +154,10 @@ import ShowcaseViewIcon from './home-v2/hero/showcase/ShowcaseViewIcon.vue';
 const route = useRoute();
 const { isDark, frontmatter } = useData();
 const open = ref(false);
+const isDrawer = useMediaQuery('(max-width: 1099px)');
+const drawer = ref<HTMLElement | null>(null);
+const closeButton = ref<HTMLButtonElement | null>(null);
+const scrim = ref<HTMLButtonElement | null>(null);
 const query = ref('');
 const featureList = ref<HTMLElement | null>(null);
 const expandedGroups = ref<Set<string>>(new Set(['data-grid']));
@@ -149,15 +170,102 @@ const isDemo = computed(
 const isPageScrollLocked = useScrollLock(inBrowser ? document.body : null);
 const expandedGroupsStorageKey = 'revogrid-demo-navigation-expanded-groups';
 
-watch(open, (value) => (isPageScrollLocked.value = value));
-watch(isDemo, (value) => {
-  if (!value) open.value = false;
-});
+// VitePress owns the local Menu button. We already intercept its click for
+// demo pages; keep its disclosure attributes pointing at the actual drawer.
+let menuControl: HTMLButtonElement | null = null;
+let originalMenuAttributes: Record<string, string | null> = {};
+
+function restoreMenuControl() {
+  if (!menuControl) return;
+  for (const [name, value] of Object.entries(originalMenuAttributes)) {
+    if (value === null) menuControl.removeAttribute(name);
+    else menuControl.setAttribute(name, value);
+  }
+  menuControl = null;
+}
+
+function syncMenuControl() {
+  if (!inBrowser) return;
+  const menu =
+    isDemo.value && isDrawer.value
+      ? document.querySelector<HTMLButtonElement>('.VPLocalNav .menu')
+      : null;
+  if (menu !== menuControl) {
+    restoreMenuControl();
+    if (menu) {
+      menuControl = menu;
+      originalMenuAttributes = {
+        'aria-controls': menu.getAttribute('aria-controls'),
+        'aria-expanded': menu.getAttribute('aria-expanded'),
+      };
+    }
+  }
+  menuControl?.setAttribute('aria-controls', 'demo-examples-navigation');
+  menuControl?.setAttribute('aria-expanded', String(open.value));
+}
+
+// aria-modal alone does not prevent assistive technology or programmatic
+// focus from reaching the covered page. The navigation is a layout-top slot
+// sibling of the default theme chrome and content.
+const backgroundInertElements = new Set<HTMLElement>();
+
+function restoreModalBackground() {
+  for (const element of backgroundInertElements) element.inert = false;
+  backgroundInertElements.clear();
+}
+
+function syncModalBackground() {
+  if (!isDemo.value || !isDrawer.value || !open.value) {
+    restoreModalBackground();
+    return;
+  }
+  for (const element of drawer.value?.parentElement?.children ?? []) {
+    if (
+      element instanceof HTMLElement &&
+      element !== drawer.value &&
+      element !== scrim.value &&
+      !element.inert
+    ) {
+      element.inert = true;
+      backgroundInertElements.add(element);
+    }
+  }
+}
+
+watch(
+  [isDemo, isDrawer, open],
+  () => {
+    if (!isDemo.value || !isDrawer.value) open.value = false;
+    isPageScrollLocked.value = isDemo.value && isDrawer.value && open.value;
+    syncMenuControl();
+    syncModalBackground();
+  },
+  { flush: 'post' },
+);
+
+function closeDrawer(restoreFocus = true) {
+  if (!open.value) return;
+  const menu = menuControl;
+  open.value = false;
+  if (restoreFocus) {
+    void nextTick(() => {
+      if (!open.value && isDemo.value && isDrawer.value && menu?.isConnected) {
+        menu.focus({ preventScroll: true });
+      }
+    });
+  }
+}
+
+function handleLinkClick(event: MouseEvent, href: string) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  closeDrawer(active(href));
+}
 
 function openFromLocalMenu(event: MouseEvent) {
   const target = event.target;
   if (
     !isDemo.value ||
+    !isDrawer.value ||
     !(target instanceof Element) ||
     !target.closest('.VPLocalNav .menu')
   )
@@ -165,7 +273,46 @@ function openFromLocalMenu(event: MouseEvent) {
 
   event.preventDefault();
   event.stopImmediatePropagation();
+  syncMenuControl();
   open.value = true;
+  void nextTick(() => {
+    if (open.value) closeButton.value?.focus({ preventScroll: true });
+  });
+}
+
+function drawerFocusableElements() {
+  return Array.from(
+    drawer.value?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) ?? [],
+  ).filter(
+    (element) =>
+      element.tabIndex >= 0 &&
+      element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility === 'visible',
+  );
+}
+
+function handleDrawerKeydown(event: KeyboardEvent) {
+  if (!open.value || !isDrawer.value || !drawer.value || event.isComposing)
+    return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    closeDrawer();
+    return;
+  }
+  if (event.key !== 'Tab') return;
+
+  const focusable = drawerFocusableElements();
+  const index = focusable.indexOf(document.activeElement as HTMLElement);
+  if (
+    index < 0 ||
+    (event.shiftKey ? index === 0 : index === focusable.length - 1)
+  ) {
+    event.preventDefault();
+    (event.shiftKey ? focusable.at(-1) : focusable[0])?.focus();
+  }
 }
 
 onMounted(() => {
@@ -183,10 +330,17 @@ onMounted(() => {
     expandedGroups.value = new Set();
   }
   document.addEventListener('click', openFromLocalMenu, true);
-  void nextTick(keepActiveDemoVisible);
+  document.addEventListener('keydown', handleDrawerKeydown, true);
+  void nextTick(() => {
+    syncMenuControl();
+    keepActiveDemoVisible();
+  });
 });
 onBeforeUnmount(() => {
   document.removeEventListener('click', openFromLocalMenu, true);
+  document.removeEventListener('keydown', handleDrawerKeydown, true);
+  restoreMenuControl();
+  restoreModalBackground();
   isPageScrollLocked.value = false;
 });
 
@@ -591,7 +745,11 @@ watch(
   () => route.path,
   () => {
     manuallyCollapsedGroups.value = new Set();
-    void nextTick(keepActiveDemoVisible);
+    closeDrawer(false);
+    void nextTick(() => {
+      syncMenuControl();
+      keepActiveDemoVisible();
+    });
   },
   { flush: 'post' },
 );
@@ -841,16 +999,29 @@ function active(href: string) {
   display: none;
 }
 @media (max-width: 1099px) {
+  /* VitePress hides its sidebar Menu at 60rem (960px), before this drawer
+     becomes a permanent desktop sidebar. Keep the actual trigger available. */
+  :global(.demo-page-class:has(.demo-nav) .VPLocalNav) {
+    display: block;
+  }
+  :global(.demo-page-class:has(.demo-nav) .VPLocalNav .menu) {
+    display: flex;
+  }
   .demo-nav {
     z-index: 101;
     top: 0;
     width: 100vw;
     transform: translateX(-100%);
-    transition: transform 0.16s ease;
+    visibility: hidden;
+    transition:
+      transform 0.16s ease,
+      visibility 0s linear 0.16s;
     background: var(--vp-c-bg);
   }
   .demo-nav.open {
+    visibility: visible;
     transform: none;
+    transition-delay: 0s;
   }
   .demo-nav header {
     display: flex;

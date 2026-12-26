@@ -190,6 +190,7 @@ test.describe('shared docs shell scenarios', () => {
     const workbookLink = featured.getByRole('link', { name: /Excel Workbook/ });
     await expect(workbookLink).toBeVisible();
     await expect(workbookLink).toHaveAttribute('href', '/demo/excel');
+    await expect(workbookLink).toHaveAttribute('aria-current', 'page');
   });
 
   test('demo search lists Excel Workbook and Collaboration separately', async ({
