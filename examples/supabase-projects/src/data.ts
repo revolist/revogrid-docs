@@ -1,4 +1,7 @@
-import { createSupabaseConnector } from '@revolist/revogrid-pro';
+import {
+  createSupabaseConnector,
+  SupabaseConnectorError,
+} from '@revolist/revogrid-pro';
 import type { SupabaseClient } from '@supabase/supabase-js';
 
 export type Task = {
@@ -90,4 +93,13 @@ export function parseEdit(prop: string, value: unknown): TaskChanges {
     default:
       throw new Error('This field is read-only.');
   }
+}
+
+// An HTTP response rejecting the request is different from a lost response.
+// A timeout/transport error or server failure can follow a committed write.
+export function isUnknownWriteOutcome(error: unknown): boolean {
+  return (
+    !(error instanceof SupabaseConnectorError) ||
+    ![400, 401, 403, 404, 409, 422, 429].includes(error.status)
+  );
 }
