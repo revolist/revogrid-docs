@@ -179,7 +179,7 @@ The code is pinned to [RevoGrid Core 4.35.0](https://www.npmjs.com/package/@revo
 - [Vue 3 quickstart](/guide/vue3/) and [Angular quickstart](/guide/angular/): use the wrapper for your existing app.
 - [Svelte quickstart](/guide/svelte/): integrate the same grid in a Svelte project.
 
-Still comparing libraries? See the [JavaScript data grid comparison](/blog/best-js-datagrid-in-2026) or [React data grid comparison](/blog/top-5-react-datagrid-libraries-2026) before committing to an integration.
+Still comparing libraries? See the [JavaScript data grid comparison](/blog/best-js-datagrid-in-2026) or [React data grid comparison](/blog/top-5-react-datagrid-libraries-2026) before committing to an integration. If you are choosing between custom React markup and built-in grid editing, [try the same editable inventory in TanStack Table and RevoGrid](/blog/tanstack-table-vs-react-data-grid).
 
 ## Performance and Large Datasets
 

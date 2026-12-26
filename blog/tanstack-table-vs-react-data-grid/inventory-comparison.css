@@ -1,0 +1,138 @@
+.inventory-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 335px), 1fr));
+  gap: 16px;
+  margin-block: 24px;
+}
+
+.inventory-panel {
+  min-width: 0;
+  padding: clamp(12px, 2vw, 18px);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg-soft);
+}
+
+.inventory-panel-heading,
+.inventory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.inventory-panel-heading {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.inventory-comparison .inventory-panel h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.inventory-panel label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.inventory-panel button,
+.inventory-native-table input {
+  padding: 4px 8px;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  background: var(--vp-c-bg);
+  color: var(--vp-c-text-1);
+  font-size: 0.82rem;
+}
+
+.inventory-panel button:focus-visible,
+.inventory-panel input:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 2px;
+}
+
+.inventory-panel button.inventory-primary {
+  background: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text);
+}
+
+.inventory-panel button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.inventory-table-viewport {
+  overflow-x: auto;
+  min-height: 192px;
+}
+
+.inventory-comparison revo-grid {
+  display: block;
+  width: 100%;
+  height: 190px;
+}
+
+.inventory-comparison .inventory-native-table {
+  display: table;
+  width: 100%;
+  margin: 0;
+  font-size: 0.84rem;
+  background: var(--vp-c-bg);
+}
+
+.inventory-comparison .inventory-native-table :is(th, td) {
+  padding: 4px 6px;
+  white-space: normal;
+}
+
+.inventory-native-table input {
+  width: 4ch;
+  min-width: 40px;
+}
+
+.inventory-actions {
+  margin-top: 12px;
+}
+
+.inventory-comparison .inventory-status {
+  min-height: 3em;
+  margin: 10px 0 4px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.inventory-evidence {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 4px 10px;
+  font-size: 0.8rem;
+}
+
+.inventory-evidence dt {
+  color: var(--vp-c-text-2);
+}
+
+.inventory-evidence dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.inventory-evidence code {
+  white-space: normal;
+}
+
+.inventory-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.inventory-comparison revo-grid {
+  --revo-grid-cell-padding: 0 5px;
+  --revo-grid-header-padding: 0 5px;
+}

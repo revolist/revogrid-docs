@@ -287,6 +287,8 @@ If users paste from Excel and download a workbook, start with the [100-row plain
 
 ### TanStack Table
 
+[Try the same editable inventory in TanStack Table and RevoGrid](/blog/tanstack-table-vs-react-data-grid) to compare sorting, validation, and retrying a failed save.
+
 <figure class="react-grid-review-figure">
   <img src="/blog/react-data-grid-tanstack.webp" alt="Custom React orders table powered by TanStack Table, sorted by order total" width="902" height="404" loading="lazy" decoding="async" />
   <figcaption>This sample uses TanStack Table for sorting and custom markup for the orders table. <a href="https://tanstack.com/table/v8/docs/framework/react/examples/sorting">See the TanStack sorting example →</a></figcaption>
