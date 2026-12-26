@@ -462,6 +462,13 @@ const featureGroups = [
         'Month',
         'Schedule',
       ]),
+      createItem(
+        'studio-launch-planner',
+        'Studio launch planner',
+        PRODUCT_CATALOG.demos['studio-launch-planner'].pageUrl,
+        'calendarDays',
+        ['Resource timeline', 'Team planning', 'Day', 'Week', 'Month'],
+      ),
     ],
   },
   {

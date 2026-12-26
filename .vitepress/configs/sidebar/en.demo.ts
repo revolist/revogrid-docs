@@ -368,6 +368,10 @@ export const sidebarDemonEn: DefaultTheme.SidebarItem[] = [
             link: '/demo/calendar',
           },
           {
+            text: demoSidebarText('studio-launch-planner', 'Studio launch planner'),
+            link: PRODUCT_CATALOG.demos['studio-launch-planner'].pageUrl,
+          },
+          {
             text: demoSidebarText('property-booking', 'Property booking'),
             link: '/demo/property-booking',
           },
