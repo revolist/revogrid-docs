@@ -68,8 +68,10 @@
                 :view="group.productIcon"
               />
               <FontAwesomeSvgIcon v-else :name="group.icon" />
-              <span>{{ group.label }}</span
-              ><span aria-hidden="true" class="demo-nav__chevron" />
+              <span>{{ group.label }}</span><span
+                aria-hidden="true"
+                class="demo-nav__chevron"
+              />
             </button>
           </h2>
           <div
@@ -396,6 +398,13 @@ const featuredGroup = {
       'dashboard',
       ['Charts dashboard', 'Pivot'],
     ),
+    createItem(
+      'financial-reporting',
+      'Financial Reporting',
+      PRODUCT_CATALOG.demos['financial-reporting'].pageUrl,
+      'financial-reporting',
+      ['Finance', 'Profit & Loss', 'Budget', 'Forecast', 'General Ledger'],
+    ),
   ],
 };
 const technicalGroup = {
@@ -412,13 +421,6 @@ const technicalGroup = {
   ],
 };
 const showcaseItems = [
-  createItem(
-    'financial-reporting',
-    'Financial Reporting',
-    PRODUCT_CATALOG.demos['financial-reporting'].pageUrl,
-    'chartColumn',
-    ['Finance', 'Profit & Loss', 'Budget', 'Forecast', 'General Ledger'],
-  ),
   ...ADVANCED_GRID_SHOWCASES.filter(
     ({ id }) =>
       id !== 'service-visits' &&

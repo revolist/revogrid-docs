@@ -109,6 +109,7 @@ test('showcases appear under their products and keep active navigation', async (
     'Project workspace',
     'Excel Workbook',
     'Analytics Dashboard',
+    'Financial Reporting',
   ]);
   await expect(featured.locator('a').nth(1)).toHaveAttribute(
     'href',
@@ -118,6 +119,15 @@ test('showcases appear under their products and keep active navigation', async (
     'href',
     '/demo/pivot-charts',
   );
+  const reporting = featured.getByRole('link', { name: /Financial Reporting/ });
+  await expect(reporting).toHaveAttribute('href', '/demo/financial-reporting');
+  await expect(reporting.locator('svg')).toHaveAttribute(
+    'data-view',
+    'financial-reporting',
+  );
+  await expect(
+    navigation.getByRole('link', { name: /Financial Reporting/ }),
+  ).toHaveCount(1);
   await expect(navigation.locator('.demo-nav__technical a')).toHaveAttribute(
     'href',
     '/demo/grid-at-scale',
