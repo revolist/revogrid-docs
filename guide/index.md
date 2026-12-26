@@ -9,7 +9,7 @@ head:
 
 # JavaScript Data Grid Quick Start
 
-RevoGrid is an [MIT-licensed](/guide/licensing) JavaScript data grid. Try editing a cell, sorting the Task column, or filtering by Status in the grid below.
+RevoGrid is an [MIT-licensed](/guide/licensing) JavaScript data grid. Try editing a cell, sorting the Task column, or filtering by Status in the grid below. If you are evaluating libraries before choosing one, see the [JavaScript data grid overview](/) for product capabilities, including open-source Core and commercial Pro options.
 
 ## Quick start in 60 seconds
 
