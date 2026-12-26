@@ -287,6 +287,11 @@ If users paste from Excel and download a workbook, start with the [100-row plain
 
 ### TanStack Table
 
+<figure class="react-grid-review-figure">
+  <img src="/blog/react-data-grid-tanstack.webp" alt="Custom React orders table powered by TanStack Table, sorted by order total" width="902" height="404" loading="lazy" decoding="async" />
+  <figcaption>This sample uses TanStack Table for sorting and custom markup for the orders table. <a href="https://tanstack.com/table/v8/docs/framework/react/examples/sorting">See the TanStack sorting example →</a></figcaption>
+</figure>
+
 [TanStack Table](https://tanstack.com/table/latest/docs/introduction) is a headless table engine, not a spreadsheet UI. It offers table state and operations such as filtering, sorting, grouping, pagination and selection.
 
 If your search for the best React table library really means custom markup, a bespoke design system or complete ownership of rendering, TanStack Table is a compelling option. If you need a ready-to-use editable grid with cells, keyboard navigation, clipboard and validation, you must build those interactions yourself. Virtualization can be integrated separately.
