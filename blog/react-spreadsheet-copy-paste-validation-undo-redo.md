@@ -22,6 +22,7 @@ faq:
       a: >-
         Persistence belongs to your application. The tutorial saves committed inventory data in this browser’s local storage. A production application must connect its own API and handle authentication, server-side validation, save failures, and conflicting updates.
 date: '2026-09-18'
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -84,7 +85,7 @@ head:
       "description": "Build an Excel-like React spreadsheet with RevoGrid. Paste rows from Excel, validate inventory data, undo edits, and save changes—with Core and Pro explained.",
       "inLanguage": "en",
       "datePublished": "2026-09-18",
-      "dateModified": "2026-09-18",
+      "dateModified": "2026-12-26",
       "author": {
         "@type": "Organization",
         "name": "RevoGrid Team"
@@ -165,7 +166,7 @@ The [Core clipboard guide](/guide/clipboard) and [Pro feature overview](/pro/) d
 Add the React wrapper to an existing React and TypeScript application:
 
 ```bash
-npm install @revolist/react-datagrid@4.28.0
+npm install @revolist/react-datagrid@4.35.0
 ```
 
 This example pins the grid version rather than silently following a moving dependency. Keep the resolved version in your application’s lockfile.

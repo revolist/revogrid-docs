@@ -83,7 +83,7 @@ This guide compares seven libraries for developers choosing a grid in 2027. Star
 
 Paste here means filling multiple grid cells from the clipboard, not just copying values. Workbook export means producing an `.xlsx` file that users can reopen. It does not necessarily mean preserving formulas or round-tripping an arbitrary multi-sheet Excel workbook.
 
-**Workbook test:** all seven original setups kept the values from a 100-row paste and export. With numeric and date columns configured, RevoGrid, AG Grid, and MUI X also kept all 100 amounts as Excel numbers and all 100 order dates as Excel dates. [See the results and download the workbooks](#What-survived-a-100-row-spreadsheet-round-trip-).
+**Workbook test:** all seven baseline setups kept the values from a 100-row paste and export. With numeric and date columns configured, RevoGrid, AG Grid, and MUI X also kept all 100 amounts as Excel numbers and all 100 order dates as Excel dates. [See the results and download the workbooks](#What-survived-a-100-row-spreadsheet-round-trip-).
 
 ### Free range paste and editing existing Excel files
 
@@ -93,7 +93,7 @@ Paste here means filling multiple grid cells from the clipboard, not just copyin
 
 ## What survived a 100-row spreadsheet round trip?
 
-In the December 26, 2026 rerun, we pasted the same 100-row plain-text fixture, corrected the first order label with a second paste, then reopened the downloaded workbooks. All six runs kept the expected values. In the typed setups, all three libraries also wrote the amounts and dates with the expected Excel cell types.
+In the December 26, 2026 rerun, we pasted the same 100-row plain-text fixture, corrected the first order label with a second paste, then reopened the downloaded workbooks. All ten runs kept the expected values. The seven-library table below shows the baseline. In three additional runs with typed columns, RevoGrid, AG Grid, and MUI X also wrote the amounts and dates with the expected Excel cell types.
 
 | Grid, configured for typed export | Numeric amounts | Excel dates |
 | --- | ---: | ---: |
@@ -110,18 +110,16 @@ The RevoGrid test parses amounts and ISO dates in a range-edit handler and sets 
   <figcaption>The first row in the two RevoGrid exports. Cell types determine whether Excel can sum the amounts and filter the dates as dates.</figcaption>
 </figure>
 
-[RevoGrid typed workbook](/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) · [AG Grid typed workbook](/benchmarks/spreadsheet-round-trip/ag-grid-37-typed-export.xlsx) · [Test setup and commands](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#repeat-the-typed-export-comparison) · [All six rerun results](/benchmarks/spreadsheet-round-trip/typed-rerun-results.json)
+[RevoGrid typed workbook](/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) · [AG Grid typed workbook](/benchmarks/spreadsheet-round-trip/ag-grid-37-typed-export.xlsx) · [Test setup and commands](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#repeat-the-typed-export-comparison) · [All ten results](/benchmarks/spreadsheet-round-trip/current-results.json)
 
-### Original seven-library results
+### Seven-library baseline without typed columns {#Original-seven-library-results}
 
-In our December 10, 2026 test, all seven setups returned **100 of 100 rows with the expected values**, including a correction to the first order label. The exported cell types differed. With text columns, AG Grid wrote all 100 decimal amounts as Excel numbers. The other six setups wrote the amounts as text. All seven wrote the ISO dates as text.
-
-We started with a workbook containing numeric amounts and date-formatted cells. In Chrome, we pasted its formatted values as plain text into 100 empty rows, corrected one cell with a second paste, then downloaded and reopened each workbook with SheetJS. This tests the same clipboard input across grids. Desktop Excel can also put rich HTML on the clipboard, which this test did not exercise.
+We reran all seven libraries on December 26 in Chrome 159 using the same 100-row fixture and a plain-text paste. Every setup preserved the values and the edit to the first label. Only AG Grid wrote the amounts as Excel numbers. All seven wrote the ISO dates as text. Desktop Excel can also supply rich HTML on the clipboard, which this test did not exercise.
 
 | Grid and edition tested | Export setup | Matching rows | Numeric amounts | Excel dates |
 | --- | --- | ---: | ---: | ---: |
 | AG Grid Enterprise 37.0.0 | Built-in Excel export | 100/100 | 100/100 | 0/100 |
-| RevoGrid Core 4.34.0 + Pro 4.6.1 | Pro Excel export plugin | 100/100 | 0/100 | 0/100 |
+| RevoGrid Core 4.35.0 + Pro 4.13.4 | Pro Excel export plugin | 100/100 | 0/100 | 0/100 |
 | Handsontable 18.1.3, local evaluation | ExportFile with ExcelJS | 100/100 | 0/100 | 0/100 |
 | MUI X Premium 9.19.0 | Built-in Excel export | 100/100 | 0/100 | 0/100 |
 | Tabulator 6.7.1 | Download module with SheetJS | 100/100 | 0/100 | 0/100 |
@@ -132,7 +130,7 @@ We started with a workbook containing numeric amounts and date-formatted cells. 
 
 We tested Handsontable 18.1.3 using its documented evaluation setting. Handsontable 19 was outside this run; current evaluation requires an issued trial key. [Handsontable 18.1 evaluation docs](https://handsontable.com/docs/18.1/javascript-data-grid/license-key/) · [Current licensing](https://handsontable.com/docs/javascript-data-grid/license-key/)
 
-[Download the input workbook](/benchmarks/spreadsheet-round-trip/orders.xlsx) · [Plain-text clipboard fixture](/benchmarks/spreadsheet-round-trip/orders.tsv) · [Original results](/benchmarks/spreadsheet-round-trip/results.json) · [Eight exported workbooks (ZIP)](/benchmarks/spreadsheet-round-trip/exports.zip) · [Run the test locally](https://github.com/revolist/revogrid-docs/tree/main/examples/spreadsheet-round-trip)
+[Download the input workbook](/benchmarks/spreadsheet-round-trip/orders.xlsx) · [Plain-text clipboard fixture](/benchmarks/spreadsheet-round-trip/orders.tsv) · [Current results](/benchmarks/spreadsheet-round-trip/current-results.json) · [Ten exported workbooks (ZIP)](/benchmarks/spreadsheet-round-trip/current-exports.zip) · [Run the test locally](https://github.com/revolist/revogrid-docs/tree/main/examples/spreadsheet-round-trip)
 
 
 For a server-backed grid, also check which rows the export includes. The [financial ledger example](/blog/financial-ledger-excel-export-javascript) separates the rows loaded in the browser from the full reporting workbook. Filter the ledger, export it and reconcile the totals against the expected reporting scope.

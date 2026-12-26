@@ -3,6 +3,7 @@ title: "What Is a Data Grid? Compare It With an HTML Table"
 titleTemplate: false
 description: "Compare data grids and HTML tables side by side for editing, sorting, keyboard navigation, and large datasets. Try a live grid before choosing."
 date: 2025-03-18
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -41,7 +42,7 @@ head:
         "publisher": { "@type": "Organization", "name": "RevoGrid", "url": "https://rv-grid.com/" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rv-grid.com/blog/datagrid" },
         "datePublished": "2025-03-18",
-        "dateModified": "2026-12-18"
+        "dateModified": "2026-12-26"
       }
 ---
 
@@ -123,7 +124,7 @@ Save this as `grid.html` and open it in a browser with internet access. It uses 
     <revo-grid style="display: block; height: 240px"></revo-grid>
 
     <script type="module">
-      import { defineCustomElement } from 'https://cdn.jsdelivr.net/npm/@revolist/revogrid@4.28.0/standalone/revo-grid.js/+esm';
+      import { defineCustomElement } from 'https://cdn.jsdelivr.net/npm/@revolist/revogrid@4.35.0/standalone/revo-grid.js/+esm';
 
       defineCustomElement();
 

@@ -14,26 +14,20 @@ npm test -- ag glide handsontable mui muiTyped slick tabulator
 
 The test uses isolated browser contexts and a loopback HTTP server. The first six adapters use the pinned public packages. AG Grid Enterprise and MUI X Premium run locally for evaluation. Handsontable uses its [18.1 evaluation setting](https://handsontable.com/docs/18.1/javascript-data-grid/license-key/) and the ExcelJS-backed export plugin. Follow each vendor’s license when using its packages. Only the test sources and generated workbooks are shared here.
 
-## Include RevoGrid Pro
-
-To repeat the RevoGrid case, make `@revolist/revogrid-pro@4.6.1` available through your licensed package setup; the public dependency lock already includes Core 4.34.0. Then run:
-
-```sh
-npm run build -- revo
-npm test -- revo
-```
-
 <a id="repeat-the-typed-revogrid-run"></a>
+<a id="repeat-the-typed-export-comparison"></a>
 
-## Repeat the typed export comparison
+## Repeat the full comparison
 
-Use Core 4.35.0 and Pro 4.13.4 for the December 26 rerun. After installing the pinned benchmark dependencies, install these two packages using your licensed Pro registry configuration:
+The public lockfile includes Core 4.35.0. Add Pro 4.13.4 through your licensed registry to run the RevoGrid adapters. This runs seven baseline cases and three typed controls:
 
 ```sh
-npm install --no-save --package-lock=false --legacy-peer-deps @revolist/revogrid@4.35.0 @revolist/revogrid-pro@4.13.4
-npm run build -- revo mui ag
-TZ=UTC npm test -- revo revoTyped mui muiTyped ag agTyped
+npm install --no-save --package-lock=false --legacy-peer-deps @revolist/revogrid-pro@4.13.4
+npm run build -- revo mui ag glide handsontable slick tabulator
+TZ=UTC npm test
 ```
+
+The original December 10 workbooks and results are archived separately. The current benchmark uses the same input fixture.
 
 The [RevoGrid adapter](adapters/revo.js) uses the same grid and export plugin in both setups. In the typed run, the range-edit handler parses the amount as a number and the order date as a UTC date. The date column sets the Excel format to `yyyy-mm-dd`. The runner reads the actual browser download with SheetJS and requires 100 numeric amounts and 100 Excel dates in the typed cases. Setting the Node reader and browser to UTC keeps date-only comparisons consistent across machines.
 
