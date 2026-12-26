@@ -820,6 +820,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ? [
         '_research/**',
         'examples/**',
+        '.agents/**',
         'tests/**',
         '**/test-results/**',
         '**/playwright-report/**',
@@ -837,6 +838,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     : [
         '_research/**',
         'examples/**',
+        '.agents/**',
         'tests/**',
         '**/test-results/**',
         '**/playwright-report/**',
