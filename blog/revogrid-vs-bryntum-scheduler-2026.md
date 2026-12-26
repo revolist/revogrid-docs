@@ -252,16 +252,18 @@ grid.eventSchedulerEvents = [
 
 The current Scheduler documentation describes:
 
-- day, week, month, and `resourceTimeline` views;
+- day and week time grids, month and year calendars, and a horizontal `resourceTimeline` with resizable or collapsible resource and timeline panes;
 - resource rows and editable event blocks;
 - event creation, movement, resizing, editing, deletion, selection, clipboard operations, and duplication;
-- event reassignment across schedulable resources, subject to permissions and validation;
+- multi-resource selection in the built-in editor and reassignment across schedulable resources, subject to permissions and validation;
 - recurring calendars and dated working, blocked, holiday, and break windows;
 - overlap, availability, blocked-time, capacity, duration, and custom validation rules;
 - resource grouping, parent-child resource trees, filtering, coverage, and utilization projections;
 - undo and redo through the shared history infrastructure;
 - local data ownership or remote range loading, validation, commit, rejection, and rollback;
 - custom event content, styles, headers, labels, editors, menus, tooltips, and keyboard actions.
+
+For sharing schedules, Scheduler 4.13.4 can [export the Resource Timeline as PDF, PNG, or SVG](https://pro.rv-grid.com/guides/event-scheduler/export/). Server-paged schedules require a complete, authorized snapshot for the requested range and resource scope. If your team distributes a filtered schedule, check that the export includes matching rows beyond the loaded page and respects your filters and collapsed groups. This workflow is outside the companion fixture's published checks.
 
 See the [JavaScript Scheduler documentation](https://pro.rv-grid.com/guides/event-scheduler/introduction/) and [JavaScript Scheduler API](https://pro.rv-grid.com/api/event-scheduler/) for the current contracts.
 
@@ -272,7 +274,7 @@ The following is a buying guide based on current documentation and the companion
 | Buyer concern | RevoGrid Scheduler | Bryntum Scheduler Enterprise | What to verify |
 |---|---|---|---|
 | Resource timeline and event editing | Event creation, move, resize, deletion, reassignment | Interactive event editor, drag and resize | Shared fixture covers these typical event interactions |
-| Multiple resource assignments | Resource assignment model | Assignment stores and multi-resource events | Move one assignment; ensure other assignments remain unchanged |
+| Multiple resource assignments | Built-in editor can assign multiple resources to one event. Apps with separate assignment records can use a custom editor | Assignment stores and multi-resource events | Move one assignment and check that the others remain unchanged |
 | Calendars and blocked time | Working time, availability, holidays and blocked-time rules | Calendar-aware scheduling; configurable validators | Companion uses RevoGrid calendar rules and a custom Bryntum validation policy for blocked time; shading alone does not enforce a rule |
 | Overlap and conflicts | Allow, mark, confirm or reject through configured rules | Validation and scheduling-engine policies | Test rejection, warning and accepted exceptions separately |
 | Recurring events | Templates and recurrence materialization | Recurring event series | Companion checks three RevoGrid materialized occurrences; series and individual occurrence edits are not equivalent |
@@ -327,7 +329,7 @@ RevoGrid is designed around that wider interface. The scheduler uses the same Re
 
 The host application can remain the source of truth. RevoGrid can accept event and resource data, project it into scheduler rows and blocks, emit accepted mutations, and let the application persist either the complete next state or incremental changes.
 
-Remote hooks can load only the visible range and can validate, accept, reject, canonicalize, or roll back a mutation. This is useful when the backend—not the frontend component—owns scheduling authority.
+Use remote hooks to load the visible range, validate an edit, and apply the accepted server result or roll back a rejected edit. In Scheduler 4.13.4, dispatch, history replay, and remote results that supply an assignment set publish it to the grid's assignment property. If you store events and assignments separately, verify both after an accepted move, undo, and reload. The application still owns durable storage and authorization. [Editing and history](https://pro.rv-grid.com/guides/event-scheduler/event-editing/) · [Remote mutations](https://pro.rv-grid.com/guides/event-scheduler/server-side/mutations/)
 
 Test a lost response after the server saves a move. Reload the affected date range and verify the booking appears exactly once at its new time. The [Scheduler API example](/blog/javascript-scheduler-api-optimistic-updates) covers recovery after an uncertain save and rollback after an explicit rejection.
 

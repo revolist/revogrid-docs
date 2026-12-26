@@ -91,6 +91,12 @@ Its resource timeline can keep fields such as a person's role, team, or location
 
 Use [week view](https://pro.rv-grid.com/guides/event-scheduler/week-view/) for appointments and a resource timeline for dispatch. Pro Advanced supports [templates and recurring events](https://pro.rv-grid.com/guides/event-scheduler/templates-recurrence/), resource calendars, unassigned work, multi-event moves and coverage summaries. For large rosters, [page resources and load the visible date range](https://pro.rv-grid.com/guides/event-scheduler/remote-data/) with caching and cancellation.
 
+When you prototype with Scheduler 4.13.4, try these workflows:
+
+- **Move between calendar and dispatch views.** The month calendar shows multi-day events as continuous bars and opens crowded days through a `+N more` list. Year view gives a twelve-month overview. The [resource timeline splitter](https://pro.rv-grid.com/guides/event-scheduler/customization/layout/) lets dispatchers resize or collapse either pane while keeping rows aligned as they scroll vertically.
+- **Assign a person and a room to one booking.** The [built-in editor](https://pro.rv-grid.com/guides/event-scheduler/event-editing/) supports unassigned, single-resource and multi-resource events. If your backend stores assignments separately, use a custom editor and update those records through your application.
+- **Share a schedule outside the app.** The [graphical Resource Timeline exporter](https://pro.rv-grid.com/guides/event-scheduler/export/) generates PDF, PNG and SVG. For a schedule loaded in pages, supply a complete, authorized snapshot of the requested scope. The export can then include matching rows outside the rendered viewport.
+
 Two working examples show different scheduling needs:
 
 - [Staff shift scheduling](/demo/event-scheduler?source=best-js-scheduler-in-2026): resource columns, calendar views, shift markers, locked events, and an event table.
