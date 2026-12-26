@@ -913,7 +913,7 @@ It may be the right choice if:
 
 If AG Grid is already working well for your product, there may be no urgent reason to migrate.
 
-If your team is still forming a broader shortlist, compare the [best JavaScript data grids in 2026](/blog/best-js-datagrid-in-2026) before narrowing the decision to RevoGrid and AG Grid.
+If your team is still forming a broader shortlist, compare the [best JavaScript data grids](/blog/best-js-datagrid-in-2026) before narrowing the decision to RevoGrid and AG Grid.
 
 But if you are starting a new product, reviewing licensing, consolidating frontend components, or looking for a more SaaS-friendly data grid, RevoGrid is worth evaluating.
 

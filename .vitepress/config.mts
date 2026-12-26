@@ -424,11 +424,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       };
     }
 
-    prepareBlogFrontmatter(
+    const articleModified = prepareBlogFrontmatter(
       frontmatter,
       pageData.relativePath,
       canonicalSiteUrl,
     );
+    if (articleModified && frontmatter.lastUpdated !== false) {
+      // VitePress uses PageData.lastUpdated for sitemap lastmod.
+      pageData.lastUpdated = Date.parse(articleModified);
+    }
 
     if (!isArchiveBuild) {
       return;

@@ -2,6 +2,7 @@
 title: Build an Editable Financial Forecast and Pivot in JavaScript
 description: Update protected forecast inputs, recompute EBITDA, and calculate weighted margins using RevoGrid and RevoGrid Pivot.
 date: 2026-12-23
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags:
@@ -57,6 +58,8 @@ Meridian’s planning editor evaluates expressions using the RevoGrid Pro formul
 Open [Pivot Analysis](/demo/financial-reporting?report=pivot-analysis) and choose **Profitability by Product**. The layout adds Revenue, Gross Profit and Gross Margin. The first two use sum aggregations. The margin measure uses a RevoGrid Pivot formula whose operands are the aggregated measures for the current intersection. A quarter with $54 of profit on $100 of revenue and one with $10 of profit on $50 of revenue combine to a margin of $64 ÷ $150, or 42.7%.
 
 Use the [RevoGrid Pivot configuration guide](/pivot/) to choose row, column and filter dimensions for the dataset. Keep formula measures and their dependencies together. Meridian removes Gross Margin from the active layout when either source measure is missing.
+
+For a separate month-over-month view, use month-start dates and an [exact calendar comparison](/blog/javascript-pivot-calculations#Compare-exact-calendar-months-when-data-has-gaps) in a local V2 Pivot report. If the scenario has April and June values but no May value, June has no prior-month baseline. The Meridian example above calculates weighted margin and lets the application own scenario history.
 
 ## Reproduce the planning workspace
 

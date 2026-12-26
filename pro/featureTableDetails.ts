@@ -16,6 +16,10 @@ export const catalogFeatureDetails: Partial<
   ],
   'audit-trail-history': [
     [
+      'Restore a cell, row, transaction, or named snapshot',
+      'https://pro.rv-grid.com/guides/audit-trail/restore/',
+    ],
+    [
       'Audit history for the entire grid, a row, or a cell',
       '/demo/audit-history',
     ],
@@ -23,6 +27,14 @@ export const catalogFeatureDetails: Partial<
   ],
   history: [['Undo and redo controls']],
   'excel-import-export': [
+    [
+      'Worksheet protection, number formats, and validation rules',
+      'https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/cell-formatting-and-validation/',
+    ],
+    [
+      'CSV import with drag and drop or explicit import options',
+      'https://pro.rv-grid.com/guides/excel-export/csv-import/',
+    ],
     [
       'Excel workbook import and styled XLSX export',
       '/guide/data-grid-export-excel',
@@ -37,6 +49,14 @@ export const catalogFeatureDetails: Partial<
     ['Read-only worksheet tabs and cached formula values', '/demo/excel'],
   ],
   formula: [
+    [
+      'Array formulas, spilled results, and blocked spill detection',
+      'https://pro.rv-grid.com/guides/formula/arrays-and-spills/',
+    ],
+    [
+      'Asynchronous service functions with caching and cancellation',
+      'https://pro.rv-grid.com/guides/formula/async-functions/',
+    ],
     ['Excel-style functions and cross-sheet formulas', '/guide/cell/formula'],
     ['Named ranges and structured Excel table references', '/demo/excel'],
     ['Formula bar and interactive cell reference picking', '/excel-data-grid'],
@@ -51,6 +71,26 @@ export const catalogFeatureDetails: Partial<
     ['Group summaries and totals in headers or pinned rows'],
   ],
   'advanced-selection-filtering': [
+    [
+      'Reusable filter presets and saved filter state',
+      'https://pro.rv-grid.com/guides/data-filter/filter-state/',
+    ],
+    [
+      'Shared filter expressions for client and server queries',
+      'https://pro.rv-grid.com/guides/data-filter/filter-ast-remote/',
+    ],
+    [
+      'Fiscal years, quarters, and rolling date windows',
+      'https://pro.rv-grid.com/guides/data-filter/filter-types/fiscal-date-filters/',
+    ],
+    [
+      'Fuzzy text matching with ranked previews',
+      'https://pro.rv-grid.com/guides/data-filter/filter-types/fuzzy-search/',
+    ],
+    [
+      'Interactive range selection on a histogram',
+      'https://pro.rv-grid.com/guides/data-filter/filter-types/histogram-brush/',
+    ],
     ['Value picker with counts, search, and select all', '/demo/filtering'],
     ['Column filter buttons and active filter badges', '/demo/filtering'],
     ['Boolean, array, and time filters', '/demo/filtering'],
@@ -90,27 +130,87 @@ export const catalogFeatureDetails: Partial<
   ],
   pivot: [
     [
+      'Portable report definitions and application-defined behavior',
+      'https://pro.rv-grid.com/guides/pivot/concepts/report-specifications/',
+    ],
+    [
+      'Named report views with configurable storage',
+      'https://pro.rv-grid.com/guides/pivot/concepts/saved-views/',
+    ],
+    [
+      'Undo and redo report configuration changes',
+      'https://pro.rv-grid.com/guides/pivot/concepts/undo-redo/',
+    ],
+    [
+      'OLAP queries through an application API',
+      'https://pro.rv-grid.com/guides/pivot/server-side/connect-olap-backend/',
+    ],
+    [
+      'Complete filtered report export from a server snapshot',
+      'https://pro.rv-grid.com/guides/pivot/server-side/complete-export/',
+    ],
+    [
+      'AI-assisted report configuration and aggregate queries',
+      'https://pro.rv-grid.com/guides/pivot/ai-assistant/',
+    ],
+    [
       'Headless Pivot engine and computed fields',
       '/blog/headless-pivot-nodejs',
     ],
     ['Import and explore your own dataset', '/demo/pivot-import'],
   ],
   kanban: [
+    [
+      'Append pages or load cards into indexed slots',
+      'https://pro.rv-grid.com/guides/kanban/server-side/pagination/',
+    ],
+    [
+      'Versioned saves, approval, conflict handling, and retry',
+      'https://pro.rv-grid.com/guides/kanban/advanced/managed-persistence/',
+    ],
+    [
+      'Preview AI-assisted card moves against board rules',
+      'https://pro.rv-grid.com/guides/kanban/ai-assistant/',
+    ],
     ['Virtualized server-loaded boards', '/demo/kanban-server-loading'],
     ['Switch between grid and board views', '/kanban'],
     ['Workflow columns and transitions', '/kanban/workflow-columns'],
   ],
   gantt: [
     [
+      'Fixed work, duration, and units scheduling modes',
+      'https://pro.rv-grid.com/guides/gantt/scheduling/effort-modes/',
+    ],
+    [
+      'Schedule quality checks for constraints, float, and dependencies',
+      'https://pro.rv-grid.com/guides/gantt/scheduling/schedule-quality/',
+    ],
+    [
+      'Paged task hierarchies with server-calculated dates',
+      'https://pro.rv-grid.com/guides/gantt/server-side/loading/',
+    ],
+    [
+      'Approve AI-assisted task updates with scheduling checks',
+      'https://pro.rv-grid.com/guides/gantt/ai-assistant/',
+    ],
+    [
       'Resource workload and leveling workflows',
       '/blog/javascript-gantt-resource-leveling',
     ],
     [
-      'Microsoft Project XML and MPP import and XML export via the source adapter',
+      'Microsoft Project XML and MPP14 import and XML export via the optional converter',
       '/blog/react-gantt-microsoft-project-import',
     ],
   ],
   'event-scheduler': [
+    [
+      'Remote date ranges, resource paging, polling, and cancellation',
+      'https://pro.rv-grid.com/guides/event-scheduler/remote-data/',
+    ],
+    [
+      'AI-assisted event changes with conflict checks',
+      'https://pro.rv-grid.com/guides/event-scheduler/ai-assistant/',
+    ],
     ['Calendar layouts', '/demo/calendar'],
     ['Undated backlog and assignment to time slots', '/demo/event-scheduler'],
     ['Multi-event move and resize', '/demo/event-scheduler'],
@@ -124,6 +224,10 @@ export const chartFeatureDetails = {
       title: 'Interactive charts from application data or a saved chart model',
     },
     { title: 'Chart-to-chart synchronization for zoom, axes, and crosshairs' },
+    {
+      title: 'Server-rendered Charts (SVG) for pages and reports',
+      link: 'https://pro.rv-grid.com/guides/charts/server-rendering/',
+    },
   ],
   grid: [
     { title: 'Charts update after grid edits and source changes' },
@@ -149,6 +253,10 @@ export const chartFeatureDetails = {
     {
       title: 'Chart configurator for fields, measures, and appearance',
       link: 'https://pro.rv-grid.com/guides/pivot-charts/configurator/',
+    },
+    {
+      title: 'AI-assisted Pivot Charts with previews of chart changes',
+      link: 'https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/',
     },
     {
       title: 'Chart-local filters, totals, and measures',
@@ -205,6 +313,18 @@ export const proFeatureFamilies: ProFeatureFamily[] = [
       ],
       ['REST adapter and Supabase table connector'],
       [
+        'Select matching server rows and exclude individual records',
+        'https://pro.rv-grid.com/guides/data-manage/server-row-selection/',
+      ],
+      [
+        'Search and navigate across remote pages',
+        'https://pro.rv-grid.com/guides/grid-utilities/grid-find-remote/',
+      ],
+      [
+        'Batch editing for grouped and infinite server data',
+        'https://pro.rv-grid.com/guides/data-manage/remote-batch-editing/',
+      ],
+      [
         'Loading and error states',
         '/guide/server-side-data#loading-and-error-states',
       ],
@@ -224,6 +344,14 @@ export const proFeatureFamilies: ProFeatureFamily[] = [
       ['Data cleanup and value normalization'],
       ['Grid notes'],
       [
+        'Preview duplicate removal and split text into columns',
+        'https://pro.rv-grid.com/guides/grid-utilities/data-cleanup/',
+      ],
+      [
+        'Replay changes in an external store or on the server',
+        'https://pro.rv-grid.com/guides/data-manage/external-edit-history/',
+      ],
+      [
         'Grid state capture and restoration',
         '/guide/state-persistence#pro-and-advanced-state',
       ],
@@ -235,6 +363,10 @@ export const proFeatureFamilies: ProFeatureFamily[] = [
     details: [
       ['Web Worker CSV export for large datasets', '/guide/export.plugin'],
       ['Styled PDF export with configurable layout', '/guide/pdf-export'],
+      [
+        'Paginated PNG reports',
+        'https://pro.rv-grid.com/guides/grid-utilities/grid-files/',
+      ],
     ],
   },
   {
@@ -293,6 +425,10 @@ export const proFeatureFamilies: ProFeatureFamily[] = [
       ['Natural-language filtering, sorting, and data exploration'],
       ['Structured grid actions with preview and approval'],
       ['Host-provided local or remote AI adapters'],
+      [
+        'Field disclosure, data samples, and model context controls',
+        'https://pro.rv-grid.com/guides/ai-assistant/data-privacy/',
+      ],
     ],
   },
 ];

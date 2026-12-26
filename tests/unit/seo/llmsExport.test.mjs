@@ -63,6 +63,24 @@ test('index points directly to generated individual Markdown with canonical HTML
   assert.match(index, /https:\/\/pro\.rv-grid\.com\/llms\.txt/);
 });
 
+test('feature table export contains every real capability and plan access', async () => {
+  const { featureTableGroups } = await import('../../../pro/featureTableData.ts');
+  const body = normalized('pro/feature-table.md');
+  for (const group of featureTableGroups) {
+    for (const feature of group.features) {
+      const status = feature.status && feature.status !== 'stable'
+        ? ` (${feature.status})`
+        : '';
+      const name = feature.parent
+        ? `${feature.parent} — ${feature.name}`
+        : feature.name;
+      const access = feature.accessNote || feature.supported.join(', ');
+      assert.ok(access, feature.name);
+      assert.ok(body.includes(`- ${name}${status} — ${access}`), feature.name);
+    }
+  }
+});
+
 test('region includes, line ranges and heading-section includes preserve concrete instructions', () => {
   const date = normalized('guide/editors/date.md');
   assert.match(date, /npm i @revolist\/revogrid-column-date/);

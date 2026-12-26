@@ -82,6 +82,22 @@ const tutorialPages = [
   ['Headless Pivot aggregation and export in Node.js', 'headless-pivot-nodejs'],
 ];
 
+const comparisonArticles = [
+  'best-js-datagrid-in-2026',
+  'top-5-react-datagrid-libraries-2026',
+  'top-5-angular-data-grid-libraries-2026',
+  'top-5-vue-data-grid-libraries-2026',
+  'best-data-grids-for-python-dash-in-2026',
+  'tanstack-table-vs-ag-grid-vs-revogrid',
+  'best-react-chart-library',
+  'best-js-pivot-in-2026',
+  'best-js-gantt-in-2026',
+  'react-gantt-chart-component-build-vs-buy',
+  'best-js-scheduler-in-2026',
+  'revogrid-vs-bryntum-scheduler-2026',
+  'best-javascript-kanban-board-libraries-2026',
+];
+
 const excludedSourcePatterns = [
   /^blog\//,
   /^compare\//,
@@ -557,14 +573,37 @@ function normalizePageContent(content, source) {
     .trim();
 }
 
+async function featureTableMarkdown() {
+  const { featureTableGroups } = await import('../pro/featureTableData.ts');
+  const lines = [];
+  for (const group of featureTableGroups) {
+    lines.push('## ' + group.name, '');
+    for (const feature of group.features) {
+      const access = feature.accessNote || feature.supported.join(', ');
+      const status =
+        feature.status && feature.status !== 'stable' ? ` (${feature.status})` : '';
+      const name = feature.parent
+        ? feature.parent + ' — ' + feature.name
+        : feature.name;
+      lines.push(`- ${name}${status} — ${access}`);
+    }
+    lines.push('');
+  }
+  return lines.join('\n');
+}
+
 async function readPage(page) {
   const sourcePath = sourceFile(page.source);
   if (!sourcePath) throw new Error('Missing documentation source');
   const raw = readFileSync(sourcePath, 'utf8');
   const { attrs, body } = parseFrontmatter(raw);
   const expanded = await expandMarkdown(body, page.source);
+  const markdown =
+    page.route === '/pro/feature-table'
+      ? expanded.replace(/<Table\b[^>]*\/>/, await featureTableMarkdown())
+      : expanded;
   const content = removeDuplicateTitleHeading(
-    normalizePageContent(expanded, page.source),
+    normalizePageContent(markdown, page.source),
     attrs.title,
   );
   if (
@@ -609,6 +648,7 @@ const planGuidance = [
   '## Packages and licensing',
   '',
   '- The core data grid is MIT-licensed. Check the [feature table](https://rv-grid.com/pro/feature-table) before choosing a paid grid plan.',
+  '- Pro Lite includes workbook editing, formulas, advanced filters, remote data, batch editing, audit history, in-cell charts and the in-grid AI assistant. Standalone Charts requires licensed package access.',
   '- Pivot, Gantt, Scheduler and Kanban require Pro Advanced or Enterprise. Check [current plans and per-developer pricing](https://rv-grid.com/pricing).',
   '- For a [public trial](https://rv-grid.com/trial), run `npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project` in the project root, then `npm install @revolist/revogrid @revolist/rv-pro-trial`. No login or key is needed. Evaluation only.',
   '- Import FormulaPlugin or PaginationPlugin from `@revolist/rv-pro-trial`. Load `@revolist/rv-pro-trial/styles.css`. The Core loader is `@revolist/revogrid/loader`.',
@@ -748,6 +788,19 @@ function buildLlmsIndex(pages) {
       throw new Error(`Missing tutorial source: ${slug}`);
     }
     lines.push(`- [${title}](${siteUrl}/blog/${slug})`);
+  }
+  lines.push('');
+
+  lines.push('## Library comparisons', '');
+  for (const slug of comparisonArticles) {
+    const route = `/blog/${slug}`;
+    const source = routeToSource(route);
+    if (!source) throw new Error(`Missing comparison article: ${route}`);
+    const { attrs } = parseFrontmatter(
+      readFileSync(path.join(rootDir, source), 'utf8'),
+    );
+    if (!attrs.title) throw new Error(`Missing comparison title: ${source}`);
+    lines.push(`- [${attrs.title}](${routeToUrl(route)})`);
   }
   lines.push('');
 
