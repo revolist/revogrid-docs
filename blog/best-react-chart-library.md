@@ -129,6 +129,8 @@ head:
 import LibraryChooser from './react-chart-library/LibraryChooser.vue'
 import ReactChartExample from './react-chart-library/ReactChartExample.vue'
 import CommercialFaq from '../pro/CommercialFaq.vue'
+import { Button as UiButton } from '@revolist/ui/vue'
+import '@revolist/ui/styles.css'
 import { hasAnalyticsConsent } from '../.vitepress/theme/analyticsConsent'
 import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics'
 
@@ -146,7 +148,7 @@ function trackPivotCta(event, actionId) {
 
 <a id="Best-React-Chart-Library-for-BI-Dashboards-7-Libraries-Compared"></a>
 
-**Start with Recharts for a conventional React dashboard, ECharts or Plotly.js for specialized analysis, and a grid-connected stack when users need to change the report itself.** The best choice depends on the workflow, the React integration, and the package tiers you need.
+**Start with RevoGrid Charts for grid-connected reporting, Recharts for a conventional React dashboard, and ECharts or Plotly.js for specialized analysis.** The best choice depends on the workflow, the React integration, and the package tiers you need.
 
 A useful BI dashboard connects the revenue trend, regional breakdown, and records behind the numbers. Selecting a region or period should keep those views consistent. That reporting workflow is the basis for this comparison of seven libraries.
 
@@ -169,13 +171,13 @@ Versions below were checked against public npm registry metadata on December 25,
 
 | Library | Start here when… | Version checked | React integration | Licensing boundary |
 | --- | --- | --- | --- | --- |
+| **RevoGrid Charts** | Charts need to work independently today and connect to Pivot reporting when required. | React wrapper [4.13.4](https://www.npmjs.com/package/@revolist/react-charts/v/4.13.4); matching engine dependency | React component from `@revolist/react-charts`. | [Commercial chart engine][revo-install]; confirm the required Pivot entitlements separately. |
 | **Recharts** | You want composable charts for a React product dashboard. | [3.11.3](https://www.npmjs.com/package/recharts/v/3.11.3) | React components. | [MIT][recharts]. |
 | **Chart.js** | You want Canvas-based charts and will own the reporting logic. | [4.6.4](https://www.npmjs.com/package/chart.js/v/4.6.4); wrapper [6.0.2](https://www.npmjs.com/package/react-chartjs-2/v/6.0.2) | [react-chartjs-2][react-chartjs]. | Both MIT. |
 | **Apache ECharts** | You need a broad visualization toolkit, data transforms, and renderer choice. | [6.1.0](https://www.npmjs.com/package/echarts/v/6.1.0) | JavaScript engine integrated with React's lifecycle or an adapter. | [Apache-2.0][echarts-license]. |
 | **Highcharts** | You need a commercial charting ecosystem with documented accessibility and dashboard tools. | [13.1.1](https://www.npmjs.com/package/highcharts/v/13.1.1); React [5.5.0](https://www.npmjs.com/package/@highcharts/react/v/5.5.0) | Official [@highcharts/react][highcharts-react]. | Commercial licensing for business use; check the products covered. |
 | **Plotly.js** | Statistical, scientific, or multidimensional analysis is central to the application. | [4.4.0](https://www.npmjs.com/package/plotly.js/v/4.4.0); wrapper [4.1.0](https://www.npmjs.com/package/react-plotly.js/v/4.1.0) | [react-plotly.js][plotly-react]. | Both MIT; commercial Plotly offerings are separate. |
 | **MUI X Charts** | Your application uses Material UI, particularly with MUI's premium reporting components. | [9.20.0](https://www.npmjs.com/package/@mui/x-charts/v/9.20.0) | React components. | [Community is MIT; Pro and Premium are commercial][mui-licensing]. |
-| **RevoGrid Charts** | Charts need to work independently today and connect to Pivot reporting when required. | React wrapper [4.13.4](https://www.npmjs.com/package/@revolist/react-charts/v/4.13.4); matching engine dependency | React component from `@revolist/react-charts`. | [Commercial chart engine][revo-install]; confirm the required Pivot entitlements separately. |
 
 {tabindex="0" aria-label="React chart libraries by reporting workflow, package and license"}
 
@@ -215,12 +217,12 @@ The React grid and Pivot Chart share a report built from **18 fictional order li
   <template #fallback><p>Loading the interactive sales report…</p></template>
 </ClientOnly>
 
-<p>
-  <a class="rg-btn" href="/trial?source=best-react-chart-library" @click="trackPivotCta('demo_trial_click', 'try_pivot_charts')">Try Pivot Charts free</a>
-</p>
+<div class="chart-example-actions">
+  <UiButton href="/trial?source=best-react-chart-library" @click="trackPivotCta('demo_trial_click', 'try_pivot_charts')">Try Pivot Charts free</UiButton>
+</div>
 
-<details @toggle="$event.currentTarget.open && trackPivotCta('demo_implementation_open', 'view_react_source')">
-<summary>View React source</summary>
+<details class="rv-disclosure chart-source" @toggle="$event.currentTarget.open && trackPivotCta('demo_implementation_open', 'view_react_source')">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View React source</summary>
 
 <<< @/blog/react-chart-library/SalesPivotChart.tsx
 
@@ -230,125 +232,7 @@ The React component renders `<RevoGrid>` from `@revolist/react-datagrid` and `<P
 
 These requirements prevent misleading feature comparisons. A synchronized tooltip is useful, but it is not cross-filtering. A click callback can initiate drill-down, but the application may still need to construct and authorize the query.
 
-## 1. Recharts: a natural starting point for React product dashboards {#recharts}
-
-**[Explore interactive examples ↗](https://recharts.github.io/en-US/examples/)** — Try synchronized charts or a brush, then identify which interactions your application must supply.
-
-[Recharts][recharts] is built around composable React components and SVG. You describe a chart using components for the chart itself, its series, axes, and supporting elements.
-
-**Our recommended fit:** dashboards with a known set of business charts and a team comfortable owning report state in React.
-
-For the reference sales dashboard, you would prepare the monthly and regional datasets, render the appropriate charts, and connect their events to shared application state. This keeps report behavior explicit rather than hidden inside a separate reporting system.
-
-Recharts also provides real coordination features. Compatible charts using the same [`syncId`][recharts-sync] can synchronize tooltip and brush events. Its synchronization options matter when charts have different category sets: aligning by array index is not equivalent to aligning by category value.
-
-The boundary is the reporting layer. Do not treat tooltip synchronization as a server query, pivot engine, or transaction explorer. You still need to define how a selection changes filters, totals, and the detail table.
-
-Recharts also documents a [theming API][recharts-theming] for shared chart styling, including light and dark themes. Evaluate whether this fits your product's design system instead of styling each chart independently.
-
-Accessibility deserves an implementation review rather than an assumption based on SVG. Recharts documents an [`accessibilityLayer`][recharts-accessibility], enabled by default from version 3, that adds roles, labels, and keyboard controls.
-
-**Choose Recharts when** JSX composition and control over the surrounding dashboard are your priorities. **Evaluate another option first when** your core requirement is an integrated, user-configurable reporting workspace rather than chart components.
-
-## 2. Chart.js: Canvas charts with application-owned reporting {#chartjs}
-
-**[Explore interactive examples ↗](https://www.chartjs.org/docs/latest/samples/bar/vertical.html)** — Add a dataset or randomize values to see configuration-driven updates.
-
-[Chart.js][chartjs] uses Canvas rendering. React applications commonly integrate it through [react-chartjs-2][react-chartjs], which supplies React components for Chart.js charts.
-
-**Our recommended fit:** dashboards where the chart requirements are clear and the application already owns filtering, aggregation, and navigation.
-
-Its configuration-first approach is different from composing a chart's structure through JSX. Your application supplies datasets and options; the chart engine handles drawing. That can be a useful separation for teams that prefer chart configurations to component trees.
-
-For the sales dashboard, a shared region filter would recalculate or refetch the datasets passed to the revenue trend and regional breakdown. The table and export would read the same report state. The chart library does not need to own that entire workflow.
-
-Chart.js documents [selective imports and registration][chartjs-integration], along with [performance techniques][chartjs-performance] such as data preparation and line-data decimation. Those are tools to evaluate, not evidence that Chart.js is faster than every alternative in your application.
-
-The important accessibility boundary is explicit in its documentation: Canvas contents are not inherently available to screen readers. You must supply [accessible naming and alternative content][chartjs-accessibility]; interactive reporting actions also need an accessible route.
-
-**Choose Chart.js when** you prefer Canvas and a configuration-driven chart layer. **Look elsewhere first when** detailed keyboard exploration or a ready-made reporting workspace is the primary requirement and you do not want to assemble those layers yourself.
-
-## 3. Apache ECharts: a broad toolkit for analytical dashboards {#echarts}
-
-**[Explore interactive examples ↗](https://echarts.apache.org/examples/en/index.html)** — Open a relevant chart and edit its configuration to match your data shape.
-
-[Apache ECharts][echarts-features] provides a broad charting toolkit with interactive exploration features. Its supported renderers include [Canvas and SVG][echarts-renderers].
-
-**Our recommended fit:** applications where visualization variety and configurable analytical interactions are more important than a React-native component API.
-
-ECharts has a useful distinction between data and presentation. Its [`dataset`][echarts-dataset] component lets multiple series reuse data. [Data transforms][echarts-transform] support operations such as filtering and sorting, making it possible to derive chart inputs without independently rebuilding every series.
-
-That is meaningful dashboard functionality. It would be inaccurate to describe ECharts as a renderer with no data-processing capabilities.
-
-For our sales dashboard, ECharts can handle a shared dataset and interactive charts. We would still define the business meaning of a region selection, the authoritative aggregation rules, and how a chart action changes the transaction query. Local chart transforms should not become a second, conflicting definition of revenue.
-
-React integration also requires deliberate lifecycle handling. Create the chart after its container exists, update the existing instance when appropriate, and dispose of it when the component unmounts. A framework adapter can manage that lifecycle, but its compatibility is another dependency to evaluate.
-
-ECharts documents renderer trade-offs, [ARIA descriptions and decals][echarts-accessibility], and [server-rendering options][echarts-ssr]. Test the exact renderer and feature combination required by your application.
-
-**Choose ECharts when** you need a configurable visualization toolkit under Apache-2.0. **Choose a more React-centric alternative when** your chart requirements are modest and your team strongly prefers composing the visualization through React components.
-
-## 4. Highcharts: a commercial charting and dashboard ecosystem {#highcharts}
-
-**[Explore interactive examples ↗](https://www.highcharts.com/demo)** — Explore tooltips and legend controls, then test the dashboard components separately.
-
-[Highcharts React][highcharts-react] provides an official JSX-native React integration through `@highcharts/react`, including components for chart elements and modules. For an existing installation of `highcharts-react-official`, review the [current integration guidance](https://www.highcharts.com/integrations/react/) before migrating; the wrappers are not interchangeable APIs. Highcharts also documents dedicated [accessibility functionality][highcharts-accessibility], including keyboard navigation and support for assistive technology.
-
-**Our recommended fit:** business applications that want a commercial charting supplier and are willing to evaluate its modules and related products as a stack.
-
-Highcharts has a genuine answer to coordinated dashboards. [Highcharts Dashboards][highcharts-dashboards-react] can connect charts and grid components, and its [synchronization system][highcharts-sync] supports behaviors such as linked highlighting, axis extremes, and series visibility.
-
-However, “synchronized” should not be read as “arbitrary BI cross-filtering is automatic.” The documented predefined synchronization types have component-specific support and connector requirements. Implement and test your actual region-filter and drill-down rules.
-
-For the reference dashboard, compare the complete implementation: chart modules, dashboard composition, the selected grid, and data connectors. Do not assume that installing Highcharts Core alone provides every dashboard component or that one product license covers the entire stack.
-
-For dense plots, its [Boost module][highcharts-boost] provides an accelerated rendering path with feature trade-offs. Benchmark the same interactions you need in production rather than comparing only initial point rendering.
-
-Highcharts' published licensing guidance requires a [commercial license for company projects and business use][highcharts-business-license].
-
-**Choose Highcharts when** its commercial ecosystem, accessibility tooling, and dashboard components match your requirements. **Start elsewhere when** your requirement is an entirely permissive open-source charting stack.
-
-## 5. Plotly.js: a strong candidate for deeper analytical views {#plotly}
-
-**[Explore interactive examples ↗](https://plotly.com/javascript/)** — Start with a statistical or scientific chart that matches your analytical task.
-
-[Plotly.js][plotly-repo] covers statistical, scientific, financial, and multidimensional visualizations. Its React integration uses [react-plotly.js][plotly-react], with figure configuration expressed through properties such as data and layout.
-
-**Our recommended fit:** analytics products in which users need to examine distributions, relationships, or specialized data—not only a few summary KPIs.
-
-For a simple monthly revenue chart, we would also evaluate Recharts or Chart.js. For a product that needs that revenue trend alongside statistical distributions or multidimensional exploration, Plotly's chart vocabulary becomes more relevant.
-
-Plotly offers [SVG and WebGL rendering paths][plotly-renderers], depending on the trace type. This provides options for dense visualizations, but WebGL is not an unlimited performance guarantee. Plotly documents browser context limits that can affect pages containing many WebGL figures.
-
-The React wrapper's [state-management guidance][plotly-react] is particularly important for BI dashboards. Data refreshes and parent rerenders must not accidentally discard a user's exploration state. Make zoom, selection, and updates part of the acceptance test.
-
-Image export also has renderer-specific behavior. Plotly notes that WebGL content can be rasterized within [vector-format exports][plotly-export]. Verify the output your customers actually need.
-
-Plotly.js itself is MIT-licensed. Do not confuse adopting the JavaScript library with purchasing a separate commercial Plotly platform.
-
-**Choose Plotly.js when** the analytical visualization requirements justify its figure model. **Prefer a simpler shortlist when** your application only needs a small set of conventional charts and none of those specialized capabilities.
-
-## 6. MUI X Charts: especially relevant inside the MUI ecosystem {#mui}
-
-**[Explore interactive examples ↗](https://mui.com/x/react-charts/overview/)** — Explore the live charts and inspect their React source; check which package tier each feature needs.
-
-[MUI X Charts][mui-overview] supplies React chart components with theming and composition capabilities. Its Community, Pro, and Premium packages have different feature and licensing boundaries.
-
-**Our recommended fit:** applications already using Material UI, especially teams evaluating charts alongside MUI's Data Grid.
-
-It is important to compare the current product rather than an older feature list. MUI documents [Data Grid–Charts integration][mui-grid] using Premium packages. It supports chart updates driven by grid state, including grouped and aggregated data, with examples covering pivoting, server-side data, and multiple charts.
-
-For our reference dashboard, that puts MUI on the integrated-reporting shortlist—not just the standalone-chart shortlist.
-
-The trade-off is the package boundary. Do not infer from the MIT license of Community Charts that the grid-connected analytical workflow is also included in Community. The documented integration uses `@mui/x-data-grid-premium` and `@mui/x-charts-premium`. In MUI X v9, enable it with the `chartsIntegration` prop; the older experimental flag is no longer needed, according to the [v8-to-v9 migration guide](https://mui.com/x/migration/migration-data-grid-v8/).
-
-Renderer comparisons need the same care. The Charts overview describes SVG-rendered components, while [Premium adds WebGL capabilities for supported workloads][mui-overview]. Calling every MUI chart “SVG only” would miss that distinction.
-
-MUI also documents [keyboard navigation and screen-reader behavior][mui-accessibility]. Check the individual chart type and whether the required activation behavior needs configuration.
-
-**Choose MUI X Charts when** it fits the component ecosystem you already maintain. **Compare other integrated options when** the reporting experience must span frameworks or you do not otherwise benefit from adopting MUI's grid and chart stack.
-
-## 7. RevoGrid Charts: standalone charts with a path to Pivot reporting {#revogrid}
+## 1. RevoGrid Charts: standalone charts with a path to Pivot reporting {#revogrid}
 
 [RevoGrid Charts](/charts/) is a standalone JavaScript and TypeScript chart library. You can use it without a data grid and connect it to [RevoGrid Pivot](/pivot/) for a report-driven workflow.
 
@@ -365,7 +249,12 @@ Compare actual monthly revenue with the target and forecast. Hover or focus a ch
 
 To run it in your app, [configure package access and install the React wrapper](#React-integration-and-package-access). Pass your data and field mapping to `RevoChart`:
 
+<details class="rv-disclosure chart-source">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View standalone chart source</summary>
+
 <<< @/blog/react-chart-library/StandaloneRevenueChart.tsx
+
+</details>
 
 [Explore more chart types in the interactive gallery](/charts/#chart-gallery), or [return to the linked report example](#try-the-reporting-workflow).
 
@@ -391,9 +280,14 @@ The React wrapper checked here (4.13.4) declares React and React DOM `^19.2.0` a
 
 Follow the [engine access instructions][revo-install] to configure the `@revolist` scope and package-read token in your project's `.npmrc`. Then install the public wrapper by its npm tarball URL. Its dependency brings in the matching engine from GitHub Packages.
 
+<details class="rv-disclosure chart-source">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View the React wrapper install command</summary>
+
 ```sh
 pnpm add https://registry.npmjs.org/@revolist/react-charts/-/react-charts-4.13.4.tgz
 ```
+
+</details>
 
 The tarball is pinned to the same public wrapper version used by the documentation examples. A licensed installation also resolves its matching commercial engine dependency. See the [framework guide][revo-wrappers] for registry configuration and component options.
 
@@ -407,11 +301,132 @@ Export scope also needs a product decision. RevoGrid's [standalone export docume
 
 **Choose RevoGrid Charts with Pivot when** the reporting workspace is the central requirement. **Choose a simpler alternative when** you only need a few React charts, have no Pivot workflow, and prefer a permissively licensed public npm package.
 
+## 2. Recharts: a natural starting point for React product dashboards {#recharts}
+
+**[Explore interactive examples ↗](https://recharts.github.io/en-US/examples/)** — Try synchronized charts or a brush, then identify which interactions your application must supply.
+
+[Recharts][recharts] is built around composable React components and SVG. You describe a chart using components for the chart itself, its series, axes, and supporting elements.
+
+**Our recommended fit:** dashboards with a known set of business charts and a team comfortable owning report state in React.
+
+For the reference sales dashboard, you would prepare the monthly and regional datasets, render the appropriate charts, and connect their events to shared application state. This keeps report behavior explicit rather than hidden inside a separate reporting system.
+
+Recharts also provides real coordination features. Compatible charts using the same [`syncId`][recharts-sync] can synchronize tooltip and brush events. Its synchronization options matter when charts have different category sets: aligning by array index is not equivalent to aligning by category value.
+
+The boundary is the reporting layer. Do not treat tooltip synchronization as a server query, pivot engine, or transaction explorer. You still need to define how a selection changes filters, totals, and the detail table.
+
+Recharts also documents a [theming API][recharts-theming] for shared chart styling, including light and dark themes. Evaluate whether this fits your product's design system instead of styling each chart independently.
+
+Accessibility deserves an implementation review rather than an assumption based on SVG. Recharts documents an [`accessibilityLayer`][recharts-accessibility], enabled by default from version 3, that adds roles, labels, and keyboard controls.
+
+**Choose Recharts when** JSX composition and control over the surrounding dashboard are your priorities. **Evaluate another option first when** your core requirement is an integrated, user-configurable reporting workspace rather than chart components.
+
+## 3. Chart.js: Canvas charts with application-owned reporting {#chartjs}
+
+**[Explore interactive examples ↗](https://www.chartjs.org/docs/latest/samples/bar/vertical.html)** — Add a dataset or randomize values to see configuration-driven updates.
+
+[Chart.js][chartjs] uses Canvas rendering. React applications commonly integrate it through [react-chartjs-2][react-chartjs], which supplies React components for Chart.js charts.
+
+**Our recommended fit:** dashboards where the chart requirements are clear and the application already owns filtering, aggregation, and navigation.
+
+Its configuration-first approach is different from composing a chart's structure through JSX. Your application supplies datasets and options; the chart engine handles drawing. That can be a useful separation for teams that prefer chart configurations to component trees.
+
+For the sales dashboard, a shared region filter would recalculate or refetch the datasets passed to the revenue trend and regional breakdown. The table and export would read the same report state. The chart library does not need to own that entire workflow.
+
+Chart.js documents [selective imports and registration][chartjs-integration], along with [performance techniques][chartjs-performance] such as data preparation and line-data decimation. Those are tools to evaluate, not evidence that Chart.js is faster than every alternative in your application.
+
+The important accessibility boundary is explicit in its documentation: Canvas contents are not inherently available to screen readers. You must supply [accessible naming and alternative content][chartjs-accessibility]; interactive reporting actions also need an accessible route.
+
+**Choose Chart.js when** you prefer Canvas and a configuration-driven chart layer. **Look elsewhere first when** detailed keyboard exploration or a ready-made reporting workspace is the primary requirement and you do not want to assemble those layers yourself.
+
+## 4. Apache ECharts: a broad toolkit for analytical dashboards {#echarts}
+
+**[Explore interactive examples ↗](https://echarts.apache.org/examples/en/index.html)** — Open a relevant chart and edit its configuration to match your data shape.
+
+[Apache ECharts][echarts-features] provides a broad charting toolkit with interactive exploration features. Its supported renderers include [Canvas and SVG][echarts-renderers].
+
+**Our recommended fit:** applications where visualization variety and configurable analytical interactions are more important than a React-native component API.
+
+ECharts has a useful distinction between data and presentation. Its [`dataset`][echarts-dataset] component lets multiple series reuse data. [Data transforms][echarts-transform] support operations such as filtering and sorting, making it possible to derive chart inputs without independently rebuilding every series.
+
+That is meaningful dashboard functionality. It would be inaccurate to describe ECharts as a renderer with no data-processing capabilities.
+
+For our sales dashboard, ECharts can handle a shared dataset and interactive charts. We would still define the business meaning of a region selection, the authoritative aggregation rules, and how a chart action changes the transaction query. Local chart transforms should not become a second, conflicting definition of revenue.
+
+React integration also requires deliberate lifecycle handling. Create the chart after its container exists, update the existing instance when appropriate, and dispose of it when the component unmounts. A framework adapter can manage that lifecycle, but its compatibility is another dependency to evaluate.
+
+ECharts documents renderer trade-offs, [ARIA descriptions and decals][echarts-accessibility], and [server-rendering options][echarts-ssr]. Test the exact renderer and feature combination required by your application.
+
+**Choose ECharts when** you need a configurable visualization toolkit under Apache-2.0. **Choose a more React-centric alternative when** your chart requirements are modest and your team strongly prefers composing the visualization through React components.
+
+## 5. Highcharts: a commercial charting and dashboard ecosystem {#highcharts}
+
+**[Explore interactive examples ↗](https://www.highcharts.com/demo)** — Explore tooltips and legend controls, then test the dashboard components separately.
+
+[Highcharts React][highcharts-react] provides an official JSX-native React integration through `@highcharts/react`, including components for chart elements and modules. For an existing installation of `highcharts-react-official`, review the [current integration guidance](https://www.highcharts.com/integrations/react/) before migrating; the wrappers are not interchangeable APIs. Highcharts also documents dedicated [accessibility functionality][highcharts-accessibility], including keyboard navigation and support for assistive technology.
+
+**Our recommended fit:** business applications that want a commercial charting supplier and are willing to evaluate its modules and related products as a stack.
+
+Highcharts has a genuine answer to coordinated dashboards. [Highcharts Dashboards][highcharts-dashboards-react] can connect charts and grid components, and its [synchronization system][highcharts-sync] supports behaviors such as linked highlighting, axis extremes, and series visibility.
+
+However, “synchronized” should not be read as “arbitrary BI cross-filtering is automatic.” The documented predefined synchronization types have component-specific support and connector requirements. Implement and test your actual region-filter and drill-down rules.
+
+For the reference dashboard, compare the complete implementation: chart modules, dashboard composition, the selected grid, and data connectors. Do not assume that installing Highcharts Core alone provides every dashboard component or that one product license covers the entire stack.
+
+For dense plots, its [Boost module][highcharts-boost] provides an accelerated rendering path with feature trade-offs. Benchmark the same interactions you need in production rather than comparing only initial point rendering.
+
+Highcharts' published licensing guidance requires a [commercial license for company projects and business use][highcharts-business-license].
+
+**Choose Highcharts when** its commercial ecosystem, accessibility tooling, and dashboard components match your requirements. **Start elsewhere when** your requirement is an entirely permissive open-source charting stack.
+
+## 6. Plotly.js: a strong candidate for deeper analytical views {#plotly}
+
+**[Explore interactive examples ↗](https://plotly.com/javascript/)** — Start with a statistical or scientific chart that matches your analytical task.
+
+[Plotly.js][plotly-repo] covers statistical, scientific, financial, and multidimensional visualizations. Its React integration uses [react-plotly.js][plotly-react], with figure configuration expressed through properties such as data and layout.
+
+**Our recommended fit:** analytics products in which users need to examine distributions, relationships, or specialized data—not only a few summary KPIs.
+
+For a simple monthly revenue chart, we would also evaluate Recharts or Chart.js. For a product that needs that revenue trend alongside statistical distributions or multidimensional exploration, Plotly's chart vocabulary becomes more relevant.
+
+Plotly offers [SVG and WebGL rendering paths][plotly-renderers], depending on the trace type. This provides options for dense visualizations, but WebGL is not an unlimited performance guarantee. Plotly documents browser context limits that can affect pages containing many WebGL figures.
+
+The React wrapper's [state-management guidance][plotly-react] is particularly important for BI dashboards. Data refreshes and parent rerenders must not accidentally discard a user's exploration state. Make zoom, selection, and updates part of the acceptance test.
+
+Image export also has renderer-specific behavior. Plotly notes that WebGL content can be rasterized within [vector-format exports][plotly-export]. Verify the output your customers actually need.
+
+Plotly.js itself is MIT-licensed. Do not confuse adopting the JavaScript library with purchasing a separate commercial Plotly platform.
+
+**Choose Plotly.js when** the analytical visualization requirements justify its figure model. **Prefer a simpler shortlist when** your application only needs a small set of conventional charts and none of those specialized capabilities.
+
+## 7. MUI X Charts: especially relevant inside the MUI ecosystem {#mui}
+
+**[Explore interactive examples ↗](https://mui.com/x/react-charts/overview/)** — Explore the live charts and inspect their React source; check which package tier each feature needs.
+
+[MUI X Charts][mui-overview] supplies React chart components with theming and composition capabilities. Its Community, Pro, and Premium packages have different feature and licensing boundaries.
+
+**Our recommended fit:** applications already using Material UI, especially teams evaluating charts alongside MUI's Data Grid.
+
+It is important to compare the current product rather than an older feature list. MUI documents [Data Grid–Charts integration][mui-grid] using Premium packages. It supports chart updates driven by grid state, including grouped and aggregated data, with examples covering pivoting, server-side data, and multiple charts.
+
+For our reference dashboard, that puts MUI on the integrated-reporting shortlist—not just the standalone-chart shortlist.
+
+The trade-off is the package boundary. Do not infer from the MIT license of Community Charts that the grid-connected analytical workflow is also included in Community. The documented integration uses `@mui/x-data-grid-premium` and `@mui/x-charts-premium`. In MUI X v9, enable it with the `chartsIntegration` prop; the older experimental flag is no longer needed, according to the [v8-to-v9 migration guide](https://mui.com/x/migration/migration-data-grid-v8/).
+
+Renderer comparisons need the same care. The Charts overview describes SVG-rendered components, while [Premium adds WebGL capabilities for supported workloads][mui-overview]. Calling every MUI chart “SVG only” would miss that distinction.
+
+MUI also documents [keyboard navigation and screen-reader behavior][mui-accessibility]. Check the individual chart type and whether the required activation behavior needs configuration.
+
+**Choose MUI X Charts when** it fits the component ecosystem you already maintain. **Compare other integrated options when** the reporting experience must span frameworks or you do not otherwise benefit from adopting MUI's grid and chart stack.
+
 ## The implementation detail that matters most: one report definition
 
 Regardless of the renderer, define a single report state: date range, selected dimensions, measures, filters, and drill path. Then derive the charts and table from that state.
 
 For a small, already-authorized client-side dataset, a shared data function makes the principle concrete. This example assumes one currency, unique transaction records, and pre-bucketed `YYYY-MM` month values. It is an application helper—not an API supplied by any chart library.
+
+<details class="rv-disclosure chart-source">
+<summary class="rv-disclosure-summary rv-disclosure-summary--compact rg-btn rg-btn-secondary">View the shared report calculation</summary>
 
 ```ts
 export type Sale = Readonly<{
@@ -452,6 +467,8 @@ export function buildRevenueView(
   return { filteredRows, monthly };
 }
 ```
+
+</details>
 
 The trend chart consumes `monthly`; the detail table consumes `filteredRows`. Changing the region changes both through the same calculation. Each library needs only an adapter from this result into its preferred series format.
 

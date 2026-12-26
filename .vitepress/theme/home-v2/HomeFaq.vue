@@ -145,6 +145,9 @@ function toggleFaq(index: number) {
 .rg-faq-item {
   border-bottom: 1px solid var(--rg-border, var(--vp-c-divider));
 }
+.rg-faq-section--article .rg-faq-item:last-child {
+  border-bottom: 0;
+}
 .rg-faq-item button {
   width: 100%;
   background: transparent;
