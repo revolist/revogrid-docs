@@ -1,9 +1,10 @@
 ---
 title: "How to Build a Custom Pivot Grid in JavaScript"
-description: "Build a cross-tab from raw records with RevoGrid Core, verify totals and dynamic columns, and decide when to use the ready-made RevoGrid Pivot engine."
-excerpt: "Implement a small pivot model over the same sales records, render it with an open-source grid, then compare the work with RevoGrid Pivot."
+description: "Build a JavaScript pivot table from raw sales records. Try two live examples, check how filters change the totals, and compare RevoGrid Core with RevoGrid Pivot."
+excerpt: "Turn three sales records into a pivot table with JavaScript and RevoGrid Core, then run the same report with RevoGrid Pivot."
 cardTitle: "Build your own pivot grid"
 date: 2026-12-25
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Pivot
 tags:
@@ -11,23 +12,29 @@ tags:
   - JavaScript
   - Data Grid
   - Embedded Analytics
-image: /img/pivot-preview.jpg
-imageAlt: "RevoGrid Pivot analytics workspace with grouped rows and generated measure columns"
+image: /blog/build-pivot-grid.webp
+imageAlt: "RevoGrid Pivot workspace showing quarterly sales, grand totals, and the field configurator."
+demoUrl: "#try-the-cross-tab"
+outline: [2, 2]
 head:
   - - link
     - rel: canonical
       href: https://rv-grid.com/blog/build-pivot-grid
 ---
 
+<script setup>
+import PivotExample from './build-pivot-grid/PivotExample.vue'
+</script>
+
 # How to Build a Custom Pivot Grid in JavaScript
 
-You need to turn individual sales records into a matrix of revenue by region and product. The business already has its own data model, and the final interface needs to live inside the application instead of a separate BI tool.
+Three sales records add up to 36,000. A pivot table shows how much each product contributed in each region. Filter to Europe and the report should add up to 20,000. Filter to the US and the custom report should drop the Services column too, because no US record contains that product.
 
-There are two ways to build it with RevoGrid. You can own the analytical model and render its result with the MIT-licensed RevoGrid Core, or use the ready-made Pivot engine from RevoGrid Pro Advanced. Both use the same virtualized grid foundation; they differ in who implements the analysis.
-
-This tutorial uses the same three records for both paths. It focuses on implementing the cross-tab, not comparing library rankings or benchmarking large datasets. If you are new to pivot tables, start with [what a pivot table is](/blog/what-is-pivot).
+You can build a JavaScript pivot table in three steps. Group source records into rows, turn distinct field values into columns, and aggregate each intersection. RevoGrid Core provides the virtualized grid under the MIT license. Your application calculates the cross-tab. RevoGrid Pivot, part of Pro Advanced, handles the calculations and report layout when users need to move fields or change measures.
 
 ## What the pivot must calculate
+
+This report uses **Region** for rows, **Product** for columns, and **Sum of Revenue** for values. Follow the Europe SaaS record through the report. Its 12,000 contributes to the Europe × SaaS cell, the Europe row total, the SaaS column total, and the grand total.
 
 | Region | Product | Revenue |
 | --- | --- | ---: |
@@ -35,7 +42,7 @@ This tutorial uses the same three records for both paths. It focuses on implemen
 | Europe | Services | 8,000 |
 | US | SaaS | 16,000 |
 
-Group by region, generate a column for each product, sum the revenue in each combination, and calculate totals. The result should reconcile to the original records:
+With all three records included, the table should reconcile like this.
 
 | Region | SaaS | Services | Total |
 | --- | ---: | ---: | ---: |
@@ -43,208 +50,174 @@ Group by region, generate a column for each product, sum the revenue in each com
 | US | 16,000 | 0 | 16,000 |
 | Grand total | 28,000 | 8,000 | 36,000 |
 
-An absent combination is displayed as zero in this **sum-only example**. A missing value is not necessarily zero in a real report. Define your null, currency, rounding, date, and denominator policies before extending the model.
+The custom sum displays 0 for US × Services because no matching record contributes revenue. An actual zero-value sale and an absent combination look the same in this example. Define a separate missing-value policy before adding counts, averages, or rates.
+
+For a primer on dimensions and measures, see [what a pivot table is](/blog/what-is-pivot).
 
 ## Option 1: Own the pivot model and use RevoGrid Core
 
-The application owns the facts, grouping, filters, measures and generated column identities. RevoGrid renders the result. For a fixed report or a custom server-prepared cross-tab this is often enough.
+<div id="try-the-cross-tab" style="scroll-margin-top: 85px"></div>
 
-Create a small vanilla JavaScript app with Vite and install Core. The example was verified with Core 4.35.0:
+Select **Europe** to check the 20,000 total. Then select **US** and check that the Services column disappears and the pinned total reads 16,000. Open **Source records in this view** to see which records the calculation received. **All regions** restores both product columns and the 36,000 total.
 
-```sh
-npm create vite@latest my-pivot -- --template vanilla
-cd my-pivot
-npm install
-npm install @revolist/revogrid@4.35.0
-```
+<PivotExample />
 
 ### Group records and generate columns
 
-Save the following as `cross-tab.js`. The index-based value properties keep product labels separate from object keys, so a product called `total` or `__proto__` cannot overwrite the report's totals. Each region and product is discovered from the current input. These indices are local to the generated layout; if users can save column widths or layouts across changing products, use stable application-defined field IDs instead.
+Start with Node.js 22.12 or later and pnpm. Create a vanilla Vite project with RevoGrid Core 4.35.0.
 
-```js
-// cross-tab.js
-export const facts = [
-  { region: 'Europe', product: 'SaaS', revenue: 12000 },
-  { region: 'Europe', product: 'Services', revenue: 8000 },
-  { region: 'US', product: 'SaaS', revenue: 16000 },
-];
-
-function addRevenue(left, right) {
-  const sum = left + right;
-  if (!Number.isSafeInteger(sum)) {
-    throw new Error('Revenue sum exceeds the safe integer range');
-  }
-  return sum;
-}
-
-export function buildCrossTab(records) {
-  const products = [...new Set(records.map(record => record.product))].sort();
-  const groups = new Map();
-
-  for (const { region, product, revenue } of records) {
-    if (!Number.isSafeInteger(revenue)) {
-      throw new Error('Revenue must be a safe integer in this example');
-    }
-    if (!groups.has(region)) groups.set(region, new Map());
-    const group = groups.get(region);
-    group.set(product, addRevenue(group.get(product) ?? 0, revenue));
-  }
-
-  const total = { region: 'Grand total', total: 0 };
-  const columns = [
-    { prop: 'region', name: 'Region', size: 150 },
-    ...products.map((product, index) => ({
-      prop: `value${index}`, name: product, size: 120,
-    })),
-    { prop: 'total', name: 'Total', size: 120 },
-  ];
-  const rows = [...groups].map(([region, group]) => {
-    const row = { region, total: 0 };
-    products.forEach((product, index) => {
-      const prop = `value${index}`;
-      const value = group.get(product) ?? 0;
-      row[prop] = value;
-      row.total = addRevenue(row.total, value);
-      total[prop] = addRevenue(total[prop] ?? 0, value);
-    });
-    total.total = addRevenue(total.total, row.total);
-    return row;
-  });
-  return { columns, rows, pinnedBottomSource: [total] };
-}
+```sh
+pnpm create vite my-pivot --template vanilla
+cd my-pivot
+pnpm install
+pnpm add @revolist/revogrid@4.35.0
 ```
 
-The model rejects unsafe inputs and fails if any intermediate sum exceeds JavaScript's safe integer range, even if later facts would bring the total back into range. For larger financial amounts, use a representation and overflow/rounding strategy suitable for your domain rather than silently accepting imprecise sums.
+Save the following as `cross-tab.mjs`. Build a `Map` keyed by region, then a second `Map` keyed by product within each region. Generate a grid column for each product and put the grand totals in a pinned bottom row.
+
+<<< ./build-pivot-grid/cross-tab.mjs
+
+The generated `value0` and `value1` properties keep product labels such as `total` out of the report's object keys. Those properties are local to the current layout. Use stable application-defined field IDs if users can save column widths or layouts across changing products.
+
+The example works with safe integers and rejects unsafe intermediate sums. Try changing a record’s revenue to `'12000'` and calling `buildCrossTab`. It throws instead of quietly concatenating strings. For financial data, first settle how you represent money and round amounts, including what happens if a sum exceeds your representation.
 
 ### Render the model and update its filter
 
-Replace the Vite template's HTML body with these controls, and keep the module script. Give the grid a bounded height; virtualized rendering needs a viewport.
+Replace the body of `index.html` with these controls. Give the grid a bounded height so its virtual viewport can render.
 
 ```html
 <button id="all" type="button">All regions</button>
-<button id="europe" type="button">Europe only</button>
+<button id="europe" type="button">Europe</button>
+<button id="us" type="button">US</button>
 <revo-grid id="report" style="display:block;height:260px"></revo-grid>
 <script type="module" src="/main.js"></script>
 ```
 
-Set `main.js` to the following. The buttons filter **facts before grouping**, so totals and visible combinations stay in the same scope. They do not merely hide already-aggregated rows.
+Replace `main.js` with the following and run `pnpm dev`. Filter the source records before calling `buildCrossTab` so cells, generated columns, and pinned totals all reflect the same scope.
 
 ```js
-// main.js — custom model
 import { defineCustomElements } from '@revolist/revogrid/loader';
-import { facts, buildCrossTab } from './cross-tab.js';
+import { facts, buildCrossTab } from './cross-tab.mjs';
 
 await defineCustomElements();
 const grid = document.querySelector('#report');
 await grid.componentOnReady();
 grid.readonly = true;
 
-function render(records) {
-  const report = buildCrossTab(records);
-  grid.columns = report.columns;
-  grid.source = report.rows;
-  grid.pinnedBottomSource = report.pinnedBottomSource;
+function render(region = '') {
+  const records = facts.filter(record => !region || record.region === region);
+  const { columns, rows, pinnedBottomSource } = buildCrossTab(records);
+  grid.columns = columns;
+  grid.source = rows;
+  grid.pinnedBottomSource = pinnedBottomSource;
 }
 
-document.querySelector('#all').onclick = () => render(facts);
-document.querySelector('#europe').onclick = () =>
-  render(facts.filter(record => record.region === 'Europe'));
-render(facts);
+document.querySelector('#all').onclick = () => render();
+document.querySelector('#europe').onclick = () => render('Europe');
+document.querySelector('#us').onclick = () => render('US');
+render();
 ```
 
-Run `npm run dev`. The first view has Europe 20,000, US 16,000 and grand total 36,000. Choose **Europe only**: the grand total becomes 20,000. Choose **All regions**: it returns to 36,000. Keep the aggregate cells read-only unless you have an explicit writeback allocation rule for the underlying records.
+Keep aggregate cells read-only unless your application has a rule for allocating a change back to the source records. If the grid is empty, check that it has height, that its column `prop` values match the properties on its rows, and that the filter still includes records.
 
 ### Extend the interface with RevoGrid building blocks
 
-The custom model deliberately implements only two dimensions and one sum. For a more demanding report, these grid capabilities reduce the UI work without replacing your calculation engine:
-
 | Building block | Application responsibility |
 | --- | --- |
-| [Dynamic column definitions](/guide/column/properties) | Generate stable field identities and labels; preserve user layouts when compatible. |
-| [Virtualization](/guide/performance) | Restrict rendering work to the viewport; separately measure calculation time, cardinality and memory. |
-| [Custom cell templates](/guide/cell/renderer) | Format values, variances, missing cells and drill-through affordances without changing numerical meaning. |
-| [Pinned rows](/guide/row/pin) | Calculate totals using all included facts, not just the visible rows or page. |
-| [Plugins](/guide/plugin/) and framework integrations | Add behavior or reuse a custom field panel; define permissions, report persistence and data contracts in your application. |
+| [Dynamic column definitions](/guide/column/properties) | Generate stable field IDs and preserve compatible saved layouts. |
+| [Virtualization](/guide/performance) | Measure calculation time and memory separately from rendering. |
+| [Custom cell templates](/guide/cell/renderer) | Format values, variances, and missing cells. Add a way to inspect contributing records if users need it. |
+| [Pinned rows](/guide/row/pin) | Calculate totals using all facts in scope, across pages when applicable. |
+| [Plugins](/guide/plugin/) | Add interactions such as a field panel. Keep permissions and report storage in your application. |
 
-As soon as a user can choose `average`, multiple measures or nested dimensions, a simple sum is insufficient. Calculate weighted rates at each aggregate grain from their numerators and denominators; do not sum averages or percentages. [Pivot calculations in JavaScript](/blog/javascript-pivot-calculations) explains this with concrete examples. For remote analytics, keep the page window separate from the full-report total scope.
+To add a weighted rate, aggregate its numerator and denominator separately at each level, then divide. A grand total computed from the average of row percentages can be wrong even when every individual row is correct. The [JavaScript pivot calculations guide](/blog/javascript-pivot-calculations) walks through a weighted-price example.
 
 ## Option 2: Use the ready-made RevoGrid Pivot engine
 
-The same application can delegate grouping, generated headers, aggregations and totals to RevoGrid Pivot. You still own the records, authentication, business rules and storage of user reports. Pivot is part of **RevoGrid Pro Advanced**, not a feature of open-source Core.
+The second example runs the same records through the RevoGrid Pivot plugin in the browser. Select **Europe** to reproduce 20,000. Select **All regions**, then **Swap rows and columns**. Products move onto the rows, regions become columns, and the report still represents 36,000 in revenue. The generated headers and the display of empty intersections can differ from the custom grid.
 
-For a licensed setup, configure authorized package access as described in the [Pivot getting-started guide](https://pro.rv-grid.com/guides/pivot/getting-started/). To evaluate the public Trial, add the following scope mapping to the example project’s `.npmrc` (see [Get Pro Trial](/trial)) and install matching Trial packages:
+<PivotExample pro />
+
+Use Pivot when users need to change the grouping, measures, or report layout at runtime. Your application still owns the source records, permissions, and where saved report configurations live.
+
+For licensed packages, follow [Pivot getting started](https://pro.rv-grid.com/guides/pivot/getting-started/). For the public trial, create a project as above, add this line to its `.npmrc`, and install the matching Trial 4.13.4 packages. See [Get Pro Trial](/trial) for registry setup.
 
 ```ini
 @revolist:registry=https://trial.rv-grid.com/
 ```
 
 ```sh
-npm install @revolist/revogrid@4.35.0 @revolist/rv-pro-trial@4.13.4 @revolist/pivot-trial@4.13.4
+pnpm add @revolist/revogrid@4.35.0 @revolist/rv-pro-trial@4.13.4 @revolist/pivot-trial@4.13.4
 ```
 
-The following alternative `main.js` uses the published Trial 4.13.4 V2 report API. It uses the same facts and controls as above; with a licensed installation use the corresponding `@revolist/pivot` package and its stylesheet rather than the Trial imports, with compatible versions. Keep the report's source data separate from the generated grid model.
+Save the report configuration as `pivot-report.mjs`. The plugin receives the raw records. The V2 report specifies the fields, axes, measure, and region filter.
+
+<<< ./build-pivot-grid/pivot-report.mjs
+
+Keep the same HTML and source records. Add a swap button to `index.html` before the grid.
+
+```html
+<button id="swap" type="button" aria-pressed="false">Swap rows and columns</button>
+<p id="report-error" role="alert"></p>
+```
+
+Replace `main.js` with this Trial version. A licensed installation uses the corresponding `@revolist/pivot` import and stylesheet.
 
 ```js
-// main.js — ready-made Pivot
 import { defineCustomElements } from '@revolist/revogrid/loader';
 import { PivotPlugin } from '@revolist/pivot-trial';
 import '@revolist/pivot-trial/styles.css';
-import { facts } from './cross-tab.js';
+import { facts } from './cross-tab.mjs';
+import { applyReport, fields } from './pivot-report.mjs';
 
 await defineCustomElements();
 const grid = document.querySelector('#report');
+const swap = document.querySelector('#swap');
+const error = document.querySelector('#report-error');
+const buttons = [...document.querySelectorAll('#all, #europe, #us, #swap')];
+
 grid.plugins = [PivotPlugin];
 grid.readonly = true;
-grid.columns = ['region', 'product', 'revenue'].map(prop => ({ prop, name: prop }));
+grid.columns = fields.map(({ id }) => ({ prop: id, name: id }));
 grid.source = facts.map(record => ({ ...record }));
+
 await grid.componentOnReady();
 const pivot = await grid.getPlugin(PivotPlugin);
-if (!pivot) throw new Error('Pivot was not installed');
+let region = '';
+let transpose = false;
 
-const report = {
-  kind: 'revogrid:pivot.report',
-  version: 2,
-  fields: ['region', 'product', 'revenue'].map(prop => ({
-    id: prop, source: { kind: 'physical', prop },
-  })),
-  rows: ['region'],
-  columns: ['product'],
-  filters: ['region'],
-  measures: [{ id: 'revenue-sum', fieldId: 'revenue', aggregator: 'sum', label: 'Revenue' }],
-  totals: { grandTotal: true },
-};
-
-async function render(region) {
-  const config = structuredClone(report);
-  if (region) config.memberFilters = [{ fieldId: 'region', selection: [region] }];
-  if (!await pivot.importPivotReport(config, { reportVersion: 2 })) {
-    throw new Error('Pivot report did not commit');
+async function render(nextRegion, nextTranspose = transpose) {
+  buttons.forEach(button => { button.disabled = true; });
+  error.textContent = '';
+  try {
+    if (!pivot) throw new Error('Pivot was not installed.');
+    await applyReport(pivot, nextRegion, nextTranspose);
+    region = nextRegion;
+    transpose = nextTranspose;
+    swap.setAttribute('aria-pressed', String(transpose));
+  } catch (cause) {
+    error.textContent = cause.message;
+  } finally {
+    buttons.forEach(button => { button.disabled = false; });
   }
 }
 
-await render();
-// Serialize report changes and surface errors in the containing application.
-let pending = Promise.resolve();
-const enqueue = region => {
-  pending = pending.then(() => render(region)).catch(error => console.error(error));
-};
-document.querySelector('#all').onclick = () => enqueue();
-document.querySelector('#europe').onclick = () => enqueue('Europe');
+document.querySelector('#all').onclick = () => render('');
+document.querySelector('#europe').onclick = () => render('Europe');
+document.querySelector('#us').onclick = () => render('US');
+swap.onclick = () => render(region, !transpose);
+await render('');
 ```
-
-The region/product sums and grand totals have the same accounting meaning as in the custom model. The exact generated headers and the display of empty combinations are Pivot presentation choices. For more information about field panels, subtotals, saved reports, and execution modes, use the [Pivot documentation](https://pro.rv-grid.com/guides/pivot/) and the [interactive Pivot demo](/demo/pivot). For a real SQL-backed report with full-report totals across pages, see [Server-side JavaScript Pivot Table with SQL](/blog/server-side-javascript-pivot-sql).
 
 ## Which approach should you choose?
 
-| Requirement | Start here |
+| What you need | Start here |
 | --- | --- |
-| A few fixed groupings and measures | Core with an application-owned cross-tab. |
-| An existing database or service already returns a pivoted result | Core with application-owned column and data contracts. |
-| Interactive field selection, multiple measures, nested reports, totals, and persisted Pivot layouts | RevoGrid Pivot; evaluate the exact report workflow. |
-| Application-specific allocation or editable forecasts | Keep writeback, authorization and business constraints application-owned whichever grid approach you use. |
-| Large input or very wide generated output | Measure source memory, grouping latency, and result cardinality; consider a server analytical model when the browser model misses your budget. |
+| A fixed report or a cross-tab your database already computes | Render the result with Core. Your app supplies the rows, columns, and totals. |
+| Users can change row and column fields, choose measures, or reopen a saved layout | Use RevoGrid Pivot in Pro Advanced. Store report configurations in your application. |
+| Users can edit a forecast through the aggregate | Define the writeback rule, authorization, and validation in your app before enabling edits. |
+| The source is too large for browser memory or the generated grid is very wide | Measure source memory, grouping time, and the number of row and column combinations. Start with the [SQL-backed Pivot example](/blog/server-side-javascript-pivot-sql) if computation belongs on the server. |
 
-The custom path gives you control over a narrow analytical contract. The ready-made path saves engineering work when the application needs general-purpose analysis. RevoGrid supplies the rendering and interaction foundation in both cases.
+Try changing the field configuration, drilling into cells, or opening a saved layout in the [full RevoGrid Pivot workspace](/demo/pivot). If you are building with React, continue with the [React Pivot walkthrough](/blog/react-pivot-table-large-datasets).
 
-**Try the next step:** [evaluate RevoGrid Pivot](/pivot/javascript-pivot-table), run the [live demo](/demo/pivot), or follow the [React Pivot walkthrough](/blog/react-pivot-table-large-datasets) if your application uses React.
+![RevoGrid Pivot workspace showing quarterly sales, grand totals, and the field configurator.](/blog/build-pivot-grid.webp)
