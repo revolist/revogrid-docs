@@ -12,3 +12,5 @@ Write one descriptive H1 and a title that names the task and technology. Make th
 Link from an existing related page and out to the exact guide or demo using descriptive anchors. Check URLs, fragments, image alt text and mobile table readability. Run the repo build and inspect generated HTML plus the rendered page for visible body, title, robots, canonical, accidental duplicates and structured data. Verify HTTP status, sitemap and indexability on deployment. Report untested checks separately.
 
 Record query group, baseline period, intended event and follow-up window. Compare Search Console clicks, impressions and CTR by query and position against a comparable period. Track demo starts and qualified trial actions separately. Never manufacture metrics or attribute revenue from a page view.
+
+Stress-test the description against the hardest example in the body. If two people change the same field, a claim to preserve every edit is too broad. Name what survives and what requires a choice.

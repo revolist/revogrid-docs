@@ -12,3 +12,5 @@ Reproduce runnable code in the named framework and version. Exercise a normal pa
 Score with a reason for each dimension. Technical accuracy 25, original contribution 20, practical usefulness 15, natural prose 15, search intent and SEO 10, quotable answers 5, fairness and credibility 5, relevant next step 5. Full credit requires concrete evidence, half means partial delivery, zero means missing or wrong. Never grant credit for imagined tests.
 
 Block broken code, invented evidence, misleading comparisons and incorrect licensing regardless of total. Require at least 90/100 and completed applicable checks for publication. Mark missing checks pending. Return decision, component scores, evidence, defects by impact, smallest fix and retest. Re-score the revision. Keep publication and PR merge separate from review.
+
+On rewrites, compare the source and draft side by side for lost measurements, controls, error paths, runnable assets and demo hooks. Flag a regression even if the score rises. Trace one reader task with an expected observation and an alternative explanation to rule out. A favorable writing score cannot override a failed task.
