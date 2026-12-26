@@ -73,6 +73,7 @@
             <textarea
               id="trialApplicationInfo"
               v-model.trim="form.applicationInfo"
+              :rows="initialApplicationInfo ? 8 : undefined"
               :disabled="isSubmitting"
               placeholder="Timeline, team size, frameworks, or modules you want to evaluate"
             ></textarea>
@@ -159,6 +160,8 @@ const props = withDefaults(
     title?: string;
     subtitle?: string;
     submitLabel?: string;
+    initialApplicationInfo?: string;
+    contactPurpose?: 'team-quote';
     successTitle?: string;
     successMessage?: string;
     requestType?: RequestType;
@@ -171,6 +174,7 @@ const props = withDefaults(
     title: '',
     subtitle: '',
     submitLabel: 'Get Pro Trial',
+    initialApplicationInfo: '',
     successTitle: 'Thank you',
     successMessage: 'We will get back to you as soon as possible.',
     requestType: 'contact',
@@ -196,7 +200,7 @@ const form = ref({
   fullName: '',
   companyName: '',
   businessEmail: '',
-  applicationInfo: '',
+  applicationInfo: props.initialApplicationInfo,
   consent: false,
 });
 
@@ -274,7 +278,10 @@ const handleSubmit = async () => {
   const payload: TrialRequestPayload = {
     ...form.value,
     requestType: props.requestType,
-    requestLabel: requestLabels[props.requestType],
+    requestLabel:
+      props.requestType === 'contact' && props.contactPurpose === 'team-quote'
+        ? 'Team quotation request'
+        : requestLabels[props.requestType],
   };
 
   try {

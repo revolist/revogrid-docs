@@ -8,13 +8,27 @@
     @close="closeModal"
   >
     <header class="contact-modal-heading">
-      <h2 id="contact-dialog-title">Contact the RevoGrid team</h2>
+      <h2 id="contact-dialog-title">
+        {{
+          intent === 'team-quote'
+            ? 'Request a team quote'
+            : 'Contact the RevoGrid team'
+        }}
+      </h2>
       <p id="contact-dialog-description">
-        Tell us about your product, team, or licensing question.
+        {{
+          intent === 'team-quote'
+            ? 'Complete the quote details below so we can review your licensing and procurement needs.'
+            : 'Tell us about your product, team, or licensing question.'
+        }}
       </p>
     </header>
     <TrialRequestForm
-      submit-label="Submit"
+      :submit-label="intent === 'team-quote' ? 'Send quote request' : 'Submit'"
+      :initial-application-info="
+        intent === 'team-quote' ? TEAM_QUOTE_DETAILS : ''
+      "
+      :contact-purpose="intent === 'team-quote' ? 'team-quote' : undefined"
       request-type="contact"
       @submit="handleSubmit"
     />
@@ -24,6 +38,7 @@
 <script setup lang="ts">
 import ModalDialog from '../.vitepress/theme/ModalDialog.vue';
 import TrialRequestForm from './TrialRequestForm.vue';
+import { TEAM_QUOTE_DETAILS } from './teamQuote';
 
 type ContactRequestPayload = {
   fullName: string;
@@ -35,9 +50,13 @@ type ContactRequestPayload = {
   requestLabel: string;
 };
 
-defineProps<{
-  isVisible: boolean;
-}>();
+withDefaults(
+  defineProps<{
+    isVisible: boolean;
+    intent?: 'contact' | 'team-quote';
+  }>(),
+  { intent: 'contact' },
+);
 
 const emit = defineEmits<{
   (event: 'close'): void;

@@ -13,12 +13,13 @@
     <HomePricing
       :section="pricingSection"
       :at="pricingClock"
-      @contact-sales="showContactForm = true"
+      @contact-sales="openContactForm('contact')"
+      @team-quote="openContactForm('team-quote')"
     />
     <PricingBreakEven :at="pricingClock" />
     <nav class="pricing-container team-links" aria-label="Team purchasing">
       <a :href="linkOf('/guide/licensing')">Count developer seats</a>
-      <a :href="linkOf('/enterprise')">Prepare a team quote request</a>
+      <a :href="linkOf('/enterprise')">Team quote checklist</a>
       <a :href="linkOf('/enterprise-deployment')">Review deployment</a>
     </nav>
     <PricingFeatureComparison :differences="pricingPage.keyDifferences" />
@@ -27,6 +28,7 @@
     <PricingCompareLinks :compare-links="pricingPage.compareLinks" />
     <ContactForm
       :is-visible="showContactForm"
+      :intent="contactIntent"
       @close="showContactForm = false"
     />
   </div>
@@ -61,6 +63,12 @@ const { linkOf } = usePricingLinks();
 const { frontmatter } = useData();
 const pricingClock = usePricingClock();
 const showContactForm = ref(false);
+const contactIntent = ref<'contact' | 'team-quote'>('contact');
+
+const openContactForm = (intent: 'contact' | 'team-quote') => {
+  contactIntent.value = intent;
+  showContactForm.value = true;
+};
 
 const pricingPage = computed(() => {
   const page = frontmatter.value.pricingPage as PricingPageData;
