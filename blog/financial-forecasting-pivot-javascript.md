@@ -5,6 +5,8 @@ date: 2026-12-23
 dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
+image: /blog/financial-forecasting-pivot-javascript.webp
+imageAlt: Budget forecast with a July advertising cell in edit mode and an EBITDA summary
 tags:
   - Financial Reporting
   - Forecasting

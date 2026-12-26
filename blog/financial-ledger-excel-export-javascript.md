@@ -4,6 +4,8 @@ description: Request bounded journal windows, keep remote query state consistent
 date: 2026-12-23
 author: RevoGrid Team
 category: Data Grid
+image: /blog/financial-ledger-excel-export-javascript.webp
+imageAlt: General Ledger showing one million postings and the Excel export menu
 tags:
   - Financial Reporting
   - Excel

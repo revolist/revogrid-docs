@@ -4,6 +4,8 @@ description: Compare RevoGrid and AG Grid Enterprise by testing financial statem
 date: 2026-12-23
 author: RevoGrid Team
 category: Data Grid
+image: /blog/revogrid-vs-ag-grid-financial-reporting.webp
+imageAlt: Illustration of RevoGrid and AG Grid displaying the same financial sample data
 tags:
   - Financial Reporting
   - AG Grid
