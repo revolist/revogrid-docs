@@ -165,29 +165,31 @@ test.describe('shared docs shell scenarios', () => {
     );
   });
 
-  test('the Excel landing page features the first workbook showcase', async ({
+  test('both Excel landing CTAs open the featured workbook', async ({
     page,
   }) => {
-    await page.goto('/excel-data-grid', { waitUntil: 'domcontentloaded' });
     const callsToAction = page.locator('.excel-landing').getByRole('link', {
       name: 'Try the Excel Workbook',
       exact: true,
     });
-    await expect(callsToAction).toHaveCount(2);
-    await expect(callsToAction.first()).toHaveAttribute('href', '/demo/excel');
-    await expect(callsToAction.last()).toHaveAttribute('href', '/demo/excel');
-    await callsToAction.first().click();
-    await expect(page).toHaveURL(/\/demo\/excel$/);
+    for (const cta of [callsToAction.first(), callsToAction.last()]) {
+      await page.goto('/excel-data-grid', { waitUntil: 'domcontentloaded' });
+      await expect(callsToAction).toHaveCount(2);
+      await expect(cta).toHaveAttribute('href', '/demo/excel');
+      await cta.click();
+      await expect(page).toHaveURL(/\/demo\/excel$/);
+      await expect(page.locator(demoReadiness['excel-workbook'])).toBeVisible();
+    }
 
     const navigation = page.getByRole('complementary', {
       name: 'Demo examples',
     });
-    const showcases = navigation.locator('section').filter({
-      has: page.getByRole('button', { name: 'Showcases', exact: true }),
+    const featured = navigation.locator('section').filter({
+      has: page.getByRole('heading', { name: 'Featured applications' }),
     });
-    const firstShowcase = showcases.getByRole('link').first();
-    await expect(firstShowcase).toHaveText(/Excel Workbook/);
-    await expect(firstShowcase).toHaveAttribute('href', '/demo/excel');
+    const workbookLink = featured.getByRole('link', { name: /Excel Workbook/ });
+    await expect(workbookLink).toBeVisible();
+    await expect(workbookLink).toHaveAttribute('href', '/demo/excel');
   });
 
   test('demo search lists Excel Workbook and Collaboration separately', async ({
@@ -216,9 +218,12 @@ test.describe('shared docs shell scenarios', () => {
       workbook.getByRole('button', { name: 'Export XLSX' }),
     ).toBeEnabled();
     await expect(
-      page.getByText('Cell edits and saved notes reset when you leave this demo.', {
-        exact: false,
-      }),
+      page.getByText(
+        'Cell edits and saved notes reset when you leave this demo.',
+        {
+          exact: false,
+        },
+      ),
     ).toBeVisible();
     const address = workbook.getByRole('textbox', { name: 'Cell address' });
     await address.fill('D18');
