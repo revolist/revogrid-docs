@@ -80,7 +80,7 @@ const featuresProBase = [
     thumbnail: '/img/excel.png',
     group: 'Data Management',
     description:
-      'Export data to Excel with the layout matching what the user sees in the grid — column order, visibility, frozen panes, and styling are all preserved. Supported formats include xlsx, xlsm, xlsb, xls, and more. Import flows through the same pipeline, keeping round-trips consistent.',
+      'Export grid data to XLSX with column order, visibility, frozen panes and styling where supported by the selected writer. Use separate CSV, XLSX values-only import or workbook-editing workflows. Optional external writers may support other formats; verify required workbook features and readback.',
     videoUrl: '/video/excel-export.mp4',
   },
   {
