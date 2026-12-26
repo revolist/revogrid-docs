@@ -6,6 +6,7 @@ import {
   withReportPopover,
 } from './financial-reporting-ui';
 import { expect, test, type Page } from '@playwright/test';
+import { assertFinancialWorkbookReconciles } from './financial-reporting-export-assertions';
 import { readSheet } from 'read-excel-file/node';
 import ExcelJS from 'exceljs';
 import type {} from '@revolist/revogrid';
@@ -688,9 +689,68 @@ test('financial workbook includes five worksheets with numeric amounts', async (
   );
   expect(details[0]).toContain('Reporting amount (EUR)');
   expect(typeof details[1][9]).toBe('number');
+  const sourcePostings = model.ledger({ currency: 'EUR' });
+  assertFinancialWorkbookReconciles(
+    profit,
+    balance,
+    cash,
+    comparison,
+    details,
+    sourcePostings,
+  );
+  // A balanced pair can disappear without changing any tested P&L leaf.
+  expect(() =>
+    assertFinancialWorkbookReconciles(
+      profit,
+      balance,
+      cash,
+      comparison,
+      [details[0], ...details.slice(3)],
+      sourcePostings,
+    ),
+  ).toThrow('Complete source posting scope');
+  // A non-revenue line corrupted in the file must fail the posting oracle.
+  const corruptedProfit = profit.map((row) =>
+    row[0] === 'Legal' ? [row[0], Number(row[1]) + 0.01, ...row.slice(2)] : row,
+  );
+  expect(() =>
+    assertFinancialWorkbookReconciles(
+      corruptedProfit,
+      balance,
+      cash,
+      comparison,
+      details,
+      sourcePostings,
+    ),
+  ).toThrow('Q1 2026 Legal');
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(path);
+  expect(workbook.worksheets.map((sheet) => sheet.name)).toEqual([
+    'Profit & Loss',
+    'Balance Sheet',
+    'Cash Flow',
+    'Budget Comparison',
+    'Supporting Details',
+  ]);
   const profitSheet = workbook.getWorksheet('Profit & Loss')!;
+  for (const sheet of workbook.worksheets.slice(0, 4)) {
+    sheet.eachRow((row, rowNumber) => {
+      if (rowNumber <= 2) return;
+      row.eachCell((cell, column) => {
+        if (column === 1 || typeof cell.value !== 'number') return;
+        const ratio = String(row.getCell(1).value).endsWith('Margin %');
+        const measure = (column - 2) % 4;
+        const format = ratio
+          ? measure <= 1
+            ? '0.00%'
+            : '0.00" pp"'
+          : measure === 3
+            ? '0.00%'
+            : '"EUR " #,##0.00';
+        expect(cell.numFmt, `${sheet.name} ${cell.address}`).toContain(format);
+      });
+    });
+  }
   expect(profitSheet.getColumn(2).width).toBeGreaterThanOrEqual(24);
   const subscriptionRow =
     profit.findIndex((row) => row[0] === 'Enterprise Subscriptions') + 1;
