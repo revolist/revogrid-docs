@@ -112,6 +112,11 @@ A grid-first library can offer excellent spreadsheet-like editing without being 
 
 ## 1. RevoGrid — best for product-embedded data grids
 
+<figure class="react-grid-review-figure">
+  <img src="/blog/vue-data-grid-workbook-cover.webp" alt="RevoGrid Excel Workbook showing a monthly budget, formula bar, and linked worksheet tabs" width="1104" height="621" loading="lazy" decoding="async" />
+  <figcaption>The RevoGrid Excel Workbook demo shows a monthly budget across four linked worksheets. <a href="/demo/excel">Open the workbook demo →</a></figcaption>
+</figure>
+
 RevoGrid is a framework-independent Web Component data grid with a dedicated React wrapper, not a headless library. It renders rows and columns virtually and supports React components as custom cell renderers and editors.
 
 Explore the [React Data Grid](/react-data-grid), [interactive React demo](/guide/demos/react/react-datagrid), and [React getting-started guide](/guide/react/).
@@ -167,6 +172,11 @@ The Pro workbook tooling supports importing, editing and saving Excel files, but
 
 ## 2. Handsontable — best for familiar Excel-like editing
 
+<figure class="react-grid-review-figure">
+  <img src="/blog/react-data-grid-handsontable.webp" alt="Handsontable React inventory grid with sell dates, column menus, and in-stock checkboxes" width="686" height="379" loading="lazy" decoding="async" />
+  <figcaption>Handsontable’s React demo uses date cells and checkboxes to track inventory. <a href="https://handsontable.com/docs/react-data-grid/demo/">Open the Handsontable demo →</a></figcaption>
+</figure>
+
 [Handsontable](https://handsontable.com/docs/react-data-grid/) offers React bindings for a spreadsheet-style data grid. It is well suited to workflows where users navigate and edit cells directly: keyboard selection, clipboard, validation, custom renderers/editors, sorting, filtering, merged cells and comments.
 
 Version 19.0.0 introduces multiple worksheets with a sheet bar and built-in XLSX import, so an older comparison describing Handsontable solely as a single-sheet data-entry grid is no longer accurate. See the [v19 release notes](https://handsontable.com/docs/react-data-grid/changelog-19/).
@@ -184,6 +194,11 @@ Commercial production use requires an appropriate license. The [current pricing 
 Handsontable brings a strong spreadsheet editing model, but applications with extensive remote grouping, database-centric pagination or complex record identities should prototype those flows before adopting it.
 
 ## 3. AG Grid — best for broad enterprise data grid requirements
+
+<figure class="react-grid-review-figure">
+  <img src="/blog/aggrid-demo.png" alt="AG Grid with grouped column headers, filters, and the Columns panel" width="1490" height="669" loading="lazy" decoding="async" />
+  <figcaption>AG Grid’s interactive example shows grouped headers, column filters, and the Columns panel. <a href="https://www.ag-grid.com/example/">Open the AG Grid demo →</a></figcaption>
+</figure>
 
 [AG Grid](https://www.ag-grid.com/react-data-grid/) is a comprehensive grid library with a large catalog of enterprise features. Current [React installation documentation](https://www.ag-grid.com/react-data-grid/installation/) uses version 37.0.0; keep the React, Community and Enterprise packages compatible.
 
@@ -203,6 +218,11 @@ AG Grid is not a general-purpose multi-sheet Excel document editor merely becaus
 
 ## 4. Jspreadsheet — best for classic web spreadsheet UI
 
+<figure class="react-grid-review-figure">
+  <img src="/blog/react-data-grid-jspreadsheet.webp" alt="Jspreadsheet example with a worksheet grid" width="744" height="406" loading="lazy" decoding="async" />
+  <figcaption>Jspreadsheet example with a worksheet grid. <a href="https://jspreadsheet.com/">Explore the library →</a></figcaption>
+</figure>
+
 [Jspreadsheet](https://jspreadsheet.com/docs/react) provides a JavaScript spreadsheet model and React integration. The current [version 13 getting-started guide](https://jspreadsheet.com/docs/getting-started) describes a commercial React package and worksheet components. Its [release notes](https://jspreadsheet.com/docs/changelog) document changes to spreadsheet storage and history, which matter when upgrading older applications.
 
 ### Where Jspreadsheet fits best
@@ -218,6 +238,11 @@ The commercial React wrapper uses its own spreadsheet state model. Assess how ch
 For mostly record-oriented data, test the cost of translating between worksheet coordinates and stable business record IDs.
 
 ## 5. SpreadJS — best for full Excel-like workbook applications
+
+<figure class="react-grid-review-figure">
+  <img src="/blog/react-data-grid-spreadjs.webp" alt="SpreadJS browser workbook example" width="1035" height="583" loading="lazy" decoding="async" />
+  <figcaption>SpreadJS browser workbook example. <a href="https://developer.mescius.com/spreadjs">Explore the library →</a></figcaption>
+</figure>
 
 [SpreadJS](https://developer.mescius.com/spreadjs) is a dedicated spreadsheet engine with React, Angular and Vue integration. Its [version 20 release notes](https://developer.mescius.com/spreadjs/releases/) and [React integration documentation](https://developer.mescius.com/spreadjs/docs/v20/javascript-frameworks/UsingSpreadSheetswithReact) describe a workbook-oriented component.
 
@@ -253,6 +278,11 @@ If users paste from Excel and download a workbook, start with the [100-row plain
 
 ### ReactGrid
 
+<figure class="react-grid-review-figure">
+  <img src="/blog/react-data-grid-reactgrid.webp" alt="ReactGrid example showing a spreadsheet-style grid" width="919" height="450" loading="lazy" decoding="async" />
+  <figcaption>ReactGrid example showing a spreadsheet-style grid. <a href="https://reactgrid.com/">Explore the library →</a></figcaption>
+</figure>
+
 [ReactGrid](https://reactgrid.com/) is an MIT-licensed React spreadsheet-style component. Its feature documentation covers range selection, sticky rows and columns, fill, custom cell types and keyboard workflows. It is worth considering if you prefer a React-specific UI and can implement application-specific data handling yourself. Verify these features against the release you install.
 
 ### TanStack Table
@@ -262,6 +292,11 @@ If users paste from Excel and download a workbook, start with the [100-row plain
 If your search for the best React table library really means custom markup, a bespoke design system or complete ownership of rendering, TanStack Table is a compelling option. If you need a ready-to-use editable grid with cells, keyboard navigation, clipboard and validation, you must build those interactions yourself. Virtualization can be integrated separately.
 
 ### Syncfusion React Spreadsheet
+
+<figure class="react-grid-review-figure">
+  <img src="/blog/react-data-grid-syncfusion.webp" alt="Syncfusion React Spreadsheet with a formula bar, formatting ribbon, and car sales worksheet" width="1074" height="730" loading="lazy" decoding="async" />
+  <figcaption>Syncfusion’s React demo shows a car sales worksheet with a formula bar and formatting ribbon. <a href="https://document.syncfusion.com/demos/spreadsheet-editor/react/#/tailwind3/spreadsheet/default">Open the Syncfusion demo →</a></figcaption>
+</figure>
 
 [Syncfusion React Spreadsheet](https://www.syncfusion.com/spreadsheet-editor-sdk/react-spreadsheet-editor) provides a workbook-style editor with formulas, validation, charts and file support. The broader suite also includes separate grid components. It is a commercial product with a [Community License](https://www.syncfusion.com/products/communitylicense) available to eligible developers and organizations, rather than a generally MIT-licensed library.
 
@@ -355,3 +390,25 @@ If your users need to edit, validate and analyze rows inside a React application
 - [RevoGrid Pro features](/pro/)
 - [Review Pro pricing](/pricing)
 - [RevoGrid GitHub](https://github.com/revolist/revogrid)
+
+<style scoped>
+.react-grid-review-figure {
+  margin: 20px 0 24px;
+}
+
+.react-grid-review-figure img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.react-grid-review-figure figcaption {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+</style>
