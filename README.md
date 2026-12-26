@@ -66,6 +66,10 @@ The [AI Agents section](guide/ai-agents/index.md) links to the existing [MCP gui
 
 Run `node scripts/generate-llms.mjs` to refresh both text exports under `.vitepress/dist/` after changing guides or sidebar links.
 
+### Blog contributors
+
+For work on this site, start with [technical writing](.agents/skills/revogrid-technical-writing/SKILL.md) or [article review](.agents/skills/revogrid-article-review/SKILL.md). The [editorial playbook](tests/editorial/README.md) covers all seven repository skills, examples and the benchmark. These are contributor tools. No change to application setup is required.
+
 ## Project Structure
 
 - `guide`, `demo`: Contains the markdown files for the documentation.

@@ -38,4 +38,4 @@ Email [contact@revolist.eu](mailto:contact@revolist.eu?subject=RevoGrid%20quotat
 
 Ask for the total, tax treatment, quote validity, payment terms, activation steps and next renewal date in writing. For an expansion, include the existing billing account and ask how the additional seats will be billed. Do not send access tokens or payment credentials.
 
-Review the [license](/pro/policies/license), [terms](/pro/policies/terms) and [security policy](/pro/policies/security) with the people approving the order.
+Review the [license](/pro/policies/license), [terms](/pro/policies/terms) and [security policy](/pro/policies/security) with the people approving the order. The [Trust Center](/trust-center) brings the public policies, package provenance guidance and deployment evidence together for your procurement review.

@@ -1,6 +1,6 @@
 ---
 title: Collaboration Spreadsheet Data Grid Demo
-description: Try spreadsheet editing, formulas, validation, formatting, collaboration, and Excel import or export in the RevoGrid Pro workbook demo.
+description: Try spreadsheet formulas, validation, formatting and XLSX export in a RevoGrid Pro workbook with simulated collaborator presence and local feed updates.
 pageClass: demo-page-class no-x-padding no-top-padding no-bottom-padding
 layout: doc
 aside: false
@@ -11,7 +11,7 @@ editLink: false
 head:
   - - meta
     - name: keywords
-      content: RevoGrid Excel Workbench demo, spreadsheet workbench, Excel data grid, spreadsheet data grid, workbook editor, Excel import export, formulas data grid, JavaScript spreadsheet grid, React spreadsheet grid, Vue spreadsheet grid
+      content: RevoGrid Excel Workbench demo, spreadsheet workbench, Excel data grid, spreadsheet data grid, workbook editor, Excel export, formulas data grid, JavaScript spreadsheet grid, React spreadsheet grid, Vue spreadsheet grid
 ---
 
 <script setup>

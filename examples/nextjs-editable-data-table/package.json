@@ -14,18 +14,19 @@
     "node": ">=24.13.0"
   },
   "dependencies": {
+    "@revolist/react-datagrid": "4.35.0",
+    "@revolist/revogrid": "4.35.0",
+    "@revolist/ui": "4.13.4",
     "next": "16.4.6",
+    "pdfjs-dist": "6.4.299",
     "react": "19.2.7",
-    "react-dom": "19.2.7",
-    "@revolist/react-datagrid": "4.34.0",
-    "@revolist/revogrid": "4.34.0",
-    "@revolist/ui": "4.13.4"
+    "react-dom": "19.2.7"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
     "@types/node": "24.10.1",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
-    "sass": "1.99.0"
+    "sass": "1.99.0",
+    "typescript": "5.9.3"
   }
 }

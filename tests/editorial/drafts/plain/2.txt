@@ -1,0 +1,89 @@
+---
+title: "How to Export Large CSV Files in JavaScript with a Web Worker"
+description: "Use RevoGrid Pro in React to export sorted and filtered rows in batches. Measure browser responsiveness and check the CSV against the grid."
+---
+
+# How to Export Large CSV Files in JavaScript with a Web Worker
+
+A virtualized grid can scroll smoothly through 100,000 orders and still freeze when someone clicks **Download CSV**. Scrolling needs a small window of cells. Exporting eight columns from those orders means inspecting 800,000 values, escaping text and assembling the file.
+
+RevoGrid Pro’s `ExportCsvWorkerPlugin` moves CSV formatting into a Web Worker and sends it one batch at a time. That leaves the browser’s main thread more time to handle clicks and scrolling while the file is being prepared.
+
+## Which rows will the CSV include?
+
+Suppose a user filters Customer to `Alpine, Inc.` and sorts Amount from highest to lowest. The file should include matching orders below the fold, keep the amounts in descending order and preserve the comma inside the customer name.
+
+The plugin follows the grid’s logical row and column order, including pinned sections. It skips filtered and trimmed rows. With remote pagination, it can only export records already loaded into the browser. If your button promises **Export all matching orders**, run the query on the server when the browser has only one page.
+
+## Add a CSV download button in React
+
+Install the [React wrapper](/guide/react/) and [RevoGrid Pro](https://pro.rv-grid.com/guides/installation/). Register the plugin on the grid, then look up that grid’s exporter when the user clicks the button.
+
+```tsx
+import { useRef, useState } from 'react'
+import { RevoGrid } from '@revolist/react-datagrid'
+import { ExportCsvWorkerPlugin } from '@revolist/revogrid-pro'
+import '@revolist/revogrid-pro/styles.css'
+
+type Order = { id: string, customer: string, amount: number }
+const plugins = [ExportCsvWorkerPlugin]
+const columns = [
+  { prop: 'id', name: 'Order ID' },
+  { prop: 'customer', name: 'Customer', filter: 'string' },
+  { prop: 'amount', name: 'Amount', sortable: true },
+]
+
+export function Orders({ rows }: { rows: Order[] }) {
+  const grid = useRef<HTMLRevoGridElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function download() {
+    if (busy) return
+    setBusy(true)
+    setError('')
+    try {
+      const exporter = (await grid.current?.getPlugins())?.find(
+        plugin => plugin instanceof ExportCsvWorkerPlugin
+      )
+      if (!exporter) throw new Error('CSV export is unavailable')
+      await exporter.exportFile({ filename: 'orders', bom: true })
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : 'Export failed')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <button disabled={busy} onClick={download}>
+        {busy ? 'Preparing CSV…' : 'Download CSV'}
+      </button>
+      {error && <p role="alert">{error}</p>}
+      <RevoGrid ref={grid} plugins={plugins} source={rows}
+        columns={columns} filter readonly style={{ height: 420 }} />
+    </>
+  )
+}
+```
+
+Deploy the worker asset with the production bundle and check that your site’s `worker-src` policy allows it. A successful download alone won’t tell you whether the worker ran. The plugin can fall back to formatting batches on the main thread.
+
+If you need to inspect the file before uploading it, call `exportBlob()` with the same options. Handle a `null` result when a `beforeexport` listener cancels the operation.
+
+For files destined for a spreadsheet, decide how to handle untrusted strings that look like formulas. CSV quoting keeps a customer name containing a comma in one field. A spreadsheet can still interpret the contents of that field as a formula. Keep legitimate negative numbers distinct from untrusted text when applying your export rules.
+
+## What batching changes
+
+Sending the entire dataset to a worker in one message can make the browser spend considerable time copying it. The plugin selects only exported fields and waits for each batch to finish before sending another. The implementation targets 16,384 cells per batch and caps each batch at 2,048 rows. Complex values use the main-thread formatter.
+
+The browser still holds the final Blob in memory. Also, the plugin captures row membership at the start but reads values as it processes each batch. If live updates could change an order halfway through a financial report, export from an immutable revision or generate the report on the server.
+
+## Measure export time and responsiveness separately
+
+In a local RevoGrid Pro 4.5.1 trial test, 100,000 rows across eight columns took a median **242 ms** with the worker and **321 ms** with the batched fallback. Both produced identical 5,397,865-byte files. Neither path recorded a main-thread task lasting 50 ms or longer.
+
+Those timings cover `exportBlob()` through completion on an M1 Pro with 16 GB of RAM and headless Chromium 158. Each path had one warm-up and five measured runs. The test excluded download time.
+
+Try the [background CSV export guide](https://pro.rv-grid.com/guides/excel-export/csv-export/) with your widest dataset. Record frame gaps and long tasks during export, then repeat with the worker asset blocked. Parse both files and compare the order IDs, quoted names and multiline fields before drawing conclusions from the timings.

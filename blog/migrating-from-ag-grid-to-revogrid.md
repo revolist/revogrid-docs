@@ -51,7 +51,7 @@ head:
           "@id": "https://rv-grid.com/blog/migrating-from-ag-grid-to-revogrid"
         },
         "datePublished": "2026-06-17",
-        "dateModified": "2026-06-17"
+        "dateModified": "2026-12-26"
       }
   - - script
     - type: application/ld+json
@@ -65,31 +65,55 @@ head:
             "name": "Can RevoGrid replace AG Grid?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "RevoGrid can replace AG Grid in many JavaScript, React, Vue, Angular, Svelte, and Web Component applications that need virtualized rows and columns, editing, sorting, filtering, custom cells, events, and advanced Pro workflows. Highly AG Grid-specific Enterprise implementations should be migrated workflow by workflow."
+              "text": "Yes, for many applications. RevoGrid is a strong fit when you need a fast JavaScript data grid with virtualized rendering, editable cells, framework support, custom renderers, events, and a path to advanced Pro workflows. Highly AG Grid-specific Enterprise implementations should be migrated workflow by workflow."
             }
           },
           {
             "@type": "Question",
-            "name": "What is the biggest API difference when migrating from AG Grid to RevoGrid?",
+            "name": "Do I need to rewrite my data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The biggest first step is mapping AG Grid rowData and columnDefs to RevoGrid source and columns. AG Grid field becomes RevoGrid prop, while headerName usually becomes name."
+              "text": "Usually no. If your existing AG Grid uses an array of plain row objects, that array can usually become RevoGrid source. Most migration work is in columns, events, custom rendering, custom editing, selection behavior, and advanced grid features."
             }
           },
           {
             "@type": "Question",
-            "name": "Do I need to rewrite my data model for RevoGrid?",
+            "name": "What is the first thing to migrate?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Usually no. Most AG Grid rowData arrays can become RevoGrid source arrays directly. The main work is adapting column definitions, renderers, editors, events, selection behavior, and advanced grid features."
+              "text": "Start with rowData to source and columnDefs to columns. Map field to prop, headerName to name, and basic width/read-only settings. Do not start with custom renderers or Enterprise workflows."
             }
           },
           {
             "@type": "Question",
-            "name": "Should I migrate custom renderers first?",
+            "name": "Does RevoGrid work in React, Vue, Angular, and Svelte?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The safest migration is to render plain data first, then add formatting, custom cell templates, framework renderers, and editors after the basic rows, columns, sizing, and scrolling behavior are correct."
+              "text": "Yes. RevoGrid has a Web Component foundation and framework integration guides for React, Vue, Angular, Svelte, TypeScript, and plain JavaScript."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I migrate all AG Grid features in one release?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Render the basic grid first, then migrate editing, filtering, sorting, selection, export, and advanced workflows in separate, testable steps."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I migrate custom AG Grid cell renderers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start by classifying each renderer. Simple display formatting should become a cellTemplate or reusable columnType. Interactive framework components should be migrated with the framework-specific renderer APIs. Avoid moving heavy business logic into cell renderers."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How should I migrate AG Grid Enterprise features?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Migrate them by workflow. For example, write acceptance criteria for pivot analytics, row grouping, tree data, Excel export, or server-side loading, then implement each workflow using the relevant RevoGrid core, plugin, or Pro feature."
             }
           }
         ]
@@ -98,9 +122,11 @@ head:
 
 # Migrating from AG Grid to RevoGrid
 
-Migrating from AG Grid to RevoGrid is usually a migration of **grid configuration and user workflows**, not a rewrite of your business data.
+Migrating from AG Grid to RevoGrid is usually a migration of **grid configuration and user workflows**, not a rewrite of your business data. The most important trap is editability: [AG Grid columns are read-only by default](https://www.ag-grid.com/javascript-data-grid/cell-editing/); [RevoGrid columns are editable unless locked](/guide/editing).
 
-If your current AG Grid implementation uses plain row objects and column definitions, your first RevoGrid version can often keep the same row array, map `columnDefs` to `columns`, and replace `rowData` with `source`. After that, migrate editing, validation, renderers, filtering, sorting, selection, export, and advanced grid workflows in controlled steps.
+**Versions checked December 26, 2026:** AG Grid Community `37.0.0`, RevoGrid Core and its React, Vue 3, Angular, and Svelte wrappers `4.35.0`, and the public RevoGrid Pro Trial `4.13.4`. The client-side examples below were tested on the current Community and Core builds on December 25. The Pro steps use documented capabilities. Verify your workflow with the plan and paid packages you will deploy. See the [feature table](/pro/feature-table) and [licensing](/guide/licensing).
+
+If your current AG Grid implementation uses plain row objects and column definitions, your first RevoGrid version can often keep the same row array, map `columnDefs` to `columns`, and replace `rowData` with `source`. Use separate copies of mutable row objects while comparing screens; otherwise edits in one grid can affect the other. After that, migrate editing, validation, renderers, filtering, sorting, selection, export, and advanced grid workflows in controlled steps.
 
 This guide is written for developers who already have an AG Grid screen and want a practical migration path to [RevoGrid](/), a high-performance JavaScript data grid with an MIT-licensed core, Web Component architecture, framework wrappers, virtual rows and columns, editing, custom cells, and a path into [RevoGrid Pro](/pro/) features.
 
@@ -129,7 +155,7 @@ The second migration layer is where most real work happens:
 | --- | --- |
 | Custom renderers | Component contracts differ. Port behavior, not renderer classes. |
 | Custom editors | Editor registration and lifecycle hooks differ. |
-| Value formatting | Decide whether formatting belongs in a template, parser, or column type. |
+| Value formatting | Use a cell template or column type for display; migrate input parsing separately. |
 | Editing rules | AG Grid often enables editing with `editable`; RevoGrid locks columns with `readonly`. |
 | Events | AG Grid callback props become RevoGrid DOM custom events. |
 | Selection and clipboard | Spreadsheet-like workflows should be tested as user journeys. |
@@ -151,15 +177,17 @@ The second migration layer is where most real work happens:
 | `maxWidth` | `maxSize` | Maximum column width. |
 | `pinned: 'left'` | `pin: 'colPinStart'` | Use RevoGrid column pinning semantics. |
 | `pinned: 'right'` | `pin: 'colPinEnd'` | Use for right-side pinned columns. |
-| `editable: false` | `readonly: true` | Audit editability carefully during migration. |
-| `valueFormatter` | `cellTemplate`, `cellParser`, or `columnTypes` | Keep raw row data clean and format display in the column layer. |
-| `valueGetter` | Derived row field, custom cell logic, or parser | Prefer precomputed values for heavy calculations. |
+| `editable: true` / omitted (default `false`) | `readonly: false` / `readonly: true` | Resolve `defaultColDef` and column types before applying the inverse rule. |
+| `valueFormatter` | `cellTemplate` or `columnTypes` | Display is separate from the stored value. `cellParser` normalizes values for filtering, not display or edit commits. |
+| `valueGetter` | Derived row field or custom cell template | If a value must also sort, filter or export consistently, materialize it in the row model. |
 | `valueSetter` | `beforeedit` / `afteredit` plus app state update | Keep business writes in your application state layer when possible. |
 | `cellRenderer` | `cellTemplate` or framework renderer | RevoGrid supports custom cell rendering and framework-specific renderers. |
 | `cellEditor` | `editors` and column editor config | Register editors and assign them to columns or column types. |
-| `sortable` | `sortable` | RevoGrid can sort columns with `sortable`, `order`, and optional `cellCompare`. |
+| `sortable` | `sortable` | [AG Grid sorts by default](https://www.ag-grid.com/javascript-data-grid/row-sorting/); explicitly enable sortable RevoGrid columns. Use `order` and optional `cellCompare`. |
 | `filter` | `filter` grid prop plus column filter config | Enable filtering at grid level, then configure columns. |
-| `onCellValueChanged` | `afteredit` | Use edit lifecycle events to sync application state. |
+| `onCellValueChanged` | `afteredit` | Handle both single-cell and range event shapes; persist by stable row ID, not viewport index. |
+| `readOnlyEdit: true` + `onCellEditRequest` | `beforeedit` / `beforerangeedit` + app-owned update | RevoGrid `readonly` prevents editing; it does not request external updates. Cancel grid writes when the store owns the write. |
+| `getRowId` | Stable ID in each row model | Keep your domain `id`; use event row models for writes after reordering, sorting, or filtering. |
 | `onCellClicked` | Cell/focus events | Listen to RevoGrid DOM custom events. |
 | `api` / `columnApi` | Grid element public methods | Use the underlying grid element for methods such as `setCellEdit`, `scrollToRow`, and `getVisibleSource`. |
 | AG Grid modules | RevoGrid plugins and Pro modules | Migrate advanced features by workflow, not by trying to match every module name. |
@@ -167,7 +195,7 @@ The second migration layer is where most real work happens:
 The most important change is mental: AG Grid is commonly configured through one large `gridOptions` object. RevoGrid can be configured directly as a browser-native element:
 
 ```ts
-const grid = document.querySelector('revo-grid');
+const grid = document.querySelector<HTMLRevoGridElement>('revo-grid');
 
 if (grid) {
   grid.columns = columns;
@@ -220,7 +248,7 @@ const source = [
 ];
 ```
 
-For most client-side grids, this is a rename. You do not need to reshape records just because you are changing grid libraries.
+For most client-side grids, this is a property rename. Preserve an immutable application ID on each row. RevoGrid `source` is a mutable grid-facing array; clone records or use an intentional proxy/store adapter if the application has immutable state. Unlike AG Grid, a RevoGrid column binds to `model[prop]`; flatten nested AG Grid fields (for example `customer.name`) into explicit fields or provide an adapter, and handle writes deliberately.
 
 You should review the row model only if your AG Grid implementation depends heavily on:
 
@@ -270,21 +298,21 @@ AG Grid column definitions often look like this:
 
 ```ts
 const columnDefs = [
-  { field: 'make', headerName: 'Make', sortable: true, filter: true },
+  { field: 'make', headerName: 'Make', sortable: true, filter: 'agTextColumnFilter' },
   { field: 'model', headerName: 'Model', sortable: true },
   { field: 'price', headerName: 'Price', editable: true },
   { field: 'electric', headerName: 'Electric' },
 ];
 ```
 
-The RevoGrid version uses `prop` and `name`:
+The RevoGrid version uses `prop` and `name`. For the first rendering pass, explicitly lock all columns; Step 7 opens the editable price column only after validation is configured:
 
 ```ts
 const columns = [
-  { prop: 'make', name: 'Make', sortable: true, filter: true },
-  { prop: 'model', name: 'Model', sortable: true },
-  { prop: 'price', name: 'Price' },
-  { prop: 'electric', name: 'Electric' },
+  { prop: 'make', name: 'Make', readonly: true, sortable: true, filter: 'string' },
+  { prop: 'model', name: 'Model', readonly: true, sortable: true, filter: false },
+  { prop: 'price', name: 'Price', readonly: true, sortable: true, filter: false },
+  { prop: 'electric', name: 'Electric', readonly: true, sortable: true, filter: false },
 ];
 ```
 
@@ -299,9 +327,9 @@ Use this as the first pass:
 | `maxWidth` | `maxSize` | Maximum column width. |
 | `pinned: 'left'` | `pin: 'colPinStart'` | Left/start pinned viewport. |
 | `pinned: 'right'` | `pin: 'colPinEnd'` | Right/end pinned viewport. |
-| `editable: false` | `readonly: true` | Use `readonly` to lock a column. |
+| `editable` | `readonly` | Invert only after resolving defaults and migrating the editor/validation. |
 | `sortable: true` | `sortable: true` | Then use `order` for default sort if needed. |
-| `filter: true` | `filter: true` | Also enable filtering on the grid. |
+| `filter: true` | `filter: 'string'` / `'number'` / explicit filter config | Choose matching operators and value types; AG Grid can infer filter types. Also enable filtering on the grid. |
 | `cellRenderer` | `cellTemplate` or framework renderer | Port rendering logic after the base grid works. |
 | `valueFormatter` | `cellTemplate` or column type | Keep formatting near the column. |
 
@@ -309,49 +337,62 @@ Start by migrating only field binding, labels, sizes, pinning, sorting flags, fi
 
 ### A small column conversion helper
 
-For large grids, create a temporary converter that handles the mechanical part of the migration. Keep it intentionally limited. It should not try to port renderers, editors, value getters, or Enterprise-only behavior automatically.
+For a large grid, use a temporary, **read-only first-pass** converter. This intentionally supports only flat, explicitly configured fields. It fails loudly for unsupported settings instead of silently turning permission callbacks, grouped columns, hidden columns, or derived values into ordinary editable cells. Resolve AG Grid column types before using it. The helper accepts basic `defaultColDef` options and applies AG Grid's default sorting behavior.
 
 ```ts
-type AgColumnDefLike = {
-  field?: string;
-  headerName?: string;
-  width?: number;
-  minWidth?: number;
-  maxWidth?: number;
-  pinned?: 'left' | 'right' | boolean;
-  editable?: boolean;
-  sortable?: boolean;
-  filter?: boolean | string;
-};
+// migration-column.ts
+import type { ColDef } from 'ag-grid-community';
+import type { ColumnRegular } from '@revolist/revogrid';
 
-export function toRevoColumn(col: AgColumnDefLike) {
-  const next: Record<string, unknown> = {
-    prop: col.field,
-    name: col.headerName ?? col.field,
+const supported = new Set([
+  'field', 'headerName', 'width', 'minWidth', 'maxWidth',
+  'pinned', 'editable', 'sortable', 'filter',
+]);
+
+export function toRevoColumn<T extends object>(
+  col: ColDef<T>, defaults: ColDef<T> = {},
+): ColumnRegular {
+  const resolved: ColDef<T> = {
+    ...defaults,
+    ...Object.fromEntries(Object.entries(col).filter(([, value]) => value !== undefined)),
   };
-
-  if (col.width) next.size = col.width;
-  if (col.minWidth) next.minSize = col.minWidth;
-  if (col.maxWidth) next.maxSize = col.maxWidth;
-
-  if (col.pinned === 'left') next.pin = 'colPinStart';
-  if (col.pinned === 'right') next.pin = 'colPinEnd';
-
-  if (col.editable === false) next.readonly = true;
-  if (col.sortable) next.sortable = true;
-
-  if (col.filter === false) next.filter = false;
-  if (col.filter === true) next.filter = true;
-  if (col.filter === 'agNumberColumnFilter') next.filter = 'number';
-
-  return next;
+  for (const [key, value] of Object.entries(resolved)) {
+    if (value !== undefined && !supported.has(key)) {
+      throw new Error(`Migrate AG Grid option explicitly: ${key}`);
+    }
+  }
+  const { field, headerName, width, minWidth, maxWidth,
+    pinned, editable, sortable, filter } = resolved;
+  if (!field || field.includes('.')) {
+    throw new Error('Provide an explicit flat row field');
+  }
+  if (typeof editable === 'function') {
+    throw new Error('Migrate conditional editability explicitly');
+  }
+  if (filter !== undefined && filter !== false &&
+      filter !== 'agTextColumnFilter' && filter !== 'agNumberColumnFilter') {
+    throw new Error('Choose a RevoGrid filter explicitly');
+  }
+  return {
+    prop: field,
+    name: headerName ?? field,
+    size: width,
+    minSize: minWidth,
+    maxSize: maxWidth,
+    pin: pinned === 'left' || pinned === true ? 'colPinStart'
+      : pinned === 'right' ? 'colPinEnd' : undefined,
+    readonly: true,
+    sortable: sortable !== false,
+    filter: filter === 'agTextColumnFilter' ? 'string'
+      : filter === 'agNumberColumnFilter' ? 'number' : false,
+  };
 }
 ```
 
-Use this helper to get the first screen running. Then replace the generated columns with a clean, explicit RevoGrid column model.
+Check that converted `prop` values are unique. This is not a compatibility layer for AG Grid Enterprise, `ColGroupDef`, custom editors, nested data, or persisted column state. Open editing manually only after the value type, editor, permission policy and validation have been ported. Also migrate default column widths, flex sizing, automatic data-type inference, hidden columns and custom headers separately; do not assume the converter preserves them.
 
 ::: warning Audit editability
-In many AG Grid screens, columns are read-only unless `editable: true` is configured. In RevoGrid, make your intended editing policy explicit. For system fields, IDs, calculated totals, and permission-controlled cells, set `readonly: true` or block writes in `beforeedit`.
+AG Grid defaults to `editable: false`; RevoGrid defaults to editable cells. Match permissions using `readonly` first. Use `beforeedit` and `beforerangeedit` for validation too, and enforce write authorization in the backend. A single-cell hook alone does not cover paste or autofill.
 :::
 
 ## Step 3: Replace grid creation
@@ -364,16 +405,18 @@ RevoGrid uses a custom element:
 <revo-grid style="height: 500px"></revo-grid>
 ```
 
-Then assign grid properties:
+Install `@revolist/revogrid`, register the loader once at application startup, wait for the element to be defined and assign grid properties:
 
 ```ts
 import { defineCustomElements } from '@revolist/revogrid/loader';
 
 defineCustomElements();
+await customElements.whenDefined('revo-grid');
 
-const grid = document.querySelector('revo-grid');
+const grid = document.querySelector<HTMLRevoGridElement>('revo-grid');
 
 if (grid) {
+  grid.readonly = true; // First rendering pass: no writes until editing is ported.
   grid.columns = [
     { prop: 'make', name: 'Make' },
     { prop: 'model', name: 'Model' },
@@ -417,7 +460,7 @@ export default function OrdersGrid() {
     { prop: 'price', name: 'Price' },
   ], []);
 
-  return <RevoGrid columns={columns} source={source} />;
+  return <RevoGrid columns={columns} source={source} readonly style={{ height: 320 }} />;
 }
 ```
 
@@ -429,7 +472,7 @@ Vue apps can bind the same `columns` and `source` props:
 
 ```vue
 <template>
-  <RevoGrid :columns="columns" :source="source" />
+  <RevoGrid :columns="columns" :source="source" :readonly="true" style="height: 320px" />
 </template>
 
 <script setup lang="ts">
@@ -457,10 +500,13 @@ Angular bindings use property binding:
 
 ```ts
 import { Component } from '@angular/core';
+import { RevoGrid } from '@revolist/angular-datagrid';
 
 @Component({
   selector: 'orders-grid',
-  template: `<revo-grid [columns]="columns" [source]="source"></revo-grid>`,
+  standalone: true,
+  imports: [RevoGrid],
+  template: `<revo-grid [columns]="columns" [source]="source" [readonly]="true" style="height: 320px"></revo-grid>`,
 })
 export class OrdersGridComponent {
   source = [
@@ -498,7 +544,7 @@ Svelte can pass the same props directly:
   ];
 </script>
 
-<RevoGrid {columns} {source} />
+<RevoGrid {columns} {source} readonly style="height: 320px" />
 ```
 
 Use the [Svelte Data Grid](/guide/svelte/) guide for installation and framework details.
@@ -511,6 +557,10 @@ RevoGrid emits DOM custom events from the grid element. The most common migratio
 
 ```ts
 grid.addEventListener('afteredit', (event) => {
+  if (!('prop' in event.detail)) {
+    // Range edits have a different shape. See the next section.
+    return;
+  }
   const { prop, val, model } = event.detail;
 
   console.log('Edited column', prop);
@@ -524,7 +574,7 @@ Use these event groups as a starting point:
 | Workflow | AG Grid example | RevoGrid events to inspect |
 | --- | --- | --- |
 | Start editing | `onCellEditingStarted` | `beforeeditstart` |
-| Validate or cancel an edit | `valueSetter`, validation callback, app logic | `beforeedit` |
+| Validate or cancel an edit | `valueSetter`, validation callback, app logic | `beforeedit`, `beforerangeedit` |
 | Sync committed edits | `onCellValueChanged` | `afteredit` |
 | Filter changes | Filter events | `beforefilterapply` |
 | Source replacement | Row data update / transaction flows | `beforesourceset`, `aftersourceset` |
@@ -535,24 +585,39 @@ For more detail, use [Event Patterns and Lifecycles](/guide/events-guide), [Edit
 
 ### Keep writes in one place
 
-A common migration bug is updating data twice: once inside the grid and once inside application state.
+A normal RevoGrid edit writes to the model passed in `source`. Do not pass read-only or frozen store objects directly. Choose one write owner:
 
-Pick one clear owner:
+- **Mutable grid-facing rows:** subscribe to `afteredit` to persist committed changes. Treat the single-cell detail and range detail as separate cases. Store updates must be keyed by the model's stable ID, not `rowIndex`.
+- **App-owned immutable state:** if the old grid used AG Grid's [`readOnlyEdit` / `cellEditRequest`](https://www.ag-grid.com/javascript-data-grid/value-setters/), use a cancelable `beforeedit` handler and an equivalent `beforerangeedit` handler to prevent the default write and dispatch a store update instead; then refresh the grid-facing `source`. Keep permission checks, conflict recovery and rejected writes in the application. Do not equate this mode with RevoGrid `readonly`, which disables editing entirely.
+- **Application-owned mutable store:** see [Proxy Source Editing](/guide/proxy-source) and [Connect RevoGrid to an external store](/guide/external-data) for intentionally routed writes and subscriptions.
+
+::: warning Remote refreshes during editing
+In Core 4.35.0, single-cell commits yield after `beforeedit` and apply the write using the current virtual row index. Replacing or reordering `source` between validation and commit can therefore write into a different record while `afteredit` still reports the original model ID. A stable ID in the event is necessary for persistence, but does not by itself protect the grid's local write.
+
+Keep the row window and ordering stable through the commit when using grid-owned edits. For asynchronously refreshed grids, prefer app-owned writes: call `preventDefault()` synchronously in both edit hooks, snapshot the requested IDs and values, validate and dispatch those requests by ID, and refresh the view from authoritative state. Do not rely on `afteredit` for canceled writes. A backend must independently authorize the requested records and fields.
+:::
+
+For a mutable grid-facing copy, the following helper normalizes `afteredit` details into stable-ID updates. Commit these to your application's persistence layer; `afteredit` itself is not a server acknowledgement. It covers both single cells and range writes; range models and changes use matching row indexes within that event only.
 
 ```ts
-grid.addEventListener('afteredit', (event) => {
-  const { model, prop, val } = event.detail;
+// migration-edits.ts
+import type { AfterEditEvent } from '@revolist/revogrid';
 
-  updateOrderInStore({
-    id: model.id,
-    changes: {
-      [prop]: val,
-    },
+type Patch = { id: string; changes: Record<string, unknown> };
+export function committedPatches(detail: AfterEditEvent): Patch[] {
+  if ('prop' in detail) {
+    if (typeof detail.model.id !== 'string') throw new Error('Missing row ID');
+    return [{ id: detail.model.id, changes: { [detail.prop]: detail.val } }];
+  }
+  return Object.entries(detail.data).map(([rowIndex, changes]) => {
+    const model = detail.models[Number(rowIndex)];
+    if (typeof model?.id !== 'string') throw new Error('Missing row ID');
+    return { id: model.id, changes: { ...changes } };
   });
-});
+}
 ```
 
-If your application uses Redux, Zustand, Pinia, RxJS, Vuex, NgRx, or another state layer, treat RevoGrid events as UI events that dispatch state updates. That keeps the migration easier to test.
+Use a handler such as `grid.addEventListener('afteredit', event => persist(committedPatches(event.detail)))` with your own `persist` function. Version and authorize patches server-side. If a save fails, restore the affected cell from authoritative data rather than replacing unrelated unsaved rows. A range paste can contain more than one field and record; handle validation and atomicity before committing it.
 
 ## Step 6: Migrate renderers and formatters
 
@@ -580,13 +645,16 @@ const columnDefs = [
 RevoGrid cell template version:
 
 ```ts
-const currencyCell = (h, props) => {
-  const value = Number(props.model[props.prop] ?? 0);
+import type { ColumnRegular } from '@revolist/revogrid';
+
+const currency = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
+const currencyCell: NonNullable<ColumnRegular['cellTemplate']> = (h, props) => {
+  const value = props.model[props.prop];
 
   return h(
     'span',
     { class: { 'cell-money': true } },
-    `$${value.toLocaleString()}`
+    typeof value === 'number' && Number.isFinite(value) ? currency.format(value) : '—'
   );
 };
 
@@ -605,18 +673,14 @@ grid.columnTypes = {
   money: {
     size: 140,
     cellTemplate: (h, props) => {
-      const value = Number(props.model[props.prop] ?? 0);
-
+      const value = props.model[props.prop];
+      const valid = typeof value === 'number' && Number.isFinite(value);
       return h(
         'span',
-        { class: { 'money-cell': true, 'money-negative': value < 0 } },
-        new Intl.NumberFormat('en-US', {
-          style: 'currency',
-          currency: 'USD',
-        }).format(value)
+        { class: { 'money-cell': true, 'money-negative': valid && value < 0 } },
+        valid ? currency.format(value) : '—'
       );
     },
-    cellParser: (model, column) => Number(model[column.prop] ?? 0),
   },
 };
 
@@ -626,7 +690,7 @@ grid.columns = [
 ];
 ```
 
-This is usually cleaner than repeating the same `cellTemplate` across many columns.
+This is usually cleaner than repeating the same `cellTemplate` across many columns. Reuse an `Intl.NumberFormat` instance outside the render function. Keep null values distinct from zero. `cellParser` is for filter comparison and does not normalize edit commits or clipboard/export output; test those separately.
 
 ### Renderer migration checklist
 
@@ -638,7 +702,7 @@ For each AG Grid renderer, ask:
 | Does it display status, badges, icons, or links? | Use `cellTemplate`; keep it lightweight. |
 | Does it need React/Vue/Angular/Svelte state? | Use the framework-specific renderer guide. |
 | Does it open menus, dialogs, or tooltips? | Keep the cell renderer small and delegate state to the application. |
-| Does it calculate a derived value? | Prefer a derived row field or parser if the calculation is reused. |
+| Does it calculate a derived value? | Prefer a derived row field if the calculation is reused. |
 | Does it render unsafe HTML? | Escape user-provided content before rendering. |
 
 Use native cell templates for simple formatting. Use framework renderers when you need React, Vue, Angular, or Svelte components inside cells. The [Cell Renderer](/guide/cell/renderer), [React Cell Template](/guide/react/renderer), and [Vue renderer examples](/guide/vue3/renderer) are the best next pages.
@@ -652,22 +716,45 @@ In RevoGrid:
 - `readonly` can lock the whole grid, a specific column, or individual cells through a function;
 - `editors` registers custom editor implementations;
 - `beforeeditstart` can stop the editor from opening;
-- `beforeedit` can validate, cancel, or rewrite edits before commit;
+- `beforeedit` can validate, cancel, or rewrite single-cell edits before commit; `beforerangeedit` is the corresponding range hook for paste, fill, or range changes;
 - `afteredit` can synchronize committed changes with application state.
 
 ```ts
+grid.readonly = false;
 grid.columns = [
   { prop: 'id', name: 'ID', readonly: true },
-  { prop: 'name', name: 'Name' },
-  { prop: 'price', name: 'Price' },
+  { prop: 'name', name: 'Name', readonly: true },
+  { prop: 'price', name: 'Price', readonly: false },
 ];
 
-grid.addEventListener('beforeedit', (event) => {
-  if (event.detail.prop === 'price' && Number(event.detail.val) < 0) {
-    event.preventDefault();
+function parsePrice(value: unknown): number | undefined {
+  if (typeof value !== 'number' && typeof value !== 'string') return;
+  if (typeof value === 'string' && !value.trim()) return;
+  const parsed = Number(value);
+  if (Number.isFinite(parsed) && parsed >= 0) return parsed;
+}
+
+grid.addEventListener('beforeedit', event => {
+  if (event.detail.prop !== 'price') return;
+  const parsed = parsePrice(event.detail.val);
+  if (parsed === undefined) event.preventDefault();
+  else event.detail.val = parsed;
+});
+
+grid.addEventListener('beforerangeedit', event => {
+  for (const changes of Object.values(event.detail.data)) {
+    if (!Object.hasOwn(changes, 'price')) continue;
+    const parsed = parsePrice(changes.price);
+    if (parsed === undefined) {
+      event.preventDefault();
+      return;
+    }
+    changes.price = parsed;
   }
 });
 ```
+
+This example rejects blank, negative and non-finite prices and writes a number, not the editor string. It defines a non-negative-number policy; adapt parsing if you accept locale-specific currency text. Backends must still enforce business rules and authorize every write.
 
 ### Port conditional edit rules
 
@@ -677,7 +764,7 @@ AG Grid can use `editable` as a callback to decide whether a cell can enter edit
 const columnDefs = [
   {
     field: 'price',
-    editable: (params) => params.data.status !== 'locked',
+    editable: (params) => params.data?.status === 'draft',
   },
 ];
 ```
@@ -685,8 +772,8 @@ const columnDefs = [
 In RevoGrid, the closest column-level equivalent is `readonly` as a function. Because the meanings are inverted, return `true` when the cell should be locked:
 
 ```ts
-function canEditPrice(row) {
-  return row.status !== 'locked';
+function canEditPrice(row: { status?: string }) {
+  return row.status === 'draft';
 }
 
 grid.columns = [
@@ -768,7 +855,7 @@ grid.columns = [
     name: 'Priority',
     sortable: true,
     cellCompare: (prop, a, b) => {
-      const order = { critical: 3, high: 2, normal: 1, low: 0 };
+      const order: Record<string, number> = { critical: 3, high: 2, normal: 1, low: 0 };
       return (order[a[prop]] ?? 0) - (order[b[prop]] ?? 0);
     },
   },
@@ -800,14 +887,17 @@ If your AG Grid implementation uses Enterprise features, migrate by user workflo
 | Excel-like editing | Core editing plus Pro spreadsheet workflows. |
 | Row grouping | Core grouping patterns or Pro grouping depending on UX. |
 | Tree data | Core tree pattern or Pro TreeDataPlugin for richer hierarchy controls. |
-| Pivot analytics | [RevoGrid Pivot](/pivot/) and Pivot docs. |
-| Gantt or scheduling | [RevoGrid Gantt](/gantt/) and scheduler pages. |
-| Excel import/export | RevoGrid Pro import/export workflows. |
-| Audit history | RevoGrid Pro audit history. |
-| Server-side data | Remote pagination, infinite scroll, server-side grouping, or Pivot server-side contracts. |
+| Pivot analytics | Pro Advanced [Pivot](/pivot/). Rebuild saved report definitions and test totals, drill-down, and opt-in V2 exact-calendar comparisons when a prior period is missing. |
+| Integrated Charts | Use licensed Charts for a [grid-linked chart](https://pro.rv-grid.com/guides/charts/grid-integration/) or Pro Advanced Pivot Charts for a linked Pivot report. Rebuild range bindings, filter scope and chart options. Use the [Node.js SVG renderer](https://pro.rv-grid.com/guides/charts/server-rendering) if the report needs a static chart before hydration. |
+| Gantt, scheduling and Kanban | Pro Advanced modules. Test dependency shifts and calendars in [Gantt](/gantt/), event reassignment and availability in [Scheduler](/jsscheduler), and transitions and work-in-progress limits in [Kanban](/kanban). |
+| Excel import/export | Pro Lite [workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/). Reopen a multi-sheet file and check cross-sheet formulas, named ranges, table references, styles and protected cells. Use formula auditing to trace references. |
+| Batch editing, undo and audit | Pro Lite. Test staged writes and [remote conflict review](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/) against the backend’s revision. Use [external-store history](https://pro.rv-grid.com/guides/data-manage/external-edit-history/) when the store owns writes. Durable audit attribution requires application persistence. |
+| Live collaboration | Pro Lite [Collaborative Editing](https://pro.rv-grid.com/guides/data-manage/collaborative-editing/) is a separately installed package. Verify presence, conflicting edits, and permissions with the provider and backend you intend to use. |
+| In-app AI actions | The Pro assistant needs an application interpreter and policy. For supported [Pivot Charts actions](https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/), test preview, cancel and apply with the required modules. [Public Agent Skills](/guide/ai-agents/) help developers check access and APIs during migration. |
+| Server-side data | Application-owned pagination and infinite loading, or Pro server loaders for supported workflows. Translate the query contract and verify export scope independently of the loaded viewport. |
 | Master-detail | RevoGrid master-detail workflows or custom row/detail layouts. |
 
-This is usually where a migration becomes product-specific. Get the basic grid running first, then migrate each advanced workflow with a focused acceptance test.
+This is usually where a migration becomes product-specific. RevoGrid Core and AG Grid Community are both MIT; commercial features require the applicable RevoGrid Pro or AG Grid Enterprise license. Check your [RevoGrid plan and license](/guide/licensing), the [feature matrix](/pro/feature-table) and [AG Grid licensing](https://www.ag-grid.com/license-pricing/) before estimating. An existing AG Grid Enterprise license does not convey RevoGrid Pro rights. Get the basic grid running first, then migrate each advanced workflow with a focused acceptance test. If the required workload relies on AG Grid-specific integrated chart configuration, SSRM grouping/pivot state, or an exact Excel export contract, defer cutover until equivalent behavior is proven.
 
 ### Example acceptance criteria for advanced workflows
 
@@ -823,7 +913,7 @@ Feature: Order grouping
 - Export includes the visible grouped structure.
 ```
 
-This is better than writing “replace AG Grid row grouping” because it describes the workflow your users care about.
+Use the [Core 4.35.0 and licensed Pro 4.13.4 workbook results](https://rv-grid.com/benchmarks/spreadsheet-round-trip/typed-rerun-results.json) and [download the verified XLSX](https://rv-grid.com/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) as a fixture for numeric and date types. Repeat the check with the migrated application and the workbooks your users actually open and save. For server reports, compare loaded-row exports with the total authorized filtered result. [Remote grid export](https://pro.rv-grid.com/guides/grid-utilities/grid-remote-export/) · [Complete server Pivot export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/)
 
 ## Step 10: Handle server-side and remote data carefully
 
@@ -837,8 +927,18 @@ Before migration, classify your data strategy:
 | Large local array | Move to `source`, then profile custom renderers and formatting. |
 | Backend pagination | Keep pagination in the app and feed visible rows into RevoGrid. |
 | Infinite loading | Keep a request/cache layer outside the grid and update `source` as pages load. |
-| Remote filtering/sorting | Listen to grid events, send query to backend, replace `source`. |
+| Remote filtering/sorting | Route header sorting, initial load, saved views, and programmatic changes through the same app query or configured Pro loader. Prevent local application for interactions the backend owns. |
 | Server-side grouping or pivoting | Define a backend contract and migrate that workflow separately. |
+
+Do not copy an AG Grid [`getRows(params)` datasource](https://www.ag-grid.com/javascript-data-grid/server-side-model-datasource/) into a RevoGrid `source`. AG Grid's Client-Side Row Model and Infinite Row Model differ from its Enterprise SSRM. For RevoGrid, see [Server-side data, pagination, sorting and filtering](/guide/server-side-data) and use the explicit query contract for the chosen [Pro server loaders](https://pro.rv-grid.com/guides/server-data-queries/).
+
+Define a backend query model from your business fields; map sort/filter operators and grouping routes to it rather than storing either library's payload verbatim. Validate allowed fields, operators and values on the server. Abort or ignore stale responses when the user changes filters quickly, keep stable IDs across pages, and verify exact totals against source data rather than totals derived from the currently loaded rows. Prevent the built-in local sort and filter when the backend owns those operations, and follow the edit/refresh boundary in Step 5 before applying a remote response.
+
+In Core 4.35.0, `beforesortingapply` covers a [sortable header click](https://github.com/revolist/revogrid/blob/v4.35.0/src/plugins/sorting/sorting.plugin.ts#L48-L55). Use that event and `beforefilterapply` for the relevant UI interactions if your application owns queries. Cancel local application synchronously and dispatch the normalized query. Initial loads, saved-view restores, and programmatic sort changes should call the same query function directly or use the chosen Pro loader’s contract. Avoid separately applying local sort state to a server-owned row window.
+
+For saved views, export the AG Grid column order, widths, pinning, sort/filter definitions and selection IDs into a versioned application model. Reconstruct the corresponding RevoGrid columns and filters using [state persistence](/guide/state-persistence). Restore selection by record ID when rows are filtered or reordered.
+
+Verify this with two requests: restore a saved sort, then change it again before the first response returns. Deliver the first response last and confirm it cannot replace the newest rows. For an edit in flight, reorder the window between edit validation and commit. Check the requested record ID, the visible row values, and the backend write. Repeat with a paste into two independent records and a rejected value.
 
 Do not hide backend state inside cell renderers. Remote data is easier to maintain when request state, cache state, grid state, and row data are separate.
 
@@ -867,43 +967,92 @@ Do not aim for pixel-perfect parity with the old grid if the new grid can provid
 
 ## A minimal before and after
 
-AG Grid:
+Run either version in a Vite TypeScript browser project. Install `ag-grid-community@37.0.0` for the first version and `@revolist/revogrid@4.35.0` for the second. Use the same `orders.ts` module in both. The business workflow is intentionally small: sort orders by total and edit one draft order's total; approved totals and IDs remain locked. Do not share mutable row objects between the screens.
 
 ```ts
-const gridOptions = {
-  rowData: [
-    { make: 'Tesla', model: 'Model Y', price: 64950 },
-    { make: 'Ford', model: 'F-Series', price: 33850 },
-  ],
+// orders.ts
+export type Order = { id: string; customer: string; status: 'draft' | 'approved'; total: number };
+export const makeOrders = (): Order[] => [
+  { id: 'ORD-1001', customer: 'Acme', status: 'approved', total: 12800 },
+  { id: 'ORD-1002', customer: 'Globex', status: 'draft', total: 3200 },
+  { id: 'ORD-1003', customer: 'Initech', status: 'draft', total: 7600 },
+];
+```
+
+AG Grid Community (`main.ts`):
+
+```ts
+// ag-screen.ts
+import { AllCommunityModule, ModuleRegistry, createGrid } from 'ag-grid-community';
+import type { GridOptions } from 'ag-grid-community';
+import { makeOrders, type Order } from './orders';
+
+ModuleRegistry.registerModules([AllCommunityModule]);
+const host = document.createElement('div');
+host.style.height = '320px';
+document.body.append(host);
+const gridOptions: GridOptions<Order> = {
+  rowData: makeOrders(),
+  getRowId: ({ data }) => data.id,
   columnDefs: [
-    { field: 'make', headerName: 'Make' },
-    { field: 'model', headerName: 'Model' },
-    { field: 'price', headerName: 'Price' },
+    { field: 'id', pinned: 'left', headerName: 'ID', editable: false },
+    { field: 'customer', editable: false, filter: 'agTextColumnFilter' },
+    { field: 'status', editable: false },
+    { field: 'total', editable: ({ data }) => data?.status === 'draft',
+      valueSetter: ({ data, newValue }) => {
+        if (typeof newValue !== 'number' || !Number.isFinite(newValue) || newValue < 0) return false;
+        data.total = newValue;
+        return true;
+      },
+    },
   ],
+  defaultColDef: { width: 140, sortable: true },
+  onCellValueChanged: ({ data, colDef, newValue }) => {
+    console.log(data.id, colDef.field, newValue);
+  },
 };
-
-const element = document.querySelector('#myGrid');
-agGrid.createGrid(element, gridOptions);
+createGrid(host, gridOptions);
 ```
 
-RevoGrid:
+RevoGrid Core (`main.ts`):
 
 ```ts
-const grid = document.querySelector('revo-grid');
+// revo-screen.ts
+import { defineCustomElements } from '@revolist/revogrid/loader';
+import { makeOrders } from './orders';
+import { committedPatches } from './migration-edits';
 
-if (grid) {
-  grid.source = [
-    { make: 'Tesla', model: 'Model Y', price: 64950 },
-    { make: 'Ford', model: 'F-Series', price: 33850 },
-  ];
-
-  grid.columns = [
-    { prop: 'make', name: 'Make' },
-    { prop: 'model', name: 'Model' },
-    { prop: 'price', name: 'Price' },
-  ];
-}
+defineCustomElements();
+const grid = document.createElement('revo-grid');
+grid.style.height = '320px';
+grid.filter = true;
+// Single-cell migration slice: add range validation before enabling clipboard/range UI.
+grid.useClipboard = false;
+grid.range = false;
+grid.columns = [
+  { prop: 'id', name: 'ID', size: 140, pin: 'colPinStart', readonly: true, sortable: true, filter: false },
+  { prop: 'customer', name: 'Customer', size: 140, readonly: true, sortable: true, filter: 'string' },
+  { prop: 'status', name: 'Status', size: 140, readonly: true, sortable: true, filter: false },
+  { prop: 'total', name: 'Total', size: 140, sortable: true, filter: false,
+    readonly: ({ model }) => model.status !== 'draft',
+  },
+];
+grid.source = makeOrders();
+grid.addEventListener('beforeedit', event => {
+  if (event.detail.prop !== 'total') return;
+  const value = event.detail.val;
+  const parsed = typeof value === 'number' ||
+    (typeof value === 'string' && value.trim()) ? Number(value) : NaN;
+  if (!Number.isFinite(parsed) || parsed < 0) event.preventDefault();
+  else event.detail.val = parsed;
+});
+grid.addEventListener('afteredit', event => {
+  for (const patch of committedPatches(event.detail)) console.log(patch);
+});
+document.body.append(grid);
 ```
+
+Use the `migration-edits.ts` helper from Step 5 alongside this example. Click the Total column header to sort ascending, then double-click the draft total for `ORD-1002`, enter `4200` and commit. Check the resulting ID, stored numeric value and untouched approved order. Try `-1`, an approved total, and a blank value; verify nothing is saved. The sample logs changes rather than saving to a backend. AG Grid infers a numeric editor; RevoGrid normalizes the text editor input. If numeric editing is essential, evaluate the optional [number column type](/guide/column/types) and verify your own locale and business constraints. The actual grid uses a browser viewport; server-side rendering requires a separate integration. These two examples were run in Chromium and WebKit with pointer sorting, edit/commit, invalid and blank input rejection, locked approved totals and Escape cancellation.
 
 That is the right first migration target. After that, add back the workflows that make your grid valuable: editing, validation, filtering, sorting, custom cells, selection, export, and advanced modules.
 
@@ -925,24 +1074,24 @@ Use this order to keep the migration controlled:
 12. Migrate selection, clipboard, export, grouping, tree, pivot, and other advanced workflows.
 13. Run browser tests around the real user flows before removing AG Grid.
 
-The goal is not to make the first RevoGrid commit feature-complete. The goal is to get the same data on screen quickly, then move behavior in small, testable slices.
+The goal is not to make the first RevoGrid commit feature-complete. Use a route-level feature flag to run the new screen with a small internal cohort; keep the existing grid and saved preferences available until the acceptance tests pass. Do not run competing save handlers in both grids. Roll back the screen without undoing legitimate backend changes if a parity check fails.
 
 ## Migration test plan
 
-Before removing AG Grid, test real user journeys instead of only checking screenshots.
+Before removing AG Grid, test real user journeys instead of only checking screenshots. Record which grid version, plugin tier, browser and dataset were used. Compare persisted rows and exported files, not just displayed text; use the same workload and hardware for performance. Test a read-only control alongside every edit workflow.
 
 | Area | What to test |
 | --- | --- |
 | Data rendering | Correct row count, empty state, loading state, nested values, null values. |
 | Column behavior | Widths, pinned columns, hidden columns, resizing, custom headers. |
-| Editing | Editable columns, read-only columns, validation, cancel flow, save flow. |
+| Editing | After sorting/filtering, commit one draft record by ID; verify the approved record is untouched, negative and blank values fail, and Escape discards the draft. |
 | Formatting | Currency, dates, percentages, status badges, links, icons. |
 | Sorting/filtering | Saved filters, multi-column sorting, numeric sorting, formatted values. |
 | Selection | Row selection, cell selection, keyboard navigation, toolbar actions. |
-| Clipboard | Copy, paste, multi-cell paste, invalid paste, paste into read-only cells. |
+| Clipboard | Paste a multi-row rectangle from Excel containing disallowed and allowed cells, verify exact persisted records and atomicity policy, then undo/redo if the chosen tier supports it. |
 | Performance | Large data first paint, scroll performance, renderer cost. |
 | Accessibility | Keyboard navigation, focus visibility, screen-reader labels if required. |
-| Integration | Backend save, optimistic updates, permissions, audit logs, export. |
+| Integration | Reopen a saved view after a schema change, refetch after a rejected save, test out-of-order remote results and source replacement during a pending edit (no wrong-record write), and read exported files independently for IDs, totals and types. |
 
 ## Common pitfalls
 
@@ -983,7 +1132,7 @@ RevoGrid is a strong fit when your product needs:
 - custom cells and editors;
 - React, Vue, Angular, Svelte, or Web Component usage;
 - a grid core that can be extended with plugins;
-- advanced workflows such as pivot, Gantt, scheduling, tree, master-detail, audit history, or Excel-oriented workflows through RevoGrid Pro.
+- advanced workflows such as pivot, Gantt, scheduling, tree, master-detail, edit history, or Excel-oriented workflows through RevoGrid Pro.
 
 It is also a good fit when your team wants the grid to be a foundation for complex product UI rather than just a table replacement.
 

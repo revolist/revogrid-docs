@@ -76,7 +76,7 @@ enum ColumnAutoSizeMode {
 Visit our [demo](https://rv-grid.com/demo/) for real live sample.
 
 ::: warning
-Currently AutoSize works in Beta mode. Only text autosize supported. Mapped values and custom renders can't be autosized at this moment and require different plugin approach based on per column prerender.
+AutoSize measures text. Mapped values and custom renderers require per-column prerendering.
 :::
 
 ::: tip

@@ -1,0 +1,88 @@
+---
+title: "TanStack Table vs AG Grid vs RevoGrid: Editable React Tables"
+titleTemplate: false
+description: "Compare TanStack Table v8, AG Grid Community v36 and RevoGrid Core v4 in React. Follow one edit through filtering, a failed save and a retry."
+slug: "tanstack-table-vs-ag-grid-vs-revogrid"
+outline: deep
+date: 2026-10-16
+dateModified: 2026-10-16
+author: RevoGrid Team
+category: Data Grid
+tags:
+  - React
+  - TanStack Table
+  - AG Grid
+  - RevoGrid
+  - Editable Tables
+cardTitle: "TanStack Table vs AG Grid vs RevoGrid"
+excerpt: "One editable React table, three approaches. See which editing, filtering, and keyboard behaviors the library handles—and which your application owns."
+image: /blog/tanstack-table-vs-ag-grid-vs-revogrid/cover.webp
+imageAlt: "Conceptual comparison of TanStack Table's headless approach, AG Grid's rendered grid, and RevoGrid's virtualized grid"
+head:
+  - - link
+    - rel: canonical
+      href: https://rv-grid.com/blog/tanstack-table-vs-ag-grid-vs-revogrid
+---
+
+# TanStack Table vs AG Grid vs RevoGrid for editable React tables
+
+Sofia Garcia has moved from Trial to Active. You edit her status in a React table filtered to Trial customers. Her row disappears. When you click **Save changes**, will the application still send Sofia’s update?
+
+All three libraries can support this workflow. The trick is to build the request from edits keyed by customer ID. Reading the filtered rows at save time would leave out the very customer you changed.
+
+We make RevoGrid. Here’s where we’d start with each library, depending on how much of the interface you want to build.
+
+## Which library fits your React app?
+
+**TanStack Table v8** fits a design system that requires its own table markup and form controls. You get a headless table model with sorting and filtering. You decide what a cell looks like, how an editor opens and where focus moves when Sofia disappears.
+
+**AG Grid Community v36** fits a team that wants a rendered grid with configurable editors and filters. If you already have AG Grid editors and keyboard conventions, reuse them. Ordinary text editing and text filtering fit Community. Check the [Enterprise feature list](https://www.ag-grid.com/react-data-grid/community-vs-enterprise/) if you need Set Filter or batch editing.
+
+**RevoGrid Core v4** fits a spreadsheet-style editor where you want virtualized rows and columns and a chance to intercept each write before the grid applies it. The MIT core covers this exercise. If your application must render every cell through an existing React table component, choose TanStack Table.
+
+## Who builds each part of the customer table?
+
+| Task | TanStack Table v8 | AG Grid Community v36 | RevoGrid Core v4 |
+| --- | --- | --- | --- |
+| Edit Status as text | Build an input | Enable editing | Built in |
+| Filter by Trial | Supply a control for built-in filtering | Enable Text Filter | Enable string filtering |
+| Move between cells with arrow keys | Implement focus handling | Built in | Built in |
+| Virtualize rows | Add a virtualizer | Built in | Built in |
+| Retry a rejected save | App | App | App |
+
+Native inputs already support Tab. Arrow keys inside an input usually move the caret. If you build your own editor, decide how a user leaves text editing and resumes grid navigation. Test that transition with the keyboard alone.
+
+## Keep the edit when the filter hides the row
+
+Start with Alice and Daniel marked Active and Sofia marked Trial. Give Sofia ID 3. In the React component that owns the customer list, keep pending statuses separately from the last successful load. This TypeScript excerpt assumes a numeric customer ID and a string status.
+
+```tsx
+const [pending, setPending] = useState<Record<number, string>>({})
+
+function stageStatus(id: number, status: string) {
+  setPending(old => ({ ...old, [id]: status }))
+}
+
+const rows = customers.map(row => ({
+  ...row,
+  status: pending[row.id] ?? row.status,
+}))
+
+const changes = Object.entries(pending).map(([id, status]) => ({
+  id: Number(id), status,
+}))
+```
+
+Pass `rows` to the table before filtering. Keep Save outside the filtered list. For this small trial, only edit Status and wire the same function into each implementation.
+
+- In a [TanStack editable cell](https://tanstack.com/table/v8/docs/framework/react/examples/editable-data), commit the input on blur with `stageStatus(row.original.id, value)`. Have Enter blur the input.
+- In [AG Grid](https://www.ag-grid.com/react-data-grid/cell-editing/), set `editable: true` on Status. Call `stageStatus(event.data.id, event.data.status)` from `onCellValueChanged`.
+- In [RevoGrid](https://rv-grid.com/guide/editing), handle `onBeforeedit`. Call `event.preventDefault()` and then `stageStatus(event.detail.model.id, String(event.detail.val))`. This handles a single cell. Range paste needs separate handling through `beforerangeedit`.
+
+## Run the same failure test in all three grids
+
+Commit Active, then reapply the Trial filter if needed. With Sofia hidden, inspect `changes`. It should contain exactly one entry for ID 3. Send that list to a test endpoint that rejects the first request. Lock edits while saving to keep the trial simple.
+
+Clear the filter. Sofia should still show Active, and the application should offer Retry. After a successful retry, merge the server response into the confirmed list before clearing the pending edit. Reload to verify persistence.
+
+Try this in the [RevoGrid React demo](https://rv-grid.com/guide/demos/react/react-datagrid) for the editing step, then add the failed request in your own app. Pay particular attention to where focus lands when the last Trial customer disappears.

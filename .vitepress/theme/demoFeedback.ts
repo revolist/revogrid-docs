@@ -268,6 +268,25 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
   'excel-workbook': workbookVerification,
   pivot: pivotVerification,
   'pivot-charts': pivotVerification,
+  'financial-reporting': {
+    docsUrl: '/financial-reporting',
+    verificationOptions: [
+      {
+        code: 'statement_reconciliation',
+        label: 'Check reconciled reporting totals',
+      },
+      {
+        code: 'ledger_export',
+        label: 'Check ledger drill-down and Excel export',
+      },
+      {
+        code: 'app_integration',
+        label: 'See the implementation and boundaries',
+      },
+      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+    ],
+  },
   'pivot-financial': pivotVerification,
   'pivot-import': pivotVerification,
   'pivot-operations': pivotVerification,
@@ -367,7 +386,12 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
     docsUrl: '/jsscheduler',
     verificationOptions: [
       { code: 'own_event_data', label: 'Try it with my own event data' },
+      {
+        code: 'team_resource_timeline',
+        label: 'Check the team resource timeline',
+      },
       { code: 'app_integration', label: 'See an integration example' },
+      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },

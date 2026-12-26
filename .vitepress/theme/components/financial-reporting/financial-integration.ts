@@ -3,19 +3,19 @@ export const financialIntegrationSteps = [
     id: 'install',
     label: 'Install the packages',
     description:
-      'Install your framework wrapper and the Pro trial to explore the full reporting workflow.',
+      'Install your framework wrapper. The command also includes the Pro trial for the full application’s licensed features.',
   },
   {
     id: 'prepare',
     label: 'Prepare the reporting data',
     description:
-      'Start with balanced journal lines. Apply the finance rules to build statement totals, translate currencies, and compare periods.',
+      'Start with the generated sample journal. Adapt your own journal data and accounting rules for totals, currency translation, and period comparisons.',
   },
   {
     id: 'render',
     label: 'Render the income statement',
     description:
-      'Pass the same rows and columns to the grid in React, Vue, Angular, Svelte, or JavaScript.',
+      'Render the prepared rows and columns as a read-only Core statement. Choose React, Vue, Angular, Svelte, or JavaScript.',
   },
 ];
 

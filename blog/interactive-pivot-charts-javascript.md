@@ -2,6 +2,7 @@
 title: 'Interactive Pivot Charts in JavaScript: From Summary to Source'
 description: 'Build interactive JavaScript Pivot Charts with a real sales example. Drill from regions to products, inspect source orders, filter a linked report, and export chart data.'
 date: 2026-10-16
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Charts
 tags:
@@ -224,7 +225,17 @@ chart.destroy()
 grid.remove()
 ```
 
-Chart CSV contains chart data, not a dump of every source order. At a drilled level, that distinction matters. Use the underlying-record workflow when you need the contributing orders.
+Chart CSV contains the current chart frame. Use the underlying-record workflow when you need the contributing orders.
+
+Set the display format on the Pivot measure when the same value appears in the report and the chart. For example, a percentage change of `-0.72` with `format: { preset: 'percent' }` displays as `-72%` in the chart's labels and **View data** table. Keep the underlying calculation as a ratio.
+
+For a server-paged report, supply a [Pivot Charts data provider](https://pro.rv-grid.com/guides/pivot-charts/server-data-and-performance/) when the chart needs values beyond the grid's loaded window. The provider returns a semantic chart frame for the authorized report scope. The complete filtered Pivot workbook uses [the separate report export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/).
+
+## Preview a chart change before applying it
+
+After mounting a linked chart, use `createPivotChartsAiActions` from `@revolist/pivot` with `AiAssistantPlugin` from `@revolist/revogrid-pro`. Your application chooses the chart IDs and settings the assistant can change, and supplies an authenticated interpreter endpoint. For example, “Switch to horizontal bars” can preview a new chart type. **Apply changes** updates the existing chart. The Pivot values stay the same for this presentation change.
+
+The sales walkthrough above uses manual controls. The [Pivot Charts assistant guide](https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/) shows the integration and a demo with fixed responses that you can try without connecting a model.
 
 ## Complete example source
 

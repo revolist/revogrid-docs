@@ -23,15 +23,24 @@
         </h1>
         <p>{{ content.description }}</p>
         <div class="excel-actions">
-          <ProDocButton :href="content.primary.href" arrow>{{
-            content.primary.label
-          }}</ProDocButton>
-          <ProDocButton variant="secondary" :href="content.secondary.href">{{
-            content.secondary.label
-          }}</ProDocButton>
+          <ProDocButton
+            :href="content.primary.href"
+            data-excel-cta="excel_hero_workbook"
+            arrow
+            >{{ content.primary.label }}</ProDocButton
+          >
+          <ProDocButton
+            variant="secondary"
+            :href="content.secondary.href"
+            data-excel-cta="excel_hero_trial"
+            >{{ content.secondary.label }}</ProDocButton
+          >
         </div>
         <div class="excel-hero__trial">
-          <span v-for="benefit in content.trialNote.split(' · ')" :key="benefit">
+          <span
+            v-for="benefit in content.trialNote.split(' · ')"
+            :key="benefit"
+          >
             <span aria-hidden="true">✓</span> {{ benefit }}
           </span>
         </div>

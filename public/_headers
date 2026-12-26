@@ -1,0 +1,5 @@
+# These generated Markdown files are retrieval alternatives, not replacement
+# search results for the canonical HTML documentation pages.
+/llms/*
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex

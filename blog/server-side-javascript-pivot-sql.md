@@ -4,7 +4,7 @@ description: "Build a server-side JavaScript Pivot table with RevoGrid and SQLit
 excerpt: "Build a sales report that pages through regions without losing the full-report totals. Includes a working JavaScript and SQLite example."
 cardTitle: "A server-side Pivot backed by SQL"
 date: 2026-12-06
-dateModified: 2026-12-08
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Pivot
 publicationOrder: 1
@@ -13,9 +13,9 @@ tags:
   - SQL
   - Server Side
   - Pagination
-image: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
-imageAlt: "RevoGrid Pivot showing North at 600 in sales and a grand total of 1,400 across all regions."
-socialImage: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
+image: /blog/server-side-javascript-pivot-sql.webp
+imageAlt: "Paginated sales pivot showing North at 600 and a grand total of 1,400 alongside the SQL query."
+socialImage: /blog/server-side-javascript-pivot-sql.webp
 outline: deep
 head:
   - - link
@@ -232,6 +232,12 @@ Run `npm run verify:sql` to check the totals across pages, channel filtering, te
 
 The sample keeps the SQL easy to follow: it allows up to 1,000 regions and 20 quarters and runs a small aggregate query for each requested cell. For a large sales database, batch those calculations into set-based queries and page the distinct members in SQL. Check the query plan and indexes against your actual data.
 
-This endpoint covers paging, channel filtering and grand totals. Hierarchies, subtotals, calculated measures, drillthrough, arbitrary sorting and aggregate filters need additional backend work. To export all matching groups, implement [complete server export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/); exporting the loaded window would include only the current page.
+This endpoint covers paging, channel filtering and grand totals. Hierarchies, subtotals, calculated measures, drillthrough, arbitrary sorting and aggregate filters need additional backend work. That also applies to the [exact calendar comparisons available for local V2 reports](/blog/javascript-pivot-calculations#Compare-exact-calendar-months-when-data-has-gaps).
+
+### Export every filtered group
+
+The example has no complete-export endpoint. To add one, implement the backend export contract and advertise `fullExport: true` only when the adapter supports it. The Pivot plugin's `exportFullReport('xlsx', options)` then requests one authorized snapshot of the complete filtered report, with its own cancellation and limits. `exportXlsx()` and `exportCsv()` work from the currently loaded logical report.
+
+In this sales example, a complete export after selecting **Online** should include all matching groups and the 950 grand total, even if the user is on the second page. Compare against one consistent dataset or snapshot when checking the total. See the [complete server export contract](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) for request validation and backend requirements.
 
 For local calculations, continue with [weighted averages, percentages and running totals](/blog/javascript-pivot-calculations). For an application that needs analytical output without a grid, see [headless Pivot in Node.js](/blog/headless-pivot-nodejs).

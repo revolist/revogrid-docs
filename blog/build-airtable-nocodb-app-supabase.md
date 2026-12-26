@@ -7,8 +7,8 @@ date: 2026-12-21
 author: RevoGrid Team
 category: Data Grid
 tags: [Data Grid, Supabase, PostgreSQL, Airtable, NocoDB, TypeScript]
-image: /blog/product-screenshots/supabase-projects.jpg
-imageAlt: "Supabase launch tasks in the RevoGrid workspace with Grid, Kanban, Gantt, Scheduler, and Calendar tabs."
+image: /blog/build-airtable-nocodb-app-supabase.webp
+imageAlt: "Supabase task grid with workbook-style view tabs and an open status editor."
 outline: [2, 2]
 head:
   - - link
@@ -148,7 +148,7 @@ Try clearing a task title. Rejecting that edit before the request saves a round 
 
 Cancel the default local edit synchronously, before awaiting the write. See the [RevoGrid editing guide](/guide/editing) for the cell editing lifecycle and validation hooks. When the database accepts the change, refresh the query. Sorting by priority can move an edited task to another page.
 
-Distinguish a rejected write from a failed refresh. If a save succeeded and the reload failed, retry the read. Repeating an insert could create a duplicate.
+Distinguish a rejected write from a failed refresh. If a save succeeded and the reload failed, retry the read. If a response is lost, the database might already have applied the write. The record form disables blind resubmission. Closing it does not unlock creation: refresh searches all authorized tasks by the submitted title, then inspect possible matches and explicitly confirm before creating another task. A matching title is not proof of identity, and no match is not proof of a rejected write. This guard lasts only within the mounted workspace. For exactly-once creation, add a server-side idempotency key and reconciliation policy.
 
 ## 5. Create, open, and delete records in a form
 
@@ -234,7 +234,7 @@ Build an embedded tracker when customers need to manage records inside your prod
 
 ### Can I use RevoGrid Core without Pro?
 
-Yes. Core is MIT-licensed and can display rows fetched by your own Supabase client. The native connector, table loader and remote pagination plugin used in the starter require Pro or its trial.
+Yes. Core is MIT-licensed and can display rows fetched by your own Supabase client or by the separately published [MIT Supabase connector](https://www.npmjs.com/package/@revolist/supabase-connector). This starter uses the connector bundled with Pro plus its remote table loader and pagination plugin; those Pro integrations require Pro or its trial.
 
 ### Can I use this with React, Vue or Angular?
 

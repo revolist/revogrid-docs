@@ -93,15 +93,11 @@ test('keeps query-aware package installation instructions on the public trial pa
 });
 
 test('lets visitors copy the public setup commands without collecting command contents', () => {
+  assert.match(trialPage, /@copy="copyCommand\(registryCommand, 'registry'\)"/);
   assert.match(
     trialPage,
-    /:on-click="\(\) => copyCommand\(registryCommand, 'registry'\)"/,
+    /@copy="copyCommand\(packageInstallCommand, 'packages'\)"/,
   );
-  assert.match(
-    trialPage,
-    /:on-click="\(\) => copyCommand\(packageInstallCommand, 'packages'\)"/,
-  );
-  assert.match(trialPage, /aria-live="polite"/);
   assert.match(trialPage, /navigator\.clipboard\.writeText\(command\)/);
   assert.match(
     trialPage,
@@ -135,8 +131,42 @@ test('lists direct trial imports and distinguishes starter aliases', () => {
     assert.ok(trialPage.includes(`packageName: '@revolist/${product}-trial'`));
     assert.ok(trialPage.includes(`paidPackage: '@revolist/${product}'`));
   }
-  assert.match(trialPage, /<li v-for="option in trialOptions"[^>]*>\s*{{ option.shortName }} <code>{{ option.packageName }}/);
+  assert.match(
+    trialPage,
+    /<li v-for="option in trialOptions"[^>]*>\s*{{ option.shortName }} <code>{{ option.packageName }}/,
+  );
   assert.ok(trialPage.includes('@revolist/rv-pro-trial/styles.css'));
   assert.ok(trialPage.includes('{{ selectedTrial.packageName }}/styles.css'));
   assert.ok(trialPage.includes('starter uses npm aliases'));
+});
+
+test('provides an executable anonymous starter path and a verifiable Pro feature', () => {
+  assert.match(
+    trialPage,
+    /git clone https:\/\/github\.com\/revolist\/revogrid-pro-trial\.git\ncd revogrid-pro-trial\ncorepack pnpm install --frozen-lockfile\ncorepack pnpm dev/,
+  );
+  assert.match(trialPage, /Run the starter locally/);
+  assert.match(trialPage, /:code="starterCommand"/);
+  assert.match(trialPage, /:code="firstProGrid"/);
+  assert.match(
+    trialPage,
+    /import \{ TreeDataPlugin \} from '@revolist\/rv-pro-trial'/,
+  );
+  assert.match(trialPage, /grid\.plugins = \[TreeDataPlugin\]/);
+  assert.match(
+    trialPage,
+    /grid\.tree = \{ expandedRowIds: new Set\(\['project'\]\) \}/,
+  );
+  assert.match(
+    trialPage,
+    /Review<\/strong> row disappears on collapse and returns on\s+expand/,
+  );
+  assert.ok(
+    trialPage.indexOf('Run the starter locally') <
+      trialPage.indexOf('<TrialRequestForm'),
+  );
+  assert.ok(
+    trialPage.indexOf('Run a Tree example in Vite') <
+      trialPage.indexOf('<TrialRequestForm'),
+  );
 });

@@ -5,6 +5,7 @@ cardTitle: "Build a React invoice dashboard"
 excerpt: "Connect search and status filters to invoice totals, an area chart, and a data grid using one shared collection of records."
 outline: deep
 date: 2026-11-09
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 image: /blog/react-invoice-dashboard.png
@@ -86,10 +87,10 @@ Open the local URL printed by Vite. To verify the production build, run:
 npm run build
 ```
 
-The example pins `@revolist/ui@4.0.4`, `@revolist/react-datagrid@4.31.4`, React 19.3.1, and Vite 8.3.7. To add the component packages to an existing compatible React app, use:
+The example pins `@revolist/ui@4.13.4`, `@revolist/react-datagrid@4.35.0`, React 19.3.1, and Vite 8.3.7. To add the component packages to an existing compatible React app, use:
 
 ```bash
-npm install @revolist/ui@4.0.4 @revolist/react-datagrid@4.31.4 pdfjs-dist@6.4.299
+npm install @revolist/ui@4.13.4 @revolist/react-datagrid@4.35.0 pdfjs-dist@6.4.299
 ```
 
 `pdfjs-dist` is included because Vite's optimizer resolves optional PDF viewer assets through the UI package in this release. This dashboard does not initialize a PDF viewer, so it needs no PDF worker configuration. The downloadable starter is the reproducible setup used for this tutorial.
