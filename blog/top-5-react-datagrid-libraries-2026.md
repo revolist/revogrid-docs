@@ -219,8 +219,8 @@ AG Grid is not a general-purpose multi-sheet Excel document editor merely becaus
 ## 4. Jspreadsheet — best for classic web spreadsheet UI
 
 <figure class="react-grid-review-figure">
-  <img src="/blog/react-data-grid-jspreadsheet.webp" alt="Jspreadsheet example with a worksheet grid" width="744" height="406" loading="lazy" decoding="async" />
-  <figcaption>Jspreadsheet example with a worksheet grid. <a href="https://jspreadsheet.com/">Explore the library →</a></figcaption>
+  <img src="/blog/react-data-grid-jspreadsheet.webp" alt="Jspreadsheet marketing worksheet with a toolbar, channel dropdowns, ratings, and status toggles" width="744" height="406" loading="lazy" decoding="async" />
+  <figcaption>Jspreadsheet’s interactive example tracks marketing campaigns with ratings and status toggles. <a href="https://jspreadsheet.com/frameworks/react-data-grid">Open the Jspreadsheet demo →</a></figcaption>
 </figure>
 
 [Jspreadsheet](https://jspreadsheet.com/docs/react) provides a JavaScript spreadsheet model and React integration. The current [version 13 getting-started guide](https://jspreadsheet.com/docs/getting-started) describes a commercial React package and worksheet components. Its [release notes](https://jspreadsheet.com/docs/changelog) document changes to spreadsheet storage and history, which matter when upgrading older applications.
@@ -240,8 +240,8 @@ For mostly record-oriented data, test the cost of translating between worksheet 
 ## 5. SpreadJS — best for full Excel-like workbook applications
 
 <figure class="react-grid-review-figure">
-  <img src="/blog/react-data-grid-spreadjs.webp" alt="SpreadJS browser workbook example" width="1035" height="583" loading="lazy" decoding="async" />
-  <figcaption>SpreadJS browser workbook example. <a href="https://developer.mescius.com/spreadjs">Explore the library →</a></figcaption>
+  <img src="/blog/react-data-grid-spreadjs.webp" alt="SpreadJS React TableSheet showing sortable supplier columns, banded rows, and a worksheet tab" width="1035" height="583" loading="lazy" decoding="async" />
+  <figcaption>The SpreadJS React TableSheet demo displays supplier records in a workbook. <a href="https://developer.mescius.com/spreadjs/demos/features/table-sheet/overview/react">Open the SpreadJS demo →</a></figcaption>
 </figure>
 
 [SpreadJS](https://developer.mescius.com/spreadjs) is a dedicated spreadsheet engine with React, Angular and Vue integration. Its [version 20 release notes](https://developer.mescius.com/spreadjs/releases/) and [React integration documentation](https://developer.mescius.com/spreadjs/docs/v20/javascript-frameworks/UsingSpreadSheetswithReact) describe a workbook-oriented component.
@@ -279,8 +279,8 @@ If users paste from Excel and download a workbook, start with the [100-row plain
 ### ReactGrid
 
 <figure class="react-grid-review-figure">
-  <img src="/blog/react-data-grid-reactgrid.webp" alt="ReactGrid example showing a spreadsheet-style grid" width="919" height="450" loading="lazy" decoding="async" />
-  <figcaption>ReactGrid example showing a spreadsheet-style grid. <a href="https://reactgrid.com/">Explore the library →</a></figcaption>
+  <img src="/blog/react-data-grid-reactgrid.webp" alt="ReactGrid contact spreadsheet with colored outlines around selected cells" width="919" height="450" loading="lazy" decoding="async" />
+  <figcaption>ReactGrid’s multi-user example shows separate cell selections in an editable contact list. <a href="https://reactgrid.com/examples/?example=multi-user">Open the ReactGrid demo →</a></figcaption>
 </figure>
 
 [ReactGrid](https://reactgrid.com/) is an MIT-licensed React spreadsheet-style component. Its feature documentation covers range selection, sticky rows and columns, fill, custom cell types and keyboard workflows. It is worth considering if you prefer a React-specific UI and can implement application-specific data handling yourself. Verify these features against the release you install.
