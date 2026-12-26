@@ -260,6 +260,15 @@ The [product page](/gantt/) and [Gantt documentation](https://pro.rv-grid.com/gu
 
 Include the scheduling engine in your build estimate. Assign a second person to a task and compare the resulting duration under [fixed work, fixed units and fixed duration](https://pro.rv-grid.com/guides/gantt/scheduling/effort-modes/). For a paged hierarchy, [server-side Gantt loading](https://pro.rv-grid.com/guides/gantt/server-side/loading/) expects your backend to supply the schedule across the full dependency graph.
 
+In **RevoGrid Gantt 4.13.4**, you can test four workflows that often add implementation time to a custom React planner:
+
+- **Capacity review.** Open [Resource Planning](https://pro.rv-grid.com/guides/gantt/resources/resource-planning-view/), switch between daily and weekly buckets, and check the utilization heatmap after assigning two overlapping tasks to the same person.
+- **Conflict feedback.** Open a task’s [conflict badge](https://pro.rv-grid.com/guides/gantt/scheduling/conflicts/) to inspect the scheduler’s findings. Try a custom rule and marker template if your application needs to surface its own policy.
+- **Keyboard dependency editing.** Remove a selected [dependency link](https://pro.rv-grid.com/guides/gantt/production/accessibility/) with its focused delete control.
+- **Split-task editing.** Use the [task editor’s Advanced tab](https://pro.rv-grid.com/guides/gantt/scheduling/split-tasks/) to edit a split without dragging. Each split edit saves immediately in an editable local project and can be undone separately.
+
+Include these interactions in the build estimate alongside your application’s permission checks and persistence.
+
 ## React example: RevoGrid Gantt as a planning surface
 
 This existing sample illustrates how task data, columns, calendars and dependencies fit together. Consult the [React integration guide](https://pro.rv-grid.com/guides/gantt/introduction/react/) for the current package versions, installation and runnable example; the dates below are sample project data, not a release date.

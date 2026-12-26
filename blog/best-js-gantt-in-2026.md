@@ -405,6 +405,13 @@ That balance is the main reason to choose it over a visualization-only chart or 
 * [Schedule quality checks](https://pro.rv-grid.com/guides/gantt/scheduling/schedule-quality/) for missing links, high float, long tasks and hard constraints
 * Optional [Microsoft Project converter](https://pro.rv-grid.com/guides/gantt/features/microsoft-project/) for XML and MPP14 input and XML output
 
+### Planning workflows in RevoGrid Gantt 4.13.4
+
+- **Find overloaded resources.** The [Resource Planning view](https://pro.rv-grid.com/guides/gantt/resources/resource-planning-view/) shows one row per resource and a daily or weekly utilization heatmap. Check the pinned Peak load column to find the busiest period, then hover over a cell to inspect its capacity.
+- **Explain scheduling conflicts.** Timeline badges open a drawer with findings for the affected task. Use [custom conflict rules and marker templates](https://pro.rv-grid.com/guides/gantt/scheduling/conflicts/) to show application-specific warnings alongside the scheduler’s findings.
+- **Edit a split without dragging.** For an unlocked task in an editable local project, use the [task editor’s Advanced tab](https://pro.rv-grid.com/guides/gantt/scheduling/split-tasks/) to add, move, or remove a split. The task keeps its planned working duration, and the scheduler accounts for the gap when calculating the finish date.
+- **Remove a dependency with the keyboard.** Select a timeline link with Enter or Space and use its [keyboard-focusable delete control](https://pro.rv-grid.com/guides/gantt/production/accessibility/). If dependency lines are hidden, open the selected task’s Dependencies menu to reach the link.
+
 ### RevoGrid Gantt limitations
 
 * The Gantt layer is newer than Bryntum Gantt and DHTMLX Gantt
