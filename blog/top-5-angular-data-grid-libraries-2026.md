@@ -118,8 +118,6 @@ If the same screen needs batch editing and row virtualization, check that combin
 
 Test both with the same workflow before choosing. Load a representative dataset, edit a row with your real validation rules, then repeat with virtualization and keyboard navigation enabled. Include custom editors and your backend save flow in the test.
 
-![RevoGrid Angular data grid preview](/img/collaborative.png)
-
 Choosing an [Angular data grid](/angular-data-grid) in 2027 is not a matter of finding the longest feature list. The real question is what kind of application you are building—and what the grid will need to become after the first release.
 
 A dashboard may only need sorting and pagination. A serious SaaS, ERP, finance, logistics, planning, or operations product usually needs much more: virtualized rows and columns, reliable editing, custom Angular components inside cells, keyboard navigation, pinned regions, validation, clipboard support, remote data, saved state, accessibility, and a licensing model that still makes sense when the product grows.
@@ -157,9 +155,14 @@ That caveat matters. A grid that scrolls smoothly with plain text cells can beha
 
 ## 1. RevoGrid: best for performance-first Angular data workflows
 
+<figure class="angular-grid-review-figure">
+  <img src="/blog/vue-data-grid-workbook-cover.webp" alt="RevoGrid Excel Workbook showing worksheet tabs, a formula bar, and monthly budget figures" width="1104" height="621" loading="lazy" decoding="async" />
+  <figcaption>The RevoGrid Excel Workbook demo shows a monthly budget across four linked worksheets. <a href="/demo/excel">Open the workbook demo →</a></figcaption>
+</figure>
+
 Explore the [Angular Data Grid](/angular-data-grid), [live Angular demo](/guide/demos/angular/angular-datagrid), and [Angular getting-started guide](/guide/angular/) to evaluate RevoGrid in a working app.
 
-<CompareCta inline primary-href="/guide/demos/angular/angular-datagrid" primary-label="Try the Angular demo" secondary-href="/guide/angular/" secondary-label="Read Angular docs" />
+<CompareCta class="angular-grid-cta" inline primary-href="/guide/demos/angular/angular-datagrid" primary-label="Try the Angular demo" secondary-href="/guide/angular/" secondary-label="Read Angular docs" />
 
 [RevoGrid](https://rv-grid.com/) is worth shortlisting for editable product interfaces where the grid engine handles virtualization independently of Angular and users need custom interaction patterns.
 
@@ -250,6 +253,11 @@ Choose RevoGrid when the grid is part of the product—not just a table placed i
 
 ## 2. AG Grid: best for enterprise feature depth
 
+<figure class="angular-grid-review-figure">
+  <img src="/blog/aggrid-demo.png" alt="AG Grid with grouped column headers, filters, and the Columns panel" width="1490" height="669" loading="lazy" decoding="async" />
+  <figcaption>AG Grid’s interactive example shows grouped headers, column filters, and the Columns panel. <a href="https://www.ag-grid.com/example/">Open the AG Grid demo →</a></figcaption>
+</figure>
+
 For a focused two-product analysis, see [RevoGrid vs AG Grid](/compare/ag-grid-alternative).
 
 [AG Grid](https://www.ag-grid.com/angular-data-grid/) offers a broad enterprise feature catalog. It has mature support for grouping, aggregation, pivoting, tree data, master-detail, advanced filtering, charts, state management, and several client- and server-side row models.
@@ -287,6 +295,11 @@ Choose AG Grid when maximum feature coverage is more important than keeping the 
 
 ## 3. Kendo UI for Angular: best for Angular-native enterprise teams
 
+<figure class="angular-grid-review-figure">
+  <img src="/blog/angular-data-grid-kendo.webp" alt="Kendo UI for Angular employee grid with search, status badges, pagination, and Excel and PDF export" width="796" height="600" loading="lazy" decoding="async" />
+  <figcaption>Kendo UI for Angular’s employee grid combines search, grouping, and export controls. <a href="https://www.telerik.com/kendo-angular-ui/components/grid/">Open the Kendo UI demo →</a></figcaption>
+</figure>
+
 For a focused vendor comparison, see [RevoGrid vs Kendo UI Grid](/compare/kendo-ui-grid-alternative).
 
 [Kendo UI for Angular Grid](https://www.telerik.com/kendo-angular-ui/components/grid/) is a good fit for teams that want a commercial grid designed specifically around Angular rather than a shared cross-framework core.
@@ -323,6 +336,11 @@ Choose Kendo UI when Angular-native ergonomics, accessibility documentation, coh
 
 ## 4. Syncfusion Angular Data Grid: best for suite economics
 
+<figure class="angular-grid-review-figure">
+  <img src="/blog/angular-data-grid-syncfusion.webp" alt="Syncfusion Angular employee grid with row selection, column filters, and colored status badges" width="1076" height="443" loading="lazy" decoding="async" />
+  <figcaption>Syncfusion’s Angular overview uses custom cell templates for employee records and status badges. <a href="https://ej2.syncfusion.com/angular/demos/#/bootstrap5/grid/over-view">Open the Syncfusion demo →</a></figcaption>
+</figure>
+
 [Syncfusion Angular Data Grid](https://www.syncfusion.com/angular-components/angular-grid) is a capable enterprise grid inside a very broad commercial component ecosystem. The suite includes charts, schedulers, Gantt, document tools, editors, diagramming, and many other controls.
 
 That breadth is the main reason to choose it. A team standardizing on one vendor may get more value from the suite than from selecting a specialized library for each interface category. Qualifying individuals and smaller organizations may also benefit from Syncfusion's Community License.
@@ -356,6 +374,11 @@ That breadth is the main reason to choose it. A team standardizing on one vendor
 Choose Syncfusion when suite breadth is an advantage rather than overhead—especially if your application needs many non-grid controls or your organization qualifies for the Community License.
 
 ## 5. DevExtreme Angular DataGrid: best for responsive business apps
+
+<figure class="angular-grid-review-figure">
+  <img src="/blog/angular-data-grid-devextreme.webp" alt="DevExtreme Angular DataGrid with company names, cities, and phone and fax columns" width="978" height="445" loading="lazy" decoding="async" />
+  <figcaption>DevExtreme’s Angular example binds an array of customer records to the grid. <a href="https://js.devexpress.com/Angular/Demos/WidgetsGallery/Demo/DataGrid/SimpleArray/Light/">Open the DevExtreme demo →</a></figcaption>
+</figure>
 
 [DevExtreme Angular DataGrid](https://js.devexpress.com/Angular/Documentation/Guide/UI_Components/DataGrid/Getting_Started_with_DataGrid/) is a mature choice for line-of-business applications that need responsive layouts, touch support, remote operations, and a large catalog of practical demos.
 
@@ -554,7 +577,7 @@ Choose the grid that matches the product you expect to build—not just the firs
 ::: tip Build advanced Angular data workflows with RevoGrid
 RevoGrid is built for developers who need more than a table: row and column virtualization, editing, custom cells, framework integrations, plugins, and Pro modules for complex data-heavy applications.
 
-<CompareCta inline primary-href="/guide/demos/angular/angular-datagrid" primary-label="Try the Angular demo" secondary-href="/guide/angular/" secondary-label="Read Angular docs" />
+<CompareCta class="angular-grid-cta" inline primary-href="/guide/demos/angular/angular-datagrid" primary-label="Try the Angular demo" secondary-href="/guide/angular/" secondary-label="Read Angular docs" />
 
 [Explore RevoGrid Pro](/pro/) · [Review Pro pricing](/pricing) · [Open the Angular demo](/guide/demos/angular/angular-datagrid) · [Read the Angular guide](/guide/angular/)
 :::
@@ -581,3 +604,29 @@ RevoGrid is built for developers who need more than a table: row and column virt
 - [DevExtreme Angular compatibility](https://js.devexpress.com/Angular/Documentation/Guide/Angular_Components/Supported_Versions/)
 - [DevExtreme accessibility](https://js.devexpress.com/Angular/Documentation/Guide/UI_Components/DataGrid/Accessibility/)
 - [DevExtreme pricing](https://js.devexpress.com/buy/)
+
+<style scoped>
+.angular-grid-review-figure {
+  margin: 20px 0 24px;
+}
+
+.angular-grid-review-figure img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+}
+
+.angular-grid-review-figure figcaption {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.angular-grid-cta :deep(.rg-btn:not(.rg-btn-secondary)) {
+  color: #000;
+}
+</style>
