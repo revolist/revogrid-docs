@@ -14,6 +14,23 @@ test('every catalog demo mounts in the shared docs shell', async ({ page }) => {
   }
 });
 
+test('financial reporting exposes its actual implementation repository without a four-framework source panel', async ({
+  page,
+}) => {
+  await page.goto('/demo/financial-reporting');
+  const layout = page.locator('.demo-page-layout');
+  await expect(layout).toHaveAttribute('data-demo-id', 'financial-reporting');
+  const github = layout.getByRole('link', { name: 'GitHub', exact: true });
+  await expect(github).toBeVisible();
+  await expect(github).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\/revolist\/revogrid-docs\/tree\/[a-f0-9]{40}\/\.vitepress\/theme\/components\/financial-reporting(?:\?|$)/,
+  );
+  await expect(
+    layout.getByRole('button', { name: 'Code', exact: true }),
+  ).toHaveCount(0);
+});
+
 test('compatibility routes resolve to the canonical demo identity', async ({
   page,
 }) => {
