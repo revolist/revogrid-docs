@@ -66,8 +66,6 @@ Choosing a JavaScript data grid starts with the work people need to do. A read-o
 
 This guide compares seven libraries for developers choosing a grid in 2027. Start with **RevoGrid** for cross-framework editable data applications, **AG Grid** when you need broad enterprise functionality, or **Handsontable** for spreadsheet-first interfaces. React teams using Material UI should also evaluate **MUI X**. For a free standalone grid, consider **Tabulator** or **Slickgrid-Universal**; for a canvas-rendered React grid, try **Glide Data Grid**.
 
-The RevoGrid team publishes this guide and develops one of the products below. We reviewed the linked vendor documentation on December 25, 2026. The spreadsheet test uses previously recorded versions and results, dated December 10, 2026. We have not rerun it on newer releases. This is a practical shortlist, not an independent overall performance ranking.
-
 ## Compare 7 JavaScript data grid libraries
 
 | Grid | Framework | Cell editing | Multi-cell clipboard paste | Excel workbook export (.xlsx) |
