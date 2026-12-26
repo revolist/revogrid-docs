@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-26",
+  "clipboard": "text/plain",
+  "timezone": "UTC",
+  "revogridCore": "4.35.0",
+  "revogridPro": "4.13.4",
+  "fixtureSha256": "f89523cf314b004c3f364f8678a94daf9b07624689094b3f3002a56f0e788a63",
+  "runs": [
+    {
+      "name": "revoTyped",
+      "browserVersion": "159.0.8154.113",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 100,
+      "dateCells": 100
+    },
+    {
+      "name": "muiTyped",
+      "browserVersion": "159.0.8154.113",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 100,
+      "dateCells": 100
+    },
+    {
+      "name": "revo",
+      "browserVersion": "159.0.8154.113",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    },
+    {
+      "name": "mui",
+      "browserVersion": "159.0.8154.113",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 0,
+      "dateCells": 0
+    },
+    {
+      "name": "ag",
+      "browserVersion": "159.0.8154.113",
+      "pastedRows": 100,
+      "editedRows": 100,
+      "workbookRows": 100,
+      "exportedRows": 100,
+      "numericAmounts": 100,
+      "dateCells": 0
+    }
+  ]
+}

@@ -8,6 +8,7 @@ import { makeFixture } from './fixture.mjs';
 const { tsv, target } = await makeFixture();
 const firstCells = {
   revo: 'revogr-data .rgCell[data-rgrow="0"][data-rgcol="0"]',
+  revoTyped: 'revogr-data .rgCell[data-rgrow="0"][data-rgcol="0"]',
   ag: '[role="gridcell"][col-id="item"]',
   mui: '[data-rowindex="0"] [data-field="item"]',
   muiTyped: '[data-rowindex="0"] [data-field="item"]',
@@ -17,6 +18,7 @@ const firstCells = {
   tabulator: '.tabulator-row:first-child [tabulator-field="item"]',
 };
 const names = process.argv.slice(2);
+const typedPages = { revoTyped: 'revo.html?typed', muiTyped: 'mui.html?typed' };
 const server = createServer(async (req, res) => {
   const name = new URL(req.url, 'http://localhost').pathname.slice(1);
   if (!/^[a-zA-Z]+\.(js|css|html)$/.test(name)) {
@@ -47,6 +49,7 @@ try {
     const result = { name, browserVersion };
     const context = await browser.newContext({
       permissions: ['clipboard-read', 'clipboard-write'],
+      timezoneId: 'UTC',
       viewport: { width: 980, height: 740 },
     });
     const page = await context.newPage();
@@ -57,7 +60,7 @@ try {
         'http://127.0.0.1:' +
           server.address().port +
           '/' +
-          (name === 'muiTyped' ? 'mui.html?typed' : name + '.html'),
+          (typedPages[name] ?? name + '.html'),
       );
       await page.waitForFunction(() => window.gridTest, null, {
         timeout: 6000,
@@ -149,7 +152,7 @@ try {
       if (result.exportedRows !== 100 || result.workbookRows !== 100)
         throw Error('Reopened workbook differs from expected');
       if (
-        name === 'muiTyped' &&
+        name in typedPages &&
         (result.numericAmounts !== 100 || result.dateCells !== 100)
       )
         throw Error('Typed workbook control failed');

@@ -82,6 +82,19 @@ Paste here means filling multiple grid cells from the clipboard, not just copyin
 
 ## What survived a 100-row spreadsheet round trip?
 
+**With paste parsers, RevoGrid Pro 4.13.4 exported all 100 amounts as Excel numbers and all 100 order dates as Excel dates.** In the December 26, 2026 rerun, we pasted the same 100-row plain-text fixture, corrected the first order label, and downloaded the workbook using the Pro Excel export plugin. We reopened it with SheetJS and ExcelJS and checked the raw Excel date serials. All 100 rows matched the expected values.
+
+<figure>
+  <img src="/blog/javascript-grid-excel-cell-types.webp" alt="The same first row exported two ways. With text columns the amount and date are text. With paste parsers the amount is an Excel number and the order date is an Excel date." width="1440" height="763" loading="lazy" decoding="async" />
+  <figcaption>In RevoGrid, both setups kept the displayed values. Parsing the pasted cells lets Excel sum the amounts and filter the dates as dates.</figcaption>
+</figure>
+
+In the RevoGrid Core 4.35.0 adapter, a range-edit handler converts the pasted amount to a number and the ISO date to a JavaScript date. The Pro exporter applies the Excel format `yyyy-mm-dd`. MUI X Premium 9.19.0 also exported 100 numbers and 100 dates with its numeric and date paste parsers. With text columns, both wrote the amounts and dates as text. The five-run rerun used Chrome 159 in UTC.
+
+[Download the verified RevoGrid workbook](/benchmarks/spreadsheet-round-trip/revogrid-pro-4.13.4-typed-export.xlsx) · [Test setup and commands](https://github.com/revolist/revogrid-docs/blob/main/examples/spreadsheet-round-trip/README.md#repeat-the-typed-revogrid-run) · [Rerun results](/benchmarks/spreadsheet-round-trip/typed-rerun-results.json)
+
+### Original seven-library results
+
 In our December 10, 2026 test, all seven setups returned **100 of 100 rows with the expected values**, including a correction to the first order label. The exported cell types differed. With text columns, AG Grid wrote all 100 decimal amounts as Excel numbers. The other six setups wrote the amounts as text. All seven wrote the ISO dates as text.
 
 We started with a workbook containing numeric amounts and date-formatted cells. In Chrome, we pasted its formatted values as plain text into 100 empty rows, corrected one cell with a second paste, then downloaded and reopened each workbook with SheetJS. This tests the same clipboard input across grids. Desktop Excel can also put rich HTML on the clipboard, which this test did not exercise.
@@ -96,11 +109,9 @@ We started with a workbook containing numeric amounts and date-formatted cells. 
 | Slickgrid-Universal 11.2.0 | Excel export service | 100/100 | 0/100 | 0/100 |
 | Glide Data Grid 6.0.3 | Our app wrote the workbook with SheetJS | 100/100 | 0/100 | 0/100 |
 
-**Column setup changes the outcome.** We repeated the MUI X run with a numeric column, a date column, and paste parsers that converted the incoming strings. The same fixture then produced **100 numeric amounts and 100 Excel dates**. If your users need to sum amounts or filter dates in Excel, check those cell types in a downloaded workbook.
-
 We tested Handsontable 18.1.3 using its documented evaluation setting. Handsontable 19 was outside this run; current evaluation requires an issued trial key. [Handsontable 18.1 evaluation docs](https://handsontable.com/docs/18.1/javascript-data-grid/license-key/) · [Current licensing](https://handsontable.com/docs/javascript-data-grid/license-key/)
 
-[Download the input workbook](/benchmarks/spreadsheet-round-trip/orders.xlsx) · [Plain-text clipboard fixture](/benchmarks/spreadsheet-round-trip/orders.tsv) · [Raw results](/benchmarks/spreadsheet-round-trip/results.json) · [Eight exported workbooks (ZIP)](/benchmarks/spreadsheet-round-trip/exports.zip) · [Run the test locally](https://github.com/revolist/revogrid-docs/tree/main/examples/spreadsheet-round-trip)
+[Download the input workbook](/benchmarks/spreadsheet-round-trip/orders.xlsx) · [Plain-text clipboard fixture](/benchmarks/spreadsheet-round-trip/orders.tsv) · [Original results](/benchmarks/spreadsheet-round-trip/results.json) · [Eight exported workbooks (ZIP)](/benchmarks/spreadsheet-round-trip/exports.zip) · [Run the test locally](https://github.com/revolist/revogrid-docs/tree/main/examples/spreadsheet-round-trip)
 
 
 For a server-backed grid, also check which rows the export includes. The [financial ledger example](/blog/financial-ledger-excel-export-javascript) separates the rows loaded in the browser from the full reporting workbook. Filter the ledger, export it and reconcile the totals against the expected reporting scope.
