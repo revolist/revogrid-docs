@@ -1,0 +1,133 @@
+---
+title: "Next.js Data Table: Editing, Validation, and Row Saving"
+description: "Build an editable Next.js data table with RevoGrid, raw-text drafts, SQLite persistence, versioned row saves, and explicit conflict recovery."
+image: "/blog/nextjs-editable-data-table/initial.png"
+imageAlt: "Next.js order editor with twenty synthetic rows and Save and Cancel controls."
+outline: deep
+date: 2026-11-10
+author: RevoGrid Team
+category: Data Grid
+tags: ["Next.js", "React", "Data Grid", "Editing", "TypeScript"]
+faq:
+  heading: Frequently asked questions
+  items:
+    - q: "Can I use a Server Action instead of a Route Handler?"
+      a: "Yes. For each mutation, validate on the server, check access, apply a conditional write, and return the canonical record or a structured rejection. A Route Handler is used here to make the request and response visible and easy to inspect."
+    - q: "Why not save after every cell edit?"
+      a: "Several field changes can form one intended row update. Explicit Save lets a user review that group before sending it. Autosave is another valid workflow, but it needs a policy for overlapping requests, partial edits, and background failures."
+    - q: "Is Cancel the same as Undo?"
+      a: "Cancel restores the selected row to its last confirmed server state. Undo traverses an editing history. This example does not implement that history. The React spreadsheet tutorial covers clipboard interactions and undo/redo separately."
+    - q: "Does making the grid client-only make the whole page client-only?"
+      a: "No. Keep the page shell, article text, and ordinary links outside the grid’s Client Component. The boundary can be as small as the interactive editor."
+---
+
+<script setup>
+import CommercialFaq from '../pro/CommercialFaq.vue'
+</script>
+
+# Build an Editable Next.js Data Table with Row Saving
+
+Press Enter after changing a quantity in RevoGrid and you’ve committed a cell edit. Reload the page before saving and the old quantity returns. To make the change last, keep a draft in the browser and send it to a Next.js Route Handler that checks the row version as it writes to SQLite.
+
+## Try editing and saving an order line
+
+[Download the complete Next.js starter](/downloads/nextjs-editable-data-table.zip). The recording shows the local app running in production mode.
+
+<video controls preload="none" poster="/blog/nextjs-editable-data-table/initial.png" style="width:100%;border-radius:8px" aria-label="Edit an order line, save it to SQLite, and reload the Next.js application">
+  <source src="/blog/nextjs-editable-data-table/save-reload.webm" type="video/webm" />
+  [Watch the save and reload recording](/blog/nextjs-editable-data-table/save-reload.webm).
+</video>
+
+### Run the complete starter
+
+Open the extracted `nextjs-editable-data-table` directory with Node 24.13 or later and pnpm. Run `pnpm seed` only when you want to reset the 20 synthetic rows.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm seed
+NEXT_TELEMETRY_DISABLED=1 pnpm build
+DEMO_ACTIONS=1 NEXT_TELEMETRY_DISABLED=1 pnpm start
+```
+
+Open [the local editor](http://127.0.0.1:49302). Select OL-0001, change Quantity from 12 to 15 and press Enter. Look for **Unsaved changes**. Click **Save row**, wait for **Saved OL-0001. Version 2.** and reload. You should still see 15.
+
+## Separate the grid from application responsibilities
+
+[RevoGrid Core](https://rv-grid.com/guide/react/) and its React wrapper provide cell editing and events. Revo UI supplies toolbar controls. The app tracks drafts and saves them. This workflow needs no Pro plugin.
+
+The starter uses Next.js 16.4.6, React 19.2.7, RevoGrid 4.31.4 and Revo UI 4.0.6. It has a fixed workspace and no login. Keep the demo controls on loopback. A deployed app needs authenticated workspace access and durable storage.
+
+## Define the record that the server confirms
+
+Key drafts by immutable order ID. Only SKU, quantity, unit price in cents and status are editable. The server controls the version. Keep separate objects for the mutable draft and last confirmed record so typing can’t change the baseline.
+
+## Put the interactive grid behind a narrow client boundary
+
+Pass plain records from `app/page.tsx` to `app/OrdersClient.tsx`. Convert SQLite results to plain objects first. The client entry uses `"use client"` plus a [dynamic import](https://nextjs.org/docs/app/guides/lazy-loading) with `ssr: false` because Next.js can prerender Client Components. Keep browser-dependent imports in `OrdersGrid.tsx`.
+
+## Keep editable rows separate from confirmed records
+
+In `app/OrdersGrid.tsx`, the [edit handler](https://rv-grid.com/guide/events-guide) checks for a single-cell event, reads `event.detail.model.id` and refreshes validation for that draft. Range edits are blocked. Press Enter to accept the current cell or Escape to discard it before using the toolbar. **Cancel changes** restores only the selected row without a request.
+
+## Validate a complete row before sending it
+
+Keep raw text until validation. An empty price must stay invalid even though zero cents is allowed. Try quantity `0`. Save stays disabled until you enter a whole number from 1 to 9,999. Returning all fields to their confirmed values clears the unsaved indicator.
+
+## Save through a Next.js endpoint
+
+For the first edit, the [Route Handler](https://nextjs.org/docs/app/getting-started/route-handlers) receives this PATCH body for OL-0001.
+
+```json
+{
+  "expectedVersion": 1,
+  "changes": {
+    "sku": "WASHER-M6",
+    "quantity": 15,
+    "unitPriceCents": 125,
+    "status": "draft"
+  }
+}
+```
+
+Freeze the submitted row while saving. Apply the response by ID even if the user selects another row. On the server, validate the allowed fields again and derive the workspace from trusted context.
+
+### Make the version check part of the write
+
+Bind the parameters in this SQLite update so another writer can’t slip between a separate version check and the write.
+
+```sql
+UPDATE order_lines
+SET sku = :sku,
+    quantity = :quantity,
+    unitPriceCents = :unitPriceCents,
+    status = :status,
+    version = version + 1
+WHERE workspace = :trustedWorkspaceId
+  AND id = :id
+  AND version = :expectedVersion
+RETURNING id, sku, quantity,
+          unitPriceCents,
+          status, version;
+```
+
+Use the [returned record](https://sqlite.org/lang_returning.html) to refresh both copies. If nothing matched, check for the row in the same workspace. An accessible row indicates a conflict. For an unavailable row, preserve the draft and disable saving.
+
+## Preserve work when the save is rejected
+
+Open OL-0003 at version 4 in two sessions. In A, change quantity from 6 to 9 and status to confirmed. Save. In B, try saving 8 against version 4.
+
+![Conflict comparison for OL-0003: originally loaded quantity 6, local draft 8, latest quantity 9 and confirmed status.](/blog/nextjs-editable-data-table/conflict.png)
+
+**Use latest values** accepts 9 at version 5. **Reapply my changed fields** puts 8 over 9 in a new draft and retains A’s confirmed status because B left it untouched. Choose this only if you intend to overwrite the newer quantity. Click Save again and reload to verify 8 and confirmed.
+
+A lost response can hide a successful write. Retrying with the original version may produce a conflict. Compare the latest values before deciding whether another write is necessary.
+
+## Check the saved result after a hard reload
+
+The starter reads `.data/orders.sqlite` directly from its dynamic server page. Restart without seeding, then reopen the page to rule out a value held only in React state.
+
+<CommercialFaq id="faq" />
+
+## Source map and verification
+
+Run `pnpm test` in the [starter](/downloads/nextjs-editable-data-table.zip) to check conditional writes and restart persistence. Adapt the field rules in `shared/order-model.ts` and the database adapter in `server/store.ts`, then repeat the two-session test.
