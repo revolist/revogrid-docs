@@ -125,8 +125,11 @@ export const catalogFeatureDetails: Partial<
     ['Paste validation with atomic or per-cell acceptance'],
   ],
   'collaborative-editing': [
-    ['Live cursors, selections, and editing presence', '/demo/collaboration'],
-    ['Shared edits and conflict handling', '/demo/collaboration'],
+    ['Simulated cursors, selections, and editing presence', '/demo/collaboration'],
+    [
+      'Shared edits and conflict handling',
+      '/blog/build-collaborative-datagrid#conflict-resolution-strategies',
+    ],
   ],
   pivot: [
     [
