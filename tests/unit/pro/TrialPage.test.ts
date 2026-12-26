@@ -6,6 +6,10 @@ const trialPage = readFileSync(
   new URL('../../../pro/TrialPage.vue', import.meta.url),
   'utf8',
 );
+const frameworkExamples = readFileSync(
+  new URL('../../../pro/trial-framework-examples.ts', import.meta.url),
+  'utf8',
+);
 const trialRoute = readFileSync(
   new URL('../../../trial.md', import.meta.url),
   'utf8',
@@ -16,7 +20,10 @@ const trialRequestForm = readFileSync(
 );
 
 test('keeps immediate public trial access ahead of the optional contact form', () => {
-  assert.match(trialPage, /<h1>Evaluate Pro now<\/h1>/);
+  assert.match(
+    trialPage,
+    /<HomeHeroHeadline[\s\S]*?:active-index="trialProductIndex"[\s\S]*?heading-id="trial-title"/,
+  );
   assert.doesNotMatch(trialPage, /Install Pro Trial|installation-npm-trial/);
   assert.match(
     trialPage,
@@ -26,10 +33,7 @@ test('keeps immediate public trial access ahead of the optional contact form', (
     trialPage,
     /const registryCommand =\s*'npm config set "@revolist:registry=https:\/\/trial\.rv-grid\.com" --location=project'/,
   );
-  assert.match(trialPage, /No npm login or authentication token is required\./);
-  assert.match(trialPage, /No license key is required to start the trial\./);
-  assert.match(trialPage, /No approval email is required\./);
-  assert.match(trialPage, /public starter can be cloned and run immediately/i);
+  assert.match(trialPage, /No signup or license key required\./);
   assert.ok(
     trialPage.indexOf('Clone Trial Starter') <
       trialPage.indexOf('<TrialRequestForm'),
@@ -39,7 +43,7 @@ test('keeps immediate public trial access ahead of the optional contact form', (
 test('keeps contact optional without changing trial form submission ownership', () => {
   assert.match(
     trialPage,
-    /Want evaluation help, architecture guidance, or commercial\s+information\? Contact\s+our\s+team\./,
+    /Ask us about integration, architecture, or licensing\. This form is\s+optional\./,
   );
   assert.match(
     trialPage,
@@ -62,20 +66,21 @@ test('keeps query-aware package installation instructions on the public trial pa
     trialPage,
     /const query = new URLSearchParams\(window\.location\.search\)/,
   );
-  assert.match(trialPage, /const product = query\.get\('product'\)/);
+  assert.match(trialPage, /trialQuery\.value\.get\('product'\)/);
   assert.match(trialPage, /npm install @revolist\/revogrid/);
   assert.match(trialPage, /npm install @revolist\/rv-pro-trial/);
   assert.match(trialPage, /@revolist\/pivot-trial/);
   assert.match(trialPage, /@revolist\/kanban-trial/);
   assert.match(trialPage, /@revolist\/gantt-trial/);
   assert.match(trialPage, /@revolist\/scheduler-trial/);
-  assert.match(trialPage, /Standalone product trials build on the Pro trial/);
   assert.match(
     trialPage,
-    /:aria-current="\s*option\.id === selectedTrial\.id \? 'page' : undefined\s*"/,
+    /commands: \[\.\.\.baseInstallCommands, 'npm install @revolist\/gantt-trial'\]/,
   );
+  assert.match(trialPage, /v-model="activeProduct"/);
+  assert.match(trialPage, /:tabs="setupTabs"/);
   assert.match(trialPage, /query\.get\('demo_id'\)/);
-  assert.match(trialPage, /:href="trialOptionHref\(option\.id\)"/);
+  assert.match(trialPage, /router\.go\(trialOptionHref\(product\)\)/);
   assert.match(trialPage, /query\.set\('demo_id', demoId\.value\)/);
   assert.match(
     trialPage,
@@ -86,18 +91,12 @@ test('keeps query-aware package installation instructions on the public trial pa
     trialPage,
     /trackTrialClick\('trial_starter_click', 'hero_starter'\)/,
   );
-  assert.match(
-    trialPage,
-    /\.trial-copy,\s*\.quick-start-panel \{\s*min-width: 0;/,
-  );
 });
 
 test('lets visitors copy the public setup commands without collecting command contents', () => {
-  assert.match(trialPage, /@copy="copyCommand\(registryCommand, 'registry'\)"/);
-  assert.match(
-    trialPage,
-    /@copy="copyCommand\(packageInstallCommand, 'packages'\)"/,
-  );
+  assert.match(trialPage, /\[registryCommand, \.\.\.option\.commands\]\.join/);
+  assert.match(trialPage, /:on-copy="copySetup"/);
+  assert.match(trialPage, /copyCommand\(tab\.code, 'setup'\)/);
   assert.match(trialPage, /navigator\.clipboard\.writeText\(command\)/);
   assert.match(
     trialPage,
@@ -109,15 +108,11 @@ test('lets visitors copy the public setup commands without collecting command co
   );
 });
 
-test('keeps the trial trust strip without the metrics row', () => {
-  assert.match(
-    trialPage,
-    /<TrustedLogoStrip[\s\S]*?variant="trial"[\s\S]*?\/>/,
-  );
-  assert.ok(
-    trialPage.indexOf('<TrustedLogoStrip') <
-      trialPage.indexOf('<section class="trial-steps"'),
-  );
+test('uses the homepage trust strip directly after the trial hero', () => {
+  assert.match(trialPage, /<HomeStatsTrust[^>]+Used by teams at/);
+  const strip = trialPage.indexOf('<HomeStatsTrust');
+  assert.ok(trialPage.indexOf('id="trial-install"') < strip);
+  assert.ok(strip < trialPage.indexOf('aria-labelledby="trial-imports-title"'));
   assert.doesNotMatch(trialPage, /:metrics=/);
   assert.doesNotMatch(trialPage, /const metrics\s*=/);
   assert.doesNotMatch(
@@ -136,7 +131,6 @@ test('lists direct trial imports and distinguishes starter aliases', () => {
     /<li v-for="option in trialOptions"[^>]*>\s*{{ option.shortName }} <code>{{ option.packageName }}/,
   );
   assert.ok(trialPage.includes('@revolist/rv-pro-trial/styles.css'));
-  assert.ok(trialPage.includes('{{ selectedTrial.packageName }}/styles.css'));
   assert.ok(trialPage.includes('starter uses npm aliases'));
 });
 
@@ -147,15 +141,15 @@ test('provides an executable anonymous starter path and a verifiable Pro feature
   );
   assert.match(trialPage, /Run the starter locally/);
   assert.match(trialPage, /:code="starterCommand"/);
-  assert.match(trialPage, /:code="firstProGrid"/);
+  assert.match(trialPage, /:tabs="trialFrameworkExamples"/);
   assert.match(
-    trialPage,
+    frameworkExamples,
     /import \{ TreeDataPlugin \} from '@revolist\/rv-pro-trial'/,
   );
-  assert.match(trialPage, /grid\.plugins = \[TreeDataPlugin\]/);
+  assert.match(frameworkExamples, /plugins: \[TreeDataPlugin\]/);
   assert.match(
-    trialPage,
-    /grid\.tree = \{ expandedRowIds: new Set\(\['project'\]\) \}/,
+    frameworkExamples,
+    /tree: \{ expandedRowIds: new Set\(\['project'\]\) \}/,
   );
   assert.match(
     trialPage,

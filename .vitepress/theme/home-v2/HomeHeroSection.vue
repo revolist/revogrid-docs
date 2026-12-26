@@ -1,6 +1,6 @@
 <template>
   <section
-    class="rg-hero rg-hero-dotted"
+    class="rg-hero rg-hero-dotted rg-hero-palette"
     :class="{ 'rg-hero-framework-page': frameworkId }"
     :style="frameworkColors"
     aria-labelledby="rg-hero-title"
@@ -228,55 +228,6 @@ async function copyInstallCommand() {
 </script>
 
 <style lang="scss" scoped>
-.rg-hero,
-.rg-hero :deep([data-product='0']) {
-  --hero-product-fill: #e0f5eb;
-  --hero-product-ink: #087f55;
-  --hero-product-icon-detail: #14a782;
-}
-.rg-hero :deep([data-product='1']) {
-  --hero-product-fill: #ece7ff;
-  --hero-product-ink: #6245cb;
-  --hero-product-icon-detail: #a166e4;
-}
-.rg-hero :deep([data-product='2']) {
-  --hero-product-fill: #e3efff;
-  --hero-product-ink: #266fc2;
-  --hero-product-icon-detail: #0e9fb7;
-}
-.rg-hero :deep([data-product='3']) {
-  --hero-product-fill: #ffecd9;
-  --hero-product-ink: #a85513;
-  --hero-product-icon-detail: #e98536;
-}
-.rg-hero :deep([data-product='4']) {
-  --hero-product-fill: #fce4f4;
-  --hero-product-ink: #ae307d;
-  --hero-product-icon-detail: #d65b9f;
-}
-.rg-hero :deep([data-product='5']) {
-  --hero-product-fill: #e1f2fa;
-  --hero-product-ink: #176a91;
-  --hero-product-icon-detail: #15a69d;
-}
-
-.rg-hero :deep([data-product]) {
-  --hero-selection-fill: var(--hero-product-fill);
-  --hero-selection-ink: var(--hero-product-ink);
-}
-.dark .rg-hero :deep([data-product]) {
-  --hero-selection-fill: color-mix(
-    in srgb,
-    var(--hero-product-fill) 12%,
-    #17191d
-  );
-  --hero-selection-ink: color-mix(
-    in srgb,
-    var(--hero-product-ink) 55%,
-    #f0f3f8
-  );
-}
-
 .rg-hero {
   padding: 56px 0 28px;
 }

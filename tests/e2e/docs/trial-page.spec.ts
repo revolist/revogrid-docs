@@ -5,37 +5,86 @@ test('the public trial page copies package-aware setup commands without a form',
   context,
 }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.goto('/trial?product=gantt');
+  await page.goto('/trial?product=gantt&demo_id=gantt-demo');
 
   await expect(
-    page.getByRole('heading', { name: 'Install Gantt Trial' }),
+    page.getByRole('heading', { name: 'Try RevoGrid Gantt' }),
   ).toBeVisible();
-  await expect(page.getByText('No login or token is needed.')).toBeVisible();
   await expect(
     page.getByRole('heading', { name: 'How can we help?' }),
   ).toBeVisible();
-  const contact = page.getByRole('button', { name: 'Contact Us', exact: true });
+  const contact = page.getByRole('button', { name: 'Contact us', exact: true });
   await expect(contact).toHaveAttribute('type', 'submit');
   await expect(contact).toHaveClass(/VPButton/);
   await expect(contact.locator('svg')).toHaveCount(0);
 
-  const packages = page.getByRole('group', { name: 'Gantt Trial packages' });
-  const packageCopy = packages.getByRole('button', { name: 'Copy' });
-  await packageCopy.focus();
-  await expect(packageCopy).toBeFocused();
-  await page.keyboard.press('Enter');
-  await expect
-    .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-    .toContain('npm install @revolist/gantt-trial');
-  await expect(packages.getByRole('status')).toHaveText('Copied');
-  await expect(packageCopy).toHaveClass(/rv-btn/);
-  await packageCopy.click();
-  await expect(packages.getByRole('status')).toHaveText('Copied');
+  const setup = page.getByRole('complementary', {
+    name: 'Trial installation commands',
+  });
+  const copy = setup.getByRole('button', { name: 'Copy' });
+  await copy.press('Enter');
+  await expect(copy).toBeFocused();
+  await expect(setup.getByRole('status')).toHaveText('Copied');
+  const copiedSetup = await page.evaluate(() => navigator.clipboard.readText());
+  expect(copiedSetup).toContain(
+    'npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project',
+  );
+  expect(copiedSetup).toContain('npm install @revolist/gantt-trial');
+  await expect(setup.locator('.shared-code-emphasis')).toHaveText(
+    'npm install @revolist/gantt-trial',
+  );
 
-  const registry = page.getByRole('group', { name: 'Registry setup command' });
-  await registry.getByRole('button', { name: 'Copy' }).click();
-  await expect(registry.getByRole('status')).toHaveText('Copied');
-  await expect(packages.getByRole('status')).toBeEmpty();
+  const picker = page.getByRole('tablist', {
+    name: 'Choose trial installation instructions',
+  });
+  const pivot = picker.getByRole('tab', { name: 'Pivot' });
+  await pivot.press('Enter');
+  await expect(pivot).toBeFocused();
+  await expect(pivot).toHaveAttribute('aria-selected', 'true');
+  await expect(page).toHaveURL(/product=pivot&demo_id=gantt-demo/);
+  await expect(
+    page.getByRole('heading', { name: 'Try RevoGrid Pivot' }),
+  ).toBeVisible();
+  await expect(setup).toContainText('npm install @revolist/pivot-trial');
+  await expect(setup.locator('.shared-code-emphasis')).toHaveText(
+    'npm install @revolist/pivot-trial',
+  );
+  await expect(setup.getByRole('status')).toBeEmpty();
+  await page.goBack({ waitUntil: 'domcontentloaded' });
+  await expect(picker.getByRole('tab', { name: 'Gantt' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(
+    page.getByRole('heading', { name: 'Try RevoGrid Gantt' }),
+  ).toBeVisible();
+  await expect(setup).toContainText('npm install @revolist/gantt-trial');
+
+  await picker.getByRole('tab', { name: 'Scheduler' }).click();
+  const integration = page.getByRole('region', { name: 'Add it to your app' });
+  await expect(
+    integration.getByRole('tab', { name: 'JavaScript' }),
+  ).toHaveAttribute('aria-selected', 'true');
+  await integration.getByRole('tab', { name: 'React' }).click();
+  await expect(integration.locator('pre code')).toContainText(
+    '@revolist/react-datagrid',
+  );
+  await expect(integration.locator('pre code')).toContainText(
+    '@revolist/rv-pro-trial',
+  );
+  await picker.getByRole('tab', { name: 'Kanban' }).click();
+  await expect(integration.getByRole('tab', { name: 'React' })).toHaveAttribute(
+    'aria-selected',
+    'true',
+  );
+  await expect(integration.locator('pre code')).toContainText('TreeDataPlugin');
+  await integration.getByRole('tab', { name: 'Svelte' }).click();
+  await expect(integration.locator('pre code')).toContainText(
+    "import { RevoGrid } from '@revolist/svelte-datagrid'",
+  );
+  await expect(
+    integration.getByText('npm install @revolist/svelte-datagrid'),
+  ).toBeVisible();
 });
 
 test('the trial setup stays usable on a narrow viewport when clipboard access is unavailable', async ({
@@ -51,19 +100,20 @@ test('the trial setup stays usable on a narrow viewport when clipboard access is
   await page.goto('/trial');
 
   const quickStart = page.getByRole('complementary', {
-    name: 'Install RevoGrid Pro Trial',
+    name: 'Trial installation commands',
   });
   await expect(quickStart).toBeVisible();
   expect((await quickStart.boundingBox())!.width).toBeLessThanOrEqual(390);
 
-  const registry = quickStart.getByRole('group', {
-    name: 'Registry setup command',
-  });
-  await registry.getByRole('button', { name: 'Copy' }).click();
-  await expect(registry.getByRole('alert')).toHaveText(
+  await page.getByRole('link', { name: 'Install with npm' }).press('Enter');
+  await expect(page).toHaveURL(/#trial-install$/);
+  await expect(quickStart).toBeFocused();
+
+  await quickStart.getByRole('button', { name: 'Copy' }).click();
+  await expect(quickStart.getByRole('alert')).toHaveText(
     'Copy is unavailable in this browser. Select the command and copy it manually.',
   );
-  await expect(registry.getByRole('status')).toBeEmpty();
+  await expect(quickStart.getByRole('status')).toBeEmpty();
 });
 
 for (const width of [1440, 390]) {
@@ -83,50 +133,58 @@ for (const width of [1440, 390]) {
       'href',
       'https://github.com/revolist/revogrid-pro-trial',
     );
-    const [linkBox, buttonBox] = await Promise.all([
-      starterLink.boundingBox(),
-      starterButton.boundingBox(),
-    ]);
-    expect(buttonBox!.height).toBe(linkBox!.height);
-    if (width === 1440) {
-      expect(buttonBox!.y).toBe(linkBox!.y);
-      expect(buttonBox!.x).toBeGreaterThan(linkBox!.x + linkBox!.width);
-    } else {
-      expect(buttonBox!.y).toBeGreaterThan(linkBox!.y + linkBox!.height);
-      expect(buttonBox!.width).toBe(linkBox!.width);
-    }
+    const preview = page.getByLabel('Sample project tasks');
+    const childTask = preview.getByText('API contracts', { exact: true });
+    const branch = preview.getByRole('button').first();
+    await expect(childTask).toBeVisible();
+    await branch.press('Enter');
+    await expect(childTask).toBeHidden();
+    await branch.press('Enter');
+    await expect(childTask).toBeVisible();
+
+    const starterJump = page.getByRole('link', {
+      name: 'Go to the trial starter',
+    });
+    await starterJump.press('Enter');
+    await expect(page).toHaveURL(/#trial-starter$/);
+    await expect(
+      page.getByRole('region', { name: 'Run a working project' }),
+    ).toBeFocused();
+    await expect(starterLink).toBeVisible();
+    await expect(starterButton).toBeVisible();
     await expect(starterButton).toHaveAttribute('aria-expanded', 'false');
 
-    const examples = [
-      [starterButton, 'Terminal', 'corepack pnpm dev'],
-      [
-        page
-          .locator('summary')
-          .filter({ hasText: 'Run a Tree example in Vite' }),
-        'main.js',
-        'grid.plugins = [TreeDataPlugin]',
-      ],
-    ] as const;
-    for (const [trigger, label, expectedCode] of examples) {
-      const block = page.getByRole('group', { name: label });
-      await expect(block).toBeHidden();
-      await trigger.press('Enter');
-      await expect(block).toBeVisible();
-      if (trigger === starterButton) {
-        await expect(starterButton).toHaveAttribute('aria-expanded', 'true');
-      }
+    const viteExample = page.getByRole('region', {
+      name: 'Add it to your app',
+    });
+    await expect(viteExample).toBeVisible();
+    await expect(viteExample).toContainText('plugins: [TreeDataPlugin]');
+    await viteExample.getByRole('button', { name: 'Copy' }).click();
+    await expect(
+      viteExample.getByRole('button', { name: 'Copied' }),
+    ).toBeVisible();
+    const viteSource = await viteExample.locator('pre code').textContent();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(viteSource);
 
-      const source = await block.locator('pre code').textContent();
-      expect(source).toContain(expectedCode);
-      await block.getByRole('button', { name: 'Copy' }).click();
-      await expect(block.getByRole('status')).toHaveText('Copied');
-      await expect
-        .poll(() => page.evaluate(() => navigator.clipboard.readText()))
-        .toBe(source);
-
-      await trigger.press('Space');
-      await expect(block).toBeHidden();
-    }
+    const starterCode = page.getByRole('group', { name: 'Terminal' });
+    await expect(starterCode).toBeHidden();
+    await starterButton.press('Enter');
+    await expect(starterButton).toHaveAttribute('aria-expanded', 'true');
+    const steps = page.locator('#trial-starter-instructions .landing-stepper');
+    await expect(steps.getByRole('listitem')).toHaveCount(3);
+    await expect(steps).toContainText('Set up Node.js');
+    await expect(steps).toContainText('Try the Tree example');
+    await expect(starterCode).toContainText('corepack pnpm dev');
+    await starterCode.getByRole('button', { name: 'Copy' }).click();
+    await expect(starterCode.getByRole('status')).toHaveText('Copied');
+    const starterSource = await starterCode.locator('pre code').textContent();
+    await expect
+      .poll(() => page.evaluate(() => navigator.clipboard.readText()))
+      .toBe(starterSource);
+    await starterButton.press('Space');
+    await expect(starterCode).toBeHidden();
 
     const migration = page
       .locator('details')

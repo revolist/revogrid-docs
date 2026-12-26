@@ -2,36 +2,57 @@
   <div class="shared-code-panel">
     <div
       class="shared-code-tabs"
-      role="tablist"
-      aria-label="Framework examples"
+      :role="label ? undefined : 'tablist'"
+      :aria-label="label ? undefined : tabsLabel"
     >
-      <button
-        v-for="tab in tabs"
-        :key="tab.id"
-        type="button"
-        role="tab"
-        :aria-selected="modelValue === tab.id"
-        :class="{ active: modelValue === tab.id }"
-        @click="$emit('update:modelValue', tab.id)"
-      >
-        {{ tab.label }}
-      </button>
+      <span v-if="label" class="shared-code-label">{{ label }}</span>
+      <template v-else>
+        <button
+          v-for="tab in tabs"
+          :key="tab.id"
+          type="button"
+          role="tab"
+          :aria-selected="modelValue === tab.id"
+          :class="{ active: modelValue === tab.id }"
+          @click="$emit('update:modelValue', tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      </template>
+      <span v-if="onCopy" class="shared-code-status" role="status">{{
+        copyFeedback === 'copied' ? 'Copied' : ''
+      }}</span>
       <button class="shared-code-copy" type="button" @click="copy">
         {{ copied ? 'Copied' : 'Copy' }}
       </button>
     </div>
     <div
       class="shared-code-source"
-      :aria-label="`${activeTab?.label || 'Framework'} code example`"
+      :aria-label="label || `${activeTab?.label || 'Framework'} code example`"
+      :tabindex="onCopy ? 0 : undefined"
     >
       <div v-if="highlighted" v-html="highlighted"></div>
       <pre v-else><code>{{ code }}</code></pre>
     </div>
-    <div class="shared-code-footer">
-      <span>{{ activeTab?.filename || 'Example' }}</span><span
-        class="shared-code-types"
-        >{{ footerBadge }}</span
-      ><slot name="footer" />
+    <p
+      v-if="copyFeedback === 'unavailable'"
+      class="shared-code-footer"
+      role="alert"
+    >
+      Copy is unavailable in this browser. Select the command and copy it
+      manually.
+    </p>
+    <div
+      v-if="footerBadge || activeTab?.filename || $slots.footer"
+      class="shared-code-footer"
+    >
+      <span v-if="activeTab?.filename || footerBadge">{{
+        activeTab?.filename || 'Example'
+      }}</span>
+      <span v-if="footerBadge" class="shared-code-types">{{
+        footerBadge
+      }}</span>
+      <slot name="footer" />
     </div>
   </div>
 </template>
@@ -44,10 +65,19 @@ type CodeTab = {
   code: string;
   lang?: string;
   filename?: string;
+  highlightLine?: number;
 };
 const props = withDefaults(
-  defineProps<{ tabs: CodeTab[]; modelValue: string; footerBadge?: string }>(),
-  { footerBadge: 'TypeScript types included' },
+  defineProps<{
+    tabs: CodeTab[];
+    modelValue: string;
+    footerBadge?: string;
+    label?: string;
+    tabsLabel?: string;
+    onCopy?: () => void;
+    copyFeedback?: 'copied' | 'unavailable';
+  }>(),
+  { footerBadge: 'TypeScript types included', tabsLabel: 'Framework examples' },
 );
 defineEmits<{ 'update:modelValue': [value: string] }>();
 const activeTab = computed(
@@ -61,17 +91,27 @@ const code = computed(() =>
 const highlighted = ref('');
 const copied = ref(false);
 watch(
-  () => [code.value, activeTab.value?.lang ?? 'ts'] as const,
-  async ([source, lang]) => {
+  () => [code.value, activeTab.value] as const,
+  async ([source, tab], _, onCleanup) => {
+    let current = true;
+    onCleanup(() => {
+      current = false;
+    });
     highlighted.value = '';
+    const sourceLines = source.split('\n');
     try {
       const html = await codeToHtml(source, {
-        lang,
+        lang: tab?.lang ?? 'ts',
         theme: 'github-dark-high-contrast',
         transformers: [
           {
             line(node, line) {
-              const text = source.split('\n')[line - 1];
+              if (tab?.highlightLine !== undefined) {
+                if (line === tab.highlightLine)
+                  this.addClassToHast(node, 'shared-code-emphasis');
+                return;
+              }
+              const text = sourceLines[line - 1];
               if (
                 text?.includes('@revolist/revogrid-pro') ||
                 text?.includes('@revolist/rv-pro-trial') ||
@@ -82,8 +122,7 @@ watch(
           },
         ],
       });
-      if (source === code.value && lang === (activeTab.value?.lang ?? 'ts'))
-        highlighted.value = html;
+      if (current) highlighted.value = html;
     } catch {
       /* Plain text stays available. */
     }
@@ -91,6 +130,11 @@ watch(
   { immediate: true },
 );
 async function copy() {
+  if (props.onCopy) {
+    props.onCopy();
+    return;
+  }
+
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(code.value);
@@ -130,6 +174,26 @@ async function copy() {
   gap: 2px;
   padding: 8px 10px;
   border-bottom: 1px solid #1f2523;
+}
+.shared-code-label,
+.shared-code-status {
+  padding-inline: 8px;
+  color: #9aa39f;
+  font-size: 13px;
+}
+.shared-code-status {
+  margin-left: auto;
+}
+.shared-code-status:empty {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.shared-code-status:not(:empty) + .shared-code-copy {
+  margin-left: 0;
 }
 .shared-code-tabs button {
   border: 0;
@@ -179,6 +243,17 @@ async function copy() {
 .shared-code-source :deep(.line) {
   display: inline-block;
   min-width: 100%;
+}
+.shared-code-panel--wrap .shared-code-source :deep(pre) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.shared-code-panel--wrap .shared-code-source :deep(.line) {
+  padding-left: 40px;
+  text-indent: -40px;
+}
+.shared-code-panel--wrap .shared-code-source :deep(.line::before) {
+  text-indent: 0;
 }
 .shared-code-source :deep(.shared-code-emphasis) {
   background: rgba(22, 196, 127, 0.08);
