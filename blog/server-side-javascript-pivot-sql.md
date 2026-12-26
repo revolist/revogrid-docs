@@ -13,9 +13,9 @@ tags:
   - SQL
   - Server Side
   - Pagination
-image: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
-imageAlt: "RevoGrid Pivot showing North at 600 in sales and a grand total of 1,400 across all regions."
-socialImage: /blog/product-screenshots/server-side-javascript-pivot-sql.jpg
+image: /blog/server-side-javascript-pivot-sql.webp
+imageAlt: "Paginated sales pivot showing North at 600 and a grand total of 1,400 alongside the SQL query."
+socialImage: /blog/server-side-javascript-pivot-sql.webp
 outline: deep
 head:
   - - link
