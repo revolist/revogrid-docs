@@ -48,9 +48,9 @@ test('financial reporting links the actual docs-local Vue implementation instead
     getDemoPageConfig('financial-reporting').implementationUrl,
   );
   assert.equal(source.origin, 'https://github.com');
-  assert.match(
+  assert.equal(
     source.pathname,
-    /^\/revolist\/revogrid-docs\/tree\/[a-f0-9]{40}\/\.vitepress\/theme\/components\/financial-reporting$/,
+    '/revolist/revogrid-docs/tree/7202aa909b7414cf01a25c9af843f0f671015f0e/.vitepress/theme/components/financial-reporting',
   );
   const path = '../../../../.vitepress/theme/components/financial-reporting/';
   for (const file of [
