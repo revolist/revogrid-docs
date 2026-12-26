@@ -7,8 +7,8 @@ date: 2026-12-21
 author: RevoGrid Team
 category: Data Grid
 tags: [Data Grid, Supabase, PostgreSQL, Airtable, NocoDB, TypeScript]
-image: /blog/product-screenshots/supabase-projects.jpg
-imageAlt: "Supabase launch tasks in the RevoGrid workspace with Grid, Kanban, Gantt, Scheduler, and Calendar tabs."
+image: /blog/build-airtable-nocodb-app-supabase.webp
+imageAlt: "Supabase task grid with workbook-style view tabs and an open status editor."
 outline: [2, 2]
 head:
   - - link
