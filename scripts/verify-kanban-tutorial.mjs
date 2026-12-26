@@ -39,12 +39,28 @@ assert.equal(
   4,
   'TypeScript snippets must be complete extracted modules.',
 );
-for (const [id, expected] of Object.entries({
-  '@revolist/kanban': '4.0.1',
-  '@revolist/revogrid-pro': '4.0.1',
-  '@revolist/revogrid': '4.29.0',
-  '@revolist/react-datagrid': '4.29.0',
-})) {
+const { dependencies } = JSON.parse(
+  await readFile(resolve(docs, 'package.json'), 'utf8'),
+);
+const trialAliases = {
+  '@revolist/kanban': '@revolist/kanban-trial',
+  '@revolist/revogrid-pro': '@revolist/rv-pro-trial',
+};
+for (const id of [
+  '@revolist/kanban',
+  '@revolist/revogrid-pro',
+  '@revolist/revogrid',
+  '@revolist/react-datagrid',
+]) {
+  const expected = dependencies[id];
+  const alias = trialAliases[id];
+  const installPin = alias
+    ? `${id}@npm:${alias}@${expected}`
+    : `${id}@${expected}`;
+  assert.ok(
+    article.includes(installPin),
+    `Tutorial install command is missing ${installPin}`,
+  );
   const pkg = JSON.parse(
     await readFile(
       resolve(consumer, 'node_modules', id, 'package.json'),

@@ -313,15 +313,42 @@ test('article covers, workbook evidence, and revision dates are published', () =
   );
   assert.match(
     roundup,
-    /<img[^>]+spreadsheet-round-trip-results\.webp[^>]+alt="/,
+    /<img[^>]+javascript-grid-excel-cell-types\.webp[^>]+alt="/,
   );
   assert.match(
     roundup,
     /<table[^>]+tabindex="0"[^>]+aria-label="Spreadsheet round-trip results by grid"/,
   );
   assert.ok(
-    readFileSync(new URL('blog/spreadsheet-round-trip-results.webp', dist))
+    readFileSync(new URL('blog/javascript-grid-excel-cell-types.webp', dist))
       .length,
+  );
+
+  const runs = JSON.parse(
+    readFileSync(
+      new URL('benchmarks/spreadsheet-round-trip/current-results.json', dist),
+      'utf8',
+    ),
+  );
+  const packages = JSON.parse(
+    readFileSync(new URL('../../../package.json', import.meta.url), 'utf8'),
+  ).dependencies;
+  assert.equal(runs.revogridCore, packages['@revolist/revogrid']);
+  assert.equal(runs.revogridPro, packages['@revolist/revogrid-pro']);
+  assert.equal(runs.runs.length, 10);
+  assert.ok(runs.runs.every((run) => run.workbookRows === 100));
+  assert.ok(
+    runs.runs
+      .filter((run) => run.name.endsWith('Typed'))
+      .every((run) => run.numericAmounts === 100 && run.dateCells === 100),
+  );
+  assert.ok(
+    roundup.includes(
+      `RevoGrid Core ${runs.revogridCore} + Pro ${runs.revogridPro}`,
+    ),
+  );
+  assert.ok(
+    roundup.includes('/benchmarks/spreadsheet-round-trip/current-exports.zip'),
   );
 
   const guide = 'blog/high-performance-javascript-excel-data-grid';

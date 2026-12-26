@@ -144,6 +144,46 @@ import CompareCta from '../compare/CompareCta.vue'
 import ReleaseHandoffDemo from './best-js-gantt-in-2026/ReleaseHandoffDemo.vue'
 import FrappeHandoffDemo from './best-js-gantt-in-2026/FrappeHandoffDemo.vue'
 
+const ganttRecommendations = {
+  items: [
+    {
+      q: "Choose RevoGrid Gantt if the grid is part of the product",
+      anchor: "Choose-RevoGrid-Gantt-if-the-grid-is-part-of-the-product",
+      a: "<p>Use RevoGrid when users must edit rich task data, work with custom columns, navigate a large structured plan, and connect scheduling with wider application workflows.</p><p>This is the strongest fit for SaaS, ERP, PPM, finance, construction, manufacturing, logistics, and operational software.</p>",
+    },
+    {
+      q: "Choose Bryntum if scheduling depth is the dominant requirement",
+      anchor: "Choose-Bryntum-if-scheduling-depth-is-the-dominant-requirement",
+      a: "<p>Use Bryntum when the project needs a mature dedicated scheduling engine, sophisticated project semantics, and possibly server-side Node.js calculations.</p>",
+    },
+    {
+      q: "Choose DHTMLX if you want a mature conventional Gantt",
+      anchor: "Choose-DHTMLX-if-you-want-a-mature-conventional-Gantt",
+      a: "<p>Use DHTMLX when a long-established Gantt component, extensive documentation, and a Community-to-Pro adoption path are important.</p>",
+    },
+    {
+      q: "Choose Syncfusion if you need an entire UI suite",
+      anchor: "Choose-Syncfusion-if-you-need-an-entire-UI-suite",
+      a: "<p>Use Syncfusion when the organization wants one vendor for Gantt, grids, charts, schedulers, forms, document tools, and other controls.</p>",
+    },
+    {
+      q: "Choose Webix if you want a ready-made project-management surface",
+      anchor: "Choose-Webix-if-you-want-a-ready-made-project-management-surface",
+      a: "<p>Use Webix when a conventional Gantt application structure and the wider Webix ecosystem reduce development effort.</p>",
+    },
+    {
+      q: "Choose Highcharts Gantt or AnyGantt for visualization",
+      anchor: "Choose-Highcharts-Gantt-or-AnyGantt-for-visualization",
+      a: "<p>Use these products for dashboards, reports, portfolios, and interactive schedule presentation when a full scheduling engine is not required.</p>",
+    },
+    {
+      q: "Choose Frappe Gantt for a lightweight open-source timeline",
+      anchor: "Choose-Frappe-Gantt-for-a-lightweight-open-source-timeline",
+      a: "<p>Use Frappe Gantt when the requirements are small, the budget is limited, and your application can own the missing business logic.</p>",
+    },
+  ],
+}
+
 const faqItems = [
   {
     title: 'What is the best JavaScript Gantt chart library in 2027?',
@@ -696,37 +736,17 @@ Frappe Gantt is excellent for prototypes, internal tools, simple roadmaps, docum
 
 Shortlist Frappe Gantt when minimal footprint and open-source simplicity are the priority. Prototype persistence, validation, and your most complex dependency change to estimate the application logic you will need to own.
 
+<CommercialFaq
+  id="gantt-recommendations"
+  heading-anchor="Which-JavaScript-Gantt-should-you-choose-"
+  :data="ganttRecommendations"
+>
+<template #heading>
+
 ## Which JavaScript Gantt should you choose?
 
-### Choose RevoGrid Gantt if the grid is part of the product
-
-Use RevoGrid when users must edit rich task data, work with custom columns, navigate a large structured plan, and connect scheduling with wider application workflows.
-
-This is the strongest fit for SaaS, ERP, PPM, finance, construction, manufacturing, logistics, and operational software.
-
-### Choose Bryntum if scheduling depth is the dominant requirement
-
-Use Bryntum when the project needs a mature dedicated scheduling engine, sophisticated project semantics, and possibly server-side Node.js calculations.
-
-### Choose DHTMLX if you want a mature conventional Gantt
-
-Use DHTMLX when a long-established Gantt component, extensive documentation, and a Community-to-Pro adoption path are important.
-
-### Choose Syncfusion if you need an entire UI suite
-
-Use Syncfusion when the organization wants one vendor for Gantt, grids, charts, schedulers, forms, document tools, and other controls.
-
-### Choose Webix if you want a ready-made project-management surface
-
-Use Webix when a conventional Gantt application structure and the wider Webix ecosystem reduce development effort.
-
-### Choose Highcharts Gantt or AnyGantt for visualization
-
-Use these products for dashboards, reports, portfolios, and interactive schedule presentation when a full scheduling engine is not required.
-
-### Choose Frappe Gantt for a lightweight open-source timeline
-
-Use Frappe Gantt when the requirements are small, the budget is limited, and your application can own the missing business logic.
+</template>
+</CommercialFaq>
 
 ## Best JavaScript Gantt by framework
 
@@ -929,3 +949,21 @@ Published July 10, 2026. Updated December 26, 2026 for teams planning their 2027
 * [Highcharts Gantt product page](https://www.highcharts.com/products/gantt)
 * [AnyGantt product page](https://www.anychart.com/products/anygantt/overview/)
 * [Frappe Gantt product page](https://frappe.io/gantt)
+
+<style>
+#gantt-recommendations.rg-faq-section {
+  padding: 0;
+}
+#gantt-recommendations.rg-faq-section .rg-container {
+  padding: 0;
+}
+#gantt-recommendations .rg-faq-item {
+  scroll-margin-top: calc(var(--vp-nav-height) + 32px);
+}
+#gantt-recommendations .rg-faq-answer p:first-child {
+  margin-top: 0;
+}
+#gantt-recommendations .rg-faq-answer p:last-child {
+  margin-bottom: 0;
+}
+</style>
