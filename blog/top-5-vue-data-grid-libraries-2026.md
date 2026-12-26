@@ -429,9 +429,9 @@ Rather than rank libraries by a single score, here is where to start evaluating:
 | Excel-style budget or bulk-data editor | Handsontable, RevoGrid Pro |
 | Broad commercial Vue UI suite | Syncfusion, PrimeVue (subject to chosen license) |
 
-## FAQ
-
 <a id="What-is-the-best-Vue-data-grid-library-in-2026-"></a>
+
+## FAQ
 
 ### What is the best Vue data grid library in 2027?
 

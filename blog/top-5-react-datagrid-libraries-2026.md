@@ -24,6 +24,12 @@ faq:
       a: "Neither is universally better. AG Grid is better suited to enterprise data grids needing server-side row models and reporting, whereas Handsontable targets spreadsheet-style editing and now supports multiple sheets and native XLSX import in version 19. Compare their paid features and licensing for your own requirements."
     - q: "Can a React table library replace a data grid?"
       a: "A headless React table library can provide the row and column state for a grid, but the rendering, editing, selection, clipboard and accessibility interactions still need to be implemented. Use an interactive grid when those user workflows are the feature you need to deliver quickly."
+    - q: "What is the best React data grid for an editable SaaS application?"
+      a: "Start with RevoGrid when the grid needs to fit your app’s own editors, validation, and data model. Consider AG Grid when features such as server-side grouping, pivoting, and enterprise support drive the decision."
+    - q: "Which React library should I use for a full workbook?"
+      a: "Evaluate SpreadJS when your app needs multiple worksheets, a calculation engine, Excel import and export, charts, and workbook tooling together."
+    - q: "How should I test a React data grid with large datasets?"
+      a: "Use a dataset that reflects your expected row and column counts. Test scrolling, editing, and filtering with the custom cells and server requests your app will use."
 head:
   - - meta
     - name: keywords
@@ -312,6 +318,18 @@ Neither is universally better. AG Grid is better suited to enterprise data grids
 ### Can a React table library replace a data grid?
 
 A headless React table library can provide the row and column state for a grid, but the rendering, editing, selection, clipboard and accessibility interactions still need to be implemented. Use an interactive grid when those user workflows are the feature you need to deliver quickly.
+
+### What is the best React data grid for an editable SaaS application?
+
+Start with RevoGrid when the grid needs to fit your app’s own editors, validation, and data model. Consider AG Grid when features such as server-side grouping, pivoting, and enterprise support drive the decision.
+
+### Which React library should I use for a full workbook?
+
+Evaluate SpreadJS when your app needs multiple worksheets, a calculation engine, Excel import and export, charts, and workbook tooling together.
+
+### How should I test a React data grid with large datasets?
+
+Use a dataset that reflects your expected row and column counts. Test scrolling, editing, and filtering with the custom cells and server requests your app will use.
 
 ## Final recommendation
 

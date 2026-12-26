@@ -294,7 +294,7 @@ test('article covers, workbook evidence, and revision dates are published', () =
   const covers = [
     ['best-js-datagrid-in-2026', 'javascript-data-grid-social.webp'],
     ['top-5-react-datagrid-libraries-2026', 'react-data-grid-comparison.webp'],
-    ['top-5-vue-data-grid-libraries-2026', 'vue-data-grid-comparison.webp'],
+    ['top-5-vue-data-grid-libraries-2026', 'vue-data-grid-workbook-cover.webp'],
   ];
   for (const [slug, image] of covers) {
     const html = readFileSync(new URL(`blog/${slug}.html`, dist), 'utf8');
