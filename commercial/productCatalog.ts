@@ -413,7 +413,7 @@ const featureFacts = [
   ['kanban', 'Kanban', 'pro-advanced', 'stable'],
   ['gantt', 'Gantt Charts', 'pro-advanced', 'stable'],
   ['event-scheduler', 'Scheduler JS', 'pro-advanced', 'stable'],
-  ['collaborative-editing', 'Collaborative Editing', 'pro-lite', 'beta'],
+  ['collaborative-editing', 'Collaborative Editing', 'pro-lite', 'stable'],
 ] as const satisfies ReadonlyArray<
   readonly [string, string, PlanId, FeatureStatus]
 >;
@@ -438,7 +438,7 @@ features.push({
   id: 'revogrid-mcp',
   title: 'RevoGrid MCP - AI-Native Grid Intelligence',
   minimumPlan: 'pro-lite',
-  status: 'beta',
+  status: 'stable',
   docsUrl: '/guide/mcp',
 });
 
