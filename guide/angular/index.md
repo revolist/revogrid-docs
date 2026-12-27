@@ -78,7 +78,7 @@ export class AppComponent {
 
 <!--@include: ../parts/_agent-skills.md-->
 
-> Use revogrid to save edits through an Angular service. Keep the existing standalone or module setup and verify the row ID after sorting.
+> Use the revogrid skill to add one row to this Angular grid. Keep the existing Angular setup and check that the new row appears under the right headers.
 
 ## Accessing grid instance methods
 

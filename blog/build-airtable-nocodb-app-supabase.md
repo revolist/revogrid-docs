@@ -110,7 +110,11 @@ In `src/data.ts`, import `createSupabaseConnector` from `@revolist/revogrid-pro`
 
 ## Adapt the Supabase starter with a coding agent {#coding-agent-context}
 
-Download and extract the starter, then open its directory in Codex, Cursor, Claude Code, or your preferred coding agent. Give it one workflow and the fields you need. Use the [RevoGrid agent skills](/guide/ai-agents/) for project guidance and the [RevoGrid MCP server](/guide/mcp) to check APIs against your installed version.
+Download and extract the starter, then open its directory in your coding agent. After [installing the RevoGrid Agent Skills](/guide/ai-agents/), try a small change before editing the database schema.
+
+> Use the revogrid-pro skill to find the title column. Change the header from Task to Task name and verify that the same task names appear in the grid.
+
+For a larger change, give the agent one workflow and the fields it needs. It can use [RevoGrid MCP](/guide/mcp) to look up APIs and check those results against the installed package types.
 
 ```text
 Adapt this RevoGrid and Supabase starter into a tracker for [workflow].

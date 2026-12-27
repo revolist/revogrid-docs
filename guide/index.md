@@ -47,7 +47,7 @@ To build a two-column grid of your own, save this example as an HTML file and op
 
 <!--@include: ./parts/_agent-skills.md-->
 
-> Use revogrid to make the existing role column sortable to this JavaScript grid. Keep the CDN setup and verify that sorting keeps names and roles together.
+> Use the revogrid skill to make the Role column sortable in this HTML file. Keep the CDN setup. Click Role and check that each name stays with its role.
 
 ## Why teams use RevoGrid
 

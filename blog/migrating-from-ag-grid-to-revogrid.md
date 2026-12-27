@@ -893,11 +893,15 @@ If your AG Grid implementation uses Enterprise features, migrate by user workflo
 | Excel import/export | Pro Lite [workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/). Reopen a multi-sheet file and check cross-sheet formulas, named ranges, table references, styles and protected cells. Use formula auditing to trace references. |
 | Batch editing, undo and audit | Pro Lite. Test staged writes and [remote conflict review](https://pro.rv-grid.com/guides/data-manage/batch-conflicts/) against the backend’s revision. Use [external-store history](https://pro.rv-grid.com/guides/data-manage/external-edit-history/) when the store owns writes. Durable audit attribution requires application persistence. |
 | Live collaboration | Pro Lite [Collaborative Editing](https://pro.rv-grid.com/guides/data-manage/collaborative-editing/) is a separately installed package. Verify presence, conflicting edits, and permissions with the provider and backend you intend to use. |
-| In-app AI actions | The Pro assistant needs an application interpreter and policy. For supported [Pivot Charts actions](https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/), test preview, cancel and apply with the required modules. [Public Agent Skills](/guide/ai-agents/) help developers check access and APIs during migration. |
+| In-app AI actions | The Pro assistant needs an application interpreter and policy. For supported [Pivot Charts actions](https://pro.rv-grid.com/guides/pivot-charts/ai-assistant/), test preview, cancel and apply with the required modules. |
 | Server-side data | Application-owned pagination and infinite loading, or Pro server loaders for supported workflows. Translate the query contract and verify export scope independently of the loaded viewport. |
 | Master-detail | RevoGrid master-detail workflows or custom row/detail layouts. |
 
 This is usually where a migration becomes product-specific. RevoGrid Core and AG Grid Community are both MIT; commercial features require the applicable RevoGrid Pro or AG Grid Enterprise license. Check your [RevoGrid plan and license](/guide/licensing), the [feature matrix](/pro/feature-table) and [AG Grid licensing](https://www.ag-grid.com/license-pricing/) before estimating. An existing AG Grid Enterprise license does not convey RevoGrid Pro rights. Get the basic grid running first, then migrate each advanced workflow with a focused acceptance test. If the required workload relies on AG Grid-specific integrated chart configuration, SSRM grouping/pivot state, or an exact Excel export contract, defer cutover until equivalent behavior is proven.
+
+If you’re using a coding agent during the migration, [install the RevoGrid Agent Skills](/guide/ai-agents/) and give it one feature to check first.
+
+> Use the revogrid-pro skill to check what I need to move my interactive Pivot report. Identify the package and license and show me a matching example before editing the app.
 
 ### Example acceptance criteria for advanced workflows
 

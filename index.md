@@ -606,7 +606,7 @@ faq:
     - q: Which frontend frameworks does RevoGrid support?
       a: RevoGrid supports React, Vue, Angular, Svelte, JavaScript, and TypeScript-oriented projects from the same grid foundation.
     - q: Is RevoGrid a good JavaScript data grid for AI-assisted coding?
-      a: Yes. Run npx skills add revolist/skills to install workflows for development, Pro plugins and upgrades. Agents can also use RevoGrid MCP and Markdown documentation to check APIs and examples.
+      a: Yes. Install the four RevoGrid Agent Skills to build a Core grid, check Pro features, plan an upgrade, or review a grid’s design. Ask your agent to find the grid in your project, then use RevoGrid MCP to look up an example for your framework.
 
 finalCta:
   title: Build your next complex data interface with RevoGrid.

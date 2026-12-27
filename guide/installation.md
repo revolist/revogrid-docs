@@ -19,7 +19,7 @@ If you are not sure where to start, use the package-manager flow and register th
 
 <!--@include: ./parts/_framework.md-->
 
-Using a coding assistant? [Install RevoGrid Agent Skills](/guide/ai-agents/) to check your framework and package versions.
+Using a coding agent? [Install RevoGrid Agent Skills](/guide/ai-agents/) and ask it to find the starter for your framework and check which package your project uses.
 
 ## Install from a package manager
 

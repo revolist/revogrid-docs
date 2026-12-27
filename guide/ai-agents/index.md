@@ -1,53 +1,102 @@
 ---
 title: RevoGrid Agent Skills
-description: Install RevoGrid skills for AI coding agents, connect the public RevoGrid MCP server and choose a development or upgrade workflow.
+description: Install RevoGrid Agent Skills and MCP for Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, OpenCode, and other coding agents.
 ---
 
 # RevoGrid Agent Skills
 
-Give your coding agent instructions for building a grid, checking which features require Pro, or upgrading an existing app. The skills work with local project files and can use [RevoGrid MCP](/guide/mcp) for API lookups. You can also share [Markdown documentation](/guide/ai-agents/llms) with your agent.
+Use RevoGrid Agent Skills in your coding agent to build a table, check whether you need Pro, plan an upgrade, or review a grid on a phone. Each skill is a folder of instructions and examples the agent can use in your project.
+
+[RevoGrid MCP](/guide/mcp) is an optional connection that lets the agent look up RevoGrid APIs, examples, and migration notes. The skills also work from local references and the types installed in your project. If your assistant can only read links, share the [Markdown documentation](/guide/ai-agents/llms).
 
 ## Install the skills and MCP
 
-Run this in your RevoGrid project with Node 22.20+.
+Open a terminal in your app’s project root and run this with Node.js 22.20 or newer.
 
 ```sh
 npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-Setup installs the skills and configures public MCP for detected clients such as Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI and OpenCode. Add `--agent cursor` or another [client ID](https://github.com/revolist/skills#install-skills-and-mcp) to select a client explicitly. Reopen your agent and approve the project or server if prompted.
+Setup installs all four skills and adds the public MCP server for detected clients that support combined project setup. The public server needs no token.
 
-The [skills repository](https://github.com/revolist/skills) includes three workflows. Installing them leaves your grid dependencies and license unchanged.
+### Choose your coding agent
 
-| Skill | When to use it |
-| --- | --- |
-| [`revogrid`](https://github.com/revolist/skills/tree/main/skills/revogrid) | Set up a grid, debug rendering or validate edits and pasted ranges. |
-| [`revogrid-pro`](https://github.com/revolist/skills/tree/main/skills/revogrid-pro) | Check package and license requirements, then integrate a plugin without losing existing settings. |
-| [`revogrid-upgrade`](https://github.com/revolist/skills/tree/main/skills/revogrid-upgrade) | Compare installed and target versions, identify affected files and test an upgrade. |
+To target a specific agent, add its flag to the setup command. For example, run this from your project for Claude Code.
 
-To install skills without MCP, add `--skills-only`. To install only Core, run `npx skills add revolist/skills --skill revogrid`.
+```sh
+npx --yes --package=github:revolist/skills revogrid-setup --agent claude-code
+```
+
+| Coding agent | Flag to add | Where to check MCP |
+| --- | --- | --- |
+| [Claude Code](https://github.com/revolist/skills/blob/main/docs/agents/claude-code.md) | `--agent claude-code` | Run `/mcp` in Claude Code. |
+| [OpenAI Codex](https://github.com/revolist/skills/blob/main/docs/agents/codex.md) | `--agent codex` | Open the MCP view or run `codex mcp list`. |
+| [Cursor](https://github.com/revolist/skills/blob/main/docs/agents/cursor.md) | `--agent cursor` | Open Cursor’s MCP settings. |
+| [GitHub Copilot CLI and VS Code](https://github.com/revolist/skills/blob/main/docs/agents/github-copilot.md) | `--agent github-copilot` | Run `/mcp` in Copilot CLI or **MCP: List Servers** in VS Code. |
+| [Gemini CLI](https://github.com/revolist/skills/blob/main/docs/agents/gemini-cli.md) | `--agent gemini-cli` | Run `/mcp` in Gemini CLI. |
+| [OpenCode](https://github.com/revolist/skills/blob/main/docs/agents/opencode.md) | `--agent opencode` | Run `opencode mcp list`. |
+
+Use `--agent vscode` or `--agent github-copilot-cli` to configure just one Copilot client. These flags configure the local editor or terminal client. Repeat `--agent` to select more than one agent.
+
+For OpenCode 2, add `--skills-only` and follow the [OpenCode MCP steps](/guide/mcp#OpenCode). The combined installer writes the OpenCode 1 config format.
+
+::: details More coding agents
+
+Combined setup uses user scope for [Windsurf](https://github.com/revolist/skills/blob/main/docs/agents/windsurf.md) (`--agent windsurf --global`), [Cline](https://github.com/revolist/skills/blob/main/docs/agents/cline.md) (`--agent cline --global`), and [Google Antigravity](https://github.com/revolist/skills/blob/main/docs/agents/antigravity.md) (`--agent antigravity --global`). Check the server in the client’s MCP settings after setup.
+
+For project setup, you can also use `--agent zed` for Zed, `--agent junie` for JetBrains Junie, `--agent kiro-cli` for Kiro CLI, `--agent amp` for Amp, `--agent kilo` for Kilo Code, or `--agent droid` for Factory Droid. Reopen the client in the project and check that it loads the skills and the MCP server.
+
+If your client needs a different setup, use the [skills-only or manual installation instructions](https://github.com/revolist/skills/tree/main/docs/agents#other-agents-and-restricted-environments).
+
+:::
+
+Install the grid itself through your project’s package manager. Paid packages have their own [access and license requirements](/pricing). If you’ve customized an installed skill, back it up before rerunning setup.
+
+### Install only the skills
+
+Run the standard installer and select your agent and scope.
+
+```sh
+npx skills add revolist/skills
+```
+
+Add `--skill revogrid` to install just the Core skill. You can also add `--skills-only` to the combined setup command. For manual use, point your agent to `SKILL.md` in the complete skill folder so it can also read the references and scripts.
 
 ## Try it in an existing project
 
-Start with a read-only request. Name the skill explicitly if your agent does not select it automatically.
+Reopen your agent in the same project and approve the project or server if prompted. Use `$revogrid` in Codex, `/revogrid` in Claude Code, or pick `revogrid` from Cursor’s slash menu. You can also ask for the skill by name in your prompt.
 
-> Use the revogrid skill to find the grid in this app. Tell me which framework wrapper it uses, which Core version the wrapper resolves and where the rows come from. Leave the files unchanged.
+> Use the revogrid skill to find my grid. Tell me which file supplies the rows and which RevoGrid version the app uses. Report your findings before editing.
 
-The Core skill includes a [local project inspector](https://github.com/revolist/skills#inspect-a-project). In a monorepo, point it at the package containing the screen. If dependencies are missing, the agent can report declared ranges and flag unknown installed versions. Review paths and identifiers before sharing the report.
+You should get a file path and an installed version, or a note that the agent could only read the version range in `package.json`. In a monorepo, point the agent’s [local project inspector](https://github.com/revolist/skills#inspect-a-project) to the package that owns the screen. To check MCP separately, [ask for a lookup and inspect the tool call](/guide/mcp#Check-your-connection).
 
-## Example prompts
+## Pick a skill and try a prompt
 
-**Build with Core**
+### Build or change a Core grid
 
-> Use revogrid to add a quantity column to the orders grid. Accept zero, reject negative edits and reject a paste containing any negative quantity. Use only Core. Test each case after sorting.
+> Use the revogrid skill to make the Name column sortable. Keep it Core only.
 
-**Check a paid feature**
+Click **Name** and check that the full rows move together. [Read `revogrid`](https://github.com/revolist/skills/blob/main/skills/revogrid/SKILL.md).
 
-> Use revogrid-pro to check whether my installed packages support interactive Pivot. Identify the required package and show a Core-only alternative for fixed totals before changing dependencies.
+### Check what a paid feature needs
 
-**Plan an upgrade**
+> Use the revogrid-pro skill to tell me what I need to add interactive Pivot to this app. Give me a plan first.
 
-> Use revogrid-upgrade to compare our installed version with the latest stable release. List breaking changes that affect this app by file, including wrapper dependencies. Give me a test plan and leave the lockfile unchanged.
+Look for the `@revolist/pivot` package, its license requirement, and a check of your installed dependencies. [Read `revogrid-pro`](https://github.com/revolist/skills/blob/main/skills/revogrid-pro/SKILL.md).
+
+### Plan an upgrade
+
+> Use the revogrid-upgrade skill to find my installed grid version and plan an update to the latest stable release. Show me which files would change.
+
+Look for the installed Core and wrapper versions, the target version, and one interaction to test after upgrading. [Read `revogrid-upgrade`](https://github.com/revolist/skills/blob/main/skills/revogrid-upgrade/SKILL.md).
+
+### Review how the grid works on a phone
+
+> Use the revogrid-design skill to review my orders grid at phone width. Check whether I can still see the order name and reach the Edit button.
+
+Look for findings from the actual screen and a way to confirm each suggested fix. [Read `revogrid-design`](https://github.com/revolist/skills/blob/main/skills/revogrid-design/SKILL.md).
+
+For a complete example, [build a React grid with a coding agent and MCP](/blog/coding-with-ai-revogrid).
 
 ## Choose a framework
 

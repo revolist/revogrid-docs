@@ -694,19 +694,11 @@ RevoGrid gives you the grid foundation so your team can focus on what makes your
 
 ## 14. AI-assisted development {#_14-RevoGrid-as-an-AG-Grid-alternative-for-AI-assisted-development}
 
-Modern teams increasingly use AI coding tools to generate components, wire up APIs, and build interface variations.
+If you’re evaluating RevoGrid with a coding agent, install the [RevoGrid Agent Skills](/guide/ai-agents/) and connect [RevoGrid MCP](/guide/mcp). Ask it to reproduce one interaction from your current grid so you can test the result in your own app.
 
-That makes clear APIs and consistent architecture more important.
+> Use the revogrid skill to recreate this two-column table in RevoGrid Core. Make Name sortable and check that each row’s Status stays with it after sorting.
 
-A grid with predictable concepts, typed configuration, and reusable integration patterns is easier for developers and AI tools to work with.
-
-RevoGrid is designed around a consistent grid model that can be extended with custom cells, editors, plugins, and Pro modules. This makes it practical for teams that want to combine human engineering with AI-assisted implementation.
-
-Connect coding assistants through the [RevoGrid MCP guide](/guide/mcp), then use the [AI Agent demo](/demo/ai-agent) for implementation and evaluation tasks.
-
-AI can help generate boilerplate.
-
-RevoGrid provides the actual grid engine.
+For an AI assistant that runs inside the grid for your app’s users, try the [in-grid AI assistant demo](/demo/ai-agent).
 
 ---
 

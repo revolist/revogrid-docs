@@ -56,13 +56,13 @@ the static site after changing the URL.
 
 ## AI Agent Skills
 
-Install [RevoGrid skills](https://github.com/revolist/skills) to help your coding agent check examples against the installed framework and grid versions.
+Install the four [RevoGrid skills](https://github.com/revolist/skills) to build a Core grid, check Pro features, plan an upgrade, or review the grid’s design. Run the combined setup with Node.js 22.20 or newer.
 
 ```sh
-npx skills add revolist/skills
+npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-The [AI Agents section](guide/ai-agents/index.md) links to the existing [MCP guide](guide/mcp.md) and [LLM documentation](guide/ai-agents/llms.md). Framework starters share [one installation snippet](guide/parts/_agent-skills.md). Keep the example prompt in each starter so it matches the framework.
+Try asking the agent to find the file that supplies rows to your grid. See the [Agent Skills guide](guide/ai-agents/index.md) for client setup and example prompts. Framework starters share [one installation snippet](guide/parts/_agent-skills.md). Keep each starter’s prompt specific to its framework.
 
 Run `node scripts/generate-llms.mjs` to refresh both text exports under `.vitepress/dist/` after changing guides or sidebar links.
 
