@@ -6,8 +6,8 @@ excerpt: A support lead reruns yesterday’s report after a new ticket arrives. 
 date: 2026-12-27
 author: RevoGrid Team
 category: Data Grid
-image: /blog/editable-data-grid-dashboard.webp
-imageAlt: Data grid and dashboard for exploring business records
+image: /blog/react-self-service-report-builder.png
+imageAlt: "High-priority late replies rise from two to three after a new Returns ticket arrives"
 demoUrl: "#ticket-report"
 tags:
   - React
@@ -28,27 +28,41 @@ This React report builder lets the support lead change the question without edit
 
 ## Run yesterday’s report on new tickets {#ticket-report}
 
-1. Click **Save to JSON**. Billing and Returns each have one late reply to a high-priority ticket.
-2. Switch **Group by** to **Channel** and **Count** to **All tickets**. Include ticket T6. You now have four high-priority tickets split between Chat and Email.
+1. Click **Save to JSON** to capture the current settings. Billing and Returns each have one late reply to a high-priority ticket.
+2. Switch **Group by** to **Channel** and **Count** to **All tickets**. Check **Include new ticket T6**. You now have four high-priority tickets split between Chat and Email.
 3. Click **Run JSON**. The report returns to teams and late replies. Billing still has one. Returns now has two because T6 arrived through Chat and was late.
 
 <ClientOnly>
   <ReportBuilderDemo />
 </ClientOnly>
 
-Choose **Load old example**, then **Run JSON**. The saved priority `vip` has disappeared from the product. The demo leaves the current result on screen and tells you which field needs attention. Replace `"vip"` with `"all"` and run it again. The two normal-priority tickets, T4 and T5, bring the count to five. That is what clearing an unknown filter silently would have done.
+Choose **Load old example**, then **Run JSON**. The saved priority `vip` has disappeared from the product. The demo leaves the current result on screen and tells you which field needs attention. Replace `"vip"` with `"all"` and run it again. With T6 still included, the two normal-priority tickets, T4 and T5, bring the count to five late replies. That is what clearing an unknown filter silently would have done.
 
 **Save to JSON** overwrites the text box in memory. Copy its contents to keep a report across reloads. The demo sends no tickets or report definitions to a server.
 
 ## Add the builder to a React application
 
-In an existing React 19 and TypeScript application, install the grid and wrapper used here.
+Start with a React 19 TypeScript project. To create one with Vite, run the first two commands in a new directory. If you already have a project, run only the install command at its root.
 
 ```sh
+npm create vite@latest ticket-reports -- --template react-ts
+cd ticket-reports
 npm install @revolist/react-datagrid@4.35.0 @revolist/revogrid@4.35.0
 ```
 
-Copy [ReportBuilder.tsx, report.ts and builder.css](https://github.com/revolist/revogrid-docs/tree/main/blog/react-self-service-report-builder) into `src/reports/`. The Vue file mounts the React example in this documentation site. A React application can import the component directly in `src/App.tsx`.
+Create `src/reports/` and copy each tab into the matching file. These are the files the live demo uses.
+
+::: code-group
+
+<<< @/blog/react-self-service-report-builder/report.ts[report.ts]
+
+<<< @/blog/react-self-service-report-builder/ReportBuilder.tsx[ReportBuilder.tsx]
+
+<<< @/blog/react-self-service-report-builder/builder.css[builder.css]
+
+:::
+
+Replace `src/App.tsx` with the following code and run `npm run dev`. In a fresh Vite project, remove the starter’s `import './index.css'` from `src/main.tsx` to avoid its default page layout and colors.
 
 ```tsx
 import { ReportBuilder } from './reports/ReportBuilder';
@@ -78,33 +92,25 @@ In `report.ts`, check the version, every field value and the set of keys at runt
 
 The order of operations changes the question. [Metabase's filter guide](https://www.metabase.com/docs/latest/questions/query-builder/filters) describes filtering individual records and filtering summarized results. “Only high-priority tickets” applies to records. “Only teams with two or more late replies” would apply after grouping.
 
-Here is the calculation from `report.ts`. Each group gets a count even if every matching ticket was on time.
+In `summarize`, the priority check runs first. The remaining tickets create a group even when they contribute zero to its count. Expand **Inspect all 6 source tickets** with T6 enabled to check the totals for the original question.
+
+| Team | High-priority tickets | Late replies | Count |
+| --- | --- | --- | ---: |
+| Billing | T1, T2 | T1 | 1 |
+| Returns | T3, T6 | T3, T6 | 2 |
+
+To see why zero matters, try these calls in `report.ts` with the sample records. T2 matched the filter and received an on-time reply. T4 never passed the filter.
 
 ```ts
-export function summarize(source: Ticket[], definition: Definition) {
-  const groups = new Map<string, number>();
-  for (const ticket of source) {
-    if (definition.priority !== 'all' && ticket.priority !== definition.priority)
-      continue;
-    const label = ticket[definition.group];
-    const value = definition.metric === 'tickets' || ticket.late ? 1 : 0;
-    groups.set(label, (groups.get(label) ?? 0) + value);
-  }
-  return Array.from(groups, ([label, count]) => ({ label, count }));
-}
+summarize([tickets[1]], initial); // [{ label: 'Billing', count: 0 }]
+summarize([tickets[3]], initial); // []
 ```
-
-Try this with T2 alone. Billing should appear with zero late replies. With T4 alone the high-priority filter should leave the grid empty. Those outcomes tell a manager different things about the team’s workload.
 
 ## Keep the draft separate from the active report
 
-In `ReportBuilder.tsx`, changing a dropdown updates the active report immediately. Editing JSON changes only the draft. The following excerpt shows the point where a valid draft replaces the active report.
+In `ReportBuilder.tsx`, changing a dropdown updates the active report immediately. Editing JSON changes only the draft. Only **Run JSON** can apply a draft. It calls `readDefinition` before updating React state.
 
 ```tsx
-const [active, setActive] = useState(initial);
-const [draft, setDraft] = useState(encode(initial));
-const rows = useMemo(() => summarize(source, active), [active, source]);
-
 function run() {
   try {
     setActive(readDefinition(draft));
@@ -125,4 +131,4 @@ The browser can answer this question when it has every ticket the reader can acc
 
 For a shared report, store the definition under a report ID and check the reader's access each time they open it. Resolve allowed fields and metrics on the server, apply the reader's data scope and return the grouped rows. Test the same report with two accounts that can see different teams. A report saved by a manager must respect the second reader's narrower access.
 
-For a larger catalog of measures and dimensions, [Cube's React QueryBuilder](https://docs.cube.dev/reference/javascript-sdk/reference/cubejs-client-react) offers metadata-driven query controls and validation through its React SDK. If users want to drag multiple fields onto rows and columns, try the [React Pivot tutorial](/blog/react-pivot-table-large-datasets) and its commercial Pivot plugin. For this two-field ticket report, you can verify the entire calculation by expanding **Inspect all source tickets** and counting T1, T3 and T6.
+For a larger catalog of measures and dimensions, [Cube's React QueryBuilder](https://docs.cube.dev/reference/javascript-sdk/reference/cubejs-client-react) offers metadata-driven query controls and validation through its React SDK. If users want to drag multiple fields onto rows and columns, try the [React Pivot tutorial](/blog/react-pivot-table-large-datasets) and its commercial Pivot plugin.

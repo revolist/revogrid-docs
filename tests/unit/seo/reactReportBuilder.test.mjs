@@ -51,3 +51,11 @@ test('unknown filters and malformed definitions cannot expand scope', () => {
   assert.throws(() => readDefinition('bad'));
   assert.throws(() => readDefinition('null'));
 });
+
+test('expanding priority to all includes both normal tickets', () => {
+  const all = readDefinition(JSON.stringify({ ...initial, priority: 'all' }));
+  assert.deepEqual(summarize([...tickets, incoming], all), [
+    { label: 'Billing', count: 2 },
+    { label: 'Returns', count: 3 },
+  ]);
+});

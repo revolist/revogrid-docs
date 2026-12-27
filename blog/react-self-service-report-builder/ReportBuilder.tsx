@@ -32,8 +32,8 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
       },
       {
         prop: 'count',
-        name: active.metric === 'tickets' ? 'Tickets' : 'Late',
-        size: 82,
+        name: active.metric === 'tickets' ? 'Tickets' : 'Late replies',
+        size: 116,
       },
     ],
     [active.group, active.metric],
@@ -125,7 +125,10 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
           <input
             type="checkbox"
             checked={addTicket}
-            onChange={(event) => setAddTicket(event.target.checked)}
+            onChange={(event) => {
+              setAddTicket(event.target.checked);
+              setMessage('');
+            }}
           />{' '}
           Include new ticket T6
         </label>
@@ -136,8 +139,8 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
         theme={dark ? 'darkCompact' : 'compact'}
         columns={columns}
         source={rows}
-        style={{ height: 112, width: '100%' }}
-        stretch="last"
+        style={{ height: 116, minHeight: 0, width: '100%' }}
+        stretch
       />
       <details>
         <summary>Inspect all {source.length} source tickets</summary>
