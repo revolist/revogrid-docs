@@ -27,66 +27,129 @@ head:
 ---
 
 <script setup>
+import { useData } from 'vitepress'
 import CompareCta from './CompareCta.vue'
 import RoomRelease from './RoomRelease.vue'
+import modelSource from './room-release.ts?raw'
+import componentSource from './RoomRelease.vue?raw'
+const { isDark } = useData()
+const sourceUrl = source => 'data:text/plain;charset=utf-8,' + encodeURIComponent(source)
 </script>
 
 # SpreadJS alternative: do you need a grid or a workbook?
 
-**RevoGrid Core is a good SpreadJS alternative when users edit records that your application owns.** If customers build their own worksheets, change formulas or send a revised workbook back to a partner, keep SpreadJS on the shortlist.
+**Look at what the Save button sends.** If it sends record IDs and quantities to an API, try RevoGrid Core. If users rearrange worksheets, write formulas and send a revised workbook back to a partner, keep SpreadJS on the shortlist. Generating a fresh report is a third option. A grid and an XLSX writer can handle that job together.
 
-Consider a hotel that sets aside 30 rooms for a conference. Guests have booked 22. The hotel keeps two more rooms for late arrivals, leaving six to sell to the public. The reservations desk needs to submit a block ID and a quantity. The conference planner wants to try different reserve policies in Excel before signing off.
+We make RevoGrid. We tested the grid and file writer below. The SpreadJS comparison uses MESCIUS documentation and its public demo. We haven’t put a customer workbook through both editors.
 
 ## Compare the JSON request with the Excel workbook {#workbook-check}
 
-Double-click **4** in the Release column for B-14. Enter **6** and press **Enter**. Change **Reserve per block** from 2 to 3. Now only five rooms can go back on sale. The demo hides the JSON preview and disables the download until you resolve the conflict.
+A hotel sets aside 30 rooms for a conference. Guests have booked 22. Holding two more rooms for late arrivals leaves **six** to sell to the public. The reservations desk needs to submit a quantity. The planner wants to try other reserve policies in Excel.
 
-<RoomRelease />
+1. Double-click **4** in the **Release** column for B-14. Type **6** and press **Enter**. Check that the JSON preview pairs B-14 with 6.
+2. Change **Reserve per block** from 2 to **3**. The limit drops to five. B-14 needs review, the preview disappears and Download XLSX is disabled until you resolve the conflict.
+3. Return the reserve to **2** and choose **Download XLSX**. Keep the release at six for the workbook test.
 
-Return the reserve to **2** and download the workbook. In Excel, change `Policy!B2` to **3** and recalculate. Look at `Blocks!E2` and `Blocks!F2`. The limit should fall to **5** and the decision should switch to **Review**. B-15 and B-16 should still say **OK**.
+<ClientOnly>
+  <RoomRelease :dark="isDark" />
+</ClientOnly>
 
-The JSON preview contains no policy. It would be enough for a reservation service that already knows the rules and rechecks availability when it receives the request. The workbook carries its own rule so the planner can change it offline. Each limit uses the name `RoomReserve` to refer to `Policy!B2`. The Excel decision formula only checks whether a release exceeds the limit. The browser also rejects blanks, fractions and negative quantities.
+**Reset example** restores the starting quantities and reserve. Only Release is editable in the grid. A blank means the desk has yet to decide. Zero explicitly keeps all remaining rooms. Try both in B-14. Neither the preview nor the download sends data to a service.
 
-RevoGrid Core handles [cell editing](/guide/editing). The example checks the quantities in JavaScript and uses [ExcelJS](https://github.com/exceljs/exceljs#defined-names) to create a **new** workbook in your browser. It sends nothing to a booking service. Preserving a customer’s existing template takes a separate test.
+### What changes when the planner edits Excel?
+
+In `room-release.xlsx`, open the **Policy** sheet. Change **B2** from 2 to **3** and recalculate. The name `RoomReserve` points to that cell. On **Blocks**, check columns E and F.
+
+| Block | Proposed release | Limit and decision at 2 | Limit and decision at 3 |
+| --- | ---: | --- | --- |
+| B-14 | 6 | 6 · OK | 5 · Review |
+| B-15 | 3 | 6 · OK | 5 · OK |
+| B-16 | 0 | 0 · OK | 0 · OK |
+
+For B-14, `E2` contains `=MAX(0,C2-D2-RoomReserve)`. The floor at zero keeps B-16’s limit from going negative. In `F2`, `=IF(B2>E2,"Review","OK")` checks only whether the release exceeds the limit. The browser also rejects blanks, fractions and negative values. Recheck those rules before accepting any edited workbook.
+
+[ExcelJS writes formulas and the results you supply](https://github.com/exceljs/exceljs#formula-value). A preview can show the cached 6 even if the formula no longer works. To check the calculation, we removed the six cached results from two copies of the download and recalculated with LibreOffice Calc at reserves 2 and 3. Both sets of values matched the table. Repeat the test in your planner’s Excel version.
 
 ## SpreadJS vs RevoGrid by workflow
 
 | What users need | What to evaluate | Acceptance test |
 | --- | --- | --- |
-| Release rooms against current bookings | RevoGrid Core with an application API | A new booking arrives while the desk is editing. The service rejects a release that now exceeds the limit. |
-| Send the same two-sheet report every Friday | Core with a file writer such as ExcelJS | Open the file in the planner's Excel version and change the reserve. |
+| Release rooms against current bookings | [RevoGrid Core editing](/guide/editing) plus your API, or [SpreadJS TableSheet](https://developer.mescius.com/spreadjs/docs/features/tablesheet) with Data Manager | A booking arrives while the desk edits. The service rejects a release that now exceeds the limit. |
+| Send the same two-sheet report every Friday | MIT Core with a custom ExcelJS writer, as above | Change the reserve and check all three decisions. |
 | Download the current grid layout | [RevoGrid Pro Excel export](/guide/data-grid-export-excel) | Hide a column and move another. Check the exported column order and visibility. |
-| Revise an existing workbook inside the application | [RevoGrid Pro workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) and [SpreadJS Excel import and export](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient) | Open a real file, change one release, save a copy and check the untouched sheets too. |
-| Let planners design sheets, add data sources and define calculated columns | [SpreadJS Designer and TableSheet](https://developer.mescius.com/spreadjs/docs/spreadjs-designer-component/spdesignerwork/tablesheet-designer) | Ask a planner to add a second hotel without a developer changing the application. |
+| Revise an existing workbook in the browser | [RevoGrid Pro workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) and [SpreadJS Excel import and export](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient) | Save a copy after one edit. Check the untouched sheets too. |
+| Let planners design sheets, add data sources and define calculated columns | [SpreadJS Designer and TableSheet](https://developer.mescius.com/spreadjs/docs/spreadjs-designer-component/spdesignerwork/tablesheet-designer) | Ask a planner to add a second hotel without changing the app code. |
 
-SpreadJS also supports [binding arrays of objects to a sheet](https://developer.mescius.com/spreadjs/docs/features/binding). If you already use [TableSheet](https://developer.mescius.com/spreadjs/docs/features/tablesheet), check which jobs its Data Manager performs. Replacing the visible table can leave your team responsible for fetching records, tracking edits and handling rejected updates.
+<figure class="room-figure">
+  <img src="/blog/react-data-grid-spreadjs.webp" alt="SpreadJS TableSheet with supplier records, filter menus and a TableSheet1 worksheet tab." width="1035" height="583" loading="lazy" decoding="async" />
+  <figcaption>The <a href="https://developer.mescius.com/spreadjs/demos/features/table-sheet/overview/react">SpreadJS TableSheet demo</a> shows supplier records inside a workbook. Check how your application loads and saves those rows before replacing the sheet.</figcaption>
+</figure>
+
+SpreadJS can [bind an array of objects to a sheet](https://developer.mescius.com/spreadjs/docs/features/binding). If you use TableSheet, inventory the jobs Data Manager performs. Your replacement may need to fetch records, track pending edits and handle rejected updates.
 
 ## Moving a bound sheet to RevoGrid Core
 
-Start with the code that runs when the desk clicks Save. If it already sends records, capture one request and response as a regression test. Reuse the field names in the grid and compare the next request against that example.
+Capture one successful request and one rejection from your current application. In this example, the desk sends all three block IDs and quantities. It omits the reserve because the server owns that policy.
 
-```js
-// Each block has a stable ID, rooms held, bookings and a proposed release.
-grid.source = blocks
-grid.columns = [
-  { prop: 'block', name: 'Block', readonly: true },
-  { prop: 'release', name: 'Release' },
-  { prop: 'held', name: 'Held', readonly: true },
-  { prop: 'booked', name: 'Booked', readonly: true },
-]
+<figure class="room-figure">
+  <img src="/blog/spreadjs-room-release.webp" alt="RevoGrid Core shows a proposed release of six for B-14 against a limit of five. Download XLSX is disabled." width="734" height="400" loading="lazy" decoding="async" />
+  <figcaption>The Vue example keeps the proposed six rooms visible while the desk resolves the conflict. The application recalculates the limit after each change.</figcaption>
+</figure>
 
-function releaseRequest(blocks, reserve) {
-  return blocks.map(({ block, held, booked, release }) => {
-    const limit = Math.max(0, held - booked - reserve)
-    if (!/^\d+$/.test(String(release)) || Number(release) > limit) {
-      throw new Error(`${block} needs a whole number from 0 to ${limit}`)
-    }
-    return { block, release: Number(release) }
-  })
-}
+| Existing behavior | What to carry over |
+| --- | --- |
+| Bound rows | Map field names to `columns[].prop` and pass records to `source`. Use the block ID in requests even after sorting. |
+| Editable cells | Mark Block, Held and Booked read-only. Recreate any custom editors and check keyboard navigation, focus and [clipboard paste](/guide/clipboard). |
+| Edit events | Core updates the row on commit. The Vue component uses `afteredit` to refresh the limits and request preview. Reloading discards this local draft. |
+| Save and rejection | Have the service read current bookings and policy, validate the entire batch and commit in one transaction. Return the block ID and new limit on conflict. Keep the draft available for correction. |
+
+### Run the Vue example locally {#room-source}
+
+We used Node.js 24 and Vue 3. The grid uses MIT Core. The application creates a **new** file with ExcelJS on demand. No Pro plugin or SpreadJS license is required for this example.
+
+```sh
+npm create --yes vite@9.4.2 room-desk -- --template vue-ts --no-interactive --no-install
+cd room-desk
+npm install @revolist/vue3-datagrid@4.35.0 @revolist/revogrid@4.35.0 exceljs@4.4.0
 ```
 
-A blank means the desk has yet to decide. Zero is an explicit decision to keep the rooms. Test both with [clipboard paste](/guide/clipboard) as well as a single edit. On the server, read current bookings and check the whole batch before committing it in one transaction. If a block fails, return its ID and revised limit so the desk can fix the draft.
+Save <a :href="sourceUrl(modelSource)" download="room-release.ts">room-release.ts</a> and <a :href="sourceUrl(componentSource)" download="RoomRelease.vue">RoomRelease.vue</a> in `src/` or copy the matching tabs. Replace `src/main.ts` with the third tab and run `npm run dev`.
+
+::: code-group
+
+<<< @/compare/room-release.ts[room-release.ts]
+
+<<< @/compare/RoomRelease.vue[RoomRelease.vue]
+
+```ts [main.ts]
+import { createApp } from 'vue'
+import App from './RoomRelease.vue'
+
+createApp(App).mount('#app')
+```
+
+:::
+
+To check the API payload and the file separately, save this as `check.mjs` next to `package.json` and run `node check.mjs`. Reading the saved file checks the formula text and cached value. Use the policy change above to test recalculation.
+
+```js
+import assert from 'node:assert/strict';
+import ExcelJS from 'exceljs';
+import { newBlocks, releaseRequest, createWorkbook } from './src/room-release.ts';
+
+const blocks = newBlocks();
+blocks[0].release = '6';
+assert.deepEqual(releaseRequest(blocks, 2)[0], { block: 'B-14', release: 6 });
+assert.throws(() => releaseRequest(blocks, 3), /B-14/);
+await createWorkbook(ExcelJS, blocks, 2).xlsx.writeFile('room-release.xlsx');
+const copy = new ExcelJS.Workbook();
+await copy.xlsx.readFile('room-release.xlsx');
+assert.equal(copy.getWorksheet('Policy').getCell('B2').name, 'RoomReserve');
+assert.deepEqual(copy.getWorksheet('Blocks').getCell('E2').value, {
+  formula: 'MAX(0,C2-D2-RoomReserve)', result: 6
+});
+console.log('Room release checks passed');
+```
 
 ## When the original XLSX has to survive
 
@@ -102,6 +165,12 @@ If the desk and the planner need different tools, move the desk first. Keep work
 
 ## Compare licensing for a hosted application
 
-For [SpreadJS](https://developer.mescius.com/spreadjs/licensing), count developers and production hostnames, and check whether you need the Designer Ribbon add-on. [RevoGrid Core uses the MIT license](/guide/licensing). For RevoGrid Pro, count front-end contributors on the project. Additional production hostnames do not add seat fees. Include the time to maintain any report templates you generate yourself.
+As of December 2026, [SpreadJS licensing](https://developer.mescius.com/spreadjs/licensing) covers individual developers and production hostnames. Count both and check whether you need the Designer Ribbon add-on. [RevoGrid Core uses the MIT license](/guide/licensing). For RevoGrid Pro, count front-end contributors on the project. For hosted applications, additional production hostnames do not add Pro seat fees. Include the time to maintain any report templates you generate yourself.
 
 <CompareCta inline primary-href="/guide/installation" primary-label="Set up RevoGrid Core" secondary-href="/trial" secondary-label="Try RevoGrid Pro" />
+
+<style scoped>
+.room-figure { margin: 20px 0; }
+.room-figure img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--vp-c-divider); }
+.room-figure figcaption { margin-top: 8px; color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.5; }
+</style>

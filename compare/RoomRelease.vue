@@ -2,48 +2,63 @@
 import {
   computed,
   defineAsyncComponent,
+  onMounted,
+  onBeforeUnmount,
   ref,
   shallowRef,
   triggerRef,
 } from 'vue';
-import { useData } from 'vitepress';
+import {
+  columns,
+  createWorkbook,
+  newBlocks,
+  releaseRequest,
+  reviewBlocks,
+} from './room-release';
 
+defineProps<{ dark?: boolean }>();
 const VGrid = defineAsyncComponent(() => import('@revolist/vue3-datagrid'));
-const { isDark } = useData();
-const columns = [
-  { prop: 'block', name: 'Block', size: 110, readonly: true },
-  { prop: 'release', name: 'Release', size: 128 },
-  { prop: 'held', name: 'Held', size: 105, readonly: true },
-  { prop: 'booked', name: 'Booked', size: 128, readonly: true },
-];
-const seed = [
-  { block: 'B-14', release: '4', held: 30, booked: 22 },
-  { block: 'B-15', release: '3', held: 20, booked: 12 },
-  { block: 'B-16', release: '0', held: 18, booked: 16 },
-];
-const rows = shallowRef(seed.map((row) => ({ ...row })));
+const host = ref<HTMLElement>();
+const width = ref(0);
+let resize: ResizeObserver;
+onMounted(() => {
+  resize = new ResizeObserver(([entry]) => {
+    if (entry) width.value = Math.floor(entry.contentRect.width);
+  });
+  if (host.value) resize.observe(host.value);
+});
+onBeforeUnmount(() => resize?.disconnect());
+const visibleColumns = computed(() => {
+  const spare = Math.max(
+    0,
+    width.value - columns.reduce((n, c) => n + c.size, 0),
+  );
+  return columns.map((col) => ({
+    ...col,
+    size: col.size + Math.floor(spare / columns.length),
+  }));
+});
+
+const rows = shallowRef(newBlocks());
 function edited() {
   triggerRef(rows);
 }
 const reserve = ref(2);
 const busy = ref(false);
 const error = ref(false);
-const review = computed(() =>
-  rows.value.map((row) => {
-    const limit = Math.max(0, row.held - row.booked - reserve.value);
-    const release = Number(row.release);
-    const valid = /^\d+$/.test(String(row.release)) && release <= limit;
-    return { ...row, release, limit, valid };
-  }),
-);
+const review = computed(() => reviewBlocks(rows.value, reserve.value));
 const invalid = computed(() => review.value.find((row) => !row.valid));
 const payload = computed(() =>
-  JSON.stringify(
-    review.value.map(({ block, release }) => ({ block, release })),
-    null,
-    0,
-  ),
+  invalid.value
+    ? ''
+    : JSON.stringify(releaseRequest(rows.value, reserve.value)),
 );
+
+function reset() {
+  rows.value = newBlocks();
+  reserve.value = 2;
+  error.value = false;
+}
 
 async function download() {
   if (busy.value || invalid.value) return;
@@ -53,33 +68,7 @@ async function download() {
   error.value = false;
   try {
     const { default: ExcelJS } = await import('exceljs');
-    const book = new ExcelJS.Workbook();
-    const blocks = book.addWorksheet('Blocks');
-    const policy = book.addWorksheet('Policy');
-    policy.addRows([
-      ['Rule', 'Rooms'],
-      ['Reserve per block', minimum],
-    ]);
-    policy.getCell('B2').name = 'RoomReserve';
-    blocks.addRow(['Block', 'Release', 'Held', 'Booked', 'Limit', 'Decision']);
-    snapshot.forEach(({ block, release, held, booked, limit }, index) => {
-      const n = index + 2;
-      blocks.addRow([
-        block,
-        release,
-        held,
-        booked,
-        { formula: `MAX(0,C${n}-D${n}-RoomReserve)`, result: limit },
-        { formula: `IF(B${n}>E${n},"Review","OK")`, result: 'OK' },
-      ]);
-    });
-    for (const sheet of [blocks, policy]) {
-      sheet.getRow(1).font = { bold: true };
-      sheet.columns.forEach((column) => {
-        column.width = 15;
-      });
-    }
-    policy.getColumn(1).width = 24;
+    const book = createWorkbook(ExcelJS, snapshot, minimum);
     const bytes = await book.xlsx.writeBuffer();
     const link = document.createElement('a');
     link.href = URL.createObjectURL(
@@ -99,7 +88,7 @@ async function download() {
 </script>
 
 <template>
-  <section class="room-check" aria-label="Workbook check">
+  <section ref="host" class="room-check" aria-label="Workbook check">
     <div class="room-tools">
       <strong>Group reservations</strong>
       <label
@@ -111,17 +100,26 @@ async function download() {
         </select>
       </label>
     </div>
-    <ClientOnly>
-      <VGrid
-        style="min-height: 0; height: 164px; width: 100%"
-        :theme="isDark ? 'darkCompact' : 'compact'"
-        :columns="columns"
-        :source="rows"
-        :row-size="36"
-        stretch="last"
-        @afteredit="edited"
-      />
-    </ClientOnly>
+    <div class="room-limits">
+      <div
+        v-for="row in review"
+        :key="row.block"
+        :class="{ 'room-invalid': !row.valid }"
+      >
+        <strong>{{ row.block }}</strong>
+        <span>Limit {{ row.limit }}</span>
+        <span>{{ row.valid ? 'OK' : 'Review' }}</span>
+      </div>
+    </div>
+    <VGrid
+      style="min-height: 0; height: 164px; width: 100%"
+      :theme="dark ? 'darkCompact' : 'compact'"
+      :columns="visibleColumns"
+      :source="rows"
+      :row-size="36"
+      @afteredit="edited"
+    />
+
     <div role="status">
       <template v-if="invalid"
         >{{ invalid.block }} needs review. Enter a whole number from 0 to
@@ -133,7 +131,9 @@ async function download() {
       </template>
     </div>
     <div class="room-tools">
-      <span>Excel · Blocks + Policy</span>
+      <button class="room-reset" type="button" :disabled="busy" @click="reset">
+        Reset example
+      </button>
       <button type="button" :disabled="busy || !!invalid" @click="download">
         {{ busy ? 'Preparing…' : 'Download XLSX' }}
       </button>
@@ -146,13 +146,19 @@ async function download() {
 
 <style scoped>
 .room-check {
-  border: 1px solid var(--vp-c-divider);
+  max-width: 700px;
+  margin: 20px auto;
+  font:
+    14px/1.5 system-ui,
+    sans-serif;
+  color: var(--vp-c-text-1, #192e46);
+  background: var(--vp-c-bg, #fff);
+  border: 1px solid var(--vp-c-divider, #cdd7e3);
   border-radius: 12px;
   padding: 16px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 16px;
-  font-size: 14px;
 }
 .room-tools,
 label {
@@ -164,18 +170,19 @@ label {
 }
 .room-check select,
 .room-check button {
-  border: 1px solid var(--vp-c-divider);
+  border: 1px solid var(--vp-c-divider, #cdd7e3);
   border-radius: 6px;
   padding: 5px 12px;
   cursor: pointer;
 }
 .room-check select {
+  color: inherit;
   appearance: auto;
-  background: var(--vp-c-bg);
+  background: var(--vp-c-bg, #fff);
 }
 .room-check button {
-  color: var(--vp-button-brand-text);
-  background: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text, #fff);
+  background: var(--vp-button-brand-bg, #1d50a6);
 }
 .room-check button:disabled {
   opacity: 0.55;
@@ -184,6 +191,46 @@ label {
 .room-check code {
   display: block;
   overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  background: var(--vp-c-bg-soft, #f3f6fa);
   padding: 8px;
+}
+.room-check button.room-reset {
+  color: inherit;
+  background: transparent;
+}
+.room-check :is(button, select) {
+  min-height: 40px;
+  font: inherit;
+}
+.room-check :is(button, select):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1, #1d50a6);
+  outline-offset: 3px;
+}
+.room-limits {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.room-limits > div {
+  padding: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 8px;
+  border-radius: 6px;
+  background: #00a66a15;
+}
+.room-limits > .room-invalid {
+  background: #e57e231e;
+  color: var(--vp-c-danger-1, #922c16);
+}
+@media (max-width: 480px) {
+  .room-check {
+    padding: 8px;
+  }
+  .room-limits > div {
+    flex-direction: column;
+  }
 }
 </style>

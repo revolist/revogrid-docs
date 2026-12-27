@@ -1,3 +1,4 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import ExcelJS from 'exceljs';
 
@@ -58,4 +59,55 @@ test('a blank release blocks the download and zero is a decision', async ({
   await input.press('Enter');
   await expect(status).toContainText('"block":"B-14","release":0');
   await expect(button).toBeEnabled();
+});
+
+test('reset restores editable values and the original policy after a conflict', async ({
+  page,
+}) => {
+  await page.goto('/compare/spreadjs-alternative');
+  const lab = page.getByRole('region', { name: 'Workbook check' });
+  const grid = lab.locator('revo-grid');
+  await grid.getByText('4', { exact: true }).dblclick();
+  const input = grid.locator('revogr-edit input');
+  await input.fill('6');
+  await input.press('Enter');
+  const reserve = lab.getByRole('combobox');
+  await reserve.selectOption('3');
+  await expect(lab.getByRole('status')).toContainText('B-14 needs review');
+  await expect(lab.locator('code')).toHaveCount(0);
+  await expect(lab.locator('.room-limits > div').first()).toContainText(
+    'Limit 5',
+  );
+  await lab.getByRole('button', { name: 'Reset example' }).click();
+  await expect(reserve).toHaveValue('2');
+  await expect(grid.getByText('4', { exact: true })).toBeVisible();
+  await expect(lab.locator('code')).toContainText('"block":"B-14","release":4');
+  await expect(
+    lab.getByRole('button', { name: 'Download XLSX' }),
+  ).toBeEnabled();
+  expect(await lab.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  );
+});
+
+test('each source tab matches its file download', async ({ page }) => {
+  await page.goto('/compare/spreadjs-alternative');
+  const group = page.locator('.vp-code-group');
+  for (const name of ['room-release.ts', 'RoomRelease.vue']) {
+    const source = await readFile(
+      new URL('../../../compare/' + name, import.meta.url),
+      'utf8',
+    );
+    await group.locator('label').filter({ hasText: name }).click();
+    await expect
+      .poll(async () =>
+        (await group.locator('pre:visible code').textContent())?.trim(),
+      )
+      .toBe(source.trim());
+    const pending = page.waitForEvent('download');
+    await page.locator('a[download="' + name + '"]').click();
+    const download = await pending;
+    expect(download.suggestedFilename()).toBe(name);
+    expect(await readFile(await download.path(), 'utf8')).toBe(source);
+  }
 });
