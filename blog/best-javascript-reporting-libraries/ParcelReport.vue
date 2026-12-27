@@ -39,9 +39,9 @@ onMounted(async () => {
     grid.hideAttribution = true;
     grid.columns = [
       { prop: 'id', name: 'Ref', size: 80 },
-      { prop: 'team', name: 'Team', size: 125 },
-      { prop: 'service', name: 'Service', size: 115 },
-      { prop: 'amount', name: 'USD', size: 100 },
+      { prop: 'amount', name: 'USD', size: 90 },
+      { prop: 'service', name: 'Service', size: 95 },
+      { prop: 'team', name: 'Team', size: 110 },
     ];
     grid.style.height = '198px';
     grid.style.minHeight = '0';
@@ -91,11 +91,12 @@ function download() {
         {{ group || 'All' }} {{ money(total(details(group))) }}
       </button>
     </div>
-    <p aria-live="polite">
+    <p aria-live="polite" aria-atomic="true">
       {{ selected || 'All charges' }} · {{ visible.length }} lines ·
       {{ money(total(visible)) }}
     </p>
-    <div ref="host"></div>
+    <div ref="host" class="grid-host"></div>
+    <p v-if="withCredit">C-204 reverses the $24 charge for S-204.</p>
     <p v-if="failed" role="alert">
       Could not load the grid. The full statement is still available.
     </p>
@@ -116,6 +117,9 @@ function download() {
   border-radius: 12px;
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
+}
+.grid-host {
+  min-width: 0;
 }
 header,
 .tools,
@@ -143,6 +147,7 @@ select {
   color: var(--vp-c-text-1);
   border: 1px solid var(--vp-c-divider);
   border-radius: 6px;
+  min-height: 44px;
   cursor: pointer;
   padding: 0.35rem 0.65rem;
   font: inherit;

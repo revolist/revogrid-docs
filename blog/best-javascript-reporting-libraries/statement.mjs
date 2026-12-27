@@ -32,6 +32,9 @@ export function statementHtml(rows) {
     return node;
   }
   add(doc.head, 'meta').setAttribute('charset', 'utf-8');
+  const viewport = add(doc.head, 'meta');
+  viewport.name = 'viewport';
+  viewport.content = 'width=device-width, initial-scale=1';
   add(
     doc.head,
     'style',
@@ -42,6 +45,10 @@ export function statementHtml(rows) {
     table { width: 100%; border-collapse: collapse; }
     th, td { padding: .5em 0; border-bottom: 1px solid #ddd; text-align: left; }
     th:last-child, td:last-child, p { text-align: right; font-variant-numeric: tabular-nums; }
+    @media screen and (max-width: 25rem) {
+      section { padding: .5rem; }
+      table { font-size: .85rem; }
+    }
     @media print { section + section { border: 0; } }
   `,
   );
@@ -65,6 +72,8 @@ export function statementHtml(rows) {
       for (const cell of [row.id, row.team, row.service, money(row.cents)])
         add(tr, 'td', cell);
     }
+    if (lines.some((line) => line.id === credit.id))
+      add(page, 'small', 'C-204 credits shipment S-204.');
     add(page, 'p', `Page subtotal ${money(total(lines))}`);
     if (i + size >= rows.length)
       add(page, 'p', `Amount due ${money(total(rows))}`);

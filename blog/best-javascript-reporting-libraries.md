@@ -12,8 +12,8 @@ tags:
   - Report designer
   - PDF
   - Embedded analytics
-image: /blog/pivot.png
-imageAlt: RevoGrid Pivot analytics preview
+image: /blog/best-javascript-reporting-libraries.png
+imageAlt: "The filtered Express charges total $81 while the full statement includes $156"
 outline: deep
 ---
 
@@ -23,31 +23,40 @@ import ParcelReport from './best-javascript-reporting-libraries/ParcelReport.vue
 
 # Best JavaScript Reporting Libraries in 2027
 
-A parcel carrier asks for a billing report. The customer needs a statement they can print and file. The operations team wants to click **Express**, find an incorrect charge and check whether a credit changed the balance. Both teams need the same numbers. They need different software to work with them.
+The best JavaScript reporting library depends on who controls the layout and where the report runs. **ActiveReportsJS** embeds a visual designer in the browser. **Bold Reports** is a starting point for existing RDL templates. **Stimulsoft Reports.JS** can render a report in a Node.js batch job. **pdfmake** lets developers define a PDF in code. **RevoGrid Pivot** lets users explore the records behind a subtotal.
 
-For browser-based layout design, start with **ActiveReportsJS**. For existing RDL templates, try **Bold Reports**. For a designer paired with a Node.js rendering job, look at **Stimulsoft Reports.JS**. For a PDF maintained in code, try **pdfmake**. For interactive analysis inside a data grid, try **RevoGrid Pivot**.
+Consider a parcel carrier. A customer needs a printable statement. An operator investigating a disputed charge needs to isolate express shipments. What happens if the operator prints the bill while that filter is active?
 
 RevoGrid publishes this guide and develops one of the five products. We reviewed the vendors' documentation on December 27, 2026 for teams choosing a library for 2027. The example below demonstrates the requirements. We haven't benchmarked the five engines against each other.
 
-## Run the same charges through two reports {#parcel-billing}
+## Try an interactive billing report and print the statement {#parcel-billing}
 
 Select **Express** to see the three charges behind $105. Apply the credit for S-204. Express falls to $81, while the full statement falls from $180 to $156. Leave Express selected and download the HTML file. Open it in your browser and choose Print to see the page breaks.
 
 <ParcelReport />
 
-The file should contain all eight lines. The first page ends at $90.50. The second page adds $65.50, including the credit, and shows the final amount due once. If a customer received a bill for $81, a temporary selection in the analysis screen would have changed the invoice.
+Check the downloaded statement against these figures after applying the credit.
+
+| Scope | Lines | Amount |
+| --- | ---: | ---: |
+| Express selection | 4 | $81.00 |
+| Printed page 1, S-201 through S-204 | 4 | $90.50 |
+| Printed page 2, S-205 through S-207 and C-204 | 4 | $65.50 |
+| **Amount due** | **8** | **$156.00** |
+
+Printing the selected rows alone would leave out $75 in Ground charges. The statement includes both services and shows the amount due once, on the last page.
 
 The demo uses [RevoGrid Core](/guide/) for the read-only detail grid. The example code groups the rows, sums integer cents and creates a standalone HTML document with four short lines per page. Your browser handles printing. A production template has to handle long descriptions, different fonts and variable row heights.
 
 [Read the demo source](https://github.com/revolist/revogrid-docs/tree/main/blog/best-javascript-reporting-libraries) to see how the statement keeps its own list of charges.
 
-## Compare the five reporting libraries
+## Compare JavaScript reporting libraries by deployment and workflow
 
-| Library | Who changes the report? | What to bring to a proof of concept |
+| Library | Who changes the report? | First report to test |
 | --- | --- | --- |
 | ActiveReportsJS | A report author using a visual designer in the browser | A preprinted form with a fixed address window and overflowing line items |
-| Bold Reports | A team maintaining Report Definition Language (RDL) files | An existing report with parameters, expressions and a subreport |
-| Stimulsoft Reports.JS | A designer working with a team running a Node.js job | A template that must work in the browser and in a scheduled batch |
+| Bold Reports | A team maintaining Report Definition Language (RDL) files through a server-side Web API | An existing report with parameters, expressions and a subreport |
+| Stimulsoft Reports.JS | A report designer sharing templates with a Node.js worker | A template that must work in the browser and in a scheduled batch |
 | pdfmake | Developers maintaining a PDF document definition | A long table, custom fonts and a final totals block |
 | RevoGrid Pivot | Analysts regrouping data inside the application | A disputed subtotal, its source records and a complete export |
 
@@ -61,17 +70,17 @@ Try the longest customer name and enough shipments to force a continuation page.
 
 If your organization already owns hundreds of reports, start with the hardest one to migrate. The [JavaScript report designer](https://help.boldreports.com/embedded-reporting/javascript-reporting/report-designer/designer-guide/) edits RDL reports. Its [service configuration](https://help.boldreports.com/embedded-reporting/faq/difference-between-report-service-url-and-report-server-url/) distinguishes the Web API that processes requests from the report server that stores reports.
 
-Budget time to deploy the service and test data access. Run the same parameter set through the original system and the new viewer. Compare page count, subreport totals, missing images and expression results. Check [community license eligibility](https://www.boldreports.com/community-license/) before assuming a free deployment.
+Budget time to deploy the Web API even if you already run a report server. Run the same parameter set through the original system and the new viewer. Compare page count, subreport totals, missing images and expression results. Check [community license eligibility](https://www.boldreports.com/community-license/) before assuming a free deployment.
 
 ### Stimulsoft Reports.JS for browser previews and Node.js batches
 
-A customer previews one statement online. At midnight a worker generates the month's statements for every account. [Stimulsoft Reports.JS](https://www.stimulsoft.com/en/products/reports-js) supplies report design, viewing and export tools and supports rendering in Node.js. This makes it a useful candidate when both paths need to consume the same template.
+A customer previews one statement online. At midnight a worker generates the month's statements for every account. [Stimulsoft Reports.JS](https://www.stimulsoft.com/en/products/reports-js) supplies report design, viewing and export tools and supports [rendering a PDF in Node.js](https://www.stimulsoft.com/en/samples/reports-js/nodejs/exporting-a-report-to-pdf). This makes it a useful candidate when both paths need to consume the same template.
 
 Run the worker with the actual container fonts and locale. Check the last line on each page against the browser preview. Your application still needs to decide when to run the batch, how to retry failures and where to store the files. Review the [developer licensing options](https://www.stimulsoft.com/en/documentation/compare-embedded-vs-cloud) with the team that will maintain those jobs.
 
 ### pdfmake for PDFs maintained in code
 
-For a fixed statement that changes twice a year, an [MIT-licensed library](https://github.com/bpampuch/pdfmake/blob/master/LICENSE) and a versioned template may cover the whole job. With [pdfmake tables](https://pdfmake.github.io/docs/document-definition-object/tables/), you can repeat a header across pages and keep a row together when it fits.
+For a fixed statement that changes twice a year, an [MIT-licensed library](https://github.com/bpampuch/pdfmake/blob/master/LICENSE) and a versioned template may cover the whole job. With [pdfmake tables](https://pdfmake.github.io/docs/0.1/document-definition-object/tables/), you can repeat a header across pages and keep a row together when it fits.
 
 This function returns a document definition for the same parcel data. Each input record has an ID, a service name and a signed amount in cents.
 
@@ -108,7 +117,7 @@ The example leaves pagination to pdfmake. Add rows until the total lands alone o
 
 If the operations team regularly asks new questions, a fixed list of report parameters may become expensive to maintain. With [RevoGrid Pivot](/pivot/), a user can regroup charges by service or team and [drill through a value](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) to its source records. The commercial Pivot plugin handles report interactions that the small Core example above implements by hand.
 
-Test export scope early. The [local CSV and XLSX writers](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) capture the loaded logical report. If the backend sent only one window, it must also provide a way to export the complete result. A customer who needs a precise printed layout may still need a separate document renderer.
+Check what “full export” means before using it for billing. The [local CSV and XLSX writers](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) export the loaded report, which may contain only one window of server data. With backend support, `pivot.exportFullReport('xlsx', options)` fetches the complete **filtered** report. An Express filter still excludes Ground. Generate the statement from the account’s approved charges for the billing period, independently of the analyst’s filters.
 
 For a closer look at analytical components, see the [JavaScript pivot table comparison](/blog/best-js-pivot-in-2026).
 
