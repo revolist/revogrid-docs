@@ -1,0 +1,18 @@
+{
+  "rows": [
+    {
+      "uniqueName": "Region"
+    }
+  ],
+  "columns": [
+    {
+      "uniqueName": "[Measures]"
+    }
+  ],
+  "measures": [
+    {
+      "uniqueName": "Amount",
+      "aggregation": "average"
+    }
+  ]
+}

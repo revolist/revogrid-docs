@@ -30,6 +30,11 @@ function singleField(fields, name, keys = ['uniqueName']) {
 }
 
 export function mapInvoiceSlice(slice, region) {
+  if (slice?.rows?.[0] && Object.hasOwn(slice.rows[0], 'filter')) {
+    throw new Error(
+      'Unsupported mapping: rows[0].filter requires a member filter.',
+    );
+  }
   if (
     !['billing', 'delivery'].includes(region) ||
     !hasKeys(slice, ['rows', 'columns', 'measures']) ||
@@ -66,17 +71,31 @@ export function mapInvoiceSlice(slice, region) {
   };
 }
 
-export function fixture(aggregation, region) {
-  const slice = {
-    rows: [{ uniqueName: 'Region' }],
+export function invoiceSlice(aggregation, northOnly = false) {
+  return {
+    rows: [
+      northOnly
+        ? { uniqueName: 'Region', filter: { members: ['region.[north]'] } }
+        : { uniqueName: 'Region' },
+    ],
     columns: [{ uniqueName: '[Measures]' }],
     measures: [{ uniqueName: 'Amount', aggregation }],
   };
+}
+
+export function fixture(aggregation, region) {
+  const slice = invoiceSlice(aggregation);
   return { slice, report: mapInvoiceSlice(slice, region) };
 }
 
 export async function reconcile(aggregation, region) {
-  const { report } = fixture(aggregation, region);
+  return reconcileSlice(invoiceSlice(aggregation), region);
+}
+
+// Only the three sample invoices and their approved totals are in scope.
+export async function reconcileSlice(slice, region) {
+  const report = mapInvoiceSlice(slice, region);
+  const aggregation = slice.measures[0].aggregation;
   const { createPivotController } = await import('@revolist/pivot/headless');
   const controller = createPivotController({
     report,

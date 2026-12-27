@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "uniqueName": "Region",
+      "filter": {
+        "members": [
+          "region.[north]"
+        ]
+      }
+    }
+  ],
+  "columns": [
+    {
+      "uniqueName": "[Measures]"
+    }
+  ],
+  "measures": [
+    {
+      "uniqueName": "Amount",
+      "aggregation": "sum"
+    }
+  ]
+}

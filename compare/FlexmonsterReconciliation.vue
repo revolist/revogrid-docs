@@ -1,39 +1,56 @@
 <script setup>
 import { computed, ref, watch } from 'vue';
-import { fixture, invoices, reconcile } from './flexmonster-reconciliation.mjs';
+import {
+  invoiceSlice,
+  invoices,
+  mapInvoiceSlice,
+  reconcileSlice,
+} from './flexmonster-reconciliation.mjs';
 
 const region = ref('delivery');
 const aggregation = ref('sum');
 const rows = ref([]);
-const error = ref(false);
+const error = ref('');
+const northOnly = ref(false);
+const slice = computed(() => invoiceSlice(aggregation.value, northOnly.value));
+const csv =
+  'data:text/csv;charset=utf-8,' +
+  encodeURIComponent(
+    [
+      'id,billing,delivery,amount',
+      ...invoices.map(({ id, billing, delivery, amount }) =>
+        [id, billing, delivery, amount].join(','),
+      ),
+    ].join('\r\n'),
+  );
 const differences = computed(
   () => rows.value.filter((row) => row.delta).length,
 );
-const mapping = computed(() => fixture(aggregation.value, region.value));
+const mapping = computed(() => ({
+  slice: slice.value,
+  report: northOnly.value ? null : mapInvoiceSlice(slice.value, region.value),
+}));
 const usd = new Intl.NumberFormat('en-US', {
   style: 'currency',
   currency: 'USD',
   maximumFractionDigits: 0,
 });
 const started = ref(false);
-watch(
-  [aggregation, region, started],
-  async ([operation, field], _, onCleanup) => {
-    if (!started.value) return;
-    let stale = false;
-    onCleanup(() => {
-      stale = true;
-    });
-    rows.value = [];
-    error.value = false;
-    try {
-      const result = await reconcile(operation, field);
-      if (!stale) rows.value = result;
-    } catch {
-      if (!stale) error.value = true;
-    }
-  },
-);
+watch([slice, region, started], async ([input, field], _, onCleanup) => {
+  if (!started.value) return;
+  let stale = false;
+  onCleanup(() => {
+    stale = true;
+  });
+  rows.value = [];
+  error.value = '';
+  try {
+    const result = await reconcileSlice(input, field);
+    if (!stale) rows.value = result;
+  } catch (cause) {
+    if (!stale) error.value = cause.message;
+  }
+});
 </script>
 
 <template>
@@ -54,11 +71,19 @@ watch(
         </select>
       </label>
     </div>
+    <label class="filter">
+      <input type="checkbox" v-model="northOnly" @change="started = true" />
+      Try a North-only Flexmonster filter
+    </label>
     <button type="button" v-if="!started" @click="started = true">
       Run comparison
     </button>
     <p v-else role="status">
-      <template v-if="error"
+      <template v-if="error && northOnly">
+        Migration stopped. {{ error }} Ignoring it would include South. Clear
+        the checkbox to return to the unfiltered example.
+      </template>
+      <template v-else-if="error"
         >Could not verify the report. Reload the page to retry.</template
       >
       <template v-else-if="!rows.length">Calculating invoice amounts…</template>
@@ -117,6 +142,9 @@ watch(
           </tr>
         </tbody>
       </table>
+      <a :href="csv" download="invoices.csv"
+        >Download the three invoices (CSV)</a
+      >
     </details>
     <details>
       <summary>Compare the Flexmonster slice and RevoGrid report</summary>
@@ -156,6 +184,15 @@ label {
   font-size: 0.85rem;
   font-weight: 600;
 }
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.filter input {
+  accent-color: var(--vp-c-brand-1);
+}
 select {
   appearance: auto;
   font: inherit;
@@ -173,7 +210,7 @@ summary {
   padding: 0.4rem 0;
   color: var(--vp-c-brand-1);
 }
-:is(select, summary, pre):focus-visible {
+:is(input, select, summary, pre):focus-visible {
   outline: 2px solid var(--vp-c-brand-1);
 }
 table {

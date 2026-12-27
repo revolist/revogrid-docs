@@ -82,3 +82,34 @@ test('rejects unsupported slice features instead of silently dropping them', () 
     );
   }
 });
+
+test('replays the saved 2.9.145 slices and stops on a North-only report', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const { invoiceSlice, reconcileSlice } =
+    await import('../../../compare/flexmonster-reconciliation.mjs');
+  const read = async (name) =>
+    JSON.parse(
+      await readFile(
+        new URL(
+          `../../../public/compare/flexmonster/${name}.json`,
+          import.meta.url,
+        ),
+        'utf8',
+      ),
+    );
+  for (const operation of ['sum', 'average']) {
+    const slice = await read(operation);
+    assert.deepEqual(invoiceSlice(operation), slice);
+    const result = await reconcileSlice(slice, 'billing');
+    assert.deepEqual(
+      result.map((row) => row.delta),
+      [0, 0, 0],
+    );
+  }
+  const filtered = await read('filtered');
+  assert.deepEqual(invoiceSlice('sum', true), filtered);
+  await assert.rejects(
+    reconcileSlice(filtered, 'billing'),
+    /rows\[0\]\.filter/,
+  );
+});
