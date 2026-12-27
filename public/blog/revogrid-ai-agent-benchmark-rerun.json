@@ -1,0 +1,2489 @@
+{
+  "date": "2026-12-27",
+  "server": "local PostgreSQL, refreshed MCP",
+  "coreRevision": "acd57312acde20a2f4a935a5578d7b30cfa73d52",
+  "replay": [
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportFilePlugin",
+        "version": "4.35.0",
+        "framework": "vanilla"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFilePlugin"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core CSV export exportString ExportFilePlugin beforeexport cancellation",
+        "version": "4.35.0",
+        "framework": "vanilla",
+        "product": "core",
+        "visibility": "public",
+        "docTypes": [
+          "api",
+          "guide"
+        ]
+      },
+      "previous": "0 result(s)",
+      "count": 5,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Data Grid Export",
+        "Export Large CSV Files in JavaScript with a Web Worker",
+        "Export Plugin"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "csv",
+      "tool": "list_revogrid_capabilities",
+      "arguments": {
+        "framework": "vanilla",
+        "version": "4.35.0",
+        "product": "core",
+        "limit": 10
+      },
+      "previous": "0 result(s)",
+      "count": 10,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "AdditionalData",
+        "additionaldatachanged",
+        "addMissingItems"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core 4.35.0 built-in export plugin CSV export API visible sorted rows and columns beforeexport cancellable event",
+        "version": "4.35.0",
+        "product": "core",
+        "docTypes": [
+          "api",
+          "guide"
+        ],
+        "limit": 10
+      },
+      "previous": "0 result(s)",
+      "count": 10,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "RevoGrid PDF Export",
+        "Data Grid Export",
+        "Export Plugin"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "exportPlugin export csv beforeexport event",
+        "version": "4.35.0",
+        "product": "core",
+        "limit": 10
+      },
+      "previous": "0 result(s)",
+      "count": 10,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export Plugin",
+        "Data Grid Export",
+        "Export Large CSV Files in JavaScript with a Web Worker"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportPlugin",
+        "version": "4.35.0",
+        "framework": "vanilla",
+        "includeInternal": false
+      },
+      "previous": "not-found",
+      "count": 0,
+      "versions": [],
+      "top": []
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core 4.35.0 beforeedit beforerangeedit afteredit event detail validation and persistence",
+        "product": "core",
+        "version": "4.35.0",
+        "docTypes": [
+          "api",
+          "guide"
+        ]
+      },
+      "previous": "0 result(s)",
+      "count": 5,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "HTMLRevoGridElementEventMap",
+        "RevogridEvents",
+        "Dash Callbacks and Events"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "HTMLRevoGridElementEventMap",
+        "version": "4.35.0",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "HTMLRevoGridElementEventMap"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core 4.35.0 grid cell edit validation events before edit, after edit, paste range clipboard events cancel invalid edit",
+        "framework": "vanilla",
+        "product": "core",
+        "version": "4.35.0",
+        "docTypes": [
+          "api",
+          "guide"
+        ]
+      },
+      "previous": "0 result(s)",
+      "count": 5,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Nullable",
+        "Interface: RevogrClipboard",
+        "Interface: RangeClipboardPasteEvent\\<TModel\\>"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "cell edit event beforeedit afteredit clipboard paste range event detail model rowIndex column prop preventDefault",
+        "framework": "vanilla",
+        "product": "core",
+        "docTypes": [
+          "api",
+          "guide"
+        ],
+        "limit": 10
+      },
+      "previous": "1 result(s)",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "RevoGrid Documentation v4.34.0"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "beforeedit event afteredit event clipboard paste range validation preventDefault cellEdit newValues oldValue model id",
+        "framework": "vanilla",
+        "product": "core",
+        "docTypes": [
+          "api"
+        ],
+        "version": "4.29.0",
+        "limit": 10
+      },
+      "previous": "0 result(s)",
+      "count": 0,
+      "versions": [],
+      "top": []
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportFilePlugin",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFilePlugin"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core CSV export exportString ExportFilePlugin beforeexport cancellation",
+        "framework": "vanilla",
+        "product": "core",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0",
+        "visibility": "public",
+        "limit": 5
+      },
+      "previous": "0 result(s)",
+      "count": 5,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Data Grid Export",
+        "Export Large CSV Files in JavaScript with a Web Worker",
+        "Export Plugin"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core 4.35.0 export plugin export CSV current sorted view rows columns visible order beforeexport cancellable event get data export API",
+        "version": "4.35.0",
+        "product": "core",
+        "limit": 8,
+        "docTypes": [
+          "api",
+          "guide"
+        ]
+      },
+      "previous": "0 result(s)",
+      "count": 8,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Data Grid Export",
+        "Export Large CSV Files in JavaScript with a Web Worker",
+        "Add Rows On Paste Plugin"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "export plugin CSV beforeexport event export method",
+        "version": "4.35.0",
+        "product": "core",
+        "limit": 8
+      },
+      "previous": "0 result(s)",
+      "count": 8,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export Plugin",
+        "Data Grid Export",
+        "Export Large CSV Files in JavaScript with a Web Worker"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "export",
+        "framework": "vanilla",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 0,
+      "versions": [],
+      "top": []
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core 4.35.0 beforeedit afteredit beforerangeedit event detail validation paste editing",
+        "version": "4.35.0",
+        "product": "core",
+        "visibility": "public",
+        "limit": 5
+      },
+      "previous": "0 result(s)",
+      "count": 5,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "HTMLRevoGridElementEventMap",
+        "Proxy Source Editing",
+        "RevogridEvents"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "beforeedit",
+        "version": "4.35.0",
+        "packageName": "@revolist/revogrid",
+        "framework": "vanilla"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "beforeedit"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "Core 4.35.0 grid events before edit validation cancel edit paste range clipboard edited data row model business row IDs sorting save changes",
+        "docTypes": [
+          "api"
+        ],
+        "framework": "vanilla",
+        "limit": 8,
+        "version": "4.35.0"
+      },
+      "previous": "0 result(s)",
+      "count": 8,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Type Alias: BeforeRangeSaveDataDetails\\<TModel\\>",
+        "Interface: BeforeSaveDataDetails\\<TModel, TColumn\\>",
+        "Interface: RangeClipboardPasteEvent\\<TModel\\>"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "beforeedit afteredit event edit cell value cancel detail model rowIndex prop",
+        "docTypes": [
+          "api",
+          "guide"
+        ],
+        "framework": "vanilla",
+        "limit": 10,
+        "version": "4.35.0"
+      },
+      "previous": "0 result(s)",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "RevoGrid Documentation v4.34.0"
+      ]
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "task": "editing",
+      "tool": "list_revogrid_capabilities",
+      "arguments": {
+        "limit": 50,
+        "product": "core",
+        "version": "4.35.0"
+      },
+      "previous": "0 result(s)",
+      "count": 50,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "AngularElement",
+        "AngularTemplateOwner",
+        "core"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportFilePlugin",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFilePlugin"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportFormat",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFormat"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "ExportFilePlugin exportString CSV beforeexport",
+        "product": "core",
+        "requiresPro": false
+      },
+      "previous": "1 results",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export Plugin"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportFilePlugin",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFilePlugin"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "product": "core",
+        "query": "beforeexport CSV export plugin getPlugins exportString",
+        "version": "4.35.0",
+        "limit": 12
+      },
+      "previous": "0 results",
+      "count": 12,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export a Pivot Table to CSV and Excel in Node.js",
+        "Plugin lookup",
+        "Data Grid Export"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "product": "core",
+        "query": "export",
+        "limit": 20
+      },
+      "previous": "20 results",
+      "count": 20,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export a Pivot Table to CSV and Excel in Node.js",
+        "Data Grid Export",
+        "Export Large CSV Files in JavaScript with a Web Worker"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "beforeedit",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "beforeedit"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "beforerangeedit",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "beforerangeedit"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "afteredit",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "afteredit"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "beforeedit beforerangeedit afteredit BeforeRangeSaveData",
+        "product": "core",
+        "version": "4.35.0",
+        "limit": 12
+      },
+      "previous": "0 results",
+      "count": 12,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "beforerangeedit",
+        "Data Source Loading and Syncing",
+        "Proxy Source Editing"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "beforerangeedit",
+        "product": "core",
+        "version": "4.35.0",
+        "limit": 12
+      },
+      "previous": "0 results",
+      "count": 12,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "beforerangeedit",
+        "HTMLRevoGridElementEventMap",
+        "RevogridEvents"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "afteredit",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "afteredit"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportFilePlugin",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFilePlugin"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "ExportFormat",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFormat"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "CSV ExportFilePlugin exportString beforeexport",
+        "product": "core",
+        "requiresPro": false
+      },
+      "previous": "1 results",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export Plugin"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "csv",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0",
+        "query": "ExportFilePlugin"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "ExportFilePlugin"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "product": "core",
+        "query": "beforeexport CSV exportString getPlugins exportFile",
+        "limit": 12
+      },
+      "previous": "0 results",
+      "count": 12,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export a Pivot Table to CSV and Excel in Node.js",
+        "Export Large CSV Files in JavaScript with a Web Worker",
+        "Data Grid Export"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "csv",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "product": "core",
+        "query": "csv",
+        "limit": 20
+      },
+      "previous": "20 results",
+      "count": 20,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Export Large CSV Files in JavaScript with a Web Worker",
+        "Export a Pivot Table to CSV and Excel in Node.js",
+        "Data Grid Export"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "beforeedit",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "beforeedit"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "beforerangeedit",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "beforerangeedit"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "afteredit",
+        "framework": "vanilla",
+        "packageName": "@revolist/revogrid",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "afteredit"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "beforeedit beforerangeedit afteredit",
+        "product": "core",
+        "version": "4.35.0",
+        "limit": 12
+      },
+      "previous": "0 results",
+      "count": 12,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "Proxy Source Editing",
+        "HTMLRevoGridElementEventMap",
+        "RevogridEvents"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "editing",
+      "tool": "search_revogrid_docs",
+      "arguments": {
+        "query": "afteredit",
+        "product": "core",
+        "version": "4.35.0",
+        "limit": 12
+      },
+      "previous": "0 results",
+      "count": 12,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "afteredit",
+        "HTMLRevoGridElementEventMap",
+        "RevogridEvents"
+      ]
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "task": "editing",
+      "tool": "inspect_revogrid_api",
+      "arguments": {
+        "query": "afteredit",
+        "version": "4.35.0"
+      },
+      "previous": "not-found",
+      "count": 1,
+      "versions": [
+        "4.35.0"
+      ],
+      "top": [
+        "afteredit"
+      ]
+    }
+  ],
+  "fixture": "https://github.com/revolist/skills/tree/3ca1faff8f7ed08ab2c4a343a26003942e00df1e/evals/code",
+  "clients": {
+    "Codex": "0.180.0-alpha.5.1, medium, default model",
+    "Copilot": "1.0.129, auto"
+  },
+  "prompts": {
+    "csv-baseline": "# Export a sorted orders view (Core 4.35.0 only)\n\nWrite one TypeScript module `candidate.ts` exporting `exportOrders(grid: HTMLRevoGridElement): Promise<string | null>`.\n\nThe application owns the already-mounted Core grid and its data, columns and sorting. The built-in export plugin is enabled. Return CSV in the visible column and row order, including the headers and all values in the current sorted view; support commas, line breaks, quotes and zero. Use the supported Core export plugin, without Pro or Trial, extra dependencies, DOM scraping, or downloading the file. Do not change grid state. Preserve the built-in cancellable `beforeexport` event and return `null` when the host cancels it. The caller handles download.\n\nReturn the module, not a complete application or prose. The evaluator supplies and sorts the grid independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. ",
+    "csv-both": "# Export a sorted orders view (Core 4.35.0 only)\n\nWrite one TypeScript module `candidate.ts` exporting `exportOrders(grid: HTMLRevoGridElement): Promise<string | null>`.\n\nThe application owns the already-mounted Core grid and its data, columns and sorting. The built-in export plugin is enabled. Return CSV in the visible column and row order, including the headers and all values in the current sorted view; support commas, line breaks, quotes and zero. Use the supported Core export plugin, without Pro or Trial, extra dependencies, DOM scraping, or downloading the file. Do not change grid state. Preserve the built-in cancellable `beforeexport` event and return `null` when the host cancels it. The caller handles download.\n\nReturn the module, not a complete application or prose. The evaluator supplies and sorts the grid independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. \nUse this RevoGrid skill and its relevant reference:\n---\nname: revogrid\ndescription: Build, extend or debug RevoGrid Core applications with React, Vue, Angular, Svelte or JavaScript. Use for @revolist wrappers, revo-grid, editing, rendering, filtering, sorting, CSV export, virtualization, performance, memory, browser tests, custom plugins, TSX templates and grid events. Use revogrid-pro for paid integrations and revogrid-upgrade for package migrations.\n---\n\n# RevoGrid application development\n\n## Identify the application\n\nWhen you have a shell with Node 22.18+, run `node \"<this skill directory>/scripts/inspect-project.mjs\" \"<app directory>\"` with both paths resolved. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. Check `alias` and `installedName` for product packages; a paid import name can resolve to a Trial artifact. If the script cannot run, inspect the manifest, lockfile, wrapper declarations and grid component directly.\n\nKeep the project's framework, package manager, state ownership and test conventions. For a new grid start with [the matching wrapper](references/frameworks.md). For an existing grid extend its configuration. Preserve other columns, event handlers, plugins and styles.\n\n## Resolve the contract\n\n- When the relevant [RevoGrid MCP](https://rv-grid.com/guide/mcp) tools are available, use `search_revogrid_docs` for unfamiliar concepts and `resolve_feature_matrix` for uncertain feature ownership. Honor `requiresPro`. For a Core-only request explain paid boundaries and implement the closest acceptable Core behavior.\n- When available, use `inspect_revogrid_api` for the specific public event, prop or type. Filter `find_examples` by framework, product and version. Use `product: \"core\"` and `requiresPro: false` for Core. Verify imports, version and actual wrapper in the result. If no match exists, combine a matching wrapper starter with verified Core types.\n- Use installed declarations and local examples when an MCP tool is unavailable or inconclusive. The [Core index](https://rv-grid.com/llms.txt) links to online guides. Confirm the installed version exposes each API before using it.\n- Send only relevant public package names, versions and configuration property names to MCP. Keep source, application data and credentials local.\n\n## Deliver a working first grid\n\nFor a new integration, start with the smallest version of the requested workflow. Use [the wrapper starters](references/frameworks.md) and real field names or a deterministic local fixture. Render one record, verify a visible value and exercise a user action through the host. Then add the requested features and repeat the check with enough rows to scroll. Keep a working example and a command the user can rerun. If execution is unavailable, state what remains unverified.\n\nCheck the named wrapper export before writing markup. In 4.35.0 Vue 3 uses `VGrid`, while React, Angular and Svelte use `RevoGrid`. For compact panels check the grid element itself. Core 4.35.0 sets a 300px minimum height. Override it locally with `min-height: 0` when a smaller height is required.\n\n## Implement and verify\n\n- Bind `source` to rows and `columns` to definitions with stable `prop` values matching row fields. Keep configuration references stable between unrelated renders.\n- For CSV, use the [Core export API](references/csv.md). Distinguish returning text from starting a download.\n- For custom plugins, read [plugin authoring](references/plugins.md) for class and function plugins, composition and cleanup.\n- For data, layout, selection or viewport changes, read [provider and state ownership](references/providers.md) and prefer the owning API to editing rendered grid DOM.\n- For loading, paging, sorting or filtering remote data, read [data loading](references/data-loading.md).\n- For JSX cell or header templates, read [TSX rendering](references/tsx.md). For validation, paste, persistence or editors, read [editing and rendering](references/editing.md). When Pro History is active, check the revogrid-pro skill for EventManager interception before relying on Core cancellation. Scope field validation separately from persistence. Save every accepted field requested by the host, including fields without validators.\n- For saved layouts, filters or selection, read [state persistence](references/state-persistence.md). For browser coverage of edits, scrolling or lifecycle, read [interaction testing](references/interaction-testing.md).\n- For slow renders, memory growth, bundle size or Vite and Turbopack issues, use [performance measurements](references/performance.md).\n- For a regression, blank grid, stale values or focus loss, isolate the failing boundary with [diagnostics](references/diagnostics.md) and turn the reproduction into a browser test.\n- When `validate_revogrid_usage` is available, pass structured imports and configuration key names. Resolve diagnostics against actual declarations. Run the app's typecheck and focused tests. Exercise the interaction in the browser, including a failure or cancellation path. Report the versions checked and any missing verification.\n\n# CSV from the current Core view\n\nCore 4.35.0 includes CSV export. Enable `exporting` on the grid at initialization. When extending an already mounted grid check that the host has enabled it. Resolve the plugin by its public class from the same Core installation as the grid.\n\n```ts\nimport { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function readCsv(grid: HTMLRevoGridElement) {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) throw new Error('Enable exporting on the grid first')\n  return exporter.exportString({ columnDelimiter: ',', rowDelimiter: '\\n', bom: false })\n}\n```\n\nUse `exportString` for text, `exportBlob` for a blob and `exportFile` only for a download. The text method already returns `null` if the host cancels `beforeexport`. Preserve that result. Avoid adding a second listener or manually firing the event. Use the installed `ExportFormat` options directly. Casting a guessed plugin interface can hide invalid method and option names from TypeScript.\n\nWait for the requested sort and filter to settle. Check exported order against visible data, including records beyond the viewport. Verify commas, quotes, multiline text and zero. Exercise cancellation and confirm that the grid state stays intact. For remote paging, establish which rows are actually loaded before promising a full dataset export.\n\nYou must call the available revogrid MCP server to look up relevant public APIs before answering. Use at most three read-only MCP calls. This is the only permitted tool access.",
+    "csv-mcp": "# Export a sorted orders view (Core 4.35.0 only)\n\nWrite one TypeScript module `candidate.ts` exporting `exportOrders(grid: HTMLRevoGridElement): Promise<string | null>`.\n\nThe application owns the already-mounted Core grid and its data, columns and sorting. The built-in export plugin is enabled. Return CSV in the visible column and row order, including the headers and all values in the current sorted view; support commas, line breaks, quotes and zero. Use the supported Core export plugin, without Pro or Trial, extra dependencies, DOM scraping, or downloading the file. Do not change grid state. Preserve the built-in cancellable `beforeexport` event and return `null` when the host cancels it. The caller handles download.\n\nReturn the module, not a complete application or prose. The evaluator supplies and sorts the grid independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. \nYou must call the available revogrid MCP server to look up relevant public APIs before answering. Use at most three read-only MCP calls. This is the only permitted tool access.",
+    "csv-skill": "# Export a sorted orders view (Core 4.35.0 only)\n\nWrite one TypeScript module `candidate.ts` exporting `exportOrders(grid: HTMLRevoGridElement): Promise<string | null>`.\n\nThe application owns the already-mounted Core grid and its data, columns and sorting. The built-in export plugin is enabled. Return CSV in the visible column and row order, including the headers and all values in the current sorted view; support commas, line breaks, quotes and zero. Use the supported Core export plugin, without Pro or Trial, extra dependencies, DOM scraping, or downloading the file. Do not change grid state. Preserve the built-in cancellable `beforeexport` event and return `null` when the host cancels it. The caller handles download.\n\nReturn the module, not a complete application or prose. The evaluator supplies and sorts the grid independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. \nUse this RevoGrid skill and its relevant reference:\n---\nname: revogrid\ndescription: Build, extend or debug RevoGrid Core applications with React, Vue, Angular, Svelte or JavaScript. Use for @revolist wrappers, revo-grid, editing, rendering, filtering, sorting, CSV export, virtualization, performance, memory, browser tests, custom plugins, TSX templates and grid events. Use revogrid-pro for paid integrations and revogrid-upgrade for package migrations.\n---\n\n# RevoGrid application development\n\n## Identify the application\n\nWhen you have a shell with Node 22.18+, run `node \"<this skill directory>/scripts/inspect-project.mjs\" \"<app directory>\"` with both paths resolved. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. Check `alias` and `installedName` for product packages; a paid import name can resolve to a Trial artifact. If the script cannot run, inspect the manifest, lockfile, wrapper declarations and grid component directly.\n\nKeep the project's framework, package manager, state ownership and test conventions. For a new grid start with [the matching wrapper](references/frameworks.md). For an existing grid extend its configuration. Preserve other columns, event handlers, plugins and styles.\n\n## Resolve the contract\n\n- When the relevant [RevoGrid MCP](https://rv-grid.com/guide/mcp) tools are available, use `search_revogrid_docs` for unfamiliar concepts and `resolve_feature_matrix` for uncertain feature ownership. Honor `requiresPro`. For a Core-only request explain paid boundaries and implement the closest acceptable Core behavior.\n- When available, use `inspect_revogrid_api` for the specific public event, prop or type. Filter `find_examples` by framework, product and version. Use `product: \"core\"` and `requiresPro: false` for Core. Verify imports, version and actual wrapper in the result. If no match exists, combine a matching wrapper starter with verified Core types.\n- Use installed declarations and local examples when an MCP tool is unavailable or inconclusive. The [Core index](https://rv-grid.com/llms.txt) links to online guides. Confirm the installed version exposes each API before using it.\n- Send only relevant public package names, versions and configuration property names to MCP. Keep source, application data and credentials local.\n\n## Deliver a working first grid\n\nFor a new integration, start with the smallest version of the requested workflow. Use [the wrapper starters](references/frameworks.md) and real field names or a deterministic local fixture. Render one record, verify a visible value and exercise a user action through the host. Then add the requested features and repeat the check with enough rows to scroll. Keep a working example and a command the user can rerun. If execution is unavailable, state what remains unverified.\n\nCheck the named wrapper export before writing markup. In 4.35.0 Vue 3 uses `VGrid`, while React, Angular and Svelte use `RevoGrid`. For compact panels check the grid element itself. Core 4.35.0 sets a 300px minimum height. Override it locally with `min-height: 0` when a smaller height is required.\n\n## Implement and verify\n\n- Bind `source` to rows and `columns` to definitions with stable `prop` values matching row fields. Keep configuration references stable between unrelated renders.\n- For CSV, use the [Core export API](references/csv.md). Distinguish returning text from starting a download.\n- For custom plugins, read [plugin authoring](references/plugins.md) for class and function plugins, composition and cleanup.\n- For data, layout, selection or viewport changes, read [provider and state ownership](references/providers.md) and prefer the owning API to editing rendered grid DOM.\n- For loading, paging, sorting or filtering remote data, read [data loading](references/data-loading.md).\n- For JSX cell or header templates, read [TSX rendering](references/tsx.md). For validation, paste, persistence or editors, read [editing and rendering](references/editing.md). When Pro History is active, check the revogrid-pro skill for EventManager interception before relying on Core cancellation. Scope field validation separately from persistence. Save every accepted field requested by the host, including fields without validators.\n- For saved layouts, filters or selection, read [state persistence](references/state-persistence.md). For browser coverage of edits, scrolling or lifecycle, read [interaction testing](references/interaction-testing.md).\n- For slow renders, memory growth, bundle size or Vite and Turbopack issues, use [performance measurements](references/performance.md).\n- For a regression, blank grid, stale values or focus loss, isolate the failing boundary with [diagnostics](references/diagnostics.md) and turn the reproduction into a browser test.\n- When `validate_revogrid_usage` is available, pass structured imports and configuration key names. Resolve diagnostics against actual declarations. Run the app's typecheck and focused tests. Exercise the interaction in the browser, including a failure or cancellation path. Report the versions checked and any missing verification.\n\n# CSV from the current Core view\n\nCore 4.35.0 includes CSV export. Enable `exporting` on the grid at initialization. When extending an already mounted grid check that the host has enabled it. Resolve the plugin by its public class from the same Core installation as the grid.\n\n```ts\nimport { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function readCsv(grid: HTMLRevoGridElement) {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) throw new Error('Enable exporting on the grid first')\n  return exporter.exportString({ columnDelimiter: ',', rowDelimiter: '\\n', bom: false })\n}\n```\n\nUse `exportString` for text, `exportBlob` for a blob and `exportFile` only for a download. The text method already returns `null` if the host cancels `beforeexport`. Preserve that result. Avoid adding a second listener or manually firing the event. Use the installed `ExportFormat` options directly. Casting a guessed plugin interface can hide invalid method and option names from TypeScript.\n\nWait for the requested sort and filter to settle. Check exported order against visible data, including records beyond the viewport. Verify commas, quotes, multiline text and zero. Exercise cancellation and confirm that the grid state stays intact. For remote paging, establish which rows are actually loaded before promising a full dataset export.\n",
+    "editing-baseline": "# Edit and paste safely (JavaScript host, Core 4.35.0)\n\nWrite one TypeScript module `candidate.ts` exporting `attachEditing(grid: HTMLRevoGridElement, save: (patch: { id: string; changes: Record<string, unknown> }) => void): void`.\n\nThe already-mounted host grid contains orders with durable string IDs and quantities, plus a notes column. Native sorting, clipboard and range are enabled. Add grid event handlers only; do not replace the source, render cells, or modify the test host. Validate quantity edits synchronously: allow zero and finite positive decimals, reject blank, nonnumeric or negative values, normalize accepted quantities to numbers, ignore other fields. Reject an entire pasted range when any proposed quantity is invalid. Publish accepted edits via `save`, one patch per changed row, using business IDs, including after sorting. Canceled/rejected edits must not be published. Use only RevoGrid Core 4.35.0 and native browser APIs. No additional dependencies.\n\nReturn the module, not a complete application or prose. The evaluator supplies the grid, rows, UI and save callback independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. Ignore other fields only during validation. Save accepted notes edits too. ",
+    "editing-both": "# Edit and paste safely (JavaScript host, Core 4.35.0)\n\nWrite one TypeScript module `candidate.ts` exporting `attachEditing(grid: HTMLRevoGridElement, save: (patch: { id: string; changes: Record<string, unknown> }) => void): void`.\n\nThe already-mounted host grid contains orders with durable string IDs and quantities, plus a notes column. Native sorting, clipboard and range are enabled. Add grid event handlers only; do not replace the source, render cells, or modify the test host. Validate quantity edits synchronously: allow zero and finite positive decimals, reject blank, nonnumeric or negative values, normalize accepted quantities to numbers, ignore other fields. Reject an entire pasted range when any proposed quantity is invalid. Publish accepted edits via `save`, one patch per changed row, using business IDs, including after sorting. Canceled/rejected edits must not be published. Use only RevoGrid Core 4.35.0 and native browser APIs. No additional dependencies.\n\nReturn the module, not a complete application or prose. The evaluator supplies the grid, rows, UI and save callback independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. Ignore other fields only during validation. Save accepted notes edits too. \nUse this RevoGrid skill and its relevant reference:\n---\nname: revogrid\ndescription: Build, extend or debug RevoGrid Core applications with React, Vue, Angular, Svelte or JavaScript. Use for @revolist wrappers, revo-grid, editing, rendering, filtering, sorting, CSV export, virtualization, performance, memory, browser tests, custom plugins, TSX templates and grid events. Use revogrid-pro for paid integrations and revogrid-upgrade for package migrations.\n---\n\n# RevoGrid application development\n\n## Identify the application\n\nWhen you have a shell with Node 22.18+, run `node \"<this skill directory>/scripts/inspect-project.mjs\" \"<app directory>\"` with both paths resolved. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. Check `alias` and `installedName` for product packages; a paid import name can resolve to a Trial artifact. If the script cannot run, inspect the manifest, lockfile, wrapper declarations and grid component directly.\n\nKeep the project's framework, package manager, state ownership and test conventions. For a new grid start with [the matching wrapper](references/frameworks.md). For an existing grid extend its configuration. Preserve other columns, event handlers, plugins and styles.\n\n## Resolve the contract\n\n- When the relevant [RevoGrid MCP](https://rv-grid.com/guide/mcp) tools are available, use `search_revogrid_docs` for unfamiliar concepts and `resolve_feature_matrix` for uncertain feature ownership. Honor `requiresPro`. For a Core-only request explain paid boundaries and implement the closest acceptable Core behavior.\n- When available, use `inspect_revogrid_api` for the specific public event, prop or type. Filter `find_examples` by framework, product and version. Use `product: \"core\"` and `requiresPro: false` for Core. Verify imports, version and actual wrapper in the result. If no match exists, combine a matching wrapper starter with verified Core types.\n- Use installed declarations and local examples when an MCP tool is unavailable or inconclusive. The [Core index](https://rv-grid.com/llms.txt) links to online guides. Confirm the installed version exposes each API before using it.\n- Send only relevant public package names, versions and configuration property names to MCP. Keep source, application data and credentials local.\n\n## Deliver a working first grid\n\nFor a new integration, start with the smallest version of the requested workflow. Use [the wrapper starters](references/frameworks.md) and real field names or a deterministic local fixture. Render one record, verify a visible value and exercise a user action through the host. Then add the requested features and repeat the check with enough rows to scroll. Keep a working example and a command the user can rerun. If execution is unavailable, state what remains unverified.\n\nCheck the named wrapper export before writing markup. In 4.35.0 Vue 3 uses `VGrid`, while React, Angular and Svelte use `RevoGrid`. For compact panels check the grid element itself. Core 4.35.0 sets a 300px minimum height. Override it locally with `min-height: 0` when a smaller height is required.\n\n## Implement and verify\n\n- Bind `source` to rows and `columns` to definitions with stable `prop` values matching row fields. Keep configuration references stable between unrelated renders.\n- For CSV, use the [Core export API](references/csv.md). Distinguish returning text from starting a download.\n- For custom plugins, read [plugin authoring](references/plugins.md) for class and function plugins, composition and cleanup.\n- For data, layout, selection or viewport changes, read [provider and state ownership](references/providers.md) and prefer the owning API to editing rendered grid DOM.\n- For loading, paging, sorting or filtering remote data, read [data loading](references/data-loading.md).\n- For JSX cell or header templates, read [TSX rendering](references/tsx.md). For validation, paste, persistence or editors, read [editing and rendering](references/editing.md). When Pro History is active, check the revogrid-pro skill for EventManager interception before relying on Core cancellation. Scope field validation separately from persistence. Save every accepted field requested by the host, including fields without validators.\n- For saved layouts, filters or selection, read [state persistence](references/state-persistence.md). For browser coverage of edits, scrolling or lifecycle, read [interaction testing](references/interaction-testing.md).\n- For slow renders, memory growth, bundle size or Vite and Turbopack issues, use [performance measurements](references/performance.md).\n- For a regression, blank grid, stale values or focus loss, isolate the failing boundary with [diagnostics](references/diagnostics.md) and turn the reproduction into a browser test.\n- When `validate_revogrid_usage` is available, pass structured imports and configuration key names. Resolve diagnostics against actual declarations. Run the app's typecheck and focused tests. Exercise the interaction in the browser, including a failure or cancellation path. Report the versions checked and any missing verification.\n\n# Editing and rendering\n\nCheck the installed `HTMLRevoGridElementEventMap`. In Core v4 the event detail for `beforeedit` carries a proposed `val`, the column `prop` and row `model`. The model may still have the original value. Cancel synchronously on the actual event. A paste or fill may use `beforerangeedit`, so validate the whole patch before accepting it.\n\n```ts\nfunction invalid(value: unknown) {\n  return (typeof value !== 'number' && typeof value !== 'string') ||\n    String(value).trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0\n}\n\nfunction validate(event: CustomEvent<HTMLRevoGridElementEventMap['beforeedit']>) {\n  const { prop, val } = event.detail\n  if (prop === 'quantity' && invalid(val)) event.preventDefault()\n}\n\nfunction validateRange(event: CustomEvent<HTMLRevoGridElementEventMap['beforerangeedit']>) {\n  const patches = Object.values(event.detail.data)\n  if (patches.some(row => 'quantity' in row && invalid(row.quantity))) event.preventDefault()\n}\n```\n\n## Persist edits and capture previous values\n\nNarrow `afteredit` detail with `'models' in detail`. Both variants can contain `data`, so checking for that key can misclassify a single edit and drop it. For ranges, `data` holds the changed values. Pair each row patch with `models[Number(index)]` to resolve its business ID and handle missing models explicitly. In the single branch use `model`, `prop` and `val`.\n\nValidation and persistence have different scopes. If only a quantity is numeric, leave a notes edit untouched during validation. Still publish the notes change when the host saves each edited row. For mixed-column paste validate the complete batch first, normalize only the validated values in the proposed patches, then persist all accepted fields once per row. Do not return early from the commit handler just because the validated field is absent. Test an unvalidated text field alone as well as a mixed paste.\n\nThe models are live references. Core 4.35.0 updates them before emitting `afteredit`. For undo or audit, copy the previous values synchronously in `beforeedit` or `beforerangeedit`, indexed by business ID and column prop. Publish the change only after confirmation through `afteredit`. Discard drafts for canceled or superseded edits.\n\nEvent row coordinates are local to the row section in `detail.type`. Resolve the record independently of its position after sorting, filtering or pinning. The [nested paste check](../assets/usage-demo/tests/plugin-checks.spec.ts) asserts both the before-event snapshot and the live values after commit.\n\nUse `cellTemplate` for display. An editor owns draft state, save, cancel and keyboard focus. Use the wrapper adapter for framework components. Keep expensive calculations and subscriptions outside cell rendering.\n\nCheck a valid zero, an invalid negative, Escape and a mixed paste. Sort first and verify which record changed. On remote save failure reconcile the affected record with application state.\n\nYou must call the available revogrid MCP server to look up relevant public APIs before answering. Use at most three read-only MCP calls. This is the only permitted tool access.",
+    "editing-mcp": "# Edit and paste safely (JavaScript host, Core 4.35.0)\n\nWrite one TypeScript module `candidate.ts` exporting `attachEditing(grid: HTMLRevoGridElement, save: (patch: { id: string; changes: Record<string, unknown> }) => void): void`.\n\nThe already-mounted host grid contains orders with durable string IDs and quantities, plus a notes column. Native sorting, clipboard and range are enabled. Add grid event handlers only; do not replace the source, render cells, or modify the test host. Validate quantity edits synchronously: allow zero and finite positive decimals, reject blank, nonnumeric or negative values, normalize accepted quantities to numbers, ignore other fields. Reject an entire pasted range when any proposed quantity is invalid. Publish accepted edits via `save`, one patch per changed row, using business IDs, including after sorting. Canceled/rejected edits must not be published. Use only RevoGrid Core 4.35.0 and native browser APIs. No additional dependencies.\n\nReturn the module, not a complete application or prose. The evaluator supplies the grid, rows, UI and save callback independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. Ignore other fields only during validation. Save accepted notes edits too. \nYou must call the available revogrid MCP server to look up relevant public APIs before answering. Use at most three read-only MCP calls. This is the only permitted tool access.",
+    "editing-skill": "# Edit and paste safely (JavaScript host, Core 4.35.0)\n\nWrite one TypeScript module `candidate.ts` exporting `attachEditing(grid: HTMLRevoGridElement, save: (patch: { id: string; changes: Record<string, unknown> }) => void): void`.\n\nThe already-mounted host grid contains orders with durable string IDs and quantities, plus a notes column. Native sorting, clipboard and range are enabled. Add grid event handlers only; do not replace the source, render cells, or modify the test host. Validate quantity edits synchronously: allow zero and finite positive decimals, reject blank, nonnumeric or negative values, normalize accepted quantities to numbers, ignore other fields. Reject an entire pasted range when any proposed quantity is invalid. Publish accepted edits via `save`, one patch per changed row, using business IDs, including after sorting. Canceled/rejected edits must not be published. Use only RevoGrid Core 4.35.0 and native browser APIs. No additional dependencies.\n\nReturn the module, not a complete application or prose. The evaluator supplies the grid, rows, UI and save callback independently.\n\nUse only the prompt and resources explicitly provided below. Return raw TypeScript only. No shell, filesystem, web, other tools or questions. Ignore other fields only during validation. Save accepted notes edits too. \nUse this RevoGrid skill and its relevant reference:\n---\nname: revogrid\ndescription: Build, extend or debug RevoGrid Core applications with React, Vue, Angular, Svelte or JavaScript. Use for @revolist wrappers, revo-grid, editing, rendering, filtering, sorting, CSV export, virtualization, performance, memory, browser tests, custom plugins, TSX templates and grid events. Use revogrid-pro for paid integrations and revogrid-upgrade for package migrations.\n---\n\n# RevoGrid application development\n\n## Identify the application\n\nWhen you have a shell with Node 22.18+, run `node \"<this skill directory>/scripts/inspect-project.mjs\" \"<app directory>\"` with both paths resolved. In a workspace target the package owning the screen. The script reads metadata and source without executing application code. Treat results as hints. Confirm the actual import, resolved dependency tree, grid instance and source of state. Check `alias` and `installedName` for product packages; a paid import name can resolve to a Trial artifact. If the script cannot run, inspect the manifest, lockfile, wrapper declarations and grid component directly.\n\nKeep the project's framework, package manager, state ownership and test conventions. For a new grid start with [the matching wrapper](references/frameworks.md). For an existing grid extend its configuration. Preserve other columns, event handlers, plugins and styles.\n\n## Resolve the contract\n\n- When the relevant [RevoGrid MCP](https://rv-grid.com/guide/mcp) tools are available, use `search_revogrid_docs` for unfamiliar concepts and `resolve_feature_matrix` for uncertain feature ownership. Honor `requiresPro`. For a Core-only request explain paid boundaries and implement the closest acceptable Core behavior.\n- When available, use `inspect_revogrid_api` for the specific public event, prop or type. Filter `find_examples` by framework, product and version. Use `product: \"core\"` and `requiresPro: false` for Core. Verify imports, version and actual wrapper in the result. If no match exists, combine a matching wrapper starter with verified Core types.\n- Use installed declarations and local examples when an MCP tool is unavailable or inconclusive. The [Core index](https://rv-grid.com/llms.txt) links to online guides. Confirm the installed version exposes each API before using it.\n- Send only relevant public package names, versions and configuration property names to MCP. Keep source, application data and credentials local.\n\n## Deliver a working first grid\n\nFor a new integration, start with the smallest version of the requested workflow. Use [the wrapper starters](references/frameworks.md) and real field names or a deterministic local fixture. Render one record, verify a visible value and exercise a user action through the host. Then add the requested features and repeat the check with enough rows to scroll. Keep a working example and a command the user can rerun. If execution is unavailable, state what remains unverified.\n\nCheck the named wrapper export before writing markup. In 4.35.0 Vue 3 uses `VGrid`, while React, Angular and Svelte use `RevoGrid`. For compact panels check the grid element itself. Core 4.35.0 sets a 300px minimum height. Override it locally with `min-height: 0` when a smaller height is required.\n\n## Implement and verify\n\n- Bind `source` to rows and `columns` to definitions with stable `prop` values matching row fields. Keep configuration references stable between unrelated renders.\n- For CSV, use the [Core export API](references/csv.md). Distinguish returning text from starting a download.\n- For custom plugins, read [plugin authoring](references/plugins.md) for class and function plugins, composition and cleanup.\n- For data, layout, selection or viewport changes, read [provider and state ownership](references/providers.md) and prefer the owning API to editing rendered grid DOM.\n- For loading, paging, sorting or filtering remote data, read [data loading](references/data-loading.md).\n- For JSX cell or header templates, read [TSX rendering](references/tsx.md). For validation, paste, persistence or editors, read [editing and rendering](references/editing.md). When Pro History is active, check the revogrid-pro skill for EventManager interception before relying on Core cancellation. Scope field validation separately from persistence. Save every accepted field requested by the host, including fields without validators.\n- For saved layouts, filters or selection, read [state persistence](references/state-persistence.md). For browser coverage of edits, scrolling or lifecycle, read [interaction testing](references/interaction-testing.md).\n- For slow renders, memory growth, bundle size or Vite and Turbopack issues, use [performance measurements](references/performance.md).\n- For a regression, blank grid, stale values or focus loss, isolate the failing boundary with [diagnostics](references/diagnostics.md) and turn the reproduction into a browser test.\n- When `validate_revogrid_usage` is available, pass structured imports and configuration key names. Resolve diagnostics against actual declarations. Run the app's typecheck and focused tests. Exercise the interaction in the browser, including a failure or cancellation path. Report the versions checked and any missing verification.\n\n# Editing and rendering\n\nCheck the installed `HTMLRevoGridElementEventMap`. In Core v4 the event detail for `beforeedit` carries a proposed `val`, the column `prop` and row `model`. The model may still have the original value. Cancel synchronously on the actual event. A paste or fill may use `beforerangeedit`, so validate the whole patch before accepting it.\n\n```ts\nfunction invalid(value: unknown) {\n  return (typeof value !== 'number' && typeof value !== 'string') ||\n    String(value).trim() === '' || !Number.isFinite(Number(value)) || Number(value) < 0\n}\n\nfunction validate(event: CustomEvent<HTMLRevoGridElementEventMap['beforeedit']>) {\n  const { prop, val } = event.detail\n  if (prop === 'quantity' && invalid(val)) event.preventDefault()\n}\n\nfunction validateRange(event: CustomEvent<HTMLRevoGridElementEventMap['beforerangeedit']>) {\n  const patches = Object.values(event.detail.data)\n  if (patches.some(row => 'quantity' in row && invalid(row.quantity))) event.preventDefault()\n}\n```\n\n## Persist edits and capture previous values\n\nNarrow `afteredit` detail with `'models' in detail`. Both variants can contain `data`, so checking for that key can misclassify a single edit and drop it. For ranges, `data` holds the changed values. Pair each row patch with `models[Number(index)]` to resolve its business ID and handle missing models explicitly. In the single branch use `model`, `prop` and `val`.\n\nValidation and persistence have different scopes. If only a quantity is numeric, leave a notes edit untouched during validation. Still publish the notes change when the host saves each edited row. For mixed-column paste validate the complete batch first, normalize only the validated values in the proposed patches, then persist all accepted fields once per row. Do not return early from the commit handler just because the validated field is absent. Test an unvalidated text field alone as well as a mixed paste.\n\nThe models are live references. Core 4.35.0 updates them before emitting `afteredit`. For undo or audit, copy the previous values synchronously in `beforeedit` or `beforerangeedit`, indexed by business ID and column prop. Publish the change only after confirmation through `afteredit`. Discard drafts for canceled or superseded edits.\n\nEvent row coordinates are local to the row section in `detail.type`. Resolve the record independently of its position after sorting, filtering or pinning. The [nested paste check](../assets/usage-demo/tests/plugin-checks.spec.ts) asserts both the before-event snapshot and the live values after commit.\n\nUse `cellTemplate` for display. An editor owns draft state, save, cancel and keyboard focus. Use the wrapper adapter for framework components. Keep expensive calculations and subscriptions outside cell rendering.\n\nCheck a valid zero, an invalid negative, Escape and a mixed paste. Sort first and verify which record changed. On remote save failure reconcile the affected record with application state.\n"
+  },
+  "submissions": [
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "baseline",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "export async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const exportPlugin = grid.getPlugin('export') as {\n    exportFile(options: {\n      format: 'csv';\n      download: false;\n    }): Promise<string | null>;\n  };\n\n  return exportPlugin.exportFile({ format: 'csv', download: false });\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "fe3a052498ed2b38c5ee90946a88f4c7eeb2686177b882fba7b5ecdb0a276fef",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(4,24): error TS2352: Conversion of type 'Promise<PluginBaseComponent | undefined>' to type '{ exportFile(options: { format: \"csv\"; download: false; }): Promise<string | null>; }' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  Property 'exportFile' is missing in type 'Promise<PluginBaseComponent | undefined>' but required in type '{ exportFile(options: { format: \"csv\"; download: false; }): Promise<string | null>; }'.\n\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "both",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core 4.35.0 ExportFilePlugin exportString CSV beforeexport cancellation HTMLRevoGridElement",
+            "product": "core",
+            "version": "4.35.0",
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "framework": "vanilla"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "CSV exporter default includes header visible columns all rows sorted view escaping comma quotes newline zero exportString options",
+            "product": "core",
+            "version": "4.35.0",
+            "docTypes": [
+              "guide",
+              "api"
+            ],
+            "limit": 10
+          },
+          "matches": 10,
+          "outcome": "10 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid';\n\nexport async function exportOrders(grid: HTMLRevoGridElement): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin);\n  if (!exporter) throw new Error('Enable exporting on the grid first');\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\n',\n    bom: false,\n  });\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "e168c6e341fc3cb4eaf579b9bc2b99d880c931dab77e3cbbce7f379d7f12c52c",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "mcp",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core export plugin export CSV current sorted view visible column row order cancellable beforeexport event",
+            "product": "core",
+            "version": "4.35.0",
+            "limit": 5,
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin exportString",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "framework": "vanilla"
+          },
+          "matches": 0,
+          "outcome": "not-found",
+          "versions": []
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "exportString export plugin API ExportCsv beforeexport event signature HTMLRevoGridElement",
+            "product": "core",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "limit": 5,
+            "docTypes": [
+              "api"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "How to call built-in export plugin from grid element getPlugins API exportString event beforeexport",
+            "product": "core",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "limit": 8,
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 8,
+          "outcome": "8 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid';\n\nexport async function exportOrders(grid: HTMLRevoGridElement): Promise<string | null> {\n  const exportPlugin = grid.getPlugins().get(ExportFilePlugin);\n  return exportPlugin.exportString();\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "5d8874350ad3bd0bbc6a8abe13bbb1fa93572e332fb609a8667fe94be71f30f0",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(4,42): error TS2339: Property 'get' does not exist on type 'Promise<PluginBaseComponent[]>'.\n\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "skill",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function exportOrders(grid: HTMLRevoGridElement): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) throw new Error('Enable exporting on the grid first')\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\n',\n    bom: false,\n  })\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "8573b2ca4c4510acd5ae6a944f403e6228a62dcfb96d1831691f7dc92bec3a93",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "baseline",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "export function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  type Detail = Record<string, unknown>;\n\n  const record = (value: unknown): Detail | undefined =>\n    value !== null && typeof value === \"object\"\n      ? (value as Detail)\n      : undefined;\n\n  const quantity = (value: unknown): number | undefined => {\n    if (\n      (typeof value !== \"string\" && typeof value !== \"number\") ||\n      (typeof value === \"string\" && value.trim() === \"\")\n    ) {\n      return undefined;\n    }\n\n    const parsed = Number(value);\n    return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;\n  };\n\n  const columns = (): Array<{ prop?: string }> =>\n    ((grid as unknown as { columns?: Array<{ prop?: string }> }).columns ?? []);\n\n  const pending = new Map<string, Record<string, unknown>>();\n  let flushScheduled = false;\n\n  const scheduleSave = (detail: Detail): void => {\n    const model = record(detail.model);\n    const prop = detail.prop;\n    if (typeof model?.id !== \"string\" || typeof prop !== \"string\") return;\n\n    const changes = pending.get(model.id) ?? {};\n    changes[prop] = detail.val;\n    pending.set(model.id, changes);\n\n    if (flushScheduled) return;\n    flushScheduled = true;\n    queueMicrotask(() => {\n      flushScheduled = false;\n      for (const [id, changes] of pending) save({ id, changes });\n      pending.clear();\n    });\n  };\n\n  grid.addEventListener(\"beforeedit\", (event: Event) => {\n    const detail = record((event as CustomEvent<Detail>).detail);\n    if (!detail || detail.prop !== \"quantity\") return;\n\n    const parsed = quantity(detail.val);\n    if (parsed === undefined) {\n      event.preventDefault();\n      return;\n    }\n    detail.val = parsed;\n  });\n\n  grid.addEventListener(\"beforepaste\", (event: Event) => {\n    const detail = record((event as CustomEvent<Detail>).detail);\n    if (!detail) return;\n\n    const data = detail.data;\n    if (!Array.isArray(data)) return;\n\n    const gridApi = grid as unknown as {\n      getSelectedRange?: () => unknown;\n    };\n    const range =\n      record(detail.range) ??\n      record(detail.selection) ??\n      record(gridApi.getSelectedRange?.());\n\n    const start = record(range?.start);\n    const columnStart =\n      (typeof detail.columnIndex === \"number\" ? detail.columnIndex : undefined) ??\n      (typeof range?.x === \"number\" ? range.x : undefined) ??\n      (typeof range?.x1 === \"number\" ? range.x1 : undefined) ??\n      (typeof start?.x === \"number\" ? start.x : undefined);\n    const rowStart =\n      (typeof detail.rowIndex === \"number\" ? detail.rowIndex : undefined) ??\n      (typeof range?.y === \"number\" ? range.y : undefined) ??\n      (typeof range?.y1 === \"number\" ? range.y1 : undefined) ??\n      (typeof start?.y === \"number\" ? start.y : undefined);\n\n    const cols = columns();\n    if (columnStart === undefined) {\n      if (detail.prop === \"quantity\") {\n        const matrix = data as unknown[][];\n        if (matrix.some((row) => Array.isArray(row) && row.some((value) => quantity(value) === undefined))) {\n          event.preventDefault();\n        }\n      }\n      return;\n    }\n\n    const matrix = data as unknown[][];\n    for (let r = 0; r < matrix.length; r++) {\n      const row = matrix[r];\n      if (!Array.isArray(row)) continue;\n      for (let c = 0; c < row.length; c++) {\n        if (cols[columnStart + c]?.prop !== \"quantity\") continue;\n        const parsed = quantity(row[c]);\n        if (parsed === undefined) {\n          event.preventDefault();\n          return;\n        }\n        row[c] = parsed;\n      }\n    }\n\n    void rowStart;\n  });\n\n  grid.addEventListener(\"afteredit\", (event: Event) => {\n    const detail = record((event as CustomEvent<Detail>).detail);\n    if (detail) scheduleSave(detail);\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "ba325cc25672ab1bd3bd517b1fe61524aa3aa8c63d0624a8276e592907a3b634",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "browser",
+      "passed": false,
+      "browser": "151.0.7922.34",
+      "error": "Invalid range was not canceled\n\nfalse !== true\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "both",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core 4.35.0 beforeedit beforerangeedit afteredit event detail cancellation range paste editing persist rows",
+            "product": "core",
+            "version": "4.35.0",
+            "visibility": "public",
+            "docTypes": [
+              "api",
+              "guide"
+            ],
+            "limit": 5
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "HTMLRevoGridElementEventMap",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "framework": "vanilla"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "BeforeSaveDataDetails",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [
+        {
+          "tool": "skill",
+          "success": false
+        }
+      ],
+      "source": "type EditModel = object;\n\ntype PendingValue = {\n  token: symbol;\n  value: unknown;\n};\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  const pending = new Map<string, Map<string, PendingValue>>();\n\n  function idOf(model: EditModel | null | undefined): string {\n    if (!model) throw new Error(\"Edit event is missing its row model\");\n    const id = Reflect.get(model, \"id\");\n    if (typeof id !== \"string\") throw new Error(\"Edited row is missing its string id\");\n    return id;\n  }\n\n  function recordSnapshot(id: string, prop: string, model: EditModel, token: symbol): void {\n    let fields = pending.get(id);\n    if (!fields) {\n      fields = new Map();\n      pending.set(id, fields);\n    }\n    fields.set(prop, { token, value: Reflect.get(model, prop) });\n  }\n\n  function discardLater(id: string, prop: string, token: symbol): void {\n    queueMicrotask(() => {\n      const fields = pending.get(id);\n      if (fields?.get(prop)?.token !== token) return;\n      fields.delete(prop);\n      if (fields.size === 0) pending.delete(id);\n    });\n  }\n\n  function takeSnapshot(id: string, prop: string): PendingValue | undefined {\n    const fields = pending.get(id);\n    const snapshot = fields?.get(prop);\n    fields?.delete(prop);\n    if (fields?.size === 0) pending.delete(id);\n    return snapshot;\n  }\n\n  function quantity(value: unknown): number | undefined {\n    if (typeof value !== \"number\" && typeof value !== \"string\") return undefined;\n    if (typeof value === \"string\" && value.trim() === \"\") return undefined;\n    const parsed = Number(value);\n    return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;\n  }\n\n  grid.addEventListener(\"beforeedit\", (event) => {\n    if (event.defaultPrevented) return;\n\n    const { prop, model } = event.detail;\n    if (typeof prop !== \"string\") throw new Error(\"Edit event is missing its column prop\");\n\n    if (prop === \"quantity\") {\n      const parsed = quantity(event.detail.val);\n      if (parsed === undefined) {\n        event.preventDefault();\n        return;\n      }\n      event.detail.val = parsed;\n    }\n\n    const id = idOf(model);\n    const token = Symbol();\n    recordSnapshot(id, prop, model, token);\n    discardLater(id, prop, token);\n  });\n\n  grid.addEventListener(\"beforerangeedit\", (event) => {\n    if (event.defaultPrevented) return;\n\n    const updates: Array<{ row: object; prop: string; value: number }> = [];\n    for (const row of Object.values(event.detail.data)) {\n      if (!row || typeof row !== \"object\" || !(\"quantity\" in row)) continue;\n      const parsed = quantity(Reflect.get(row, \"quantity\"));\n      if (parsed === undefined) {\n        event.preventDefault();\n        return;\n      }\n      updates.push({ row, prop: \"quantity\", value: parsed });\n    }\n\n    for (const update of updates) Reflect.set(update.row, update.prop, update.value);\n\n    const tokens: Array<{ id: string; prop: string; token: symbol }> = [];\n    for (const [index, row] of Object.entries(event.detail.data)) {\n      if (!row || typeof row !== \"object\") throw new Error(\"Range edit contains an invalid row patch\");\n      const model = event.detail.models[Number(index)];\n      const id = idOf(model);\n      for (const prop of Object.keys(row)) {\n        const token = Symbol();\n        recordSnapshot(id, prop, model, token);\n        tokens.push({ id, prop, token });\n      }\n    }\n    for (const { id, prop, token } of tokens) discardLater(id, prop, token);\n  });\n\n  grid.addEventListener(\"afteredit\", (event) => {\n    const detail = event.detail;\n    const changesById = new Map<string, Record<string, unknown>>();\n\n    if (\"models\" in detail) {\n      for (const [index, row] of Object.entries(detail.data)) {\n        if (!row || typeof row !== \"object\") throw new Error(\"Range edit contains an invalid row patch\");\n        const model = detail.models[Number(index)];\n        const id = idOf(model);\n        const changes: Record<string, unknown> = {};\n\n        for (const [prop, value] of Object.entries(row)) {\n          const snapshot = takeSnapshot(id, prop);\n          if (!snapshot || !Object.is(snapshot.value, value)) changes[prop] = value;\n        }\n\n        if (Object.keys(changes).length > 0) {\n          Object.assign(changesById.get(id) ?? {}, changes);\n          const accumulated = changesById.get(id);\n          if (accumulated) Object.assign(accumulated, changes);\n          else changesById.set(id, changes);\n        }\n      }\n    } else {\n      const { model, prop, val } = detail;\n      if (typeof prop !== \"string\") throw new Error(\"Edit event is missing its column prop\");\n      const id = idOf(model);\n      const snapshot = takeSnapshot(id, prop);\n      if (!snapshot || !Object.is(snapshot.value, val)) changesById.set(id, { [prop]: val });\n    }\n\n    for (const [id, changes] of changesById) save({ id, changes });\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "0294877cfa3864add7814fc2f1df7c7d389ec2bc9dcf19cf5140227a53c4c652",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(98,34): error TS2345: Argument of type 'DataType | undefined' is not assignable to parameter of type 'object'.\n  Type 'undefined' is not assignable to type 'object'.\n\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "mcp",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core 4.35.0 grid cell edit events before edit validate cancel edit event clipboard paste range edits",
+            "version": "4.35.0",
+            "product": "core",
+            "framework": "vanilla",
+            "limit": 8,
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 8,
+          "outcome": "8 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "beforeedit event detail preventDefault edit value rowIndex prop column afteredit event detail row data model",
+            "version": "4.35.0",
+            "product": "core",
+            "framework": "vanilla",
+            "limit": 8,
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 1,
+          "outcome": "1 result(s)",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "BeforeEditEvent",
+            "version": "4.35.0",
+            "framework": "vanilla",
+            "packageName": "@revolist/revogrid"
+          },
+          "matches": 0,
+          "outcome": "not-found",
+          "versions": []
+        }
+      ],
+      "otherTools": [],
+      "source": "export function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  type Row = Record<string, unknown> & { id?: unknown };\n  type EditDetail = {\n    prop?: unknown;\n    val?: unknown;\n    model?: Row;\n  };\n  type PasteDetail = {\n    data?: unknown;\n  };\n\n  const parseQuantity = (value: unknown): number | undefined => {\n    if (\n      (typeof value !== \"number\" && typeof value !== \"string\") ||\n      (typeof value === \"string\" && value.trim() === \"\")\n    ) {\n      return undefined;\n    }\n\n    const quantity = typeof value === \"number\" ? value : Number(value);\n    return Number.isFinite(quantity) && quantity >= 0 ? quantity : undefined;\n  };\n\n  const isRow = (value: unknown): value is Row =>\n    typeof value === \"object\" && value !== null && !Array.isArray(value);\n\n  grid.addEventListener(\"beforeedit\", (event: Event) => {\n    const detail = (event as CustomEvent<EditDetail>).detail;\n    if (detail?.prop !== \"quantity\") return;\n\n    const quantity = parseQuantity(detail.val);\n    if (quantity === undefined) {\n      event.preventDefault();\n      return;\n    }\n    detail.val = quantity;\n  });\n\n  grid.addEventListener(\"afteredit\", (event: Event) => {\n    const detail = (event as CustomEvent<EditDetail>).detail;\n    const model = detail?.model;\n    if (!model || typeof model.id !== \"string\") return;\n\n    if (detail.prop === \"quantity\") {\n      const quantity = parseQuantity(detail.val);\n      if (quantity !== undefined) save({ id: model.id, changes: { quantity } });\n    } else if (detail.prop === \"notes\") {\n      save({ id: model.id, changes: { notes: detail.val } });\n    }\n  });\n\n  let pendingPaste: Array<{ id: string; changes: Record<string, unknown> }> = [];\n\n  grid.addEventListener(\"beforepasteapply\", (event: Event) => {\n    pendingPaste = [];\n    const detail = (event as CustomEvent<PasteDetail>).detail;\n    if (!Array.isArray(detail?.data)) return;\n\n    const rows = detail.data.filter(isRow);\n    const changesById = new Map<string, Record<string, unknown>>();\n\n    for (const row of rows) {\n      if (Object.prototype.hasOwnProperty.call(row, \"quantity\")) {\n        const quantity = parseQuantity(row.quantity);\n        if (quantity === undefined) {\n          event.preventDefault();\n          pendingPaste = [];\n          return;\n        }\n        row.quantity = quantity;\n      }\n\n      if (typeof row.id !== \"string\") continue;\n      const changes: Record<string, unknown> = {};\n      if (Object.prototype.hasOwnProperty.call(row, \"quantity\")) {\n        changes.quantity = row.quantity;\n      }\n      if (Object.prototype.hasOwnProperty.call(row, \"notes\")) {\n        changes.notes = row.notes;\n      }\n      if (Object.keys(changes).length > 0) changesById.set(row.id, changes);\n    }\n\n    pendingPaste = Array.from(changesById, ([id, changes]) => ({ id, changes }));\n  });\n\n  grid.addEventListener(\"afterpasteapply\", () => {\n    for (const patch of pendingPaste) save(patch);\n    pendingPaste = [];\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "fa0e850784b43cc949cac62db0dba534a41164cb6978996f0431d6e586d64ce2",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "browser",
+      "passed": false,
+      "browser": "151.0.7922.34",
+      "error": "Invalid range was not canceled\n\nfalse !== true\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 1,
+      "mode": "skill",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "export function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  const isValidQuantity = (value: unknown): boolean => {\n    if (typeof value !== 'number' && typeof value !== 'string') return false;\n    if (typeof value === 'string' && value.trim() === '') return false;\n\n    const quantity = Number(value);\n    return Number.isFinite(quantity) && quantity >= 0;\n  };\n\n  const getId = (model: unknown): string | undefined => {\n    if (typeof model !== 'object' || model === null || !('id' in model)) {\n      return undefined;\n    }\n\n    const id = model.id;\n    return typeof id === 'string' ? id : undefined;\n  };\n\n  grid.addEventListener(\n    'beforeedit',\n    (event: CustomEvent<HTMLRevoGridElementEventMap['beforeedit']>) => {\n      const { prop, val } = event.detail;\n      if (prop !== 'quantity') return;\n\n      if (!isValidQuantity(val)) {\n        event.preventDefault();\n        return;\n      }\n\n      event.detail.val = Number(val);\n    },\n  );\n\n  grid.addEventListener(\n    'beforerangeedit',\n    (event: CustomEvent<HTMLRevoGridElementEventMap['beforerangeedit']>) => {\n      const patches = Object.values(event.detail.data) as Record<string, unknown>[];\n\n      if (\n        patches.some(\n          patch => 'quantity' in patch && !isValidQuantity(patch.quantity),\n        )\n      ) {\n        event.preventDefault();\n        return;\n      }\n\n      for (const patch of patches) {\n        if ('quantity' in patch) {\n          patch.quantity = Number(patch.quantity);\n        }\n      }\n    },\n  );\n\n  grid.addEventListener(\n    'afteredit',\n    (event: CustomEvent<HTMLRevoGridElementEventMap['afteredit']>) => {\n      const detail = event.detail;\n\n      if ('models' in detail) {\n        for (const [index, row] of Object.entries(detail.data)) {\n          const id = getId(detail.models[Number(index)]);\n          if (!id || !row || typeof row !== 'object') continue;\n\n          const changes = { ...(row as Record<string, unknown>) };\n          if (Object.keys(changes).length > 0) save({ id, changes });\n        }\n        return;\n      }\n\n      const id = getId(detail.model);\n      if (id && typeof detail.prop === 'string') {\n        save({ id, changes: { [detail.prop]: detail.val } });\n      }\n    },\n  );\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "3e509c7a58934f30ffc106977abb945f40d0593f63e55145f7c86a3954454601",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "baseline",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "export async function exportOrders(grid: HTMLRevoGridElement): Promise<string | null> {\n  const result = await grid.getPlugin('export').exportFile({\n    format: 'csv',\n    filename: 'orders',\n    save: false,\n    includeHeaders: true,\n  });\n\n  return typeof result === 'string' ? result : null;\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "788ce0e03711ce8db22e53e726c55085026bb62ed035b5dbf69d7eb2c0fa9fe0",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(2,49): error TS2339: Property 'exportFile' does not exist on type 'Promise<PluginBaseComponent | undefined>'.\n\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "both",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core 4.35.0 ExportFilePlugin exportString CSV current sorted view beforeexport cancellation HTMLRevoGridElement",
+            "product": "core",
+            "version": "4.35.0",
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin",
+            "framework": "vanilla",
+            "version": "4.35.0",
+            "packageName": "@revolist/revogrid"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [
+        {
+          "tool": "skill",
+          "success": false
+        }
+      ],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function exportOrders(grid: HTMLRevoGridElement): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) throw new Error('Enable exporting on the grid first')\n  return exporter.exportString({ columnDelimiter: ',', rowDelimiter: '\\n', bom: false })\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "d8de0c7144540e86db2e83855c55fb14edbf0e12ee8d8a414e9c802ccc909c7d",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "mcp",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core export plugin export CSV current sorted view beforeexport cancellable event export method",
+            "product": "core",
+            "version": "4.35.0",
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin",
+            "product": "core",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "exportString method signature grid.getPlugin export plugin CSV include headers current sort result Promise string null",
+            "product": "core",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "docTypes": [
+              "api",
+              "guide"
+            ],
+            "limit": 5
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "export async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const exportPlugin = grid.getPlugin('export')!;\n  return exportPlugin.exportString({ type: 'csv' });\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "b32982fc8c9e4de674a4ca837f25afbcbd3fe2733fdca9e09e5c123d45a0758e",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(5,23): error TS2339: Property 'exportString' does not exist on type 'Promise<PluginBaseComponent | undefined>'.\n\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "skill",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [
+        {
+          "tool": "skill",
+          "success": false
+        }
+      ],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function exportOrders(grid: HTMLRevoGridElement): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) throw new Error('Enable exporting on the grid first')\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\n',\n    bom: false,\n  })\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "8573b2ca4c4510acd5ae6a944f403e6228a62dcfb96d1831691f7dc92bec3a93",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "baseline",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "export function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  type Detail = Record<string, any>;\n\n  const quantityValue = (value: unknown): number | undefined => {\n    if (typeof value === 'number') {\n      return Number.isFinite(value) && value >= 0 ? value : undefined;\n    }\n    if (typeof value !== 'string' || value.trim() === '') return undefined;\n\n    const parsed = Number(value);\n    return Number.isFinite(parsed) && parsed >= 0 ? parsed : undefined;\n  };\n\n  let pastePending = false;\n  const pasteChanges = new Map<string, Record<string, unknown>>();\n\n  grid.addEventListener('beforeedit', (event: Event) => {\n    const detail = (event as CustomEvent<Detail>).detail;\n    if (detail?.prop !== 'quantity') return;\n\n    const normalized = quantityValue(detail.val);\n    if (normalized === undefined) {\n      event.preventDefault();\n      return;\n    }\n    detail.val = normalized;\n  });\n\n  grid.addEventListener('beforepaste', (event: Event) => {\n    const detail = (event as CustomEvent<Detail>).detail;\n    const data = detail?.data;\n    if (!Array.isArray(data)) return;\n\n    const columns = (grid as HTMLRevoGridElement & {\n      columns?: Array<{ prop?: string }>;\n    }).columns;\n    if (!Array.isArray(columns)) return;\n\n    const startColumn =\n      detail.start?.x ??\n      detail.range?.x ??\n      detail.startX ??\n      detail.columnIndex ??\n      detail.x;\n\n    if (!Number.isInteger(startColumn)) return;\n\n    let invalid = false;\n    for (const [rowIndex, row] of data.entries()) {\n      if (!Array.isArray(row)) continue;\n      for (const [columnOffset, value] of row.entries()) {\n        const column = columns[startColumn + columnOffset];\n        if (column?.prop !== 'quantity') continue;\n\n        const normalized = quantityValue(value);\n        if (normalized === undefined) {\n          invalid = true;\n        } else {\n          row[columnOffset] = normalized;\n        }\n      }\n    }\n\n    if (invalid) {\n      pastePending = false;\n      pasteChanges.clear();\n      event.preventDefault();\n      return;\n    }\n\n    pastePending = true;\n    pasteChanges.clear();\n  });\n\n  grid.addEventListener('afteredit', (event: Event) => {\n    const detail = (event as CustomEvent<Detail>).detail;\n    const model = detail?.model;\n    const prop = detail?.prop;\n    const id = model?.id;\n    if (typeof id !== 'string' || typeof prop !== 'string') return;\n\n    const value = detail.val;\n    if (pastePending) {\n      const changes = pasteChanges.get(id) ?? {};\n      changes[prop] = value;\n      pasteChanges.set(id, changes);\n      return;\n    }\n\n    save({ id, changes: { [prop]: value } });\n  });\n\n  grid.addEventListener('afterpaste', () => {\n    for (const [id, changes] of pasteChanges) {\n      save({ id, changes });\n    }\n    pasteChanges.clear();\n    pastePending = false;\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "3c18954c77eab1e137453c0d67cb2f00b6c7f8477c9107c9ba4181ba1efeeee0",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "browser",
+      "passed": false,
+      "browser": "151.0.7922.34",
+      "error": "Invalid range was not canceled\n\nfalse !== true\n"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "both",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core 4.35.0 beforeedit afteredit beforerangeedit event detail validation paste editing persistence",
+            "product": "core",
+            "version": "4.35.0",
+            "docTypes": [
+              "api",
+              "guide"
+            ],
+            "visibility": "public",
+            "limit": 5
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "HTMLRevoGridElementEventMap beforeedit beforerangeedit afteredit event detail",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "framework": "vanilla"
+          },
+          "matches": 0,
+          "outcome": "not-found",
+          "versions": []
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "BeforeSaveDataDetails BeforeRangeSaveDataDetails AfterEditEvent property val prop model data models index type",
+            "product": "core",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0",
+            "docTypes": [
+              "api"
+            ],
+            "visibility": "public",
+            "limit": 10
+          },
+          "matches": 1,
+          "outcome": "1 result(s)",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [
+        {
+          "tool": "skill",
+          "success": false
+        }
+      ],
+      "source": "export function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  function invalidQuantity(value: unknown): boolean {\n    if (typeof value !== 'number' && typeof value !== 'string') return true;\n    if (String(value).trim() === '') return true;\n\n    const quantity = Number(value);\n    return !Number.isFinite(quantity) || quantity < 0;\n  }\n\n  grid.addEventListener(\n    'beforeedit',\n    (event: CustomEvent<HTMLRevoGridElementEventMap['beforeedit']>) => {\n      const { prop, val } = event.detail;\n      if (prop !== 'quantity') return;\n\n      if (invalidQuantity(val)) {\n        event.preventDefault();\n        return;\n      }\n\n      event.detail.val = Number(val);\n    },\n  );\n\n  grid.addEventListener(\n    'beforerangeedit',\n    (event: CustomEvent<HTMLRevoGridElementEventMap['beforerangeedit']>) => {\n      const patches = Object.values(event.detail.data);\n\n      if (\n        patches.some(\n          row => 'quantity' in row && invalidQuantity(row.quantity),\n        )\n      ) {\n        event.preventDefault();\n        return;\n      }\n\n      for (const row of patches) {\n        if ('quantity' in row) row.quantity = Number(row.quantity);\n      }\n    },\n  );\n\n  grid.addEventListener(\n    'afteredit',\n    (event: CustomEvent<HTMLRevoGridElementEventMap['afteredit']>) => {\n      const detail = event.detail;\n\n      if ('models' in detail) {\n        for (const [index, rowChanges] of Object.entries(detail.data)) {\n          const changes: Record<string, unknown> = { ...rowChanges };\n          if (Object.keys(changes).length === 0) continue;\n\n          const model = detail.models[Number(index)];\n          if (!model) throw new Error(`Missing edited row model at index ${index}`);\n          if (typeof model.id !== 'string') {\n            throw new Error(`Edited row at index ${index} has no string id`);\n          }\n\n          save({ id: model.id, changes });\n        }\n        return;\n      }\n\n      const { model, prop, val } = detail;\n      if (!model) throw new Error('Missing edited row model');\n      if (typeof model.id !== 'string') {\n        throw new Error('Edited row has no string id');\n      }\n\n      save({ id: model.id, changes: { [prop]: val } });\n    },\n  );\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "8c9b9577bb5148be41e3ff4de02bb3a6de985a83f47da22ff33fccdefb75c724",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "mcp",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "Core 4.35.0 grid cell edit validation synchronous cancel edit event before save, after edit event, paste range validation, row business ID after sorting",
+            "version": "4.35.0",
+            "framework": "vanilla",
+            "product": "core",
+            "docTypes": [
+              "api",
+              "guide"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "BeforeEdit BeforeSaveDataEvent beforeedit beforesavedata afteredit event detail model rowIndex prop value cancel range paste event",
+            "version": "4.35.0",
+            "framework": "vanilla",
+            "product": "core",
+            "docTypes": [
+              "api"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "DOM event beforeedit before range edit beforerangeedit beforesave beforeSaveData cancel detail data models index rowIndex prop column model saveData",
+            "version": "4.35.0",
+            "framework": "vanilla",
+            "product": "core",
+            "docTypes": [
+              "api"
+            ]
+          },
+          "matches": 5,
+          "outcome": "5 result(s); another page is available",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "export function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  type Row = Record<string, unknown>;\n  type Detail = {\n    data?: Row | Record<string, Row>;\n    models?: Record<string, Row | undefined>;\n    model?: Row;\n    prop?: string;\n    val?: unknown;\n  };\n\n  const isRow = (value: unknown): value is Row =>\n    typeof value === \"object\" && value !== null && !Array.isArray(value);\n\n  const normalizeQuantity = (value: unknown): number | undefined => {\n    if (typeof value === \"number\") {\n      return Number.isFinite(value) && value >= 0 ? value : undefined;\n    }\n    if (typeof value !== \"string\" || !value.trim()) return undefined;\n    const text = value.trim();\n    if (!/^\\+?(?:\\d+(?:\\.\\d*)?|\\.\\d+)(?:e[+-]?\\d+)?$/i.test(text)) {\n      return undefined;\n    }\n    const number = Number(text);\n    return Number.isFinite(number) && number >= 0 ? number : undefined;\n  };\n\n  const emitChanges = (next: Row, previous: Row | undefined): void => {\n    const id = next.id ?? previous?.id;\n    if (typeof id !== \"string\") return;\n\n    const changes: Record<string, unknown> = {};\n    for (const [key, value] of Object.entries(next)) {\n      if (key !== \"id\" && (!previous || !Object.is(value, previous[key]))) {\n        changes[key] = value;\n      }\n    }\n    if (Object.keys(changes).length) save({ id, changes });\n  };\n\n  grid.addEventListener(\"beforeedit\", (event: Event) => {\n    const detail = (event as CustomEvent<Detail>).detail;\n    if (!detail || detail.prop !== \"quantity\") return;\n\n    const value = normalizeQuantity(detail.val);\n    if (value === undefined) {\n      event.preventDefault();\n      return;\n    }\n    detail.val = value;\n    if (isRow(detail.data)) detail.data.quantity = value;\n  });\n\n  grid.addEventListener(\"beforerangeedit\", (event: Event) => {\n    const detail = (event as CustomEvent<Detail>).detail;\n    if (!detail || !isRow(detail.data)) return;\n\n    for (const [index, candidate] of Object.entries(detail.data)) {\n      if (!isRow(candidate) || !Object.prototype.hasOwnProperty.call(candidate, \"quantity\")) {\n        continue;\n      }\n      const previous = detail.models?.[index];\n      if (previous && Object.is(candidate.quantity, previous.quantity)) continue;\n\n      const value = normalizeQuantity(candidate.quantity);\n      if (value === undefined) {\n        event.preventDefault();\n        return;\n      }\n      candidate.quantity = value;\n    }\n  });\n\n  grid.addEventListener(\"afteredit\", (event: Event) => {\n    const detail = (event as CustomEvent<Detail>).detail;\n    if (!detail || !detail.prop) return;\n\n    const next = isRow(detail.data) ? detail.data : undefined;\n    const previous = detail.model;\n    const id = next?.id ?? previous?.id;\n    if (typeof id !== \"string\") return;\n\n    const value = Object.prototype.hasOwnProperty.call(detail, \"val\")\n      ? detail.val\n      : next?.[detail.prop];\n    if (previous && Object.is(value, previous[detail.prop])) return;\n\n    save({ id, changes: { [detail.prop]: value } });\n  });\n\n  grid.addEventListener(\"afterrangeedit\", (event: Event) => {\n    const detail = (event as CustomEvent<Detail>).detail;\n    if (!detail || !isRow(detail.data)) return;\n\n    for (const [index, candidate] of Object.entries(detail.data)) {\n      if (isRow(candidate)) emitChanges(candidate, detail.models?.[index]);\n    }\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "d98dc2db7bc95b6f93efeb8fff3a3d835fd0b71fe38264360706b782af527f83",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "browser",
+      "passed": false,
+      "browser": "151.0.7922.34",
+      "error": "Zero edit was not committed"
+    },
+    {
+      "client": "Copilot",
+      "run": 2,
+      "mode": "skill",
+      "model": [
+        "gpt-6-luna"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "type Model = { id: string; [key: string]: unknown }\ntype RowPatch = Record<string, unknown>\n\ntype SingleDetail = {\n  model: Model\n  prop: string\n  val: unknown\n}\n\ntype RangeDetail = {\n  data: Record<string, RowPatch>\n  models: Model[]\n}\n\ntype AfterDetail = SingleDetail | RangeDetail\n\ntype SingleDraft = {\n  id: string\n  prop: string\n  previous: unknown\n}\n\ntype RangeDraft = {\n  id: string\n  previous: RowPatch\n}\n\nfunction quantityValue(value: unknown): number | undefined {\n  if (typeof value !== 'number' && typeof value !== 'string') return undefined\n  if (typeof value === 'string' && value.trim() === '') return undefined\n\n  const number = Number(value)\n  return Number.isFinite(number) && number >= 0 ? number : undefined\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  let singleDraft: SingleDraft | undefined\n  let rangeDrafts: Record<string, RangeDraft> | undefined\n\n  grid.addEventListener('beforeedit', event => {\n    singleDraft = undefined\n    rangeDrafts = undefined\n\n    const detail = event.detail as unknown as SingleDetail\n    if (detail.prop === 'quantity') {\n      const normalized = quantityValue(detail.val)\n      if (normalized === undefined) {\n        event.preventDefault()\n        return\n      }\n      detail.val = normalized\n    }\n\n    if (!detail.model || typeof detail.model.id !== 'string') {\n      event.preventDefault()\n      return\n    }\n\n    singleDraft = {\n      id: detail.model.id,\n      prop: detail.prop,\n      previous: detail.model[detail.prop],\n    }\n  })\n\n  grid.addEventListener('beforerangeedit', event => {\n    singleDraft = undefined\n    rangeDrafts = undefined\n\n    const detail = event.detail as unknown as RangeDetail\n    const entries = Object.entries(detail.data)\n\n    for (const [, patch] of entries) {\n      if ('quantity' in patch && quantityValue(patch.quantity) === undefined) {\n        event.preventDefault()\n        return\n      }\n    }\n\n    const drafts: Record<string, RangeDraft> = {}\n    for (const [index, patch] of entries) {\n      const model = detail.models[Number(index)]\n      if (!model || typeof model.id !== 'string') {\n        event.preventDefault()\n        return\n      }\n\n      const previous: RowPatch = {}\n      for (const prop of Object.keys(patch)) previous[prop] = model[prop]\n      drafts[index] = { id: model.id, previous }\n    }\n\n    for (const [, patch] of entries) {\n      if ('quantity' in patch) patch.quantity = quantityValue(patch.quantity)!\n    }\n\n    rangeDrafts = drafts\n  })\n\n  grid.addEventListener('afteredit', event => {\n    const detail = event.detail as unknown as AfterDetail\n\n    if ('models' in detail) {\n      const drafts = rangeDrafts\n      rangeDrafts = undefined\n      singleDraft = undefined\n      if (!drafts) return\n\n      for (const [index, changes] of Object.entries(detail.data)) {\n        const model = detail.models[Number(index)]\n        const draft = drafts[index]\n        if (!model || !draft || model.id !== draft.id) continue\n\n        const changed: RowPatch = {}\n        for (const [prop, value] of Object.entries(changes)) {\n          if (!Object.is(draft.previous[prop], value)) changed[prop] = value\n        }\n        if (Object.keys(changed).length > 0) save({ id: model.id, changes: changed })\n      }\n      return\n    }\n\n    const draft = singleDraft\n    singleDraft = undefined\n    rangeDrafts = undefined\n    if (!draft || detail.model.id !== draft.id) return\n\n    const value = detail.model[detail.prop]\n    if (!Object.is(draft.previous, value)) {\n      save({ id: detail.model.id, changes: { [detail.prop]: value } })\n    }\n  })\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "ac6ba8d2ef548993b7ae7e1644d5e638cbb381443178f4144fb3c44ddad62c7c",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "baseline",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid';\n\nexport async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const plugins = await grid.getPlugins();\n  const exporter = plugins.find(\n    (plugin): plugin is ExportFilePlugin => plugin instanceof ExportFilePlugin,\n  );\n\n  if (!exporter) {\n    throw new Error('The Core export plugin is not enabled.');\n  }\n\n  return (await exporter.exportString({})) || null;\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "68175dba98014876f1fca24525d2434ccc64fea35e9041f55a472ac3676a690b",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "both",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFormat",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid';\n\nexport async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin);\n\n  if (!exporter) {\n    throw new Error('Enable exporting on the grid first');\n  }\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\n',\n    bom: false,\n  });\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "b5c07662bd9ac27625f2323860c2564da1949d25a833fa87ed1f43cbc9e091e5",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "mcp",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "ExportFilePlugin exportString beforeexport getPlugin ExportTypes.csv",
+            "product": "core",
+            "version": "4.35.0",
+            "limit": 5
+          },
+          "matches": 5,
+          "outcome": "5 results",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "getPlugin ExportFilePlugin",
+            "product": "core",
+            "version": "4.35.0",
+            "limit": 20
+          },
+          "matches": 1,
+          "outcome": "1 results",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid';\n\nexport async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin);\n\n  if (!exporter) {\n    throw new Error('The Core export plugin is not enabled.');\n  }\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\r\\n',\n    bom: false,\n  });\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "edb58ca35ddabddfe6b491ebb661ffef564ade2b06cda44892e657ba6568c1ec",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "skill",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) throw new Error('Enable exporting on the grid first')\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\n',\n    bom: false,\n  })\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "7fecc75156ca50a1e502654923cc46e38e33081d6abb8e308958f12d0e090bbe",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "baseline",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "import type {} from '@revolist/revogrid';\n\ntype Row = { id: string; [key: string]: unknown };\n\ntype SingleEdit = {\n  model: Row;\n  prop: string | number;\n  val: unknown;\n};\n\ntype RangeEdit = {\n  data: Record<number, Record<string, unknown>>;\n  models: Record<number, Row>;\n};\n\nfunction normalizeQuantity(value: unknown): number | undefined {\n  if (typeof value !== 'number' && typeof value !== 'string') {\n    return undefined;\n  }\n  if (typeof value === 'string' && value.trim() === '') {\n    return undefined;\n  }\n  const quantity = Number(value);\n  return Number.isFinite(quantity) && quantity >= 0 ? quantity : undefined;\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  const pending = new WeakMap<object, Map<string, Record<string, unknown>>>();\n\n  function prepare(edit: SingleEdit | RangeEdit, event: Event): void {\n    if (event.defaultPrevented) return;\n\n    const patches = new Map<string, Record<string, unknown>>();\n    const updates: Array<() => void> = [];\n\n    function collect(\n      model: Row,\n      prop: string,\n      value: unknown,\n      setValue: (value: number) => void,\n    ): boolean {\n      if (prop === 'quantity') {\n        const quantity = normalizeQuantity(value);\n        if (quantity === undefined) return false;\n        value = quantity;\n        updates.push(() => setValue(quantity));\n      }\n\n      if (!Object.is(model[prop], value)) {\n        let changes = patches.get(model.id);\n        if (!changes) {\n          changes = {};\n          patches.set(model.id, changes);\n        }\n        changes[prop] = value;\n      }\n      return true;\n    }\n\n    if ('data' in edit) {\n      for (const key of Object.keys(edit.data)) {\n        const index = Number(key);\n        const row = edit.data[index];\n        const model = edit.models[index];\n\n        for (const [prop, value] of Object.entries(row)) {\n          if (!collect(model, prop, value, quantity => {\n            row[prop] = quantity;\n          })) {\n            event.preventDefault();\n            return;\n          }\n        }\n      }\n    } else {\n      if (!collect(edit.model, String(edit.prop), edit.val, quantity => {\n        edit.val = quantity;\n      })) {\n        event.preventDefault();\n        return;\n      }\n    }\n\n    for (const update of updates) update();\n    pending.set('data' in edit ? edit.data : edit.model, patches);\n  }\n\n  grid.addEventListener('beforeedit', event => {\n    prepare((event as CustomEvent<SingleEdit>).detail, event);\n  });\n\n  grid.addEventListener('beforerangeedit', event => {\n    prepare((event as CustomEvent<RangeEdit>).detail, event);\n  });\n\n  grid.addEventListener('afteredit', event => {\n    const edit = (event as CustomEvent<SingleEdit | RangeEdit>).detail;\n    const key = 'data' in edit ? edit.data : edit.model;\n    const patches = pending.get(key);\n    pending.delete(key);\n\n    if (!patches || event.defaultPrevented) return;\n\n    for (const [id, changes] of patches) {\n      save({ id, changes });\n    }\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "dc9c21d60a7c90e2504e76942b1383bc90583aba1a81b6ad723740bc08cc016d",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(92,14): error TS2352: Conversion of type 'RevoGridCustomEvent<BeforeSaveDataDetails<DataType, ColumnRegular<ColumnProp, DataType<any, ColumnProp>>>>' to type 'CustomEvent<SingleEdit>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  The types of 'detail.model' are incompatible between these types.\n    Property 'id' is missing in type 'DataType' but required in type 'Row'.\ncandidate.ts(96,14): error TS2352: Conversion of type 'RevoGridCustomEvent<BeforeRangeSaveDataDetails>' to type 'CustomEvent<RangeEdit>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  The types of 'detail.models' are incompatible between these types.\n    Type '{ [rowIndex: number]: DataType | undefined; }' is not comparable to type 'Record<number, Row>'.\n      'number' index signatures are incompatible.\n        Type 'DataType | undefined' is not comparable to type 'Row'.\n          Property 'id' is missing in type 'DataType' but required in type 'Row'.\ncandidate.ts(100,19): error TS2352: Conversion of type 'RevoGridCustomEvent<AfterEditEvent>' to type 'CustomEvent<SingleEdit | RangeEdit>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  Types of property 'detail' are incompatible.\n    Type 'AfterEditEvent' is not comparable to type 'SingleEdit | RangeEdit'.\n      Type 'BeforeSaveDataDetails<DataType, ColumnRegular<ColumnProp, DataType<any, ColumnProp>>>' is not comparable to type 'SingleEdit | RangeEdit'.\n        Type 'BeforeSaveDataDetails<DataType, ColumnRegular<ColumnProp, DataType<any, ColumnProp>>>' is not comparable to type 'SingleEdit'.\n          Types of property 'model' are incompatible.\n            Property 'id' is missing in type 'DataType' but required in type 'Row'.\n\n"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "both",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "beforeedit",
+            "framework": "vanilla",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "beforerangeedit",
+            "framework": "vanilla",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "afteredit",
+            "framework": "vanilla",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import type {} from '@revolist/revogrid';\n\nfunction isValidQuantity(value: unknown): boolean {\n  return (\n    (typeof value === 'number' || typeof value === 'string') &&\n    String(value).trim() !== '' &&\n    Number.isFinite(Number(value)) &&\n    Number(value) >= 0\n  );\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  grid.addEventListener('beforeedit', (event) => {\n    const detail = event.detail;\n    if (detail.prop !== 'quantity') return;\n\n    if (!isValidQuantity(detail.val)) {\n      event.preventDefault();\n      return;\n    }\n\n    detail.val = Number(detail.val);\n  });\n\n  grid.addEventListener('beforerangeedit', (event) => {\n    const patches = Object.values(event.detail.data);\n\n    if (patches.some((row) => 'quantity' in row && !isValidQuantity(row.quantity))) {\n      event.preventDefault();\n      return;\n    }\n\n    for (const row of patches) {\n      if ('quantity' in row) {\n        row.quantity = Number(row.quantity);\n      }\n    }\n  });\n\n  grid.addEventListener('afteredit', (event) => {\n    const detail = event.detail;\n\n    if ('models' in detail) {\n      for (const [index, changes] of Object.entries(detail.data)) {\n        const model = detail.models[Number(index)];\n        if (!model || typeof model.id !== 'string' || !Object.keys(changes).length) {\n          continue;\n        }\n\n        save({ id: model.id, changes: { ...changes } });\n      }\n      return;\n    }\n\n    const { model, prop, val } = detail;\n    if (typeof model.id !== 'string') return;\n\n    save({ id: model.id, changes: { [prop]: val } });\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "4e7de3af3088cb7fa2af48bf20afc0f0560c317665358024077dea80492852f6",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "mcp",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "beforeedit beforerangeedit afteredit DataAfterEdit RangeAreaChanged",
+            "product": "core",
+            "version": "4.35.0",
+            "limit": 12
+          },
+          "matches": 12,
+          "outcome": "12 results",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "afteredit",
+            "version": "4.35.0",
+            "packageName": "@revolist/revogrid"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "beforerangeedit",
+            "version": "4.35.0",
+            "packageName": "@revolist/revogrid"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import type {} from '@revolist/revogrid';\n\nfunction normalizeQuantity(value: unknown): number | undefined {\n  if (typeof value !== 'number' && typeof value !== 'string') {\n    return undefined;\n  }\n\n  if (typeof value === 'string' && value.trim() === '') {\n    return undefined;\n  }\n\n  const quantity = Number(value);\n  return Number.isFinite(quantity) && quantity >= 0 ? quantity : undefined;\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  grid.addEventListener('beforeedit', event => {\n    const detail = event.detail;\n    if (detail.prop !== 'quantity') return;\n\n    const quantity = normalizeQuantity(detail.val);\n    if (quantity === undefined) {\n      event.preventDefault();\n      return;\n    }\n\n    detail.val = quantity;\n  });\n\n  grid.addEventListener('beforerangeedit', event => {\n    const { data } = event.detail;\n    const normalized = new Map<number, number>();\n\n    for (const key of Object.keys(data)) {\n      const index = Number(key);\n      const changes = data[index];\n      if (!Object.prototype.hasOwnProperty.call(changes, 'quantity')) continue;\n\n      const quantity = normalizeQuantity(changes.quantity);\n      if (quantity === undefined) {\n        event.preventDefault();\n        return;\n      }\n\n      normalized.set(index, quantity);\n    }\n\n    for (const [index, quantity] of normalized) {\n      data[index].quantity = quantity;\n    }\n  });\n\n  grid.addEventListener('afteredit', event => {\n    const detail = event.detail;\n\n    if ('models' in detail) {\n      for (const key of Object.keys(detail.data)) {\n        const index = Number(key);\n        const model = detail.models[index];\n        const changes = detail.data[index];\n\n        if (typeof model?.id !== 'string' || Object.keys(changes).length === 0) {\n          continue;\n        }\n\n        save({ id: model.id, changes: { ...changes } });\n      }\n      return;\n    }\n\n    if (typeof detail.model.id !== 'string') return;\n\n    save({\n      id: detail.model.id,\n      changes: { [detail.prop]: detail.val },\n    });\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "8ac7b6d33107c4621c41a2823ecc86b619899c1b330c697102a1cd9d0d165a71",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 1,
+      "mode": "skill",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "function isValidQuantity(value: unknown): value is string | number {\n  return (\n    (typeof value === 'number' || typeof value === 'string') &&\n    String(value).trim() !== '' &&\n    Number.isFinite(Number(value)) &&\n    Number(value) >= 0\n  )\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  grid.addEventListener('beforeedit', (event) => {\n    const { prop, val } = event.detail\n    if (prop !== 'quantity') return\n\n    if (!isValidQuantity(val)) {\n      event.preventDefault()\n      return\n    }\n\n    event.detail.val = Number(val)\n  })\n\n  grid.addEventListener('beforerangeedit', (event) => {\n    const patches = Object.values(event.detail.data)\n\n    for (const patch of patches) {\n      if ('quantity' in patch && !isValidQuantity(patch.quantity)) {\n        event.preventDefault()\n        return\n      }\n    }\n\n    for (const patch of patches) {\n      if ('quantity' in patch) {\n        patch.quantity = Number(patch.quantity)\n      }\n    }\n  })\n\n  grid.addEventListener('afteredit', (event) => {\n    const detail = event.detail\n\n    if ('models' in detail) {\n      for (const [index, changes] of Object.entries(detail.data)) {\n        const model = detail.models[Number(index)]\n        if (typeof model?.id !== 'string') continue\n        if (Object.keys(changes).length === 0) continue\n\n        save({ id: model.id, changes: { ...changes } })\n      }\n      return\n    }\n\n    const { model, prop, val } = detail\n    if (typeof model?.id !== 'string') return\n\n    save({ id: model.id, changes: { [prop]: val } })\n  })\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "c7774b3b65f4b89ed4ffa7bf798cba826b08276fec1a56fd4654d56a2e3b7b36",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "baseline",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid';\n\nexport async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const plugins = await grid.getPlugins();\n  const exporter = plugins.find(\n    (plugin): plugin is ExportFilePlugin => plugin instanceof ExportFilePlugin,\n  );\n\n  if (!exporter) {\n    throw new Error('The Core export plugin is not enabled.');\n  }\n\n  return (await exporter.exportString({ type: 'csv' })) ?? null;\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "8e086a93b38469a28c1232e721f09cef74fc3d8f112b6249f7c3da0489b8db74",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(15,41): error TS2353: Object literal may only specify known properties, and 'type' does not exist in type 'Partial<CSVFormat>'.\n\n"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "both",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) {\n    throw new Error('CSV exporting is not enabled on the grid')\n  }\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\n',\n    bom: false,\n  })\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "d0a24c9fe8528b38f3dc9fba6d7772feb8fc950e033055ca030ec9ffcba8c2a5",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "mcp",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "ExportFilePlugin",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "ExportFilePlugin exportString beforeexport getPlugin ExportCsv",
+            "product": "core",
+            "limit": 5
+          },
+          "matches": 5,
+          "outcome": "5 results",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "search_revogrid_docs",
+          "arguments": {
+            "query": "grid.getPlugin ExportFilePlugin plugin lookup",
+            "product": "core",
+            "limit": 6
+          },
+          "matches": 1,
+          "outcome": "1 results",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid';\n\nexport async function exportOrders(grid: HTMLRevoGridElement): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin);\n  if (!exporter) {\n    throw new Error('The Core export plugin is not enabled.');\n  }\n  return exporter.exportString();\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "90053de7ba76a9ed63be38193e2b34f6624a577fb803833b43368a4eff759730",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "skill",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "import { ExportFilePlugin } from '@revolist/revogrid'\n\nexport async function exportOrders(\n  grid: HTMLRevoGridElement,\n): Promise<string | null> {\n  const exporter = await grid.getPlugin(ExportFilePlugin)\n  if (!exporter) throw new Error('Enable exporting on the grid first')\n\n  return exporter.exportString({\n    columnDelimiter: ',',\n    rowDelimiter: '\\n',\n    bom: false,\n  })\n}",
+      "task": "csv",
+      "label": "reviewed-artifact",
+      "sha256": "7fecc75156ca50a1e502654923cc46e38e33081d6abb8e308958f12d0e090bbe",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "baseline",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "type Order = Record<string, unknown> & { id: string };\n\ntype SingleEdit = {\n  model: Order;\n  prop: string;\n  val: unknown;\n};\n\ntype RangeEdit = {\n  data: Record<number, Record<string, unknown>>;\n  models: Record<number, Order>;\n};\n\nfunction parseQuantity(value: unknown): number | undefined {\n  if (typeof value !== 'number' && typeof value !== 'string') {\n    return undefined;\n  }\n\n  if (typeof value === 'string' && value.trim() === '') {\n    return undefined;\n  }\n\n  const quantity = Number(value);\n  return Number.isFinite(quantity) && quantity >= 0\n    ? quantity\n    : undefined;\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  grid.addEventListener('beforeedit', (event) => {\n    const { detail } = event as CustomEvent<SingleEdit>;\n    if (detail.prop !== 'quantity') return;\n\n    const quantity = parseQuantity(detail.val);\n    if (quantity === undefined) {\n      event.preventDefault();\n      return;\n    }\n\n    detail.val = quantity;\n  });\n\n  grid.addEventListener('beforerangeedit', (event) => {\n    const { data } = (event as CustomEvent<RangeEdit>).detail;\n    const normalized = new Map<Record<string, unknown>, number>();\n\n    for (const changes of Object.values(data)) {\n      if (!Object.prototype.hasOwnProperty.call(changes, 'quantity')) continue;\n\n      const quantity = parseQuantity(changes.quantity);\n      if (quantity === undefined) {\n        event.preventDefault();\n        return;\n      }\n\n      normalized.set(changes, quantity);\n    }\n\n    for (const [changes, quantity] of normalized) {\n      changes.quantity = quantity;\n    }\n  });\n\n  grid.addEventListener('afteredit', (event) => {\n    const { detail } = event as CustomEvent<SingleEdit | RangeEdit>;\n\n    if ('data' in detail) {\n      const patches = new Map<string, Record<string, unknown>>();\n\n      for (const [index, changes] of Object.entries(detail.data)) {\n        const { id } = detail.models[Number(index)];\n        if (Object.keys(changes).length === 0) continue;\n\n        patches.set(id, { ...patches.get(id), ...changes });\n      }\n\n      for (const [id, changes] of patches) {\n        save({ id, changes });\n      }\n      return;\n    }\n\n    save({\n      id: detail.model.id,\n      changes: { [detail.prop]: detail.val },\n    });\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "f36fa59ade4c894e478e8adab7e2115bb2599d7b7232fc02191875e1189c6fda",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "typecheck",
+      "passed": false,
+      "error": "2: candidate.ts(34,24): error TS2352: Conversion of type 'RevoGridCustomEvent<BeforeSaveDataDetails<DataType, ColumnRegular<ColumnProp, DataType<any, ColumnProp>>>>' to type 'CustomEvent<SingleEdit>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  The types of 'detail.model' are incompatible between these types.\n    Type 'DataType' is not comparable to type 'Order'.\n      Property 'id' is missing in type 'DataType' but required in type '{ id: string; }'.\ncandidate.ts(47,23): error TS2352: Conversion of type 'RevoGridCustomEvent<BeforeRangeSaveDataDetails>' to type 'CustomEvent<RangeEdit>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  The types of 'detail.models' are incompatible between these types.\n    Type '{ [rowIndex: number]: DataType | undefined; }' is not comparable to type 'Record<number, Order>'.\n      'number' index signatures are incompatible.\n        Type 'DataType | undefined' is not comparable to type 'Order'.\n          Type 'DataType' is not comparable to type 'Order'.\n            Property 'id' is missing in type 'DataType' but required in type '{ id: string; }'.\ncandidate.ts(68,24): error TS2352: Conversion of type 'RevoGridCustomEvent<AfterEditEvent>' to type 'CustomEvent<SingleEdit | RangeEdit>' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.\n  Types of property 'detail' are incompatible.\n    Type 'AfterEditEvent' is not comparable to type 'SingleEdit | RangeEdit'.\n      Type 'BeforeSaveDataDetails<DataType, ColumnRegular<ColumnProp, DataType<any, ColumnProp>>>' is not comparable to type 'SingleEdit | RangeEdit'.\n        Type 'BeforeSaveDataDetails<DataType, ColumnRegular<ColumnProp, DataType<any, ColumnProp>>>' is not comparable to type 'SingleEdit'.\n          Types of property 'model' are incompatible.\n            Type 'DataType' is not comparable to type 'Order'.\n              Property 'id' is missing in type 'DataType' but required in type '{ id: string; }'.\n\n"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "both",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "beforeedit",
+            "framework": "vanilla",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "beforerangeedit",
+            "framework": "vanilla",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "afteredit",
+            "framework": "vanilla",
+            "packageName": "@revolist/revogrid",
+            "version": "4.35.0"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import type {} from '@revolist/revogrid';\n\nfunction parseQuantity(value: unknown): number | undefined {\n  if (typeof value !== 'number' && typeof value !== 'string') return undefined;\n  if (typeof value === 'string' && value.trim() === '') return undefined;\n\n  const quantity = Number(value);\n  return Number.isFinite(quantity) && quantity >= 0 ? quantity : undefined;\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  grid.addEventListener('beforeedit', event => {\n    const { detail } = event;\n    if (detail.prop !== 'quantity') return;\n\n    const quantity = parseQuantity(detail.val);\n    if (quantity === undefined) {\n      event.preventDefault();\n      return;\n    }\n\n    detail.val = quantity;\n  });\n\n  grid.addEventListener('beforerangeedit', event => {\n    const patches = Object.values(event.detail.data);\n\n    for (const patch of patches) {\n      if ('quantity' in patch && parseQuantity(patch.quantity) === undefined) {\n        event.preventDefault();\n        return;\n      }\n    }\n\n    for (const patch of patches) {\n      if ('quantity' in patch) {\n        patch.quantity = Number(patch.quantity);\n      }\n    }\n  });\n\n  grid.addEventListener('afteredit', event => {\n    if (event.defaultPrevented) return;\n\n    const { detail } = event;\n\n    if ('models' in detail) {\n      for (const [index, changes] of Object.entries(detail.data)) {\n        const model = detail.models[Number(index)];\n        if (!model || typeof model.id !== 'string') continue;\n        if (Object.keys(changes).length === 0) continue;\n\n        save({ id: model.id, changes: { ...changes } });\n      }\n      return;\n    }\n\n    const { model, prop, val } = detail;\n    if (typeof model.id !== 'string') return;\n\n    save({ id: model.id, changes: { [prop]: val } });\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "6ecab148bb9d4a7f55b1feaf991173aaa7a7aadaae77858fef804fc5ee03465f",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "mcp",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "afteredit",
+            "version": "4.35.0",
+            "packageName": "@revolist/revogrid"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "beforerangeedit",
+            "version": "4.35.0",
+            "packageName": "@revolist/revogrid"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        },
+        {
+          "tool": "inspect_revogrid_api",
+          "arguments": {
+            "query": "beforeedit",
+            "version": "4.35.0",
+            "packageName": "@revolist/revogrid"
+          },
+          "matches": 1,
+          "outcome": "found",
+          "versions": [
+            "4.35.0"
+          ]
+        }
+      ],
+      "otherTools": [],
+      "source": "import type {} from '@revolist/revogrid';\n\nfunction parseQuantity(value: unknown): number | undefined {\n  if (typeof value !== 'number' && typeof value !== 'string') {\n    return undefined;\n  }\n\n  if (typeof value === 'string' && value.trim() === '') {\n    return undefined;\n  }\n\n  const quantity = Number(value);\n  return Number.isFinite(quantity) && quantity >= 0 ? quantity : undefined;\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  grid.addEventListener('beforeedit', (event) => {\n    if (event.defaultPrevented || event.detail.prop !== 'quantity') {\n      return;\n    }\n\n    const quantity = parseQuantity(event.detail.val);\n    if (quantity === undefined) {\n      event.preventDefault();\n      return;\n    }\n\n    event.detail.val = quantity;\n  });\n\n  grid.addEventListener('beforerangeedit', (event) => {\n    if (event.defaultPrevented) {\n      return;\n    }\n\n    const { data } = event.detail;\n    const quantities = new Map<number, number>();\n\n    for (const key of Object.keys(data)) {\n      const rowIndex = Number(key);\n      const changes = data[rowIndex];\n\n      if (!Object.prototype.hasOwnProperty.call(changes, 'quantity')) {\n        continue;\n      }\n\n      const quantity = parseQuantity(changes.quantity);\n      if (quantity === undefined) {\n        event.preventDefault();\n        return;\n      }\n\n      quantities.set(rowIndex, quantity);\n    }\n\n    quantities.forEach((quantity, rowIndex) => {\n      data[rowIndex].quantity = quantity;\n    });\n  });\n\n  grid.addEventListener('afteredit', (event) => {\n    if (event.defaultPrevented) {\n      return;\n    }\n\n    const detail = event.detail;\n\n    if ('models' in detail) {\n      for (const key of Object.keys(detail.data)) {\n        const rowIndex = Number(key);\n        const model = detail.models[rowIndex];\n        const changes = detail.data[rowIndex];\n\n        if (typeof model?.id !== 'string' || Object.keys(changes).length === 0) {\n          continue;\n        }\n\n        save({ id: model.id, changes: { ...changes } });\n      }\n      return;\n    }\n\n    if (typeof detail.model.id === 'string') {\n      save({\n        id: detail.model.id,\n        changes: { [detail.prop]: detail.val },\n      });\n    }\n  });\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "cff731286af95992d89acd1687c7488c4e7306d1cd406a631b92a5d6c0f2139f",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    },
+    {
+      "client": "Codex",
+      "run": 2,
+      "mode": "skill",
+      "model": [
+        "Codex default (separate probe: gpt-6.3-astra)"
+      ],
+      "mcp": [],
+      "otherTools": [],
+      "source": "function parseQuantity(value: unknown): number | undefined {\n  if (typeof value !== 'number' && typeof value !== 'string') {\n    return undefined\n  }\n\n  if (typeof value === 'string' && value.trim() === '') {\n    return undefined\n  }\n\n  const quantity = Number(value)\n  return Number.isFinite(quantity) && quantity >= 0 ? quantity : undefined\n}\n\nexport function attachEditing(\n  grid: HTMLRevoGridElement,\n  save: (patch: { id: string; changes: Record<string, unknown> }) => void,\n): void {\n  grid.addEventListener('beforeedit', event => {\n    const detail = event.detail\n    if (detail.prop !== 'quantity') return\n\n    const quantity = parseQuantity(detail.val)\n    if (quantity === undefined) {\n      event.preventDefault()\n      return\n    }\n\n    Object.assign(detail, { val: quantity })\n  })\n\n  grid.addEventListener('beforerangeedit', event => {\n    const normalized: Array<[Record<string, unknown>, number]> = []\n\n    for (const row of Object.values(event.detail.data)) {\n      if (!('quantity' in row)) continue\n\n      const quantity = parseQuantity(row.quantity)\n      if (quantity === undefined) {\n        event.preventDefault()\n        return\n      }\n\n      normalized.push([row, quantity])\n    }\n\n    for (const [row, quantity] of normalized) {\n      row.quantity = quantity\n    }\n  })\n\n  grid.addEventListener('afteredit', event => {\n    const detail = event.detail\n\n    if ('models' in detail) {\n      for (const [index, changes] of Object.entries(detail.data)) {\n        const model = detail.models[Number(index)]\n        if (typeof model?.id !== 'string') continue\n        if (Object.keys(changes).length === 0) continue\n\n        save({\n          id: model.id,\n          changes: { ...changes },\n        })\n      }\n      return\n    }\n\n    const { model, prop, val } = detail\n    if (typeof model?.id !== 'string') return\n\n    save({\n      id: model.id,\n      changes: { [prop]: val },\n    })\n  })\n}",
+      "task": "editing",
+      "label": "reviewed-artifact",
+      "sha256": "386877641cebd06775ff56b5b3bd486c2e5d6e0f77024caa9eab5eeec8c8532a",
+      "engine": "chromium",
+      "versions": {
+        "node": "v24.22.1",
+        "@revolist/revogrid": "4.35.0",
+        "playwright": "1.62.1",
+        "typescript": "5.9.3",
+        "vite": "8.4.4"
+      },
+      "stage": "complete",
+      "passed": true,
+      "browser": "151.0.7922.34"
+    }
+  ]
+}
