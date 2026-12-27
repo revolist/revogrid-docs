@@ -67,3 +67,13 @@ export async function pivotTickets(source) {
     controller.dispose();
   }
 }
+
+// These generated IDs, queue names and integer minutes never contain CSV delimiters.
+export function ticketCsv(rows) {
+  return (
+    'Ticket,Queue,Minutes\r\n' +
+    rows
+      .map(({ Ticket, Queue, Minutes }) => `${Ticket},${Queue},${Minutes}\r\n`)
+      .join('')
+  );
+}

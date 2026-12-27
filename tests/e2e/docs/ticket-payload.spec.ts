@@ -73,3 +73,31 @@ test('download matches the measured input and queue inspection never invents det
     }
   }
 });
+
+test('CSV keeps the same 25,000 detailed records below the reference size', async ({
+  page,
+}) => {
+  await page.goto('/compare/webdatarocks-alternative');
+  const lab = page.getByRole('region', { name: 'Ticket payload comparison' });
+  await lab.getByLabel('Ticket count').selectOption('25000');
+  await lab.getByLabel('Send to Pivot').selectOption('trim');
+  async function download(name: string) {
+    const pending = page.waitForEvent('download');
+    await lab.getByRole('button', { name }).click();
+    return readFile(await (await pending).path());
+  }
+  const json = await download('Download input JSON');
+  const csv = await download('Download CSV · 471,990 bytes');
+  expect(json.length).toBe(1271969);
+  expect(csv.length).toBe(471990);
+  const records = csv.toString().split('\r\n');
+  expect(records.shift()).toBe('Ticket,Queue,Minutes');
+  expect(records.pop()).toBe('');
+  expect(records).toEqual(
+    JSON.parse(json.toString()).map((row: Record<string, unknown>) =>
+      Object.values(row).join(','),
+    ),
+  );
+  await lab.getByLabel('Send to Pivot').selectOption('summary');
+  await expect(lab.getByText('Download CSV', { exact: false })).toHaveCount(0);
+});

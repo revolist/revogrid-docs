@@ -39,31 +39,38 @@ import TicketPayload from './TicketPayload.vue'
 
 A support manager needs total minutes by queue. When Billing looks high, she wants to open the tickets behind that number. Those two tasks can lead to different choices of JavaScript pivot table.
 
-**Keep WebDataRocks** if the CSV or JSON your users need fits its [documented 1 MB limit](https://www.webdatarocks.com/question/data-limitation/) and the license works for your application. In our 10,000-ticket example, removing the notes cuts the JSON from 1.45 MB to 0.51 MB. Every ticket ID survives.
+**Keep WebDataRocks** if the CSV or JSON your users need fits its [documented 1 MB limit](https://www.webdatarocks.com/question/data-limitation/) and the license works for your application. Before dropping ticket IDs, try CSV. WebDataRocks rejected our 25,000-ticket JSON file but loaded the same records as CSV. Every ID survived.
 
 **Consider [RevoGrid Pivot](/pivot/)** if users need to explore more detail than fits in that report, particularly if your application already uses RevoGrid or you want the database to calculate totals. Budget for a paid license and, for remote reports, a backend that answers queries and retrieves the underlying records.
 
-We make RevoGrid. We ran the demo with RevoGrid Pivot 4.13.4 and loaded two of its JSON files into WebDataRocks 1.4.24. Both products returned the same queue totals. [Reproduce the comparison](#same-report) with your own installation.
+We make RevoGrid. We ran the demo with RevoGrid Pivot 4.13.4 and tested local HTTP file imports in WebDataRocks 1.4.24. The reports that loaded agreed on every queue total. [Reproduce the comparison](#same-report) with your own installation.
 
 ## How many rows fit in WebDataRocks?
 
 WebDataRocks [cannot use its built-in filters to shrink an oversized input file](https://www.webdatarocks.com/question/data-limitation/). Trim it first, in the export job or API. How many tickets fit depends on the fields you keep. In this example, a single note field adds 94 bytes to each ticket, or 940,000 bytes across 10,000 tickets.
 
 1. Select **Run report**. Under **Inspect queue**, Billing has 3,333 tickets and 33,330 minutes. Ticket T100011 took 15 minutes.
-2. Change **Send to Pivot** to **Tickets without notes**. The ID survives and the note disappears. Choose another queue to check its count against the pivot.
-3. Increase **Ticket count** to **25,000**. Even the trimmed file crosses the reference line. Choose **Queue totals only** and see which controls disappear.
+2. Change **Send to Pivot** to **Tickets without notes**. The ID survives and the note disappears. Choose another queue to compare its minutes with the pivot.
+3. Increase **Ticket count** to **25,000**. Choose **Download input JSON** and **Download CSV**. Both files keep the same three columns. Then choose **Queue totals only** and see which controls disappear.
 
 <TicketPayload />
 
 The vertical mark represents 1,000,000 bytes. The demo measures compact, uncompressed UTF-8 JSON. This gives you a planning estimate. Check the actual file or response with your WebDataRocks version before committing to a design.
 
-| Data sent for 25,000 tickets | JSON bytes | Can the manager identify individual tickets? |
+| Data sent for 25,000 tickets | File bytes | Can the manager identify individual tickets? |
 | --- | ---: | --- |
-| Tickets with notes | 3,621,969 | Yes, with the note beside each ID. |
-| Tickets without notes | 1,271,969 | Yes, with a separate lookup for notes. |
-| Queue totals only | 107 | No. The three rows contain only queue names and minutes. |
+| JSON with notes | 3,621,969 | Yes, with the note beside each ID. |
+| JSON without notes | 1,271,969 | Yes, with a separate lookup for notes. |
+| CSV without notes | 471,990 | Yes, the same IDs and durations as the trimmed JSON. |
+| JSON queue totals only | 107 | No. The three rows contain only queue names and minutes. |
 
-All three versions give **249,988 minutes**. The smallest version answers the manager’s first question. To answer the second, your application needs another way to look up tickets.
+### Can changing the file format avoid a migration?
+
+Yes, for these tickets. When we served the two 25,000-row files locally, WebDataRocks showed “File is too large!” for the trimmed JSON. With CSV it displayed **249,988 minutes**, including **83,329** for Billing. The local RevoGrid Pivot calculation above uses the original JavaScript records for both downloads.
+
+[WebDataRocks suggests trying CSV](https://www.webdatarocks.com/question/what-if-my-data-is-largernthan-1mb/) because it writes the field names once. Our CSV has a header, CRLF line endings and no byte order mark. The sample values need no quoting. Use a CSV writer for real text fields and check that IDs with leading zeros stay intact.
+
+The three-row summary also gives **249,988 minutes**. The smallest version answers the manager’s first question. To answer the second, your application needs another way to look up tickets.
 
 ## Run the same report in WebDataRocks {#same-report}
 
@@ -76,7 +83,9 @@ In WebDataRocks, use **Connect** to load the first local JSON file. In **Fields*
   <figcaption>WebDataRocks 1.4.24 with the 508,788-byte file. The 107-byte file produces the same 99,995-minute grand total.</figcaption>
 </figure>
 
-Open **Fields** and look for **Ticket**. Only the larger file lets you add that field under **Queue** and find T100011. Expanding a hierarchy (drill-down) and opening the records behind a value (drill-through) both depend on what the source supplies. Neither can recover IDs from the three totals.
+Double-click **33,330** beside Billing to [drill through to the source records](https://www.webdatarocks.com/doc/js/pivot-table-drill-through/). With the detailed file we saw individual durations such as 6, 9 and 12 minutes. Use the field list inside **Details** to include **Ticket**. The summary opens just one Billing row for 33,330 minutes.
+
+Close **Details**, open **Fields** and look for **Ticket**. Only the larger file lets you add that field under **Queue** and find T100011. Expanding a hierarchy (drill-down) and opening the records behind a value (drill-through) both depend on what the source supplies. Neither can recover IDs from the three totals.
 
 <figure class="queue-example">
   <img src="/blog/webdatarocks/ticket-fields.webp" alt="WebDataRocks Fields panel listing Minutes, Queue and Ticket, with Queue on rows and Sum of Minutes in Values." width="950" height="700" loading="lazy" decoding="async" />

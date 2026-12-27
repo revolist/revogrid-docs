@@ -1,6 +1,12 @@
 <script setup>
 import { computed, ref, shallowRef, watch } from 'vue';
-import { bytes, pivotTickets, sizes, tickets } from './ticket-payload.mjs';
+import {
+  bytes,
+  pivotTickets,
+  sizes,
+  tickets,
+  ticketCsv,
+} from './ticket-payload.mjs';
 
 const count = ref(10000);
 const shape = ref('full');
@@ -21,14 +27,26 @@ const detail = computed(() => {
   };
 });
 
-function download() {
-  const blob = new Blob([JSON.stringify(input.value.data)], {
-    type: 'application/json',
-  });
+const csv = computed(() =>
+  shape.value === 'trim'
+    ? new Blob([ticketCsv(input.value.data)], {
+        type: 'text/csv;charset=utf-8',
+      })
+    : null,
+);
+
+function download(format) {
+  const blob =
+    format === 'csv'
+      ? csv.value
+      : new Blob([JSON.stringify(input.value.data)], {
+          type: 'application/json',
+        });
+  if (!blob) return;
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `tickets-${count.value}-${shape.value}.json`;
+  link.download = `tickets-${count.value}-${shape.value}.${format}`;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
@@ -139,8 +157,11 @@ watch([started, input], async ([active, { data }], _, onCleanup) => {
         <div v-else>Use the ID to look up the missing note.</div>
       </div>
     </div>
-    <button class="download" type="button" @click="download">
+    <button class="download" type="button" @click="download('json')">
       Download input JSON
+    </button>
+    <button v-if="csv" type="button" class="download" @click="download('csv')">
+      Download CSV · {{ number.format(csv.size) }} bytes
     </button>
   </section>
 </template>
