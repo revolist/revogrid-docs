@@ -6,8 +6,8 @@ cardTitle: RevoGrid skills and MCP in 48 Codex tests
 date: 2026-12-27
 author: RevoGrid Team
 category: Data Grid
-image: /blog/coding-with-ai-revogrid.webp
-imageAlt: A coding agent prompt above React code and an orders grid.
+image: /blog/revogrid-ai-agent-benchmark.webp
+imageAlt: The RevoGrid demo rejects a mixed paste. In the live round, Codex passed 1 of 4 attempts with the task alone and 4 of 4 with the skill, MCP, or both.
 tags:
   - AI Agents
   - MCP
