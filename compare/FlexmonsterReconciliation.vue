@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue';
+import { computed, ref, watch } from 'vue';
 import { fixture, invoices, reconcile } from './flexmonster-reconciliation.mjs';
 
 const region = ref('delivery');
@@ -15,26 +15,25 @@ const usd = new Intl.NumberFormat('en-US', {
   currency: 'USD',
   maximumFractionDigits: 0,
 });
-onMounted(() => {
-  watch(
-    [aggregation, region],
-    async ([operation, field], _, onCleanup) => {
-      let stale = false;
-      onCleanup(() => {
-        stale = true;
-      });
-      rows.value = [];
-      error.value = false;
-      try {
-        const result = await reconcile(operation, field);
-        if (!stale) rows.value = result;
-      } catch {
-        if (!stale) error.value = true;
-      }
-    },
-    { immediate: true },
-  );
-});
+const started = ref(false);
+watch(
+  [aggregation, region, started],
+  async ([operation, field], _, onCleanup) => {
+    if (!started.value) return;
+    let stale = false;
+    onCleanup(() => {
+      stale = true;
+    });
+    rows.value = [];
+    error.value = false;
+    try {
+      const result = await reconcile(operation, field);
+      if (!stale) rows.value = result;
+    } catch {
+      if (!stale) error.value = true;
+    }
+  },
+);
 </script>
 
 <template>
@@ -42,20 +41,23 @@ onMounted(() => {
     <div class="controls">
       <label
         >Map Region to
-        <select v-model="region">
+        <select v-model="region" @change="started = true">
           <option value="delivery">Delivery region</option>
           <option value="billing">Billing region</option>
         </select>
       </label>
       <label
         >Amount (USD)
-        <select v-model="aggregation">
+        <select v-model="aggregation" @change="started = true">
           <option value="sum">Sum</option>
           <option value="average">Average</option>
         </select>
       </label>
     </div>
-    <p role="status">
+    <button type="button" v-if="!started" @click="started = true">
+      Run comparison
+    </button>
+    <p v-else role="status">
       <template v-if="error"
         >Unable to load the report. Reload the page to retry.</template
       >
@@ -118,6 +120,18 @@ onMounted(() => {
 </template>
 
 <style scoped>
+button {
+  background: var(--vp-button-brand-bg);
+  color: var(--vp-button-brand-text);
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+}
+button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
+}
 .reconcile {
   margin-block: 1.5rem;
   border: 1px solid var(--vp-c-divider);

@@ -33,7 +33,7 @@ We make RevoGrid. On December 27, 2026, we checked the invoice example below wit
 
 Finance reports sales by billing region. The old dataset called that field `Region`. The new system has two candidates, `billing` and `delivery`. Invoice B went to South, but North paid the bill.
 
-Switch **Delivery region** to **Billing region**, then change **Sum** to **Average**. Expand the two panels to inspect the invoices and the exact report objects.
+Choose **Run comparison** to load Pivot and see the two differences. Switch **Delivery region** to **Billing region**, then change **Sum** to **Average**. Expand the two panels to inspect the invoices and the exact report objects.
 
 <FlexmonsterReconciliation />
 
