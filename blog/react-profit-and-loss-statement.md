@@ -93,7 +93,7 @@ Run `npm run dev`, open the local URL Vite prints and choose **Cost of sales**. 
 
 ## Turn account balances into statement lines
 
-Each entry in `src/statement.ts` represents one account’s activity for April in integer cents. This example starts after the ledger has assigned transactions to the period. If your API returns cumulative year-to-date figures, isolate April’s activity before building the report.
+The monthly snapshot in `src/statement.ts` has exactly one row per account for April, in integer cents. A repeated account stops the report. Including the same $8,000 packing balance twice would make net income look like $10,000. This example starts after the ledger has assigned transactions to the period. If your API returns cumulative year-to-date figures, isolate April’s activity before building the report.
 
 | Account | April activity | Signed cents | Mapping |
 | --- | --- | ---: | --- |
@@ -103,7 +103,7 @@ Each entry in `src/statement.ts` represents one account’s activity for April i
 | 6000 | Administration | −2,000,000 | `overhead` |
 | 7000 | Income tax | −400,000 | `tax` |
 
-If your API sends debit and credit activity as separate positive amounts, this example uses credits minus debits for these income statement accounts. A $100 credit against a packing expense contributes **+10,000 cents**. Taking the absolute value of every expense would turn that reversal into another charge.
+If your API sends debit and credit activity as separate positive amounts, this example uses credits minus debits for these income statement accounts. A $100 credit against a packing expense contributes **+10,000 cents**. If the source contains individual postings, check for duplicate posting IDs first, then sum by account and period. The $8,000 packing charge and its $100 credit produce one April balance of −790,000 cents for account 5100. Taking the absolute value of every expense would turn that reversal into another charge.
 
 <<< @/blog/react-profit-and-loss-statement/statement.ts
 
@@ -113,7 +113,7 @@ If your API sends debit and credit activity as separate positive amounts, this e
 
 The mapping check answers a different question. Every incoming account must point to a recognized category. The base mapping omits 5100 on purpose so the selector can supply its rule.
 
-The function also checks for fractional cents and unsafe integer sums. It returns a dash for the margin when revenue is zero or negative, while keeping the dollar subtotals visible. That display choice avoids presenting a misleading ratio for this example.
+The function also checks for fractional cents and unsafe integer sums. It returns `null` for the margin when revenue is zero or negative, and React displays a dash while keeping the dollar subtotals visible. That display choice avoids presenting a misleading ratio for this example.
 
 ## Render the P&L and handle a missing account
 
@@ -121,7 +121,7 @@ The function also checks for fractional cents and unsafe integer sums. It return
 
 <<< @/blog/react-profit-and-loss-statement/App.tsx
 
-The [React grid](/guide/react/) receives a stable `columns` array and a new `source` when the report changes. The amount column stays on the right, and `rowClass` marks the three profit lines for styling. The grid preserves the statement order because the columns have no sorting enabled. Format currencies only when preparing display rows. Keep the signed cents for further calculations and numeric exports.
+The [React grid](/guide/react/) receives a stable `columns` array and a new `source` when the report changes. The amount column stays on the right, and `rowClass` marks the three profit lines for styling. The grid preserves the statement order because the columns have no sorting enabled. The `formatCents` helper formats the whole dollars and inserts the exact two remaining digits, so even large balances retain their cents. Keep the signed cents for further calculations and numeric exports.
 
 ::: details App.css for the standalone report
 <<< @/blog/react-profit-and-loss-statement/App.css
@@ -151,6 +151,8 @@ assert.equal(before.net, after.net);
 assert.match(statement(balances, base, aprilAccounts).error, /Map account 5100/);
 const partial = balances.filter(row => row.account !== '5100');
 assert.match(statement(partial, direct, aprilAccounts).error, /Missing balance/);
+const repeated = [...balances, balances.find(row => row.account === '5100')];
+assert.match(statement(repeated, direct, aprilAccounts).error, /Duplicate balance/);
 console.log('April P&L checks passed');
 ```
 
@@ -160,7 +162,7 @@ In the documentation checkout, run the regression tests with Node.js 24.
 node --test tests/unit/blog/reactProfitAndLoss.test.mjs
 ```
 
-The tests cover all seven statement lines, mapping recovery, missing rows, expense reversals, nonpositive revenue and invalid amounts. The required account list cannot detect every duplicate or a missing transaction inside a balance. Reconcile against a closed month and compare gross profit, operating profit and net income separately. Matching the bottom line alone would miss April’s eight-point margin change.
+The tests cover all seven statement lines, mapping recovery, missing rows, expense reversals, nonpositive revenue and invalid amounts. A unique account row can still contain a duplicated or missing transaction upstream. Reconcile against a closed month and compare gross profit, operating profit and net income separately. Matching the bottom line alone would miss April’s eight-point margin change.
 
 ## When do you need more than a React table?
 

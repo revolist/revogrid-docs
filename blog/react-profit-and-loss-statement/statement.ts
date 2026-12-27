@@ -20,12 +20,35 @@ export const base: Mapping = {
   '7000': 'tax',
 };
 
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+});
+
+// Keep the last two digits exact even at the safe-integer boundary.
+export function formatCents(cents: number) {
+  if (!Number.isSafeInteger(cents)) throw new Error('Expected integer cents');
+  const fraction = String(Math.abs(cents % 100)).padStart(2, '0');
+  return usd
+    .formatToParts(Math.trunc(cents / 100))
+    .map((part) => (part.type === 'fraction' ? fraction : part.value))
+    .join('');
+}
+
 export function statement(
   entries: readonly Entry[],
   map: Mapping,
   requiredAccounts: readonly string[] = [],
 ) {
-  const present = new Set(entries.map((entry) => entry.account));
+  const present = new Set<string>();
+  for (const { account } of entries) {
+    if (present.has(account)) {
+      return {
+        error: 'Duplicate balance for account ' + account + '. Check the feed.',
+      } as const;
+    }
+    present.add(account);
+  }
   const missing = requiredAccounts.find((account) => !present.has(account));
   if (missing !== undefined) {
     return {

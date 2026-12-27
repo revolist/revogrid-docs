@@ -106,3 +106,29 @@ test('the standalone downloads preserve the docs layout and match the live sourc
     );
   }
 });
+
+test('at 320px both operating labels fit before the pinned amount', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 820 });
+  await page.goto('/blog/react-profit-and-loss-statement');
+  const grid = page
+    .getByRole('region', { name: 'April profit and loss' })
+    .locator('revo-grid');
+  for (const [label, value] of [
+    ['Operating expenses', '-$28,000.00'],
+    ['Operating profit', '$22,000.00'],
+  ]) {
+    const cell = grid.getByText(label, { exact: true });
+    const amount = grid.getByText(value, { exact: true });
+    await expect(cell).toBeVisible();
+    await expect(amount).toBeVisible();
+    const left = await amount.evaluate((el) => el.getBoundingClientRect().left);
+    const right = await cell.evaluate((el) => {
+      const text = document.createRange();
+      text.selectNodeContents(el);
+      return text.getBoundingClientRect().right;
+    });
+    expect(right).toBeLessThanOrEqual(left);
+  }
+});

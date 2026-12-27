@@ -4,6 +4,7 @@ import {
   aprilAccounts,
   balances,
   base,
+  formatCents,
   statement,
 } from '../../../blog/react-profit-and-loss-statement/statement.ts';
 
@@ -53,9 +54,12 @@ test('negative sales suppress the ratio and unsafe bucket sums stop reporting', 
   assert.equal(statement([{ account: '4000', cents: -5 }], base).margin, null);
   const entries = [
     { account: '4000', cents: Number.MAX_SAFE_INTEGER },
-    { account: '4000', cents: 1 },
+    { account: '4001', cents: 1 },
   ];
-  assert.match(statement(entries, base).error, /4000/);
+  assert.match(
+    statement(entries, { ...base, 4001: 'sales' }).error,
+    /cents for account 4001/,
+  );
 });
 
 test('the close checklist catches omitted accounts, including an empty feed', () => {
@@ -76,7 +80,9 @@ test('zero activity is present and expense reversals retain their sign', () => {
   );
   assert.equal(statement(zero, map, aprilAccounts).net, 2_600_000);
   const refund = statement(
-    [...balances, { account: '5100', cents: 10000 }],
+    balances.map((row) =>
+      row.account === '5100' ? { ...row, cents: row.cents + 10000 } : row,
+    ),
     map,
     aprilAccounts,
   );
@@ -87,4 +93,23 @@ test('zero activity is present and expense reversals retain their sign', () => {
 test('unknown accounts and invalid bucket names never yield partial results', () => {
   assert.match(statement([{ account: '9999', cents: 1 }], base).error, /9999/);
   assert.match(statement(balances, { ...base, 5100: 'other' }).error, /5100/);
+});
+
+test('duplicate monthly balances cannot count packing twice', () => {
+  const doubled = [...balances, { ...balances[2] }];
+  const result = statement(doubled, { ...base, 5100: 'direct' }, aprilAccounts);
+  assert.match(result.error, /Duplicate balance for account 5100/);
+  assert.equal(result.lines, undefined);
+});
+
+test('exact signed USD display from a penny to the safe-integer limit', () => {
+  assert.equal(formatCents(-1), '-$0.01');
+  assert.equal(formatCents(0), '$0.00');
+  assert.equal(formatCents(199), '$1.99');
+  assert.equal(formatCents(Number.MAX_SAFE_INTEGER), '$90,071,992,547,409.91');
+  assert.equal(
+    formatCents(-Number.MAX_SAFE_INTEGER),
+    '-$90,071,992,547,409.91',
+  );
+  assert.throws(() => formatCents(1.5));
 });

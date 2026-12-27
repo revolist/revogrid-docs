@@ -1,12 +1,14 @@
 import { useMemo, useState } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
-import { aprilAccounts, balances, base, statement } from './statement';
+import {
+  aprilAccounts,
+  balances,
+  base,
+  formatCents,
+  statement,
+} from './statement';
 import './App.css';
 
-const usd = new Intl.NumberFormat('en-US', {
-  style: 'currency',
-  currency: 'USD',
-});
 const percent = new Intl.NumberFormat('en-US', {
   style: 'percent',
   maximumFractionDigits: 1,
@@ -39,7 +41,7 @@ export default function App({ dark = false }: { dark?: boolean }) {
     () =>
       report.lines?.map(({ label, cents }) => ({
         label,
-        value: usd.format(cents / 100),
+        value: formatCents(cents),
         emphasis: ['Gross profit', 'Operating profit', 'Net income'].includes(
           label,
         )
@@ -78,7 +80,7 @@ export default function App({ dark = false }: { dark?: boolean }) {
               </strong>
             </span>{' '}
             <span>
-              Net income <strong>{usd.format(report.net / 100)}</strong>
+              Net income <strong>{formatCents(report.net)}</strong>
             </span>
           </p>
           <RevoGrid

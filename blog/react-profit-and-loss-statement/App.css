@@ -59,3 +59,13 @@
 .april-pnl .pnl-total .rgCell {
   font-weight: 650;
 }
+.april-pnl revo-grid .rgRow .rgCell {
+  padding-inline: 8px;
+  font-size: 14px;
+}
+@media (max-width: 360px) {
+  .april-pnl revo-grid .rgRow .rgCell {
+    padding-inline: 4px;
+    font-size: 12px;
+  }
+}
