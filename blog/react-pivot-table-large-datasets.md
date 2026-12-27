@@ -567,6 +567,8 @@ Microsoft documents a worksheet limit of 1,048,576 rows and separate PivotTable/
 
 ## 7. Persist the user's Pivot configuration
 
+If users need to rerun a saved question against new records, [build a self-service React report builder](/blog/react-self-service-report-builder) and validate the saved filters before calculating totals.
+
 The application listens to `pivot-config-update`, updates controlled React state, projects the config into JSON-safe data, and writes a versioned envelope to `localStorage`.
 
 Two details matter:
