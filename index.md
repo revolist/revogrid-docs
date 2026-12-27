@@ -33,7 +33,8 @@ hero:
     - Scheduler
     - Kanban
   benchmarkClaim: Our 1M-row grid scrolled at 59 FPS (median).
-  tagline: MIT-licensed JavaScript grid core with inline editing, virtual scrolling and custom cells. Add Pro plugins as needed.
+  tagline: MIT-licensed JavaScript grid core with inline editing, virtual scrolling and custom cells.
+  taglineNote: Add Pro features as needed.
   primaryAction:
     text: Try live demo
     link: /demo/
@@ -199,6 +200,22 @@ hero:
     - name: JavaScript
       icon: /js.svg
       link: /guide/
+  aiAgents:
+    label: AI Agents
+    link: '#coding-agents'
+    items:
+      - name: Claude Code
+        icon: /ai-agents/claude.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/claude-code.md
+      - name: Codex
+        icon: /ai-agents/openai.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/codex.md
+      - name: Cursor
+        icon: /ai-agents/cursor.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/cursor.md
+      - name: GitHub Copilot
+        icon: /ai-agents/githubcopilot.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/github-copilot.md
 
 assistant:
   label: RevoGrid Pro · AI assistant
@@ -435,6 +452,13 @@ developer:
         __LT__/script__GT__
 
         __LT__RevoGrid {source} {columns} /__GT__
+
+codingAgents:
+  title: Build with your coding agent
+  description: Give your agent RevoGrid examples for your framework with Agent Skills.
+  action:
+    text: Set up Agent Skills
+    link: /guide/ai-agents/
 
 feedback:
   label: What builders say
