@@ -12,12 +12,11 @@ const valid = computed(
     hours.value >= 1 &&
     hours.value <= 1000,
 );
-const amount = (value: number) =>
-  new Intl.NumberFormat('en-US', {
-    style: 'currency',
-    currency: 'USD',
-    maximumFractionDigits: 0,
-  }).format(value);
+const amount = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+}).format;
 const busy = ref(false);
 const error = ref(false);
 const report = shallowRef<{ original: number; updated: number; file: Blob }>();
@@ -67,7 +66,11 @@ async function check() {
     const before = await inspect();
     quote.getCell('B2').value = { formula, result: quantity * rate };
     const after = await inspect();
-    if (after.result !== quantity * rate) throw new Error('Unexpected total');
+    if (
+      before.result !== originalHours * rate ||
+      after.result !== quantity * rate
+    )
+      throw new Error('Unexpected total');
     report.value = {
       original: before.result,
       updated: after.result,
@@ -95,7 +98,7 @@ function download() {
 <template>
   <section class="quote-check" aria-label="Workbook cache experiment">
     <strong>Design quote · $90 per hour</strong>
-    <div class="controls">
+    <form class="controls" @submit.prevent="check">
       <label
         >Hours
         <input
@@ -104,16 +107,17 @@ function download() {
           min="1"
           max="1000"
           required
+          :aria-invalid="!valid"
           :disabled="busy"
           @input="
             report = undefined;
             error = false;
           "
       /></label>
-      <button type="button" :disabled="!valid || busy" @click="check">
+      <button type="submit" :disabled="!valid || busy">
         {{ busy ? 'Reading files…' : 'Run XLSX check' }}
       </button>
-    </div>
+    </form>
     <div role="status">
       <span v-if="!valid">Enter 1 to 1,000 whole hours.</span>
       <span v-else-if="error"
@@ -121,6 +125,9 @@ function download() {
         page.</span
       >
       <template v-else-if="report">
+        <div>
+          Quote!B2 · <code>={{ formula }}</code>
+        </div>
         <div class="results">
           <div>
             Input edit only<strong>{{ amount(report.original) }}</strong>
@@ -155,6 +162,9 @@ function download() {
   display: grid;
   gap: 1rem;
   font-variant-numeric: tabular-nums;
+}
+code {
+  overflow-wrap: anywhere;
 }
 .controls,
 .results {
@@ -196,7 +206,7 @@ button:hover:enabled {
 }
 button:disabled {
   opacity: 0.6;
-  cursor: wait;
+  cursor: not-allowed;
 }
 button:focus-visible,
 input:focus-visible {

@@ -11,7 +11,7 @@ test('spreadsheet comparison exports the recalculated quote', async ({
   await hours.fill('2.5');
   await expect(run).toBeDisabled();
   await hours.fill('15');
-  await run.click();
+  await hours.press('Enter');
   await expect(lab.getByRole('status')).toContainText('$720');
   await expect(lab.getByRole('status')).toContainText('$1,350');
   const pending = page.waitForEvent('download');
@@ -20,6 +20,8 @@ test('spreadsheet comparison exports the recalculated quote', async ({
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(await (await pending).path());
   expect(workbook.getWorksheet('Inputs')?.getCell('B2').value).toBe(15);
+  expect(workbook.getWorksheet('Inputs')?.getCell('B3').value).toBe(90);
+  expect(workbook.getWorksheet('Quote')?.getCell('B2').numFmt).toBe('"$"#,##0');
   expect(workbook.getWorksheet('Quote')?.getCell('B2').value).toEqual({
     formula: 'Inputs!B2*Inputs!B3',
     result: 1350,
@@ -28,4 +30,8 @@ test('spreadsheet comparison exports the recalculated quote', async ({
   await expect(download).toHaveCount(0);
   await run.click();
   await expect(lab.getByRole('status')).toContainText('Both match');
+  await hours.fill('1001');
+  await expect(run).toBeDisabled();
+  await expect(download).toHaveCount(0);
+  await expect(hours).toHaveAttribute('aria-invalid', 'true');
 });
