@@ -840,6 +840,7 @@ Start with [RevoGrid Core](/guide/licensing) for virtualized rendering, editing,
 
 ## Related reading
 
+- [Compare JavaScript spreadsheet libraries with a two-sheet XLSX test](/blog/best-javascript-spreadsheet-libraries)
 - [Best JavaScript Data Grids](/blog/best-js-datagrid-in-2026)
 - [Build a Collaborative JavaScript Data Grid](/blog/build-collaborative-datagrid)
 - [RevoGrid Performance and Virtualization](/guide/performance)
