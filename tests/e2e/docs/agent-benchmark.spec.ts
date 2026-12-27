@@ -14,10 +14,10 @@ for (const width of [390, 1440]) {
     const evidence = await page.request.get(path);
     expect(evidence.ok()).toBeTruthy();
     const data = await evidence.json();
-    expect(data.submissions).toHaveLength(32);
+    expect(data.submissions).toHaveLength(16);
     expect(
       data.replay.filter((call: { count: number }) => call.count),
-    ).toHaveLength(42);
+    ).toHaveLength(24);
     const edit = page.locator('[data-task="editing"]');
     const csv = page.locator('[data-task="csv"]');
     const status = edit.locator('output');

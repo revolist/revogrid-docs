@@ -104,4 +104,4 @@ For a small follow-up, try “Use `revogrid` to add a read-only Customer column.
 
 When your task changes, name the [RevoGrid skill](/guide/ai-agents/) that fits. Ask `revogrid-design` to check the orders grid at phone width, `revogrid-pro` to identify which package and license you would need for a Pivot report, or `revogrid-upgrade` to check your package versions and plan an upgrade before changing dependencies.
 
-[Try the editing and CSV benchmark](/blog/revogrid-ai-agent-benchmark) to see how Codex and GitHub Copilot handled the same tasks with and without skill instructions and MCP.
+[Try the editing and CSV benchmark](/blog/revogrid-ai-agent-benchmark) to see how Codex handled the same tasks with and without skill instructions and MCP.

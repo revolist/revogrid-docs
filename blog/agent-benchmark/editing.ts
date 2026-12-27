@@ -1,16 +1,12 @@
 import type {} from '@revolist/revogrid';
 
-function normalizeQuantity(value: unknown): number | undefined {
-  if (typeof value !== 'number' && typeof value !== 'string') {
-    return undefined;
-  }
-
-  if (typeof value === 'string' && value.trim() === '') {
-    return undefined;
-  }
-
-  const quantity = Number(value);
-  return Number.isFinite(quantity) && quantity >= 0 ? quantity : undefined;
+function validQuantity(value: unknown): boolean {
+  return (
+    (typeof value === 'number' || typeof value === 'string') &&
+    String(value).trim() !== '' &&
+    Number.isFinite(Number(value)) &&
+    Number(value) >= 0
+  );
 }
 
 export function attachEditing(
@@ -21,35 +17,28 @@ export function attachEditing(
     const detail = event.detail;
     if (detail.prop !== 'quantity') return;
 
-    const quantity = normalizeQuantity(detail.val);
-    if (quantity === undefined) {
+    if (!validQuantity(detail.val)) {
       event.preventDefault();
       return;
     }
 
-    detail.val = quantity;
+    detail.val = Number(detail.val);
   });
 
   grid.addEventListener('beforerangeedit', event => {
-    const { data } = event.detail;
-    const normalized = new Map<number, number>();
+    const patches = Object.values(event.detail.data);
 
-    for (const key of Object.keys(data)) {
-      const index = Number(key);
-      const changes = data[index];
-      if (!Object.prototype.hasOwnProperty.call(changes, 'quantity')) continue;
-
-      const quantity = normalizeQuantity(changes.quantity);
-      if (quantity === undefined) {
+    for (const patch of patches) {
+      if ('quantity' in patch && !validQuantity(patch.quantity)) {
         event.preventDefault();
         return;
       }
-
-      normalized.set(index, quantity);
     }
 
-    for (const [index, quantity] of normalized) {
-      data[index].quantity = quantity;
+    for (const patch of patches) {
+      if ('quantity' in patch) {
+        patch.quantity = Number(patch.quantity);
+      }
     }
   });
 
@@ -57,25 +46,19 @@ export function attachEditing(
     const detail = event.detail;
 
     if ('models' in detail) {
-      for (const key of Object.keys(detail.data)) {
-        const index = Number(key);
-        const model = detail.models[index];
-        const changes = detail.data[index];
-
-        if (typeof model?.id !== 'string' || Object.keys(changes).length === 0) {
-          continue;
-        }
+      for (const [index, changes] of Object.entries(detail.data)) {
+        const model = detail.models[Number(index)];
+        if (!model || typeof model.id !== 'string') continue;
+        if (Object.keys(changes).length === 0) continue;
 
         save({ id: model.id, changes: { ...changes } });
       }
       return;
     }
 
-    if (typeof detail.model.id !== 'string') return;
+    const { model, prop, val } = detail;
+    if (typeof model.id !== 'string') return;
 
-    save({
-      id: detail.model.id,
-      changes: { [detail.prop]: detail.val },
-    });
+    save({ id: model.id, changes: { [prop]: val } });
   });
 }
