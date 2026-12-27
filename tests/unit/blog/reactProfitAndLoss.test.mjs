@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  aprilAccounts,
   balances,
   base,
   statement,
@@ -55,4 +56,35 @@ test('negative sales suppress the ratio and unsafe bucket sums stop reporting', 
     { account: '4000', cents: 1 },
   ];
   assert.match(statement(entries, base).error, /4000/);
+});
+
+test('the close checklist catches omitted accounts, including an empty feed', () => {
+  const map = { ...base, 5100: 'direct' };
+  const partial = balances.filter((row) => row.account !== '5100');
+  assert.equal(statement(partial, map).net, 2_600_000);
+  assert.deepEqual(statement(partial, map, aprilAccounts), {
+    error: 'Missing balance for account 5100. Restore the feed.',
+  });
+  assert.match(statement([], map, aprilAccounts).error, /4000/);
+  assert.equal(statement(balances, map, aprilAccounts).net, 1_800_000);
+});
+
+test('zero activity is present and expense reversals retain their sign', () => {
+  const map = { ...base, 5100: 'direct' };
+  const zero = balances.map((row) =>
+    row.account === '5100' ? { ...row, cents: 0 } : row,
+  );
+  assert.equal(statement(zero, map, aprilAccounts).net, 2_600_000);
+  const refund = statement(
+    [...balances, { account: '5100', cents: 10000 }],
+    map,
+    aprilAccounts,
+  );
+  assert.equal(refund.gross, 4_210_000);
+  assert.equal(refund.net, 1_810_000);
+});
+
+test('unknown accounts and invalid bucket names never yield partial results', () => {
+  assert.match(statement([{ account: '9999', cents: 1 }], base).error, /9999/);
+  assert.match(statement(balances, { ...base, 5100: 'other' }).error, /5100/);
 });

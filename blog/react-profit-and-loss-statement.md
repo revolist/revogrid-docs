@@ -1,7 +1,7 @@
 ---
 title: How to Build a Profit and Loss Statement in React
 cardTitle: Build a React P&L statement
-description: Build a React income statement with TypeScript and RevoGrid Core. Map accounts to report lines, calculate gross margin and catch missing classifications.
+description: Build a React income statement with TypeScript and RevoGrid Core. Calculate gross margin and net income, then catch missing balances and account mappings.
 excerpt: Move one packing expense and watch gross margin fall from 50% to 42%. Then see how React handles an unmapped account.
 date: 2026-12-27
 author: RevoGrid Team
@@ -17,14 +17,22 @@ tags:
 ---
 
 <script setup>
+import appSource from './react-profit-and-loss-statement/App.tsx?raw'
+import modelSource from './react-profit-and-loss-statement/statement.ts?raw'
+import cssSource from './react-profit-and-loss-statement/App.css?raw'
 import StatementDemo from './react-profit-and-loss-statement/StatementDemo.vue'
+
+// Keep downloads independent of Vite's TS transforms and theme CSS bundle.
+const sourceUrl = source => 'data:text/plain;charset=utf-8,' + encodeURIComponent(source)
 </script>
 
 # How to build a profit and loss statement in React
 
-April's gross margin was 50% yesterday. Today it's 42%. Nobody changed a sale or booked a new expense. What changed was the rule for where the report puts $8,000 of packing costs.
+April’s gross margin fell from **50% to 42%**, but net income stayed at **$18,000**. The sales and expenses were identical. The only change was where the report placed $8,000 of packing costs.
 
-To build a profit and loss statement (P&L) in React, keep the account balances separate from the rules that assign them to report lines. Calculate the subtotals in a pure function. React can then redraw the statement whenever a rule changes and withhold the numbers if an account loses its mapping.
+To build this profit and loss statement (P&L) in React, keep three things separate. The ledger supplies signed balances, a mapping assigns each account to a line, and a TypeScript function calculates the statement. React holds the user’s selection and passes the resulting rows to a read-only [RevoGrid Core table](/guide/react/).
+
+[Try the example](#april-margin) or [download the React source files](#react-setup). The example uses MIT-licensed Core and runs locally without a financial reporting service or Pro plugins.
 
 ## Move account 5100 and check gross margin {#april-margin}
 
@@ -34,7 +42,16 @@ Move packing from **Operating expenses** to **Cost of sales**. Gross profit fall
   <StatementDemo />
 </ClientOnly>
 
-Now choose **Unmapped**. The report disappears and asks you to map account 5100. Restore either category to rebuild the statement. The selection lives in this React component and resets on reload.
+Try two failures that would otherwise produce the same incorrect $26,000 net income.
+
+- **Choose Unmapped.** The $8,000 expense is present, but React has no rule for account 5100. Choose **Cost of sales** to bring the report back.
+- **Select Simulate a missing packing balance.** The rule still exists, but the feed has no row for 5100. Select **Restore balance**. The report returns with the same classification and a 42% margin.
+
+Both errors hide the grid and the summary so yesterday’s valid results cannot be mistaken for the current report. The controls reset on reload.
+
+## How to calculate gross margin and net income
+
+The feed already gives expenses a negative sign. Add each signed expense to its subtotal. Subtracting a negative cost would increase profit.
 
 | April, USD | Packing in operating expenses | Packing in cost of sales |
 | --- | ---: | ---: |
@@ -47,50 +64,94 @@ Now choose **Unmapped**. The report disappears and asks you to map account 5100.
 | Income tax | -$4,000 | -$4,000 |
 | Net income | $18,000 | $18,000 |
 
+With packing in cost of sales, gross profit is $100,000 − $58,000 = $42,000. Divide by $100,000 of revenue to get **42% gross margin**, down eight percentage points. Subtract $20,000 of operating expenses and $4,000 of income tax to get **$18,000 net income**. Each version of the report includes the packing expense exactly once.
+
 This is a fictional management report for a single month and currency. It has no interest or other non-operating items. The tax expense comes from the input. Your finance team determines which costs belong in each category. The SEC's [income statement introduction](https://www.sec.gov/files/income-statement-building-blocks.pdf) explains the terminology.
 
-## Set up the React project
+## Set up the React project {#react-setup}
 
-Create a React 19 TypeScript project with Vite. In an existing project, run only the install command. The calculation uses `Object.hasOwn`, so your TypeScript libraries should include ES2022 or later.
+We tested this [Vite React TypeScript starter](https://vite.dev/guide/) with Node.js 24.22.1, React 19.3.1 and RevoGrid 4.35.0. For an existing React 19 project, run only the last command and check that your TypeScript libraries include ES2022 or later for `Object.hasOwn`.
 
 ```sh
-npm create vite@latest april-statement -- --template react-ts
+npm create --yes vite@9.4.2 april-statement -- --template react-ts --no-interactive --no-install
 cd april-statement
 npm install @revolist/react-datagrid@4.35.0 @revolist/revogrid@4.35.0
 ```
 
-The example uses the MIT-licensed RevoGrid Core for the read-only table. The two files below are the source of the live example. They need no Pro plugins or financial reporting service.
+In the new starter, remove `import './index.css'` from `src/main.tsx` to avoid its default layout. Keep the React root and Strict Mode. Download these files into `src/`, replacing the starter’s App files.
+
+- <a :href="sourceUrl(modelSource)" download="statement.ts">statement.ts</a> contains the balances, mappings and calculation.
+- <a :href="sourceUrl(appSource)" download="App.tsx">App.tsx</a> connects the controls to the grid.
+- <a :href="sourceUrl(cssSource)" download="App.css">App.css</a> styles the report and highlights the subtotal rows.
+
+Run `npm run dev`, open the local URL Vite prints and choose **Cost of sales**. Run `npm run build` separately to type-check the starter and create a production build.
+
+<figure class="pnl-example">
+  <img src="/blog/react-pnl/april.webp" width="590" height="541" alt="React P&L with packing in cost of sales, gross profit of $42,000, operating profit of $22,000 and net income of $18,000" loading="lazy" decoding="async" />
+  <figcaption>The standalone React app after moving account 5100 to cost of sales. All seven lines come from the same five balances.</figcaption>
+</figure>
 
 ## Turn account balances into statement lines
 
-Save this as `src/statement.ts`. Each balance is the signed activity for April in integer cents. Sales are positive, expenses negative. If your API returns separate debits and credits, normalize them to the reporting sign convention before calling this function.
+Each entry in `src/statement.ts` represents one account’s activity for April in integer cents. This example starts after the ledger has assigned transactions to the period. If your API returns cumulative year-to-date figures, isolate April’s activity before building the report.
+
+| Account | April activity | Signed cents | Mapping |
+| --- | --- | ---: | --- |
+| 4000 | Sales | 10,000,000 | `sales` |
+| 5000 | Materials | −5,000,000 | `direct` |
+| 5100 | Packing | −800,000 | `overhead` or `direct` |
+| 6000 | Administration | −2,000,000 | `overhead` |
+| 7000 | Income tax | −400,000 | `tax` |
+
+If your API sends debit and credit activity as separate positive amounts, this example uses credits minus debits for these income statement accounts. A $100 credit against a packing expense contributes **+10,000 cents**. Taking the absolute value of every expense would turn that reversal into another charge.
 
 <<< @/blog/react-profit-and-loss-statement/statement.ts
 
-The base mapping deliberately leaves out 5100. The selector supplies that last rule. If an unknown account simply fell through the loop, April's net income would jump to $26,000. Returning an error instead gives the user a specific account to fix. A completely missing balance requires a separate completeness check against the upstream ledger.
+### What if an account is missing or revenue is zero?
 
-Gross margin is gross profit divided by revenue. With packing included in cost of sales, that gives $42,000 / $100,000, or 42%. The change is **eight percentage points**. This report displays a dash when revenue is zero or negative.
+`aprilAccounts` lists the accounts expected by the close checklist. Build that list independently of the response. Deriving it from the rows you just received would let an incomplete response pass. A row with zero cents counts as present. A missing row blocks this example because its feed promises a row for every required account.
+
+The mapping check answers a different question. Every incoming account must point to a recognized category. The base mapping omits 5100 on purpose so the selector can supply its rule.
+
+The function also checks for fractional cents and unsafe integer sums. It returns a dash for the margin when revenue is zero or negative, while keeping the dollar subtotals visible. That display choice avoids presenting a misleading ratio for this example.
 
 ## Render the P&L and handle a missing account
 
-Replace `src/App.tsx` with this component. In a new Vite starter, remove the default `import './index.css'` from `src/main.tsx` to keep the starter styles from changing the layout and colors. Run `npm run dev`.
+`src/App.tsx` stores the selected category and the simulated feed failure. It derives the report from those two inputs. The component creates a fresh mapping on every recalculation so choosing **Unmapped** cannot accidentally reuse the previous rule.
 
 <<< @/blog/react-profit-and-loss-statement/App.tsx
 
-The select holds the only editable state. On each change, React copies the base rules and calculates a fresh report from the same five balances. That copy matters when a user picks **Unmapped** after a valid category. A shared mutable map could retain the last assignment and leave a plausible statement on screen.
+The [React grid](/guide/react/) receives a stable `columns` array and a new `source` when the report changes. The amount column stays on the right, and `rowClass` marks the three profit lines for styling. The grid preserves the statement order because the columns have no sorting enabled. Format currencies only when preparing display rows. Keep the signed cents for further calculations and numeric exports.
 
-The [React grid](/guide/react/) receives a stable column definition and a memoized array of display rows. Formatting happens after the calculations. Keep the cents in the model for any downstream calculations or numeric export. The grid preserves the statement's line order because these columns have no sorting enabled.
+::: details App.css for the standalone report
+<<< @/blog/react-profit-and-loss-statement/App.css
+:::
+
+### Connect a real monthly balance feed
+
+Replace the simulated omission with the rows for the selected period. Keep the period, currency, required account list and mapping version together. When the user switches months, clear the old results while loading and ignore late responses from the previous request. Include the loaded rows and mapping in the [memo dependencies](https://react.dev/reference/react/useMemo).
+
+Only show the statement once the request succeeds and validation passes. If the request fails, offer a retry for the same period. If the response lacks a required balance, reload or correct the source. If an account has no mapping, correct the rule and rerun the calculation. **Restore balance** in this demo restores a local fixture. It never writes to a ledger.
 
 ## Verify the result before connecting a ledger
 
-To check the calculation in your own project, add these assertions at the end of `src/statement.ts` and inspect the browser console. They cover the two valid assignments and the missing rule.
+Save the following as `check.mjs` in the project root and run `node check.mjs` with Node.js 24. A failed assertion stops the script.
 
-```ts
-const before = statement(balances, { ...base, 5100: 'overhead' });
-const after = statement(balances, { ...base, 5100: 'direct' });
-console.assert(before.margin === 0.5 && after.margin === 0.42);
-console.assert(before.net === 1_800_000 && after.net === before.net);
-console.assert(statement(balances, base).error?.includes('5100'));
+```js
+import assert from 'node:assert/strict';
+import { aprilAccounts, balances, base, statement } from './src/statement.ts';
+
+const direct = { ...base, 5100: 'direct' };
+const before = statement(balances, { ...base, 5100: 'overhead' }, aprilAccounts);
+const after = statement(balances, direct, aprilAccounts);
+assert.equal(before.margin, 0.5);
+assert.equal(after.margin, 0.42);
+assert.equal(after.net, 1_800_000);
+assert.equal(before.net, after.net);
+assert.match(statement(balances, base, aprilAccounts).error, /Map account 5100/);
+const partial = balances.filter(row => row.account !== '5100');
+assert.match(statement(partial, direct, aprilAccounts).error, /Missing balance/);
+console.log('April P&L checks passed');
 ```
 
 In the documentation checkout, run the regression tests with Node.js 24.
@@ -99,8 +160,35 @@ In the documentation checkout, run the regression tests with Node.js 24.
 node --test tests/unit/blog/reactProfitAndLoss.test.mjs
 ```
 
-The tests check all seven statement lines after reclassification, recovery after a missing mapping, zero revenue and invalid amounts. For your own data, start with a month your finance team has already closed. Compare gross profit, operating profit and net income independently. Matching the bottom line alone would miss April's eight-point margin change.
+The tests cover all seven statement lines, mapping recovery, missing rows, expense reversals, nonpositive revenue and invalid amounts. The required account list cannot detect every duplicate or a missing transaction inside a balance. Reconcile against a closed month and compare gross profit, operating profit and net income separately. Matching the bottom line alone would miss April’s eight-point margin change.
 
-If users need to reopen a past report, store the approved mapping version alongside the period and balance snapshot on your server. To trace a statement line back to individual journal entries, continue with the [JavaScript financial reporting application](/blog/build-financial-reporting-application-javascript) or open the [interactive financial statements](/demo/financial-reporting).
+## When do you need more than a React table?
 
-For a workbook-based projection, try the [SpreadJS React profit and loss example](https://developer.mescius.com/spreadjs/demos/showcase/profit-loss/react). For a statement comparing actuals with plan, forecast and prior year, see [Zebra BI's Excel income statement](https://zebrabi.com/template/income-statement-py-ac-pl-fc/).
+**For transaction drill-down**, store the approved mapping version with the period and balance snapshot. Keep the journal IDs behind each account so a reviewer can trace an amount. The [JavaScript financial reporting guide](/blog/build-financial-reporting-application-javascript) explains how to build that ledger and reconcile the statements.
+
+<figure class="pnl-example">
+  <img src="/blog/react-pnl/financial-reporting.webp" width="1146" height="760" alt="RevoGrid Financial Reporting demo with operating expenses expanded to compare advertising actuals with budget" loading="lazy" decoding="async" />
+  <figcaption>In the separate <a href="/demo/financial-reporting">RevoGrid Financial Reporting demo</a>, open Operating Expenses and Sales &amp; Marketing to inspect Advertising. The small Core example above does not implement these budget or journal views.</figcaption>
+</figure>
+
+**For workbook-based projections**, consider a spreadsheet when analysts need to change formulas or maintain several linked sheets.
+
+<figure class="pnl-example">
+  <img src="/blog/react-pnl/spreadjs.webp" width="1361" height="601" alt="SpreadJS React workbook with a yearly profit and loss projection, a monthly chart and worksheet tabs" loading="lazy" decoding="async" />
+  <figcaption>The <a href="https://developer.mescius.com/spreadjs/demos/showcase/profit-loss/react">SpreadJS React projection demo</a> places a yearly summary and monthly chart on the same worksheet.</figcaption>
+</figure>
+
+**For an Excel variance report**, start with a template if the team already works in Excel and mainly compares actuals with plan, forecast and last year.
+
+<figure class="pnl-example">
+  <img src="/blog/react-pnl/zebra-bi.webp" width="712" height="440" alt="Zebra BI income statement with prior year, actual, plan and forecast columns and variance charts" loading="lazy" decoding="async" />
+  <figcaption><a href="https://zebrabi.com/template/income-statement-py-ac-pl-fc/">Zebra BI’s Excel template</a> puts the differences beside each statement line.</figcaption>
+</figure>
+
+For the monthly React report, [return to April’s example](#april-margin) and check which subtotal changes first. If only the expense category changed, gross profit can move while operating profit and net income stay fixed.
+
+<style scoped>
+.pnl-example { margin: 20px 0; }
+.pnl-example img { width: 100%; height: auto; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+.pnl-example figcaption { margin-top: 8px; color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.5; }
+</style>

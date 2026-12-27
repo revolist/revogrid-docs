@@ -1,0 +1,61 @@
+.april-pnl {
+  max-width: 34rem;
+  margin: 1.5rem auto;
+  padding: clamp(10px, 3vw, 22px);
+  border: 1px solid #8791a54d;
+  border-radius: 12px;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.april-pnl .statement-title {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+.april-pnl label,
+.april-pnl [role='status'] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.april-pnl .feed-check {
+  justify-content: flex-start;
+  flex-wrap: nowrap;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.april-pnl select,
+.april-pnl button {
+  appearance: auto;
+  padding: 0.5rem;
+  color: inherit;
+  background: var(--vp-c-bg, white);
+  border: 1px solid #8791a588;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+.april-pnl :is(input, select, button):focus-visible {
+  outline: 2px solid #538bfd;
+  outline-offset: 2px;
+}
+.april-pnl [role='status'] {
+  padding: 0.75rem;
+  border-radius: 8px;
+  background: #15966c14;
+}
+.april-pnl [role='alert'] {
+  border-left: 3px solid #df8434;
+  padding-left: 0.75rem;
+}
+.april-pnl .pnl-total {
+  background: #8791a512;
+}
+.april-pnl .pnl-total .rgCell {
+  font-weight: 650;
+}

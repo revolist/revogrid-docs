@@ -33,7 +33,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div class="blog-demo-card blog-demo-card--padded pnl">
+  <div class="pnl">
     <p v-if="failed" role="alert">
       Could not load the statement. Reload to try again.
     </p>
@@ -44,36 +44,8 @@ onBeforeUnmount(() => {
 <style scoped>
 .pnl {
   margin: 24px auto;
-  max-width: 32rem;
-  font-variant-numeric: tabular-nums;
 }
-.pnl :deep(label) {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  justify-content: space-between;
-}
-.pnl :deep(select) {
-  appearance: auto;
-  font: inherit;
-  color: var(--vp-c-text-1);
-  background: var(--vp-c-bg);
-  padding: 0.3rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-}
-.pnl :deep(select:focus-visible) {
-  outline: 2px solid var(--vp-c-brand-1);
-}
-.pnl :deep([role='status']) {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  font-weight: 600;
-}
-.pnl :deep([role='alert']) {
-  color: var(--vp-c-danger-1);
+.pnl :deep(.rgCell) {
+  padding-inline: 8px;
 }
 </style>

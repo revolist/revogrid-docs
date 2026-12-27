@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
-import { balances, base, statement } from './statement';
+import { aprilAccounts, balances, base, statement } from './statement';
+import './App.css';
 
 const usd = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -16,29 +17,41 @@ const columns = [
     prop: 'value',
     name: 'USD',
     size: 122,
+    pin: 'colPinEnd' as const,
+    columnProperties: () => ({ style: { textAlign: 'right' } }),
     cellProperties: () => ({ style: { textAlign: 'right' } }),
   },
 ];
 
 export default function App({ dark = false }: { dark?: boolean }) {
   const [route, setRoute] = useState('overhead');
+  const [omitPacking, setOmitPacking] = useState(false);
   const report = useMemo(() => {
     const map = { ...base };
     if (route === 'direct' || route === 'overhead') map['5100'] = route;
-    return statement(balances, map);
-  }, [route]);
+    const entries = omitPacking
+      ? balances.filter((row) => row.account !== '5100')
+      : balances;
+    return statement(entries, map, aprilAccounts);
+  }, [route, omitPacking]);
 
   const source = useMemo(
     () =>
       report.lines?.map(({ label, cents }) => ({
         label,
         value: usd.format(cents / 100),
+        emphasis: ['Gross profit', 'Operating profit', 'Net income'].includes(
+          label,
+        )
+          ? 'pnl-total'
+          : '',
       })),
     [report],
   );
 
   return (
-    <section aria-label="April profit and loss">
+    <section className="april-pnl" aria-label="April profit and loss">
+      <strong className="statement-title">April profit and loss</strong>
       <label>
         Packing (5100) · $8,000{' '}
         <select value={route} onChange={(e) => setRoute(e.target.value)}>
@@ -47,18 +60,30 @@ export default function App({ dark = false }: { dark?: boolean }) {
           <option value="missing">Unmapped</option>
         </select>
       </label>
+      <label className="feed-check">
+        <input
+          type="checkbox"
+          checked={omitPacking}
+          onChange={(event) => setOmitPacking(event.target.checked)}
+        />
+        Simulate a missing packing balance
+      </label>
       {report.lines ? (
         <>
           <p role="status">
             <span>
               Gross margin{' '}
-              {report.margin == null ? '—' : percent.format(report.margin)}
+              <strong>
+                {report.margin == null ? '—' : percent.format(report.margin)}
+              </strong>
             </span>{' '}
-            <span>Net income {usd.format(report.net / 100)}</span>
+            <span>
+              Net income <strong>{usd.format(report.net / 100)}</strong>
+            </span>
           </p>
           <RevoGrid
             readonly
-            stretch
+            rowClass="emphasis"
             columns={columns}
             source={source}
             rowSize={34}
@@ -67,7 +92,14 @@ export default function App({ dark = false }: { dark?: boolean }) {
           />
         </>
       ) : (
-        <p role="alert">{report.error}</p>
+        <p role="alert">
+          {report.error}{' '}
+          {omitPacking && (
+            <button type="button" onClick={() => setOmitPacking(false)}>
+              Restore balance
+            </button>
+          )}
+        </p>
       )}
     </section>
   );
