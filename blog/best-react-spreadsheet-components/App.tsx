@@ -1,0 +1,109 @@
+import { useMemo, useState, type ComponentProps } from 'react';
+import { RevoGrid } from '@revolist/react-datagrid';
+
+const initial = [
+  { id: 'p', workshop: 'Print', seats: 8 },
+  { id: 'c', workshop: 'Clay', seats: 12 },
+  { id: 'i', workshop: 'Ink', seats: 10 },
+];
+const columns: ComponentProps<typeof RevoGrid>['columns'] = [
+  { prop: 'workshop', name: 'Workshop', readonly: true, size: 125 },
+  { prop: 'seats', name: 'Seats', size: 80 },
+];
+
+export default function App({ dark = false }: { dark?: boolean }) {
+  const [rows, setRows] = useState(initial);
+  const [reverse, setReverse] = useState(false);
+  const [instance, setInstance] = useState(1);
+  const [showFree, setShowFree] = useState(false);
+  const [error, setError] = useState('');
+  const total = rows.reduce((sum, row) => sum + row.seats, 0);
+  const source = useMemo(() => {
+    const copy = rows.map((row) => ({ ...row }));
+    return reverse ? copy.reverse() : copy;
+  }, [rows, reverse]);
+
+  function commit(id: string, value: unknown) {
+    const raw = String(value).trim();
+    if (!/^\d+$/.test(raw) || Number(raw) > 32) {
+      setError('Enter a whole number from 0 to 32.');
+      return;
+    }
+    const next = rows.map((row) =>
+      row.id === id ? { ...row, seats: Number(raw) } : row,
+    );
+    const used = next.reduce((sum, row) => sum + row.seats, 0);
+    if (used > 32) {
+      setError(`That would use ${used} seats. Only 32 are available.`);
+      return;
+    }
+    setRows(next);
+    setError('');
+  }
+
+  return (
+    <section aria-label="Workshop seat plan">
+      <div className="summary">
+        <strong role="status">
+          {showFree
+            ? `${32 - total} free seat${total === 31 ? '' : 's'}`
+            : `${total} of 32 seats`}
+        </strong>
+        <button type="button" onClick={() => setShowFree(!showFree)}>
+          {showFree ? 'Show total' : 'Show free seats'}
+        </button>
+      </div>
+      <RevoGrid
+        key={instance}
+        columns={columns}
+        source={source}
+        onBeforeedit={(event) => {
+          event.preventDefault();
+          const { model, prop, val } = event.detail;
+          if (prop === 'seats' && model) commit(model.id, val);
+        }}
+        onBeforerangeedit={(event) => {
+          event.preventDefault();
+          setError('Edit one Seats cell at a time with the keyboard.');
+        }}
+        stretch
+        rowSize={36}
+        theme={dark ? 'darkCompact' : 'compact'}
+        style={{ width: '100%', height: 166, minHeight: 0 }}
+      />
+      {error && <p role="alert">{error}</p>}
+      <div className="controls">
+        <button
+          type="button"
+          onClick={() =>
+            commit('p', rows.find((row) => row.id === 'p')!.seats + 2)
+          }
+        >
+          Add 2 to Print
+        </button>
+        <button type="button" onClick={() => setReverse(!reverse)}>
+          Reverse rows
+        </button>
+        <button type="button" onClick={() => setInstance(instance + 1)}>
+          Reopen grid
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setReverse(false);
+            setRows(initial);
+            setShowFree(false);
+            setError('');
+            setInstance(instance + 1);
+          }}
+        >
+          Reset
+        </button>
+      </div>
+      <small>
+        Grid instance {instance} · Double-click a seat count and press Enter to
+        commit.
+      </small>
+    </section>
+  );
+}
