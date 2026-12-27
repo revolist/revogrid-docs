@@ -28,7 +28,7 @@ For an interactive example and sandbox, open the [React Data Grid demo](/guide/d
 
 <!--@include: ../parts/_agent-skills.md-->
 
-> Use revogrid to add quantity validation to my React grid. Keep columns stable and test negative values on edit and paste.
+> Use the revogrid skill to make the first column in my React grid read-only. Check that I can still edit a cell in the next column.
 
 ## Working with `columns` and `source`
 
