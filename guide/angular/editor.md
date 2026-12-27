@@ -93,4 +93,6 @@ export class AppComponent {
 }
 ```
 
+For a rule that depends on two columns, try the [editable Angular stock table](/blog/angular-editable-table). Change a minimum stock level and check whether the row can be applied.
+
 <!--@include: ./_examples.md-->
