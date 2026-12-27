@@ -40,3 +40,9 @@ export function validate(rows: Draft[]) {
   }
   return { errors, values: errors.length ? null : values };
 }
+
+export function changedParts(rows: Draft[]) {
+  return rows
+    .filter((row) => `${row.min}–${row.max}` !== row.applied)
+    .map((row) => row.sku);
+}

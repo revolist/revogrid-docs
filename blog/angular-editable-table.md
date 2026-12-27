@@ -14,43 +14,58 @@ tags: ["Angular", "Data Grid", "Validation", "TypeScript"]
 
 <script setup>
 import StockDemo from './angular-editable-table/StockDemo.vue'
+import stockSource from './angular-editable-table/stock.ts?raw'
+import editorSource from './angular-editable-table/stock-editor.ts?raw'
+const sourceUrl = source => 'data:text/plain;charset=utf-8,' + encodeURIComponent(source)
 </script>
 
 # Build an editable Angular table with validation
 
 A buyer wants to change the stock range for bolts from **12–30** to **35–60**. She enters 35 first. For a moment the minimum exceeds the maximum. If the table rejects her first edit, she has to work out which cell to change first.
 
-In this Angular example, the grid keeps 35 visible and explains the problem. The original range stays in effect until both limits make sense and the buyer clicks **Apply changes**. We'll use RevoGrid Core for inline editing and Angular signals for the draft, validation messages and button state.
+In this Angular example, the grid keeps 35 visible and explains the problem. The original range stays in effect until both limits make sense and the buyer clicks **Apply changes**. Use the MIT edition of [RevoGrid Core](/guide/angular/) for inline editing. Keep a separate draft in an Angular signal and validate the whole table after each committed cell edit. The application owns the rules, error messages and Apply button. This example needs no Pro plugin.
+
+[Try the editor](#stock-editor) · [Download the Angular source](#install-the-angular-grid) · [Test the validator](#test-the-validator)
 
 ## Try changing the minimum first {#stock-editor}
 
 1. Click **Try invalid edit**. In the Bolts row, Min becomes 35 and Max stays at 30. Check the **Applied** column and the warning below the table.
-2. Double-click **30** in Max, select the existing value, type **60** and press Enter. The warning clears. Click **Apply changes** to see **35–60** in Applied.
-3. Change either number again, press Enter and click **Discard**. The editor restores **35–60**, even though the page started at **12–30**.
+2. Double-click **30** in Max, select the existing value, type **60** and press Enter. On a touch screen, tap **Set Max to 60**. The warning clears. Click **Apply changes** to see **35–60** in Applied.
+3. Click **Fix minimum** to try a different pair, then click **Discard**. The editor restores **35–60**, even though the page started at **12–30**.
 
 <ClientOnly>
   <StockDemo />
 </ClientOnly>
 
-On a touch screen, tap **Try invalid edit**, then **Fix minimum**. These shortcuts set the Bolts draft to 35–30 and 18–30 respectively. They leave the other rows alone. Apply updates this page's in-memory copy. Reload to reset the example.
+**Try invalid edit** sets the Bolts draft to 35–30. **Fix minimum** sets it to 18–30. **Set Max to 60** changes only the upper limit for Bolts. All three shortcuts leave the other rows alone. Apply updates this page’s in-memory copy. Reload to reset the example.
+
+<figure class="stock-example">
+  <img src="/blog/angular-editable-table/applied.webp" width="1436" height="756" loading="lazy" decoding="async" alt="Angular stock editor after applying 35–60 for Bolts. No parts have pending edits and Apply and Discard are disabled." />
+  <figcaption>After Apply, Bolts shows 35–60 in Applied. The next Discard returns to that pair.</figcaption>
+</figure>
 
 ## Install the Angular grid
 
-Use an Angular 22 standalone application. In an existing project, run just the package install.
+Use a [Node.js version supported by Angular 22](https://angular.dev/reference/versions). We used Node.js 24.22.1 and npm. These commands create a standalone app. If you already have an Angular 22 app, run just the install command at its root.
 
 ```sh
-npx @angular/cli@22 new stock-table --standalone --ssr=false --defaults
+npx --yes @angular/cli@22 new stock-table --standalone --ssr=false --defaults --skip-git --package-manager=npm
 cd stock-table
 npm install @revolist/angular-datagrid@4.35.0
 ```
 
-The [Angular wrapper](/guide/angular/) exposes the grid as a component. The two files below are the ones running in the demo. Place them together in `src/app/`.
+The [Angular wrapper](/guide/angular/) exposes the grid as a component. Download both files into `src/app/` or copy the listings below. They’re the files running in the demo.
+
+- <a :href="sourceUrl(stockSource)" download="stock.ts">stock.ts</a> holds the test inventory, draft conversion and validation rules.
+- <a :href="sourceUrl(editorSource)" download="stock-editor.ts">stock-editor.ts</a> contains the standalone component, template and styles.
+
+Then [replace the entry point](#run-the-table) and start the app.
 
 ## Validate the two cells together
 
 Start with `stock.ts`. Each applied row stores numbers. Each editable row gets its own copy with text fields so that an empty cell stays distinguishable from zero. The Applied column displays the previous numeric pair.
 
-<<< ./angular-editable-table/stock.ts
+<<< @/blog/angular-editable-table/stock.ts
 
 Check the text **before** converting to a number. JavaScript turns `Number('')` into zero and `parseInt('12x', 10)` into 12. Neither conversion tells the buyer that a value is missing or mistyped. The rule here accepts whole numbers from 0 to 9,999, written as digits with optional surrounding whitespace. It checks the relationship only after both cells pass that first test.
 
@@ -69,15 +84,17 @@ The validator returns every error but withholds the entire numeric array if any 
 
 Create `stock-editor.ts`. The two editable columns use the default text editor. Marking Part and Applied as read-only keeps identifiers and previous values out of the editing workflow.
 
-<<< ./angular-editable-table/stock-editor.ts
+<<< @/blog/angular-editable-table/stock-editor.ts
 
 Three details keep the grid and the Angular template in sync.
 
-- **Finish the cell edit.** RevoGrid writes into the draft row. The [afteredit event](/guide/editing) calls `review()` after the write. Pressing Enter commits the cell, and `applyOnClose` also picks up an edit when the user clicks away.
+- **Finish the cell edit.** RevoGrid writes into the draft row. The [afteredit event](/guide/editing) calls `review()` after the write. Enter commits the cell. With `applyOnClose`, clicking away also commits the text. Escape cancels the open cell edit. Discard resets every committed draft edit.
 - **Notify Angular.** Mutating a row leaves the array reference unchanged. Spreading the rows creates a new array so the [computed signal](https://angular.dev/guide/signals) runs validation again. The warning and the disabled state both read the same result.
 - **Keep a separate copy for Discard.** A shallow copy of the array alone would still share row objects with the applied data. The `drafts()` function creates new objects whenever the editor loads or restores a range. Only `apply()` replaces the numeric records.
 
-The two shortcut buttons and `setMinimum()` are there to reproduce the example. Remove them when wiring the editor to your own inventory.
+The edited count comes from comparing each row’s draft text with its Applied range. Change 12 to 15 and back to 12. The count returns to zero and the buttons disable. Typing `012` still counts as a text edit until Apply converts it to the number 12.
+
+The three shortcut buttons and their handlers, `setMinimum()` and `raiseMaximum()`, assume the sample contains Bolts. Remove them when you replace the inventory. Give each part a unique SKU and use that stable ID to associate messages with records.
 
 ## Run the table
 
@@ -100,6 +117,36 @@ bootstrapApplication(App).catch(console.error);
 
 Run `npm start` and open [localhost:4200](http://localhost:4200). Click **Try invalid edit**, then set Min for Nuts to **55** and press Enter. You should see two warnings. Click **Fix minimum**. Only the warning for Nuts should remain, and **Apply changes** should stay disabled until you lower its minimum below 50. This catches a common mistake where the last cell edited determines whether the entire table can be saved.
 
+<figure class="stock-example">
+  <img src="/blog/angular-editable-table/multiple.webp" width="1436" height="886" loading="lazy" decoding="async" alt="The Angular editor shows two errors. Bolts has Min 35 and Max 30. Nuts has Min 55 and Max 50. Both applied ranges are unchanged." />
+  <figcaption>Two invalid rows block the whole batch. Repairing Bolts should leave the warning for Nuts visible.</figcaption>
+</figure>
+
+## Test the validator
+
+You can check the rule without launching a browser. Save this as `check.mjs` next to `package.json` and run `node check.mjs` with Node.js 24. The test verifies that fixing just one row cannot release a partial update. It also checks that a blank minimum and zero have different meanings.
+
+```js
+import assert from 'node:assert/strict';
+import { changedParts, drafts, initial, validate } from './src/app/stock.ts';
+
+const rows = drafts(initial);
+rows[0].min = '35';
+rows[1].min = '';
+assert.equal(validate(rows).errors.length, 2);
+
+rows[0].max = '60';
+assert.equal(validate(rows).values, null);
+assert.deepEqual(changedParts(rows), ['Bolts', 'Nuts']);
+
+rows[1].min = '0';
+const saved = validate(rows).values;
+assert.equal(saved[1].min, 0);
+assert.equal(drafts(saved)[0].applied, '35–60');
+assert.equal(initial[0].min, 12);
+console.log('Stock checks passed');
+```
+
 ## Where should validation happen?
 
 For a rule about one cell, such as a locked part number, you can prevent editing up front. For two dependent limits, validating the draft after each edit lets the buyer change either end of the range first.
@@ -110,4 +157,12 @@ Other Angular grids offer different points to enforce that decision. [AG Grid's 
 
 For a shared inventory, send the validated numeric rows with their stable part IDs and versions. Have the server recheck the limits and return the accepted records. Wait for that response before replacing `this.applied`. Disable edits while the request is pending, or track which draft was sent so a late response cannot erase newer input.
 
-If the server rejects the change, retain the draft and associate the error with the part ID. Sorting can move a row while the request is in flight. The [batch editing and conflict resolution guide](/blog/data-grid-batch-editing-conflict-resolution) covers how to recover when another buyer has changed the same record.
+If the server rejects the change, retain the draft and associate the error with the part ID. Sorting can move a row while the request is in flight. The [React and RevoGrid Pro batch editing and conflict resolution guide](/blog/data-grid-batch-editing-conflict-resolution) covers how to recover when another buyer has changed the same record.
+
+To verify the local behavior, [return to the table](#stock-editor), edit two parts and discard both changes. Check each range against Applied before leaving the page.
+
+<style scoped>
+.stock-example { margin: 20px 0; }
+.stock-example img { width: 100%; height: auto; border-radius: 12px; }
+.stock-example figcaption { margin-top: 8px; color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.5; }
+</style>

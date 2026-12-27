@@ -26,10 +26,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <section
-    class="blog-demo-card blog-demo-card--padded"
-    aria-label="Stock threshold editor"
-  >
+  <section aria-label="Stock threshold editor">
     <div ref="host">Loading stock editor…</div>
   </section>
 </template>

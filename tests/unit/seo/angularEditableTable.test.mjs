@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  changedParts,
   drafts,
   initial,
   validate,
@@ -38,4 +39,35 @@ test('both cells must parse before checking the range and every row must pass', 
   rows[0].min = '10';
   assert.equal(saved[0].min, 35);
   assert.equal(initial[0].min, 12);
+});
+
+test('pending parts follow draft text, even after reordering or restoring a cell', () => {
+  const rows = drafts(initial);
+  assert.deepEqual(changedParts(rows), []);
+  rows[0].min = '35';
+  rows[1].max = '42';
+  rows.reverse();
+  assert.deepEqual(changedParts(rows), ['Nuts', 'Bolts']);
+  rows[1].max = '50';
+  rows[2].max = '60';
+  assert.deepEqual(changedParts(rows), ['Bolts']);
+  const applied = validate(rows).values;
+  assert.deepEqual(changedParts(drafts(applied)), []);
+  rows[2].min = '12';
+  rows[2].max = '30';
+  assert.deepEqual(changedParts(rows), []);
+  assert.equal(applied[2].min, 35);
+});
+
+test('both endpoints reject fractional, signed, and malformed quantities', () => {
+  for (const key of ['min', 'max']) {
+    for (const text of ['3.0', '1e3', '1,000', '-0', '+12', '10000', '\t']) {
+      const rows = drafts(initial);
+      rows[1][key] = text;
+      const result = validate(rows);
+      assert.equal(result.values, null);
+      assert.equal(result.errors.length, 1);
+      assert.match(result.errors[0], /Nuts · (Min|Max) needs a whole number/);
+    }
+  }
 });

@@ -1,6 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RevoGrid, type ColumnRegular } from '@revolist/angular-datagrid';
-import { drafts, initial, validate } from './stock';
+import { changedParts, drafts, initial, validate } from './stock';
 
 @Component({
   selector: 'stock-editor',
@@ -9,8 +9,12 @@ import { drafts, initial, validate } from './stock';
   template: `
     <div class="tools">
       <strong>Restock levels</strong>
-      <button (click)="setMinimum('35')">Try invalid edit</button>
-      <button (click)="setMinimum('18')">Fix minimum</button>
+      <span>{{ changed().length }} of {{ rows().length }} parts edited</span>
+    </div>
+    <div class="tools">
+      <button type="button" (click)="setMinimum('35')">Try invalid edit</button>
+      <button type="button" (click)="raiseMaximum()">Set Max to 60</button>
+      <button type="button" (click)="setMinimum('18')">Fix minimum</button>
     </div>
     <revo-grid
       [columns]="columns"
@@ -29,13 +33,16 @@ import { drafts, initial, validate } from './stock';
     </div>
     <div class="tools">
       <button
+        type="button"
         class="primary"
-        [disabled]="!dirty() || !result().values"
+        [disabled]="!changed().length || !result().values"
         (click)="apply()"
       >
         Apply changes
       </button>
-      <button [disabled]="!dirty()" (click)="discard()">Discard</button>
+      <button type="button" [disabled]="!changed().length" (click)="discard()">
+        Discard
+      </button>
     </div>
   `,
   styles: `
@@ -43,13 +50,20 @@ import { drafts, initial, validate } from './stock';
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 14px;
+      max-width: 680px;
+      margin: 16px auto;
+      color: #17233c;
+      background: #fff;
+      padding: clamp(8px, 2vw, 18px);
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
       font:
         14px/1.5 system-ui,
         sans-serif;
     }
     revo-grid {
       min-height: 0;
-      height: 145px;
+      height: 154px;
       background: white;
       color: #17233c;
       color-scheme: light;
@@ -63,7 +77,14 @@ import { drafts, initial, validate } from './stock';
     }
     strong {
       margin-right: auto;
-      font-size: 16px;
+      font-size: 19px;
+    }
+    span {
+      color: #425778;
+    }
+    button:focus-visible {
+      outline: 2px solid #1857ad;
+      outline-offset: 2px;
     }
     button {
       border: 1px solid #8997aa;
@@ -90,6 +111,8 @@ import { drafts, initial, validate } from './stock';
       color: #932419;
       background: #fff0ec;
       padding: 8px 12px;
+      border-left: 3px solid #c33c2c;
+      margin: 4px 0;
     }
   `,
 })
@@ -103,13 +126,18 @@ export class StockEditor {
   private applied = initial;
   rows = signal(drafts(this.applied));
   result = computed(() => validate(this.rows()));
-  dirty = signal(false);
+  changed = computed(() => changedParts(this.rows()));
   notice = signal('Double-click Min or Max, type a value and press Enter.');
 
   review() {
     this.rows.update((rows) => [...rows]);
-    this.dirty.set(true);
-    this.notice.set('Ready to apply. Check the new limits against Applied.');
+    this.notice.set(
+      this.changed().length
+        ? 'Ready to apply. Check ' +
+            this.changed().join(', ') +
+            ' against Applied.'
+        : 'No pending changes.',
+    );
   }
 
   setMinimum(min: string) {
@@ -119,9 +147,14 @@ export class StockEditor {
     this.review();
   }
 
+  raiseMaximum() {
+    this.rows().find((row) => row.sku === 'Bolts')!.max = '60';
+    this.review();
+  }
+
   apply() {
     const { values } = this.result();
-    if (!values) return;
+    if (!values || !this.changed().length) return;
     this.applied = values;
     this.restore('Changes applied locally.');
   }
@@ -132,7 +165,6 @@ export class StockEditor {
 
   private restore(message: string) {
     this.rows.set(drafts(this.applied));
-    this.dirty.set(false);
     this.notice.set(message);
   }
 }
