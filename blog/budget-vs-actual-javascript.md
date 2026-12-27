@@ -21,6 +21,7 @@ import BudgetDemo from './budget-vs-actual-javascript/BudgetDemo.vue'
 import calculation from './budget-vs-actual-javascript/variance.mjs?raw'
 import view from './budget-vs-actual-javascript/view.mjs?raw'
 import styles from './budget-vs-actual-javascript/budget.css?raw'
+import ledger from './budget-vs-actual-javascript/ledger.mjs?raw'
 const fileUrl = text => 'data:text/plain;charset=utf-8,' + encodeURIComponent(text)
 </script>
 
@@ -158,6 +159,26 @@ console.log('Budget checks passed');
 The fee form looks up the sample line named `Rush fees`. If you change the chart of accounts, bind that control to a stable account ID or remove the scenario form and its handlers. For currencies with cents, supply integer minor units to the calculation and divide by 100 for display. Update both the formatter and the fee input conversion.
 
 When you replace the sample, aggregate invoices by account and fiscal period **before** joining them to a monthly budget. If three materials invoices each pick up the same $20,000 budget during a join, the report will compare $23,000 of spending with a fictitious $60,000 plan.
+
+A report can reconcile perfectly and still miss an account. If you start from the budget alone, the $1,600 rush fee disappears and February looks **$1,000 above plan**. Start from the union of budget and posting IDs. Flag accounts present only in actuals, and keep their dollar impact.
+
+Download <a :href="fileUrl(ledger)" download="ledger.mjs">ledger.mjs</a> into `src/` for this optional example. It assumes a complete approved plan and a confirmed ledger close. A budgeted account with no postings then has zero actuals. An incomplete feed stops the calculation. An unknown account needs mapping before the report can assign its sign.
+
+<<< @/blog/budget-vs-actual-javascript/ledger.mjs
+
+Save this as `ledger-check.mjs` next to `package.json` and run `node ledger-check.mjs`. The three materials entries share a single budget. Account 525 has no plan entry.
+
+```js
+import { february } from './src/ledger.mjs';
+
+const plan = new Map([[400, 50000], [510, 20000], [520, 5000]]);
+const postings = [
+  [400, 53000], [510, 8000], [510, 8000],
+  [510, 7000], [520, 4000], [525, 1600],
+];
+const result = february(plan, postings, true);
+console.log(result.unplanned, result.profit.impact); // [525] -600
+```
 
 Use stable account IDs and keep the budget version, entity and currency consistent across months. Check for missing accounts against the approved plan and flag unexpected actuals for review. [Microsoft’s Business Central budget comparison](https://learn.microsoft.com/en-us/dynamics365/business-central/finance-powerbi-budget-comparison) illustrates how budget and fiscal period filters fit into a larger report.
 

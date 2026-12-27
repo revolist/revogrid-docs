@@ -69,7 +69,7 @@ test('downloaded calculation, view and styles match the running example', async 
   await expect(
     page.getByRole('region', { name: 'Budget variance' }).getByRole('combobox'),
   ).toBeVisible();
-  for (const name of ['variance.mjs', 'view.mjs', 'budget.css']) {
+  for (const name of ['variance.mjs', 'view.mjs', 'budget.css', 'ledger.mjs']) {
     const source = await readFile(
       new URL(
         '../../../blog/budget-vs-actual-javascript/' + name,

@@ -72,3 +72,29 @@ test('reject empty input and unsafe sums or differences, even with valid individ
     /safe integer/,
   );
 });
+
+test('closed ledger keeps unbudgeted actuals and counts each budget once', async () => {
+  const { february } =
+    await import('../../../blog/budget-vs-actual-javascript/ledger.mjs');
+  const plan = new Map([
+    [400, 50000],
+    [510, 20000],
+    [520, 5000],
+  ]);
+  const postings = [
+    [400, 53000],
+    [510, 8000],
+    [510, 8000],
+    [510, 7000],
+    [520, 4000],
+    [525, 1600],
+  ];
+  const result = february(plan, postings, true);
+  assert.deepEqual(result.unplanned, [525]);
+  assert.deepEqual(result.profit, report('feb').profit);
+  assert.equal(february(plan, postings.slice(0, -1), true).profit.impact, 1000);
+  assert.equal(february(plan, [], true).rows[0].actual, 0);
+  assert.throws(() => february(plan, [], false), /complete/);
+  assert.throws(() => february(plan, [[999, 20]], true), /Unmapped/);
+  assert.throws(() => february(plan, [[510, -1]], true), /posting/);
+});
