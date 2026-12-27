@@ -64,15 +64,17 @@ The demo uses [RevoGrid Core](/guide/) for the read-only detail grid. The exampl
 
 ## Compare JavaScript reporting libraries by deployment and workflow
 
-| Start with | Who changes the report? | What you need to deploy or license |
-| --- | --- | --- |
-| [ActiveReportsJS](#active) | An author positions fields in a visual designer | Browser designer and viewer, commercial deployment keys |
-| [Bold Reports](#bold) | A team maintains Report Definition Language (RDL) templates | A processing Web API, plus a report server if you use one. Check community eligibility |
-| [Stimulsoft Reports.JS](#stimulsoft) | Authors share a template across previews and scheduled PDFs | Commercial reporting components and your own Node.js worker for batch jobs |
-| [pdfmake](#pdfmake) | A developer changes the document definition | MIT library in the browser or Node.js, plus the fonts you distribute |
-| [RevoGrid Pivot](#pivot) | Analysts regroup measures and inspect source records | Commercial Pivot plugin and a backend for complete remote exports |
+| Start with | Who changes the report? | Where it runs | Example outputs |
+| --- | --- | --- | --- |
+| [ActiveReportsJS](#active) | An author positions fields in a visual designer | Browser designer and viewer | [PDF, HTML, XLSX, CSV](https://developer.mescius.com/activereportsjs) |
+| [Bold Reports](#bold) | A team maintains Report Definition Language (RDL) templates | Browser viewer with a processing service | [PDF, Excel, CSV, Word, PowerPoint, HTML](https://help.boldreports.com/embedded-reporting/javascript-reporting/report-viewer/) |
+| [Stimulsoft Reports.JS](#stimulsoft) | Authors share a template across previews and batch jobs | Browser or Node.js | [PDF, Excel, Word, HTML, SVG](https://www.stimulsoft.com/en/products/reports-js) |
+| [pdfmake](#pdfmake) | A developer changes the document definition | Browser or Node.js | PDF |
+| [RevoGrid Pivot](#pivot) | Analysts regroup measures and inspect source records | Browser or headless engine, with a backend for complete remote exports | [CSV and XLSX](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) |
 
-**Can the report run entirely in the browser?** For data already available to the client, try ActiveReportsJS for a visual layout or pdfmake for a coded PDF. The Bold Reports integration below calls a processing service. For unattended delivery after the browser closes, run the renderer in a server job and record which statement version each job produced.
+**Can the report run entirely in the browser?** For data already available to the client, try ActiveReportsJS or [Stimulsoft’s browser PDF workflow](https://www.stimulsoft.com/en/samples/reports-js/javascript/showing-a-report-as-pdf) for visual templates. Use pdfmake for a coded PDF. Bold Reports calls a processing service.
+
+**Who runs the monthly job?** For the Node.js examples, your application schedules delivery, retries failures and archives each statement. If you already have a report server, check its scheduling and distribution features before building a worker. For a spreadsheet export, open the result and confirm the amount column contains numbers a recipient can sum.
 
 ### ActiveReportsJS for forms with fixed positions {#active}
 
@@ -94,7 +96,7 @@ If your organization already owns hundreds of reports, start with the hardest on
   <figcaption>Use the page controls to check where a long order continues. <a href="https://demos.boldreports.com/javascript/#/report-viewer/invoice/">Open the Bold Reports invoice →</a></figcaption>
 </figure>
 
-Budget time to deploy the Web API even if you already run a report server. Run the same parameter set through the original system and the new viewer. Compare page count, subreport totals, missing images and expression results. Check [community license eligibility](https://www.boldreports.com/community-license/) before assuming a free deployment.
+If you already run Bold Reports Report Server, reuse its built-in processing endpoints for the viewer and designer. If your templates live on SSRS, configure a Bold Reports Web API for processing and point the server URL at SSRS. Run the same parameter set through the original system and the new viewer. Compare page count, subreport totals, missing images and expression results. Check [community license eligibility](https://www.boldreports.com/community-license/) before assuming a free deployment.
 
 ### Stimulsoft Reports.JS for browser previews and Node.js batches {#stimulsoft}
 
@@ -105,7 +107,7 @@ A customer previews one statement online. At midnight a worker generates the mon
   <figcaption>The billing statement puts payments and invoices in the same ledger. <a href="https://demo.stimulsoft.com/#Js/BillingStatement">Open the Stimulsoft statement →</a></figcaption>
 </figure>
 
-Run the worker with the actual container fonts and locale. Check the last line on each page against the browser preview. Your application still needs to decide when to run the batch, how to retry failures and where to store the files. Review the [developer licensing options](https://www.stimulsoft.com/en/online-store) with the team that will maintain those jobs.
+Run the worker with the actual container fonts and locale. Check the last line on each page against the browser preview. Review the [developer licensing options](https://www.stimulsoft.com/en/online-store) with the team that will maintain those jobs.
 
 ### pdfmake for PDFs maintained in code {#pdfmake}
 
