@@ -65,4 +65,6 @@ For a separate month-over-month view, use month-start dates and an [exact calend
 
 ## Reproduce the planning workspace
 
+For a smaller example that starts with plan and actual figures, [build a budget vs. actual report in JavaScript](/blog/budget-vs-actual-javascript).
+
 The [financial reporting source](https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/.vitepress/theme/components/financial-reporting) contains the scenario update and Pivot configuration. Follow the [trial setup](/trial) to install RevoGrid Pro and RevoGrid Pivot, then start with the [income statement and journal model](/blog/build-financial-reporting-application-javascript).

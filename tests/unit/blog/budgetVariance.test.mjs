@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  accounts,
+  report,
+} from '../../../blog/budget-vs-actual-javascript/variance.mjs';
+
+test('income and expense increases offset while unplanned charges affect profit', () => {
+  const { rows, profit } = report('feb');
+  assert.deepEqual(
+    rows.map((row) => row.impact),
+    [3000, -3000, 1000, -1600],
+  );
+  assert.deepEqual(
+    rows.map((row) => row.rate),
+    [0.06, -0.15, 0.2, null],
+  );
+  assert.equal(profit.impact, -600);
+  assert.equal(profit.rate, -0.024);
+});
+
+test('each period reconciles and YTD rates use combined budgets', () => {
+  const before = structuredClone(accounts);
+  for (const period of ['feb', 'jan', 'ytd']) {
+    const { rows, profit } = report(period);
+    assert.equal(
+      rows.reduce((sum, row) => sum + row.impact, 0),
+      profit.actual - profit.budget,
+    );
+  }
+  assert.equal(report('jan').profit.impact, 2800);
+  assert.equal(report('ytd').profit.rate, 2200 / 58000);
+  assert.equal(report('ytd').rows[0].rate, 5000 / 120000);
+  assert.deepEqual(accounts, before);
+});
+
+test('reject missing amounts, double-signed expenses and unknown periods', () => {
+  for (const feb of [undefined, [null, 100], [-50, 20], [0], [1.5, 2]]) {
+    assert.throws(() => report('ytd', [{ ...accounts[1], feb }]), /Materials/);
+  }
+  assert.throws(() => report('mar'), /period/);
+  assert.equal(report('feb', [accounts[1]]).profit.rate, null);
+  assert.equal(report('jan').rows[3].impact, 0);
+});
