@@ -1,0 +1,74 @@
+.workshop-seats {
+  max-width: 35rem;
+  margin: 24px auto;
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  color: var(--vp-c-text-1, #1d3148);
+  padding: clamp(10px, 3vw, 22px);
+  border: 1px solid var(--vp-c-divider, #d2deea);
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.workshop-seats .summary,
+.workshop-seats .controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.workshop-seats .summary {
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.workshop-seats .controls {
+  margin-top: 12px;
+}
+.workshop-seats button {
+  padding: 8px 12px;
+  min-height: 42px;
+  color: var(--vp-c-text-1, #1d3148);
+  background: var(--vp-c-default-soft, #f3f6fa);
+  border: 1px solid var(--vp-c-divider, #d2deea);
+  border-radius: 8px;
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.workshop-seats .controls button:first-child {
+  color: var(--vp-button-brand-text, white);
+  background: var(--vp-button-brand-bg, #235db5);
+}
+.workshop-seats button:hover,
+.workshop-seats button:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1, #235db5);
+  outline-offset: 1px;
+}
+.workshop-seats [role='alert'] {
+  color: var(--vp-c-danger-1, #b42a2a);
+  margin: 8px 0 0;
+}
+.workshop-seats small {
+  display: block;
+  margin-top: 12px;
+  color: var(--vp-c-text-2, #47596f);
+}
+
+.workshop-seats details {
+  margin-top: 12px;
+}
+.workshop-seats summary,
+.workshop-seats button {
+  cursor: pointer;
+}
+.workshop-seats pre {
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.workshop-seats .summary strong {
+  font-size: 18px;
+}
+.workshop-seats .controls {
+  margin-bottom: 10px;
+}

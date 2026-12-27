@@ -1,11 +1,9 @@
 import { useMemo, useState, type ComponentProps } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
 
-const initial = [
-  { id: 'p', workshop: 'Print', seats: 8 },
-  { id: 'c', workshop: 'Clay', seats: 12 },
-  { id: 'i', workshop: 'Ink', seats: 10 },
-];
+import { initial, proposeSeats } from './seatPlan';
+import './seats.css';
+
 const columns: ComponentProps<typeof RevoGrid>['columns'] = [
   { prop: 'workshop', name: 'Workshop', readonly: true, size: 125 },
   { prop: 'seats', name: 'Seats', size: 80 },
@@ -24,25 +22,17 @@ export default function App({ dark = false }: { dark?: boolean }) {
   }, [rows, reverse]);
 
   function commit(id: string, value: unknown) {
-    const raw = String(value).trim();
-    if (!/^\d+$/.test(raw) || Number(raw) > 32) {
-      setError('Enter a whole number from 0 to 32.');
+    const result = proposeSeats(rows, id, value);
+    if ('error' in result) {
+      setError(result.error);
       return;
     }
-    const next = rows.map((row) =>
-      row.id === id ? { ...row, seats: Number(raw) } : row,
-    );
-    const used = next.reduce((sum, row) => sum + row.seats, 0);
-    if (used > 32) {
-      setError(`That would use ${used} seats. Only 32 are available.`);
-      return;
-    }
-    setRows(next);
+    setRows(result.rows);
     setError('');
   }
 
   return (
-    <section aria-label="Workshop seat plan">
+    <section className="workshop-seats" aria-label="Workshop seat plan">
       <div className="summary">
         <strong role="status">
           {showFree
@@ -64,7 +54,9 @@ export default function App({ dark = false }: { dark?: boolean }) {
         }}
         onBeforerangeedit={(event) => {
           event.preventDefault();
-          setError('Edit one Seats cell at a time with the keyboard.');
+          setError(
+            'Edit one Seats cell at a time. Pasting a range is disabled.',
+          );
         }}
         stretch
         rowSize={36}
@@ -80,6 +72,9 @@ export default function App({ dark = false }: { dark?: boolean }) {
           }
         >
           Add 2 to Print
+        </button>
+        <button type="button" onClick={() => commit('p', 9)}>
+          Set Print to 9
         </button>
         <button type="button" onClick={() => setReverse(!reverse)}>
           Reverse rows
@@ -104,6 +99,16 @@ export default function App({ dark = false }: { dark?: boolean }) {
         Grid instance {instance} · Double-click a seat count and press Enter to
         commit.
       </small>
+      <details>
+        <summary>Inspect booking draft</summary>
+        <pre>
+          {JSON.stringify(
+            rows.map(({ id, seats }) => ({ id, seats })),
+            null,
+            2,
+          )}
+        </pre>
+      </details>
     </section>
   );
 }
