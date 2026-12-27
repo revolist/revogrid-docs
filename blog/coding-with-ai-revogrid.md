@@ -103,3 +103,5 @@ If the agent reports a passing build, still try the two cells. The build checks 
 For a small follow-up, try “Use `revogrid` to add a read-only Customer column. After the change, verify that order 101’s Status is still editable.” Use the same approach in other frameworks by starting with the corresponding [framework guide](/guide/ai-agents/#Choose-a-framework).
 
 When your task changes, name the [RevoGrid skill](/guide/ai-agents/) that fits. Ask `revogrid-design` to check the orders grid at phone width, `revogrid-pro` to identify which package and license you would need for a Pivot report, or `revogrid-upgrade` to check your package versions and plan an upgrade before changing dependencies.
+
+[Try the editing and CSV benchmark](/blog/revogrid-ai-agent-benchmark) to see how Codex handled the same tasks with and without skill instructions and MCP.
