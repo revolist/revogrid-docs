@@ -1,0 +1,183 @@
+<script setup>
+import { computed, onMounted, ref, watch } from 'vue';
+import { fixture, invoices, reconcile } from './flexmonster-reconciliation.mjs';
+
+const region = ref('delivery');
+const aggregation = ref('sum');
+const rows = ref([]);
+const error = ref(false);
+const differences = computed(
+  () => rows.value.filter((row) => row.delta).length,
+);
+const mapping = computed(() => fixture(aggregation.value, region.value));
+const usd = new Intl.NumberFormat('en-US', {
+  style: 'currency',
+  currency: 'USD',
+  maximumFractionDigits: 0,
+});
+onMounted(() => {
+  watch(
+    [aggregation, region],
+    async ([operation, field], _, onCleanup) => {
+      let stale = false;
+      onCleanup(() => {
+        stale = true;
+      });
+      rows.value = [];
+      error.value = false;
+      try {
+        const result = await reconcile(operation, field);
+        if (!stale) rows.value = result;
+      } catch {
+        if (!stale) error.value = true;
+      }
+    },
+    { immediate: true },
+  );
+});
+</script>
+
+<template>
+  <section class="reconcile" aria-label="Invoice report migration">
+    <div class="controls">
+      <label
+        >Map Region to
+        <select v-model="region">
+          <option value="delivery">Delivery region</option>
+          <option value="billing">Billing region</option>
+        </select>
+      </label>
+      <label
+        >Amount (USD)
+        <select v-model="aggregation">
+          <option value="sum">Sum</option>
+          <option value="average">Average</option>
+        </select>
+      </label>
+    </div>
+    <p role="status">
+      <template v-if="error"
+        >Unable to load the report. Reload the page to retry.</template
+      >
+      <template v-else-if="!rows.length">Calculating invoice amounts…</template>
+      <template v-else-if="differences"
+        >{{ differences }} differences. Check invoice B, billed in North and
+        delivered in South.</template
+      >
+      <template v-else>All three amounts match the billing report.</template>
+    </p>
+    <table
+      v-if="rows.length"
+      aria-label="Approved amounts and RevoGrid Pivot results"
+    >
+      <thead>
+        <tr>
+          <th scope="col">Region</th>
+          <th scope="col">Approved</th>
+          <th scope="col">Pivot</th>
+          <th scope="col">Delta</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="row in rows" :key="row.label">
+          <th scope="row">{{ row.label }}</th>
+          <td>{{ usd.format(row.target) }}</td>
+          <td>{{ usd.format(row.value) }}</td>
+          <td :class="{ difference: row.delta }">
+            {{ usd.format(row.delta) }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    <details>
+      <summary>Inspect the three invoices</summary>
+      <table aria-label="Invoice source">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Billing</th>
+            <th>Delivery</th>
+            <th>USD</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="invoice in invoices" :key="invoice.id">
+            <th scope="row">{{ invoice.id }}</th>
+            <td>{{ invoice.billing }}</td>
+            <td>{{ invoice.delivery }}</td>
+            <td>{{ invoice.amount }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </details>
+    <details>
+      <summary>Compare the Flexmonster slice and RevoGrid report</summary>
+      <pre tabindex="0">{{ JSON.stringify(mapping, null, 2) }}</pre>
+    </details>
+  </section>
+</template>
+
+<style scoped>
+.reconcile {
+  margin-block: 1.5rem;
+  border: 1px solid var(--vp-c-divider);
+  padding: clamp(10px, 3vw, 22px);
+  border-radius: 12px;
+}
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+label {
+  display: grid;
+  flex: 1 1 10rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+select {
+  appearance: auto;
+  font: inherit;
+  background: var(--vp-c-bg);
+  padding: 0.5rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  color: var(--vp-c-text-1);
+}
+summary,
+select {
+  cursor: pointer;
+}
+summary {
+  padding: 0.4rem 0;
+  color: var(--vp-c-brand-1);
+}
+:is(select, summary, pre):focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+}
+table {
+  display: table;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+th,
+td {
+  padding: 0.45rem 0.25rem;
+  text-align: right;
+  font-size: clamp(0.74rem, 2vw, 0.9rem);
+}
+th:first-child {
+  text-align: left;
+}
+.difference {
+  background: var(--vp-c-warning-soft);
+  font-weight: 700;
+}
+pre {
+  background: var(--vp-c-bg-soft);
+  overflow: auto;
+  max-height: 22rem;
+  padding: 1rem;
+  font-size: 0.8rem;
+}
+</style>

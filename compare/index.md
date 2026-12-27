@@ -173,6 +173,14 @@ Find RevoGrid Gantt Charts and Event Scheduler guides for planning, resource sch
 Compare the RevoGrid JavaScript Pivot Table component with pivot grids, reporting tools, spreadsheet engines, and embedded analytics approaches.
 
 <div class="compare-index-grid compare-index-grid--compact">
+  <a class="compare-index-card" href="/compare/flexmonster-alternative">
+    <div class="compare-index-preview">
+      <img src="/blog/pivot.png" alt="Pivot table with grouped records" loading="lazy">
+    </div>
+    <span class="compare-index-label">Pivot report migration</span>
+    <span class="compare-index-title">Flexmonster Alternative</span>
+    <p>Map a saved Flexmonster slice to RevoGrid Pivot and catch a billing error that leaves the grand total unchanged.</p>
+  </a>
   <a class="compare-index-card" href="/blog/best-js-pivot-in-2026">
     <div class="compare-index-preview">
       <img src="/blog/pivot.png" alt="RevoGrid Pivot analytics preview" loading="lazy">
