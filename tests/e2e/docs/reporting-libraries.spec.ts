@@ -6,11 +6,41 @@ test('a service filter never narrows the printed statement', async ({
 }) => {
   await page.goto('/blog/best-javascript-reporting-libraries');
   const lab = page.getByRole('region', { name: 'Parcel billing example' });
-  await expect(lab.locator('revo-grid')).toBeVisible();
-  await lab.getByRole('button', { name: /Express/ }).click();
+  const grid = lab.locator('revo-grid');
+  const team = grid.locator('.rgHeaderCell').filter({ hasText: 'Team' });
+  await expect(team).toBeVisible();
+  if ((page.viewportSize()?.width ?? 0) >= 375) {
+    await expect
+      .poll(() =>
+        team.evaluate(
+          (cell) =>
+            cell.getBoundingClientRect().right <=
+            cell.closest('revo-grid')!.getBoundingClientRect().right + 1,
+        ),
+      )
+      .toBe(true);
+  }
+  await lab.getByRole('button', { name: /Express/ }).press('Enter');
   await expect(lab.locator('[aria-live]')).toContainText('$105.00');
   await lab.getByRole('checkbox').check();
   await expect(lab.locator('[aria-live]')).toContainText('$81.00');
+  async function exportDetails(group: string) {
+    const pending = page.waitForEvent('download');
+    await lab.getByRole('button', { name: `Download ${group} CSV` }).click();
+    const file = await pending;
+    expect(file.suggestedFilename()).toBe(`parcel-details-${group}.csv`);
+    const [header, ...lines] = (
+      await readFile(await file.path(), 'utf8')
+    ).split('\r\n');
+    expect(header).toBe('Ref,Team,Service,Cents');
+    return lines;
+  }
+  expect(await exportDetails('Express')).toEqual([
+    'S-201,Retail,Express,3600',
+    'S-204,Retail,Express,2400',
+    'S-205,Wholesale,Express,4500',
+    'C-204,Retail,Express,-2400',
+  ]);
   const pending = page.waitForEvent('download');
   await lab.getByRole('button', { name: 'Download printable HTML' }).click();
   const file = await pending;
@@ -37,4 +67,19 @@ test('a service filter never narrows the printed statement', async ({
   await lab.getByRole('checkbox').uncheck();
   await expect(lab.locator('[aria-live]')).toContainText('$88.50');
   await expect(lab.locator('footer')).toContainText('$180.00');
+  const retail = await exportDetails('Retail');
+  expect(retail.map((line) => line.split(',')[0])).toEqual([
+    'S-201',
+    'S-203',
+    'S-204',
+    'S-207',
+  ]);
+  expect(
+    retail.reduce((sum, line) => sum + Number(line.split(',')[3]), 0),
+  ).toBe(8850);
+  const reversed = page.waitForEvent('download');
+  await lab.getByRole('button', { name: 'Download printable HTML' }).click();
+  const original = await readFile(await (await reversed).path(), 'utf8');
+  expect(original).toContain('Amount due $180.00');
+  expect(original).not.toContain('C-204');
 });

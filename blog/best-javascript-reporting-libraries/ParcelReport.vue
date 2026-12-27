@@ -20,6 +20,7 @@ const details = (group) =>
 const visible = computed(() => details(selected.value));
 const theme = computed(() => (isDark.value ? 'darkCompact' : 'compact'));
 let grid;
+let resize;
 function refresh() {
   if (!grid) return;
   grid.theme = theme.value;
@@ -37,12 +38,20 @@ onMounted(async () => {
     grid = document.createElement('revo-grid');
     grid.readonly = true;
     grid.hideAttribution = true;
-    grid.columns = [
-      { prop: 'id', name: 'Ref', size: 80 },
-      { prop: 'amount', name: 'USD', size: 90 },
-      { prop: 'service', name: 'Service', size: 95 },
-      { prop: 'team', name: 'Team', size: 110 },
-    ];
+    function fitColumns(width) {
+      const extra = Math.max(0, Math.floor((width - 288) / 4));
+      grid.columns = [
+        { prop: 'id', name: 'Ref', size: 54 + extra },
+        { prop: 'amount', name: 'USD', size: 68 + extra },
+        { prop: 'service', name: 'Service', size: 72 + extra },
+        { prop: 'team', name: 'Team', size: 90 + extra },
+      ];
+    }
+    fitColumns(host.value.clientWidth);
+    resize = new ResizeObserver(([entry]) =>
+      fitColumns(entry.contentRect.width),
+    );
+    resize.observe(host.value);
     grid.style.height = '198px';
     grid.style.minHeight = '0';
     refresh();
@@ -51,16 +60,37 @@ onMounted(async () => {
     failed.value = true;
   }
 });
-onBeforeUnmount(() => grid?.remove());
+onBeforeUnmount(() => {
+  resize?.disconnect();
+  grid?.remove();
+});
 
-function download() {
+function download(name, content, type) {
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(
-    new Blob([statementHtml(rows.value)], { type: 'text/html;charset=utf-8' }),
-  );
-  link.download = 'parcel-statement.html';
+  link.href = URL.createObjectURL(new Blob([content], { type }));
+  link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+}
+
+function downloadDetails() {
+  // All fields in this fixture are fixed identifiers, labels or integer cents.
+  const lines = visible.value.map(({ id, team, service, cents }) =>
+    [id, team, service, cents].join(','),
+  );
+  download(
+    `parcel-details-${selected.value || 'all'}.csv`,
+    ['Ref,Team,Service,Cents', ...lines].join('\r\n'),
+    'text/csv;charset=utf-8',
+  );
+}
+
+function downloadStatement() {
+  download(
+    'parcel-statement.html',
+    statementHtml(rows.value),
+    'text/html;charset=utf-8',
+  );
 }
 </script>
 
@@ -91,10 +121,15 @@ function download() {
         {{ group || 'All' }} {{ money(total(details(group))) }}
       </button>
     </div>
-    <p aria-live="polite" aria-atomic="true">
-      {{ selected || 'All charges' }} · {{ visible.length }} lines ·
-      {{ money(total(visible)) }}
-    </p>
+    <div class="detail-actions">
+      <p aria-live="polite" aria-atomic="true">
+        {{ selected || 'All charges' }} · {{ visible.length }} lines ·
+        {{ money(total(visible)) }}
+      </p>
+      <button type="button" @click="downloadDetails">
+        Download {{ selected || 'all' }} CSV
+      </button>
+    </div>
     <div ref="host" class="grid-host"></div>
     <p v-if="withCredit">C-204 reverses the $24 charge for S-204.</p>
     <p v-if="failed" role="alert">
@@ -105,7 +140,9 @@ function download() {
         >Full statement · {{ rows.length }} lines ·
         <strong>{{ money(total(rows)) }}</strong></span
       >
-      <button type="button" @click="download">Download printable HTML</button>
+      <button type="button" @click="downloadStatement">
+        Download printable HTML
+      </button>
     </footer>
   </section>
 </template>
@@ -118,9 +155,20 @@ function download() {
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
 }
+@media (max-width: 520px) {
+  .grid-host :deep(.rgCell),
+  .grid-host :deep(revogr-header .rgHeaderCell .header-content) {
+    padding-inline: 5px;
+    font-size: 13px;
+  }
+}
+.detail-actions {
+  margin: 0.75rem 0;
+}
 .grid-host {
   min-width: 0;
 }
+.detail-actions,
 header,
 .tools,
 footer,
@@ -130,6 +178,7 @@ label {
   align-items: center;
   gap: 0.5rem;
 }
+.detail-actions,
 header,
 footer {
   justify-content: space-between;
