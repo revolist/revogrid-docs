@@ -151,7 +151,9 @@ console.log('Stock checks passed');
 
 For a rule about one cell, such as a locked part number, you can prevent editing up front. For two dependent limits, validating the draft after each edit lets the buyer change either end of the range first.
 
-Other Angular grids offer different points to enforce that decision. [AG Grid's cell validation](https://www.ag-grid.com/angular-data-grid/cell-editing-validation/) can revert an invalid value or keep the editor open. [Kendo UI for Angular](https://www.telerik.com/kendo-angular-ui/components/grid/editing/validation) supports validation through Reactive Forms. If your application already uses a form per row, place the comparison on the parent group as an [Angular cross-field validator](https://angular.dev/guide/forms/form-validation#cross-field-validation). Keep one owner for each draft so the table and form agree on which values are pending.
+Other Angular grids offer different points to enforce that decision. [AG Grid's cell validation](https://www.ag-grid.com/angular-data-grid/cell-editing-validation/) can revert an invalid value or keep the editor open. For this Min/Max rule, [AG Grid full-row editing](https://www.ag-grid.com/angular-data-grid/cell-editing-validation/#full-row-editing-validation) also provides `getFullRowEditValidationErrors`. Use it to compare both proposed values before the row can commit. The example above lets the buyer leave a row invalid while editing other parts and checks the whole batch before Apply.
+
+[Kendo UI for Angular](https://www.telerik.com/kendo-angular-ui/components/grid/editing/validation) supports validation through Reactive Forms. If your application already uses a form per row, place the comparison on the parent group as an [Angular cross-field validator](https://angular.dev/guide/forms/form-validation#cross-field-validation). Keep one owner for each draft so the table and form agree on which values are pending.
 
 ## Move Apply to an API
 
