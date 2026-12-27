@@ -72,7 +72,8 @@
                 : 'rg-btn rg-btn--medium'
             "
             :href="primaryCtaHref"
-            @click="trackCta('header', 'try_in_project')"
+            :data-trial-demo="demoId"
+            data-trial-placement="header"
           >
             Use in your app
           </a>
@@ -186,20 +187,6 @@ const pushAnalytics = (
   event: ReturnType<typeof createDemoPageAnalyticsEvent>,
   dedupeKey: string,
 ) => trackSiteAnalytics(event.event, event, dedupeKey);
-
-const trackCta = (location: 'header', action: 'try_in_project') => {
-  const target = new URL(primaryCtaHref.value, window.location.origin);
-  if (target.pathname === '/trial') {
-    pushAnalytics(
-      createDemoPageAnalyticsEvent('demo_trial_click', props.demoId, {
-        action_id: action,
-        placement: location,
-        ...analyticsContext(),
-      }),
-      `demo_trial_click:${props.demoId}:${location}:${action}`,
-    );
-  }
-};
 
 const trackImplementationOpen = () => {
   pushAnalytics(

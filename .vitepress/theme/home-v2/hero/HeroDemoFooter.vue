@@ -27,9 +27,13 @@
       labels.sharedFilters
     }}</span>
     <div v-if="trialLink" class="hero-demo-package">
-      <a class="rv-btn" :href="linkOf(trialLink)" @click="emit('trial')">{{
-        labels.trial
-      }}</a>
+      <a
+        class="rv-btn"
+        :href="linkOf(trialLink)"
+        data-trial-demo="home-hero"
+        @click="emit('trial')"
+        >{{ labels.trial }}</a
+      >
     </div>
   </footer>
 </template>

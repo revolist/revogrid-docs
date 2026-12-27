@@ -218,7 +218,7 @@ The React grid and Pivot Chart share a report built from **18 fictional order li
 </ClientOnly>
 
 <div class="chart-example-actions">
-  <UiButton href="/trial?source=best-react-chart-library" @click="trackPivotCta('demo_trial_click', 'try_pivot_charts')">Try Pivot Charts free</UiButton>
+  <UiButton href="/trial?source=best-react-chart-library" data-trial-demo="react-article-pivot-charts">Try Pivot Charts free</UiButton>
 </div>
 
 <details class="rv-disclosure chart-source" @toggle="$event.currentTarget.open && trackPivotCta('demo_implementation_open', 'view_react_source')">
