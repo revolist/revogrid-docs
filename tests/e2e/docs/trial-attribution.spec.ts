@@ -3,20 +3,9 @@ import { expect, test } from '@playwright/test';
 test('trial attribution captures each consented activation before navigation', async ({
   page,
 }) => {
-  await page.goto('/demo/excel');
+  await page.goto('/demo/excel?campaign=private');
   const link = page.locator('a[data-trial-demo="excel-workbook"]');
   await expect(link).toBeVisible();
-  await page.evaluate(() => {
-    // Simulate the SPA router changing the URL before target click handlers run.
-    document.addEventListener(
-      'click',
-      (event) => {
-        event.preventDefault();
-        history.pushState({}, '', '/trial');
-      },
-      true,
-    );
-  });
   const clicks = () =>
     page.evaluate(() => {
       const target = window as Window & {
@@ -29,11 +18,16 @@ test('trial attribution captures each consented activation before navigation', a
     });
   for (const consent of ['no', 'yes', 'yes']) {
     await page.evaluate((value) => {
-      history.replaceState({}, '', '/demo/excel?campaign=private#install');
       document.cookie = 'cookieyes-consent=analytics:' + value + '; path=/';
     }, consent);
+    // Keep the production CTA on the local origin to exercise the real router.
+    await link.evaluate((anchor: HTMLAnchorElement) => {
+      anchor.href = anchor.pathname + anchor.search;
+    });
     await link.click();
-    await expect(page).toHaveURL(/\/trial$/);
+    await expect(page).toHaveURL(/\/trial\?/);
+    await page.goBack();
+    await expect(link).toBeVisible();
     if (consent === 'no') expect(await clicks()).toHaveLength(0);
   }
   const events = await clicks();
