@@ -59,7 +59,7 @@ watch(
     </button>
     <p v-else role="status">
       <template v-if="error"
-        >Unable to load the report. Reload the page to retry.</template
+        >Could not verify the report. Reload the page to retry.</template
       >
       <template v-else-if="!rows.length">Calculating invoice amounts…</template>
       <template v-else-if="differences"
@@ -82,7 +82,13 @@ watch(
       </thead>
       <tbody>
         <tr v-for="row in rows" :key="row.label">
-          <th scope="row">{{ row.label }}</th>
+          <th scope="row">
+            {{
+              row.label === 'Total' && aggregation === 'average'
+                ? 'Overall'
+                : row.label
+            }}
+          </th>
           <td>{{ usd.format(row.target) }}</td>
           <td>{{ usd.format(row.value) }}</td>
           <td :class="{ difference: row.delta }">
@@ -134,6 +140,7 @@ button:focus-visible {
 }
 .reconcile {
   margin-block: 1.5rem;
+  overflow-x: auto;
   border: 1px solid var(--vp-c-divider);
   padding: clamp(10px, 3vw, 22px);
   border-radius: 12px;

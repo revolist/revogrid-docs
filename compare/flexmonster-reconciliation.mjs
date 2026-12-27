@@ -10,23 +10,40 @@ const expected = {
   average: { North: 95, South: 50, Total: 80 },
 };
 
-// A single flat dimension and measure. Never apply this to an arbitrary report.
-export function fixture(aggregation, region) {
+// Accept exactly the fields exercised by this example. Extra properties can
+// change the result (e.g. a row filter), so leave other slices for review.
+function hasKeys(object, keys) {
+  return (
+    object != null &&
+    Object.keys(object).length === keys.length &&
+    keys.every((key) => Object.hasOwn(object, key))
+  );
+}
+
+function singleField(fields, name, keys = ['uniqueName']) {
+  return (
+    Array.isArray(fields) &&
+    fields.length === 1 &&
+    hasKeys(fields[0], keys) &&
+    fields[0].uniqueName === name
+  );
+}
+
+export function mapInvoiceSlice(slice, region) {
   if (
     !['billing', 'delivery'].includes(region) ||
-    !['sum', 'average'].includes(aggregation)
+    !hasKeys(slice, ['rows', 'columns', 'measures']) ||
+    !singleField(slice.rows, 'Region') ||
+    !singleField(slice.columns, '[Measures]') ||
+    !singleField(slice.measures, 'Amount', ['uniqueName', 'aggregation']) ||
+    !['sum', 'average'].includes(slice.measures[0].aggregation)
   ) {
-    throw new Error('Unsupported mapping');
+    throw new Error('Unsupported mapping for the invoice report');
   }
-  const slice = {
-    rows: [{ uniqueName: 'Region' }],
-    columns: [{ uniqueName: '[Measures]' }],
-    measures: [{ uniqueName: 'Amount', aggregation }],
-  };
   const names = { Region: region, Amount: 'amount' };
   const [dimension] = slice.rows;
   const [measure] = slice.measures;
-  const report = {
+  return {
     kind: 'revogrid:pivot.report',
     version: 1,
     aggregationSemantics: 'local',
@@ -47,7 +64,15 @@ export function fixture(aggregation, region) {
     ],
     totals: { grandTotal: true },
   };
-  return { slice, report };
+}
+
+export function fixture(aggregation, region) {
+  const slice = {
+    rows: [{ uniqueName: 'Region' }],
+    columns: [{ uniqueName: '[Measures]' }],
+    measures: [{ uniqueName: 'Amount', aggregation }],
+  };
+  return { slice, report: mapInvoiceSlice(slice, region) };
 }
 
 export async function reconcile(aggregation, region) {
@@ -64,6 +89,13 @@ export async function reconcile(aggregation, region) {
     const column = model.columns
       .flatMap((c) => c.children ?? [c])
       .find((c) => c.name === 'Invoice amount');
+    if (
+      !column ||
+      model.source.length !== 2 ||
+      model.pinnedBottomSource.length !== 1
+    ) {
+      throw new Error('Expected two regions and one grand total');
+    }
     const actual = new Map(
       model.source.map((row) => [row[region], row[column.prop]]),
     );
