@@ -47,9 +47,9 @@ function Matrix({ visible, change }) {
 function Canvas({ visible, change }) {
   return (
     <DataEditor
-      width={420}
+      width="100%"
       height={148}
-      columns={headings.map((title) => ({ title, width: 210 }))}
+      columns={headings.map((title) => ({ title, width: 125, grow: 1 }))}
       rows={visible.length}
       getCellContent={([col, r]) => {
         const text = col === 0 ? visible[r].workshop : String(visible[r].seats);
@@ -78,21 +78,25 @@ function Trial({ name, Grid }) {
   const [reverse, setReverse] = useState(false);
   const [instance, setInstance] = useState(1);
   const [free, setFree] = useState(false);
-  const visible = reverse ? [...rows].reverse() : rows;
+  const [hideInk, setHideInk] = useState(false);
+  const filtered = hideInk ? rows.filter((row) => row.id !== 'i') : rows;
+  const visible = reverse ? [...filtered].reverse() : filtered;
   const total = rows.reduce((sum, row) => sum + row.seats, 0);
   // This trial checks row identity with valid single-cell edits only.
   function change(next) {
-    setRows(
-      rows.map((row) => ({
-        ...row,
-        seats: Number(next.find((item) => item.id === row.id).seats),
-      })),
+    const edits = new Map(next.map((row) => [row.id, Number(row.seats)]));
+    setRows((current) =>
+      current.map((row) =>
+        edits.has(row.id) ? { ...row, seats: edits.get(row.id) } : row,
+      ),
     );
   }
   return (
     <section
       style={{
-        width: 420,
+        width: '100%',
+        maxWidth: 466,
+        boxSizing: 'border-box',
         padding: 22,
         margin: '12px auto',
         font: '16px system-ui',
@@ -112,10 +116,15 @@ function Trial({ name, Grid }) {
         <span>{free ? 32 - total + ' free' : total + ' of 32 seats'}</span>
       </div>
       <Grid key={instance} visible={visible} change={change} />
-      <div style={{ display: 'flex', gap: 10, margin: '14px 0' }}>
+      <div
+        style={{ display: 'flex', flexWrap: 'wrap', gap: 8, margin: '14px 0' }}
+      >
         <button onClick={() => setFree(!free)}>Toggle total</button>
         <button onClick={() => setReverse(!reverse)}>Reverse rows</button>
         <button onClick={() => setInstance(instance + 1)}>Reopen grid</button>
+        <button onClick={() => setHideInk(!hideInk)}>
+          {hideInk ? 'Show Ink' : 'Hide Ink'}
+        </button>
       </div>
       <small>
         Instance {instance} ·{' '}

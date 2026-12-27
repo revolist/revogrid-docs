@@ -29,7 +29,7 @@ const download = text => 'data:text/plain;charset=utf-8,' + encodeURIComponent(t
 
 A coordinator gives the printmaking workshop two extra seats. The spreadsheet shows 10. The booking form above it still says two seats are free. Which number will the app submit?
 
-Choose the component by deciding where that number belongs. For a form that already stores an array of records in React, start with **React Datasheet Grid**. For a virtualized grid where the app checks each proposed edit before accepting it, try **RevoGrid Core**. If the coordinator designs the worksheet and writes formulas, start with **Syncfusion React Spreadsheet**.
+Choose the component by deciding where that number belongs. For a form that already stores an array of records in React, start with **React Datasheet Grid**. If you want a cancellable edit event that supplies the row model alongside the new value, try **RevoGrid Core**. If the coordinator designs multiple worksheets and needs to save an Excel workbook, start with **Syncfusion React Spreadsheet**.
 
 Choose **React Spreadsheet** when a cell’s position identifies it, as in a seating chart. Choose **Glide Data Grid** when an existing store can supply each visible cell on demand.
 
@@ -81,6 +81,8 @@ The common test starts with Print at 8, Clay at 12 and Ink at 10. Reverse the ro
 
 A registration form can use [`value={rows}` and `onChange={setRows}`](https://react-datasheet-grid.netlify.app/) much like a controlled input. To send only changed records, use the [operations argument](https://react-datasheet-grid.netlify.app/docs/examples/tracking-rows-changes/) to find the affected IDs. For deletions, look up the IDs in the previous rows while you still have them.
 
+React Datasheet Grid also [virtualizes rows and columns](https://react-datasheet-grid.netlify.app/docs/features/). If the form feels slow, measure how long your change handler takes to update the draft alongside scrolling performance.
+
 Test a permission change while the form is open. The default grid retains some initial props, including column definitions. If a supervisor can unlock the Seats column mid-session, use [DynamicDataSheetGrid](https://react-datasheet-grid.netlify.app/docs/performance/static-vs-dynamic/) and include that permission in the dependencies of your memoized columns.
 
 <figure class="seat-product">
@@ -89,6 +91,8 @@ Test a permission change while the form is open. The default grid retains some i
 </figure>
 
 ### React Spreadsheet for a matrix of cells
+
+Do users need formulas in a single sheet? React Spreadsheet includes a [formula parser with functions such as SUM](https://iddan.github.io/react-spreadsheet/learn/formula-parser/). Keep formula strings in the cells and test recalculation after an edit. The downloadable seat example converts input to numbers and only tests row identity.
 
 For assigned seating, a row and seat number may already be the right address. [React Spreadsheet](https://iddan.github.io/react-spreadsheet/learn/usage/) takes a two-dimensional array of cell objects. Its documentation warns that replacing the data prop can discard user changes. Keep the matrix returned by `onChange` in state if a parent also edits it. Try assigning a guest, then toggling a seating legend outside the sheet.
 
@@ -110,7 +114,7 @@ The grid receives a shallow copy of each flat row. [`useMemo`](https://react.dev
 
 ### Glide Data Grid for a store that already serves individual cells
 
-[Glide Data Grid](https://docs.grid.glideapps.com/api/dataeditor/editing) asks your app for cell contents by coordinate. Translate the visible row to a workshop ID before updating your store. The next read should return the accepted value immediately. If the API takes a second to respond, test what users see during that second and how you restore a rejected change.
+[Glide Data Grid](https://docs.grid.glideapps.com/api/dataeditor/editing) asks your app for cell contents by coordinate. Its [`validateCell` callback](https://docs.grid.glideapps.com/api/dataeditor/editing#validatecell) can reject or adjust a proposed edit. Translate the visible row to a workshop ID before updating your store. The next read should return the accepted value immediately. If the API takes a second to respond, test what users see during that second and how you restore a rejected change.
 
 <figure class="seat-product">
   <img src="/blog/react-seat-plan/glide.webp" width="932" height="590" loading="lazy" decoding="async" alt="Glide Data Grid displays 9 seats for Print after the canvas grid remounted." />
@@ -167,12 +171,13 @@ Save this as `index.html` beside `app.js` and `app.css`, then open the HTML file
 ```html
 <!doctype html>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="app.css">
 <div id="root"></div>
 <script src="app.js"></script>
 ```
 
-In each panel, choose **Reverse rows**. Double-click Print’s **8**, replace it with **9** and press Enter. Choose **Toggle total**, then **Reopen grid**. Look for **1 free** and `Instance 2 · p = 9 · c = 12 · i = 10`. If your real application sorts or filters records, repeat the test with that transformation before choosing a component.
+In each panel, choose **Reverse rows**. Double-click Print’s **8**, replace it with **9** and press Enter. Choose **Toggle total**, then **Reopen grid**. Look for **1 free** and `Instance 2 · p = 9 · c = 12 · i = 10`. Now choose **Hide Ink**, change Print to **10** and select **Show Ink**. The total should read **0 free** throughout the last step. Ink still has 10 seats. The adapter merges the visible rows by ID and keeps the hidden booking in the total.
 
 <style scoped>
 .seat-product { margin: 20px 0; }
