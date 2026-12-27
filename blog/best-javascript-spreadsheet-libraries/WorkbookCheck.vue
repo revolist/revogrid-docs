@@ -19,7 +19,12 @@ const amount = new Intl.NumberFormat('en-US', {
 }).format;
 const busy = ref(false);
 const error = ref(false);
-const report = shallowRef<{ original: number; updated: number; file: Blob }>();
+const report = shallowRef<{
+  original: number;
+  updated: number;
+  originalFile: Blob;
+  updatedFile: Blob;
+}>();
 
 async function check() {
   if (!valid.value || !hours.value || busy.value) return;
@@ -71,12 +76,15 @@ async function check() {
       after.result !== quantity * rate
     )
       throw new Error('Unexpected total');
+    const xlsx = (bytes: typeof after.bytes) =>
+      new Blob([new Uint8Array(bytes)], {
+        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      });
     report.value = {
       original: before.result,
       updated: after.result,
-      file: new Blob([new Uint8Array(after.bytes)], {
-        type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-      }),
+      originalFile: xlsx(before.bytes),
+      updatedFile: xlsx(after.bytes),
     };
   } catch {
     error.value = true;
@@ -85,11 +93,15 @@ async function check() {
   }
 }
 
-function download() {
+function download(previous: boolean) {
   if (!report.value) return;
   const link = document.createElement('a');
-  link.href = URL.createObjectURL(report.value.file);
-  link.download = 'design-quote.xlsx';
+  link.href = URL.createObjectURL(
+    previous ? report.value.originalFile : report.value.updatedFile,
+  );
+  link.download = previous
+    ? 'design-quote-previous-cache.xlsx'
+    : 'design-quote.xlsx';
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 30000);
 }
@@ -108,13 +120,13 @@ function download() {
           max="1000"
           required
           :aria-invalid="!valid"
-          :disabled="busy"
+          :readonly="busy"
           @input="
             report = undefined;
             error = false;
           "
       /></label>
-      <button type="submit" :disabled="!valid || busy">
+      <button type="submit" :disabled="!valid" :aria-disabled="busy || !valid">
         {{ busy ? 'Reading files…' : 'Run XLSX check' }}
       </button>
     </form>
@@ -148,9 +160,14 @@ function download() {
           : 'Original quote · 8 hours · $720'
       }}</span>
     </div>
-    <button v-if="report" type="button" @click="download">
-      Download updated XLSX
-    </button>
+    <div v-if="report" class="controls">
+      <button type="button" @click="download(false)">
+        Download updated XLSX
+      </button>
+      <button type="button" class="previous" @click="download(true)">
+        Download XLSX with old total
+      </button>
+    </div>
   </section>
 </template>
 
@@ -201,7 +218,12 @@ button {
   color: var(--vp-button-brand-text);
   justify-self: start;
 }
+button.previous {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+}
 button:hover:enabled {
+  color: var(--vp-button-brand-text);
   background: var(--vp-button-brand-hover-bg);
 }
 button:disabled {
