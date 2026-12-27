@@ -9,6 +9,30 @@ const input = computed(() => {
   const data = tickets(count.value, shape.value);
   return { data, size: bytes(data) };
 });
+const queue = ref('Billing');
+const detail = computed(() => {
+  if (shape.value === 'summary') return null;
+  const rows = input.value.data.filter((row) => row.Queue === queue.value);
+  const longest = rows.reduce((a, b) => (b.Minutes > a.Minutes ? b : a));
+  return {
+    count: rows.length,
+    longest,
+    minutes: rows.reduce((sum, row) => sum + row.Minutes, 0),
+  };
+});
+
+function download() {
+  const blob = new Blob([JSON.stringify(input.value.data)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = `tickets-${count.value}-${shape.value}.json`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
+
 const started = ref(false);
 const result = shallowRef([]);
 const failed = ref(false);
@@ -91,6 +115,33 @@ watch([started, input], async ([active, { data }], _, onCleanup) => {
         </tbody>
       </table>
     </div>
+    <div v-if="result.length && detail" class="inspect">
+      <label
+        >Inspect queue
+        <select v-model="queue">
+          <option v-for="name in ['Access', 'Billing', 'Orders']" :key="name">
+            {{ name }}
+          </option>
+        </select>
+      </label>
+      <div aria-live="polite">
+        <strong
+          >{{ number.format(detail.count) }} tickets ·
+          {{ number.format(detail.minutes) }} minutes</strong
+        >
+        <div>
+          One of the longest is {{ detail.longest.Ticket }} ({{
+            detail.longest.Minutes
+          }}
+          minutes).
+        </div>
+        <div v-if="detail.longest.Note">{{ detail.longest.Note }}</div>
+        <div v-else>Use the ID to look up the missing note.</div>
+      </div>
+    </div>
+    <button class="download" type="button" @click="download">
+      Download input JSON
+    </button>
   </section>
 </template>
 
@@ -195,5 +246,19 @@ button:hover {
 .tickets tbody tr:last-child > * {
   background: var(--vp-c-brand-soft);
   font-weight: 600;
+}
+.inspect {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+}
+.download {
+  margin-top: 14px;
+  color: var(--vp-c-brand-1);
+  border: 1px solid currentColor;
+  background: transparent;
+}
+.download:hover {
+  background: var(--vp-c-brand-soft);
 }
 </style>

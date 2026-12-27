@@ -43,13 +43,15 @@ A support manager needs total minutes by queue. When Billing looks high, she wan
 
 **Consider [RevoGrid Pivot](/pivot/)** if users need to explore more detail than fits in that report, particularly if your application already uses RevoGrid or you want the database to calculate totals. Budget for a paid license and, for remote reports, a backend that answers queries and retrieves the underlying records.
 
-We make RevoGrid. We checked the vendor documentation and tested the example with the RevoGrid Pivot 4.13.4 trial on December 27, 2026. The demo generates sample tickets in the browser, measures their JSON size and runs Pivot locally. We did not test a WebDataRocks import.
+We make RevoGrid. We ran the demo with RevoGrid Pivot 4.13.4 and loaded two of its JSON files into WebDataRocks 1.4.24. Both products returned the same queue totals. [Reproduce the comparison](#same-report) with your own installation.
 
 ## How many rows fit in WebDataRocks?
 
 WebDataRocks [cannot use its built-in filters to shrink an oversized input file](https://www.webdatarocks.com/question/data-limitation/). Trim it first, in the export job or API. How many tickets fit depends on the fields you keep. In this example, a single note field adds 94 bytes to each ticket, or 940,000 bytes across 10,000 tickets.
 
-Select **Run report**, then change **Send to Pivot** to **Tickets without notes**. Billing should still show 33,330 minutes. Increase **Ticket count** to **25,000** and try **Queue totals only**.
+1. Select **Run report**. Under **Inspect queue**, Billing has 3,333 tickets and 33,330 minutes. Ticket T100011 took 15 minutes.
+2. Change **Send to Pivot** to **Tickets without notes**. The ID survives and the note disappears. Choose another queue to check its count against the pivot.
+3. Increase **Ticket count** to **25,000**. Even the trimmed file crosses the reference line. Choose **Queue totals only** and see which controls disappear.
 
 <TicketPayload />
 
@@ -63,6 +65,31 @@ The vertical mark represents 1,000,000 bytes. The demo measures compact, uncompr
 
 All three versions give **249,988 minutes**. The smallest version answers the manager’s first question. To answer the second, your application needs another way to look up tickets.
 
+## Run the same report in WebDataRocks {#same-report}
+
+Return to **10,000** tickets. Choose **Tickets without notes** and click **Download input JSON**. Repeat with **Queue totals only**. Each file contains exactly the rows measured above. The queue selector only changes the inspection panel.
+
+In WebDataRocks, use **Connect** to load the first local JSON file. In **Fields**, put **Queue** in Rows and **Minutes** in Values. Choose **Sum**. Repeat with the second file. We tested the same inputs by serving each file locally as a JSON data source.
+
+<figure class="queue-example">
+  <img src="/blog/webdatarocks/queue-minutes.webp" alt="WebDataRocks showing Access 33,335, Billing 33,330 and Orders 33,330 minutes." width="760" height="382" loading="lazy" decoding="async" />
+  <figcaption>WebDataRocks 1.4.24 with the 508,788-byte file. The 107-byte file produces the same 99,995-minute grand total.</figcaption>
+</figure>
+
+Open **Fields** and look for **Ticket**. Only the larger file lets you add that field under **Queue** and find T100011. Expanding a hierarchy (drill-down) and opening the records behind a value (drill-through) both depend on what the source supplies. Neither can recover IDs from the three totals.
+
+<figure class="queue-example">
+  <img src="/blog/webdatarocks/ticket-fields.webp" alt="WebDataRocks Fields panel listing Minutes, Queue and Ticket, with Queue on rows and Sum of Minutes in Values." width="950" height="700" loading="lazy" decoding="async" />
+  <figcaption>We checked both field lists. With notes removed, Ticket is still available under All Fields. Loading the summary leaves only Minutes and Queue.</figcaption>
+</figure>
+
+The live example uses RevoGrid’s headless engine for the totals and JavaScript to inspect the input rows. The [interactive Pivot component](/pivot/javascript-pivot-table) adds a field panel for people who want to change the grouping themselves.
+
+<figure class="queue-example">
+  <img src="/img/react-pivot-table-large-datasets.webp" alt="RevoGrid Pivot with sales by year and configurable row and column fields." width="1440" height="900" loading="lazy" decoding="async" />
+  <figcaption>The <a href="/blog/react-pivot-table-large-datasets">RevoGrid Pivot example</a> uses sales data. For the ticket report, start with Queue on rows and the sum of Minutes as the measure.</figcaption>
+</figure>
+
 ## Measure your own report before switching
 
 Run this against a representative array in your application, including the busiest month and the largest customer. Replace the three field names with the ones your report needs.
@@ -75,6 +102,10 @@ function measureTickets(tickets) {
   }));
   return { fullBytes: size(tickets), detailBytes: size(detail) };
 }
+
+console.log(measureTickets([
+  { Ticket: 'T100011', Queue: 'Billing', Minutes: 15, Note: 'Follow up' }
+]));
 ```
 
 For CSV, check the exported file’s byte size directly. For JSON, measure the data before HTTP compression. A repeated note like the one in our [sample generator](https://github.com/revolist/revogrid-docs/blob/main/compare/ticket-payload.mjs) compresses well, so a small network transfer can conceal a much larger report.
@@ -107,3 +138,9 @@ Take the busiest month and ask the support manager to filter to Billing, open th
 If the smaller WebDataRocks report passes, keep it. If users only need the totals, try a three-row summary. If they need arbitrary filters over the full history, prototype one [SQL-backed Pivot report](/blog/server-side-javascript-pivot-sql) and a ticket lookup. Apply the same permissions and filters to both queries. Check that the manager can return to the same cell by keyboard after closing a ticket.
 
 <CompareCta primary-label="Try RevoGrid Pivot" secondary-href="/pivot/" secondary-label="Explore Pivot examples" />
+
+<style scoped>
+.queue-example { margin: 20px 0; }
+.queue-example img { width: 100%; height: auto; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
+.queue-example figcaption { margin-top: 8px; color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.5; }
+</style>
