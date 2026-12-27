@@ -12,8 +12,8 @@ tags:
   - Cell Editing
 cardTitle: "TanStack Table vs. React Data Grid"
 excerpt: "Edit one SKU in two React implementations. Follow the draft through sorting, filtering, a rejected save, and a successful retry."
-image: /blog/react-data-grid-comparison.webp
-imageAlt: "An editable grid showing selected cells in a React application"
+image: /blog/tanstack-table-vs-revogrid-inventory.webp
+imageAlt: "TanStack Table’s quantity inputs beside RevoGrid’s selected quantity cell. Both show a draft of 30 for packing tape after a rejected save."
 head:
   - - link
     - rel: canonical
@@ -29,6 +29,11 @@ import InventoryComparisonDemo from './tanstack-table-vs-react-data-grid/Invento
 Choose TanStack Table when your team wants to render and control the table UI. Choose a React data grid like RevoGrid when users need cell editing and keyboard navigation out of the box. In both cases, your app owns the rules for accepting an edit, what gets sent to the server, and what happens when saving fails.
 
 Revolist makes RevoGrid and publishes this guide. Both examples use the same React state and simulated server so you can see which work changes when you switch libraries.
+
+<figure class="article-evidence">
+  <img src="/blog/tanstack-table-vs-revogrid-inventory.webp" alt="TanStack Table’s quantity inputs beside RevoGrid’s selected quantity cell. Both show a draft of 30 for packing tape after a rejected save." width="1200" height="675" decoding="async" />
+  <figcaption>Both demos keep the draft quantity of 30 available to retry while the simulated server still has 12.</figcaption>
+</figure>
 
 ## Try the same edit in both tables
 
