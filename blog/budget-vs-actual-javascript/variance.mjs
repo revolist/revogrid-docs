@@ -6,8 +6,14 @@ export const accounts = [
   { line: 'Rush fees', kind: 'cost', jan: [0, 0], feb: [0, 1600] },
 ];
 
+function safe(value) {
+  if (!Number.isSafeInteger(value))
+    throw new Error('Amount exceeds safe integer range');
+  return value;
+}
+
 function compare(line, budget, actual, sign) {
-  const impact = sign * (actual - budget) || 0;
+  const impact = safe(sign * (actual - budget)) || 0;
   return {
     line,
     budget,
@@ -21,6 +27,7 @@ export function report(period, data = accounts) {
   const months = { jan: ['jan'], feb: ['feb'], ytd: ['jan', 'feb'] }[period];
   if (!Array.isArray(months)) throw new Error('Unknown period');
 
+  if (!data.length) throw new Error('No accounts');
   let plannedProfit = 0;
   let actualProfit = 0;
   const rows = data.map((account) => {
@@ -41,11 +48,11 @@ export function report(period, data = accounts) {
       ) {
         throw new Error(`Check ${line} for ${month}`);
       }
-      budget += pair[0];
-      actual += pair[1];
+      budget = safe(budget + pair[0]);
+      actual = safe(actual + pair[1]);
     }
-    plannedProfit += sign * budget;
-    actualProfit += sign * actual;
+    plannedProfit = safe(plannedProfit + sign * budget);
+    actualProfit = safe(actualProfit + sign * actual);
     return compare(line, budget, actual, sign);
   });
   return { rows, profit: compare('Profit', plannedProfit, actualProfit, 1) };

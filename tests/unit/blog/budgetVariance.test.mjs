@@ -42,3 +42,33 @@ test('reject missing amounts, double-signed expenses and unknown periods', () =>
   assert.equal(report('feb', [accounts[1]]).profit.rate, null);
   assert.equal(report('jan').rows[3].impact, 0);
 });
+
+test('changing only February fees can bring profit back to plan', () => {
+  const scenario = structuredClone(accounts);
+  scenario[3].feb[1] = 1000;
+  assert.equal(report('feb', scenario).profit.impact, 0);
+  assert.equal(report('ytd', scenario).profit.impact, 2800);
+  assert.deepEqual(report('jan', scenario), report('jan'));
+  assert.equal(report('feb').profit.impact, -600);
+});
+
+test('reject empty input and unsafe sums or differences, even with valid individual amounts', () => {
+  const max = Number.MAX_SAFE_INTEGER;
+  assert.throws(() => report('feb', []), /No accounts/);
+  assert.throws(
+    () => report('ytd', [{ ...accounts[0], feb: [max, 0] }]),
+    /safe integer/,
+  );
+  assert.throws(
+    () =>
+      report('feb', [
+        { ...accounts[0], feb: [max, 0] },
+        { ...accounts[1], feb: [0, 1] },
+      ]),
+    /safe integer/,
+  );
+  assert.throws(
+    () => report('feb', [{ ...accounts[0], feb: [max, 0] }, accounts[0]]),
+    /safe integer/,
+  );
+});
