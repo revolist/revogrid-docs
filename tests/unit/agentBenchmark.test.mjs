@@ -107,3 +107,66 @@ test('interactive examples use the actual first passing submissions named in the
     assert.equal(read('blog/agent-benchmark/' + task + '.ts'), item.source);
   }
 });
+
+test('the production replay and fresh client scores match the live evidence', () => {
+  const live = JSON.parse(
+    read('public/blog/revogrid-ai-agent-benchmark-live.json'),
+  );
+  assert.equal(live.server, 'https://mcp.rv-grid.com');
+  assert.deepEqual(live.prompts, prompts);
+  const key = ({ tool, arguments: args }) => [tool, args];
+  assert.deepEqual(live.replay.map(key), replay.map(key));
+  const hits = live.replay.filter((call) => call.count);
+  assert.equal(hits.length, 42);
+  assert.ok(hits.every((call) => call.versions.join() === '4.35.0'));
+  assert.equal(live.submissions.length, 32);
+  const calls = live.submissions.flatMap((s) => s.mcp);
+  const matches = calls.filter((call) => call.matches);
+  assert.ok(
+    article.includes(`${matches.length} of ${calls.length} fresh calls`),
+  );
+  for (const s of live.submissions) {
+    assert.equal(createHash('sha256').update(s.source).digest('hex'), s.sha256);
+    assert.equal(s.passed, s.stage === 'complete');
+    assert.equal(s.mcp.length > 0, ['both', 'mcp'].includes(s.mode));
+  }
+  const table = article
+    .split('### Live results by client and task')[1]
+    .split('### Local rerun')[0];
+  const previous = [original.submissions, submissions, live.submissions];
+  const totals = previous.map((set) => set.filter((s) => s.passed).length);
+  assert.ok(
+    article.includes(`| Total | ${totals.map((n) => n + '/32').join(' | ')} |`),
+  );
+  for (const [mode, label] of Object.entries({
+    baseline: 'Task alone',
+    mcp: 'MCP',
+    skill: 'Skill',
+    both: 'Skill and MCP',
+  })) {
+    const rounds = previous.map(
+      (set) => set.filter((s) => s.mode === mode && s.passed).length,
+    );
+    assert.ok(
+      article.includes(
+        `| ${label} | ${rounds.map((n) => n + '/8').join(' | ')} |`,
+      ),
+    );
+    const scores = [];
+    for (const client of ['Codex', 'Copilot']) {
+      for (const task of ['editing', 'csv']) {
+        const pair = live.submissions.filter(
+          (s) => s.client === client && s.task === task && s.mode === mode,
+        );
+        assert.deepEqual(pair.map((s) => s.run).sort(), [1, 2]);
+        scores.push(pair.filter((s) => s.passed).length);
+      }
+    }
+    const total = scores.reduce((sum, score) => sum + score, 0);
+    assert.ok(
+      table.includes(
+        `| ${label} | ${scores.map((n) => n + '/2').join(' | ')} | ${total}/8 |`,
+      ),
+    );
+  }
+});
