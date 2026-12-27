@@ -39,7 +39,9 @@ import FlexmonsterReconciliation from './FlexmonsterReconciliation.vue'
 
 # Flexmonster alternative: can RevoGrid Pivot reproduce your report?
 
-**RevoGrid Pivot is a Flexmonster alternative for applications that combine editable records with pivot reports.** You can also run the same Pivot calculation in a browser and a Node.js job. Budget for translating saved reports, reconnecting data sources and refreshing summaries after edits.
+**Consider RevoGrid Pivot when your application already edits records in a grid and needs the same report calculation in the browser and a Node.js job.** Budget for translating saved reports, reconnecting data sources and refreshing summaries after edits.
+
+If users just need to correct a record behind a total, try [Flexmonster editing](https://www.flexmonster.com/doc/component-wide-options/) in drill-through or flat view first. Your application can use [`datachanged`](https://www.flexmonster.com/api/datachanged/) to persist the edits. With a separate RevoGrid editor, validate the invoice, save it and refresh Pivot from the accepted records.
 
 **Keep Flexmonster** if users need to reopen existing report files unchanged, or if your application depends on its chart controls, toolbar extensions or data connectors. A team with hundreds of saved layouts may spend more on conversion and testing than it saves on licenses.
 
@@ -175,7 +177,19 @@ Run these commands individually. The last two deliberately fail.
 | `node check.mjs sum.json delivery` | North −$70, South +$70, total $0 difference |
 | `node check.mjs filtered.json` | The mapper stops at `rows[0].filter` |
 
-`reconcileSlice` calls `mapInvoiceSlice`, then passes the report and invoices to [`createPivotController`](/blog/headless-pivot-nodejs) from `@revolist/pivot/headless`. After the refresh commits, it reads the regions from `model.source` and the grand total from `model.pinnedBottomSource`. The expected values belong to these three invoices. Replace both the input records and the approved results before using this check for another dataset.
+`reconcileSlice` calls `mapInvoiceSlice`, then passes the report and invoices to [`createPivotController`](/blog/headless-pivot-nodejs) from `@revolist/pivot/headless`. After the refresh commits, it reads the regions from `model.source` and the grand total from `model.pinnedBottomSource`. For another dataset, pass the target records and an independent set of approved values as the third argument. This example adds a $10 West invoice. Run it in the same directory as `check.mjs`.
+
+```js
+import { invoices, invoiceSlice, reconcileSlice } from './flexmonster-reconciliation.mjs';
+
+const rows = await reconcileSlice(invoiceSlice('sum'), 'billing', {
+  source: [...invoices, { id: 'D', billing: 'West', delivery: 'West', amount: 10 }],
+  approved: { North: 190, South: 50, West: 10, Total: 250 },
+});
+console.table(rows);
+```
+
+All four deltas should be zero. Supply the reference for the chosen aggregation, including a grand total under the reserved key `Total`. Compare unrounded amounts in the same units. The sample uses exact equality for whole-dollar results. For fractional averages, agree on precision with the report owner before comparing.
 
 ### What should happen to an unsupported filter?
 
@@ -196,16 +210,16 @@ if (!applied) throw new Error('Pivot did not apply the report');
 | Decision | Flexmonster | RevoGrid Pivot |
 | --- | --- | --- |
 | Saved layouts | Retain the [native save and restore flow](https://www.flexmonster.com/doc/save-and-restore-report/). | Store a [versioned target report](https://pro.rv-grid.com/guides/pivot/concepts/report-persistence/) alongside the original. Your app owns the conversion and persistence. |
-| Remote data | Reuse an existing [custom data source API](https://www.flexmonster.com/doc/introduction-to-custom-data-source-api/) integration. | Implement or adapt the [server-side Pivot contract](/blog/server-side-javascript-pivot-sql). Check full-report totals across pages. |
-| Report interaction | Existing toolbar actions, cell customizations and event handlers can stay in place. | Rebuild custom actions and renderers. Test keyboard focus from a summary back to the source records. |
-| Exports | Inventory the [export formats](https://www.flexmonster.com/doc/export-report/) and custom formatting your users rely on. | [Local CSV and XLSX exports](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) cover loaded results. A complete remote export requires backend support and retains filters. |
+| Remote data | Check whether you rely on [SSAS, MongoDB or Elasticsearch](https://www.flexmonster.com/technical-specifications/). Reuse an existing [custom data source API](https://www.flexmonster.com/doc/introduction-to-custom-data-source-api/) integration. | Implement or adapt the [server-side Pivot contract](/blog/server-side-javascript-pivot-sql). Check full-report totals across pages. |
+| Report interaction | Keep the built-in pivot charts, toolbar actions and cell customizations. | Rebuild custom actions and renderers. Test keyboard focus from a summary back to the source records. |
+| Exports | Keep [direct PDF export](https://www.flexmonster.com/doc/export-report/) if users rely on it. | [Local CSV and XLSX exports](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) cover loaded results. A complete remote export requires backend support and retains filters. |
 | Scheduled reports | Inventory the jobs and exports your installation uses. | Run [headless Pivot in Node.js](/blog/headless-pivot-nodejs) and compare numeric values in the resulting workbook. |
 
 We tested the local figures above. Server parity, exports, keyboard behavior and the cost of rewriting custom UI need a separate trial with your own reports.
 
 ## Is RevoGrid Pivot a free Flexmonster alternative?
 
-No. The MIT license covers RevoGrid Core. You can evaluate Pivot with a [free trial](/trial), and production use requires [Pro Advanced or Enterprise](/pricing). Advanced is priced per developer. [Flexmonster](https://www.flexmonster.com/pivot-table-editions-and-pricing/) allows unlimited developers and distinguishes internal use, multi-tenant SaaS and OEM distribution. Compare the cost for your actual team and deployment, including the time to migrate saved layouts.
+No. The MIT license covers RevoGrid Core. You can evaluate Pivot with a [free trial](/trial), and production use requires [Pro Advanced or Enterprise](/pricing). Advanced is priced per developer. [Flexmonster](https://www.flexmonster.com/pivot-table-editions-and-pricing/) allows unlimited developers and distinguishes internal use, multi-tenant SaaS and OEM distribution. For one internal project, the published annual prices we checked in December 2026 were [$499 per developer for Pro Advanced](/pricing) and [$799 for a Flexmonster Single Corporate License with standard support](https://www.flexmonster.com/scl-pricing/). Two Advanced seats cost $998. The $799 option is for employees of one company. Get the applicable SaaS or OEM terms for customer-facing software, then include migration work and support in the comparison.
 
 If your budget excludes a paid component, review the open-source options in the [JavaScript pivot table comparison](/blog/best-js-pivot-in-2026).
 
@@ -225,7 +239,7 @@ You can check the field mapping without writing code. The upload demo reads invo
 
 ## Decide with one saved report
 
-Choose a report with a filter, a calculated measure and an export that someone checks every month. Run both versions against the same frozen records under the same user permissions. Compare the contributing invoice IDs as well as the numbers. Keep the existing report available until its owner can reopen the migrated layout, drill into a disputed amount and reproduce the export.
+Start with an unfiltered sum or average the sample mapper accepts. For a report with a filter or calculated measure, implement each missing rule and add a reference test before handing it to users. If a rule cannot be translated, keep that report in Flexmonster. Then check an export someone uses every month. Run both versions against the same frozen records under the same user permissions. Compare the contributing invoice IDs as well as the numbers. Keep the existing report available until its owner can reopen the migrated layout, drill into a disputed amount and reproduce the export.
 
 <CompareCta primary-label="Try RevoGrid Pivot" secondary-href="/pivot/" secondary-label="Explore Pivot examples" />
 

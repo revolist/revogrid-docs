@@ -92,14 +92,38 @@ export async function reconcile(aggregation, region) {
   return reconcileSlice(invoiceSlice(aggregation), region);
 }
 
-// Only the three sample invoices and their approved totals are in scope.
-export async function reconcileSlice(slice, region) {
+// Supply the source and its independent reference together for a new dataset.
+export async function reconcileSlice(slice, region, dataset) {
   const report = mapInvoiceSlice(slice, region);
   const aggregation = slice.measures[0].aggregation;
+  const { source, approved } = dataset ?? {
+    source: invoices,
+    approved: expected[aggregation],
+  };
+  if (
+    !Array.isArray(source) ||
+    !source.length ||
+    !approved ||
+    !Object.hasOwn(approved, 'Total') ||
+    !Object.values(approved).every(Number.isFinite)
+  ) {
+    throw new Error(
+      'Provide invoices and approved regional amounts with a Total',
+    );
+  }
+  const regions = Object.keys(approved).filter((name) => name !== 'Total');
+  if (
+    source.some(
+      (row) =>
+        !row || !regions.includes(row[region]) || !Number.isFinite(row.amount),
+    )
+  ) {
+    throw new Error('Check invoice amounts and approved region names');
+  }
   const { createPivotController } = await import('@revolist/pivot/headless');
   const controller = createPivotController({
     report,
-    source: invoices.map((row) => ({ ...row })),
+    source: source.map((row) => ({ ...row })),
   });
   try {
     const outcome = await controller.refresh();
@@ -110,16 +134,16 @@ export async function reconcileSlice(slice, region) {
       .find((c) => c.name === 'Invoice amount');
     if (
       !column ||
-      model.source.length !== 2 ||
+      model.source.length !== regions.length ||
       model.pinnedBottomSource.length !== 1
     ) {
-      throw new Error('Expected two regions and one grand total');
+      throw new Error('Expected every approved region and one grand total');
     }
     const actual = new Map(
       model.source.map((row) => [row[region], row[column.prop]]),
     );
     actual.set('Total', model.pinnedBottomSource[0][column.prop]);
-    return Object.entries(expected[aggregation]).map(([label, target]) => {
+    return Object.entries(approved).map(([label, target]) => {
       const value = actual.get(label);
       if (!Number.isFinite(value)) throw new Error('Missing numeric result');
       return { label, target, value, delta: value - target };

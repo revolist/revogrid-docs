@@ -113,3 +113,40 @@ test('replays the saved 2.9.145 slices and stops on a North-only report', async 
     /rows\[0\]\.filter/,
   );
 });
+
+test('custom references must match the complete set of source regions', async () => {
+  const { invoices, invoiceSlice, reconcileSlice } =
+    await import('../../../compare/flexmonster-reconciliation.mjs');
+  const source = [
+    ...invoices,
+    { id: 'D', billing: 'West', delivery: 'West', amount: 10 },
+  ];
+  const approved = { North: 190, South: 50, West: 10, Total: 250 };
+  const check = (dataset) =>
+    reconcileSlice(invoiceSlice('sum'), 'billing', dataset);
+  assert.deepEqual(
+    (await check({ source, approved })).map((row) => row.delta),
+    [0, 0, 0, 0],
+  );
+  assert.deepEqual(
+    (
+      await check({
+        source: source.slice(0, 2),
+        approved: { North: 190, Total: 190 },
+      })
+    ).map((row) => row.delta),
+    [0, 0],
+  );
+  await assert.rejects(
+    check({ source: invoices, approved }),
+    /approved region/,
+  );
+  await assert.rejects(
+    check({ source, approved: { North: 190, South: 50, Total: 240 } }),
+    /region names/,
+  );
+  await assert.rejects(
+    check({ source, approved: { ...approved, West: NaN } }),
+    /approved/,
+  );
+});
