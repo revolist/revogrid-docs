@@ -141,7 +141,12 @@ Use a current Node.js version supported by Vite. Create a React TypeScript proje
 npm create vite@latest editable-inventory -- --template react-ts
 cd editable-inventory
 npm install
-npm install tanstack-table-v9@npm:@tanstack/react-table@9.3.8 @tanstack/react-virtual@3.15.4 @revolist/react-datagrid@4.35.0 @revolist/ui@4.13.4 pdfjs-dist@6.4.299
+npm install \
+  tanstack-table-v9@npm:@tanstack/react-table@9.3.8 \
+  @tanstack/react-virtual@3.15.4 \
+  @revolist/react-datagrid@4.35.0 \
+  @revolist/ui@4.13.4 \
+  pdfjs-dist@6.4.299
 ```
 
 Copy the seven files below into `src/`. Replace the starter `src/App.tsx` with this entry point. Keep the starter `src/main.tsx` and remove its import of `./index.css` to avoid its default color and layout rules. The example uses Revo UI for the buttons. Install `pdfjs-dist` to satisfy Revo UI’s bundler-time dependency.

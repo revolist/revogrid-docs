@@ -118,10 +118,28 @@ You can use the same prompts and checks with other agents that support skills an
 
 ## Replay a submission
 
-Download the [live results](/blog/revogrid-ai-agent-benchmark-live.json) as `results.json` in an empty directory. Extract and read the first Codex editing attempt with no extra resources.
+Download the [live results](/blog/revogrid-ai-agent-benchmark-live.json) as `results.json` in an empty directory. Save this script as `extract-candidate.mjs` next to `results.json`. It selects the first editing attempt with no extra resources.
+
+```js
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+
+const { submissions } = JSON.parse(readFileSync('results.json', 'utf8'));
+const candidate = submissions.find(
+  (row) =>
+    row.client === 'Codex' &&
+    row.mode === 'baseline' &&
+    row.task === 'editing' &&
+    row.run === 1,
+);
+assert.ok(candidate, 'No matching submission in results.json');
+process.stdout.write(candidate.source);
+```
+
+Generate and read the candidate file.
 
 ```sh
-node -e "const rows = require('./results.json').submissions; process.stdout.write(rows.find(r => r.client === 'Codex' && r.mode === 'baseline' && r.task === 'editing' && r.run === 1).source)" > candidate.ts
+node extract-candidate.mjs > candidate.ts
 cat candidate.ts
 ```
 
@@ -136,4 +154,4 @@ npx playwright install chromium
 node run.mjs --reviewed editing ../../../candidate.ts
 ```
 
-Expect a nonzero exit with **Zero edit was not committed**. Change the selector to `r.mode === 'both'`, extract the file again and rerun the evaluator. That submission should finish with `"passed":true`.
+Expect a nonzero exit with **Zero edit was not committed**. Change the selector to `row.mode === 'both'`, extract the file again and rerun the evaluator. That submission should finish with `"passed":true`.
