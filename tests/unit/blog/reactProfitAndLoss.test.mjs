@@ -47,3 +47,12 @@ test('suppress the ratio on zero sales and reject fractional cents or unsafe tot
     ).error,
   );
 });
+
+test('negative sales suppress the ratio and unsafe bucket sums stop reporting', () => {
+  assert.equal(statement([{ account: '4000', cents: -5 }], base).margin, null);
+  const entries = [
+    { account: '4000', cents: Number.MAX_SAFE_INTEGER },
+    { account: '4000', cents: 1 },
+  ];
+  assert.match(statement(entries, base).error, /4000/);
+});

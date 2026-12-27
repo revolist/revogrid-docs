@@ -67,6 +67,10 @@ onBeforeUnmount(() => {
   outline: 2px solid var(--vp-c-brand-1);
 }
 .pnl :deep([role='status']) {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
   font-weight: 600;
 }
 .pnl :deep([role='alert']) {

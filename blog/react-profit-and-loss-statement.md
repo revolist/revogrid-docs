@@ -7,8 +7,8 @@ date: 2026-12-27
 author: RevoGrid Team
 category: Data Grid
 demoUrl: "#april-margin"
-image: /blog/build-financial-reporting-application-javascript.webp
-imageAlt: Income statement and supporting transactions in the full RevoGrid financial reporting example
+image: /blog/react-profit-and-loss-statement.png
+imageAlt: "Moving packing costs reduces gross margin from 50% to 42% and leaves net income unchanged"
 tags:
   - React
   - TypeScript
@@ -28,7 +28,7 @@ To build a profit and loss statement (P&L) in React, keep the account balances s
 
 ## Move account 5100 and check gross margin {#april-margin}
 
-Change **Operating expenses** to **Cost of sales**. Look at the two rows immediately above operating profit. Gross profit falls by $8,000 and operating expenses become $8,000 less negative. Operating profit stays at $22,000.
+Move packing from **Operating expenses** to **Cost of sales**. Gross profit falls from $50,000 to $42,000. Operating expenses fall by the same $8,000, so operating profit stays at $22,000.
 
 <ClientOnly>
   <StatementDemo />
@@ -39,18 +39,23 @@ Now choose **Unmapped**. The report disappears and asks you to map account 5100.
 | April, USD | Packing in operating expenses | Packing in cost of sales |
 | --- | ---: | ---: |
 | Revenue | $100,000 | $100,000 |
+| Cost of sales | -$50,000 | -$58,000 |
 | Gross profit | $50,000 | $42,000 |
 | Gross margin | 50% | 42% |
+| Operating expenses | -$28,000 | -$20,000 |
 | Operating profit | $22,000 | $22,000 |
+| Income tax | -$4,000 | -$4,000 |
 | Net income | $18,000 | $18,000 |
 
 This is a fictional management report for a single month and currency. It has no interest or other non-operating items. The tax expense comes from the input. Your finance team determines which costs belong in each category. The SEC's [income statement introduction](https://www.sec.gov/files/income-statement-building-blocks.pdf) explains the terminology.
 
 ## Set up the React project
 
-Start with a React 19 TypeScript application, such as a Vite React starter. Install the same grid and wrapper used here.
+Create a React 19 TypeScript project with Vite. In an existing project, run only the install command. The calculation uses `Object.hasOwn`, so your TypeScript libraries should include ES2022 or later.
 
 ```sh
+npm create vite@latest april-statement -- --template react-ts
+cd april-statement
 npm install @revolist/react-datagrid@4.35.0 @revolist/revogrid@4.35.0
 ```
 
@@ -62,13 +67,13 @@ Save this as `src/statement.ts`. Each balance is the signed activity for April i
 
 <<< @/blog/react-profit-and-loss-statement/statement.ts
 
-The base mapping deliberately leaves out 5100. If an unknown account simply fell through the loop, April's net income would jump to $26,000. Returning an error instead gives the user a specific account to fix. A completely missing balance requires a separate completeness check against the upstream ledger.
+The base mapping deliberately leaves out 5100. The selector supplies that last rule. If an unknown account simply fell through the loop, April's net income would jump to $26,000. Returning an error instead gives the user a specific account to fix. A completely missing balance requires a separate completeness check against the upstream ledger.
 
 Gross margin is gross profit divided by revenue. With packing included in cost of sales, that gives $42,000 / $100,000, or 42%. The change is **eight percentage points**. This report displays a dash when revenue is zero or negative.
 
 ## Render the P&L and handle a missing account
 
-Replace `src/App.tsx` with this component. Keep the starter's existing entry point and run `npm run dev`.
+Replace `src/App.tsx` with this component. In a new Vite starter, remove the default `import './index.css'` from `src/main.tsx` to keep the starter styles from changing the layout and colors. Run `npm run dev`.
 
 <<< @/blog/react-profit-and-loss-statement/App.tsx
 
@@ -77,6 +82,16 @@ The select holds the only editable state. On each change, React copies the base 
 The [React grid](/guide/react/) receives a stable column definition and a memoized array of display rows. Formatting happens after the calculations. Keep the cents in the model for any downstream calculations or numeric export. The grid preserves the statement's line order because these columns have no sorting enabled.
 
 ## Verify the result before connecting a ledger
+
+To check the calculation in your own project, add these assertions at the end of `src/statement.ts` and inspect the browser console. They cover the two valid assignments and the missing rule.
+
+```ts
+const before = statement(balances, { ...base, 5100: 'overhead' });
+const after = statement(balances, { ...base, 5100: 'direct' });
+console.assert(before.margin === 0.5 && after.margin === 0.42);
+console.assert(before.net === 1_800_000 && after.net === before.net);
+console.assert(statement(balances, base).error?.includes('5100'));
+```
 
 In the documentation checkout, run the regression tests with Node.js 24.
 

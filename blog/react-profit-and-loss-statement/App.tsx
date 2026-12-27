@@ -50,12 +50,15 @@ export default function App({ dark = false }: { dark?: boolean }) {
       {report.lines ? (
         <>
           <p role="status">
-            Gross margin{' '}
-            {report.margin == null ? '—' : percent.format(report.margin)}
-            {' · '}Net income {usd.format(report.net / 100)}
+            <span>
+              Gross margin{' '}
+              {report.margin == null ? '—' : percent.format(report.margin)}
+            </span>{' '}
+            <span>Net income {usd.format(report.net / 100)}</span>
           </p>
           <RevoGrid
             readonly
+            stretch
             columns={columns}
             source={source}
             rowSize={34}
