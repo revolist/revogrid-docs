@@ -62,6 +62,15 @@ Compare RevoGrid with popular JavaScript data grid, spreadsheet, table, and ente
     <p>Compare RevoGrid with Handsontable for spreadsheet UX, formulas, clipboard workflows, pricing, licensing, framework support, Pivot, and Gantt.</p>
   </a>
 
+  <a class="compare-index-card" href="/compare/spreadjs-alternative">
+    <div class="compare-index-preview">
+      <img src="/blog/spreadjs-alternative.png" alt="Interactive workbook compatibility example" loading="lazy">
+    </div>
+    <span class="compare-index-label">Excel workbook compatibility</span>
+    <span class="compare-index-title">SpreadJS Alternative</span>
+    <p>Check which parts of an Excel workflow your application needs to preserve before you switch components.</p>
+  </a>
+
   <a class="compare-index-card" href="/compare/mui-x-grid-alternative">
     <div class="compare-index-preview">
       <img src="/blog/muix.png" alt="MUI X logo" loading="lazy">
