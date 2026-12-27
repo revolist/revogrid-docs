@@ -34,7 +34,8 @@ test('room releases use the selected policy in the grid and the workbook', async
     result: 7,
   });
   expect(blocks.getCell('F2').value).toEqual({
-    formula: 'IF(B2>E2,"Review","OK")',
+    formula:
+      'IFERROR(IF(AND(ISNUMBER(B2),B2>=0,B2=INT(B2),B2<=E2),"OK","Review"),"Review")',
     result: 'OK',
   });
 });
@@ -110,4 +111,26 @@ test('each source tab matches its file download', async ({ page }) => {
     expect(download.suggestedFilename()).toBe(name);
     expect(await readFile(await download.path(), 'utf8')).toBe(source);
   }
+});
+
+test('download uses the quantity in the active editor and blocks a pending invalid release', async ({
+  page,
+}) => {
+  await page.goto('/compare/spreadjs-alternative');
+  const lab = page.getByRole('region', { name: 'Workbook check' });
+  const grid = lab.locator('revo-grid');
+  const input = grid.locator('revogr-edit input');
+  const button = lab.getByRole('button', { name: 'Download XLSX' });
+  await grid.getByText('4', { exact: true }).dblclick();
+  await input.fill('6');
+  const download = page.waitForEvent('download');
+  await button.click();
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(await (await download).path());
+  expect(workbook.getWorksheet('Blocks')!.getCell('B2').value).toBe(6);
+  await grid.getByText('6', { exact: true }).dblclick();
+  await input.fill('7');
+  await button.click();
+  await expect(button).toBeDisabled();
+  await expect(lab.getByRole('status')).toContainText('B-14 needs review');
 });

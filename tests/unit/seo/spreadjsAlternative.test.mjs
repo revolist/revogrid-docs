@@ -81,7 +81,7 @@ test('the exported limits use the named reserve and retain cached zeros', async 
     );
     assert.equal(sheet.getCell('E' + n).result, limit);
     assert.deepEqual(sheet.getCell('F' + n).value, {
-      formula: `IF(B${n}>E${n},"Review","OK")`,
+      formula: `IFERROR(IF(AND(ISNUMBER(B${n}),B${n}>=0,B${n}=INT(B${n}),B${n}<=E${n}),"OK","Review"),"Review")`,
       result: 'OK',
     });
   }

@@ -74,7 +74,10 @@ export function createWorkbook(
       held,
       booked,
       { formula: `MAX(0,C${n}-D${n}-RoomReserve)`, result: limit },
-      { formula: `IF(B${n}>E${n},"Review","OK")`, result: 'OK' },
+      {
+        formula: `IFERROR(IF(AND(ISNUMBER(B${n}),B${n}>=0,B${n}=INT(B${n}),B${n}<=E${n}),"OK","Review"),"Review")`,
+        result: 'OK',
+      },
     ]);
   });
   for (const tab of [sheet, policy]) {

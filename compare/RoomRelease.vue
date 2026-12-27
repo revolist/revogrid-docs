@@ -61,12 +61,24 @@ function reset() {
 }
 
 async function download() {
-  if (busy.value || invalid.value) return;
-  const snapshot = review.value;
-  const minimum = reserve.value;
+  if (busy.value) return;
   busy.value = true;
   error.value = false;
   try {
+    // Closing a cell can commit after the button's click handler.
+    const grid = host.value?.querySelector('revo-grid');
+    if (!grid) return;
+    if (grid.querySelector('revogr-edit input')) {
+      await grid.clearFocus();
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      if (grid.querySelector('revogr-edit input'))
+        throw new Error('Editor still open');
+    }
+    const minimum = reserve.value;
+    const snapshot = reviewBlocks(rows.value, minimum);
+    if (snapshot.some((row) => !row.valid)) return;
     const { default: ExcelJS } = await import('exceljs');
     const book = createWorkbook(ExcelJS, snapshot, minimum);
     const bytes = await book.xlsx.writeBuffer();
@@ -117,6 +129,7 @@ async function download() {
       :columns="visibleColumns"
       :source="rows"
       :row-size="36"
+      :apply-on-close="true"
       @afteredit="edited"
     />
 

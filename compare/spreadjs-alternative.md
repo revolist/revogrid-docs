@@ -54,7 +54,7 @@ A hotel sets aside 30 rooms for a conference. Guests have booked 22. Holding two
   <RoomRelease :dark="isDark" />
 </ClientOnly>
 
-**Reset example** restores the starting quantities and reserve. Only Release is editable in the grid. A blank means the desk has yet to decide. Zero explicitly keeps all remaining rooms. Try both in B-14. Neither the preview nor the download sends data to a service.
+**Reset example** restores the starting quantities and reserve. Only Release is editable in the grid. Leaving the cell commits the edit. Press Escape to cancel it. A blank means the desk has yet to decide. Zero explicitly keeps all remaining rooms. Try both in B-14. Neither the preview nor the download sends data to a service.
 
 ### What changes when the planner edits Excel?
 
@@ -66,7 +66,13 @@ In `room-release.xlsx`, open the **Policy** sheet. Change **B2** from 2 to **3**
 | B-15 | 3 | 6 · OK | 5 · OK |
 | B-16 | 0 | 0 · OK | 0 · OK |
 
-For B-14, `E2` contains `=MAX(0,C2-D2-RoomReserve)`. The floor at zero keeps B-16’s limit from going negative. In `F2`, `=IF(B2>E2,"Review","OK")` checks only whether the release exceeds the limit. The browser also rejects blanks, fractions and negative values. Recheck those rules before accepting any edited workbook.
+For B-14, `E2` contains `=MAX(0,C2-D2-RoomReserve)`. The floor at zero keeps B-16’s limit from going negative. The decision in `F2` requires a numeric whole quantity between zero and the limit. Clear B2, try −1 or enter 1.5. Each should produce **Review**. A numeric zero should produce **OK**.
+
+```text
+=IFERROR(IF(AND(ISNUMBER(B2),B2>=0,B2=INT(B2),B2<=E2),"OK","Review"),"Review")
+```
+
+This check assumes the held, booked and reserve inputs are valid. Recheck every field against the current records and policy before accepting a workbook.
 
 [ExcelJS writes formulas and the results you supply](https://github.com/exceljs/exceljs#formula-value). A preview can show the cached 6 even if the formula no longer works. To check the calculation, we removed the six cached results from two copies of the download and recalculated with LibreOffice Calc at reserves 2 and 3. Both sets of values matched the table. Repeat the test in your planner’s Excel version.
 
@@ -75,9 +81,9 @@ For B-14, `E2` contains `=MAX(0,C2-D2-RoomReserve)`. The floor at zero keeps B-1
 | What users need | What to evaluate | Acceptance test |
 | --- | --- | --- |
 | Release rooms against current bookings | [RevoGrid Core editing](/guide/editing) plus your API, or [SpreadJS TableSheet](https://developer.mescius.com/spreadjs/docs/features/tablesheet) with Data Manager | A booking arrives while the desk edits. The service rejects a release that now exceeds the limit. |
-| Send the same two-sheet report every Friday | MIT Core with a custom ExcelJS writer, as above | Change the reserve and check all three decisions. |
+| Send the same two-sheet report every Friday | MIT Core with the ExcelJS writer above, or [SpreadJS TableSheet export](https://developer.mescius.com/spreadjs/docs/features/tablesheet/tablesheet-io) for an existing bound sheet | Change the reserve and check all three decisions. |
 | Download the current grid layout | [RevoGrid Pro Excel export](/guide/data-grid-export-excel) | Hide a column and move another. Check the exported column order and visibility. |
-| Revise an existing workbook in the browser | [RevoGrid Pro workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) and [SpreadJS Excel import and export](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient) | Save a copy after one edit. Check the untouched sheets too. |
+| Revise an existing workbook in the browser | [RevoGrid Pro workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) has [limits of 25 MiB compressed and 200,000 projected cells](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility). Compare [SpreadJS Excel import and export](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient) | Save a copy after one edit. Check the untouched sheets too. |
 | Let planners design sheets, add data sources and define calculated columns | [SpreadJS Designer and TableSheet](https://developer.mescius.com/spreadjs/docs/spreadjs-designer-component/spdesignerwork/tablesheet-designer) | Ask a planner to add a second hotel without changing the app code. |
 
 <figure class="room-figure">
@@ -86,6 +92,8 @@ For B-14, `E2` contains `=MAX(0,C2-D2-RoomReserve)`. The floor at zero keeps B-1
 </figure>
 
 SpreadJS can [bind an array of objects to a sheet](https://developer.mescius.com/spreadjs/docs/features/binding). If you use TableSheet, inventory the jobs Data Manager performs. Your replacement may need to fetch records, track pending edits and handle rejected updates.
+
+Already using TableSheet? MESCIUS documents an [Excel export to a worksheet table](https://developer.mescius.com/spreadjs/docs/features/tablesheet/tablesheet-io) with `includeBindingSource: true`. With `saveAsView: true`, check the output for missing icon sets, data bars and validation. If the existing export meets the planner’s requirements, you can keep it.
 
 ## Moving a bound sheet to RevoGrid Core
 
@@ -102,6 +110,12 @@ Capture one successful request and one rejection from your current application. 
 | Editable cells | Mark Block, Held and Booked read-only. Recreate any custom editors and check keyboard navigation, focus and [clipboard paste](/guide/clipboard). |
 | Edit events | Core updates the row on commit. The Vue component uses `afteredit` to refresh the limits and request preview. Reloading discards this local draft. |
 | Save and rejection | Have the service read current bookings and policy, validate the entire batch and commit in one transaction. Return the block ID and new limit on conflict. Keep the draft available for correction. |
+
+### Can two desks save at once?
+
+The preview shows the request body only. For a shared service, return a strong ETag with the batch and require the client to send it back in [`If-Match`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/If-Match). Check the revision and write the batch atomically. Advance the revision on each successful write.
+
+Try opening revision 7 at two desks. Desk A raises B-14 to 6 and saves revision 8. Desk B edits only B-15, but its request still contains 4 for B-14. Reject that stale request with HTTP 412 even though every number is within its limit. Keep B’s draft, load revision 8 and let the user reapply the B-15 edit before retrying.
 
 ### Run the Vue example locally {#room-source}
 
@@ -165,7 +179,7 @@ If the desk and the planner need different tools, move the desk first. Keep work
 
 ## Compare licensing for a hosted application
 
-As of December 2026, [SpreadJS licensing](https://developer.mescius.com/spreadjs/licensing) covers individual developers and production hostnames. Count both and check whether you need the Designer Ribbon add-on. [RevoGrid Core uses the MIT license](/guide/licensing). For RevoGrid Pro, count front-end contributors on the project. For hosted applications, additional production hostnames do not add Pro seat fees. Include the time to maintain any report templates you generate yourself.
+As of December 2026, [SpreadJS licensing](https://developer.mescius.com/spreadjs/licensing) covers individual developers and production hostnames. Check internal versus commercial deployment terms and whether you need the Designer Ribbon add-on. For SaaS, compare named hostnames with the Single Domain option for subdomains or Unlimited Domain for multiple domains. [RevoGrid Core uses the MIT license](/guide/licensing). For RevoGrid Pro, count front-end contributors on the project. For hosted applications, additional production hostnames do not add Pro seat fees. Include the time to maintain any report templates you generate yourself.
 
 <CompareCta inline primary-href="/guide/installation" primary-label="Set up RevoGrid Core" secondary-href="/trial" secondary-label="Try RevoGrid Pro" />
 
