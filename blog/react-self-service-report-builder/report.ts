@@ -12,7 +12,7 @@ export const initial: Definition = {
   priority: 'high',
 };
 
-type Ticket = {
+export type Ticket = {
   id: string;
   team: string;
   channel: string;

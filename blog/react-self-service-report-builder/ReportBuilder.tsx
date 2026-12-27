@@ -6,12 +6,19 @@ import {
   readDefinition,
   summarize,
   tickets,
+  type Ticket,
 } from './report';
 import './builder.css';
 
 const encode = (value: typeof initial) => JSON.stringify(value, null, 2);
 
-export function ReportBuilder({ dark = false }: { dark?: boolean }) {
+export function ReportBuilder({
+  dark = false,
+  records,
+}: {
+  dark?: boolean;
+  records?: Ticket[];
+}) {
   const input = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useState(false);
   const [active, setActive] = useState(initial);
@@ -21,8 +28,8 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
   const [message, setMessage] = useState('');
 
   const source = useMemo(
-    () => (addTicket ? [...tickets, incoming] : tickets),
-    [addTicket],
+    () => records ?? (addTicket ? [...tickets, incoming] : tickets),
+    [records, addTicket],
   );
   const rows = useMemo(() => summarize(source, active), [active, source]);
   const columns = useMemo(
@@ -86,7 +93,9 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
     <div className="support-builder">
       <div className="support-heading">
         <strong>First reply report</strong>
-        <span>{source.length} source tickets</span>
+        <span>
+          {source.length} source {source.length === 1 ? 'ticket' : 'tickets'}
+        </span>
       </div>
       <div className="support-fields">
         <label>
@@ -150,28 +159,38 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
               ? 'late reply'
               : 'late replies'}
         </strong>
-        <label>
-          <input
-            type="checkbox"
-            checked={addTicket}
-            onChange={(event) => {
-              setAddTicket(event.target.checked);
-              setMessage('');
-            }}
-          />{' '}
-          Include new ticket T6
-        </label>
+        {records === undefined && (
+          <label>
+            <input
+              type="checkbox"
+              checked={addTicket}
+              onChange={(event) => {
+                setAddTicket(event.target.checked);
+                setMessage('');
+              }}
+            />{' '}
+            Include new ticket T6
+          </label>
+        )}
       </div>
+      {rows.length === 0 && <p>No tickets match this priority.</p>}
       <RevoGrid
         readonly
         hideAttribution
         theme={dark ? 'darkCompact' : 'compact'}
         columns={columns}
         source={rows}
-        style={{ height: 116, minHeight: 0, width: '100%' }}
+        style={{
+          height: Math.min(320, Math.max(116, (rows.length + 1) * 36)),
+          minHeight: 0,
+          width: '100%',
+        }}
       />
       <details>
-        <summary>Inspect all {source.length} source tickets</summary>
+        <summary>
+          Inspect all {source.length} source{' '}
+          {source.length === 1 ? 'ticket' : 'tickets'}
+        </summary>
         <table>
           <thead>
             <tr>

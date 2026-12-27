@@ -95,6 +95,37 @@ export default function App() {
 
 The example expects one record per ticket. Each record already carries a `late` flag for its first reply. If your source contains a row per message, first produce one record per ticket using your service calendar and response targets. Otherwise three follow-up messages could count as three late replies.
 
+### Use your own tickets
+
+Pass the complete set of tickets the reader may inspect as `records`. This hides the sample T6 checkbox. An empty array keeps the report empty. Omit the prop only when you want the demo records.
+
+Try this replacement for `src/App.tsx`. The two high-priority tickets belong to different teams. The first reply at exactly 30 minutes meets this example’s target, so Returns appears with zero late replies.
+
+```tsx
+import { ReportBuilder } from './reports/ReportBuilder';
+import type { Ticket } from './reports/report';
+
+const closed = [
+  { id: 'A', team: 'Billing', channel: 'Chat', urgent: true, minutes: 45 },
+  { id: 'B', team: 'Returns', channel: 'Email', urgent: true, minutes: 30 },
+  { id: 'C', team: 'Billing', channel: 'Chat', urgent: false, minutes: 90 },
+];
+
+const records: Ticket[] = closed.map(row => ({
+  id: row.id,
+  team: row.team,
+  channel: row.channel,
+  priority: row.urgent ? 'high' : 'normal',
+  late: row.minutes > (row.urgent ? 30 : 60),
+}));
+
+export default function TicketReport() {
+  return <ReportBuilder records={records} />;
+}
+```
+
+Choose **All** priorities to include C and bring Billing to two. For live data, validate unique IDs, priorities and reply times at the API boundary. Decide how to treat unanswered tickets before deriving `late`. Render a loading or error message until the request succeeds, then supply a fresh array on each update so React recalculates the active report.
+
 ## Decide what a saved report means
 
 The definition for the opening question fits on one line.
@@ -182,7 +213,7 @@ The browser can answer this question when it has every ticket the reader can acc
 
 For a shared report, store the definition under a report ID and check the reader's access each time they open it. Resolve allowed fields and metrics on the server, apply the reader's data scope and return the grouped rows. Test the same report with two accounts that can see different teams. A report saved by a manager must respect the second reader's narrower access.
 
-For a larger catalog of measures and dimensions, [Cube's React QueryBuilder](https://docs.cube.dev/reference/javascript-sdk/reference/cubejs-client-react) offers metadata-driven query controls and validation through its React SDK. If users want to drag multiple fields onto rows and columns, try the [React Pivot tutorial](/blog/react-pivot-table-large-datasets) and its commercial Pivot plugin.
+For a larger catalog of measures and dimensions, [Cube's React QueryBuilder](https://docs.cube.dev/reference/javascript-sdk/reference/cubejs-client-react) supplies field metadata, query update functions and dry-run validation. Your React application renders the controls. If users want to drag multiple fields onto rows and columns, try the [React Pivot tutorial](/blog/react-pivot-table-large-datasets) and its commercial Pivot plugin.
 
 <figure class="builder-example">
   <img src="/img/react-pivot-table-large-datasets.webp" width="1440" height="900" loading="lazy" decoding="async" alt="RevoGrid Pivot showing sales by year with controls for row and column fields." />
