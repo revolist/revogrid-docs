@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
 import {
   incoming,
@@ -12,6 +12,8 @@ import './builder.css';
 const encode = (value: typeof initial) => JSON.stringify(value, null, 2);
 
 export function ReportBuilder({ dark = false }: { dark?: boolean }) {
+  const input = useRef<HTMLInputElement>(null);
+  const [reading, setReading] = useState(false);
   const [active, setActive] = useState(initial);
   const [draft, setDraft] = useState(encode(initial));
   const [addTicket, setAddTicket] = useState(false);
@@ -28,12 +30,15 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
       {
         prop: 'label',
         name: active.group === 'team' ? 'Team' : 'Channel',
-        size: 110,
+        size: 126,
       },
       {
         prop: 'count',
         name: active.metric === 'tickets' ? 'Tickets' : 'Late replies',
-        size: 116,
+        size: 136,
+        pin: 'colPinEnd' as const,
+        columnProperties: () => ({ style: { textAlign: 'right' } }),
+        cellProperties: () => ({ style: { textAlign: 'right' } }),
       },
     ],
     [active.group, active.metric],
@@ -44,6 +49,26 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
     setError('');
     setMessage(notice);
     setDraft(text);
+  }
+
+  async function openFile(file: File) {
+    if (file.size > 16384) {
+      setError('Choose a report of 16 KiB or less. The draft is unchanged.');
+      setMessage('');
+      return;
+    }
+    setReading(true);
+    try {
+      edit(
+        await file.text(),
+        'File loaded into the draft. Review it and run JSON.',
+      );
+    } catch {
+      setMessage('');
+      setError('Could not read the file. The draft is unchanged.');
+    } finally {
+      setReading(false);
+    }
   }
 
   function run() {
@@ -59,6 +84,10 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
 
   return (
     <div className="support-builder">
+      <div className="support-heading">
+        <strong>First reply report</strong>
+        <span>{source.length} source tickets</span>
+      </div>
       <div className="support-fields">
         <label>
           Group by
@@ -140,7 +169,6 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
         columns={columns}
         source={rows}
         style={{ height: 116, minHeight: 0, width: '100%' }}
-        stretch
       />
       <details>
         <summary>Inspect all {source.length} source tickets</summary>
@@ -168,15 +196,28 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
         </table>
       </details>
       <label>
-        Report JSON (in this tab only)
+        Report JSON · draft
         <textarea
+          disabled={reading}
           rows={6}
           value={draft}
           spellCheck={false}
           onChange={(event) => edit(event.target.value)}
         />
       </label>
-      <div className="support-actions">
+      <fieldset className="support-actions" disabled={reading}>
+        <input
+          ref={input}
+          hidden
+          type="file"
+          accept=".json,application/json"
+          aria-label="Report file"
+          onChange={(event) => {
+            const file = event.target.files?.[0];
+            event.target.value = '';
+            if (file) void openFile(file);
+          }}
+        />
         <button
           type="button"
           onClick={() =>
@@ -185,7 +226,7 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
         >
           Save to JSON
         </button>
-        <button type="button" onClick={run}>
+        <button className="support-run" type="button" onClick={run}>
           Run JSON
         </button>
         <button
@@ -199,6 +240,21 @@ export function ReportBuilder({ dark = false }: { dark?: boolean }) {
         >
           Load old example
         </button>
+        <button type="button" onClick={() => input.current?.click()}>
+          Open JSON file
+        </button>
+      </fieldset>
+      <div className="support-file">
+        <a
+          href={
+            'data:application/json;charset=utf-8,' +
+            encodeURIComponent(encode(active))
+          }
+          download="first-reply-report.json"
+        >
+          Download active report
+        </a>
+        <span>Settings only · no ticket data</span>
       </div>
       {error ? (
         <div role="alert">{error}</div>

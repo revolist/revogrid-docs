@@ -59,3 +59,28 @@ test('expanding priority to all includes both normal tickets', () => {
     { label: 'Returns', count: 3 },
   ]);
 });
+
+test('all twelve control combinations round-trip and reconcile by group', () => {
+  const source = [...tickets, incoming];
+  for (const group of ['team', 'channel']) {
+    for (const metric of ['late', 'tickets']) {
+      for (const priority of ['high', 'normal', 'all']) {
+        const definition = { version: 1, group, metric, priority };
+        const saved = readDefinition(JSON.stringify(definition));
+        assert.deepEqual(saved, definition);
+        const matching = source.filter(
+          (t) => priority === 'all' || t.priority === priority,
+        );
+        const expected = [...new Set(matching.map((t) => t[group]))].map(
+          (label) => ({
+            label,
+            count: matching.filter(
+              (t) => t[group] === label && (metric === 'tickets' || t.late),
+            ).length,
+          }),
+        );
+        assert.deepEqual(summarize(source, saved), expected);
+      }
+    }
+  }
+});

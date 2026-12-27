@@ -41,7 +41,7 @@ onBeforeUnmount(() => {
 
 <template>
   <section
-    class="blog-demo-card blog-demo-card--padded report-builder-example"
+    class="report-builder-example"
     aria-label="Self-service ticket report"
   >
     <p v-if="loadError" role="alert">
