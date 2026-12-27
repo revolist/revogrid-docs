@@ -89,3 +89,17 @@ not a purchase or a verified installation. Segment by initial acquisition
 channel/device if sample sizes permit. Exclude rollout days; use matched
 complete weeks, a minimum 28-day observation window, and report sample sizes
 and uncertainty rather than attributing any change in sales to a CTA.
+
+## Trial link attribution
+
+Each consented activation of a link to the trial page from another page sends
+`demo_trial_click` before navigation. Count `eventCount` for clicks and
+`totalUsers` for distinct visitors. Group by `customEvent:demo_id` and
+`customEvent:source_page` in Growth MCP. The deployed tag reads the current
+path when the event fires. A historical source of `/trial` is ambiguous.
+
+The event now covers links outside demos and repeat activations. Exclude
+`demo_id=no_demo` for demo-only reports. Keep missing IDs separate. The
+planning workspace uses the same ID on `/demo/` and `/demo/planning`.
+Feature interest and comparison clicks can describe the same activation,
+so avoid adding their counts to trial clicks.

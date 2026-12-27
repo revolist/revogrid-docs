@@ -191,7 +191,7 @@ onMounted(() => panel.value?.focus());
       <pre class="fr-workspace-example"><code>{{ guide.example }}</code></pre>
     </div>
     <footer class="fr-built-links">
-      <UiButton size="compact" variant="primary" href="/trial"
+      <UiButton size="compact" variant="primary" href="/trial" data-trial-demo="financial-reporting"
         >Start free trial</UiButton
       >
       <UiButton size="compact" variant="link" href="/financial-reporting"
