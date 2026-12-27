@@ -5,7 +5,6 @@ import {
   featureInterestGroup,
 } from './interestTaxonomy';
 import { hasAnalyticsConsent } from './analyticsConsent';
-import { trackTrialLink } from './trialLinkAnalytics';
 import { getExcelLandingCta } from './excelLandingAnalytics';
 
 let recentInterest: ReturnType<typeof classifyInterestScreen> | undefined;
@@ -289,9 +288,7 @@ export function installInterestAnalytics() {
   };
   document.addEventListener('click', click);
   // The rendered route remains the source while the router loads the next page.
-  window.addEventListener('click', trackTrialLink, true);
   document.addEventListener('click', excelCta, true);
-  window.addEventListener('auxclick', trackTrialLink, true);
   document.addEventListener('auxclick', excelCta, true);
   document.addEventListener('click', ganttLink, true);
   document.addEventListener('auxclick', ganttLink, true);
@@ -306,9 +303,7 @@ export function installInterestAnalytics() {
     view,
     stop() {
       document.removeEventListener('click', click);
-      window.removeEventListener('click', trackTrialLink, true);
       document.removeEventListener('click', excelCta, true);
-      window.removeEventListener('auxclick', trackTrialLink, true);
       document.removeEventListener('auxclick', excelCta, true);
       document.removeEventListener('click', ganttLink, true);
       document.removeEventListener('auxclick', ganttLink, true);
