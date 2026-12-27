@@ -44,7 +44,7 @@ In this Angular example, the grid keeps 35 visible and explains the problem. The
   <figcaption>After Apply, Bolts shows 35–60 in Applied. The next Discard returns to that pair.</figcaption>
 </figure>
 
-## Install the Angular grid
+## Install the Angular grid {#install-the-angular-grid}
 
 Use a [Node.js version supported by Angular 22](https://angular.dev/reference/versions). We used Node.js 24.22.1 and npm. These commands create a standalone app. If you already have an Angular 22 app, run just the install command at its root.
 
@@ -96,7 +96,7 @@ The edited count comes from comparing each row’s draft text with its Applied r
 
 The three shortcut buttons and their handlers, `setMinimum()` and `raiseMaximum()`, assume the sample contains Bolts. Remove them when you replace the inventory. Give each part a unique SKU and use that stable ID to associate messages with records.
 
-## Run the table
+## Run the table {#run-the-table}
 
 In the new project, replace `src/main.ts` with the following entry point. The generated index page already contains the `app-root` element.
 
@@ -122,7 +122,7 @@ Run `npm start` and open [localhost:4200](http://localhost:4200). Click **Try in
   <figcaption>Two invalid rows block the whole batch. Repairing Bolts should leave the warning for Nuts visible.</figcaption>
 </figure>
 
-## Test the validator
+## Test the validator {#test-the-validator}
 
 You can check the rule without launching a browser. Save this as `check.mjs` next to `package.json` and run `node check.mjs` with Node.js 24. The test verifies that fixing just one row cannot release a partial update. It also checks that a blank minimum and zero have different meanings.
 

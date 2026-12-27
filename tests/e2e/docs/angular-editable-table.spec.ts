@@ -95,3 +95,20 @@ test('the downloads and code blocks match the live component and validation modu
     expect(await readFile(await download.path(), 'utf8')).toBe(source);
   }
 });
+
+test('article shortcuts point to the editor, setup, entry point and checks', async ({
+  page,
+}) => {
+  await page.goto('/blog/angular-editable-table');
+  for (const id of [
+    'stock-editor',
+    'install-the-angular-grid',
+    'run-the-table',
+    'test-the-validator',
+  ]) {
+    await expect(
+      page.locator('a[href="#' + id + '"]:not(.header-anchor)').first(),
+    ).toBeAttached();
+    await expect(page.locator('h2#' + id)).toHaveCount(1);
+  }
+});
