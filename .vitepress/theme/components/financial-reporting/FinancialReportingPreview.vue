@@ -81,8 +81,7 @@ function run(id: Shortcut) {
   background: var(--vp-c-bg-soft);
   box-shadow: 0 24px 60px -16px rgb(16 19 18 / 18%);
 }
-.financial-reporting-hero-preview
-  :deep(.fr-app:not(.fr-app--full, :fullscreen)) {
+.financial-reporting-hero-preview :deep(.fr-app) {
   height: 100%;
   min-height: 0;
   padding: 0;
@@ -93,10 +92,7 @@ function run(id: Shortcut) {
   border-radius: 0;
 }
 .financial-reporting-hero-preview
-  :deep(
-    .fr-app:not(.fr-app--full, :fullscreen)
-      > :is(.fr-app-header, .fr-header-actions)
-  ) {
+  :deep(.fr-app > :is(.fr-app-header, .fr-header-actions)) {
   display: none;
 }
 .fr-preview-shortcuts {
