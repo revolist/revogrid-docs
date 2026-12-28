@@ -28,6 +28,8 @@ If people only need a few figures for a slide, **Copy selection** may be all you
 
 Try all three tasks with the synthetic books in [Meridian Group’s financial reporting demo](/demo/financial-reporting). You can do the first check in Excel before writing any JavaScript.
 
+To see how the statement and ledger fit together, try the [financial reporting components](/financial-reporting) and select **Export to Excel** below the preview.
+
 ## Trace a budget variance to 48 postings
 
 Open [Profit & Loss](/demo/financial-reporting) with the default 2026 quarterly view, all entities, and USD reporting currency. Find **Advertising** under **Operating Expenses → Sales & Marketing**. If the rows are collapsed, expand those two groups.

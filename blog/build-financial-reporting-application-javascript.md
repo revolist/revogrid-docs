@@ -114,6 +114,7 @@ When you connect your own ledger, keep the same checks and run them for a single
 
 Start with one quarter, one expense line, and a drill that reaches a complete journal. Put it in front of someone who closes the books and ask them to explain the variance. Their next question will tell you which filter, statement, or export to build next.
 
+- Try the [JavaScript financial reporting data grid](/financial-reporting) and compare the Q2 income statement across five framework examples.
 - Review which pieces the grid provides and which belong to the reporting model. [Financial reporting capability audit](/guide/financial-reporting-capabilities)
 - Render the statement hierarchy in your framework. [Vue grid starter](/guide/demos/vue/vue3-datagrid) · [React grid starter](/guide/demos/react/react-datagrid) · [Angular grid starter](/guide/demos/angular/angular-datagrid)
 - Give planners a way to test an assumption before committing it. [Editable forecasts and weighted margins](/blog/financial-forecasting-pivot-javascript)

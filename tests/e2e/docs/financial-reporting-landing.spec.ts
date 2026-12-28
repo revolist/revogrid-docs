@@ -108,7 +108,7 @@ test('mobile landing keeps framework trial instructions usable without page over
   await page.getByRole('link', { name: 'See how it is built' }).click();
   await expect(page).toHaveURL(/\/financial-reporting#install$/);
   const install = page.getByRole('region', {
-    name: 'Build reports with your own data',
+    name: 'Build financial reporting applications with your framework',
   });
   await expect(install).toBeVisible();
   const trial = page.getByRole('region', {
@@ -278,7 +278,7 @@ test('live statement examples and forecast use the same financial model', async 
   );
   await options.getByRole('option', { name: 'EUR' }).click();
   const revenue = page.getByRole('region', {
-    name: 'How does revenue look in another currency?',
+    name: 'Multi-Currency Financial Reporting',
   });
   await expect(revenue.getByRole('row', { name: /^Group / })).toContainText(
     '€',

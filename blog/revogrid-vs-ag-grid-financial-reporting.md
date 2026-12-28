@@ -30,6 +30,8 @@ AG Grid offers a direct, integrated experience for analysts who want to right-cl
 
 ## Run a short proof of concept
 
+[Explore financial reporting features in RevoGrid](/financial-reporting) to see how a budget overrun, its journal entries and the forecast fit together.
+
 1. Deploy one consistent fixture with a revenue beat, an expense overrun, a zero budget and two entities with different local currencies. Check that the markup makes each variance intelligible without color.
 2. Select a scoped statement value, open its detail, and add up the reporting amounts independently. Then inspect a margin to see how its denominator and numerator are explained.
 3. Pivot the same fixture by department and quarter. Filter one entity out and recompute the consolidated margin.

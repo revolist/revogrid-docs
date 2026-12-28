@@ -50,7 +50,7 @@ test('the product page launches the shared demo and old report links retain thei
   await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
   await page.goto('/financial-reporting');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Build Enterprise Financial Reporting',
+    'JavaScript Data Grid for Financial Reporting',
   );
   await page.getByRole('link', { name: 'Open the application' }).click();
   await expect(page).toHaveURL(/\/demo\/financial-reporting$/);

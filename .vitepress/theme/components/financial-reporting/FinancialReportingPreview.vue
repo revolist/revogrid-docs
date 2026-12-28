@@ -49,6 +49,7 @@ function run(id: Shortcut) {
       </ClientOnly>
     </div>
     <div
+      id="fr-export"
       class="fr-preview-shortcuts"
       role="group"
       aria-label="Report workflows"
@@ -96,6 +97,7 @@ function run(id: Shortcut) {
   display: none;
 }
 .fr-preview-shortcuts {
+  scroll-margin-top: calc(var(--vp-nav-height) + 20px);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
