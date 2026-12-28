@@ -454,11 +454,23 @@ developer:
         __LT__RevoGrid {source} {columns} /__GT__
 
 codingAgents:
-  title: Build with your coding agent
-  description: Give your agent RevoGrid examples for your framework with Agent Skills.
+  title: Build with AI agents. Backed by real tests.
+  description: Give your coding agent framework-specific examples, implementation guidance and verification steps with RevoGrid Agent Skills.
   action:
     text: Set up Agent Skills
     link: /guide/ai-agents/
+  benchmark:
+    title: AI agent benchmark — first-attempt passes in the final round
+    results:
+      - { label: Task alone, score: '1/4' }
+      - { label: Agent Skills, score: '4/4' }
+      - { label: MCP, score: '4/4' }
+      - { label: Skills + MCP, score: '4/4' }
+    scope: '48 Codex submissions across three rounds in December 2026 on RevoGrid Core 4.35.0: editing validation and CSV export. Passes required TypeScript, a production build and browser checks. Results are specific to these two tasks.'
+    action:
+      text: Explore the benchmark
+      link: /blog/revogrid-ai-agent-benchmark
+  agentsLabel: Supported coding agents
 
 feedback:
   label: What builders say
@@ -630,7 +642,7 @@ faq:
     - q: Which frontend frameworks does RevoGrid support?
       a: RevoGrid supports React, Vue, Angular, Svelte, JavaScript, and TypeScript-oriented projects from the same grid foundation.
     - q: Is RevoGrid a good JavaScript data grid for AI-assisted coding?
-      a: Yes. Install the four RevoGrid Agent Skills to build a Core grid, check Pro features, plan an upgrade, or review a grid’s design. Ask your agent to find the grid in your project, then use RevoGrid MCP to look up an example for your framework.
+      a: RevoGrid provides Agent Skills for development workflows and an optional MCP server for version-aware documentation. Use the skill relevant to your task and verify generated changes against the installed package types and browser tests.
 
 finalCta:
   title: Build your next complex data interface with RevoGrid.

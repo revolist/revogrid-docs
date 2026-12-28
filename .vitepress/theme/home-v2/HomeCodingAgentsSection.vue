@@ -11,9 +11,11 @@
           <p>
             {{ section.description }} Connect
             <a class="rg-product-link" :href="linkOf('/guide/mcp')">MCP</a>
-            to look up
-            <a class="rg-product-link" :href="linkOf('/guide/api/revoGrid')">APIs</a>
-            and migration notes while you work.
+            for version-aware
+            <a class="rg-product-link" :href="linkOf('/guide/api/revoGrid')"
+              >API references</a
+            >
+            and migration notes.
           </p>
         </div>
         <a
@@ -24,11 +26,40 @@
           <HomeChevron />
         </a>
       </header>
-      <ul class="rg-coding-agents-list">
+      <div v-if="section.benchmark" class="rg-agent-benchmark">
+        <h3 id="rg-agent-benchmark-title">{{ section.benchmark.title }}</h3>
+        <dl
+          aria-labelledby="rg-agent-benchmark-title"
+          class="rg-agent-benchmark-results"
+        >
+          <div v-for="result in section.benchmark.results" :key="result.label">
+            <dt>{{ result.label }}</dt>
+            <dd>{{ result.score }}</dd>
+          </div>
+        </dl>
+        <div class="rg-agent-benchmark-footer">
+          <p>{{ section.benchmark.scope }}</p>
+          <a
+            class="rg-product-link"
+            :href="linkOf(section.benchmark.action.link)"
+          >
+            {{ section.benchmark.action.text }}
+          </a>
+        </div>
+      </div>
+      <h3 id="rg-supported-agents-title" class="rg-supported-agents-title">
+        {{ section.agentsLabel }}
+      </h3>
+      <ul
+        class="rg-coding-agents-list"
+        aria-labelledby="rg-supported-agents-title"
+      >
         <li v-for="agent in agents" :key="agent.name">
           <a class="rg-coding-agent-link" :href="linkOf(agent.link)">
             <span class="rg-coding-agent-mark" aria-hidden="true">
-              <span :style="{ '--rg-agent-icon': `url(${linkOf(agent.icon)})` }" />
+              <span
+                :style="{ '--rg-agent-icon': `url(${linkOf(agent.icon)})` }"
+              />
             </span>
             <span>{{ agent.name }}</span>
             <HomeChevron />
@@ -48,6 +79,13 @@ defineProps<{
     title: string;
     description: string;
     action: { text: string; link: string };
+    benchmark?: {
+      title: string;
+      results: { label: string; score: string }[];
+      scope: string;
+      action: { text: string; link: string };
+    };
+    agentsLabel: string;
   };
   agents: { name: string; icon: string; link: string }[];
 }>();
@@ -88,6 +126,76 @@ const { linkOf } = useHomeV2Links();
 .rg-coding-agents-action {
   flex-shrink: 0;
   gap: 8px;
+}
+
+.rg-agent-benchmark {
+  margin-block-end: 24px;
+  padding: clamp(14px, 2vw, 24px);
+  border: 1px solid var(--rg-border);
+  border-radius: 12px;
+  background: var(--rg-bg-2);
+}
+
+.rg-agent-benchmark h3,
+.rg-supported-agents-title {
+  color: var(--rg-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.rg-agent-benchmark-results {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 16px;
+  padding: 0;
+}
+
+.rg-agent-benchmark-results > div {
+  min-width: 0;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--rg-border-hover);
+}
+
+.rg-agent-benchmark-results dt {
+  color: var(--rg-text-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.rg-agent-benchmark-results dd {
+  margin: 4px 0 0;
+  color: var(--rg-text);
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.rg-agent-benchmark-footer {
+  display: flex;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.rg-agent-benchmark-footer p {
+  flex: 1 1 60ch;
+  color: var(--rg-text-2);
+}
+
+.rg-supported-agents-title {
+  margin-block-end: 10px;
+}
+
+.rg-coding-agents-header a:focus-visible,
+.rg-agent-benchmark a:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 3px;
 }
 
 .rg-coding-agents-list {
@@ -155,6 +263,7 @@ const { linkOf } = useHomeV2Links();
     align-items: flex-start;
   }
 
+  .rg-agent-benchmark-results,
   .rg-coding-agents-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
