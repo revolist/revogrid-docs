@@ -111,6 +111,9 @@ async function preview(canceled: boolean) {
   color: #17243b;
   font-size: 14px;
 }
+.grid-host :deep(revo-grid) {
+  border: 0;
+}
 .actions {
   display: flex;
   padding: 12px;

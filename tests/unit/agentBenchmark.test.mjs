@@ -48,7 +48,7 @@ test('both rebuilt indexes answer the original Codex requests at 4.35.0', () => 
     requests.flatMap((c) => c.versions),
     Array(4).fill('4.29.0'),
   );
-  assert.ok(article.includes('4 of 24 original Codex calls'));
+  assert.ok(article.includes('4 of 24 original MCP calls'));
   for (const round of [local, live]) {
     const key = ({ tool, arguments: args }) => [tool, args];
     assert.deepEqual(round.replay.map(key), requests.map(key));
@@ -128,7 +128,7 @@ test('demos use the first live combined answers and the replay shows the zero fa
   assert.ok(article.includes(failure.error.trim()));
 });
 
-test('homepage benchmark summary matches final-round artifacts and retains scope', () => {
+test('homepage benchmark summary matches final-round artifacts', () => {
   const home = read('index.md');
   const section = home.split('\ncodingAgents:\n')[1].split('\nfeedback:')[0];
   const labels = {
@@ -150,20 +150,7 @@ test('homepage benchmark summary matches final-round artifacts and retains scope
       ];
     }),
   );
-  const submissions = rounds.reduce(
-    (count, round) => count + round.submissions.length,
-    0,
-  );
-  assert.ok(section.includes(`${submissions} Codex submissions across three rounds`));
-  assert.ok(section.includes('RevoGrid Core 4.35.0'));
-  assert.ok(section.includes('editing validation and CSV export'));
-  assert.ok(
-    section.includes(
-      'AI agent benchmark — first-attempt passes in the final round',
-    ),
-  );
-  assert.ok(section.includes('Results are specific to these two tasks.'));
+  assert.ok(section.includes('title: AI agent benchmark\n'));
   assert.ok(section.includes('link: /blog/revogrid-ai-agent-benchmark'));
   assert.ok(section.includes('link: /guide/ai-agents/'));
-  assert.ok(section.includes('agentsLabel: Supported coding agents'));
 });

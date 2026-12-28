@@ -8,8 +8,9 @@
       <header class="rg-coding-agents-header">
         <div>
           <h2 id="rg-coding-agents-title">{{ section.title }}</h2>
+          <p>{{ section.description }}</p>
           <p>
-            {{ section.description }} Connect
+            Connect
             <a class="rg-product-link" :href="linkOf('/guide/mcp')">MCP</a>
             for version-aware
             <a class="rg-product-link" :href="linkOf('/guide/api/revoGrid')"
@@ -26,46 +27,40 @@
           <HomeChevron />
         </a>
       </header>
-      <div v-if="section.benchmark" class="rg-agent-benchmark">
-        <h3 id="rg-agent-benchmark-title">{{ section.benchmark.title }}</h3>
-        <dl
-          aria-labelledby="rg-agent-benchmark-title"
-          class="rg-agent-benchmark-results"
+      <div class="rg-coding-agents-panel">
+        <ul
+          class="rg-coding-agents-list"
+          aria-label="Coding agent setup guides"
         >
-          <div v-for="result in section.benchmark.results" :key="result.label">
-            <dt>{{ result.label }}</dt>
-            <dd>{{ result.score }}</dd>
-          </div>
-        </dl>
-        <div class="rg-agent-benchmark-footer">
-          <p>{{ section.benchmark.scope }}</p>
-          <a
-            class="rg-product-link"
-            :href="linkOf(section.benchmark.action.link)"
+          <li v-for="agent in agents" :key="agent.name">
+            <a class="rg-coding-agent-link" :href="linkOf(agent.link)">
+              <span class="rg-coding-agent-mark" aria-hidden="true">
+                <span
+                  :style="{ '--rg-agent-icon': `url(${linkOf(agent.icon)})` }"
+                />
+              </span>
+              <span>{{ agent.name }}</span>
+              <HomeChevron />
+            </a>
+          </li>
+        </ul>
+        <div v-if="section.benchmark" class="rg-agent-benchmark">
+          <h3 id="rg-agent-benchmark-title">
+            <a class="rg-product-link" :href="linkOf(section.benchmark.link)">{{
+              section.benchmark.title
+            }}</a>
+          </h3>
+          <dl
+            aria-labelledby="rg-agent-benchmark-title"
+            class="rg-agent-benchmark-results"
           >
-            {{ section.benchmark.action.text }}
-          </a>
+            <div v-for="result in section.benchmark.results" :key="result.label">
+              <dt>{{ result.label }}</dt>
+              <dd>{{ result.score }}</dd>
+            </div>
+          </dl>
         </div>
       </div>
-      <h3 id="rg-supported-agents-title" class="rg-supported-agents-title">
-        {{ section.agentsLabel }}
-      </h3>
-      <ul
-        class="rg-coding-agents-list"
-        aria-labelledby="rg-supported-agents-title"
-      >
-        <li v-for="agent in agents" :key="agent.name">
-          <a class="rg-coding-agent-link" :href="linkOf(agent.link)">
-            <span class="rg-coding-agent-mark" aria-hidden="true">
-              <span
-                :style="{ '--rg-agent-icon': `url(${linkOf(agent.icon)})` }"
-              />
-            </span>
-            <span>{{ agent.name }}</span>
-            <HomeChevron />
-          </a>
-        </li>
-      </ul>
     </div>
   </section>
 </template>
@@ -81,11 +76,9 @@ defineProps<{
     action: { text: string; link: string };
     benchmark?: {
       title: string;
+      link: string;
       results: { label: string; score: string }[];
-      scope: string;
-      action: { text: string; link: string };
     };
-    agentsLabel: string;
   };
   agents: { name: string; icon: string; link: string }[];
 }>();
@@ -128,27 +121,32 @@ const { linkOf } = useHomeV2Links();
   gap: 8px;
 }
 
-.rg-agent-benchmark {
-  margin-block-end: 24px;
+.rg-coding-agents-panel {
   padding: clamp(14px, 2vw, 24px);
-  border: 1px solid var(--rg-border);
   border-radius: 12px;
   background: var(--rg-bg-2);
 }
 
-.rg-agent-benchmark h3,
-.rg-supported-agents-title {
+.rg-agent-benchmark {
+  margin-block-start: 24px;
+}
+
+.rg-agent-benchmark h3 {
   color: var(--rg-text);
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
+}
+
+.rg-agent-benchmark .rg-product-link {
+  font-weight: 500;
 }
 
 .rg-agent-benchmark-results {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
-  margin-block: 16px;
+  margin: 16px 0 0;
   padding: 0;
 }
 
@@ -161,6 +159,7 @@ const { linkOf } = useHomeV2Links();
 .rg-agent-benchmark-results dt {
   color: var(--rg-text-2);
   font-size: 14px;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -168,28 +167,9 @@ const { linkOf } = useHomeV2Links();
   margin: 4px 0 0;
   color: var(--rg-text);
   font-size: clamp(24px, 3vw, 32px);
-  font-weight: 600;
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
-}
-
-.rg-agent-benchmark-footer {
-  display: flex;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 24px;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.rg-agent-benchmark-footer p {
-  flex: 1 1 60ch;
-  color: var(--rg-text-2);
-}
-
-.rg-supported-agents-title {
-  margin-block-end: 10px;
 }
 
 .rg-coding-agents-header a:focus-visible,

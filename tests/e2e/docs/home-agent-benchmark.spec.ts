@@ -6,11 +6,14 @@ for (const { width, colorScheme } of [
   { width: 768, colorScheme: 'light' },
   { width: 1440, colorScheme: 'dark' },
 ] as const) {
-  test(`coding-agent evidence is scoped and usable at ${width}px (${colorScheme})`, async ({
+  test(`coding-agent evidence is usable at ${width}px (${colorScheme})`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ colorScheme });
+    await page.addInitScript((theme) => {
+      localStorage.setItem('vitepress-theme-appearance', theme);
+    }, colorScheme);
     const hydrationErrors: string[] = [];
     page.on('console', (message) => {
       if (
@@ -33,11 +36,11 @@ for (const { width, colorScheme } of [
         name: 'Build with AI agents. Backed by real tests.',
       }),
     ).toBeVisible();
-    await expect(
-      section.getByRole('heading', {
-        name: 'AI agent benchmark — first-attempt passes in the final round',
-      }),
-    ).toBeVisible();
+    const benchmarkHeading = section.getByRole('heading', {
+      name: 'AI agent benchmark',
+      exact: true,
+    });
+    await expect(benchmarkHeading).toBeVisible();
     await expect(section.locator('dt')).toHaveText([
       'Task alone',
       'Agent Skills',
@@ -50,25 +53,18 @@ for (const { width, colorScheme } of [
       '4/4',
       '4/4',
     ]);
-    await expect(
-      section.getByText(/48 Codex submissions across three rounds/),
-    ).toContainText(
-      'RevoGrid Core 4.35.0: editing validation and CSV export. Passes required TypeScript, a production build and browser checks. Results are specific to these two tasks.',
-    );
     const setup = section.getByRole('link', { name: 'Set up Agent Skills' });
-    const evidence = section.getByRole('link', {
-      name: 'Explore the benchmark',
+    const evidence = benchmarkHeading.getByRole('link', {
+      name: 'AI agent benchmark',
+      exact: true,
     });
     await expect(setup).toHaveAttribute('href', '/guide/ai-agents/');
     await expect(evidence).toHaveAttribute(
       'href',
       '/blog/revogrid-ai-agent-benchmark',
     );
-    await expect(
-      section.getByRole('heading', { name: 'Supported coding agents' }),
-    ).toBeVisible();
     const agents = section.getByRole('list', {
-      name: 'Supported coding agents',
+      name: 'Coding agent setup guides',
     });
     await expect(agents.getByRole('link')).toHaveText([
       'Claude Code',
@@ -79,20 +75,21 @@ for (const { width, colorScheme } of [
 
     await setup.focus();
     await page.keyboard.press('Tab');
-    await expect(evidence).toBeFocused();
-    expect(
-      await evidence.evaluate((el) => getComputedStyle(el).outlineStyle),
-    ).toBe('solid');
-    await page.keyboard.press('Tab');
     const firstAgent = agents.getByRole('link', { name: 'Claude Code' });
     await expect(firstAgent).toBeFocused();
     expect(
       await firstAgent.evaluate((el) => getComputedStyle(el).outlineOffset),
     ).toBe('-3px');
+    await agents.getByRole('link', { name: 'GitHub Copilot' }).focus();
+    await page.keyboard.press('Tab');
+    await expect(evidence).toBeFocused();
+    expect(
+      await evidence.evaluate((el) => getComputedStyle(el).outlineStyle),
+    ).toBe('solid');
 
     const overflowing = await section
       .locator(
-        '.rg-container, .rg-agent-benchmark, .rg-agent-benchmark-results > div, .rg-coding-agent-link',
+        '.rg-container, .rg-coding-agents-panel, .rg-agent-benchmark, .rg-agent-benchmark-results > div, .rg-coding-agent-link',
       )
       .evaluateAll((elements) =>
         elements
@@ -134,11 +131,12 @@ test('homepage evidence links lead to the guide and canonical article', async ({
   await page.goto('/', { waitUntil: 'domcontentloaded' });
   await page
     .locator('#coding-agents')
-    .getByRole('link', { name: 'Explore the benchmark' })
+    .getByRole('link', { name: 'AI agent benchmark', exact: true })
     .click();
+  await expect(page).toHaveURL(/\/blog\/revogrid-ai-agent-benchmark(?:\.html)?$/);
   await expect(
     page.getByRole('heading', {
-      name: 'Do RevoGrid Agent Skills and MCP help Codex?',
+      name: 'Try the paste that exposed the bug',
     }),
   ).toBeVisible();
   await page.goto('/', { waitUntil: 'domcontentloaded' });
@@ -162,9 +160,5 @@ test('homepage evidence links lead to the guide and canonical article', async ({
   await page
     .getByRole('link', { name: 'Read the benchmark and reproduce the results' })
     .click();
-  await expect(
-    page.getByRole('heading', {
-      name: 'Do RevoGrid Agent Skills and MCP help Codex?',
-    }),
-  ).toBeVisible();
+  await expect(page).toHaveURL(/\/blog\/revogrid-ai-agent-benchmark(?:\.html)?$/);
 });
