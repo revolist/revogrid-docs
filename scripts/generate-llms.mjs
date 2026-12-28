@@ -743,6 +743,7 @@ function buildLlmsIndex(pages) {
     '',
     '- MCP server: https://mcp.rv-grid.com',
     '- Agent skills: https://github.com/revolist/skills (npx skills add revolist/skills)',
+    '- Product skill selection: https://rv-grid.com/guide/ai-agents/#Choose-a-product-skill',
     '- MCP setup guide: https://rv-grid.com/guide/mcp',
     '- Full docs export: https://rv-grid.com/llms-full.txt',
     '',
