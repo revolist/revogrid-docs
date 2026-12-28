@@ -38,9 +38,9 @@ The example uses 20 synthetic order lines. It deliberately concentrates on editi
 
 ## Try editing and saving an order line
 
-Select **OL-0001**, change Quantity from **12** to **15**, and press Enter to finish the cell edit. The row now shows **Unsaved changes**. Click **Save row**. After the server accepts the update, the notice reads **Saved OL-0001. Version 2.** Reload the starter and the quantity remains 15.
+Select **OL-0001**, change Quantity from **12** to **15**, and press Enter to finish the cell edit. Enter also moves grid focus to the next row. Use the **Selected order line** dropdown to reselect **OL-0001**; its draft still shows **Unsaved changes**. Click **Save row**. After the server accepts the update, the notice reads **Saved OL-0001. Version 2.** Reload the starter and the quantity remains 15.
 
-Try a second edit and choose **Cancel changes**. The selected row returns to its last confirmed values. Cancel affects that row only; drafts on other rows remain available.
+Try a second edit, finish it, reselect the edited row in the toolbar, and choose **Cancel changes**. The selected row returns to its last confirmed values. Cancel affects that row only; drafts on other rows remain available.
 
 [Download the complete Next.js starter](/downloads/nextjs-editable-data-table.zip). This documentation site is static; the recording and screenshots below come from the starter running locally in production mode with a real SQLite database. Run it on your machine to edit the example.
 
@@ -51,7 +51,7 @@ Try a second edit and choose **Cancel changes**. The selected row returns to its
 
 ### Run the complete starter
 
-Extract the ZIP, open its `nextjs-editable-data-table` folder, and use **Node 24.13 or later** with pnpm:
+Extract the ZIP, open its `nextjs-editable-data-table` folder, and use **Node 24.13 or later** with **pnpm 10.25.0** (check `pnpm --version`). If you have another pnpm version, use `npx --yes pnpm@10.25.0` instead of each `pnpm` command. The optional `@parcel/watcher` ignored-build warning in pnpm 10 does not prevent the build; no dependency build-script approval is required.
 
 ```sh
 pnpm install --frozen-lockfile

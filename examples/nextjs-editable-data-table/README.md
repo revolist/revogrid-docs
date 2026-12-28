@@ -6,7 +6,7 @@ login provider, private registry token, or external database is needed.
 
 ## Run
 
-Use Node 24.13+ and pnpm. The lockfile pins the complete dependency graph.
+Use Node 24.13+ and **pnpm 10.25.0** (check `pnpm --version`). The starter pins the package manager and complete dependency graph. If you have another pnpm version, use `npx --yes pnpm@10.25.0` in place of each `pnpm` command below. The optional `@parcel/watcher` ignored-build warning in pnpm 10 does not prevent this production build; no dependency build-script approval is required.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -27,11 +27,14 @@ its location. It belongs to this local tutorial, never to a customer database.
 
 ## Walkthrough
 
-1. Double-click OL-0001's Quantity cell. Enter 15 and press Enter. Save row.
+1. Double-click OL-0001's Quantity cell. Enter 15 and press Enter. Grid focus
+   advances to the next row; use the **Selected order line** dropdown to reselect
+   OL-0001, then choose **Save row**.
 2. Check the version is 2. Hard reload; quantity 15 remains.
 3. Reset example and confirm Restore example rows.
 4. Edit OL-0003 Quantity from 6 to 8. Under Demo scenarios, save a newer version.
-5. Save your row. Compare the original, draft and latest fields.
+5. Reselect OL-0003 in the toolbar, then save your row. Compare the original,
+   draft and latest fields.
 6. Reapply my changed fields, then explicitly Save row. Quantity becomes 8,
    remote status confirmed is preserved, and the version becomes 6.
 

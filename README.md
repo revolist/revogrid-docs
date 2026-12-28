@@ -56,7 +56,7 @@ the static site after changing the URL.
 
 ## AI Agent Skills
 
-Install the four [RevoGrid skills](https://github.com/revolist/skills) to build a Core grid, check Pro features, plan an upgrade, or review the grid’s design. Run the combined setup with Node.js 22.20 or newer.
+Install [RevoGrid skills](https://github.com/revolist/skills) for shared grid workflows and focused Pivot, Gantt, Scheduler, Spreadsheet, Kanban and Financial Reporting (preview) tasks. Run the combined setup with Node.js 22.20 or newer.
 
 ```sh
 npx --yes --package=github:revolist/skills revogrid-setup
