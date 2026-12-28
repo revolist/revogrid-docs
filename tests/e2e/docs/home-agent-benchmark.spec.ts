@@ -35,7 +35,7 @@ for (const { width, colorScheme } of [
     ).toBeVisible();
     await expect(
       section.getByRole('heading', {
-        name: 'Codex benchmark — first-attempt passes in the final round',
+        name: 'AI agent benchmark — first-attempt passes in the final round',
       }),
     ).toBeVisible();
     await expect(section.locator('dt')).toHaveText([
@@ -51,7 +51,7 @@ for (const { width, colorScheme } of [
       '4/4',
     ]);
     await expect(
-      section.getByText(/48 submissions across three rounds/),
+      section.getByText(/48 Codex submissions across three rounds/),
     ).toContainText(
       'RevoGrid Core 4.35.0: editing validation and CSV export. Passes required TypeScript, a production build and browser checks. Results are specific to these two tasks.',
     );
@@ -147,7 +147,9 @@ test('homepage evidence links lead to the guide and canonical article', async ({
     .getByRole('link', { name: 'Set up Agent Skills' })
     .click();
   await expect(
-    page.getByRole('heading', { name: 'Tested on real development tasks' }),
+    page.getByRole('heading', {
+      name: 'AI agent benchmark: real development tasks',
+    }),
   ).toBeVisible();
   await expect(
     page.getByText(

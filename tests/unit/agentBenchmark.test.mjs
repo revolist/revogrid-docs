@@ -154,12 +154,12 @@ test('homepage benchmark summary matches final-round artifacts and retains scope
     (count, round) => count + round.submissions.length,
     0,
   );
-  assert.ok(section.includes(`${submissions} submissions across three rounds`));
+  assert.ok(section.includes(`${submissions} Codex submissions across three rounds`));
   assert.ok(section.includes('RevoGrid Core 4.35.0'));
   assert.ok(section.includes('editing validation and CSV export'));
   assert.ok(
     section.includes(
-      'Codex benchmark — first-attempt passes in the final round',
+      'AI agent benchmark — first-attempt passes in the final round',
     ),
   );
   assert.ok(section.includes('Results are specific to these two tasks.'));

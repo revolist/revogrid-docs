@@ -5,13 +5,13 @@ description: Install RevoGrid Agent Skills and MCP for Claude Code, Codex, Curso
 
 # RevoGrid Agent Skills
 
-Use RevoGrid Agent Skills in your coding agent to build a table, check whether you need Pro, plan an upgrade, or review a grid on a phone. Each skill is a folder of instructions and examples the agent can use in your project.
+Use RevoGrid Agent Skills with Claude Code, Codex, Cursor, GitHub Copilot, or another supported AI coding agent to build a table, check whether you need Pro, plan an upgrade, or review a grid on a phone. Each skill is a folder of instructions and examples the agent can use in your project.
 
 [RevoGrid MCP](/guide/mcp) is an optional connection that lets the agent look up RevoGrid APIs, examples, and migration notes. The skills also work from local references and the types installed in your project. If your assistant can only read links, share the [Markdown documentation](/guide/ai-agents/llms).
 
-## Tested on real development tasks
+## AI agent benchmark: real development tasks
 
-In December 2026, we evaluated 48 Codex-generated solutions across three rounds on RevoGrid Core 4.35.0, covering editing validation and CSV export. In the final round, **4 of 4 attempts with Agent Skills** passed strict TypeScript, a production build and browser checks on their first try, compared with **1 of 4 without additional resources**. MCP alone and Skills + MCP also passed 4 of 4 attempts each.
+In our December 2026 AI agent benchmark, we evaluated 48 solutions generated with Codex across three rounds on RevoGrid Core 4.35.0, covering editing validation and CSV export. In the final round, **4 of 4 attempts with Agent Skills** passed strict TypeScript, a production build and browser checks on their first try, compared with **1 of 4 without additional resources**. MCP alone and Skills + MCP also passed 4 of 4 attempts each.
 
 The tasks closely resemble existing Core skill examples, and the skill instructions and relevant references were supplied explicitly. This small study does not measure automatic skill discovery or establish equivalent results for other agents, frameworks or Pro products.
 
@@ -83,7 +83,7 @@ You should get a file path and an installed version, or a note that the agent co
 - **Agent Skills** give your agent implementation workflows, examples and verification steps. Use them when building, modifying or reviewing an integration.
 - **RevoGrid MCP** retrieves API documentation, examples and migration references. Use it when you need to check APIs against a particular package version or find supporting documentation.
 
-In the [published Codex study](/blog/revogrid-ai-agent-benchmark), replaying the same 24 MCP requests returned records for 24 of 24 after the index rebuild, rather than 4 of 24 before it. A returned record does not guarantee that the result is relevant to your task.
+In the [published AI agent study](/blog/revogrid-ai-agent-benchmark), replaying the same 24 MCP requests returned records for 24 of 24 after the index rebuild, rather than 4 of 24 before it. A returned record does not guarantee that the result is relevant to your task.
 
 Start with the skill relevant to your task. Use MCP when additional documentation is needed, and verify any implementation against the installed package declarations and your application's tests. For example:
 

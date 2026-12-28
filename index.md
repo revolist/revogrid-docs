@@ -460,13 +460,13 @@ codingAgents:
     text: Set up Agent Skills
     link: /guide/ai-agents/
   benchmark:
-    title: Codex benchmark — first-attempt passes in the final round
+    title: AI agent benchmark — first-attempt passes in the final round
     results:
       - { label: Task alone, score: '1/4' }
       - { label: Agent Skills, score: '4/4' }
       - { label: MCP, score: '4/4' }
       - { label: Skills + MCP, score: '4/4' }
-    scope: '48 submissions across three rounds in December 2026 on RevoGrid Core 4.35.0: editing validation and CSV export. Passes required TypeScript, a production build and browser checks. Results are specific to these two tasks.'
+    scope: '48 Codex submissions across three rounds in December 2026 on RevoGrid Core 4.35.0: editing validation and CSV export. Passes required TypeScript, a production build and browser checks. Results are specific to these two tasks.'
     action:
       text: Explore the benchmark
       link: /blog/revogrid-ai-agent-benchmark
