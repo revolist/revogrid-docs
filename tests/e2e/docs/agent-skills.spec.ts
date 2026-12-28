@@ -48,6 +48,12 @@ for (const width of [390, 1440]) {
       'revogrid-pro',
       'revogrid-upgrade',
       'revogrid-design',
+      'revogrid-pivot',
+      'revogrid-gantt',
+      'revogrid-scheduler',
+      'revogrid-spreadsheet',
+      'revogrid-kanban',
+      'revogrid-reporting',
     ]) {
       await expect(
         doc.getByRole('link', { name: `Read ${skill}`, exact: true }),
@@ -56,6 +62,9 @@ for (const width of [390, 1440]) {
         `https://github.com/revolist/skills/blob/main/skills/${skill}/SKILL.md`,
       );
     }
+    await expect(doc.getByRole('heading', { name: 'Choose a product skill' })).toBeVisible();
+    await expect(doc.getByText('Financial Reporting (preview)', { exact: true })).toBeVisible();
+    await expect(doc.locator('pre').filter({ hasText: '--skill revogrid --skill revogrid-pro --skill revogrid-pivot' })).toHaveCount(1);
     if (width < 960)
       await page.locator('button[aria-controls="VPSidebarNav"]').click();
     const sidebar = page.locator('.VPSidebar');
