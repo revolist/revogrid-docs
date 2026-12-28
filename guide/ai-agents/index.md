@@ -9,6 +9,14 @@ Use RevoGrid Agent Skills in your coding agent to build a table, check whether y
 
 [RevoGrid MCP](/guide/mcp) is an optional connection that lets the agent look up RevoGrid APIs, examples, and migration notes. The skills also work from local references and the types installed in your project. If your assistant can only read links, share the [Markdown documentation](/guide/ai-agents/llms).
 
+## Tested on real development tasks
+
+In December 2026, we evaluated 48 Codex-generated solutions across three rounds on RevoGrid Core 4.35.0, covering editing validation and CSV export. In the final round, **4 of 4 attempts with Agent Skills** passed strict TypeScript, a production build and browser checks on their first try, compared with **1 of 4 without additional resources**. MCP alone and Skills + MCP also passed 4 of 4 attempts each.
+
+The tasks closely resemble existing Core skill examples, and the skill instructions and relevant references were supplied explicitly. This small study does not measure automatic skill discovery or establish equivalent results for other agents, frameworks or Pro products.
+
+[Read the benchmark and reproduce the results](/blog/revogrid-ai-agent-benchmark).
+
 ## Install the skills and MCP
 
 Open a terminal in your app’s project root and run this with Node.js 22.20 or newer.
@@ -69,6 +77,17 @@ Reopen your agent in the same project and approve the project or server if promp
 > Use the revogrid skill to find my grid. Tell me which file supplies the rows and which RevoGrid version the app uses. Report your findings before editing.
 
 You should get a file path and an installed version, or a note that the agent could only read the version range in `package.json`. In a monorepo, point the agent’s [local project inspector](https://github.com/revolist/skills#inspect-a-project) to the package that owns the screen. To check MCP separately, [ask for a lookup and inspect the tool call](/guide/mcp#Check-your-connection).
+
+## Agent Skills or MCP?
+
+- **Agent Skills** give your agent implementation workflows, examples and verification steps. Use them when building, modifying or reviewing an integration.
+- **RevoGrid MCP** retrieves API documentation, examples and migration references. Use it when you need to check APIs against a particular package version or find supporting documentation.
+
+In the [published Codex study](/blog/revogrid-ai-agent-benchmark), replaying the same 24 MCP requests returned records for 24 of 24 after the index rebuild, rather than 4 of 24 before it. A returned record does not guarantee that the result is relevant to your task.
+
+Start with the skill relevant to your task. Use MCP when additional documentation is needed, and verify any implementation against the installed package declarations and your application's tests. For example:
+
+> Use the relevant RevoGrid skill to inspect my project and identify the installed package and wrapper versions. Check the relevant APIs against the installed TypeScript declarations. Use RevoGrid MCP if you need additional documentation. Implement the requested change and verify it through type checking and relevant browser tests. Report any behavior you could not verify.
 
 ## Pick a skill and try a prompt
 

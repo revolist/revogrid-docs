@@ -127,3 +127,43 @@ test('demos use the first live combined answers and the replay shows the zero fa
   assert.equal(failure.stage, 'browser');
   assert.ok(article.includes(failure.error.trim()));
 });
+
+test('homepage benchmark summary matches final-round artifacts and retains scope', () => {
+  const home = read('index.md');
+  const section = home.split('\ncodingAgents:\n')[1].split('\nfeedback:')[0];
+  const labels = {
+    baseline: 'Task alone',
+    skill: 'Agent Skills',
+    mcp: 'MCP',
+    both: 'Skills + MCP',
+  };
+  const results = [
+    ...section.matchAll(/\{ label: (.+), score: '(\d+\/\d+)' \}/g),
+  ];
+  assert.deepEqual(
+    results.map(([, label, score]) => [label, score]),
+    Object.entries(labels).map(([mode, label]) => {
+      const attempts = live.submissions.filter((s) => s.mode === mode);
+      return [
+        label,
+        `${attempts.filter((s) => s.passed).length}/${attempts.length}`,
+      ];
+    }),
+  );
+  const submissions = rounds.reduce(
+    (count, round) => count + round.submissions.length,
+    0,
+  );
+  assert.ok(section.includes(`${submissions} submissions across three rounds`));
+  assert.ok(section.includes('RevoGrid Core 4.35.0'));
+  assert.ok(section.includes('editing validation and CSV export'));
+  assert.ok(
+    section.includes(
+      'Codex benchmark — first-attempt passes in the final round',
+    ),
+  );
+  assert.ok(section.includes('Results are specific to these two tasks.'));
+  assert.ok(section.includes('link: /blog/revogrid-ai-agent-benchmark'));
+  assert.ok(section.includes('link: /guide/ai-agents/'));
+  assert.ok(section.includes('agentsLabel: Supported coding agents'));
+});

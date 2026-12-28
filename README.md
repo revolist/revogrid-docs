@@ -64,6 +64,8 @@ npx --yes --package=github:revolist/skills revogrid-setup
 
 Try asking the agent to find the file that supplies rows to your grid. See the [Agent Skills guide](guide/ai-agents/index.md) for client setup and example prompts. Framework starters share [one installation snippet](guide/parts/_agent-skills.md). Keep each starter’s prompt specific to its framework.
 
+See the [Codex benchmark and reproducible evidence](blog/revogrid-ai-agent-benchmark.md) for the published Core evaluation.
+
 Run `node scripts/generate-llms.mjs` to refresh both text exports under `.vitepress/dist/` after changing guides or sidebar links.
 
 ### Blog contributors
