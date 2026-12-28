@@ -51,7 +51,7 @@ For RevoGrid, there are two documentation surfaces: the public docs at [`rv-grid
 - a concise [`llms.txt`](https://pro.rv-grid.com/llms.txt) index;
 - a full [`llms-full.txt`](https://pro.rv-grid.com/llms-full.txt) Markdown corpus;
 - a downloadable [`revogrid-pro.skill`](https://pro.rv-grid.com/revogrid-pro.skill) archive of split Pro reference files;
-- four public [Agent Skills](https://github.com/revolist/skills) for Core, Pro, upgrades, and grid design;
+- public [Agent Skills](https://github.com/revolist/skills) for Core and shared Pro workflows, upgrades, design, and six product-specific workflows;
 - a hosted RevoGrid MCP endpoint for tools that support live retrieval.
 
 The goal is not to “optimize for bots” at the expense of people. The goal is to make sure that when a user asks an agent to build with RevoGrid, the agent can find the same source material a careful developer would read first.
@@ -239,7 +239,7 @@ RevoGrid exposes several agent-readable documentation formats:
 - [`revolist/skills`](https://github.com/revolist/skills): installable workflows for developing, upgrading, and designing RevoGrid applications.
 - RevoGrid MCP: live retrieval for tools that support Model Context Protocol.
 
-The Pro reference archive is generated from the portal docs. The public workflow skills live in the Revolist repo and guide the agent to check the project’s installed versions before applying examples.
+The Pro reference archive is generated from the portal docs. The public workflow skills live in the Revolist repo, including focused Pivot, Gantt, Scheduler, Spreadsheet, Kanban and Financial Reporting (preview) instructions. [Choose a product skill](/guide/ai-agents/#Choose-a-product-skill) and check the installed types before applying examples.
 
 ## How to Generate AI-Readable Docs
 
