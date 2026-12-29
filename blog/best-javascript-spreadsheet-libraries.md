@@ -1,6 +1,6 @@
 ---
 title: Best JavaScript Spreadsheet Libraries in 2027
-description: "Compare six JavaScript spreadsheet libraries by editing, licensing and XLSX support. Download two files with the same formula and different saved totals."
+description: "Compare nine JavaScript spreadsheet libraries for Excel editing, formulas and XLSX import and export. Test your importer with two downloadable workbooks."
 cardTitle: "JavaScript spreadsheet libraries compared"
 excerpt: "Choose an editor, calculation engine or file writer. Change the hours on a design quote and inspect the saved XLSX total."
 image: /blog/best-javascript-spreadsheet-libraries.png
@@ -23,22 +23,27 @@ import WorkbookCheck from './best-javascript-spreadsheet-libraries/WorkbookCheck
 
 # Best JavaScript Spreadsheet Libraries in 2027
 
-If your app only generates Excel files, start with **ExcelJS**. If users design the workbook themselves, start with **SpreadJS**. For a shared document, look at **Univer**. If the screen already has a fixed layout, compare **Jspreadsheet**, **Handsontable** and **RevoGrid Pro** by what users need to edit and what the app has to save.
+A customer sends a quote in Excel. Your team changes the hours, checks the total and sends the workbook back. If that happens inside an app where people already edit orders or budgets, **[RevoGrid Pro](#revogrid)** is our first pick. You can keep the records screen and give the file its own local workbook editor. If estimators design entire workbooks themselves, start with **[SpreadJS](#spreadjs)**. For a nightly job that generates quotes from approved orders, **[ExcelJS](#exceljs)** may be all you need.
 
 One question can change that shortlist. **Who reads the exported file first?** A designer changes an estimate from eight hours to twelve at $90 per hour. After [recalculation in Excel](https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel), the quote shows $1,080. In manual mode the previous result can remain visible. A billing service reads $720 from the same file. [Try both files](#workbook-check) to see which amount your software reads.
 
-We make RevoGrid. We reviewed the product documentation on December 27, 2026. The experiment runs ExcelJS 4.4.0 in your browser. The screenshots show individual product demos. We haven’t run the quote through all six libraries.
+We build RevoGrid. We reviewed the vendors’ documentation on December 29, 2026. We chose tools that cover three jobs developers often bundle together when they ask for an Excel component. The comparison below describes documented capabilities. We ran the downloadable experiment with ExcelJS 4.4.0 and checked the files independently with openpyxl 3.1.5. We haven’t benchmarked the nine products against each other.
 
 ## Compare JavaScript spreadsheet libraries by workflow
 
-| Choose | Who calculates formulas? | How XLSX files move in and out |
+| Best fit | Library | What to check before you commit |
 | --- | --- | --- |
-| [SpreadJS](#spreadjs) for custom workbooks | Built-in calculation engine | Client-side import and export. Check developer, deployment and Designer Ribbon licenses. |
-| [Univer](#univer) for shared sheets | Univer’s formula engine | Commercial Office conversion requires a backend. Check collaboration licensing separately. |
-| [Jspreadsheet](#jspreadsheet) for custom cell controls | Check Formula Pro for advanced and cross-sheet expressions | Commercial XLSX import and export extensions. Budget separately from the MIT Community Edition. |
-| [Handsontable](#handsontable) for linked tables | HyperFormula, installed separately | Version 19 supports XLSX import and export. Check your license and explicitly include live formulas. |
-| [RevoGrid](#revogrid) for record and workbook editing | Pro supports a subset of formulas | Pro workbook editing uses ExcelJS for opening and saving. MIT Core covers grid editing. |
-| [ExcelJS](#exceljs) for programmatic file generation | Your code or another engine | MIT reader and writer for browser or Node.js. No spreadsheet editor. |
+| Edit records and return a customer’s XLSX | [RevoGrid Pro](#revogrid) | Local ExcelJS adapter, supported formulas and workbook size limits. MIT Core covers grid editing. |
+| Let users design workbooks in the browser | [SpreadJS](#spreadjs) | Client-side Excel I/O. Price production deployments and the optional Designer Ribbon. |
+| Have several users edit one document | [Univer](#univer) | Apache-2.0 core. Budget for the conversion backend and export quotas. |
+| Add a spreadsheet to an app with file services | [Syncfusion EJ2](#syncfusion) | Standard Excel open and save use service endpoints. Check Community License eligibility. |
+| Build a worksheet with custom cell controls | [Jspreadsheet](#jspreadsheet) | Check commercial parser, exporter and formula extensions separately from MIT CE. |
+| Paste and calculate ranges across linked grids | [Handsontable](#handsontable) | Commercial grid. Check XLSX entitlement and HyperFormula integration. |
+| Calculate formulas in an existing UI or Node.js | [HyperFormula](#hyperformula) | Headless engine. Version 4 requires a commercial key. Bring your own file adapter. |
+| Generate styled XLSX reports | [ExcelJS](#exceljs) | MIT. Your application supplies formula results. Streaming writer available in Node.js. |
+| Import Excel and other spreadsheet formats as data | [SheetJS CE](#sheetjs) | Apache-2.0. Reads formula expressions and stored results without recalculating them. |
+
+**Which part of the spreadsheet do you own?** In an order editor, the price belongs to a record such as `lineId: 42`. Sorting can move that record to a different row. In a workbook, a formula might refer to `Inputs!B2`. Moving a row can change the meaning of the quote. And if the only output is a file, nobody needs an editing surface at all. Decide which object you have to save before comparing toolbars.
 
 ## Try the two-sheet XLSX test {#workbook-check}
 
@@ -82,6 +87,55 @@ const bytes = await workbook.xlsx.writeBuffer();
 
 Here the application can compute the total with one multiplication. For a workbook where users can change expressions, have a calculation engine evaluate the supported formulas before export. If the engine cannot evaluate one, decide whether to block the export or require the recipient to recalculate. A billing job that reads cached amounts needs a reliable result before anyone opens Excel.
 
+## RevoGrid Pro for editing an existing Excel workbook {#revogrid}
+
+Suppose a sales rep opens a quote from the orders screen. The order has an ID, an approval status and a price in your database. The attachment has its own worksheets, formulas and formatting. Saving the attachment should never silently approve a new price. Keep the two actions separate and show the rep which amount changed before updating the order.
+
+<figure class="sheet-example">
+  <img src="/blog/vue-data-grid-workbook-cover.webp" alt="RevoGrid Excel Workbook showing a monthly budget, formula bar, and linked worksheet tabs" width="1104" height="621" loading="lazy" decoding="async" />
+  <figcaption>RevoGrid Pro shows a monthly budget with a formula bar and four worksheet tabs. <a href="/demo/excel">Open the workbook demo →</a></figcaption>
+</figure>
+
+### Choose the right RevoGrid integration
+
+| The user asks to… | Start with | What gets saved |
+| --- | --- | --- |
+| Correct a quantity in the order list | [RevoGrid Core](/guide/installation) | Your app saves the edit against the record ID. |
+| See what a supplier sent | [WorkbookValuesPlugin](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#preview-a-workbook-with-an-optional-reader) with a reader | Read-only preview. A formula may show its previous result or a blank if none was saved. |
+| Return an edited copy of the workbook | [WorkbookEditingPlugin](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) with ExcelJS | An updated XLSX download or a blob your app can store. |
+| Send a new report from grid data | [Grid formula export](https://pro.rv-grid.com/guides/formula/excel-and-clipboard/) | Choose calculated values or opt into live formulas for the recipient. |
+
+### Open a file and save a revised quote
+
+Use a dedicated local `revo-grid` element for the attachment. The following example assumes the element is registered, Pro is configured and `file` comes from a file picker. Register the plugin once per grid. Load another attachment with the same plugin instance after closing the previous workbook.
+
+```js
+import ExcelJS from 'exceljs';
+import { WorkbookEditingPlugin } from '@revolist/revogrid-pro';
+
+async function setupQuoteEditor(grid) {
+  grid.plugins = [...(grid.plugins ?? []), WorkbookEditingPlugin];
+  await grid.componentOnReady();
+  const editor = await grid.getPlugin(WorkbookEditingPlugin);
+  if (!editor) throw new Error('Workbook editor unavailable');
+  return editor;
+}
+
+const editor = await setupQuoteEditor(grid);
+await editor.open(file, { exceljs: ExcelJS, sheetsLabel: 'Quote sheets' });
+
+// Call from the Save button after committing the active cell edit.
+async function saveQuote() {
+  await editor.exportFile('quote-revised.xlsx');
+}
+```
+
+Open the updated 12-hour file from the [experiment](#workbook-check). Change the hours to 15 and press Enter before switching sheets. On `Quote`, check for $1,350. If a number looks wrong, use [formula auditing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/formula-auditing/) to trace its inputs. To keep revisions on the order, use `await editor.exportBlob()` and upload the blob with the order’s current revision. Call `editor.close()` after the save succeeds.
+
+**Check these limits with a real template.** The [workbook editor](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility) accepts up to 25 MiB compressed and 200,000 projected cells. A small compressed file can still exceed the cell limit. At least one worksheet must be visible. Only the leading cell of a merged range is editable.
+
+Supported formulas can reference another sheet in the same file, including a hidden rates sheet. A link to a separate `Rates.xlsx` falls outside the [supported formula syntax](https://pro.rv-grid.com/guides/formula/supported-functions/). Also try the [structural edits](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/structure/) estimators make. Inserting a row through a referenced range can be rejected even when changing a quantity works. If designing and restructuring complex templates is the main job, compare SpreadJS with that exact file.
+
 ## Browser spreadsheet editors for custom workbooks
 
 ### SpreadJS {#spreadjs}
@@ -97,7 +151,7 @@ For a structural test, add a second cost line and sum both lines. Insert a third
 
 ### Univer {#univer}
 
-Choose Univer when two people need to edit the same quote. The [Apache-2.0 core](https://github.com/dream-num/univer) covers the editor. Real-time collaboration and Office conversion are commercial extensions. The [XLSX conversion APIs](https://docs.univer.ai/guides/sheets/features/import-export) require a backend even if you only import a snapshot into your app. Rule out that workflow if files cannot leave the browser.
+Choose Univer when two people need to edit the same quote. The [Apache-2.0 core](https://github.com/dream-num/univer) covers the editor. Univer also publishes [Apache-2.0 server packages](https://docs.univer.ai/server/collaboration/extensions/exchange) for its collaboration stack. The underlying conversion engine enforces export licenses and monthly quotas. The [XLSX conversion APIs](https://docs.univer.ai/guides/sheets/features/import-export) require a backend even if you only import a snapshot into your app. Rule out that workflow if files cannot leave the browser.
 
 <figure class="sheet-example">
   <img src="/blog/univer-sheets-forecast.webp" alt="Univer Sheets dashboard with a highlighted APAC growth input and Q4 revenue forecast" width="1440" height="800" loading="lazy" decoding="async" />
@@ -105,6 +159,12 @@ Choose Univer when two people need to edit the same quote. The [Apache-2.0 core]
 </figure>
 
 A snapshot gives your app workbook data to load. For a shared document, import to a server document and open its unit ID in two sessions. Change the hours in one, confirm the new total in the other, then export from the second session.
+
+### Syncfusion EJ2 Spreadsheet {#syncfusion}
+
+Syncfusion is worth a trial if your application already has a document service. The [Spreadsheet API](https://ej2.syncfusion.com/documentation/api/spreadsheet/) exposes `openUrl` and `saveUrl`. In the [standard Excel workflow](https://ej2.syncfusion.com/documentation/spreadsheet/open-save), the service converts the uploaded file into a model for the browser and turns the edited model back into a file. You can also persist the spreadsheet as JSON between editing sessions.
+
+That distinction matters for a draft quote. Save the draft, reload it in another session, then generate the XLSX. Check that the conversion service receives the latest hours. Measure upload, conversion and download separately on a slow connection. If files must stay on the device, try the local RevoGrid or SpreadJS workflow first. Syncfusion offers a [Community License](https://www.syncfusion.com/products/communitylicense) for eligible teams alongside its commercial plans.
 
 ### Jspreadsheet {#jspreadsheet}
 
@@ -115,22 +175,22 @@ Jspreadsheet fits an embedded worksheet where you choose the controls for each c
   <figcaption>Jspreadsheet uses dropdowns, ratings and switches in one campaign sheet. <a href="https://jspreadsheet.com/frameworks/react-data-grid">Open the Jspreadsheet demo →</a></figcaption>
 </figure>
 
-Import a template with a merged customer heading. Change the hours, export and reopen it. Check the merge, the selected service and the dependent total separately. Decide whether the recipient needs a working dropdown in Excel or just its selected value.
+The [XLSX parser](https://jspreadsheet.com/docs/examples/xlsx-parser) converts a file into worksheet configuration locally. Import a template with a merged customer heading. Change the hours, export and reopen it. Check the merge, the selected service and the dependent total separately. Decide whether the recipient needs a working dropdown in Excel or just its selected value.
 
-## Editable grids, formula engines and XLSX generation
+## Handsontable and HyperFormula for linked calculations
 
 ### Handsontable {#handsontable}
 
-Choose Handsontable for keyboard-driven data entry, especially when users paste or edit a range of prices. [Handsontable 19](https://handsontable.com/docs/javascript-data-grid/changelog-19/) supports multiple worksheets and XLSX import and export. For live calculations, install [HyperFormula](https://handsontable.com/docs/javascript-data-grid/formulas-installation/) separately. Review the [grid license](https://handsontable.com/docs/javascript-data-grid/license-key/) and [engine license](https://hyperformula.handsontable.com/guide/licensing.html), especially if a server also runs the calculations.
+Choose Handsontable for keyboard-driven data entry, especially when users paste or edit a range of prices. [Handsontable 19](https://handsontable.com/docs/javascript-data-grid/changelog-19/) supports multiple worksheets and XLSX import and export. For live calculations, install [HyperFormula](https://handsontable.com/docs/javascript-data-grid/formulas-installation/) separately. Review the [grid license](https://handsontable.com/docs/javascript-data-grid/license-key/) and [engine license](https://handsontable.com/docs/hyperformula/guide/release-notes), especially if a server also runs the calculations.
 
 <figure class="sheet-example">
   <img src="/blog/react-data-grid-handsontable.webp" alt="Handsontable React inventory grid with sell dates, column menus, and in-stock checkboxes" width="686" height="379" loading="lazy" decoding="async" />
   <figcaption>Handsontable pairs dates and stock checkboxes in an inventory grid. <a href="https://handsontable.com/docs/react-data-grid/demo/">Open the Handsontable demo →</a></figcaption>
 </figure>
 
-For the two-sheet test, connect both grids to one HyperFormula engine as `Inputs` and `Quote`. Change the rate from $90 to $100. At 12 hours, look for $1,200. A working cell in the browser can still become a static value in the export.
+The [XLSX importer](https://handsontable.com/docs/javascript-data-grid/import-from-excel/) loads one worksheet per grid. For the two-sheet test, connect both grids to one HyperFormula engine as `Inputs` and `Quote`. Change the rate from $90 to $100. At 12 hours, look for $1,200. A working cell in the browser can still become a static value in the export.
 
-Handsontable’s [Excel export options](https://handsontable.com/docs/javascript-data-grid/export-to-excel/) default to values. For two existing instances called `inputsGrid` and `quoteGrid`, include both sheets by name and opt into formulas. This example assumes the cells already occupy the same addresses as in the downloaded workbook, with no extra row or column headers.
+Handsontable’s [Excel export options](https://handsontable.com/docs/javascript-data-grid/export-to-excel/) default to values. For two existing instances called `inputsGrid` and `quoteGrid`, include both sheets by name and opt into formulas. Set the hours and rate cells to `type: 'numeric'` so they export as numbers. This example assumes the cells already occupy the same addresses as in the downloaded workbook, with no extra row or column headers.
 
 ```js
 const exporter = quoteGrid.getPlugin('exportFile');
@@ -150,25 +210,38 @@ await exporter.downloadFileAsync('xlsx', {
 
 Check the [XLSX add-on entitlement](https://handsontable.com/docs/javascript-data-grid/export-to-excel/) for formula export. Before reopening in Excel, inspect whether the file contains the cross-sheet formula and a saved result of 1200. Without the Formulas plugin, enabling formula export can turn text beginning with `=` into a live expression. Keep that option off for untrusted text.
 
-### RevoGrid {#revogrid}
+### HyperFormula {#hyperformula}
 
-Choose RevoGrid if your app already edits records and also needs to open a customer's workbook. [MIT Core](/guide/installation) handles grid editing. For an existing XLSX file, the [Pro workbook guide](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) describes two paths. Check the [workbook limits](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility) before testing a large file. The editing path allows up to 25 MiB compressed and 200,000 projected cells.
+If the quote lives in a custom form, you can calculate it without rendering a spreadsheet. [HyperFormula](https://handsontable.com/docs/hyperformula/) runs in a browser or Node.js. Load the inputs and expressions into one engine, change the hours and read the dependent total. Your code still needs to map worksheet names, addresses and types into the engine and pass results back to a writer.
 
-- **WorkbookEditingPlugin** uses ExcelJS to open and save the workbook. Check cross-sheet expressions against the [supported functions](https://pro.rv-grid.com/guides/formula/supported-functions).
-- **WorkbookValuesPlugin** displays values from a reader you supply. It can show a stale cached amount and cannot save changes back to the original workbook.
+Two details can change the decision. The [version 4 release](https://handsontable.com/docs/hyperformula/guide/release-notes) removed the GPLv3 option available through 3.5.0. A project using the old `gpl-v3` key needs a licensing decision before upgrading. And the [engine limitations](https://handsontable.com/docs/hyperformula/guide/known-limitations) include Excel structured references. If the customer uses `SUM(Items[Amount])`, add that exact expression to your trial. Passing a multiplication test says little about a table-based estimate.
 
-<figure class="sheet-example">
-  <img src="/blog/vue-data-grid-workbook-cover.webp" alt="RevoGrid Excel Workbook showing a monthly budget, formula bar, and linked worksheet tabs" width="1104" height="621" loading="lazy" decoding="async" />
-  <figcaption>RevoGrid Pro shows a monthly budget with a formula bar and four worksheet tabs. <a href="/demo/excel">Open the workbook demo →</a></figcaption>
-</figure>
-
-Try editing a merged heading. Only its leading cell should accept an edit. If users design complex workbooks from scratch or rely on formulas outside the supported set, evaluate a workbook editor such as SpreadJS first.
+## ExcelJS vs SheetJS for file processing
 
 ### ExcelJS {#exceljs}
 
 For a scheduled export or a download button, [ExcelJS](https://github.com/exceljs/exceljs#formula-value) reads and writes worksheets, formats and formulas under the [MIT license](https://github.com/exceljs/exceljs/blob/master/LICENSE). It has no editing interface or calculation engine. The [quote above](#workbook-check) shows the part your application owns. It multiplies hours by rate and supplies the result to the writer.
 
-If you already have a UI and only need to evaluate user-written expressions, test HyperFormula on its own. You still need a way to map workbook cells into the engine and write the results back.
+For a large report in Node.js, the [streaming writer](https://github.com/exceljs/exceljs#streaming-xlsx-writer) lets you commit rows as you go. Once committed, a row is gone from the editable model. If the total belongs at the top, compute it before writing that row or put a summary at the bottom. The browser build uses the in-memory document API.
+
+### SheetJS Community Edition {#sheetjs}
+
+Choose [SheetJS CE](https://docs.sheetjs.com/docs/) when suppliers send a mixture of XLS, XLSX, CSV and ODS files and you want to normalize them into records. The [Apache-2.0 edition](https://docs.sheetjs.com/docs/miscellany/license/) lets you inspect a cell before mapping it into an order. Its [formula model](https://docs.sheetjs.com/docs/csf/features/formulae/) separates the expression in `f` from the saved value in `v`. Formula evaluation is a separate Pro capability.
+
+Try this with each download using the [current SheetJS distribution](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/). The example assumes a browser `File` and the SheetJS `XLSX` module.
+
+```js
+async function inspectQuote(file) {
+  const book = XLSX.read(await file.arrayBuffer(), { cellFormula: true });
+  const total = book.Sheets.Quote?.B2;
+  if (!total) throw new Error('Missing Quote!B2');
+  return { formula: total.f, saved: total.v, type: total.t };
+}
+```
+
+For 12 hours, expect the same formula string in both files and two different numeric values. Keep a missing result distinct from zero. A blank can mean the writer never calculated the quote, while zero might be a valid discount.
+
+**ExcelJS or SheetJS?** For a styled XLSX generated from known data, start with ExcelJS. For a mixed-format import queue, start with SheetJS CE. If the customer has to edit formulas in your app, either choice leaves you with an editor and calculation engine to integrate.
 
 ## How to test an XLSX round trip
 
@@ -177,6 +250,21 @@ Use the updated 12-hour download as a starting point. Repeat the same steps in e
 1. **Edit the source.** Change `Inputs!B2` to 15. Leave `Inputs!B3` at 90. Expect $1,350 on the Quote sheet.
 2. **Inspect the export before Excel opens it.** Verify that the hours are numeric, `Quote!B2` still references both inputs, the stored result is 1350 and the dollar format survives. A text value of `$1,350` fails this check.
 3. **Edit again in the recipient’s spreadsheet.** With automatic calculation enabled, change the rate to 100. Expect $1,500. If the total stays at $1,350, check whether the exporter replaced the formula with a number.
+
+### What else should survive a round trip?
+
+The quote isolates one failure. For a purchasing decision, take one anonymized workbook from each team that sends you files. Agree on which losses should block a release before running the trial.
+
+| Add to the test file | Action | What to inspect after saving |
+| --- | --- | --- |
+| A hidden rate sheet and a named discount | Change the discount | Both references still resolve. The rate sheet stays hidden. |
+| A product code `00127` and a date | Sort by date and export | The code keeps both zeros. The date still sorts chronologically. |
+| A dropdown and a protected price cell | Paste across both | Check which edits were accepted and whether Excel still enforces the rules. |
+| A chart tied to line items | Insert a line inside the source range | Inspect the series range and chart after reopening. |
+| A formula your editor cannot evaluate | Edit an unrelated cell | Look for a warning, a retained expression or an unexpected static value. |
+| A typical month-end file | Open, edit, undo and save on a user’s laptop | Record time to first edit, save time, peak memory and output size. |
+
+Record **passed**, **failed**, **blocked** or **untested** for each mandatory check, with the package version and license tier. A rejected edit with a clear message may be acceptable for a read-only review. A silently changed invoice total should rule out that export path.
 
 If users mainly paste rows into a database, skip the workbook test and try the [React inventory editor](/blog/react-spreadsheet-copy-paste-validation-undo-redo). If they send an edited file back to a customer, [open the workbook demo](/demo/excel) and run the same checks with their template.
 
