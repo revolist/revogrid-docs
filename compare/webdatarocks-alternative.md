@@ -1,6 +1,6 @@
 ---
-title: "6 WebDataRocks Alternatives for JavaScript Pivot Tables"
-description: "Compare RevoGrid Pivot, Flexmonster, AG Grid and three more options. Try a 25,000-row CSV and JSON report to see when you can stay under 1 MB."
+title: "7 WebDataRocks Alternatives for JavaScript Pivot Tables"
+description: "Compare RevoGrid Pivot, Flexmonster, AG Grid and four more options. Try a 25,000-row CSV and JSON report to see when you can stay under 1 MB."
 outline: deep
 aside: true
 editLink: false
@@ -35,7 +35,7 @@ import CompareCta from './CompareCta.vue'
 import TicketPayload from './TicketPayload.vue'
 </script>
 
-# 6 WebDataRocks alternatives for JavaScript pivot tables
+# 7 WebDataRocks alternatives for JavaScript pivot tables
 
 We tried to load 25,000 support tickets into WebDataRocks. The JSON file was too large. Switching to CSV cut the file from **1,271,969 to 471,990 bytes** and kept every ticket ID. If the [1 MB limit](https://www.webdatarocks.com/doc/js/more-features/) is your only reason to switch, [try the files below](#ticket-test) first.
 
@@ -45,7 +45,7 @@ The harder question came from the support manager. “Can I click Billing, find 
 
 ## Which JavaScript pivot table should you choose?
 
-We make RevoGrid. The file tests on this page cover WebDataRocks 1.4.24 served over local HTTP and RevoGrid Pivot 4.13.4 operating on JavaScript records. The other five alternatives are compared from their documentation. The file sizes measure the inputs, not rendering speed or browser memory.
+We make RevoGrid. We tested file imports in WebDataRocks 1.4.24 over local HTTP and [compared nine inputs](#nine-inputs) in RevoGrid Pivot 4.13.4 and PivotTable.js 2.23.0. The other five alternatives are compared from their documentation. We measured file sizes and checked results. We did not benchmark rendering speed or memory.
 
 | Tool | When to shortlist it | What to check before you commit |
 | --- | --- | --- |
@@ -56,6 +56,7 @@ We make RevoGrid. The file tests on this page cover WebDataRocks 1.4.24 served o
 | [Syncfusion Pivot Table](https://www.syncfusion.com/react-components/react-pivot-table) | You need a dedicated field list, calculated fields and Excel or PDF export in a suite. | Check the data source and [Community License eligibility](https://www.syncfusion.com/products/communitylicense) before pricing a commercial subscription. |
 | [DevExtreme PivotGrid](https://js.devexpress.com/React/Documentation/ApiReference/Data_Layer/PivotGridDataSource/Configuration/) | Your team uses DevExpress and has a service that can group and summarize data. | Check your commercial license, remote store implementation and [Excel export setup](https://js.devexpress.com/React/Documentation/Guide/UI_Components/PivotGrid/Export/). |
 | [PivotTable.js](https://github.com/nicolaskruchten/pivottable) | You want MIT-licensed drag-and-drop analysis over local rows. | The original interactive UI uses jQuery and jQuery UI. Plan how to save layouts and retrieve details in your app. |
+| [Perspective](https://github.com/perspective-dev/perspective) | You need an Apache-2.0 pivot and chart viewer for a stream of updates, such as tickets arriving throughout a shift. | Test how a live [grouped view](https://perspective-dev.github.io/guide/glossary.html) handles updates while a manager investigates a cell. Decide whether to run its engine in WebAssembly or on a server. |
 
 ### Which tools can use the database?
 
@@ -64,6 +65,19 @@ A virtualized table can draw just the visible rows while still downloading every
 - **For an application API**, RevoGrid's [remote Pivot interface](https://pro.rv-grid.com/guides/pivot/server-side/remote-api-reference/) lets your backend calculate the requested rows, columns and totals. [AG Grid's Server-Side Row Model](https://www.ag-grid.com/javascript-data-grid/server-side-model-pivoting/) sends the pivot and value columns to your datasource and expects pivoted results back. With either approach, try changing the column field from month to week and check that newly generated columns match the filters.
 - **For an existing cube**, start with [Syncfusion's OLAP integration](https://ej2.syncfusion.com/react/documentation/pivotview/olap) or [DevExtreme's XMLA example](https://js.devexpress.com/React/Demos/WidgetsGallery/Demo/PivotGrid/OLAPDataSource/). Bring a calculated measure and a hierarchy from the real cube. A flat CSV test won't tell you whether drill-down preserves those calculations.
 - **For an existing WebDataRocks installation**, [Flexmonster supports server connections](https://www.webdatarocks.com/doc/js/more-features/) as well as local files. Moving to a larger local file still leaves aggregation and memory use in the browser.
+
+### What happens when someone opens a total?
+
+For a 10,000-ticket report, ask each implementation for **all 3,333 Billing tickets**. Count the records returned, then check whether the manager can find T100011. A detailed view that stops after the first page can pass a visual review and still miss that ticket.
+
+| Component | How the user gets to the records | Integration detail to test |
+| --- | --- | --- |
+| [RevoGrid Pivot](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) | Choose **Drill Through** from the value cell's context menu. The read-only detail grid has its own filters and sorting. | Sort by duration in the dialog and confirm the parent report stays in its original order. In remote mode, authorize detail fields separately from totals. |
+| [Flexmonster](https://www.flexmonster.com/doc/implement-custom-data-source-api) | The custom data source API can query the records behind the cell. | If you set `drillThroughMaxRows`, check the limit sent to the backend before treating the returned rows as a complete list. |
+| [Syncfusion React Pivot Table](https://ej2.syncfusion.com/react/documentation/pivotview/drill-through) | Double-click a value to open the records in a grid. | Enable `allowDrillThrough` and inject the `DrillThrough` service. Check which columns appear in the dialog. |
+| [DevExtreme PivotGrid](https://js.devexpress.com/React/Documentation/ApiReference/Data_Layer/PivotGridDataSource/Methods/) | Your application can display the data source returned by `createDrillDownDataSource`. | Pass the row and column paths for the selected cell. Check `maxRowCount` and paging before exporting records. |
+
+There is a separate risk when users put too many fields on columns. With 40 agents, 12 months and three measures, a dense result can have **1,440 value columns** before totals. Even a small input can produce an awkward report. [AG Grid](https://www.ag-grid.com/javascript-data-grid/pivoting-result-columns/) exposes `pivotMaxGeneratedColumns` and an event when generation exceeds the limit. Give users a way to move Agent to rows or narrow the date range without losing their other settings.
 
 ## How many rows fit in WebDataRocks? {#ticket-test}
 
@@ -91,6 +105,41 @@ Yes, for these tickets. When we served the two 25,000-row files locally, WebData
 [WebDataRocks suggests trying CSV](https://www.webdatarocks.com/question/what-if-my-data-is-largernthan-1mb/) because it writes the field names once. Our CSV has a header, CRLF line endings and no byte order mark. The sample values need no quoting. Use a CSV writer for real text fields and check that IDs with leading zeros stay intact.
 
 The three-row summary also gives **249,988 minutes**. The smallest version answers the manager’s first question. To answer the second, your application needs another way to look up tickets.
+
+## Can a free pivot library reproduce the result? {#nine-inputs}
+
+Yes. We ran each ticket count with notes, without notes and as three queue totals. RevoGrid's headless controller in Node.js and [PivotTable.js 2.23.0](https://github.com/nicolaskruchten/pivottable/blob/v2.23.0/dist/pivot.js) in Chromium agreed on all three queues and the grand total in **nine out of nine cases**. We also checked the grand total rendered by PivotTable.js and compared every Billing record it returned with the corresponding input row.
+
+| Tickets | Access minutes | Billing minutes | Orders minutes | Total minutes | Billing records before grouping |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2,500 | 8,337 | 8,327 | 8,324 | 24,988 | 833 |
+| 10,000 | 33,335 | 33,330 | 33,330 | 99,995 | 3,333 |
+| 25,000 | 83,335 | 83,329 | 83,324 | 249,988 | 8,333 |
+
+With **Queue totals only**, PivotTable.js returned one Billing row at every size. Its minutes were correct, but the row had no ticket ID. RevoGrid's demo hides the ticket inspector for that input. If your application already has a ticket search screen, linking to it with the current filters may be all you need.
+
+To repeat the free-library check, load jQuery 3.7.1 and PivotTable.js 2.23.0 in a browser. Pass the parsed JSON download to this function. This uses the calculation API, so you can leave the drag-and-drop controls out of the test.
+
+```js
+function inspectBilling(records) {
+  const { PivotData, aggregators } = jQuery.pivotUtilities;
+  const pivot = new PivotData(records, {
+    rows: ['Queue'],
+    cols: [],
+    vals: ['Minutes'],
+    aggregator: aggregators.Sum(['Minutes']),
+  });
+  const billing = [];
+  pivot.forEachMatchingRecord({ Queue: 'Billing' }, row => billing.push(row));
+  return {
+    minutes: pivot.getAggregator(['Billing'], []).value(),
+    total: pivot.getAggregator([], []).value(),
+    billing,
+  };
+}
+```
+
+This checks local sums and record identity. It leaves out saved layouts, remote queries and interactive performance. If sums are all you need, the free library passed. The reason to evaluate RevoGrid here is the work that follows the calculation, particularly a configurable detail grid and server-backed queries.
 
 ## Run the same report in WebDataRocks {#same-report}
 
@@ -159,6 +208,8 @@ If you summarize upstream, send both the sum and the count, then divide after re
 
 ## How to migrate a saved WebDataRocks report
 
+Capture the current report with [WebDataRocks getReport](https://www.webdatarocks.com/api/getreport/). For a migration audit, use `pivot.getReport({ withDefaults: true, withGlobals: true })`. Both options default to false. Recording them helps you spot settings inherited from the host application that a saved slice alone could miss. Check the report for embedded data and private source URLs before sharing it.
+
 Keep one saved layout, a fixed input file and its expected output together. Include a filtered report with an expanded group and a calculated measure. That gives you a way to distinguish a changed calculation from a lost display setting.
 
 ### Preserve existing layouts with Flexmonster
@@ -211,6 +262,8 @@ async function queueMinutes(source) {
 
 With the [Pivot package installed](/trial), pass the parsed **Tickets without notes** JSON to `await queueMinutes(tickets)`. Inspect `model.source` for the queue rows and `model.pinnedBottomSource` for the total, where `model` is the returned value. The demo reads the generated column property for Minutes. Hard-coding its position would break when someone rearranges the measures.
 
+When the numbers match, save the **RevoGrid** report definition separately from the input rows. The [portable report API](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications) supports `serializePivotReport` and `parsePivotReport`. These operate on RevoGrid documents. Map the original WebDataRocks fields first. Reopen the saved definition against a fresh data source and verify the filter, measure and sort order. A screenshot of yesterday's result can't catch a broken field mapping.
+
 ### Connect a total to the right tickets
 
 For a year of history, let the database calculate the totals. A [server-side Pivot query](/blog/server-side-javascript-pivot-sql) can return the visible groups and totals for the entire filtered selection. When the manager opens Billing, a [drill-through request](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) needs the same date range, queue, permissions and any column filters. If the cell is **Billing × March**, a query for all Billing tickets will look plausible and return the wrong records.
@@ -221,9 +274,18 @@ Use the same data snapshot for both requests when the figures must reconcile. Ot
 
 No. RevoGrid Core is MIT-licensed. Pivot requires [Pro Advanced or Enterprise](/pricing) in production. As of December 2026, Pro Advanced lists at **$499 per developer per year**. A three-developer team would budget $1,497 a year at list price. The [30-day trial](/trial) lets you evaluate it first.
 
-WebDataRocks is [free for commercial and noncommercial projects](https://www.webdatarocks.com/webdatarocks-vs-10-alternatives-choosing-a-javascript-pivot-table-component/) under its own [end user license agreement](https://www.webdatarocks.com/license-agreement/). Review its distribution conditions, end-user acceptance requirements and branding provisions before embedding it in a customer-facing product.
+[WebDataRocks grants a free license](https://www.webdatarocks.com/license-agreement/) under its own terms. For a customer-facing app, review section 4 with the people responsible for onboarding and design. It covers getting the agreement to end users and obtaining acceptance, preserving visible notices and keeping the built-in size restriction intact.
 
-For a free alternative with an MIT license, start with PivotTable.js. For a wider survey including spreadsheet components, see our [JavaScript pivot table comparison](/blog/best-js-pivot-in-2026).
+### How to compare licensing costs
+
+Use the same deployment in each quote. Three people building an internal dashboard and three people shipping software to customer servers can face different terms.
+
+- [Flexmonster](https://www.flexmonster.com/pricing/) separates internal use, multi-tenant SaaS and OEM distribution. Request the price for the way customers actually receive your product.
+- [AG Grid](https://www.ag-grid.com/license-pricing/) puts pivoting in Enterprise. For [DevExtreme](https://js.devexpress.com/Buy/), check how many developers already have a subscription covering PivotGrid. Count the additional seats needed for this project.
+- [Syncfusion's Community License](https://www.syncfusion.com/products/communitylicense) lists three thresholds for companies and individuals. Annual gross revenue must be below $1 million, with at most five developers and ten employees in total. Check eligibility for the whole organization.
+- **PivotTable.js** uses MIT and **Perspective** uses Apache 2.0. Include the engineering time to connect the ticket inspector, persist layouts and maintain exports when comparing them with a commercial component.
+
+For a wider survey including spreadsheet components, see our [JavaScript pivot table comparison](/blog/best-js-pivot-in-2026).
 
 ## A practical test before you switch
 
