@@ -1,11 +1,12 @@
 ---
 title: Best JavaScript Reporting Libraries in 2027
-description: "Compare ActiveReportsJS, Bold Reports, Stimulsoft Reports.JS, pdfmake and RevoGrid Pivot. Reconcile a filtered CSV, a printable statement and a PDF."
+description: "Compare 15 JavaScript reporting tools for interactive analysis, report design, PDF and Excel. Try RevoGrid Pivot and reconcile CSV, XLSX and print totals."
 date: 2026-12-27
+dateModified: 2026-12-29
 author: RevoGrid Team
 category: Pivot
 cardTitle: JavaScript reporting libraries compared
-excerpt: Check one parcel bill in a drill-down grid and a printable statement, then choose a designer, PDF library or analytical component.
+excerpt: Compare 15 reporting tools. Try a filtered CSV, a Pivot workbook and a printable bill on the same parcel data.
 demoUrl: "#parcel-billing"
 tags:
   - JavaScript reporting
@@ -18,23 +19,34 @@ outline: deep
 ---
 
 <script setup>
+import pivotUrl from './best-javascript-reporting-libraries/parcel-pivot.mjs?url&no-inline'
 import statementUrl from './best-javascript-reporting-libraries/statement.mjs?url&no-inline'
 import ParcelReport from './best-javascript-reporting-libraries/ParcelReport.vue'
 </script>
 
 # Best JavaScript Reporting Libraries in 2027
 
-For a PDF that developers maintain in code, start with **pdfmake**. If business users need to move fields and change page layouts, shortlist **ActiveReportsJS** for fixed forms, **Bold Reports** for existing RDL files, or **Stimulsoft Reports.JS** for a template you also render in Node.js. Choose **RevoGrid Pivot** when the user needs to investigate a number and regroup the records behind it.
+A customer disputes an Express shipment on a **$180** bill. The carrier issues a $24 credit, bringing the balance to **$156**. The operator filters the report to Express and sees **$81**. Now the customer asks for a copy of the revised bill. What should the **Export** button send?
 
-A parcel carrier needs both a customer statement and a way to investigate disputed charges. An operator filters the screen to Express shipments and sees **$81**. The customer owes **$156**. Which number should the download contain?
+We'd give the operator three buttons. One downloads the four Express entries behind the dispute. Another breaks down the entire bill by team and service in Excel. The third prints the revised statement. Each uses the same charges, but only the first should inherit the screen filter.
 
-We make RevoGrid. We checked the product documentation on December 27, 2026. The interactive example uses RevoGrid Core and browser printing. We generated the [sample PDF](/blog/reporting-libraries/parcel.pdf) with pdfmake 0.3.9. The other screenshots show each product’s own demo, so you can see what the user works with. We didn’t run a performance comparison.
+## Which JavaScript reporting library should you choose?
+
+| What your user needs to do | Our first choice | When we'd switch |
+| --- | --- | --- |
+| Investigate totals inside a business app | [RevoGrid Pivot](#pivot) for drill-through, saved reports and a headless workbook job | [AG Grid Enterprise or Flexmonster](#analytics) if you already use AG Grid or want a dedicated pivot workspace |
+| Move fields on an invoice without a release | [ActiveReportsJS](#active) for fixed pages in the browser | [Bold Reports](#bold) for RDL files or [Stimulsoft](#stimulsoft) for a shared browser and Node.js template |
+| Generate PDFs from code | [pdfmake](#pdfmake) for a document with tables, text and totals | [AutoTable or Puppeteer](#pdf-options) for wide tables or existing print CSS |
+| Deliver a workbook finance can modify | [ExcelJS](#excel) for a custom workbook | [RevoGrid Pivot](#pivot) if the workbook should follow the analyst's layout |
+| Share a dashboard across products | [Metabase](#analytics) for centrally managed BI | An embedded grid if investigating an exception leads straight to an action in your app |
+
+We make RevoGrid. We selected 15 tools and platforms by who can change the report, where it runs and what the recipient gets. We checked the documentation on December 29, 2026. We ran the parcel example with RevoGrid Core 4.35.0, Pivot 4.13.4 (trial), pdfmake 0.3.9 and ExcelJS 4.4.0 as a workbook reader. The other comparisons use vendor documentation and demos. We didn't benchmark performance or score products we hadn't run.
 
 ## Try an interactive billing report and print the statement {#parcel-billing}
 
 1. Select **Express**. Three shipments total $105.
 2. Apply the **$24 credit** for S-204. The original charge stays on the bill. A separate line, C-204, reverses it.
-3. Leave Express selected. Download the **Express CSV** and the **printable HTML**. Open the HTML in a browser and choose Print to see the page breaks.
+3. Leave Express selected. Download the **Express CSV**, **all services XLSX** and **printable HTML**. Open the HTML in a browser and choose Print to see the page breaks.
 
 <ParcelReport />
 
@@ -58,23 +70,90 @@ Switch **Group by** to **Team**. Retail should show $64.50 and Wholesale $91.50.
 
 In a real application, let the server identify the account, check the user’s access and load the approved charges for the billing period. Use that authorized snapshot for the statement. Apply the operator’s optional filters to a separate detail view. Even an export of every matching server row can still omit Ground if the query includes an Express filter.
 
-The demo uses [RevoGrid Core](/guide/) for the read-only detail grid. The example code groups the rows, sums integer cents, exports the selected details and creates a standalone HTML document with four short lines per page. Your browser handles printing. A production template has to handle long descriptions, different fonts and variable row heights.
+The demo uses [RevoGrid Core](/guide/) for the read-only detail grid. The workbook uses RevoGrid Pivot. The example code groups the detail rows, sums integer cents, exports the selected details and creates a standalone HTML document with four short lines per page. Your browser handles printing. A production template has to handle long descriptions, different fonts and variable row heights.
 
 [Read the demo source](https://github.com/revolist/revogrid-docs/tree/main/blog/best-javascript-reporting-libraries) to see how the statement keeps its own list of charges.
 
-## Compare JavaScript reporting libraries by deployment and workflow
+## RevoGrid Pivot for interactive reporting and Excel exports {#pivot}
 
-| Start with | Who changes the report? | Where it runs | Example outputs |
-| --- | --- | --- | --- |
-| [ActiveReportsJS](#active) | An author positions fields in a visual designer | Browser designer and viewer | [PDF, HTML, XLSX, CSV](https://developer.mescius.com/activereportsjs) |
-| [Bold Reports](#bold) | A team maintains Report Definition Language (RDL) templates | Browser viewer with a processing service | [PDF, Excel, CSV, Word, PowerPoint, HTML](https://help.boldreports.com/embedded-reporting/javascript-reporting/report-viewer/) |
-| [Stimulsoft Reports.JS](#stimulsoft) | Authors share a template across previews and batch jobs | Browser or Node.js | [PDF, Excel, Word, HTML, SVG](https://www.stimulsoft.com/en/products/reports-js) |
-| [pdfmake](#pdfmake) | A developer changes the document definition | Browser or Node.js | PDF |
-| [RevoGrid Pivot](#pivot) | Analysts regroup measures and inspect source records | Browser or headless engine, with a backend for complete remote exports | [CSV and XLSX](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) |
+The customer asks why Retail still owes money for Express after the credit. Grouping by team gives you $64.50 for Retail. Grouping by service gives you $81 for Express. Neither tells you how much of one belongs to the other.
 
-**Can the report run entirely in the browser?** For data already available to the client, try ActiveReportsJS or [Stimulsoft’s browser PDF workflow](https://www.stimulsoft.com/en/samples/reports-js/javascript/showing-a-report-as-pdf) for visual templates. Use pdfmake for a coded PDF. Bold Reports calls a processing service.
+With the credit applied, select **Download all services XLSX** in the [parcel demo](#parcel-billing). The worksheet stores integer cents. Here are the same values in dollars.
 
-**Who runs the monthly job?** For the Node.js examples, your application schedules delivery, retries failures and archives each statement. If you already have a report server, check its scheduling and distribution features before building a worker. For a spreadsheet export, open the result and confirm the amount column contains numbers a recipient can sum.
+| Team | Express | Ground | Total |
+| --- | ---: | ---: | ---: |
+| Retail | $36.00 | $28.50 | $64.50 |
+| Wholesale | $45.00 | $46.50 | $91.50 |
+| **Total** | **$81.00** | **$75.00** | **$156.00** |
+
+Retail Express is the cell to investigate. Its three records are S-201 ($36), S-204 ($24) and C-204 (−$24). Only S-201 remains payable. Remove the credit and download again. That cell rises to $60, Wholesale stays at $91.50 and the bill returns to $180.
+
+This is where we'd choose [RevoGrid Pivot](/pivot/). An analyst can move dimensions, [drill through a value](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) to its records and [save the layout](https://pro.rv-grid.com/guides/pivot/concepts/report-persistence/) for next month. Your application can open the shipment or initiate a dispute using its ID. The downloaded XLSX contains the resulting values. To change the grouping, return to the app.
+
+<figure class="report-example">
+  <img src="/blog/reporting-libraries/revogrid-pivot.webp" width="1110" height="441" loading="lazy" decoding="async" alt="RevoGrid Pivot groups gross profit by product category and year with a grand total row" />
+  <figcaption>The financial analysis demo lets an analyst switch measures and inspect category totals. <a href="/demo/pivot-financial">Explore the Pivot demo →</a></figcaption>
+</figure>
+
+### How the same report runs without a grid
+
+The workbook button loads the [headless Pivot engine](https://pro.rv-grid.com/guides/pivot/headless/) on demand. It passes every charge in the current bill to the engine, including the credit when selected. The Express button only changes the detail grid and CSV. You can run the same module in a Node.js worker at month end.
+
+<<< ./best-javascript-reporting-libraries/parcel-pivot.mjs
+
+To reproduce the workbook with Node.js 24.13 or later, run `npm ci` in the [trial example project](https://github.com/revolist/revogrid-docs/tree/main/examples/pivot-workflows) or use a [licensed installation](https://pro.rv-grid.com/guides/installation/). Save <a :href="statementUrl" download="statement.mjs">statement.mjs</a> and <a :href="pivotUrl" download="parcel-pivot.mjs">parcel-pivot.mjs</a> alongside the following file, `run.mjs`, and run `node run.mjs` in the project.
+
+```js
+import { writeFile } from 'node:fs/promises'
+import { charges, credit } from './statement.mjs'
+import { parcelWorkbook } from './parcel-pivot.mjs'
+
+await writeFile('parcel.xlsx', await parcelWorkbook([...charges, credit]))
+```
+
+For a job that also writes CSV, printable HTML and report JSON, see [headless Pivot in Node.js](/blog/headless-pivot-nodejs).
+
+A saved layout answers “How did we group the data?” Reopening it against today's records can change yesterday's figures. To reproduce an issued statement, store the approved data revision and template version, or archive the issued file.
+
+### Which RevoGrid export should you use?
+
+| Requested file | Use | What to watch for |
+| --- | --- | --- |
+| Details currently under review | [Core CSV](/guide/) or the separate [pdfmake add-on](/guide/pdf-export) | The PDF add-on follows visible columns and excludes filtered-out rows. The example writes its own CSV to keep cents numeric. |
+| A printout of an analysis | [Pivot print table](https://pro.rv-grid.com/guides/pivot/concepts/print-report/) | The result is HTML. Your app handles printing or PDF conversion. |
+| A workbook of loaded results | [Pivot XLSX](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) | A remote report may have loaded only one window of rows. |
+| Every matching group on the server | [Complete remote export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) | The backend must support full export. An active Express filter still excludes Ground. |
+
+For a customer invoice, start a separate request for the approved account and period. Even a successful export of every filtered group can be $75 short.
+
+## RevoGrid vs AG Grid, Flexmonster, Syncfusion and Metabase {#analytics}
+
+Ask an analyst to save the team-by-service report, reopen it next month and explain a change in one cell. The important difference is how much of that workflow your team wants to own.
+
+| Tool | Where it fits | What to test |
+| --- | --- | --- |
+| [RevoGrid Pivot](/pivot/javascript-pivot-table) | Your product owns the shipment screen and needs both interactive analysis and scheduled workbooks | Run the same report definition in the app and a worker. Compare totals after changing the data revision. |
+| [AG Grid Enterprise](https://www.ag-grid.com/javascript-data-grid/integrated-charts-pivot-chart/) | You already use AG Grid and want pivot charts that follow group expansion | Restore [grid state](https://www.ag-grid.com/javascript-data-grid/grid-state/) and inspect the [Excel export](https://www.ag-grid.com/javascript-data-grid/excel-export/). Pivot charts use the pivot data as a whole, so check whether users need a custom range. |
+| [Flexmonster](https://www.flexmonster.com/api/report-object/) | Analysts want a dedicated pivot workspace with a field list, calculations and formatting | Inspect the saved report's data source and slice. [Excel and CSV from chart view](https://www.flexmonster.com/doc/export-report/) export grid data. Choose an image or PDF to preserve the chart. |
+| [Syncfusion EJ2 PivotView](https://ej2.syncfusion.com/javascript/documentation/pivotview/tool-bar) | You want a toolbar for switching between table and chart views and managing named reports | Connect the save and load events to your storage. Reopen two users' reports with the same name. |
+| [Metabase](https://www.metabase.com/docs/latest/embedding/guest-embedding) | A BI team maintains dashboards that several applications embed | Guest embeds limit drill-through. Check the embedding plan and test whether a [dashboard PDF](https://www.metabase.com/docs/latest/questions/exporting-results) showing charts will satisfy someone expecting underlying transactions. |
+
+If you already pay for AG Grid Enterprise and only need a pivot chart, try that first. If your biggest requirement is a reusable report definition shared by an in-app grid and Node.js, we'd start with RevoGrid. For a deeper comparison of analytical engines, see our [JavaScript pivot table guide](/blog/best-js-pivot-in-2026).
+
+## JavaScript report designers compared by deployment
+
+A browser editor tells you where authors move fields. Ask where the template is processed, who supplies the data and which service generates a PDF when nobody has a browser open.
+
+| Designer | Processing model | Reason to shortlist |
+| --- | --- | --- |
+| [ActiveReportsJS](#active) | Client-side JavaScript | Fixed forms, continuous reports and browser authoring |
+| [Bold Reports](#bold) | Web API or existing Bold Reports server | RDL assets and SSRS workflows |
+| [Stimulsoft Reports.JS](#stimulsoft) | Browser or Node.js | Share templates between preview and batch jobs |
+| [Telerik Reporting](https://www.telerik.com/products/reporting/documentation/designing-reports/report-designer-tools/web-report-designer/overview) | Browser designer backed by a dedicated ASP.NET REST service | A .NET team wants the service to manage report storage and rendering |
+| [DevExpress Reporting](https://docs.devexpress.com/XtraReports/401256/web-reporting/knockout-reporting/report-designer/report-designer-integration-with-npm-yarn) | JavaScript client with a .NET reporting backend | A DevExpress application needs an embedded end-user designer |
+| [FastReport Online Designer](https://www.fast-report.com/products/online-designer) | Browser editor paired with WebReport for .NET or VCL | Existing FastReport templates and infrastructure |
+
+For an all-JavaScript deployment, narrow the list to ActiveReportsJS and Stimulsoft first. Browser rendering still needs a safe data source. For example, Stimulsoft documents a [server adapter for SQL](https://www.stimulsoft.com/en/samples/reports-js/nodejs/starting-sql-adapters-from-the-http-server). For an existing .NET estate, take one production template through the service you already operate before switching engines.
 
 ### ActiveReportsJS for forms with fixed positions {#active}
 
@@ -108,6 +187,28 @@ A customer previews one statement online. At midnight a worker generates the mon
 </figure>
 
 Run the worker with the actual container fonts and locale. Check the last line on each page against the browser preview. Review the [developer licensing options](https://www.stimulsoft.com/en/online-store) with the team that will maintain those jobs.
+
+## PDF and Excel libraries for reports maintained in code
+
+If only developers change the template, start with the source format you already maintain. A ledger, a printable HTML page and an Excel workbook each have different layout rules.
+
+### jsPDF-AutoTable vs Puppeteer vs pdfmake {#pdf-options}
+
+| Library | Input and runtime | Best test on the parcel bill |
+| --- | --- | --- |
+| [jsPDF + AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable) | JavaScript rows or an HTML table in a jsPDF document | Add fuel, tax, weight and zone columns. Split the table horizontally and repeat the shipment ID on every page. |
+| [Puppeteer](https://pptr.dev/api/puppeteer.page.pdf) | A page rendered by a browser controlled from Node.js | Load the printable HTML from the demo. Check that print CSS produces two pages and that fonts and logos load before PDF generation. |
+| [pdfmake](https://github.com/bpampuch/pdfmake) | A JavaScript document definition in the browser or Node.js | Let the table flow across pages, repeat column headings and print one final balance. |
+
+AutoTable's `horizontalPageBreak` and `horizontalPageBreakRepeat` are useful when a landscape page still can't fit every column. Puppeteer makes sense if the HTML is already the approved layout and you can run a browser in the worker. Render a dedicated print page with the full statement. A virtualized grid may have only the rows in view mounted in the DOM.
+
+### ExcelJS for a workbook with formulas and multiple sheets {#excel}
+
+Suppose finance wants one sheet with raw charges and another with a reconciliation formula. [ExcelJS](https://github.com/exceljs/exceljs) lets you control the cell types, styles, formulas and worksheets. The [streaming writer](https://github.com/exceljs/exceljs#streaming-io) runs in Node.js. In the browser, plan for the whole workbook in memory.
+
+For the parcel workbook, sum cells B3 and C3 and compare the result with D3. The expected result is 6,450 cents. A string like `"$36.00"` can look right while contributing nothing to a spreadsheet sum. Check the cell types when reading the file back. If you write formulas with ExcelJS, supply cached results for readers that won't recalculate them.
+
+Use Pivot when users decide which dimensions belong on the axes. Use ExcelJS when finance specifies the exact workbook layout. For people who need to edit sheets inside the product, try the [RevoGrid workbook](/excel-data-grid).
 
 ### pdfmake for PDFs maintained in code {#pdfmake}
 
@@ -167,18 +268,11 @@ To force a page break, replace `[...charges, credit]` with `Array(10).fill(charg
 
 Next, add rows until the total lands alone on the next page. Decide whether to keep it with the last shipment or give it a separate summary section. A developer owns that decision each time the layout changes.
 
-### RevoGrid Pivot for investigating a number {#pivot}
+## What belongs in the cost comparison?
 
-If the operations team regularly asks new questions, a fixed list of report parameters may become expensive to maintain. With [RevoGrid Pivot](/pivot/), a user can regroup charges by service or team and [drill through a value](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) to its source records. The [Pro Advanced Pivot plugin](/pricing) handles report interactions that the small Core example above implements by hand.
+For an open-source starting point, [RevoGrid Core](https://github.com/revolist/revogrid), [pdfmake](https://github.com/bpampuch/pdfmake) and [ExcelJS](https://github.com/exceljs/exceljs) are MIT-licensed. Core covers the detail grid in this example. The Pivot workbook uses Pro Advanced. [Puppeteer](https://github.com/puppeteer/puppeteer) uses Apache 2.0 and adds a browser to your deployment.
 
-<figure class="report-example">
-  <img src="/blog/reporting-libraries/revogrid-pivot.webp" width="1110" height="441" loading="lazy" decoding="async" alt="RevoGrid Pivot groups gross profit by product category and year with a grand total row" />
-  <figcaption>The financial analysis demo lets an analyst switch measures and inspect category totals. <a href="/demo/pivot-financial">Explore the Pivot demo →</a></figcaption>
-</figure>
-
-Check what “full export” means before using it for billing. The [local CSV and XLSX writers](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) export the loaded report, which may contain only one window of server data. With backend support, `pivot.exportFullReport('xlsx', options)` fetches the complete **filtered** report. An Express filter still excludes Ground. Generate the statement from the account’s approved charges for the billing period, independently of the analyst’s filters.
-
-For a closer look at analytical components, see the [JavaScript pivot table comparison](/blog/best-js-pivot-in-2026).
+For commercial products, ask vendors to quote the same setup. Give them the developer count, number of report authors, staging and production hosts, customer-facing deployments and unattended workers. Ask whether customers can edit templates and whether a second deployment needs its own key. Include the engineering time to maintain fonts, retries, storage and delivery in both estimates.
 
 ## How to test a reporting library before buying
 

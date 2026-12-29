@@ -1,3 +1,4 @@
+import { Workbook } from 'exceljs';
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -41,6 +42,23 @@ test('a service filter never narrows the printed statement', async ({
     'S-205,Wholesale,Express,4500',
     'C-204,Retail,Express,-2400',
   ]);
+  async function workbookRows() {
+    const download = page.waitForEvent('download');
+    await lab.getByRole('button', { name: 'Download all services XLSX' }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('parcel-all-services.xlsx');
+    const workbook = new Workbook();
+    await workbook.xlsx.readFile(await file.path());
+    const sheet = workbook.worksheets[0];
+    return [3, 4, 5].map((row) =>
+      [1, 2, 3, 4].map((col) => sheet.getCell(row, col).value),
+    );
+  }
+  expect(await workbookRows()).toEqual([
+    ['Retail', 3600, 2850, 6450],
+    ['Wholesale', 4500, 4650, 9150],
+    ['Grand Total', 8100, 7500, 15600],
+  ]);
   const pending = page.waitForEvent('download');
   await lab.getByRole('button', { name: 'Download printable HTML' }).click();
   const file = await pending;
@@ -77,6 +95,11 @@ test('a service filter never narrows the printed statement', async ({
   expect(
     retail.reduce((sum, line) => sum + Number(line.split(',')[3]), 0),
   ).toBe(8850);
+  expect(await workbookRows()).toEqual([
+    ['Retail', 6000, 2850, 8850],
+    ['Wholesale', 4500, 4650, 9150],
+    ['Grand Total', 10500, 7500, 18000],
+  ]);
   const reversed = page.waitForEvent('download');
   await lab.getByRole('button', { name: 'Download printable HTML' }).click();
   const original = await readFile(await (await reversed).path(), 'utf8');

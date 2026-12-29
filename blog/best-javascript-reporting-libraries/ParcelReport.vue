@@ -85,6 +85,28 @@ function downloadDetails() {
   );
 }
 
+const building = ref(false);
+const workbookFailed = ref(false);
+async function downloadWorkbook() {
+  building.value = true;
+  workbookFailed.value = false;
+  const snapshot = rows.value;
+  try {
+    const { parcelWorkbook } = await import('./parcel-pivot.mjs');
+    const bytes = await parcelWorkbook(snapshot);
+    if (!host.value) return;
+    download(
+      'parcel-all-services.xlsx',
+      bytes,
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+    );
+  } catch {
+    workbookFailed.value = true;
+  } finally {
+    building.value = false;
+  }
+}
+
 function downloadStatement() {
   download(
     'parcel-statement.html',
@@ -99,7 +121,7 @@ function downloadStatement() {
     <header>
       <strong>Parcel charges</strong>
       <label
-        ><input v-model="withCredit" type="checkbox" /> Apply $24 credit for
+        ><input v-model="withCredit" :disabled="building" type="checkbox" /> Apply $24 credit for
         S-204</label
       >
     </header>
@@ -140,10 +162,16 @@ function downloadStatement() {
         >Full statement · {{ rows.length }} lines ·
         <strong>{{ money(total(rows)) }}</strong></span
       >
+      <button type="button" :disabled="building" @click="downloadWorkbook">
+        {{ building ? 'Building workbook…' : 'Download all services XLSX' }}
+      </button>
       <button type="button" @click="downloadStatement">
         Download printable HTML
       </button>
     </footer>
+    <p v-if="workbookFailed" role="alert">
+      Workbook generation failed. Try again or download the printable statement.
+    </p>
   </section>
 </template>
 
