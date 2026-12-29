@@ -1,12 +1,12 @@
 ---
 title: Best JavaScript Reporting Libraries in 2027
-description: "Compare 15 JavaScript reporting tools for interactive analysis, report design, PDF and Excel. Try RevoGrid Pivot and reconcile CSV, XLSX and print totals."
+description: "Compare 17 JavaScript reporting tools for interactive analysis, report design, PDF and Excel. Try RevoGrid Pivot and reconcile CSV, XLSX and print totals."
 date: 2026-12-27
 dateModified: 2026-12-29
 author: RevoGrid Team
 category: Pivot
 cardTitle: JavaScript reporting libraries compared
-excerpt: Compare 15 reporting tools. Try a filtered CSV, a Pivot workbook and a printable bill on the same parcel data.
+excerpt: Compare 17 reporting tools. Try a filtered CSV, a Pivot workbook and a printable bill on the same parcel data.
 demoUrl: "#parcel-billing"
 tags:
   - JavaScript reporting
@@ -19,6 +19,7 @@ outline: deep
 ---
 
 <script setup>
+import pdfComparisonUrl from './best-javascript-reporting-libraries/compare-pdf.mjs?url&no-inline'
 import pivotUrl from './best-javascript-reporting-libraries/parcel-pivot.mjs?url&no-inline'
 import statementUrl from './best-javascript-reporting-libraries/statement.mjs?url&no-inline'
 import ParcelReport from './best-javascript-reporting-libraries/ParcelReport.vue'
@@ -37,10 +38,10 @@ We'd give the operator three buttons. One downloads the four Express entries beh
 | Investigate totals inside a business app | [RevoGrid Pivot](#pivot) for drill-through, saved reports and a headless workbook job | [AG Grid Enterprise or Flexmonster](#analytics) if you already use AG Grid or want a dedicated pivot workspace |
 | Move fields on an invoice without a release | [ActiveReportsJS](#active) for fixed pages in the browser | [Bold Reports](#bold) for RDL files or [Stimulsoft](#stimulsoft) for a shared browser and Node.js template |
 | Generate PDFs from code | [pdfmake](#pdfmake) for a document with tables, text and totals | [AutoTable or Puppeteer](#pdf-options) for wide tables or existing print CSS |
-| Deliver a workbook finance can modify | [ExcelJS](#excel) for a custom workbook | [RevoGrid Pivot](#pivot) if the workbook should follow the analyst's layout |
+| Deliver a workbook finance can modify | [ExcelJS](#excel) for a custom workbook | [Syncfusion PivotView](#analytics) if recipients must rearrange a native Excel PivotTable |
 | Share a dashboard across products | [Metabase](#analytics) for centrally managed BI | An embedded grid if investigating an exception leads straight to an action in your app |
 
-We make RevoGrid. We selected 15 tools and platforms by who can change the report, where it runs and what the recipient gets. We checked the documentation on December 29, 2026. We ran the parcel example with RevoGrid Core 4.35.0, Pivot 4.13.4 (trial), pdfmake 0.3.9 and ExcelJS 4.4.0 as a workbook reader. The other comparisons use vendor documentation and demos. We didn't benchmark performance or score products we hadn't run.
+We make RevoGrid. We selected 17 tools and platforms by who can change the report, where it runs and what the recipient gets. We checked the documentation on December 29, 2026. We ran the parcel example with RevoGrid Core 4.35.0, Pivot 4.13.4 (trial) and ExcelJS 4.4.0 as a workbook reader. We also [rendered three PDFs](#pdf-results) from the same eight entries. The other comparisons use vendor documentation and demos. We didn't benchmark performance or score products we hadn't run.
 
 ## Try an interactive billing report and print the statement {#parcel-billing}
 
@@ -88,7 +89,9 @@ With the credit applied, select **Download all services XLSX** in the [parcel de
 
 Retail Express is the cell to investigate. Its three records are S-201 ($36), S-204 ($24) and C-204 (−$24). Only S-201 remains payable. Remove the credit and download again. That cell rises to $60, Wholesale stays at $91.50 and the bill returns to $180.
 
-This is where we'd choose [RevoGrid Pivot](/pivot/). An analyst can move dimensions, [drill through a value](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) to its records and [save the layout](https://pro.rv-grid.com/guides/pivot/concepts/report-persistence/) for next month. Your application can open the shipment or initiate a dispute using its ID. The downloaded XLSX contains the resulting values. To change the grouping, return to the app.
+This is where we'd choose [RevoGrid Pivot](/pivot/). An analyst can move dimensions, [drill through a value](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) to its records and [save the layout](https://pro.rv-grid.com/guides/pivot/concepts/report-persistence/) for next month. Your application can open the shipment or initiate a dispute using its ID. For remote data, the provider has to support drill-through.
+
+**Can the recipient regroup this file in Excel?** We opened the parcel XLSX as a ZIP archive. It contains one worksheet with numeric results and no native PivotTable or pivot cache. The demo always exports teams by service. Its **Group by** control changes only the detail view. In a [full Pivot workspace](/demo/pivot-financial), analysts can rearrange fields in the app and export a fresh result.
 
 <figure class="report-example">
   <img src="/blog/reporting-libraries/revogrid-pivot.webp" width="1110" height="441" loading="lazy" decoding="async" alt="RevoGrid Pivot groups gross profit by product category and year with a grand total row" />
@@ -119,7 +122,7 @@ A saved layout answers “How did we group the data?” Reopening it against tod
 
 | Requested file | Use | What to watch for |
 | --- | --- | --- |
-| Details currently under review | [Core CSV](/guide/) or the separate [pdfmake add-on](/guide/pdf-export) | The PDF add-on follows visible columns and excludes filtered-out rows. The example writes its own CSV to keep cents numeric. |
+| Details currently under review | [Core CSV](/guide/export.plugin) or the separate [pdfmake add-on](/guide/pdf-export) | The PDF add-on follows visible columns and excludes filtered-out rows. The example writes its own CSV to keep cents numeric. |
 | A printout of an analysis | [Pivot print table](https://pro.rv-grid.com/guides/pivot/concepts/print-report/) | The result is HTML. Your app handles printing or PDF conversion. |
 | A workbook of loaded results | [Pivot XLSX](https://pro.rv-grid.com/guides/pivot/concepts/exporting-reports/) | A remote report may have loaded only one window of rows. |
 | Every matching group on the server | [Complete remote export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) | The backend must support full export. An active Express filter still excludes Ground. |
@@ -133,12 +136,14 @@ Ask an analyst to save the team-by-service report, reopen it next month and expl
 | Tool | Where it fits | What to test |
 | --- | --- | --- |
 | [RevoGrid Pivot](/pivot/javascript-pivot-table) | Your product owns the shipment screen and needs both interactive analysis and scheduled workbooks | Run the same report definition in the app and a worker. Compare totals after changing the data revision. |
-| [AG Grid Enterprise](https://www.ag-grid.com/javascript-data-grid/integrated-charts-pivot-chart/) | You already use AG Grid and want pivot charts that follow group expansion | Restore [grid state](https://www.ag-grid.com/javascript-data-grid/grid-state/) and inspect the [Excel export](https://www.ag-grid.com/javascript-data-grid/excel-export/). Pivot charts use the pivot data as a whole, so check whether users need a custom range. |
+| [AG Grid Enterprise](https://www.ag-grid.com/javascript-data-grid/integrated-charts-pivot-chart/) | You already use AG Grid and want pivot charts that follow group expansion | Save [grid state](https://www.ag-grid.com/javascript-data-grid/grid-state/) and [chart models](https://www.ag-grid.com/javascript-data-grid/integrated-charts-api-save-restore-charts/) separately. Restore both and expand Retail. Check whether the chart follows the groups you expect. |
 | [Flexmonster](https://www.flexmonster.com/api/report-object/) | Analysts want a dedicated pivot workspace with a field list, calculations and formatting | Inspect the saved report's data source and slice. [Excel and CSV from chart view](https://www.flexmonster.com/doc/export-report/) export grid data. Choose an image or PDF to preserve the chart. |
-| [Syncfusion EJ2 PivotView](https://ej2.syncfusion.com/javascript/documentation/pivotview/tool-bar) | You want a toolbar for switching between table and chart views and managing named reports | Connect the save and load events to your storage. Reopen two users' reports with the same name. |
+| [Syncfusion EJ2 PivotView](https://ej2.syncfusion.com/javascript/documentation/pivotview/tool-bar) | Finance needs to keep pivoting in Excel and you can deploy a [server-side engine](https://ej2.syncfusion.com/javascript/documentation/pivotview/server-side-pivot-engine) | Use [exportAsPivot](https://ej2.syncfusion.com/javascript/demos/pivot-table/pivot-table-exporting/) and move Service from columns to rows in Excel. Check what source data the recipient can access. |
 | [Metabase](https://www.metabase.com/docs/latest/embedding/guest-embedding) | A BI team maintains dashboards that several applications embed | Guest embeds limit drill-through. Check the embedding plan and test whether a [dashboard PDF](https://www.metabase.com/docs/latest/questions/exporting-results) showing charts will satisfy someone expecting underlying transactions. |
 
-If you already pay for AG Grid Enterprise and only need a pivot chart, try that first. If your biggest requirement is a reusable report definition shared by an in-app grid and Node.js, we'd start with RevoGrid. For a deeper comparison of analytical engines, see our [JavaScript pivot table guide](/blog/best-js-pivot-in-2026).
+If you already pay for AG Grid Enterprise and only need a pivot chart, try that first. For scheduled workbooks the decision is different. [Flexmonster documents a Puppeteer workflow](https://www.flexmonster.com/doc/export-report/) that launches a headless browser. We generated the RevoGrid workbook directly in Node.js with the same module the demo loads. We'd choose RevoGrid for a worker that must run without Chrome. Your team still owns the job schedule, delivery and retries.
+
+For a deeper comparison of analytical engines, see our [JavaScript pivot table guide](/blog/best-js-pivot-in-2026).
 
 ## JavaScript report designers compared by deployment
 
@@ -152,6 +157,7 @@ A browser editor tells you where authors move fields. Ask where the template is 
 | [Telerik Reporting](https://www.telerik.com/products/reporting/documentation/designing-reports/report-designer-tools/web-report-designer/overview) | Browser designer backed by a dedicated ASP.NET REST service | A .NET team wants the service to manage report storage and rendering |
 | [DevExpress Reporting](https://docs.devexpress.com/XtraReports/401256/web-reporting/knockout-reporting/report-designer/report-designer-integration-with-npm-yarn) | JavaScript client with a .NET reporting backend | A DevExpress application needs an embedded end-user designer |
 | [FastReport Online Designer](https://www.fast-report.com/products/online-designer) | Browser editor paired with WebReport for .NET or VCL | Existing FastReport templates and infrastructure |
+| [ReportBro](https://github.com/jobsta/reportbro-designer) | JavaScript designer with a Python renderer | Python applications that need visual PDF and XLSX design. Compare [AGPL and commercial options](https://www.reportbro.com/pricing/index). |
 
 For an all-JavaScript deployment, narrow the list to ActiveReportsJS and Stimulsoft first. Browser rendering still needs a safe data source. For example, Stimulsoft documents a [server adapter for SQL](https://www.stimulsoft.com/en/samples/reports-js/nodejs/starting-sql-adapters-from-the-http-server). For an existing .NET estate, take one production template through the service you already operate before switching engines.
 
@@ -201,6 +207,31 @@ If only developers change the template, start with the source format you already
 | [pdfmake](https://github.com/bpampuch/pdfmake) | A JavaScript document definition in the browser or Node.js | Let the table flow across pages, repeat column headings and print one final balance. |
 
 AutoTable's `horizontalPageBreak` and `horizontalPageBreakRepeat` are useful when a landscape page still can't fit every column. Puppeteer makes sense if the HTML is already the approved layout and you can run a browser in the worker. Render a dedicated print page with the full statement. A virtualized grid may have only the rows in view mounted in the DOM.
+
+### What changed when we printed the same bill three ways? {#pdf-results}
+
+We gave each renderer the same seven shipments and one credit, chose A5 paper and extracted the text from each PDF. All three included eight detail lines, a negative $24 credit and a single $156 amount due. The page count followed our layout choices.
+
+| Open the actual PDF | Layout we supplied | Result |
+| --- | --- | --- |
+| [pdfmake 0.3.9](/blog/reporting-libraries/parcel.pdf) | A three-column table followed by a balance | One page. The total follows the final row. |
+| [jsPDF 4.2.1 + AutoTable 5.0.9](/blog/reporting-libraries/table.pdf) | Four columns including Team, with a last-page table footer | One page. The balance sits inside the table. |
+| [Puppeteer Core 24.40.0 + Chromium 147](/blog/reporting-libraries/print.pdf) | The demo's HTML with a CSS page break after four entries | Two pages. The printed subtotals are $90.50 and $65.50. |
+
+The distinction matters if a customer cites “page two” in a dispute. A newly generated PDF can have the right total but no second page. Archive the issued file if support needs to see exactly what the customer received.
+
+To reproduce the last two PDFs, save <a :href="pdfComparisonUrl" download="compare-pdf.mjs">compare-pdf.mjs</a> and <a :href="statementUrl" download="statement.mjs">statement.mjs</a> together. In a fresh Node.js project, set `CHROME_PATH` to your Chrome or Chromium executable. Puppeteer Core expects an installed browser.
+
+```sh
+npm install jspdf@4.2.1 jspdf-autotable@5.0.9 puppeteer-core@24.40.0
+node compare-pdf.mjs
+```
+
+### When to use jsreport instead of a PDF library
+
+If the carrier needs to manage templates, run scheduled jobs and expose a rendering API, look at [jsreport](https://jsreport.net/learn/get-started). Developers edit HTML and template expressions in a browser studio. A Node.js service renders the document, with [Chrome for PDF](https://jsreport.net/learn/chrome-pdf). Its [scheduler](https://jsreport.net/learn/scheduling) can run the monthly job. Test what happens when the same account is queued twice before connecting delivery.
+
+Count stored templates before budgeting. The [self-hosted free plan](https://www.jsreport.net/learn/faq) allows five stored templates. A complete template supplied inline to the render API is treated differently. That matters if every customer has a separate saved layout.
 
 ### ExcelJS for a workbook with formulas and multiple sheets {#excel}
 
@@ -271,6 +302,12 @@ Next, add rows until the total lands alone on the next page. Decide whether to k
 ## What belongs in the cost comparison?
 
 For an open-source starting point, [RevoGrid Core](https://github.com/revolist/revogrid), [pdfmake](https://github.com/bpampuch/pdfmake) and [ExcelJS](https://github.com/exceljs/exceljs) are MIT-licensed. Core covers the detail grid in this example. The Pivot workbook uses Pro Advanced. [Puppeteer](https://github.com/puppeteer/puppeteer) uses Apache 2.0 and adds a browser to your deployment.
+
+Three deployment choices can change the quote before you add a single user.
+
+- **Browser preview and overnight rendering.** [ActiveReportsJS](https://developer.mescius.com/activereportsjs/licensing) generally licenses client and server execution separately. Its unlimited-domain license covers both. List the production domains and the worker.
+- **Moving a small installation to Kubernetes.** [Bold Reports Community](https://www.boldreports.com/community-license/) has organization eligibility rules and covers one application. Check the hosting restrictions even if your team qualifies. Kubernetes and autoscaling require a paid plan.
+- **Letting customers design their own reports.** Show the vendor what customers can create, reuse and distribute. The [Stimulsoft developer agreement](https://www.stimulsoft.com/licenses/DLA-License.pdf) distinguishes a designer embedded in a business application from a standalone design product. Review [Telerik's redistribution terms](https://www.telerik.com/purchase/license-agreement/reporting-dlw-s) as well if your product exposes a designer.
 
 For commercial products, ask vendors to quote the same setup. Give them the developer count, number of report authors, staging and production hosts, customer-facing deployments and unattended workers. Ask whether customers can edit templates and whether a second deployment needs its own key. Include the engineering time to maintain fonts, retries, storage and delivery in both estimates.
 
