@@ -1,6 +1,6 @@
 ---
 title: Best JavaScript Spreadsheet Libraries in 2027
-description: "Compare nine JavaScript spreadsheet libraries for Excel editing, formulas and XLSX import and export. Test your importer with two downloadable workbooks."
+description: "Compare 10 JavaScript spreadsheet libraries for Excel editing, formulas and XLSX import and export. Test your importer with two downloadable workbooks."
 cardTitle: "JavaScript spreadsheet libraries compared"
 excerpt: "Choose an editor, calculation engine or file writer. Change the hours on a design quote and inspect the saved XLSX total."
 image: /blog/best-javascript-spreadsheet-libraries.png
@@ -27,7 +27,7 @@ A customer sends a quote in Excel. Your team changes the hours, checks the total
 
 One question can change that shortlist. **Who reads the exported file first?** A designer changes an estimate from eight hours to twelve at $90 per hour. After [recalculation in Excel](https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel), the quote shows $1,080. In manual mode the previous result can remain visible. A billing service reads $720 from the same file. [Try both files](#workbook-check) to see which amount your software reads.
 
-We build RevoGrid. We reviewed the vendors’ documentation on December 29, 2026. We chose tools that cover three jobs developers often bundle together when they ask for an Excel component. The comparison below describes documented capabilities. We ran the downloadable experiment with ExcelJS 4.4.0 and checked the files independently with openpyxl 3.1.5. We haven’t benchmarked the nine products against each other.
+We build RevoGrid. We reviewed the vendors’ documentation on December 29, 2026. We also [tested four versions of the same workbook](#measured-results) with RevoGrid Trial, ExcelJS and an older SheetJS CE build. The other recommendations come from documentation. We didn’t measure relative speed or rank products by feature count.
 
 ## Compare JavaScript spreadsheet libraries by workflow
 
@@ -40,6 +40,7 @@ We build RevoGrid. We reviewed the vendors’ documentation on December 29, 2026
 | Build a worksheet with custom cell controls | [Jspreadsheet](#jspreadsheet) | Check commercial parser, exporter and formula extensions separately from MIT CE. |
 | Paste and calculate ranges across linked grids | [Handsontable](#handsontable) | Commercial grid. Check XLSX entitlement and HyperFormula integration. |
 | Calculate formulas in an existing UI or Node.js | [HyperFormula](#hyperformula) | Headless engine. Version 4 requires a commercial key. Bring your own file adapter. |
+| Embed an open-source calculation engine in a browser | [IronCalc](#ironcalc) | MIT or Apache-2.0. Test the WebAssembly engine and XLSX package with your templates. |
 | Generate styled XLSX reports | [ExcelJS](#exceljs) | MIT. Your application supplies formula results. Streaming writer available in Node.js. |
 | Import Excel and other spreadsheet formats as data | [SheetJS CE](#sheetjs) | Apache-2.0. Reads formula expressions and stored results without recalculating them. |
 
@@ -54,6 +55,36 @@ Leave **Hours** at 12 and press Enter or select **Run XLSX check**. The browser 
 Download both files. Send the one with the old total to your importer first, then the updated file. Keep both out of Excel until you’ve read the results. If the importer returns **720 and 1080**, it reads the saved results. If it returns **1080 twice**, check whether it recalculates the formula or derives the amount from the inputs. If the total is blank, check whether it exposes formula cells separately.
 
 Now try **8 hours**. Both files should return $720. Testing only the original estimate would let a broken export pass.
+
+### What we measured in the exported files {#measured-results}
+
+**Opening a workbook can fix the number on screen and leave the old number in the file.** We saw that when we opened the stale quote in RevoGrid, selected the Quote tab and exported it without editing. The screen showed $1,080. A billing job reading the saved value would still see $720.
+
+We used Chromium with RevoGrid Core 4.35.0, `@revolist/rv-pro-trial` 4.13.4 and ExcelJS 4.4.0. We tested the two downloads above plus two controls. For one we omitted the formula’s `result` when writing the file. For the other we set both hours and result to zero. The download widget itself uses ExcelJS only.
+
+| Input file | ExcelJS `cell.result` on read | SheetJS CE 0.18.5 on read | RevoGrid display | Saved result after `exportBlob()` without edits |
+| --- | --- | --- | --- | --- |
+| 12 hours, old total | 720 | 720 | $1,080 | 720 |
+| 12 hours, updated total | 1080 | 1080 | $1,080 | 1080 |
+| 12 hours, no saved result | `undefined` | Cell omitted | $1,080 | Absent |
+| 0 hours, valid zero | 0 | 0 | $0 | 0 |
+
+Then we went back to Inputs in each of the two downloadable files, double-clicked the hours, typed **15**, pressed Enter, switched to Quote and exported again. **Both exports now held 1350.** We inspected the worksheet XML and read the files independently with [openpyxl 3.1.5](https://openpyxl.readthedocs.io/en/stable/tutorial.html) in formula and data-only modes. Both kept numeric hours, the cross-sheet expression and the dollar format. This tests one multiplication on one trial build. Repeat it with the version and formulas you ship.
+
+There’s a second trap in the zero-hour file. In [ExcelJS 4.4.0](https://github.com/exceljs/exceljs/blob/v4.4.0/lib/doc/cell.js#L749-L766), `cell.value.result` omitted the zero while `cell.result` returned it. The value getter copies only truthy fields. Here’s how to inspect a file without accidentally treating a free service as an unpriced one.
+
+```js
+async function readSavedQuote(file) {
+  const book = new ExcelJS.Workbook();
+  await book.xlsx.load(await file.arrayBuffer());
+  const total = book.getWorksheet('Quote')?.getCell('B2');
+  if (!total?.formula) throw new Error('Expected a formula in Quote!B2');
+  if (typeof total.result !== 'number') throw new Error('No numeric result');
+  return total.result;
+}
+```
+
+This checks for a number. It cannot tell whether that number is current. For this fixed template, compare it with hours times rate before billing. If customers write their own formulas, use a calculation engine that understands those expressions or flag the quote for review.
 
 ### Why can an XLSX formula return a stale result?
 
@@ -130,7 +161,7 @@ async function saveQuote() {
 }
 ```
 
-Open the updated 12-hour file from the [experiment](#workbook-check). Change the hours to 15 and press Enter before switching sheets. On `Quote`, check for $1,350. If a number looks wrong, use [formula auditing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/formula-auditing/) to trace its inputs. To keep revisions on the order, use `await editor.exportBlob()` and upload the blob with the order’s current revision. Call `editor.close()` after the save succeeds.
+Open the updated 12-hour file from the [experiment](#workbook-check). Change the hours to 15 and press Enter before switching sheets. On `Quote`, check for $1,350. If a number looks wrong, use [formula auditing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/formula-auditing/) to trace its inputs. To keep revisions on the order, use `await editor.exportBlob()` and upload the blob with the order’s current revision. After persistence succeeds, pass that same blob to `editor.markSaved(blob)` in the tested build. Check for newer unsaved edits before closing. For a user-initiated close, use `requestClose()` with a discard confirmation.
 
 **Check these limits with a real template.** The [workbook editor](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility) accepts up to 25 MiB compressed and 200,000 projected cells. A small compressed file can still exceed the cell limit. At least one worksheet must be visible. Only the leading cell of a merged range is editable.
 
@@ -147,6 +178,8 @@ Choose SpreadJS when estimators build their own templates, insert cost lines and
   <figcaption>SpreadJS TableSheet places a sortable supplier list inside a worksheet. <a href="https://developer.mescius.com/spreadjs/demos/features/table-sheet/overview/react">Open the SpreadJS demo →</a></figcaption>
 </figure>
 
+If an estimate includes charts, check a chart type the editor cannot draw. [SpreadJS v20](https://developer.mescius.com/spreadjs/docs/v20/features/Charts/preserve-unsupported-charts) converts unsupported charts to column charts by default. To preserve one for export, enable `sheet.charts.preserveUnsupportedChart(true)` on the relevant worksheet. Check the returned file in Excel even if every total matches.
+
 For a structural test, add a second cost line and sum both lines. Insert a third line between them. Export and inspect the formula range as well as the total. A correct cached number can hide a range that will break on the next edit.
 
 ### Univer {#univer}
@@ -157,6 +190,8 @@ Choose Univer when two people need to edit the same quote. The [Apache-2.0 core]
   <img src="/blog/univer-sheets-forecast.webp" alt="Univer Sheets dashboard with a highlighted APAC growth input and Q4 revenue forecast" width="1440" height="800" loading="lazy" decoding="async" />
   <figcaption>Univer’s forecast links a growth assumption to a revenue model. <a href="https://univer.ai/demo/spreadsheets">Open the Univer demo →</a></figcaption>
 </figure>
+
+The [Univer converter](https://docs.univer.ai/overview/features/shared/file-conversion) recalculates supported formulas during XLSX import and export. We’d therefore expect $1,080 from both downloads on import. We didn’t run that server test. An unavailable external workbook can cause the converter to keep a cached result, so repeat the test with your linked rate card. For a team moving from [Luckysheet](https://github.com/dream-num/Luckysheet), the maintainers recommend Univer and archived the old repository in October 2025.
 
 A snapshot gives your app workbook data to load. For a shared document, import to a server document and open its unit ID in two sessions. Change the hours in one, confirm the new total in the other, then export from the second session.
 
@@ -188,7 +223,7 @@ Choose Handsontable for keyboard-driven data entry, especially when users paste 
   <figcaption>Handsontable pairs dates and stock checkboxes in an inventory grid. <a href="https://handsontable.com/docs/react-data-grid/demo/">Open the Handsontable demo →</a></figcaption>
 </figure>
 
-The [XLSX importer](https://handsontable.com/docs/javascript-data-grid/import-from-excel/) loads one worksheet per grid. For the two-sheet test, connect both grids to one HyperFormula engine as `Inputs` and `Quote`. Change the rate from $90 to $100. At 12 hours, look for $1,200. A working cell in the browser can still become a static value in the export.
+With the [XLSX importer](https://handsontable.com/docs/javascript-data-grid/import-from-excel/), enable the Formulas plugin before loading a sheet. Without it, the grid can receive cached values while the expressions appear separately in `result.formulas`. Check the import report before trusting a correct-looking total. For the two-sheet test, connect both grids to one HyperFormula engine as `Inputs` and `Quote`. Change the rate from $90 to $100. At 12 hours, look for $1,200. A working cell in the browser can still become a static value in the export.
 
 Handsontable’s [Excel export options](https://handsontable.com/docs/javascript-data-grid/export-to-excel/) default to values. For two existing instances called `inputsGrid` and `quoteGrid`, include both sheets by name and opt into formulas. Set the hours and rate cells to `type: 'numeric'` so they export as numbers. This example assumes the cells already occupy the same addresses as in the downloaded workbook, with no extra row or column headers.
 
@@ -216,6 +251,12 @@ If the quote lives in a custom form, you can calculate it without rendering a sp
 
 Two details can change the decision. The [version 4 release](https://handsontable.com/docs/hyperformula/guide/release-notes) removed the GPLv3 option available through 3.5.0. A project using the old `gpl-v3` key needs a licensing decision before upgrading. And the [engine limitations](https://handsontable.com/docs/hyperformula/guide/known-limitations) include Excel structured references. If the customer uses `SUM(Items[Amount])`, add that exact expression to your trial. Passing a multiplication test says little about a table-based estimate.
 
+### IronCalc {#ironcalc}
+
+If you need a permissive license for embedded calculations, try [IronCalc](https://github.com/ironcalc/IronCalc). Its Rust engine runs in the browser through [WebAssembly bindings](https://ironcalc.dev/wasm/index.html). The project offers `@ironcalc/wasm` for the engine and `@ironcalc/wasm-xlsx` for workbook I/O under MIT or Apache-2.0 terms.
+
+For a quoting form, test the engine on its own first. Change a rate and check every dependent total. Then add the XLSX package and compare the returned template with the original. Measure the first workbook open with an empty browser cache to include the cost of loading WebAssembly. This is a useful alternative to HyperFormula when your team already owns the editing UI.
+
 ## ExcelJS vs SheetJS for file processing
 
 ### ExcelJS {#exceljs}
@@ -228,13 +269,16 @@ For a large report in Node.js, the [streaming writer](https://github.com/exceljs
 
 Choose [SheetJS CE](https://docs.sheetjs.com/docs/) when suppliers send a mixture of XLS, XLSX, CSV and ODS files and you want to normalize them into records. The [Apache-2.0 edition](https://docs.sheetjs.com/docs/miscellany/license/) lets you inspect a cell before mapping it into an order. Its [formula model](https://docs.sheetjs.com/docs/csf/features/formulae/) separates the expression in `f` from the saved value in `v`. Formula evaluation is a separate Pro capability.
 
-Try this with each download using the [current SheetJS distribution](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/). The example assumes a browser `File` and the SheetJS `XLSX` module.
+Our [0.18.5 test build](https://github.com/SheetJS/sheetjs/tree/0400a87e622887ec83f6bcde9d0ad3ce99ee13f8) matches the older public npm release. With `cellFormula: true`, it omitted `Quote!B2` entirely when the result was absent. Enabling `sheetStubs` exposed the formula with type `z` and a placeholder zero. Rejecting that type matters if a real zero is valid. [SheetJS recommends its own distribution](https://docs.sheetjs.com/docs/getting-started/installation/nodejs/) because the public registry is behind. Repeat the test on your installed version before relying on that behavior.
+
+Try this with each download. The example assumes a browser `File` and the SheetJS `XLSX` module.
 
 ```js
 async function inspectQuote(file) {
-  const book = XLSX.read(await file.arrayBuffer(), { cellFormula: true });
+  const book = XLSX.read(await file.arrayBuffer(), { cellFormula: true, sheetStubs: true });
   const total = book.Sheets.Quote?.B2;
   if (!total) throw new Error('Missing Quote!B2');
+  if (total.t !== 'n') throw new Error('Expected a numeric quote total');
   return { formula: total.f, saved: total.v, type: total.t };
 }
 ```
