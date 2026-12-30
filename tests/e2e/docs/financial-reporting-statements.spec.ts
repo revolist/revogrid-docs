@@ -96,6 +96,52 @@ test('income statement opens with period groups and ordered hierarchy', async ({
   await expect(subscriptions).toBeVisible();
 });
 
+test('Profit & Loss recycles rows and columns while keeping accounts aligned', async ({
+  page,
+}) => {
+  await open(page, 'profit-loss');
+  const sheet = grid(page);
+  const revenue = sheet.getByText('Revenue', { exact: true });
+  const margin = sheet.getByRole('gridcell', { name: 'Net Margin %' });
+  await expect(revenue).toBeInViewport();
+  await expect(margin).toHaveCount(0);
+
+  await sheet.locator('.fr-number-cell').first().hover();
+  await page.mouse.wheel(0, 1000);
+  await expect(margin).toBeInViewport();
+  await expect(revenue).toHaveCount(0);
+  const row = await margin.getAttribute('data-rgrow');
+  const value = sheet.locator(
+    `.fr-number-cell[data-rgrow="${row}"][data-rgcol="0"]`,
+  );
+  await expect(value).toBeInViewport();
+  const accountTop = await margin.evaluate(
+    (el) => el.getBoundingClientRect().top,
+  );
+  expect(await value.evaluate((el) => el.getBoundingClientRect().top)).toBe(
+    accountTop,
+  );
+
+  await page.mouse.wheel(0, -1000);
+  await expect(revenue).toBeInViewport();
+  await selectDropdown(dropdown(page, 'Reporting period'), 'Monthly');
+  const january = sheet.locator(
+    '.fr-number-cell[data-rgrow="0"][data-rgcol="0"]',
+  );
+  const december = sheet.locator(
+    '.fr-number-cell[data-rgrow="0"][data-rgcol="47"]',
+  );
+  await expect(january).toBeInViewport();
+  await expect(december).toHaveCount(0);
+  await january.hover();
+  await page.mouse.wheel(5000, 0);
+  await expect(december).toBeInViewport();
+  await expect(january).toHaveCount(0);
+  await expect(revenue).toBeInViewport();
+  await page.mouse.wheel(-5000, 0);
+  await expect(january).toBeInViewport();
+});
+
 test('the variance bridge follows the selected subtotal and displays exact bridge values', async ({
   page,
 }) => {
