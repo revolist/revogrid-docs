@@ -162,19 +162,26 @@ When you replace the sample, aggregate invoices by account and fiscal period **b
 
 A report can reconcile perfectly and still miss an account. If you start from the budget alone, the $1,600 rush fee disappears and February looks **$1,000 above plan**. Start from the union of budget and posting IDs. Flag accounts present only in actuals, and keep their dollar impact.
 
-Download <a :href="fileUrl(ledger)" download="ledger.mjs">ledger.mjs</a> into `src/` for this optional example. It assumes a complete approved plan and a confirmed ledger close. A budgeted account with no postings then has zero actuals. An incomplete feed stops the calculation. An unknown account needs mapping before the report can assign its sign.
+Download <a :href="fileUrl(ledger)" download="ledger.mjs">ledger.mjs</a> into `src/` for this optional example. It assumes a complete approved plan and a confirmed ledger close. A budgeted account with no postings then has zero actuals. An unknown account needs mapping before the report can assign its sign.
+
+Give each posting line its own ID so duplicate records stop the report. At this input boundary, normal revenue and charges have positive amounts and reversals have negative amounts. Sum each account exactly before checking its balance. The calculation in `variance.mjs` accepts nonnegative net actuals within the safe integer range. If your accounting data can include a net credit on an expense line, define how your report represents negative net amounts before using this example.
 
 <<< @/blog/budget-vs-actual-javascript/ledger.mjs
 
-Save this as `ledger-check.mjs` next to `package.json` and run `node ledger-check.mjs`. The three materials entries share a single budget. Account 525 has no plan entry.
+Save this as `ledger-check.mjs` next to `package.json` and run `node ledger-check.mjs`. Three materials charges and a $500 supplier credit net to $23,000 against a single $20,000 budget. Account 525 has no plan entry.
 
 ```js
 import { february } from './src/ledger.mjs';
 
 const plan = new Map([[400, 50000], [510, 20000], [520, 5000]]);
 const postings = [
-  [400, 53000], [510, 8000], [510, 8000],
-  [510, 7000], [520, 4000], [525, 1600],
+  { id: '1', account: 400, amount: 53000 },
+  { id: '2', account: 510, amount: 8000 },
+  { id: '3', account: 510, amount: 8500 },
+  { id: '4', account: 510, amount: 7000 },
+  { id: '5', account: 510, amount: -500 },
+  { id: '6', account: 520, amount: 4000 },
+  { id: '7', account: 525, amount: 1600 },
 ];
 const result = february(plan, postings, true);
 console.log(result.unplanned, result.profit.impact); // [525] -600

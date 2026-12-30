@@ -82,12 +82,13 @@ test('closed ledger keeps unbudgeted actuals and counts each budget once', async
     [520, 5000],
   ]);
   const postings = [
-    [400, 53000],
-    [510, 8000],
-    [510, 8000],
-    [510, 7000],
-    [520, 4000],
-    [525, 1600],
+    { id: '1', account: 400, amount: 53000 },
+    { id: '2', account: 510, amount: 8000 },
+    { id: '3', account: 510, amount: 8500 },
+    { id: '4', account: 510, amount: 7000 },
+    { id: '5', account: 510, amount: -500 },
+    { id: '6', account: 520, amount: 4000 },
+    { id: '7', account: 525, amount: 1600 },
   ];
   const result = february(plan, postings, true);
   assert.deepEqual(result.unplanned, [525]);
@@ -95,6 +96,32 @@ test('closed ledger keeps unbudgeted actuals and counts each budget once', async
   assert.equal(february(plan, postings.slice(0, -1), true).profit.impact, 1000);
   assert.equal(february(plan, [], true).rows[0].actual, 0);
   assert.throws(() => february(plan, [], false), /complete/);
-  assert.throws(() => february(plan, [[999, 20]], true), /Unmapped/);
-  assert.throws(() => february(plan, [[510, -1]], true), /posting/);
+  assert.throws(() => february(plan, [], 'false'), /complete/);
+  assert.throws(
+    () => february(plan, [{ id: '8', account: 999, amount: 20 }], true),
+    /Unmapped/,
+  );
+  assert.throws(
+    () => february(plan, [{ id: '8', account: 510, amount: -1 }], true),
+    /net actual/,
+  );
+  assert.throws(
+    () => february(plan, [...postings, postings[1]], true),
+    /Duplicate posting 2/,
+  );
+});
+
+test('a late reversal preserves an exact net balance near the integer limit', async () => {
+  const { february } =
+    await import('../../../blog/budget-vs-actual-javascript/ledger.mjs');
+  const max = Number.MAX_SAFE_INTEGER;
+  const plan = new Map([[510, max]]);
+  const postings = [
+    { id: '1', account: 510, amount: max },
+    { id: '2', account: 510, amount: 2 },
+    { id: '3', account: 510, amount: -3 },
+  ];
+  assert.equal(february(plan, postings, true).rows[0].actual, max - 1);
+  assert.equal(february(plan, postings, true).profit.impact, 1);
+  assert.throws(() => february(plan, postings.slice(0, 2), true), /net actual/);
 });
