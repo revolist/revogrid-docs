@@ -22,6 +22,7 @@ test('a buyer can raise Min first, repair Max and return to the applied range', 
   await expect(grid).toContainText('35–60');
   await demo.getByRole('button', { name: 'Fix minimum' }).click();
   await expect(grid.getByText('18', { exact: true })).toBeVisible();
+  await expect(grid.getByText('60', { exact: true })).toBeVisible();
   await demo.getByRole('button', { name: 'Discard' }).click();
   await expect(grid.getByText('60', { exact: true })).toBeVisible();
   await expect(apply).toBeDisabled();
@@ -45,7 +46,7 @@ test('changing one part never clears a second part’s error', async ({
     if (key) await editor.press(key);
     else await demo.getByText('Restock levels').click();
     await expect(editor).toHaveCount(0);
-    const committed = key === 'Escape' ? before : after;
+    const committed = key === 'Enter' ? after : before;
     await expect(grid.getByText(committed, { exact: true })).toBeVisible();
   };
   await edit('12', '35');
@@ -59,6 +60,8 @@ test('changing one part never clears a second part’s error', async ({
   await expect(demo).toContainText('Nuts · Min (55)');
   await expect(apply).toBeDisabled();
   await edit('55', '20', null);
+  await expect(apply).toBeDisabled();
+  await edit('55', '20');
   await expect(demo.getByText('1 of 3 parts edited')).toBeVisible();
   await expect(apply).toBeEnabled();
   await apply.click();
@@ -72,6 +75,37 @@ test('changing one part never clears a second part’s error', async ({
   await expect(demo.getByText('0 of 3 parts edited')).toBeVisible();
   await expect(apply).toBeDisabled();
   await expect(demo.getByRole('button', { name: 'Discard' })).toBeDisabled();
+});
+
+test('batch buttons operate on committed drafts even with a cell editor open', async ({
+  page,
+}) => {
+  await page.goto('/blog/angular-editable-table');
+  const demo = page.getByRole('region', { name: 'Stock threshold editor' });
+  const grid = demo.locator('revo-grid');
+  const editor = grid.locator('revogr-edit input');
+  const editMaximum = async () => {
+    await grid.getByText('30', { exact: true }).dblclick();
+    await editor.fill('60');
+  };
+
+  await demo.getByRole('button', { name: 'Fix minimum' }).click();
+  await editMaximum();
+  await demo.getByRole('button', { name: 'Apply changes' }).click();
+  await expect(editor).toHaveCount(0);
+  await expect(
+    grid.getByRole('row', { name: 'Bolts 18 30 18–30' }),
+  ).toBeVisible();
+  await expect(demo.getByText('0 of 3 parts edited')).toBeVisible();
+
+  await demo.getByRole('button', { name: 'Try invalid edit' }).click();
+  await editMaximum();
+  await demo.getByRole('button', { name: 'Discard' }).click();
+  await expect(editor).toHaveCount(0);
+  await expect(
+    grid.getByRole('row', { name: 'Bolts 18 30 18–30' }),
+  ).toBeVisible();
+  await expect(demo.getByText('0 of 3 parts edited')).toBeVisible();
 });
 
 test('the downloads and code blocks match the live component and validation module', async ({

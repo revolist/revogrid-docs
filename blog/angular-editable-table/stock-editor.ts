@@ -1,6 +1,6 @@
 import { Component, computed, signal } from '@angular/core';
 import { RevoGrid, type ColumnRegular } from '@revolist/angular-datagrid';
-import { changedParts, drafts, initial, validate } from './stock';
+import { changedParts, type Draft, drafts, initial, validate } from './stock';
 
 @Component({
   selector: 'stock-editor',
@@ -12,17 +12,23 @@ import { changedParts, drafts, initial, validate } from './stock';
       <span>{{ changed().length }} of {{ rows().length }} parts edited</span>
     </div>
     <div class="tools">
-      <button type="button" (click)="setMinimum('35')">Try invalid edit</button>
-      <button type="button" (click)="raiseMaximum()">Set Max to 60</button>
-      <button type="button" (click)="setMinimum('18')">Fix minimum</button>
+      <button type="button" (click)="editBolts({ min: '35', max: '30' })">
+        Try invalid edit
+      </button>
+      <button type="button" (click)="editBolts({ max: '60' })">
+        Set Max to 60
+      </button>
+      <button type="button" (click)="editBolts({ min: '18' })">
+        Fix minimum
+      </button>
     </div>
     <revo-grid
       [columns]="columns"
       [source]="rows()"
       [stretch]="true"
       [rowSize]="36"
-      [applyOnClose]="true"
-      (afteredit)="review()"
+      (beforeedit)="savingCell.set(true)"
+      (afteredit)="finishEdit()"
     />
     <div aria-live="polite">
       @for (error of result().errors; track error) {
@@ -35,12 +41,16 @@ import { changedParts, drafts, initial, validate } from './stock';
       <button
         type="button"
         class="primary"
-        [disabled]="!changed().length || !result().values"
+        [disabled]="savingCell() || !changed().length || !result().values"
         (click)="apply()"
       >
         Apply changes
       </button>
-      <button type="button" [disabled]="!changed().length" (click)="discard()">
+      <button
+        type="button"
+        [disabled]="savingCell() || !changed().length"
+        (click)="discard()"
+      >
         Discard
       </button>
     </div>
@@ -127,9 +137,15 @@ export class StockEditor {
   rows = signal(drafts(this.applied));
   result = computed(() => validate(this.rows()));
   changed = computed(() => changedParts(this.rows()));
+  savingCell = signal(false);
   notice = signal('Double-click Min or Max, type a value and press Enter.');
 
-  review() {
+  finishEdit() {
+    this.review();
+    this.savingCell.set(false);
+  }
+
+  private review() {
     this.rows.update((rows) => [...rows]);
     this.notice.set(
       this.changed().length
@@ -140,26 +156,22 @@ export class StockEditor {
     );
   }
 
-  setMinimum(min: string) {
-    const bolts = this.rows().find((row) => row.sku === 'Bolts')!;
-    bolts.min = min;
-    bolts.max = '30';
-    this.review();
-  }
-
-  raiseMaximum() {
-    this.rows().find((row) => row.sku === 'Bolts')!.max = '60';
+  editBolts(changes: Partial<Pick<Draft, 'min' | 'max'>>) {
+    const bolts = this.rows().find((row) => row.sku === 'Bolts');
+    if (!bolts || this.savingCell()) return;
+    Object.assign(bolts, changes);
     this.review();
   }
 
   apply() {
     const { values } = this.result();
-    if (!values || !this.changed().length) return;
+    if (this.savingCell() || !values || !this.changed().length) return;
     this.applied = values;
     this.restore('Changes applied locally.');
   }
 
   discard() {
+    if (this.savingCell()) return;
     this.restore('Draft discarded. Last applied limits restored.');
   }
 

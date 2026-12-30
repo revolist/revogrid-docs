@@ -37,7 +37,7 @@ In this Angular example, the grid keeps 35 visible and explains the problem. The
   <StockDemo />
 </ClientOnly>
 
-**Try invalid edit** sets the Bolts draft to 35–30. **Fix minimum** sets it to 18–30. **Set Max to 60** changes only the upper limit for Bolts. All three shortcuts leave the other rows alone. Apply updates this page’s in-memory copy. Reload to reset the example.
+**Try invalid edit** sets the Bolts draft to 35–30. **Fix minimum** sets Min to 18 and **Set Max to 60** changes Max to 60. All three shortcuts leave the other rows alone. Apply updates this page’s in-memory copy. Reload to reset the example.
 
 <figure class="stock-example">
   <img src="/blog/angular-editable-table/applied.webp" width="1436" height="756" loading="lazy" decoding="async" alt="Angular stock editor after applying 35–60 for Bolts. No parts have pending edits and Apply and Discard are disabled." />
@@ -86,15 +86,16 @@ Create `stock-editor.ts`. The two editable columns use the default text editor. 
 
 <<< @/blog/angular-editable-table/stock-editor.ts
 
-Three details keep the grid and the Angular template in sync.
+The cell edit lifecycle keeps the grid and the Angular template in sync.
 
-- **Finish the cell edit.** RevoGrid writes into the draft row. The [afteredit event](/guide/editing) calls `review()` after the write. Enter commits the cell. With `applyOnClose`, clicking away also commits the text. Escape cancels the open cell edit. Discard resets every committed draft edit.
+- **Finish the cell edit.** Press Enter to commit the current cell. Escape or clicking away closes the editor and drops its uncommitted text, including when you click Apply or Discard. Keep `applyOnClose` at its default of `false` so clicking a batch action cannot trigger a late cell write.
+- **Wait for the grid to write.** The [beforeedit and afteredit events](/guide/editing#editing-lifecycle-events) mark the beginning and end of the cell commit. The batch buttons are disabled in between. Apply uses the committed draft and Discard restores the last applied rows.
 - **Notify Angular.** Mutating a row leaves the array reference unchanged. Spreading the rows creates a new array so the [computed signal](https://angular.dev/guide/signals) runs validation again. The warning and the disabled state both read the same result.
 - **Keep a separate copy for Discard.** A shallow copy of the array alone would still share row objects with the applied data. The `drafts()` function creates new objects whenever the editor loads or restores a range. Only `apply()` replaces the numeric records.
 
 The edited count comes from comparing each row’s draft text with its Applied range. Change 12 to 15 and back to 12. The count returns to zero and the buttons disable. Typing `012` still counts as a text edit until Apply converts it to the number 12.
 
-The three shortcut buttons and their handlers, `setMinimum()` and `raiseMaximum()`, assume the sample contains Bolts. Remove them when you replace the inventory. Give each part a unique SKU and use that stable ID to associate messages with records.
+The three shortcut buttons call `editBolts()` and assume the sample contains Bolts. Remove them when you replace the inventory. Give each part a unique SKU and use that stable ID to associate messages with records.
 
 ## Run the table {#run-the-table}
 
