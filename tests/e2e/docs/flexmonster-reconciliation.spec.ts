@@ -31,7 +31,7 @@ test('unsupported filters clear stale results and allow recovery', async ({
   await expect(lab.getByRole('status')).toContainText(
     'All three amounts match',
   );
-  const filter = lab.getByRole('checkbox');
+  const filter = lab.getByRole('checkbox', { name: /Try a North-only/ });
   await filter.press('Space');
   await expect(lab.getByRole('status')).toContainText('rows[0].filter');
   await expect(
@@ -42,6 +42,20 @@ test('unsupported filters clear stale results and allow recovery', async ({
     .click();
   await expect(lab.locator('pre')).toContainText('region.[north]');
   await expect(lab.locator('pre')).toContainText('"report": null');
+  const approval = lab.getByRole('checkbox', {
+    name: /Confirm that the North/,
+  });
+  await approval.press('Space');
+  await expect(lab.getByRole('status')).toContainText(
+    'filtered total both match',
+  );
+  await expect(lab.locator('pre')).toContainText('"memberFilters"');
+  const results = lab.getByRole('table', { name: /Approved amounts/ });
+  await expect(results.getByRole('row')).toHaveCount(3);
+  await expect(results.getByRole('row', { name: /Total/ })).toContainText(
+    '$190',
+  );
+  await expect(results).not.toContainText('South');
   await filter.uncheck();
   await expect(lab.getByRole('status')).toContainText(
     'All three amounts match',
