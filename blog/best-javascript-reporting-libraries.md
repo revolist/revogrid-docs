@@ -64,30 +64,32 @@ At 10,000 rows, AutoTable and pdfmake finished just **5 ms apart**. At 100,000 r
 
 ### Excel generation time in Chromium {#excel-speed}
 
-At 100,000 rows, **RevoGrid Pivot took 263 ms** to produce the Excel file and **AG Grid took 362 ms**. AG Grid prepared the report 9.7 ms faster. Pivot wrote the workbook 111.6 ms faster.
+At 100,000 rows, **RevoGrid Pivot took 223.4 ms** to produce the Excel file and **AG Grid took 374.3 ms**. Pivot used **40% less time** overall. Writing the workbook took 61.6 ms for Pivot and 195.4 ms for AG Grid.
 
-We tested **an unreleased RevoGrid Pivot build** and **AG Grid Enterprise 37.0.0** in Chromium 151. Both grouped by team, summed cents by service, included row and column grand totals and returned uncompressed XLSX files.
+We tested **RevoGrid Pivot 4.13.8** and **AG Grid Enterprise 37.0.0** in Chromium 151. Both grouped by team, summed cents by service, included row and column grand totals and returned uncompressed XLSX files.
 
 | Input rows | Grid | Prepare | Write XLSX | Total | File size |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1,000 | Pivot (unreleased) | 20.2 ms | 3.6 ms | **23.9 ms** | 59 kB |
-| 1,000 | AG Grid | 90.6 ms | 20.4 ms | **111.0 ms** | 90 kB |
-| 10,000 | Pivot (unreleased) | 38.9 ms | 9.0 ms | **47.9 ms** | 563 kB |
-| 10,000 | AG Grid | 98.4 ms | 36.2 ms | **135.7 ms** | 759 kB |
-| 100,000 | Pivot (unreleased) | 190.3 ms | 71.0 ms | **262.9 ms** | 5,740 kB |
-| 100,000 | AG Grid | 180.6 ms | 182.6 ms | **361.8 ms** | 7,616 kB |
+| 1,000 | Pivot 4.13.8 | 18.9 ms | 2.4 ms | **21.2 ms** | 59 kB |
+| 1,000 | AG Grid | 89.2 ms | 17.7 ms | **106.9 ms** | 90 kB |
+| 10,000 | Pivot 4.13.8 | 35.2 ms | 8.6 ms | **44.3 ms** | 563 kB |
+| 10,000 | AG Grid | 97.6 ms | 36.6 ms | **133.1 ms** | 759 kB |
+| 100,000 | Pivot 4.13.8 | 160.5 ms | 61.6 ms | **223.4 ms** | 5,740 kB |
+| 100,000 | AG Grid | 180.2 ms | 195.4 ms | **374.3 ms** | 7,616 kB |
 
 {tabindex="0" aria-label="Grid Excel exports in Chromium"}
 
-Each column shows its own median of five runs. At 100,000 rows, total time ranged from **258 to 314 ms** for Pivot and **356 to 375 ms** for AG Grid. We verified all 50,000 amounts, 25,000 team totals, both service totals and the **$1,950,000** grand total in each of those files.
+Each column shows its own median of five runs. At 100,000 rows, total time ranged from **218.9 to 234.2 ms** for Pivot and **363.5 to 440.6 ms** for AG Grid. We verified all 50,000 amounts, 25,000 team totals, both service totals and the **$1,950,000** grand total in each of those files.
 
-Preparation includes setup and grouping. It ends when the headless Pivot controller finishes its refresh or AG Grid returns from `createGrid()` on the page. Writing includes any work the grid defers until export. Pivot kept column collapse enabled. This report has one column field and one measure, so there are no multi-column groups to collapse. The test also skips drill-down, which would trigger Pivot to build its row hierarchy index.
+Preparation includes setup and grouping. It ends when the headless Pivot controller finishes its refresh or AG Grid returns from `createGrid()` on the page. Writing includes any work the grid defers until export.
+
+Pivot kept column collapse enabled. With one column field and one measure, there were no multi-column groups to collapse. The test did not include drill-down, which would trigger Pivot to build its row hierarchy index.
 
 [Download the 30 Chromium timings and build details](/benchmarks/reporting-exports/grid-timings.json) · [Run the grid comparison](https://github.com/revolist/revogrid-docs/tree/main/examples/reporting-exports#compare-both-grids-in-chromium)
 
-### Excel generation time with released packages
+### Excel generation time for the original examples
 
-The [downloadable examples](#xlsx-test) use the released packages below. The first three cases export a summary. The fourth adds a second sheet containing every source row and a formula for each summary amount.
+The [downloadable examples](#xlsx-test) use Pivot 4.13.4 in Node.js with compression enabled. The first three cases export a summary. The fourth adds a second sheet containing every source row and a formula for each summary amount.
 
 | XLSX export | 1,000 rows | 10,000 rows | 100,000 rows | Range at 100,000 |
 | --- | ---: | ---: | ---: | ---: |
@@ -108,7 +110,7 @@ We ran one export at a time on an Apple M1 Pro with 16 GB of RAM, Node.js 24.22.
 
 The Mac used swap during the large PDF tests. We reran Puppeteer separately after a system restart. Treat close results as a tie and test your own template before deciding how much server capacity you need.
 
-[Download the 63 released-package timings and output checks](/benchmarks/reporting-exports/timings.json) · [Run the benchmark locally](https://github.com/revolist/revogrid-docs/tree/main/examples/reporting-exports#time-pdf-and-xlsx-generation)
+[Download the 63 original timings and output checks](/benchmarks/reporting-exports/timings.json) · [Run the benchmark locally](https://github.com/revolist/revogrid-docs/tree/main/examples/reporting-exports#time-pdf-and-xlsx-generation)
 
 ## PDF comparison with 1,000 rows {#pdf-test}
 

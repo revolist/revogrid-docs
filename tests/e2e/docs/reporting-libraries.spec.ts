@@ -215,7 +215,10 @@ test('the Chromium comparison matches all 30 verified grid exports', async ({
   expect(data.compression).toBe(false);
   expect(data.grandTotals).toBe(true);
   expect(data.pivotReport.presentation?.columnCollapse).toBeUndefined();
-  expect(data.builds.revogrid.version).toMatch(/unreleased/i);
+  expect(data.builds.revogrid.version).toBe('4.13.8');
+  await expect(page.locator('main')).toContainText(
+    `RevoGrid Pivot ${data.builds.revogrid.version}`,
+  );
   expect(data.builds['ag-grid'].version).toBe('37.0.0');
   const table = page.getByRole('table', {
     name: 'Grid Excel exports in Chromium',
@@ -223,6 +226,22 @@ test('the Chromium comparison matches all 30 verified grid exports', async ({
   const rows = table.locator('tbody tr');
   expect(data.cases).toHaveLength(6);
   await expect(rows).toHaveCount(6);
+  const [pivot, ag] = data.cases.slice(-2);
+  const summary = page
+    .locator('main p')
+    .filter({ hasText: 'to produce the Excel file' });
+  const savings = Math.round(
+    100 * (1 - pivot.median.totalMs / ag.median.totalMs),
+  );
+  await expect(summary).toContainText(`${savings}% less time`);
+  for (const { median, samples } of [pivot, ag]) {
+    await expect(summary).toContainText(`${median.totalMs.toFixed(1)} ms`);
+    await expect(summary).toContainText(`${median.xlsxMs.toFixed(1)} ms`);
+    const times = samples.map((sample: { totalMs: number }) => sample.totalMs);
+    await expect(page.locator('main')).toContainText(
+      `${Math.min(...times).toFixed(1)} to ${Math.max(...times).toFixed(1)} ms`,
+    );
+  }
   for (const [i, result] of data.cases.entries()) {
     const size = [1000, 10000, 100000][Math.floor(i / 2)];
     expect(result.size).toBe(size);
@@ -243,7 +262,7 @@ test('the Chromium comparison matches all 30 verified grid exports', async ({
     };
     await expect(rows.nth(i).getByRole('cell')).toHaveText([
       size.toLocaleString('en-US'),
-      i % 2 ? 'AG Grid' : 'Pivot (unreleased)',
+      i % 2 ? 'AG Grid' : `Pivot ${data.builds.revogrid.version}`,
       ...['prepareMs', 'xlsxMs', 'totalMs'].map(
         (key) => median(key).toFixed(1) + ' ms',
       ),

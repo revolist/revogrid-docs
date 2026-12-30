@@ -47,19 +47,19 @@ The original single-table Chromium attempts at 100,000 rows yielded no verified 
 
 ## Compare both grids in Chromium
 
-The [matched grid timings](../../public/benchmarks/reporting-exports/grid-timings.json) are a separate run from the 63 original exports above. We tested AG Grid Enterprise 37.0.0 and an **unreleased local Pivot build** based on `e2af1bc74` using esbuild 0.28.2. The JSON identifies both browser bundles by SHA-256. The published 4.13.4 trial still compresses XLSX. The article's original examples and `npm run benchmark` continue to use that release.
+The [matched grid timings](../../public/benchmarks/reporting-exports/grid-timings.json) compare **RevoGrid Pivot 4.13.8** with **AG Grid Enterprise 37.0.0**. The JSON includes SHA-256 hashes of both browser bundles. The original 63 exports, downloadable examples and `npm run benchmark` still use the 4.13.4 trial for Pivot.
 
-The local build leaves column collapse enabled and writes uncompressed XLSX by default. It batches field discovery, reuses keys for repeated column values, checks whether the number of groups exceeds the summary limit and builds the row hierarchy index on first use. Neither grid receives a drill-down request during this export test.
+Pivot 4.13.8 leaves column collapse enabled and writes uncompressed XLSX by default. This report has one column field and one measure, so there are no multi-column groups to collapse. Neither grid receives a drill-down request during the test.
 
-After installing the example dependencies, set `CHROME_PATH` as above. Supply a compatible Pivot headless bundle that exposes `window.RG.createPivotController`. To compile one from an authorized Pro checkout with dependencies installed, run the following from the example folder. The exact local changes used for this run have yet to ship. Label your own build accurately.
+To reproduce the comparison, use a separate project with the licensed `@revolist/pivot`, `@revolist/revogrid-pro` and `@revolist/charts` packages at 4.13.8 and `@revolist/revogrid` at 4.35.0. Keep the example's dependencies installed and `CHROME_PATH` set as above. From the example folder, bundle the installed headless entry point and run the benchmark.
 
 ```sh
-export PRO_ROOT="/path/to/revogrid-pro"
+export PIVOT_ROOT="/path/to/project/node_modules/@revolist/pivot"
+export PIVOT_BUILD=$(node -p "require(process.env.PIVOT_ROOT + '/package.json').version")
 mkdir -p results
 export PIVOT_BUNDLE="$PWD/results/pivot-browser.js"
-"$PRO_ROOT/node_modules/.bin/esbuild" "$PRO_ROOT/packages/pivot/src/headless.ts" \
+npx --yes esbuild@0.28.2 "$PIVOT_ROOT/dist/headless.js" \
   --bundle --platform=browser --format=iife --global-name=RG --outfile="$PIVOT_BUNDLE"
-export PIVOT_BUILD="your Pivot version or source revision"
 npm run benchmark:grids
 ```
 
