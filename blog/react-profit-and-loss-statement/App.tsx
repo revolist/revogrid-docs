@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
 import {
   aprilAccounts,
@@ -28,6 +28,7 @@ const columns = [
 export default function App({ dark = false }: { dark?: boolean }) {
   const [route, setRoute] = useState('overhead');
   const [omitPacking, setOmitPacking] = useState(false);
+  const omitPackingControl = useRef<HTMLInputElement>(null);
   const report = useMemo(() => {
     const map = { ...base };
     if (route === 'direct' || route === 'overhead') map['5100'] = route;
@@ -64,6 +65,7 @@ export default function App({ dark = false }: { dark?: boolean }) {
       </label>
       <label className="feed-check">
         <input
+          ref={omitPackingControl}
           type="checkbox"
           checked={omitPacking}
           onChange={(event) => setOmitPacking(event.target.checked)}
@@ -97,7 +99,13 @@ export default function App({ dark = false }: { dark?: boolean }) {
         <p role="alert">
           {report.error}{' '}
           {omitPacking && (
-            <button type="button" onClick={() => setOmitPacking(false)}>
+            <button
+              type="button"
+              onClick={() => {
+                omitPackingControl.current?.focus();
+                setOmitPacking(false);
+              }}
+            >
               Restore balance
             </button>
           )}

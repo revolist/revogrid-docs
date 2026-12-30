@@ -56,7 +56,7 @@ export function statement(
     } as const;
   }
 
-  const sums = { sales: 0, direct: 0, overhead: 0, tax: 0 };
+  const sums = { sales: 0n, direct: 0n, overhead: 0n, tax: 0n };
   for (const { account, cents } of entries) {
     const bucket = Object.hasOwn(map, account) && map[account];
     if (typeof bucket !== 'string' || !Object.hasOwn(sums, bucket)) {
@@ -64,32 +64,30 @@ export function statement(
         error: 'Map account ' + account + ' before reporting.',
       } as const;
     }
-    if (
-      !Number.isSafeInteger(cents) ||
-      !Number.isSafeInteger(sums[bucket] + cents)
-    ) {
+    if (!Number.isSafeInteger(cents)) {
       return { error: 'Check the cents for account ' + account } as const;
     }
-    sums[bucket] += cents;
+    sums[bucket] += BigInt(cents);
   }
   const gross = sums.sales + sums.direct;
   const operating = gross + sums.overhead;
   const net = operating + sums.tax;
-  if (![gross, operating, net].every(Number.isSafeInteger)) {
+  const lines = [
+    { label: 'Revenue', cents: Number(sums.sales) },
+    { label: 'Cost of sales', cents: Number(sums.direct) },
+    { label: 'Gross profit', cents: Number(gross) },
+    { label: 'Operating expenses', cents: Number(sums.overhead) },
+    { label: 'Operating profit', cents: Number(operating) },
+    { label: 'Income tax', cents: Number(sums.tax) },
+    { label: 'Net income', cents: Number(net) },
+  ];
+  if (!lines.every(({ cents }) => Number.isSafeInteger(cents))) {
     return { error: 'Subtotal exceeds the safe integer range.' } as const;
   }
   return {
-    gross,
-    net,
-    margin: sums.sales > 0 ? gross / sums.sales : null,
-    lines: [
-      { label: 'Revenue', cents: sums.sales },
-      { label: 'Cost of sales', cents: sums.direct },
-      { label: 'Gross profit', cents: gross },
-      { label: 'Operating expenses', cents: sums.overhead },
-      { label: 'Operating profit', cents: operating },
-      { label: 'Income tax', cents: sums.tax },
-      { label: 'Net income', cents: net },
-    ],
+    gross: Number(gross),
+    net: Number(net),
+    margin: sums.sales > 0n ? Number(gross) / Number(sums.sales) : null,
+    lines,
   };
 }

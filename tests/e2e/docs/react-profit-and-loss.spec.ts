@@ -45,6 +45,7 @@ test('restoring the feed retains the chosen mapping and revalidates it', async (
   await expect(grid).toHaveCount(0);
   await expect(demo.getByRole('status')).toHaveCount(0);
   await demo.getByRole('button', { name: 'Restore balance' }).press('Enter');
+  await expect(omit).toBeFocused();
   await expect(select).toHaveValue('direct');
   await expect(grid).toContainText('$42,000.00');
   await expect(grid).toContainText('$18,000.00');

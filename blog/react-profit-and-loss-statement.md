@@ -113,7 +113,7 @@ If your API sends debit and credit activity as separate positive amounts, this e
 
 The mapping check answers a different question. Every incoming account must point to a recognized category. The base mapping omits 5100 on purpose so the selector can supply its rule.
 
-The function also checks for fractional cents and unsafe integer sums. It returns `null` for the margin when revenue is zero or negative, and React displays a dash while keeping the dollar subtotals visible. That display choice avoids presenting a misleading ratio for this example.
+The function rejects fractional or unsafe input cents. It adds signed balances as `bigint` values so the total stays exact regardless of the order in which charges and reversals arrive. Before returning the seven lines, it checks that each total fits in a safe integer number of cents. When revenue is zero or negative, the function returns `null` for the margin and React displays a dash alongside the dollar subtotals.
 
 ## Render the P&L and handle a missing account
 
@@ -131,7 +131,7 @@ The [React grid](/guide/react/) receives a stable `columns` array and a new `sou
 
 Replace the simulated omission with the rows for the selected period. Keep the period, currency, required account list and mapping version together. When the user switches months, clear the old results while loading and ignore late responses from the previous request. Include the loaded rows and mapping in the [memo dependencies](https://react.dev/reference/react/useMemo).
 
-Only show the statement once the request succeeds and validation passes. If the request fails, offer a retry for the same period. If the response lacks a required balance, reload or correct the source. If an account has no mapping, correct the rule and rerun the calculation. **Restore balance** in this demo restores a local fixture. It never writes to a ledger.
+Show the statement once the request succeeds and validation passes. If the request fails, offer a retry for the same period. If the response lacks a required balance, reload or correct the source. If an account has no mapping, correct the rule and rerun the calculation. **Restore balance** restores the local fixture and returns keyboard focus to the checkbox as the alert closes.
 
 ## Verify the result before connecting a ledger
 

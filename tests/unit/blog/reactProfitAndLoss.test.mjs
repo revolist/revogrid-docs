@@ -50,7 +50,7 @@ test('suppress the ratio on zero sales and reject fractional cents or unsafe tot
   );
 });
 
-test('negative sales suppress the ratio and unsafe bucket sums stop reporting', () => {
+test('negative sales suppress the ratio and unsafe line totals stop reporting', () => {
   assert.equal(statement([{ account: '4000', cents: -5 }], base).margin, null);
   const entries = [
     { account: '4000', cents: Number.MAX_SAFE_INTEGER },
@@ -58,8 +58,21 @@ test('negative sales suppress the ratio and unsafe bucket sums stop reporting', 
   ];
   assert.match(
     statement(entries, { ...base, 4001: 'sales' }).error,
-    /cents for account 4001/,
+    /Subtotal exceeds the safe integer range/,
   );
+});
+
+test('signed balances produce the same exact totals in any order', () => {
+  const entries = [
+    { account: '4000', cents: Number.MAX_SAFE_INTEGER },
+    { account: '4001', cents: 2 },
+    { account: '4002', cents: -3 },
+  ];
+  const map = { ...base, 4001: 'sales', 4002: 'sales' };
+  const result = statement(entries, map);
+  assert.equal(result.net, Number.MAX_SAFE_INTEGER - 1);
+  assert.deepEqual(statement([...entries].reverse(), map), result);
+  assert.match(statement(entries.slice(0, 2), map).error, /safe integer/);
 });
 
 test('the close checklist catches omitted accounts, including an empty feed', () => {
