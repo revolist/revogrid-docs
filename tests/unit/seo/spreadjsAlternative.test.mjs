@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import ExcelJS from 'exceljs';
+import { strFromU8, unzipSync } from 'fflate';
 import {
   createWorkbook,
   newBlocks,
@@ -63,6 +64,8 @@ test('the exported limits use the named reserve and retain cached zeros', async 
     ],
   );
   const bytes = await createWorkbook(ExcelJS, blocks, 2).xlsx.writeBuffer();
+  const archive = unzipSync(new Uint8Array(bytes));
+  assert.match(strFromU8(archive['xl/workbook.xml']), /fullCalcOnLoad="1"/);
   const copy = new ExcelJS.Workbook();
   await copy.xlsx.load(bytes);
   const policy = copy.getWorksheet('Policy').getCell('B2');
@@ -77,12 +80,27 @@ test('the exported limits use the named reserve and retain cached zeros', async 
     assert.equal(sheet.getCell('B' + n).value, release);
     assert.equal(
       sheet.getCell('E' + n).formula,
-      `MAX(0,C${n}-D${n}-RoomReserve)`,
+      'IFERROR(IF(AND(ISNUMBER(RoomReserve),RoomReserve>=0,RoomReserve=INT(RoomReserve)),' +
+        `MAX(0,C${n}-D${n}-RoomReserve),""),"")`,
     );
     assert.equal(sheet.getCell('E' + n).result, limit);
     assert.deepEqual(sheet.getCell('F' + n).value, {
-      formula: `IFERROR(IF(AND(ISNUMBER(B${n}),B${n}>=0,B${n}=INT(B${n}),B${n}<=E${n}),"OK","Review"),"Review")`,
+      formula: `IFERROR(IF(AND(ISNUMBER(E${n}),ISNUMBER(B${n}),B${n}>=0,B${n}=INT(B${n}),B${n}<=E${n}),"OK","Review"),"Review")`,
       result: 'OK',
     });
   }
+});
+
+test('changing the named reserve in a file writer leaves saved decisions stale', async () => {
+  const blocks = newBlocks();
+  blocks[0].release = '6';
+  const workbook = createWorkbook(ExcelJS, blocks, 2);
+  workbook.getWorksheet('Policy').getCell('B2').value = 3;
+
+  const reopened = new ExcelJS.Workbook();
+  await reopened.xlsx.load(await workbook.xlsx.writeBuffer());
+  assert.equal(reopened.getWorksheet('Policy').getCell('B2').value, 3);
+  assert.equal(reopened.getWorksheet('Blocks').getCell('E2').result, 6);
+  assert.equal(reopened.getWorksheet('Blocks').getCell('F2').result, 'OK');
+  assert.equal(reviewBlocks(blocks, 3)[0].valid, false);
 });
