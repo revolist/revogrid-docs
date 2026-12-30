@@ -47,7 +47,9 @@ The original single-table Chromium attempts at 100,000 rows yielded no verified 
 
 ## Compare both grids in Chromium
 
-The [matched grid timings](../../public/benchmarks/reporting-exports/grid-timings.json) are a separate run from the 63 original exports above. The new comparison uses AG Grid Enterprise 37.0.0 and an **unreleased local Pivot build** based on `e2af1bc74` with on-demand column aggregation and uncompressed XLSX by default. The JSON identifies both browser bundles by SHA-256. The published 4.13.4 trial still compresses XLSX. The article's original examples and `npm run benchmark` continue to use that release.
+The [matched grid timings](../../public/benchmarks/reporting-exports/grid-timings.json) are a separate run from the 63 original exports above. We tested AG Grid Enterprise 37.0.0 and an **unreleased local Pivot build** based on `e2af1bc74` using esbuild 0.28.2. The JSON identifies both browser bundles by SHA-256. The published 4.13.4 trial still compresses XLSX. The article's original examples and `npm run benchmark` continue to use that release.
+
+The local build leaves column collapse enabled and writes uncompressed XLSX by default. It batches field discovery, reuses keys for repeated column values, checks whether the number of groups exceeds the summary limit and builds the row hierarchy index on first use. Neither grid receives a drill-down request during this export test.
 
 After installing the example dependencies, set `CHROME_PATH` as above. Supply a compatible Pivot headless bundle that exposes `window.RG.createPivotController`. To compile one from an authorized Pro checkout with dependencies installed, run the following from the example folder. The exact local changes used for this run have yet to ship. Label your own build accurately.
 
@@ -63,6 +65,6 @@ npm run benchmark:grids
 
 [benchmark-grids.mjs](./benchmark-grids.mjs) writes `results/grid-timings.json`. Both grids receive the same rows, group by team, pivot by service, sum integer cents and include row and column grand totals. Pivot uses its default column settings. Each grid gets one 1,000-row warm-up per size, then five timed exports on fresh pages in one Chromium process. The script alternates which grid runs first.
 
-- Preparation starts with loaded code and rows in memory. It ends when Pivot commits its refresh or AG Grid returns from `createGrid()`. AG Grid creates a grid in the page. Pivot uses a headless controller.
+- Preparation starts with loaded code and rows in memory. It ends when Pivot commits its refresh or AG Grid returns from `createGrid()`. AG Grid creates a grid in the page. Pivot uses a headless controller. This phase includes setup and grouping, so it cannot isolate the time spent summing values.
 - XLSX time covers `controller.exportXlsx()` or `api.getDataAsExcel()` through the final byte array, including any work deferred until that call. Total time spans both phases. Each median is calculated independently.
 - Outside the timer, the script checks that every ZIP entry is stored without compression and reopens every workbook. It verifies all team and service amounts, each team's total, both service totals and the grand total against the input. File transfer, validation and cleanup are excluded.

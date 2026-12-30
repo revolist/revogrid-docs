@@ -1,5 +1,5 @@
 {
-  "started": "2026-12-30T12:51:24.338Z",
+  "started": "2026-12-30T13:12:06.256Z",
   "browser": "HeadlessChrome/151.0.7922.34",
   "node": "v24.22.1",
   "cpu": "Apple M1 Pro",
@@ -7,8 +7,8 @@
   "platform": "darwin",
   "builds": {
     "revogrid": {
-      "version": "Unreleased local build based on e2af1bc74 with on-demand column aggregation and uncompressed XLSX by default (esbuild 0.28.2)",
-      "sha256": "b84be00b37e98b28c4b28aea581b2b8bd925640f1e3e334b2fddd9c2fde99435"
+      "version": "Unreleased local build based on e2af1bc74 with on-demand column aggregation, uncompressed XLSX by default, batched field discovery, cached column keys, summary cardinality checks and lazy row hierarchies (esbuild 0.28.2)",
+      "sha256": "1656084f4db32d151d501931bbf2c4324afc82ff7aac99996efedd4c95e1271f"
     },
     "ag-grid": {
       "version": "37.0.0",
@@ -61,16 +61,16 @@
       "name": "revogrid",
       "size": 1000,
       "median": {
-        "prepareMs": 20.3,
-        "xlsxMs": 2.9,
-        "totalMs": 23.1,
+        "prepareMs": 20.2,
+        "xlsxMs": 3.6,
+        "totalMs": 23.9,
         "bytes": 59160
       },
       "samples": [
         {
-          "prepareMs": 20.3,
-          "xlsxMs": 2.5,
-          "totalMs": 22.8,
+          "prepareMs": 19.9,
+          "xlsxMs": 3.4,
+          "totalMs": 23.3,
           "bytes": 59160,
           "sheets": 1,
           "numeric": 500,
@@ -86,9 +86,9 @@
           "grandTotal": 1950000
         },
         {
-          "prepareMs": 20.5,
-          "xlsxMs": 3,
-          "totalMs": 23.5,
+          "prepareMs": 23.3,
+          "xlsxMs": 3.6,
+          "totalMs": 26.9,
           "bytes": 59160,
           "sheets": 1,
           "numeric": 500,
@@ -104,9 +104,27 @@
           "grandTotal": 1950000
         },
         {
-          "prepareMs": 20,
-          "xlsxMs": 2.7,
-          "totalMs": 22.7,
+          "prepareMs": 22.3,
+          "xlsxMs": 4.7,
+          "totalMs": 27,
+          "bytes": 59160,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 20.1,
+          "xlsxMs": 3.8,
+          "totalMs": 23.9,
           "bytes": 59160,
           "sheets": 1,
           "numeric": 500,
@@ -123,26 +141,8 @@
         },
         {
           "prepareMs": 20.2,
-          "xlsxMs": 2.9,
-          "totalMs": 23.1,
-          "bytes": 59160,
-          "sheets": 1,
-          "numeric": 500,
-          "formulas": 0,
-          "details": 0,
-          "pivotParts": 0,
-          "totalCents": 1950000,
-          "teamTotals": 250,
-          "serviceTotals": [
-            1012500,
-            937500
-          ],
-          "grandTotal": 1950000
-        },
-        {
-          "prepareMs": 23.9,
-          "xlsxMs": 3.1,
-          "totalMs": 27,
+          "xlsxMs": 3.4,
+          "totalMs": 23.6,
           "bytes": 59160,
           "sheets": 1,
           "numeric": 500,
@@ -163,16 +163,16 @@
       "name": "ag-grid",
       "size": 1000,
       "median": {
-        "prepareMs": 80.8,
-        "xlsxMs": 16.9,
-        "totalMs": 97.9,
+        "prepareMs": 90.6,
+        "xlsxMs": 20.4,
+        "totalMs": 111,
         "bytes": 89589
       },
       "samples": [
         {
-          "prepareMs": 86.1,
-          "xlsxMs": 18.6,
-          "totalMs": 104.7,
+          "prepareMs": 90.6,
+          "xlsxMs": 20.4,
+          "totalMs": 111,
           "bytes": 89589,
           "sheets": 1,
           "numeric": 500,
@@ -188,9 +188,9 @@
           "grandTotal": 1950000
         },
         {
-          "prepareMs": 80.1,
-          "xlsxMs": 16.9,
-          "totalMs": 97,
+          "prepareMs": 89.8,
+          "xlsxMs": 18.5,
+          "totalMs": 108.3,
           "bytes": 89589,
           "sheets": 1,
           "numeric": 500,
@@ -206,9 +206,9 @@
           "grandTotal": 1950000
         },
         {
-          "prepareMs": 81.7,
-          "xlsxMs": 16.4,
-          "totalMs": 98.1,
+          "prepareMs": 90,
+          "xlsxMs": 19.3,
+          "totalMs": 109.3,
           "bytes": 89589,
           "sheets": 1,
           "numeric": 500,
@@ -224,9 +224,9 @@
           "grandTotal": 1950000
         },
         {
-          "prepareMs": 80.6,
-          "xlsxMs": 17.3,
-          "totalMs": 97.9,
+          "prepareMs": 96.7,
+          "xlsxMs": 22.6,
+          "totalMs": 119.3,
           "bytes": 89589,
           "sheets": 1,
           "numeric": 500,
@@ -242,9 +242,9 @@
           "grandTotal": 1950000
         },
         {
-          "prepareMs": 80.8,
-          "xlsxMs": 16.3,
-          "totalMs": 97.1,
+          "prepareMs": 98.1,
+          "xlsxMs": 24.9,
+          "totalMs": 123,
           "bytes": 89589,
           "sheets": 1,
           "numeric": 500,
@@ -265,16 +265,16 @@
       "name": "revogrid",
       "size": 10000,
       "median": {
-        "prepareMs": 48.8,
-        "xlsxMs": 9.9,
-        "totalMs": 59.2,
+        "prepareMs": 38.9,
+        "xlsxMs": 9,
+        "totalMs": 47.9,
         "bytes": 563311
       },
       "samples": [
         {
-          "prepareMs": 49,
-          "xlsxMs": 11.2,
-          "totalMs": 60.2,
+          "prepareMs": 38.9,
+          "xlsxMs": 8.9,
+          "totalMs": 47.8,
           "bytes": 563311,
           "sheets": 1,
           "numeric": 5000,
@@ -290,9 +290,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 48.5,
-          "xlsxMs": 9.5,
-          "totalMs": 58,
+          "prepareMs": 39.9,
+          "xlsxMs": 9,
+          "totalMs": 48.9,
           "bytes": 563311,
           "sheets": 1,
           "numeric": 5000,
@@ -308,9 +308,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 50.1,
-          "xlsxMs": 9.3,
-          "totalMs": 59.4,
+          "prepareMs": 39.8,
+          "xlsxMs": 9.1,
+          "totalMs": 48.9,
           "bytes": 563311,
           "sheets": 1,
           "numeric": 5000,
@@ -326,9 +326,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 46.5,
-          "xlsxMs": 9.9,
-          "totalMs": 56.4,
+          "prepareMs": 38.6,
+          "xlsxMs": 8.9,
+          "totalMs": 47.5,
           "bytes": 563311,
           "sheets": 1,
           "numeric": 5000,
@@ -344,9 +344,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 48.8,
-          "xlsxMs": 10.4,
-          "totalMs": 59.2,
+          "prepareMs": 38.9,
+          "xlsxMs": 9,
+          "totalMs": 47.9,
           "bytes": 563311,
           "sheets": 1,
           "numeric": 5000,
@@ -367,16 +367,16 @@
       "name": "ag-grid",
       "size": 10000,
       "median": {
-        "prepareMs": 92.3,
-        "xlsxMs": 36.7,
-        "totalMs": 127.6,
+        "prepareMs": 98.4,
+        "xlsxMs": 36.2,
+        "totalMs": 135.7,
         "bytes": 759496
       },
       "samples": [
         {
-          "prepareMs": 94.9,
-          "xlsxMs": 37.8,
-          "totalMs": 132.7,
+          "prepareMs": 97.9,
+          "xlsxMs": 36.2,
+          "totalMs": 134.1,
           "bytes": 759496,
           "sheets": 1,
           "numeric": 5000,
@@ -392,9 +392,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 89.9,
-          "xlsxMs": 35.4,
-          "totalMs": 125.3,
+          "prepareMs": 97.5,
+          "xlsxMs": 35.6,
+          "totalMs": 133.1,
           "bytes": 759496,
           "sheets": 1,
           "numeric": 5000,
@@ -410,9 +410,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 92.3,
-          "xlsxMs": 35.3,
-          "totalMs": 127.6,
+          "prepareMs": 102.7,
+          "xlsxMs": 35.7,
+          "totalMs": 138.4,
           "bytes": 759496,
           "sheets": 1,
           "numeric": 5000,
@@ -428,9 +428,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 90,
-          "xlsxMs": 36.7,
-          "totalMs": 126.7,
+          "prepareMs": 98.4,
+          "xlsxMs": 37.3,
+          "totalMs": 135.7,
           "bytes": 759496,
           "sheets": 1,
           "numeric": 5000,
@@ -446,9 +446,9 @@
           "grandTotal": 19500000
         },
         {
-          "prepareMs": 99.2,
-          "xlsxMs": 38.1,
-          "totalMs": 137.3,
+          "prepareMs": 101.4,
+          "xlsxMs": 36.4,
+          "totalMs": 137.8,
           "bytes": 759496,
           "sheets": 1,
           "numeric": 5000,
@@ -469,16 +469,16 @@
       "name": "revogrid",
       "size": 100000,
       "median": {
-        "prepareMs": 308.7,
-        "xlsxMs": 67,
-        "totalMs": 372,
+        "prepareMs": 190.3,
+        "xlsxMs": 71,
+        "totalMs": 262.9,
         "bytes": 5739587
       },
       "samples": [
         {
-          "prepareMs": 308.7,
-          "xlsxMs": 63.3,
-          "totalMs": 372,
+          "prepareMs": 198,
+          "xlsxMs": 73.5,
+          "totalMs": 271.5,
           "bytes": 5739587,
           "sheets": 1,
           "numeric": 50000,
@@ -494,9 +494,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 312.3,
-          "xlsxMs": 67,
-          "totalMs": 379.3,
+          "prepareMs": 190.3,
+          "xlsxMs": 72.6,
+          "totalMs": 262.9,
           "bytes": 5739587,
           "sheets": 1,
           "numeric": 50000,
@@ -512,9 +512,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 301.7,
-          "xlsxMs": 68.4,
-          "totalMs": 370.1,
+          "prepareMs": 187.7,
+          "xlsxMs": 69.9,
+          "totalMs": 257.6,
           "bytes": 5739587,
           "sheets": 1,
           "numeric": 50000,
@@ -530,9 +530,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 321.2,
-          "xlsxMs": 67.5,
-          "totalMs": 388.7,
+          "prepareMs": 243.4,
+          "xlsxMs": 70.6,
+          "totalMs": 314,
           "bytes": 5739587,
           "sheets": 1,
           "numeric": 50000,
@@ -548,9 +548,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 295,
-          "xlsxMs": 63.8,
-          "totalMs": 358.8,
+          "prepareMs": 188.5,
+          "xlsxMs": 71,
+          "totalMs": 259.5,
           "bytes": 5739587,
           "sheets": 1,
           "numeric": 50000,
@@ -571,16 +571,16 @@
       "name": "ag-grid",
       "size": 100000,
       "median": {
-        "prepareMs": 180.3,
-        "xlsxMs": 197.9,
-        "totalMs": 378.2,
+        "prepareMs": 180.6,
+        "xlsxMs": 182.6,
+        "totalMs": 361.8,
         "bytes": 7615778
       },
       "samples": [
         {
-          "prepareMs": 191.6,
-          "xlsxMs": 198.8,
-          "totalMs": 390.4,
+          "prepareMs": 187.8,
+          "xlsxMs": 187.1,
+          "totalMs": 374.9,
           "bytes": 7615778,
           "sheets": 1,
           "numeric": 50000,
@@ -596,9 +596,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 204.5,
-          "xlsxMs": 201.6,
-          "totalMs": 406.1,
+          "prepareMs": 188.9,
+          "xlsxMs": 186.1,
+          "totalMs": 375,
           "bytes": 7615778,
           "sheets": 1,
           "numeric": 50000,
@@ -614,9 +614,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 165.9,
-          "xlsxMs": 189.9,
-          "totalMs": 355.8,
+          "prepareMs": 173.8,
+          "xlsxMs": 182.6,
+          "totalMs": 356.4,
           "bytes": 7615778,
           "sheets": 1,
           "numeric": 50000,
@@ -632,9 +632,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 176.3,
-          "xlsxMs": 188.3,
-          "totalMs": 364.6,
+          "prepareMs": 180.6,
+          "xlsxMs": 181.2,
+          "totalMs": 361.8,
           "bytes": 7615778,
           "sheets": 1,
           "numeric": 50000,
@@ -650,9 +650,9 @@
           "grandTotal": 195000000
         },
         {
-          "prepareMs": 180.3,
-          "xlsxMs": 197.9,
-          "totalMs": 378.2,
+          "prepareMs": 178.5,
+          "xlsxMs": 180.5,
+          "totalMs": 359,
           "bytes": 7615778,
           "sheets": 1,
           "numeric": 50000,
