@@ -420,6 +420,12 @@ const technicalGroup = {
     ),
   ],
 };
+const ganttShowcaseIds = new Set<DemoId>([
+  'construction-operations',
+  'gantt-erp',
+  'gantt-resource-planning',
+  'gantt-professional-services',
+]);
 const showcaseItems = [
   ...ADVANCED_GRID_SHOWCASES.filter(
     ({ id }) =>
@@ -483,12 +489,10 @@ const showcaseItems = [
     PRODUCT_CATALOG.demos['reliability-index'].pageUrl,
     'chartColumn',
   ),
-  createItem(
-    'construction-operations',
-    'Construction Operations',
-    PRODUCT_CATALOG.demos['construction-operations'].pageUrl,
-    'gantt',
-  ),
+  ...Array.from(ganttShowcaseIds, (id) => {
+    const { title, pageUrl } = PRODUCT_CATALOG.demos[id];
+    return createItem(id, title, pageUrl, 'gantt');
+  }),
   createItem(
     'property-booking',
     'Property booking',
@@ -656,7 +660,7 @@ function showcaseSection(id: DemoId) {
     id === 'reliability-index'
   )
     return 'pivot';
-  if (id === 'construction-operations') return 'gantt';
+  if (ganttShowcaseIds.has(id)) return 'gantt';
   if (id === 'property-booking' || id === 'event-scheduler') return 'scheduler';
   return 'data-grid';
 }

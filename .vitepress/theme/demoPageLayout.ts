@@ -403,6 +403,39 @@ const DEMO_PAGE_CONTENT = {
       { label: 'Undo / redo', source: 'HistoryPlugin' },
     ],
   },
+  'gantt-erp': {
+    title: PRODUCT_CATALOG.demos['gantt-erp'].title,
+    description:
+      'Track work orders, find scheduling conflicts, and review production commitments.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-advanced-gantt/src/use-cases/erp',
+    featureBadges: [
+      { label: 'Gantt timeline', source: 'GanttPlugin' },
+      { label: 'Schedule conflicts', source: 'ERP conflict diagnostics' },
+    ],
+  },
+  'gantt-resource-planning': {
+    title: PRODUCT_CATALOG.demos['gantt-resource-planning'].title,
+    description:
+      'Compare team workloads with capacity and try leveling resource assignments.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-advanced-gantt/src/use-cases/resource-planning',
+    featureBadges: [
+      { label: 'Gantt timeline', source: 'GanttPlugin' },
+      { label: 'Resource leveling', source: 'Resource planning workspace' },
+    ],
+  },
+  'gantt-professional-services': {
+    title: PRODUCT_CATALOG.demos['gantt-professional-services'].title,
+    description:
+      'Schedule client delivery, review consultant capacity, and investigate staffing conflicts.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-advanced-gantt/src/use-cases/professional-services',
+    featureBadges: [
+      { label: 'Gantt timeline', source: 'GanttPlugin' },
+      { label: 'Consultant capacity', source: 'Delivery capacity grid' },
+    ],
+  },
   'construction-operations': {
     title: 'Construction Operations',
     description:

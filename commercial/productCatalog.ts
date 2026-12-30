@@ -56,6 +56,9 @@ export type DemoId =
   | 'gantt'
   | 'gantt-big-data'
   | 'gantt-horizontal-big-data'
+  | 'gantt-erp'
+  | 'gantt-resource-planning'
+  | 'gantt-professional-services'
   | 'construction-operations'
   | 'kanban'
   | 'kanban-performance'
@@ -685,6 +688,27 @@ const demos = {
     planId: 'pro-advanced',
     status: 'stable',
     pageUrl: '/demo/gantt-horizontal-big-data',
+  },
+  'gantt-erp': {
+    id: 'gantt-erp',
+    title: 'ERP Production Planning',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/gantt-erp',
+  },
+  'gantt-resource-planning': {
+    id: 'gantt-resource-planning',
+    title: 'Resource Planning',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/gantt-resource-planning',
+  },
+  'gantt-professional-services': {
+    id: 'gantt-professional-services',
+    title: 'Professional Services',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/gantt-professional-services',
   },
   'construction-operations': {
     id: 'construction-operations',

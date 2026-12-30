@@ -65,6 +65,8 @@ RevoGrid Pivot turns the governed records supplied by your application into an i
 
 ![Financial reporting application showing an expandable budget-versus-actual pivot table by department and cost center, quarterly variance columns, highlighted unfavorable values, filters, totals, and a linked variance chart.](/img/pivot-use-cases/financial-reporting.webp)
 
+To follow a variance back to the journal, open the [interactive financial statements](/financial-reporting) and trace the advertising expense.
+
 ## The business problem: explain the variance, not just the total
 
 A useful financial view connects a consolidated number to the operating structure behind it. It should answer several questions without producing a new spreadsheet for each one:

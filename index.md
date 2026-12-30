@@ -33,7 +33,8 @@ hero:
     - Scheduler
     - Kanban
   benchmarkClaim: Our 1M-row grid scrolled at 59 FPS (median).
-  tagline: MIT-licensed JavaScript grid core with inline editing, virtual scrolling and custom cells. Add Pro plugins as needed.
+  tagline: MIT-licensed JavaScript grid core with inline editing, virtual scrolling and custom cells.
+  taglineNote: Add Pro features as needed.
   primaryAction:
     text: Try live demo
     link: /demo/
@@ -199,6 +200,22 @@ hero:
     - name: JavaScript
       icon: /js.svg
       link: /guide/
+  aiAgents:
+    label: AI Agents
+    link: '#coding-agents'
+    items:
+      - name: Claude Code
+        icon: /ai-agents/claude.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/claude-code.md
+      - name: Codex
+        icon: /ai-agents/openai.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/codex.md
+      - name: Cursor
+        icon: /ai-agents/cursor.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/cursor.md
+      - name: GitHub Copilot
+        icon: /ai-agents/githubcopilot.svg
+        link: https://github.com/revolist/skills/blob/main/docs/agents/github-copilot.md
 
 assistant:
   label: RevoGrid Pro · AI assistant
@@ -436,6 +453,21 @@ developer:
 
         __LT__RevoGrid {source} {columns} /__GT__
 
+codingAgents:
+  title: Build with AI agents. Backed by real tests.
+  description: Give your coding agent framework-specific examples, implementation guidance and verification steps with RevoGrid Agent Skills.
+  action:
+    text: Set up Agent Skills
+    link: /guide/ai-agents/
+  benchmark:
+    title: AI agent benchmark
+    link: /blog/revogrid-ai-agent-benchmark
+    results:
+      - { label: Task alone, score: '1/4' }
+      - { label: Agent Skills, score: '4/4' }
+      - { label: MCP, score: '4/4' }
+      - { label: Skills + MCP, score: '4/4' }
+
 feedback:
   label: What builders say
   title: Built into products. Praised in practice.
@@ -606,7 +638,7 @@ faq:
     - q: Which frontend frameworks does RevoGrid support?
       a: RevoGrid supports React, Vue, Angular, Svelte, JavaScript, and TypeScript-oriented projects from the same grid foundation.
     - q: Is RevoGrid a good JavaScript data grid for AI-assisted coding?
-      a: Yes. Run npx skills add revolist/skills to install workflows for development, Pro plugins and upgrades. Agents can also use RevoGrid MCP and Markdown documentation to check APIs and examples.
+      a: RevoGrid provides Agent Skills for development workflows and an optional MCP server for version-aware documentation. Use the skill relevant to your task and verify generated changes against the installed package types and browser tests.
 
 finalCta:
   title: Build your next complex data interface with RevoGrid.

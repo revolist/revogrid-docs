@@ -54,7 +54,6 @@ import {
 import ReportToolbar from './ReportToolbar.vue';
 import FinancialWorkspaceTabs from './FinancialWorkspaceTabs.vue';
 import FinancialDock from './FinancialDock.vue';
-import FinancialImplementationPanel from './FinancialImplementationPanel.vue';
 import FinancialSelect from './FinancialSelect.vue';
 import FinancialPopover from './FinancialPopover.vue';
 import StatementDetails from './StatementDetails.vue';
@@ -115,7 +114,6 @@ const { isDark } = useData();
 const model = createFinancialModel();
 const state = useReportState(props.syncUrl !== false);
 const { report, preferences: prefs, views, activeView } = state;
-const root = ref<HTMLElement>();
 const closeSummary = ref<HTMLElement>();
 const statementGrid = ref<{ $el: HTMLRevoGridElement }>();
 const reportCard = ref<HTMLElement>();
@@ -130,9 +128,6 @@ const detail = ref<StatementCell>();
 const detailJournal = ref<{ id: string }>();
 let detailTrigger: HTMLElement | undefined;
 const selected = ref<StatementCell>();
-const built = ref(false);
-let builtTrigger: HTMLElement | undefined;
-const fullscreen = ref(false);
 const exportBusy = ref(false);
 const exportStatus = ref('');
 const viewStatus = ref('');
@@ -595,7 +590,7 @@ const reviewItems = computed<ReviewItem[]>(() => {
 function reviewIssue(item: ReviewItem) {
   reviewPopover.value?.closeWithFocus();
   if (!item.cell) {
-    report.value = 'period-close';
+    choose('period-close');
     return;
   }
   revealAccount(item.cell.rowId);
@@ -970,31 +965,6 @@ defineExpose({ runPreviewWorkflow });
 function syncViewport() {
   viewportWidth.value = window.innerWidth;
 }
-function syncFullscreen() {
-  fullscreen.value = document.fullscreenElement === root.value;
-}
-async function closeBuilt() {
-  built.value = false;
-  await nextTick();
-  builtTrigger?.focus({ preventScroll: true });
-}
-function toggleBuilt(event: MouseEvent) {
-  builtTrigger = event.currentTarget as HTMLElement;
-  if (built.value) void closeBuilt();
-  else built.value = true;
-}
-async function toggleFullscreen() {
-  if (fullscreen.value) {
-    if (document.fullscreenElement) await document.exitFullscreen();
-    else fullscreen.value = false;
-  } else if (root.value?.requestFullscreen) {
-    try {
-      await root.value.requestFullscreen();
-    } catch {
-      fullscreen.value = true;
-    }
-  } else fullscreen.value = true;
-}
 watch(
   () => [report.value, prefs.value.year, prefs.value.mode],
   () => {
@@ -1036,7 +1006,6 @@ onMounted(() => {
   window.addEventListener('pointerdown', trackRangeAction, true);
   window.addEventListener('click', clearRangeAction, true);
   window.addEventListener('pointercancel', clearRangeAction, true);
-  document.addEventListener('fullscreenchange', syncFullscreen);
   track('showcase_opened');
 });
 onBeforeUnmount(() => {
@@ -1045,17 +1014,14 @@ onBeforeUnmount(() => {
   window.removeEventListener('pointerdown', trackRangeAction, true);
   window.removeEventListener('click', clearRangeAction, true);
   window.removeEventListener('pointercancel', clearRangeAction, true);
-  document.removeEventListener('fullscreenchange', syncFullscreen);
 });
 </script>
 
 <template>
   <section
-    ref="root"
     class="fr-app workbook-typography vp-raw"
     :data-rv-color-scheme="isDark ? 'dark' : 'light'"
     :class="{
-      'fr-app--full': fullscreen,
       'fr-app--inspecting': compact && detail,
     }"
     :data-default-context="
@@ -1065,7 +1031,7 @@ onBeforeUnmount(() => {
   >
     <Teleport
       :to="props.headerControls ?? 'body'"
-      :disabled="!props.headerControls || fullscreen"
+      :disabled="!props.headerControls"
     >
       <div
         v-if="highlights.length"
@@ -1098,14 +1064,14 @@ onBeforeUnmount(() => {
     </Teleport>
     <Teleport
       :to="props.headerActions ?? 'body'"
-      :disabled="!props.headerActions || fullscreen"
+      :disabled="!props.headerActions"
     >
       <div
+        v-if="reviewItems.length"
         class="fr-header-actions workbook-typography"
         :data-rv-color-scheme="isDark ? 'dark' : 'light'"
       >
         <FinancialPopover
-          v-if="reviewItems.length"
           ref="reviewPopover"
           :label="`${reviewItems.length} to review`"
           borderless
@@ -1138,37 +1104,10 @@ onBeforeUnmount(() => {
             </UiButton>
           </div>
         </FinancialPopover>
-        <UiIconButton
-          class="fr-built-action"
-          variant="ghost"
-          size="large"
-          label="How it’s built"
-          title="How it’s built"
-          :aria-expanded="built"
-          @click="toggleBuilt"
-          ><Icon name="code"
-        /></UiIconButton>
-        <UiIconButton
-          v-if="!compact"
-          class="fr-fullscreen-button"
-          variant="ghost"
-          size="large"
-          :label="fullscreen ? 'Exit fullscreen' : 'Open fullscreen'"
-          :title="fullscreen ? 'Exit fullscreen' : 'Open fullscreen'"
-          @click="toggleFullscreen"
-          ><Icon name="expand"
-        /></UiIconButton>
       </div>
     </Teleport>
     <div ref="reportCard" class="fr-report-card">
       <FinancialWorkspaceTabs :report="report" @select="choose" />
-      <FinancialImplementationPanel
-        v-if="built"
-        :report="report"
-        :title="reportTitle"
-        @close="closeBuilt"
-        @sales="track('sales_clicked')"
-      />
       <ReportToolbar
         :key="report"
         v-model="prefs"

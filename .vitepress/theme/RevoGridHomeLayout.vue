@@ -2,6 +2,11 @@
   <main class="rg-home">
     <HomeHeroSection :hero="data.hero" />
     <HomeStatsTrust :section="data.trust" />
+    <HomeCodingAgentsSection
+      v-if="data.codingAgents && data.hero?.aiAgents?.items?.length"
+      :section="data.codingAgents"
+      :agents="data.hero.aiAgents.items"
+    />
     <HomeBuildComparison
       v-if="data.buildComparison"
       :section="data.buildComparison"
@@ -43,6 +48,7 @@ import HomeAssistantSection from './home-v2/HomeAssistantSection.vue';
 import HomeAudienceStrip from './home-v2/HomeAudienceStrip.vue';
 import HomeBuildComparison from './home-v2/HomeBuildComparison.vue';
 import HomeCapabilities from './home-v2/HomeCapabilities.vue';
+import HomeCodingAgentsSection from './home-v2/HomeCodingAgentsSection.vue';
 import HomeComparison from './home-v2/HomeComparison.vue';
 import HomeDemoGallery from './home-v2/HomeDemoGallery.vue';
 import HomeDeveloperSection from './home-v2/HomeDeveloperSection.vue';
@@ -71,6 +77,10 @@ const data = computed<AnyRecord>(() => frontmatter.value as AnyRecord);
 
 .rg-home > section[class] {
   border-block: 0;
+}
+
+.rg-home > section.rg-coding-agents {
+  border-block-end: 1px solid var(--rg-border);
 }
 
 .rg-home > section.rg-advanced-section--divider,

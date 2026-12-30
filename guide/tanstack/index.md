@@ -17,7 +17,7 @@ RevoGrid operates on the column level, which allows for superior performance, wh
 
 <!--@include: ../parts/_agent-skills.md-->
 
-> Use revogrid to display the TanStack Table row model in RevoGrid. Keep sorting in TanStack and verify that an edit updates the correct source record.
+> Use the revogrid skill and this guide to show two sample rows from TanStack Table in RevoGrid. Sort them through TanStack and check the order in the grid.
 
 The following example shows how to use TanStack with RevoGrid to create columns, bind data, and manage interactions.
 

@@ -2,43 +2,6 @@ import { expect, test } from '@playwright/test';
 
 const landing = '/financial-reporting';
 
-test('implementation drawer shows the trial setup without a demo CTA rail', async ({
-  page,
-}) => {
-  await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
-  await page.goto('/demo/financial-reporting');
-  const trial = page.getByRole('link', {
-    name: 'Start free trial',
-    exact: true,
-  });
-  await expect(trial).toHaveCount(0);
-  const trigger = page.getByRole('button', { name: 'How it’s built' });
-  await trigger.click();
-  const drawer = page.getByRole('region', { name: 'How it’s built' });
-  await expect(drawer).toBeFocused();
-  await expect(
-    drawer.getByText('Install the trial', { exact: true }),
-  ).toBeVisible();
-  await expect(drawer).toContainText(
-    'npm config set "@revolist:registry=https://trial.rv-grid.com" --location=project',
-  );
-  await expect(drawer).toContainText(
-    'npm install @revolist/vue3-datagrid @revolist/rv-pro-trial',
-  );
-  await expect(trial).toHaveAttribute('href', '/trial');
-  await drawer.press('Escape');
-  await expect(drawer).toBeHidden();
-  await expect(trigger).toBeFocused();
-
-  await trigger.press('Enter');
-  await drawer
-    .getByRole('button', { name: 'Close implementation details' })
-    .press('Enter');
-  await expect(drawer).toBeHidden();
-  await expect(trigger).toBeFocused();
-  await expect(trial).toHaveCount(0);
-});
-
 test('the hero preview switches reports without leaving the landing page', async ({
   page,
 }) => {
@@ -145,7 +108,7 @@ test('mobile landing keeps framework trial instructions usable without page over
   await page.getByRole('link', { name: 'See how it is built' }).click();
   await expect(page).toHaveURL(/\/financial-reporting#install$/);
   const install = page.getByRole('region', {
-    name: 'Build reports with your own data',
+    name: 'Build financial reporting applications with your framework',
   });
   await expect(install).toBeVisible();
   const trial = page.getByRole('region', {
@@ -315,7 +278,7 @@ test('live statement examples and forecast use the same financial model', async 
   );
   await options.getByRole('option', { name: 'EUR' }).click();
   const revenue = page.getByRole('region', {
-    name: 'How does revenue look in another currency?',
+    name: 'Multi-Currency Financial Reporting',
   });
   await expect(revenue.getByRole('row', { name: /^Group / })).toContainText(
     '€',

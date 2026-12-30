@@ -1,0 +1,673 @@
+{
+  "started": "2026-12-30T17:36:31.576Z",
+  "browser": "HeadlessChrome/151.0.7922.34",
+  "node": "v24.22.1",
+  "cpu": "Apple M1 Pro",
+  "ramGiB": 16,
+  "platform": "darwin",
+  "builds": {
+    "revogrid": {
+      "version": "4.13.8",
+      "sha256": "719e8893db309604be891483b50bcf3a32a151d6c6dcd21f4e009d2183f02bdb"
+    },
+    "ag-grid": {
+      "version": "37.0.0",
+      "sha256": "1266220824659b921842db7566ecd3c4217d0d72f25be1309880bbe5be10e562"
+    }
+  },
+  "trials": 5,
+  "warmupRows": 1000,
+  "grandTotals": true,
+  "compression": false,
+  "pivotReport": {
+    "kind": "revogrid:pivot.report",
+    "version": 1,
+    "aggregationSemantics": "local",
+    "fields": [
+      {
+        "id": "team",
+        "sourceProp": "team"
+      },
+      {
+        "id": "service",
+        "sourceProp": "service"
+      },
+      {
+        "id": "cents",
+        "sourceProp": "cents"
+      }
+    ],
+    "rows": [
+      "team"
+    ],
+    "columns": [
+      "service"
+    ],
+    "filters": [],
+    "measures": [
+      {
+        "id": "net",
+        "fieldId": "cents",
+        "aggregator": "sum",
+        "label": "Net cents"
+      }
+    ],
+    "totals": {
+      "grandTotal": true
+    }
+  },
+  "cases": [
+    {
+      "name": "revogrid",
+      "size": 1000,
+      "median": {
+        "prepareMs": 18.9,
+        "xlsxMs": 2.4,
+        "totalMs": 21.2,
+        "bytes": 59160
+      },
+      "samples": [
+        {
+          "prepareMs": 18.3,
+          "xlsxMs": 2.6,
+          "totalMs": 20.9,
+          "bytes": 59160,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 19.4,
+          "xlsxMs": 2.4,
+          "totalMs": 21.8,
+          "bytes": 59160,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 18.9,
+          "xlsxMs": 2.3,
+          "totalMs": 21.2,
+          "bytes": 59160,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 18.9,
+          "xlsxMs": 2.7,
+          "totalMs": 21.6,
+          "bytes": 59160,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 18.2,
+          "xlsxMs": 2.3,
+          "totalMs": 20.5,
+          "bytes": 59160,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        }
+      ]
+    },
+    {
+      "name": "ag-grid",
+      "size": 1000,
+      "median": {
+        "prepareMs": 89.2,
+        "xlsxMs": 17.7,
+        "totalMs": 106.9,
+        "bytes": 89589
+      },
+      "samples": [
+        {
+          "prepareMs": 91.3,
+          "xlsxMs": 19.1,
+          "totalMs": 110.4,
+          "bytes": 89589,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 84.4,
+          "xlsxMs": 18.8,
+          "totalMs": 103.2,
+          "bytes": 89589,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 91.4,
+          "xlsxMs": 16.8,
+          "totalMs": 108.2,
+          "bytes": 89589,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 89.2,
+          "xlsxMs": 17.7,
+          "totalMs": 106.9,
+          "bytes": 89589,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        },
+        {
+          "prepareMs": 85.2,
+          "xlsxMs": 16.4,
+          "totalMs": 101.6,
+          "bytes": 89589,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000,
+          "teamTotals": 250,
+          "serviceTotals": [
+            1012500,
+            937500
+          ],
+          "grandTotal": 1950000
+        }
+      ]
+    },
+    {
+      "name": "revogrid",
+      "size": 10000,
+      "median": {
+        "prepareMs": 35.2,
+        "xlsxMs": 8.6,
+        "totalMs": 44.3,
+        "bytes": 563311
+      },
+      "samples": [
+        {
+          "prepareMs": 35.9,
+          "xlsxMs": 8.5,
+          "totalMs": 44.4,
+          "bytes": 563311,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 35.2,
+          "xlsxMs": 9.8,
+          "totalMs": 45,
+          "bytes": 563311,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 35.7,
+          "xlsxMs": 8.6,
+          "totalMs": 44.3,
+          "bytes": 563311,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 34.8,
+          "xlsxMs": 8.6,
+          "totalMs": 43.4,
+          "bytes": 563311,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 34.6,
+          "xlsxMs": 8.8,
+          "totalMs": 43.4,
+          "bytes": 563311,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        }
+      ]
+    },
+    {
+      "name": "ag-grid",
+      "size": 10000,
+      "median": {
+        "prepareMs": 97.6,
+        "xlsxMs": 36.6,
+        "totalMs": 133.1,
+        "bytes": 759496
+      },
+      "samples": [
+        {
+          "prepareMs": 97.6,
+          "xlsxMs": 35.5,
+          "totalMs": 133.1,
+          "bytes": 759496,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 98.5,
+          "xlsxMs": 36.6,
+          "totalMs": 135.1,
+          "bytes": 759496,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 100.1,
+          "xlsxMs": 37.8,
+          "totalMs": 137.9,
+          "bytes": 759496,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 93.9,
+          "xlsxMs": 35.9,
+          "totalMs": 129.8,
+          "bytes": 759496,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        },
+        {
+          "prepareMs": 93.6,
+          "xlsxMs": 37.1,
+          "totalMs": 130.7,
+          "bytes": 759496,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000,
+          "teamTotals": 2500,
+          "serviceTotals": [
+            10125000,
+            9375000
+          ],
+          "grandTotal": 19500000
+        }
+      ]
+    },
+    {
+      "name": "revogrid",
+      "size": 100000,
+      "median": {
+        "prepareMs": 160.5,
+        "xlsxMs": 61.6,
+        "totalMs": 223.4,
+        "bytes": 5739587
+      },
+      "samples": [
+        {
+          "prepareMs": 166.5,
+          "xlsxMs": 67.7,
+          "totalMs": 234.2,
+          "bytes": 5739587,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 159.2,
+          "xlsxMs": 59.7,
+          "totalMs": 218.9,
+          "bytes": 5739587,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 162,
+          "xlsxMs": 61.4,
+          "totalMs": 223.4,
+          "bytes": 5739587,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 160.5,
+          "xlsxMs": 61.6,
+          "totalMs": 222.1,
+          "bytes": 5739587,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 159.6,
+          "xlsxMs": 65,
+          "totalMs": 224.6,
+          "bytes": 5739587,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        }
+      ]
+    },
+    {
+      "name": "ag-grid",
+      "size": 100000,
+      "median": {
+        "prepareMs": 180.2,
+        "xlsxMs": 195.4,
+        "totalMs": 374.3,
+        "bytes": 7615778
+      },
+      "samples": [
+        {
+          "prepareMs": 188.4,
+          "xlsxMs": 202.1,
+          "totalMs": 390.5,
+          "bytes": 7615778,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 210.5,
+          "xlsxMs": 230.1,
+          "totalMs": 440.6,
+          "bytes": 7615778,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 178.9,
+          "xlsxMs": 195.4,
+          "totalMs": 374.3,
+          "bytes": 7615778,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 180.2,
+          "xlsxMs": 183.3,
+          "totalMs": 363.5,
+          "bytes": 7615778,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        },
+        {
+          "prepareMs": 174.7,
+          "xlsxMs": 190.8,
+          "totalMs": 365.5,
+          "bytes": 7615778,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000,
+          "teamTotals": 25000,
+          "serviceTotals": [
+            101250000,
+            93750000
+          ],
+          "grandTotal": 195000000
+        }
+      ]
+    }
+  ]
+}

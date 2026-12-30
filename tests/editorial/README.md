@@ -10,6 +10,10 @@ Use the repository skills for rv-grid.com articles. Agents with local skill disc
 - [revogrid-comparison-writing](../../.agents/skills/revogrid-comparison-writing/SKILL.md) — Compare RevoGrid with AG Grid, TanStack Table or another library, including alternatives, migration cost and buyer guides..
 - [revogrid-article-review](../../.agents/skills/revogrid-article-review/SKILL.md) — Review a RevoGrid blog draft or publishing PR for correctness, reproducibility, natural writing, SEO and evidence.
 
+## Code blocks
+
+Use a fence that matches the language in each block. Show source code and JSON in their own fences. Put the command that runs the source or sends the request in a separate shell block, and name any file the reader needs to save. Wrap long shell commands at argument boundaries. Use a text fence for terminal output, file trees, and other plain-text examples. Preview syntax highlighting and copy the example to check that it still runs.
+
 ## Example assignments
 
 > Refresh blog/large-csv-export-web-worker.md for a React developer with a filtered report. Preserve the route, demo, measured evidence and scope. Show how to verify the fallback. Identify any missing evidence outside the draft.

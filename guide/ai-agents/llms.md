@@ -17,7 +17,9 @@ If your assistant can read links, give it the smallest index that covers the tas
 
 ## Example request
 
-> Read https://rv-grid.com/llms.txt and follow the React and editing references. Compare the documented events with our installed types. Explain how to save both a single edit and a pasted range using a stable row ID.
+> Open https://rv-grid.com/llms.txt and follow the React quick start link. Show me how to display two rows with Name and Status columns. Check the wrapper import against the version in my project.
+
+Look for the React wrapper import, a `source` array with two records, and `columns` with `prop` values that match the row fields.
 
 The Markdown exports identify the original website page with a `Source` URL. Interactive Vue components are omitted, so open that page when you need to run an example. If your tool cannot open links, attach the relevant Markdown pages as text. Public exports describe the published documentation and may differ from the installed release.
 
@@ -25,5 +27,5 @@ The Markdown exports identify the original website page with a `Source` URL. Int
 
 - [Agent Skills](/guide/ai-agents/) teach an agent how to inspect a project and verify changes.
 - [RevoGrid MCP](/guide/mcp) lets an agent query examples, feature availability, types and migration notes.
-- [Pro documentation sources](https://pro.rv-grid.com/guides/ai-agent-documentation/) include the downloadable documentation bundle.
+- [Pro documentation sources](https://pro.rv-grid.com/guides/ai-agent-documentation/) include a downloadable archive of split Pro references. For ready-to-use development workflows, install the public Agent Skills above.
 - [How RevoGrid publishes documentation for agents](/blog/llms-docs) explains how the indexes and reference files work.

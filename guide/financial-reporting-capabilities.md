@@ -5,6 +5,8 @@ description: See which RevoGrid APIs and application logic power Meridian Group'
 
 # Financial reporting capability audit
 
+Start with the [financial reporting product overview](/financial-reporting) to try the workflows below and compare Core with Pro.
+
 The [Meridian showcase](/demo/financial-reporting) combines a financial model, the Core data grid, and licensed reporting features. The audited baseline is docs `09fb8b5a7`, Core `acd57312`, and the Pro workspace `82d8de37d`. The docs site uses Core and Vue 4.35.0 and Pro, Pivot, Charts, and UI 4.13.4. Source paths are relative to the owning repository. Existing test paths identify reproducible checks. Their availability alone does not establish a passing run for this showcase.
 
 | Workflow                                                       | Classification                        | API and source evidence                                                                                                                                                                                                                                                                                                       | Reproduction                                                                                                                                                                                                                                        |

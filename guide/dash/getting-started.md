@@ -25,7 +25,7 @@ client-side cancellation are not exposed through the Python component.
 
 The optional installer uses Node.js. The Python grid runs without Node.js. Point the agent to the [Dash property reference](/guide/dash/property-reference) because the project inspector reads JavaScript packages.
 
-> Use the revogrid skill and this Dash guide to build a Python grid with dash_datagrid.RevoGrid. Verify the supported callback properties against my installed Python package.
+> Use the revogrid skill and this Dash guide to show two rows in a dash_datagrid.RevoGrid. Use Name and Status as the headers and check that both rows appear in the browser.
 
 ## Build your first grid
 

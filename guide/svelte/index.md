@@ -44,7 +44,7 @@ RevoGrid provide special wrapper based on [stenciljs svelte adapter](https://www
 
 <!--@include: ../parts/_agent-skills.md-->
 
-> Use revogrid to add an edit handler to this Svelte grid. Check the installed wrapper’s event syntax and verify one save per edit after remounting.
+> Use the revogrid skill to make the first column read-only in this Svelte example. Check that a cell in the next column still opens for editing.
 
 ## SvelteKit
 

@@ -300,7 +300,11 @@ const ebitdaChange = computed(
       aria-labelledby="fr-trace-title"
     >
       <header class="fr-landing-section-heading">
-        <h2 id="fr-trace-title">Why did advertising run over budget?</h2>
+        <h2 id="fr-trace-title">Budget vs Actual Variance Analysis</h2>
+        <p>
+          Why did advertising run over budget? Trace the Q2 variance from
+          operating expenses to a journal entry.
+        </p>
       </header>
       <div class="fr-landing-workbench workbook-typography vp-raw">
         <div class="fr-landing-stepper vp-raw">
@@ -402,10 +406,10 @@ const ebitdaChange = computed(
     >
       <div class="fr-landing-wrap">
         <header class="fr-landing-section-heading">
-          <h2 id="fr-bridge-title">What moved EBITDA?</h2>
+          <h2 id="fr-bridge-title">Interactive P&amp;L and EBITDA Analysis</h2>
           <p>
-            See which accounts explain the difference between actual and
-            budgeted EBITDA.
+            What moved EBITDA? Compare actual and budgeted amounts by account to
+            find the biggest drivers.
           </p>
         </header>
         <FinancialLandingWorkspace kind="bridge" :model="model" />
@@ -418,11 +422,12 @@ const ebitdaChange = computed(
       aria-labelledby="fr-forecast-title"
     >
       <header class="fr-landing-section-heading">
-        <h2 id="fr-forecast-title">What if we spend 15% more?</h2>
+        <h2 id="fr-forecast-title">
+          Financial Forecasting and Scenario Planning
+        </h2>
         <p>
-          Adjust advertising spend from July through December. See how it
-          affects operating expenses, EBITDA, and net income compared with the
-          original forecast.
+          What if we spend 15% more? Adjust advertising spend from July through
+          December and compare EBITDA and net income with the original forecast.
         </p>
       </header>
       <section
@@ -490,10 +495,10 @@ const ebitdaChange = computed(
     >
       <div class="fr-landing-wrap">
         <header class="fr-landing-section-heading">
-          <h2 id="fr-pivot-title">Can I see it by region instead?</h2>
+          <h2 id="fr-pivot-title">Financial Reporting with Pivot Tables</h2>
           <p>
-            Change the report preset or move a field. The pivot grid and linked
-            chart update together.
+            Can I see it by region instead? Move a field or change the preset to
+            update the pivot grid and chart together.
           </p>
         </header>
         <FinancialLandingWorkspace kind="pivot" :model="model" />
@@ -506,12 +511,11 @@ const ebitdaChange = computed(
       aria-labelledby="fr-ledger-title"
     >
       <header class="fr-landing-section-heading">
-        <h2 id="fr-ledger-title">
-          Where is one invoice among a million lines?
-        </h2>
+        <h2 id="fr-ledger-title">General Ledger and Journal Drill-Down</h2>
         <p>
-          Search a million synthetic postings or jump to a posting number. The
-          grid loads a window of rows as you scroll.
+          Where is one invoice among a million lines? Search a separate
+          million-posting ledger simulation by invoice or jump to a posting
+          number. The grid loads rows as you scroll.
         </p>
       </header>
       <FinancialLandingWorkspace kind="ledger" :model="model" />
@@ -523,12 +527,10 @@ const ebitdaChange = computed(
         class="fr-landing-outcome"
         aria-labelledby="fr-currency-title"
       >
-        <h2 id="fr-currency-title">
-          How does revenue look in another currency?
-        </h2>
+        <h2 id="fr-currency-title">Multi-Currency Financial Reporting</h2>
         <p>
-          Compare Q2 revenue with the previous year across four legal entities.
-          Switch the reporting currency to USD, EUR, or GBP.
+          How does revenue look in another currency? Switch between USD, EUR and
+          GBP to compare Q2 revenue across four entities.
         </p>
         <FinancialLandingWorkspace kind="currency" :model="model" />
       </section>
@@ -537,12 +539,11 @@ const ebitdaChange = computed(
         class="fr-landing-outcome"
         aria-labelledby="fr-close-title"
       >
-        <h2 id="fr-close-title">
-          Will the report be ready in time for the board?
-        </h2>
+        <h2 id="fr-close-title">Financial Close and Board Reporting</h2>
         <p>
-          Check which July close tasks are late and update their status on the
-          Gantt timeline.
+          Will the report be ready in time for the board? Update late tasks on
+          the Gantt timeline. Use <a href="#fr-export">Export to Excel</a> in
+          the preview to download the report.
         </p>
         <FinancialLandingWorkspace kind="close" :model="model" />
       </section>
