@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import {
   invoiceSlice,
   invoices,
@@ -7,11 +7,21 @@ import {
   reconcileSlice,
 } from './flexmonster-reconciliation.mjs';
 
+const ready = ref(false);
+onMounted(() => {
+  ready.value = true;
+});
+
 const region = ref('delivery');
 const aggregation = ref('sum');
 const rows = ref([]);
 const error = ref('');
 const northOnly = ref(false);
+const confirmNorthFilter = ref(false);
+const filterApproved = computed(
+  () =>
+    northOnly.value && region.value === 'billing' && confirmNorthFilter.value,
+);
 const slice = computed(() => invoiceSlice(aggregation.value, northOnly.value));
 const csv =
   'data:text/csv;charset=utf-8,' +
@@ -28,7 +38,12 @@ const differences = computed(
 );
 const mapping = computed(() => ({
   slice: slice.value,
-  report: northOnly.value ? null : mapInvoiceSlice(slice.value, region.value),
+  report:
+    northOnly.value && !filterApproved.value
+      ? null
+      : mapInvoiceSlice(slice.value, region.value, {
+          confirmNorthFilter: filterApproved.value,
+        }),
 }));
 const usd = new Intl.NumberFormat('en-US', {
   style: 'currency',
@@ -36,21 +51,26 @@ const usd = new Intl.NumberFormat('en-US', {
   maximumFractionDigits: 0,
 });
 const started = ref(false);
-watch([slice, region, started], async ([input, field], _, onCleanup) => {
-  if (!started.value) return;
-  let stale = false;
-  onCleanup(() => {
-    stale = true;
-  });
-  rows.value = [];
-  error.value = '';
-  try {
-    const result = await reconcileSlice(input, field);
-    if (!stale) rows.value = result;
-  } catch (cause) {
-    if (!stale) error.value = cause.message;
-  }
-});
+watch(
+  [slice, region, filterApproved, started],
+  async ([input, field, approved], _, onCleanup) => {
+    if (!started.value) return;
+    let stale = false;
+    onCleanup(() => {
+      stale = true;
+    });
+    rows.value = [];
+    error.value = '';
+    try {
+      const result = await reconcileSlice(input, field, undefined, {
+        confirmNorthFilter: approved,
+      });
+      if (!stale) rows.value = result;
+    } catch (cause) {
+      if (!stale) error.value = cause.message;
+    }
+  },
+);
 </script>
 
 <template>
@@ -58,30 +78,48 @@ watch([slice, region, started], async ([input, field], _, onCleanup) => {
     <div class="controls">
       <label
         >Map Region to
-        <select v-model="region" @change="started = true">
+        <select :disabled="!ready" v-model="region" @change="started = true">
           <option value="delivery">Delivery region</option>
           <option value="billing">Billing region</option>
         </select>
       </label>
       <label
         >Amount (USD)
-        <select v-model="aggregation" @change="started = true">
+        <select
+          :disabled="!ready"
+          v-model="aggregation"
+          @change="started = true"
+        >
           <option value="sum">Sum</option>
           <option value="average">Average</option>
         </select>
       </label>
     </div>
     <label class="filter">
-      <input type="checkbox" v-model="northOnly" @change="started = true" />
+      <input
+        type="checkbox"
+        :disabled="!ready"
+        v-model="northOnly"
+        @change="started = true"
+      />
       Try a North-only Flexmonster filter
     </label>
-    <button type="button" v-if="!started" @click="started = true">
+    <label v-if="northOnly && region === 'billing'" class="filter">
+      <input type="checkbox" :disabled="!ready" v-model="confirmNorthFilter" />
+      Confirm that the North member means billing region North
+    </label>
+    <button
+      type="button"
+      v-if="!started"
+      :disabled="!ready"
+      @click="started = true"
+    >
       Run comparison
     </button>
     <p v-else role="status">
       <template v-if="error && northOnly">
-        Migration stopped. {{ error }} Ignoring it would include South. Clear
-        the checkbox to return to the unfiltered example.
+        Migration stopped. {{ error }} Choose Billing region and confirm North’s
+        meaning, or clear the source filter.
       </template>
       <template v-else-if="error"
         >Could not verify the report. Reload the page to retry.</template
@@ -91,6 +129,9 @@ watch([slice, region, started], async ([input, field], _, onCleanup) => {
         >{{ differences }} differences. Check invoice B, billed in North and
         delivered in South.</template
       >
+      <template v-else-if="filterApproved">
+        North and the filtered total both match the billing report.
+      </template>
       <template v-else>All three amounts match the billing report.</template>
     </p>
     <table
