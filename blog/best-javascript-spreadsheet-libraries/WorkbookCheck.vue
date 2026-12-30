@@ -9,7 +9,7 @@ const valid = computed(
   () =>
     typeof hours.value === 'number' &&
     Number.isInteger(hours.value) &&
-    hours.value >= 1 &&
+    hours.value >= 0 &&
     hours.value <= 1000,
 );
 const amount = new Intl.NumberFormat('en-US', {
@@ -27,8 +27,8 @@ const report = shallowRef<{
 }>();
 
 async function check() {
-  if (!valid.value || !hours.value || busy.value) return;
   const quantity = hours.value;
+  if (typeof quantity !== 'number' || !valid.value || busy.value) return;
   busy.value = true;
   error.value = false;
   report.value = undefined;
@@ -116,7 +116,7 @@ function download(previous: boolean) {
         <input
           v-model.number="hours"
           type="number"
-          min="1"
+          min="0"
           max="1000"
           required
           :aria-invalid="!valid"
@@ -131,7 +131,7 @@ function download(previous: boolean) {
       </button>
     </form>
     <div role="status">
-      <span v-if="!valid">Enter 1 to 1,000 whole hours.</span>
+      <span v-if="!valid">Enter 0 to 1,000 whole hours.</span>
       <span v-else-if="error"
         >Could not read the generated workbook. Try again or reload this
         page.</span
