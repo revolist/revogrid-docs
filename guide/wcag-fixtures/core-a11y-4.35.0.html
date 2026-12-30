@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RevoGrid Core 4.35.0 accessibility fixture</title>
+    <style>
+      body {
+        font: 1rem system-ui;
+        margin: 1rem;
+      }
+      revo-grid {
+        display: block;
+        width: min(100%, 28rem);
+        height: 240px;
+        margin-block: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="people-title">People</h1>
+    <p id="people-help">
+      Use arrow keys to move between cells. Press Enter to edit.
+    </p>
+    <button type="button" id="before-grid">Before grid</button>
+    <revo-grid
+      aria-labelledby="people-title"
+      aria-describedby="people-help"
+    ></revo-grid>
+    <button type="button" id="after-grid">After grid</button>
+
+    <script type="module">
+      import { defineCustomElements } from "./node_modules/@revolist/revogrid/loader/index.js";
+
+      await defineCustomElements();
+      const grid = document.querySelector("revo-grid");
+      await grid.componentOnReady();
+      Object.assign(grid, {
+        accessible: true,
+        canFocus: true,
+        readonly: false,
+        range: false,
+        theme: "default",
+        rowSize: 28,
+        columns: [
+          { prop: "person", name: "Person", size: 160 },
+          { prop: "city", name: "City", size: 160 },
+        ],
+        source: Array.from({ length: 60 }, (_, i) => ({
+          person: `Person ${i + 1}`,
+          city: i % 2 === 0 ? "Porto" : "Warsaw",
+        })),
+      });
+    </script>
+  </body>
+</html>

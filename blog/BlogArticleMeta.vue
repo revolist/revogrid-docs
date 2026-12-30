@@ -17,8 +17,9 @@
         <FontAwesomeSvgIcon v-else name="circleUser" />
         {{ post.author || 'Published by RevoGrid' }}
       </span>
-      <time v-if="post.date" :datetime="post.date">{{ post.dateLabel }}</time
-      ><span>{{ post.readingTime }}</span
+      <time v-if="post.date" :datetime="post.date">{{
+        post.dateLabel
+      }}</time><span>{{ post.readingTime }}</span
       ><span v-if="post.modifiedLabel"
         >Updated
         <time :datetime="post.modified">{{ post.modifiedLabel }}</time></span
@@ -119,5 +120,24 @@ const isRevoGridAuthor = computed(() => {
 }
 .blog-article-page .vp-doc pre {
   font-size: 14px;
+}
+.blog-article-page .vp-doc .article-evidence {
+  margin: 24px 0;
+}
+.blog-article-page .vp-doc .article-evidence img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+.blog-article-page .vp-doc .article-evidence figcaption {
+  margin-top: 8px;
+  color: var(--vp-c-text-2);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+.blog-article-page .vp-doc table[tabindex]:focus-visible {
+  outline: 2px solid var(--blog-accent, var(--vp-c-brand-1));
+  outline-offset: 3px;
 }
 </style>

@@ -19,6 +19,8 @@ If you are not sure where to start, use the package-manager flow and register th
 
 <!--@include: ./parts/_framework.md-->
 
+Using a coding agent? [Install RevoGrid Agent Skills](/guide/ai-agents/) and ask it to find the starter for your framework and check which package your project uses.
+
 ## Install from a package manager
 
 Install the core package:
@@ -69,10 +71,17 @@ For server rendering, use the [hydrate entry point](/guide/ssr).
 
 ## Minimal JavaScript or TypeScript setup
 
-Once the loader is registered, render the grid and assign data:
+Paste this complete example into your browser entry module on a blank page.
+It includes the loader registration above. If you already registered the loader,
+start at `const grid`.
 
 ```ts
-const grid = document.querySelector('revo-grid');
+import { defineCustomElements } from '@revolist/revogrid/loader';
+
+defineCustomElements();
+
+const grid = document.createElement('revo-grid');
+grid.style.height = '320px';
 
 grid.columns = [
   { prop: 'name', name: 'Name' },
@@ -83,7 +92,12 @@ grid.source = [
   { name: 'Ada Lovelace', email: 'ada@example.com' },
   { name: 'Grace Hopper', email: 'grace@example.com' },
 ];
+
+document.body.append(grid);
 ```
+
+You should see Ada Lovelace and Grace Hopper. Double-click a name to edit it,
+then press Enter to commit the change.
 
 ## No-build integration
 

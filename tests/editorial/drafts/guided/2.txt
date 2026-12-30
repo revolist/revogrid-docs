@@ -1,0 +1,127 @@
+---
+title: "Export Large CSV Files in JavaScript with a Web Worker"
+description: "Export sorted, filtered rows with RevoGrid Pro in React. Check CSV quoting, test the Web Worker fallback and decide when to move exports to the server."
+excerpt: "Move CSV formatting off the main thread while retaining grid export semantics and measuring responsiveness."
+cardTitle: "Export large CSV files with a Web Worker"
+image: /blog/large-csv-export-web-worker.png
+imageAlt: "Orders grid with an active cell selection and a CSV export panel showing Web Worker batch progress."
+socialImage: /blog/large-csv-export-web-worker.png
+outline: deep
+date: 2026-12-02
+dateModified: 2026-12-05
+author: RevoGrid Team
+category: Engineering
+tags:
+  - Data Grid
+  - CSV
+  - Web Workers
+  - Performance
+  - React
+head:
+  - - link
+    - rel: canonical
+      href: https://rv-grid.com/blog/large-csv-export-web-worker
+  - - meta
+    - property: og:title
+      content: "Export Large CSV Files in JavaScript with a Web Worker"
+  - - meta
+    - property: og:description
+      content: "Export sorted, filtered rows with RevoGrid Pro in React. Check CSV quoting, test the Web Worker fallback and decide when to move exports to the server."
+  - - meta
+    - property: og:type
+      content: article
+  - - meta
+    - property: og:url
+      content: https://rv-grid.com/blog/large-csv-export-web-worker
+---
+
+# Export Large CSV Files in JavaScript with a Web Worker
+
+A virtualized grid might render 30 orders while your customer expects all 10,000 in the CSV. Reading the DOM misses most of them. Formatting every loaded row in one synchronous loop can leave the page unresponsive.
+
+For a browser export, take the row order from the grid and send small groups of fields to a Web Worker for formatting. RevoGrid Pro’s `ExportCsvWorkerPlugin` handles those steps for loaded data. The plugin requires a Pro license or trial and is separate from MIT Core.
+
+If the browser holds one page of a million matching orders and the customer wants all million, run the export on the server against the authorized query.
+
+## Check the file with three orders first
+
+Use this JavaScript fixture as the grid source. Make Amount sortable and enable a text filter on Customer.
+
+```js
+const rows = [
+  { id: 'A', customer: 'Alpine, Inc.', amount: 12 },
+  { id: 'B', customer: 'North "Star"', amount: 28 },
+  { id: 'C', customer: 'Alpine, Inc.', amount: 41 },
+]
+```
+
+Sort Amount descending. Export once, then filter Customer to `Alpine, Inc.` and export again. With a comma delimiter and columns in ID, Customer, Amount order, the second file should contain these two data records beneath its header.
+
+```csv
+C,"Alpine, Inc.",41
+A,"Alpine, Inc.",12
+```
+
+In the first file, check that a CSV parser reads the middle customer as `North "Star"`. Splitting each line on commas would turn Alpine into two fields. Add a multiline note before scaling up to catch parsers that assume one physical line per record.
+
+## Connect the worker to a React grid
+
+Follow the [Pro installation guide](https://pro.rv-grid.com/guides/installation/) and [React wrapper setup](https://rv-grid.com/guide/react/). In your orders component, register the plugin and retrieve the instance from the grid. This excerpt assumes the fixture and column definitions are in scope.
+
+```tsx
+import { useRef, useState } from 'react'
+import { RevoGrid } from '@revolist/react-datagrid'
+import { ExportCsvWorkerPlugin } from '@revolist/revogrid-pro'
+import '@revolist/revogrid-pro/styles.css'
+
+const plugins = [ExportCsvWorkerPlugin]
+
+function OrdersGrid() {
+  const grid = useRef<HTMLRevoGridElement>(null)
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+
+  async function download() {
+    setBusy(true)
+    setError('')
+    try {
+      const exporter = (await grid.current?.getPlugins())?.find(
+        p => p instanceof ExportCsvWorkerPlugin
+      )
+      if (!exporter) throw new Error('CSV export is not ready')
+      await exporter.exportFile({
+        filename: 'orders', columnDelimiter: ',', bom: true,
+      })
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'Export failed')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return <>
+    <button disabled={busy} onClick={download}>
+      {busy ? 'Preparing CSV…' : 'Download CSV'}
+    </button>
+    {error && <p role="alert">{error}</p>}
+    <RevoGrid ref={grid} source={rows} columns={columns}
+      style={{ height: 420 }} readonly filter plugins={plugins} />
+  </>
+}
+```
+
+Deploy the worker asset with your production bundle and check that your site’s `worker-src` policy permits it. A successful download alone won’t tell you whether the worker started.
+
+## What happens if the worker fails?
+
+The plugin selects the exported fields for one batch, sends primitive values to the worker and waits for the result before preparing the next batch. Complex values use the main thread. If the worker fails, the fallback formats batches on the main thread and yields between them.
+
+Batching limits work in flight. The final Blob still needs browser memory. A wide report with long notes can cost much more memory than the same number of short orders.
+
+There’s another limit for live data. The plugin captures row membership at export start but reads values as it reaches each batch. If prices refresh halfway through, two orders can reflect different revisions. Freeze the source revision or use a server snapshot for an audit report.
+
+## Measure the fallback on your own data
+
+Use [the CSV plugin’s](https://pro.rv-grid.com/guides/excel-export/csv-export/) `exportBlob({ bom: true })` to time file creation without the download dialog. A canceled export returns `null`. Exclude it from timings.
+
+Run the same filtered orders with the worker available and with its script request blocked. Compare parsed records and file bytes first. Then record median duration, frame gaps and long tasks over repeated runs. Try scrolling during export. If the file arrives quickly but scrolling stalls, inspect the main-thread work around batch preparation and Blob assembly.

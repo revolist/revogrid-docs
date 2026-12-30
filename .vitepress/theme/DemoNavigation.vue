@@ -1,36 +1,58 @@
 <template>
   <template v-if="isDemo">
-    <aside class="demo-nav" :class="{ open }" aria-label="Demo examples">
+    <aside
+      id="demo-examples-navigation"
+      ref="drawer"
+      class="demo-nav"
+      :class="{ open }"
+      :role="isDrawer && open ? 'dialog' : undefined"
+      :aria-modal="isDrawer && open ? true : undefined"
+      :inert="isDrawer && !open"
+      aria-label="Demo examples"
+    >
       <header>
-        <button type="button" aria-label="Close examples" @click="open = false">
+        <button
+          ref="closeButton"
+          type="button"
+          aria-label="Close examples"
+          @click="closeDrawer()"
+        >
           ×
         </button>
       </header>
-      <label
-        ><span class="sr-only">Find a demo</span
-        ><input v-model="query" type="search" placeholder="Find a demo…"
-      /></label>
       <nav ref="featureList">
         <div
-          v-if="!queryValue || filteredPinnedItems.length"
+          class="demo-nav__search"
+          :data-rv-color-scheme="isDark ? 'dark' : 'light'"
+        >
+          <SearchInput
+            v-model="query"
+            type="search"
+            aria-label="Find a demo"
+            placeholder="Find a demo"
+          />
+        </div>
+        <div
+          v-if="!queryValue || filteredFeaturedItems.length"
           class="demo-nav__pinned"
         >
           <section>
-            <h2>{{ pinnedGroup.label }}</h2>
+            <h2>{{ featuredGroup.label }}</h2>
             <a
-              v-for="item in filteredPinnedItems"
+              v-for="item in filteredFeaturedItems"
               :key="item.id"
               :href="item.href"
               :class="{ active: active(item.href) }"
-              @click="open = false"
-              ><FontAwesomeSvgIcon :name="item.icon" /><span>{{
+              :aria-current="active(item.href) ? 'page' : undefined"
+              @click="handleLinkClick($event, item.href)"
+              ><ShowcaseViewIcon :view="item.icon" /><span>{{
                 item.label
               }}</span
               ><small v-if="item.plan">{{ item.plan }}</small></a
             >
           </section>
         </div>
-        <p v-if="!queryValue" class="demo-nav__eyebrow">Explore demos</p>
+        <p v-if="!queryValue" class="demo-nav__eyebrow">Product demos</p>
         <section v-for="group in filteredFeatureGroups" :key="group.id">
           <h2>
             <button
@@ -41,9 +63,15 @@
               :disabled="Boolean(queryValue)"
               @click="toggleGroup(group)"
             >
-              <FontAwesomeSvgIcon :name="group.icon" />
-              <span>{{ group.label }}</span
-              ><span aria-hidden="true" class="demo-nav__chevron" />
+              <ShowcaseViewIcon
+                v-if="group.productIcon"
+                :view="group.productIcon"
+              />
+              <FontAwesomeSvgIcon v-else :name="group.icon" />
+              <span>{{ group.label }}</span><span
+                aria-hidden="true"
+                class="demo-nav__chevron"
+              />
             </button>
           </h2>
           <div
@@ -54,19 +82,18 @@
             <template v-for="(item, index) in group.items" :key="item.id">
               <h3
                 v-if="
-                  group.id === 'showcases' &&
-                  (index === 0 ||
-                    showcaseSection(item.id) !==
-                      showcaseSection(group.items[index - 1].id))
+                  showcaseIds.has(item.id) &&
+                  (index === 0 || !showcaseIds.has(group.items[index - 1].id))
                 "
                 class="demo-nav__subheading"
               >
-                {{ showcaseSection(item.id) }}
+                Showcases
               </h3>
               <a
                 :href="item.href"
                 :class="{ active: active(item.href) }"
-                @click="open = false"
+                :aria-current="active(item.href) ? 'page' : undefined"
+                @click="handleLinkClick($event, item.href)"
                 ><FontAwesomeSvgIcon :name="item.icon" /><span>{{
                   item.label
                 }}</span
@@ -75,20 +102,43 @@
             </template>
           </div>
         </section>
+        <section
+          v-if="!queryValue || filteredTechnicalItems.length"
+          class="demo-nav__technical"
+        >
+          <h2>Technical evaluation</h2>
+          <a
+            v-for="item in filteredTechnicalItems"
+            :key="item.id"
+            :href="item.href"
+            :class="{ active: active(item.href) }"
+            :aria-current="active(item.href) ? 'page' : undefined"
+            @click="handleLinkClick($event, item.href)"
+            ><FontAwesomeSvgIcon
+              :name="item.icon"
+              class="demo-nav__performance-icon"
+            /><span>{{ item.label }}</span
+            ><small v-if="item.plan">{{ item.plan }}</small></a
+          >
+        </section>
         <p v-if="!hasSearchMatches">No matching demos</p>
       </nav>
     </aside>
     <button
       v-if="open"
+      ref="scrim"
       class="demo-nav-scrim"
       type="button"
-      aria-label="Close examples"
-      @click="open = false"
+      aria-hidden="true"
+      tabindex="-1"
+      @click="closeDrawer()"
     />
   </template>
 </template>
 <script setup lang="ts">
-import { useScrollLock } from '@vueuse/core';
+import { SearchInput } from '@revolist/ui/vue';
+import '@revolist/ui/styles.css';
+import { useMediaQuery, useScrollLock } from '@vueuse/core';
 import {
   computed,
   nextTick,
@@ -97,32 +147,127 @@ import {
   ref,
   watch,
 } from 'vue';
-import { inBrowser, useRoute } from 'vitepress';
+import { inBrowser, useData, useRoute } from 'vitepress';
 import { PRODUCT_CATALOG, type DemoId } from '../../commercial/productCatalog';
 import { ADVANCED_GRID_SHOWCASES } from '../../commercial/advancedGridShowcases.ts';
 import { getDemoPageConfig } from './demoPageLayout';
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
+import ShowcaseViewIcon from './home-v2/hero/showcase/ShowcaseViewIcon.vue';
 const route = useRoute();
+const { isDark, frontmatter } = useData();
 const open = ref(false);
+const isDrawer = useMediaQuery('(max-width: 1099px)');
+const drawer = ref<HTMLElement | null>(null);
+const closeButton = ref<HTMLButtonElement | null>(null);
+const scrim = ref<HTMLButtonElement | null>(null);
 const query = ref('');
 const featureList = ref<HTMLElement | null>(null);
 const expandedGroups = ref<Set<string>>(new Set(['data-grid']));
 const manuallyCollapsedGroups = ref<Set<string>>(new Set());
 const isDemo = computed(
-  () => route.path === '/demo' || route.path.startsWith('/demo/'),
+  () =>
+    frontmatter.value.demoNavigation !== false &&
+    (route.path === '/demo' || route.path.startsWith('/demo/')),
 );
 const isPageScrollLocked = useScrollLock(inBrowser ? document.body : null);
 const expandedGroupsStorageKey = 'revogrid-demo-navigation-expanded-groups';
 
-watch(open, (value) => (isPageScrollLocked.value = value));
-watch(isDemo, (value) => {
-  if (!value) open.value = false;
-});
+// VitePress owns the local Menu button. We already intercept its click for
+// demo pages; keep its disclosure attributes pointing at the actual drawer.
+let menuControl: HTMLButtonElement | null = null;
+let originalMenuAttributes: Record<string, string | null> = {};
+
+function restoreMenuControl() {
+  if (!menuControl) return;
+  for (const [name, value] of Object.entries(originalMenuAttributes)) {
+    if (value === null) menuControl.removeAttribute(name);
+    else menuControl.setAttribute(name, value);
+  }
+  menuControl = null;
+}
+
+function syncMenuControl() {
+  if (!inBrowser) return;
+  const menu =
+    isDemo.value && isDrawer.value
+      ? document.querySelector<HTMLButtonElement>('.VPLocalNav .menu')
+      : null;
+  if (menu !== menuControl) {
+    restoreMenuControl();
+    if (menu) {
+      menuControl = menu;
+      originalMenuAttributes = {
+        'aria-controls': menu.getAttribute('aria-controls'),
+        'aria-expanded': menu.getAttribute('aria-expanded'),
+      };
+    }
+  }
+  menuControl?.setAttribute('aria-controls', 'demo-examples-navigation');
+  menuControl?.setAttribute('aria-expanded', String(open.value));
+}
+
+// aria-modal alone does not prevent assistive technology or programmatic
+// focus from reaching the covered page. The navigation is a layout-top slot
+// sibling of the default theme chrome and content.
+const backgroundInertElements = new Set<HTMLElement>();
+
+function restoreModalBackground() {
+  for (const element of backgroundInertElements) element.inert = false;
+  backgroundInertElements.clear();
+}
+
+function syncModalBackground() {
+  if (!isDemo.value || !isDrawer.value || !open.value) {
+    restoreModalBackground();
+    return;
+  }
+  for (const element of drawer.value?.parentElement?.children ?? []) {
+    if (
+      element instanceof HTMLElement &&
+      element !== drawer.value &&
+      element !== scrim.value &&
+      !element.inert
+    ) {
+      element.inert = true;
+      backgroundInertElements.add(element);
+    }
+  }
+}
+
+watch(
+  [isDemo, isDrawer, open],
+  () => {
+    if (!isDemo.value || !isDrawer.value) open.value = false;
+    isPageScrollLocked.value = isDemo.value && isDrawer.value && open.value;
+    syncMenuControl();
+    syncModalBackground();
+  },
+  { flush: 'post' },
+);
+
+function closeDrawer(restoreFocus = true) {
+  if (!open.value) return;
+  const menu = menuControl;
+  open.value = false;
+  if (restoreFocus) {
+    void nextTick(() => {
+      if (!open.value && isDemo.value && isDrawer.value && menu?.isConnected) {
+        menu.focus({ preventScroll: true });
+      }
+    });
+  }
+}
+
+function handleLinkClick(event: MouseEvent, href: string) {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  closeDrawer(active(href));
+}
 
 function openFromLocalMenu(event: MouseEvent) {
   const target = event.target;
   if (
     !isDemo.value ||
+    !isDrawer.value ||
     !(target instanceof Element) ||
     !target.closest('.VPLocalNav .menu')
   )
@@ -130,7 +275,46 @@ function openFromLocalMenu(event: MouseEvent) {
 
   event.preventDefault();
   event.stopImmediatePropagation();
+  syncMenuControl();
   open.value = true;
+  void nextTick(() => {
+    if (open.value) closeButton.value?.focus({ preventScroll: true });
+  });
+}
+
+function drawerFocusableElements() {
+  return Array.from(
+    drawer.value?.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ) ?? [],
+  ).filter(
+    (element) =>
+      element.tabIndex >= 0 &&
+      element.getClientRects().length > 0 &&
+      getComputedStyle(element).visibility === 'visible',
+  );
+}
+
+function handleDrawerKeydown(event: KeyboardEvent) {
+  if (!open.value || !isDrawer.value || !drawer.value || event.isComposing)
+    return;
+  if (event.key === 'Escape') {
+    event.preventDefault();
+    event.stopPropagation();
+    closeDrawer();
+    return;
+  }
+  if (event.key !== 'Tab') return;
+
+  const focusable = drawerFocusableElements();
+  const index = focusable.indexOf(document.activeElement as HTMLElement);
+  if (
+    index < 0 ||
+    (event.shiftKey ? index === 0 : index === focusable.length - 1)
+  ) {
+    event.preventDefault();
+    (event.shiftKey ? focusable.at(-1) : focusable[0])?.focus();
+  }
 }
 
 onMounted(() => {
@@ -148,10 +332,17 @@ onMounted(() => {
     expandedGroups.value = new Set();
   }
   document.addEventListener('click', openFromLocalMenu, true);
-  void nextTick(keepActiveDemoVisible);
+  document.addEventListener('keydown', handleDrawerKeydown, true);
+  void nextTick(() => {
+    syncMenuControl();
+    keepActiveDemoVisible();
+  });
 });
 onBeforeUnmount(() => {
   document.removeEventListener('click', openFromLocalMenu, true);
+  document.removeEventListener('keydown', handleDrawerKeydown, true);
+  restoreMenuControl();
+  restoreModalBackground();
   isPageScrollLocked.value = false;
 });
 
@@ -186,133 +377,143 @@ const createItem = (
           : 'Advanced',
   };
 };
-const pinnedGroup = {
-  id: 'start-here',
-  label: 'Start here',
+const featuredGroup = {
+  id: 'featured-applications',
+  label: 'Featured applications',
   items: [
-    createItem('planning', 'Project workspace', '/demo/', 'listCheck', [
+    createItem('planning', 'Project workspace', '/demo/', 'planning', [
       'planning',
     ]),
-    createItem('grid-at-scale', 'Performance', '/demo/grid-at-scale', 'grid', [
-      'HR',
-    ]),
+    createItem(
+      'excel-workbook',
+      'Excel Workbook',
+      PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
+      'workbook',
+      ['Spreadsheet', 'Formulas', 'XLSX'],
+    ),
+    createItem(
+      'pivot-charts',
+      'Analytics Dashboard',
+      '/demo/pivot-charts',
+      'dashboard',
+      ['Charts dashboard', 'Pivot'],
+    ),
+    createItem(
+      'financial-reporting',
+      'Financial Reporting',
+      PRODUCT_CATALOG.demos['financial-reporting'].pageUrl,
+      'financial-reporting',
+      ['Finance', 'Profit & Loss', 'Budget', 'Forecast', 'General Ledger'],
+    ),
   ],
 };
+const technicalGroup = {
+  id: 'technical-evaluation',
+  label: 'Technical evaluation',
+  items: [
+    createItem(
+      'grid-at-scale',
+      'Performance',
+      '/demo/grid-at-scale',
+      'rocket',
+      ['HR'],
+    ),
+  ],
+};
+const ganttShowcaseIds = new Set<DemoId>([
+  'construction-operations',
+  'gantt-erp',
+  'gantt-resource-planning',
+  'gantt-professional-services',
+]);
+const showcaseItems = [
+  ...ADVANCED_GRID_SHOWCASES.filter(
+    ({ id }) =>
+      id !== 'service-visits' &&
+      id !== 'job-schedule' &&
+      id !== 'reliability-index',
+  ).flatMap(({ id, title }) => [
+    ...(id === 'project-budget'
+      ? [
+          createItem(
+            'project-tracker',
+            'Task Board',
+            '/demo/task-board',
+            'listCheck',
+            ['Color', 'Data grid'],
+          ),
+        ]
+      : []),
+    createItem(id, title, PRODUCT_CATALOG.demos[id].pageUrl, 'grid', [
+      'Data grid',
+    ]),
+  ]),
+  createItem(
+    'excel',
+    'Collaboration',
+    PRODUCT_CATALOG.demos.excel.pageUrl,
+    'users',
+    ['Excel', 'Spreadsheet', 'Data grid'],
+  ),
+  createItem(
+    'service-visits',
+    'Visit Planner',
+    PRODUCT_CATALOG.demos['service-visits'].pageUrl,
+    'grid',
+    ['Data grid'],
+  ),
+  createItem(
+    'job-schedule',
+    'Crew Timesheets',
+    PRODUCT_CATALOG.demos['job-schedule'].pageUrl,
+    'grid',
+    ['Data grid'],
+  ),
+  createItem(
+    'pivot-financial',
+    'Financial analysis',
+    '/demo/pivot-financial',
+    'chartColumn',
+    ['Pivot'],
+  ),
+  createItem(
+    'pivot-operations',
+    'Ticket investigation',
+    '/demo/pivot-operations',
+    'chartColumn',
+    ['Pivot'],
+  ),
+  createItem(
+    'reliability-index',
+    'Service Health',
+    PRODUCT_CATALOG.demos['reliability-index'].pageUrl,
+    'chartColumn',
+  ),
+  ...Array.from(ganttShowcaseIds, (id) => {
+    const { title, pageUrl } = PRODUCT_CATALOG.demos[id];
+    return createItem(id, title, pageUrl, 'gantt');
+  }),
+  createItem(
+    'property-booking',
+    'Property booking',
+    '/demo/property-booking',
+    'calendarDays',
+    ['Scheduler', 'Reservations', 'Hospitality', 'Nightly stays'],
+  ),
+  createItem(
+    'event-scheduler',
+    'Shift scheduling',
+    '/demo/event-scheduler',
+    'calendarDays',
+    ['Scheduler', 'Calendar', 'Event scheduler'],
+  ),
+];
+const showcaseIds = new Set(showcaseItems.map((item) => item.id));
 const featureGroups = [
-  {
-    id: 'showcases',
-    label: 'Showcases',
-    icon: 'app',
-    items: [
-      createItem(
-        'excel-workbook',
-        'Excel Workbook',
-        PRODUCT_CATALOG.demos['excel-workbook'].pageUrl,
-        'grid',
-        ['Spreadsheet', 'Formulas', 'XLSX'],
-      ),
-      ...ADVANCED_GRID_SHOWCASES.filter(
-        ({ id }) =>
-          id !== 'service-visits' &&
-          id !== 'job-schedule' &&
-          id !== 'reliability-index',
-      ).flatMap(({ id, title }) => [
-        ...(id === 'project-budget'
-          ? [
-              createItem(
-                'project-tracker',
-                'Task Board',
-                '/demo/task-board',
-                'listCheck',
-                ['Color', 'Data grid'],
-              ),
-            ]
-          : []),
-        createItem(id, title, PRODUCT_CATALOG.demos[id].pageUrl, 'grid', [
-          'Data grid',
-        ]),
-      ]),
-      createItem(
-        'excel',
-        'Collaboration',
-        PRODUCT_CATALOG.demos.excel.pageUrl,
-        'users',
-        ['Excel', 'Spreadsheet', 'Data grid'],
-      ),
-      createItem(
-        'service-visits',
-        'Visit Planner',
-        PRODUCT_CATALOG.demos['service-visits'].pageUrl,
-        'grid',
-        ['Data grid'],
-      ),
-      createItem(
-        'job-schedule',
-        'Crew Timesheets',
-        PRODUCT_CATALOG.demos['job-schedule'].pageUrl,
-        'grid',
-        ['Data grid'],
-      ),
-      createItem(
-        'pivot-charts',
-        'Charts dashboard',
-        '/demo/pivot-charts',
-        'chartColumn',
-        ['Pivot'],
-      ),
-      createItem(
-        'pivot-financial',
-        'Financial analysis',
-        '/demo/pivot-financial',
-        'chartColumn',
-        ['Pivot'],
-      ),
-      createItem(
-        'pivot-operations',
-        'Ticket investigation',
-        '/demo/pivot-operations',
-        'chartColumn',
-        ['Pivot'],
-      ),
-      createItem(
-        'reliability-index',
-        'Service Health',
-        PRODUCT_CATALOG.demos['reliability-index'].pageUrl,
-        'chartColumn',
-      ),
-      createItem(
-        'construction-operations',
-        'Construction Operations',
-        PRODUCT_CATALOG.demos['construction-operations'].pageUrl,
-        'gantt',
-      ),
-      createItem(
-        'studio-launch-planner',
-        'Studio Launch Planner',
-        '/demo/studio-launch-planner',
-        'calendarDays',
-        ['Scheduler', 'Timeline', 'Projects'],
-      ),
-      createItem(
-        'property-booking',
-        'Property booking',
-        '/demo/property-booking',
-        'calendarDays',
-        ['Scheduler', 'Reservations', 'Hospitality', 'Nightly stays'],
-      ),
-      createItem(
-        'event-scheduler',
-        'Shift scheduling',
-        '/demo/event-scheduler',
-        'calendarDays',
-        ['Scheduler', 'Calendar', 'Event scheduler'],
-      ),
-    ],
-  },
   {
     id: 'data-grid',
     label: 'Data grid',
-    icon: 'grid',
+    productIcon: 'grid' as const,
     items: [
       createItem('tree-data', 'Tree data', '/demo/tree-data', 'tree'),
       createItem(
@@ -366,7 +567,7 @@ const featureGroups = [
   {
     id: 'pivot',
     label: 'Pivot & Charts',
-    icon: 'chartColumn',
+    productIcon: 'pivot' as const,
     items: [
       createItem('pivot', 'Pivot table', '/demo/pivot', 'chartColumn'),
       createItem(
@@ -386,7 +587,7 @@ const featureGroups = [
   {
     id: 'gantt',
     label: 'Gantt',
-    icon: 'gantt',
+    productIcon: 'gantt' as const,
     items: [
       createItem('gantt', 'Gantt chart', '/demo/gantt', 'gantt'),
       createItem(
@@ -406,7 +607,7 @@ const featureGroups = [
   {
     id: 'scheduler',
     label: 'Scheduler',
-    icon: 'calendarDays',
+    productIcon: 'scheduler' as const,
     items: [
       createItem(
         'scheduler-basic',
@@ -426,7 +627,7 @@ const featureGroups = [
   {
     id: 'kanban',
     label: 'Kanban',
-    icon: 'columns',
+    productIcon: 'kanban' as const,
     items: [
       createItem('kanban', 'Task board', '/demo/kanban', 'columns'),
       createItem(
@@ -443,7 +644,13 @@ const featureGroups = [
       ),
     ],
   },
-];
+].map((group) => ({
+  ...group,
+  items: [
+    ...group.items,
+    ...showcaseItems.filter((item) => showcaseSection(item.id) === group.id),
+  ],
+}));
 const featureGroupIds = new Set(featureGroups.map((group) => group.id));
 function showcaseSection(id: DemoId) {
   if (
@@ -452,23 +659,22 @@ function showcaseSection(id: DemoId) {
     id === 'pivot-operations' ||
     id === 'reliability-index'
   )
-    return 'Pivot & Charts';
-  if (id === 'construction-operations') return 'Gantt';
-  if (
-    id === 'studio-launch-planner' ||
-    id === 'property-booking' ||
-    id === 'event-scheduler'
-  )
-    return 'Scheduler';
-  return 'Data Grid';
+    return 'pivot';
+  if (ganttShowcaseIds.has(id)) return 'gantt';
+  if (id === 'property-booking' || id === 'event-scheduler') return 'scheduler';
+  return 'data-grid';
 }
 const queryValue = computed(() => query.value.trim().toLowerCase());
-const filteredPinnedItems = computed(() => {
-  if (!queryValue.value) return pinnedGroup.items;
-  return pinnedGroup.items.filter((item) =>
-    matchesSearch(pinnedGroup, item, queryValue.value),
-  );
-});
+const filteredFeaturedItems = computed(() =>
+  featuredGroup.items.filter((item) =>
+    matchesSearch(featuredGroup, item, queryValue.value),
+  ),
+);
+const filteredTechnicalItems = computed(() =>
+  technicalGroup.items.filter((item) =>
+    matchesSearch(technicalGroup, item, queryValue.value),
+  ),
+);
 const filteredFeatureGroups = computed(() =>
   featureGroups
     .map((group) => ({
@@ -481,20 +687,23 @@ const filteredFeatureGroups = computed(() =>
 );
 const hasSearchMatches = computed(
   () =>
-    filteredPinnedItems.value.length > 0 ||
+    filteredFeaturedItems.value.length > 0 ||
+    filteredTechnicalItems.value.length > 0 ||
     filteredFeatureGroups.value.length > 0,
 );
 
 function matchesSearch(
-  group: (typeof featureGroups)[number] | typeof pinnedGroup,
+  group:
+    | (typeof featureGroups)[number]
+    | typeof featuredGroup
+    | typeof technicalGroup,
   item: ReturnType<typeof createItem>,
   value: string,
 ) {
   return (
     !value ||
     group.label.toLowerCase().includes(value) ||
-    (group.id === 'showcases' &&
-      showcaseSection(item.id).toLowerCase().includes(value)) ||
+    (showcaseIds.has(item.id) && 'showcases'.includes(value)) ||
     item.searchTerms.some((term) => term.includes(value))
   );
 }
@@ -542,7 +751,11 @@ watch(
   () => route.path,
   () => {
     manuallyCollapsedGroups.value = new Set();
-    void nextTick(keepActiveDemoVisible);
+    closeDrawer(false);
+    void nextTick(() => {
+      syncMenuControl();
+      keepActiveDemoVisible();
+    });
   },
   { flush: 'post' },
 );
@@ -569,8 +782,6 @@ function active(href: string) {
   display: flex;
   flex-direction: column;
   padding: calc(var(--vp-nav-height) + 16px) 0 0 10px;
-  border-right: 1px solid var(--vp-c-divider);
-  background: var(--vp-c-bg-soft);
   color: var(--vp-c-neutral);
   font-size: 13px;
   line-height: 21px;
@@ -587,71 +798,22 @@ function active(href: string) {
 .demo-nav header button {
   display: none;
 }
-.demo-nav > label {
-  position: relative;
-  display: flex;
-  flex: none;
-  height: 34px;
-  align-items: center;
-  gap: 7px;
-  margin-right: 10px;
-  padding: 0 10px 0 30px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-  background: var(--vp-c-default-soft);
-}
-.demo-nav > label:focus-within {
-  border-color: var(--demo-focus-color);
-  outline: 0;
-  box-shadow: 0 0 0 3px var(--demo-focus-ring);
-}
-.demo-nav > label:before {
-  position: absolute;
-  left: 11px;
-  width: 12px;
-  height: 12px;
-  border: 1.5px solid currentColor;
-  border-radius: 50%;
-  content: '';
-  opacity: 0.65;
-}
-.demo-nav > label:after {
-  position: absolute;
-  left: 21px;
-  top: 21px;
-  width: 5px;
-  height: 1.5px;
-  transform: rotate(45deg);
-  background: currentColor;
-  content: '';
-  opacity: 0.65;
-}
-.demo-nav input {
-  min-width: 0;
-  width: 100%;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-}
-.demo-nav .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+.demo-nav__search {
+  --rv-control-font-size: 1em;
+
+  position: sticky;
+  z-index: 2;
+  top: 0;
+  padding: 4px 3px 9px;
+  background: var(--vp-c-bg);
 }
 .demo-nav nav {
   flex: 1;
   min-height: 0;
   width: 100%;
   overflow: auto;
-  padding: 9px 10px 16px 0;
+  padding: 0 10px 16px 0;
+  scroll-padding-block-start: 48px;
   scrollbar-gutter: stable;
   scrollbar-width: thin;
 }
@@ -659,7 +821,7 @@ function active(href: string) {
   margin: 26px 8px 4px;
   color: var(--vp-c-text-2);
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0.06em;
   line-height: 16px;
   text-transform: uppercase;
@@ -671,7 +833,6 @@ function active(href: string) {
   flex: none;
   margin-top: 12px;
   padding: 0 10px 13px 0;
-  border-bottom: 1px solid var(--vp-c-divider);
 }
 .demo-nav nav::-webkit-scrollbar {
   width: 10px;
@@ -695,18 +856,22 @@ function active(href: string) {
   margin: 0;
   color: var(--vp-c-text-1);
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0.075em;
   text-transform: uppercase;
 }
-.demo-nav__pinned h2 {
+.demo-nav__pinned h2,
+.demo-nav__technical h2 {
   margin: 0 8px 6px;
+}
+.demo-nav__technical {
+  margin: 14px 0 0;
 }
 .demo-nav__eyebrow {
   margin: 0 9px 5px;
-  color: var(--vp-c-text-2);
+  color: var(--vp-c-text-1);
   font-size: 10px;
-  font-weight: 650;
+  font-weight: 500;
   letter-spacing: 0.075em;
   line-height: 24px;
   text-transform: uppercase;
@@ -726,7 +891,6 @@ function active(href: string) {
   cursor: pointer;
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
   letter-spacing: -0.01em;
   text-align: left;
   text-transform: none;
@@ -742,10 +906,15 @@ function active(href: string) {
   outline-offset: -2px;
 }
 .demo-nav__group-toggle :deep(.fa-svg-icon) {
-  width: 14px;
-  height: 14px;
+  width: 22px;
+  height: 22px;
+  justify-self: center;
   color: var(--vp-c-text-2);
   opacity: 0.82;
+}
+.demo-nav__group-toggle :deep(.showcase-view-icon) {
+  width: 16px;
+  height: 16px;
 }
 .demo-nav__chevron {
   width: 7px;
@@ -783,13 +952,22 @@ function active(href: string) {
 }
 .demo-nav a.active {
   background: var(--vp-c-brand-soft);
-  font-weight: 650;
+  font-weight: 500;
 }
 .demo-nav a :deep(.fa-svg-icon) {
   width: 13px;
   height: 13px;
   color: var(--vp-c-text-1);
   opacity: 0.82;
+}
+.demo-nav__pinned a :deep(.showcase-view-icon) {
+  width: 16px;
+  height: 16px;
+}
+.demo-nav a :deep(.demo-nav__performance-icon) {
+  width: 15px;
+  height: 15px;
+  justify-self: center;
 }
 .demo-nav small {
   padding: 1px 4px;
@@ -827,16 +1005,29 @@ function active(href: string) {
   display: none;
 }
 @media (max-width: 1099px) {
+  /* VitePress hides its sidebar Menu at 60rem (960px), before this drawer
+     becomes a permanent desktop sidebar. Keep the actual trigger available. */
+  :global(.demo-page-class:has(.demo-nav) .VPLocalNav) {
+    display: block;
+  }
+  :global(.demo-page-class:has(.demo-nav) .VPLocalNav .menu) {
+    display: flex;
+  }
   .demo-nav {
     z-index: 101;
     top: 0;
     width: 100vw;
     transform: translateX(-100%);
-    transition: transform 0.16s ease;
+    visibility: hidden;
+    transition:
+      transform 0.16s ease,
+      visibility 0s linear 0.16s;
     background: var(--vp-c-bg);
   }
   .demo-nav.open {
+    visibility: visible;
     transform: none;
+    transition-delay: 0s;
   }
   .demo-nav header {
     display: flex;

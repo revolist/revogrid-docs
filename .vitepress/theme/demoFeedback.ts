@@ -96,6 +96,17 @@ const gridVerification = {
     { code: 'pricing_licensing', label: 'Review pricing and licensing' },
   ],
 } as const;
+const ganttIndustryVerification = [
+  { code: 'own_project_data', label: 'Try it with my own project data' },
+  {
+    code: 'dependencies_scheduling',
+    label: 'Check dependencies and scheduling logic',
+  },
+  { code: 'app_integration', label: 'See an integration example' },
+  { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+  { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+] as const;
+
 const pivotVerification = {
   docsUrl: '/pivot/',
   verificationOptions: [
@@ -268,6 +279,25 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
   'excel-workbook': workbookVerification,
   pivot: pivotVerification,
   'pivot-charts': pivotVerification,
+  'financial-reporting': {
+    docsUrl: '/financial-reporting',
+    verificationOptions: [
+      {
+        code: 'statement_reconciliation',
+        label: 'Check reconciled reporting totals',
+      },
+      {
+        code: 'ledger_export',
+        label: 'Check ledger drill-down and Excel export',
+      },
+      {
+        code: 'app_integration',
+        label: 'See the implementation and boundaries',
+      },
+      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+    ],
+  },
   'pivot-financial': pivotVerification,
   'pivot-import': pivotVerification,
   'pivot-operations': pivotVerification,
@@ -314,18 +344,21 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },
+  'gantt-erp': {
+    docsUrl: '/gantt/erp-gantt',
+    verificationOptions: ganttIndustryVerification,
+  },
+  'gantt-resource-planning': {
+    docsUrl: '/gantt/resource-planning',
+    verificationOptions: ganttIndustryVerification,
+  },
+  'gantt-professional-services': {
+    docsUrl: '/gantt/professional-services-gantt',
+    verificationOptions: ganttIndustryVerification,
+  },
   'construction-operations': {
     docsUrl: '/gantt',
-    verificationOptions: [
-      { code: 'own_project_data', label: 'Try it with my own project data' },
-      {
-        code: 'dependencies_scheduling',
-        label: 'Check dependencies and scheduling logic',
-      },
-      { code: 'app_integration', label: 'See an integration example' },
-      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
-      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
-    ],
+    verificationOptions: ganttIndustryVerification,
   },
   kanban: {
     docsUrl: '/pro/',
@@ -367,7 +400,12 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
     docsUrl: '/jsscheduler',
     verificationOptions: [
       { code: 'own_event_data', label: 'Try it with my own event data' },
+      {
+        code: 'team_resource_timeline',
+        label: 'Check the team resource timeline',
+      },
       { code: 'app_integration', label: 'See an integration example' },
+      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },

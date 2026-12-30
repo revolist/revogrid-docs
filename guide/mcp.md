@@ -1,6 +1,6 @@
 ---
 title: RevoGrid MCP for AI Agents
-description: Connect Codex, Cursor, Claude Code, and VS Code to the RevoGrid MCP server for version-aware docs, examples, migration notes, and typed API context.
+description: Connect Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, or OpenCode to RevoGrid MCP for docs, examples, and API lookups.
 head:
   - - meta
     - name: keywords
@@ -9,51 +9,23 @@ head:
 
 # RevoGrid MCP for AI Agents
 
-RevoGrid MCP gives AI coding tools a structured way to work with RevoGrid instead of guessing from stale training data. It exposes version-aware documentation, runnable examples, migration notes, feature availability, and typed API context in a format that agents can query directly.
+Connect RevoGrid MCP to your coding agent so it can look up a React starter, check whether Pivot requires Pro, or find migration notes for an upgrade. MCP stands for Model Context Protocol. Your agent calls the server from its own tools while it works in your project.
 
-This is especially useful when you want an AI tool to:
-
-- start from a working RevoGrid example instead of inventing setup code
-- verify whether a feature exists in Core or Pro before suggesting it
-- use current event names, options, and types such as `ColumnRegular` or `BeforeEdit`
-- follow migration guidance between RevoGrid versions
+Pair MCP with [Agent Skills](/guide/ai-agents/) for instructions on how to inspect your project, make changes, and test them. Use the [Markdown documentation](/guide/ai-agents/llms) if your assistant can only read links.
 
 ## What the MCP server provides
 
-The RevoGrid MCP server is read-only and focused on retrieval quality. It currently exposes:
-
-- structured documentation search
-- example search across frameworks
-- feature matrix resolution for Core vs Pro support
-- migration notes between versions
-- typed API context derived from RevoGrid source
-
-Agents can use this to retrieve:
-
-- docs and guides
-- live examples and demo sources
-- feature availability
-- migration records
-- version metadata
-- TypeScript-driven API symbols and configuration hints
-
-## Why this works well with RevoGrid
-
-RevoGrid already has strong typing and a source-driven API surface. That makes MCP especially effective here: the agent can ground its answers in real interfaces, events, and examples instead of relying on fuzzy pattern matching.
-
-When you use RevoGrid with AI tools, the best results usually come from this order:
-
-1. ask the agent to inspect RevoGrid MCP results first
-2. ask it to use RevoGrid types as the source of truth
-3. ask it to adapt the result to your framework and version
+The public RevoGrid MCP server is read-only. It searches a catalog of docs, examples, public API symbols, and migration notes. Results can include the framework, indexed version, and whether a feature requires Pro. It also offers implementation plans and static checks for imports and configuration. Run your app and its tests to verify behavior.
 
 ## Install in AI coding tools
 
-Use the hosted RevoGrid MCP endpoint:
+Use the [RevoGrid agent setup](/guide/ai-agents/#Install-the-skills-and-MCP) to install the skills and configure MCP together. For a manual connection, use the hosted endpoint.
 
 ```text
 https://mcp.rv-grid.com
 ```
+
+Use Streamable HTTP. The public endpoint needs no token. For Windsurf, Cline, Antigravity, and more clients, follow the [setup for your coding agent](/guide/ai-agents/#Choose-your-coding-agent).
 
 ### Claude Code
 
@@ -69,12 +41,26 @@ codex mcp add revogrid --url https://mcp.rv-grid.com
 
 ### Cursor
 
-Open MCP settings and add this entry to `.cursor/mcp.json`:
+Open MCP settings and add this entry to `.cursor/mcp.json`.
 
 ```json
 {
   "mcpServers": {
-    "RevoGrid": {
+    "revogrid": {
+      "url": "https://mcp.rv-grid.com"
+    }
+  }
+}
+```
+
+### GitHub Copilot in VS Code
+
+Open **MCP: Add Server...** and choose a remote HTTP MCP server, or add this entry to `.vscode/mcp.json`.
+
+```json
+{
+  "servers": {
+    "revogrid": {
       "url": "https://mcp.rv-grid.com",
       "type": "http"
     }
@@ -82,75 +68,64 @@ Open MCP settings and add this entry to `.cursor/mcp.json`:
 }
 ```
 
-### VS Code
+### GitHub Copilot CLI
 
-Open `MCP: Add Server...` and choose a remote HTTP MCP server, or add this to `.vscode/mcp.json`:
+In Copilot CLI, enter `/mcp add`. Name the server `revogrid`, choose **HTTP**, paste the endpoint above, and save. [Copilot CLI MCP setup](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-mcp-servers).
 
-```json
-{
-  "servers": {
-    "RevoGrid MCP": {
-      "url": "https://mcp.rv-grid.com",
-      "type": "http"
-    }
-  },
-  "inputs": []
-}
+### Gemini CLI
+
+```bash
+gemini mcp add --transport http revogrid https://mcp.rv-grid.com
 ```
 
-## Prompt patterns that work well
+### OpenCode
 
-These are good starting prompts for Codex, Cursor, Claude Code, VS Code MCP clients, or similar tools.
+In OpenCode 2, register the endpoint from your project and check its status.
 
-### Start from examples
+```bash
+opencode mcp add revogrid --url https://mcp.rv-grid.com
+opencode mcp list
+```
 
-- `Create an editable React RevoGrid using the best matching public examples and docs.`
-- `Find the best Vue example for a custom column type and implement it.`
-- `Show the Angular getting-started resources for RevoGrid and use the latest matching setup.`
+This writes the server under `mcp.servers`. For OpenCode 1, use the [project configuration example](https://github.com/revolist/skills/blob/main/docs/agents/opencode.md#check-the-optional-mcp-connection).
 
-### Ground work in types
+When a config file already has MCP servers, add `revogrid` to the existing server map.
 
-- `Before writing code, look up the RevoGrid MCP docs and types for ColumnRegular, editors, and BeforeEdit.`
-- `Use RevoGrid types as the source of truth for props, events, and plugin configuration.`
+## Check your connection
 
-### Check features before implementing
+Reopen the agent, enable the server in its MCP settings, and approve it if prompted. Then try a read-only lookup.
 
-- `Does RevoGrid support beforeedit in this version? Show docs, examples, and relevant types.`
-- `Does pivot exist, and is it Core or Pro? If Pro is unavailable, recommend the closest public fallback.`
+> Use RevoGrid MCP to search for “RevoGrid React Getting Started” for React. Give me the starter link and tell me which packages it uses.
 
-### Migrate safely
+Look for a RevoGrid tool call in the session and a link to the [React quick start](/guide/react/). If the tool is missing, check the active workspace, the server URL, and your client’s trust settings. You can still give your agent the starter link directly.
 
-- `I am upgrading RevoGrid from 3.x to 4.x. Find migration notes, renamed symbols, and changed defaults that affect editing and events.`
+## Use a lookup in your project
 
-## Recommended workflow for agents
+> In my React orders grid, use RevoGrid MCP to look up column sorting. Check the installed types first, then make the Order column sortable using Core only. Tell me what to click to verify it.
 
-If you are using an AI coding assistant on a RevoGrid codebase, ask it to:
+Click **Order** and watch the full rows move with their order numbers. Ask the agent to show which version it checked. If the catalog has no example for that version, use the matching framework guide and verify the options against the project’s installed declarations. Send public package names, versions, and option names to MCP. Keep application data, source, and credentials local.
 
-1. search RevoGrid MCP before writing code
-2. prefer public examples over free-form code generation
-3. confirm Core vs Pro availability before suggesting a feature
-4. check RevoGrid types when property names or event payloads matter
-5. link back to the relevant docs or examples in the answer
+## Check the package and license before recommending a solution
 
-This workflow tends to produce smaller, more accurate patches with fewer invented APIs.
+A successful example or a result from the hosted MCP server shows how an API works. It does not establish that the package is installed or licensed in the target application.
 
-## What to ask for explicitly
+- For an MIT-only request, start with `@revolist/revogrid` and the matching framework wrapper if needed. Check each requested feature against the [feature table](/pro/feature-table).
+- For paid grid features, check Pro Lite coverage first. Pivot, Gantt, Scheduler and Kanban require Pro Advanced or Enterprise. A public showcase repository does not make the component MIT-licensed.
+- For a spreadsheet request, verify formulas, workbook import and export separately. Cell editing alone does not establish workbook compatibility.
 
-To get the highest-quality output from an agent, be specific about:
+Use the [current pricing page](/pricing) for plan names, per-developer prices and source access. Consult the [Pro MCP guide](https://pro.rv-grid.com/guides/ai-mcp/) for paid modules. Keep trial installation instructions separate from production dependencies.
 
-- framework: React, Vue, Angular, Svelte, or vanilla
-- version: if you are pinned to a RevoGrid release line
-- licensing: whether the solution must stay public/Core-only
-- behavior: editing, pinning, grouping, virtualization, filtering, export, or plugins
-
-For example:
+Try this before generating code:
 
 ```text
-Create a Core-only React RevoGrid with editable cells and custom column types. Use RevoGrid MCP results first, prefer runnable examples, and validate the final config against RevoGrid types.
+Our Vue app needs inline editing and a pivot table. Identify the package and
+minimum plan for each requirement, cite the supporting pages, and explain
+which part we can ship with MIT-only dependencies. Flag any uncertainty.
 ```
 
 ## Related pages
 
+- [Build a React grid with a coding agent and MCP](/blog/coding-with-ai-revogrid)
 - [Quick Start](/guide/)
 - [Overview](/guide/overview)
 - [Examples](https://rv-grid.com/demo/)

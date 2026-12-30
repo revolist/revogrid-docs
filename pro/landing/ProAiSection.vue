@@ -36,6 +36,9 @@
         </h2>
         <p>{{ page.ai.description }}</p>
         <p>
+          <a href="/build-vs-buy/">Compare building and adopting a data grid</a>
+        </p>
+        <p>
           <a href="/blog/revogrid-ai-assistant-approved-edits">
             Build an in-app AI Assistant with report previews and approved edits
           </a>

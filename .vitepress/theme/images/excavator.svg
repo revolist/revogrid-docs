@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="122 -13 424 424">
+  <path class="construction-primary" fill="currentColor" fill-rule="evenodd" d="M154 239v-50a30 30 0 0 1 30-30h30V89a30 30 0 0 1 30-30h51c11 0 20 5.7 25.6 15L374 159l111-93c20-17 49.5-2.8 49.5 23v200a50 50 0 0 1-50 50h-50c-18 0-27-21.7-14-34.4l74-75.6v-90L374 240zM254 99v60h74l-36-60z" />
+  <path class="construction-secondary" fill="currentColor" fill-rule="evenodd" d="M194 219h140a60 60 0 0 1 0 120H194a60 60 0 0 1 0-120zm0 40a20 20 0 0 0 0 40h140a20 20 0 0 0 0-40z" />
+  <path class="excavator-divider" fill="none" stroke-width="1" vector-effect="non-scaling-stroke" d="M154 234.28A60 60 0 0 1 194 219h140a60 60 0 0 1 40 15.28" />
+</svg>

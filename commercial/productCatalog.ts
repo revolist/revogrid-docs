@@ -48,6 +48,7 @@ export type DemoId =
   | 'excel-workbook'
   | 'pivot'
   | 'pivot-charts'
+  | 'financial-reporting'
   | 'pivot-financial'
   | 'pivot-operations'
   | 'pivot-scale'
@@ -55,6 +56,9 @@ export type DemoId =
   | 'gantt'
   | 'gantt-big-data'
   | 'gantt-horizontal-big-data'
+  | 'gantt-erp'
+  | 'gantt-resource-planning'
+  | 'gantt-professional-services'
   | 'construction-operations'
   | 'kanban'
   | 'kanban-performance'
@@ -66,6 +70,7 @@ export type DemoId =
   | 'scheduler-basic'
   | 'planning';
 export type CommercialFaqKey =
+  | 'build-vs-buy'
   | 'developer-licenses'
   | 'deployment-fees'
   | 'plan-difference'
@@ -411,7 +416,7 @@ const featureFacts = [
   ['kanban', 'Kanban', 'pro-advanced', 'stable'],
   ['gantt', 'Gantt Charts', 'pro-advanced', 'stable'],
   ['event-scheduler', 'Scheduler JS', 'pro-advanced', 'stable'],
-  ['collaborative-editing', 'Collaborative Editing', 'pro-lite', 'beta'],
+  ['collaborative-editing', 'Collaborative Editing', 'pro-lite', 'stable'],
 ] as const satisfies ReadonlyArray<
   readonly [string, string, PlanId, FeatureStatus]
 >;
@@ -436,7 +441,7 @@ features.push({
   id: 'revogrid-mcp',
   title: 'RevoGrid MCP - AI-Native Grid Intelligence',
   minimumPlan: 'pro-lite',
-  status: 'beta',
+  status: 'stable',
   docsUrl: '/guide/mcp',
 });
 
@@ -628,6 +633,13 @@ const demos = {
     status: 'stable',
     pageUrl: '/demo/pivot-charts',
   },
+  'financial-reporting': {
+    id: 'financial-reporting',
+    title: 'Financial Reporting',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/financial-reporting',
+  },
   'pivot-financial': {
     id: 'pivot-financial',
     title: 'Pivot Financial Analysis',
@@ -676,6 +688,27 @@ const demos = {
     planId: 'pro-advanced',
     status: 'stable',
     pageUrl: '/demo/gantt-horizontal-big-data',
+  },
+  'gantt-erp': {
+    id: 'gantt-erp',
+    title: 'ERP Production Planning',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/gantt-erp',
+  },
+  'gantt-resource-planning': {
+    id: 'gantt-resource-planning',
+    title: 'Resource Planning',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/gantt-resource-planning',
+  },
+  'gantt-professional-services': {
+    id: 'gantt-professional-services',
+    title: 'Professional Services',
+    planId: 'pro-advanced',
+    status: 'stable',
+    pageUrl: '/demo/gantt-professional-services',
   },
   'construction-operations': {
     id: 'construction-operations',
@@ -849,6 +882,22 @@ export const resolvePlanPrice = (
   };
 };
 
+export function getCalculatorPlans(at: PriceTimestamp) {
+  const paidPlanIds = ['pro-lite', 'pro-advanced'] as const;
+  return [
+    {
+      id: 'open-source' as const,
+      name: plans['open-source'].shortName,
+      annualPrice: plans['open-source'].yearlyPrice.USD,
+    },
+    ...paidPlanIds.map((id) => ({
+      id,
+      name: getPlan(id).name,
+      annualPrice: resolvePlanPrice(id, at).year.USD,
+    })),
+  ];
+}
+
 export const formatFrameworkPricingNote = (
   at: PriceTimestamp = new Date(),
 ): string => {
@@ -893,8 +942,13 @@ export const getDemoBadge = (demoId: DemoId) => {
 
 export const commercialFaqs: Record<
   CommercialFaqKey,
-  { q: string; a: string }
+  { q: string; a: string; answerIsHtml?: boolean }
 > = {
+  'build-vs-buy': {
+    q: 'Should I build my own data grid?',
+    a: 'Build a table if people mainly browse records or open them for details. Try a grid library if they edit cells, paste from Excel, or scroll through large datasets. See <a href="/build-vs-buy/">what to test before you decide</a>.',
+    answerIsHtml: true,
+  },
   'developer-licenses': {
     q: 'How many developer licenses do I need?',
     a: 'License the maximum number of developers contributing front-end changes to projects using RevoGrid Pro during the same calendar day. People who only execute the front end for testing and do not contribute front-end changes do not need a license.',
@@ -913,7 +967,7 @@ export const commercialFaqs: Record<
   },
   trial: {
     q: 'Can I evaluate RevoGrid Pro before purchasing?',
-    a: 'Yes. Start the 30-day trial immediately from the public trial registry—no npm login or token, license key, form, or approval email is required. You can also clone and run the public starter right away.',
+    a: 'Yes. Start the 30-day trial immediately from the public trial registry—no npm login or token, license key, form, or approval email is required. You can also clone and run the public starter right away. The watermark is a trial notice, not an expiry countdown. Continued access does not extend the evaluation period set out in the <a href="/pro/policies/license">license agreement</a>.',
   },
   'source-access': {
     q: 'What source access is included?',
@@ -983,7 +1037,7 @@ export const getPricingDifferenceRows = () => {
     {
       feature: {
         text: 'Pivot Table, Kanban, Gantt Charts & Event Scheduler',
-        icon: 'calendarDays',
+        icon: 'pivot',
         parts: [
           { text: 'Pivot Table', href: '/pivot/' },
           { text: ', ' },
@@ -1001,7 +1055,7 @@ export const getPricingDifferenceRows = () => {
     {
       feature: {
         text: 'Priority support',
-        icon: 'headset',
+        icon: 'parachute',
       },
       lite: excluded,
       advanced: included,
@@ -1216,7 +1270,7 @@ export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
     expanded: true,
     features: [
       {
-        name: 'AI Agent Support',
+        name: 'AI code generation in the Pro portal',
         planIds: ['pro-advanced'],
         nesting: 1,
         link: '/pro/ai',
@@ -1236,32 +1290,4 @@ export const featureTableSupplementalGroups: CatalogFeatureTableGroup[] = [
       { name: 'Support via Email', planIds: ['pro-advanced'], nesting: 1 },
     ],
   },
-];
-
-export const chartFeatureTableItems: CatalogFeatureTableItem[] = [
-  {
-    name: 'Charts',
-    planIds: ['pro-lite', 'pro-advanced'],
-    nesting: 1,
-    collapsible: true,
-    expanded: false,
-    featureId: 'charts',
-  },
-  ...[
-    'Progress Line',
-    'Progress Line with Value',
-    'Sparkline',
-    'Bar Chart',
-    'Timeline',
-    'Rating Star',
-    'Badge',
-    'Change',
-    'Thumbs',
-    'Pie Chart',
-  ].map((name) => ({
-    name,
-    planIds: ['pro-lite', 'pro-advanced'] as PlanId[],
-    nesting: 2,
-    parent: 'Charts',
-  })),
 ];

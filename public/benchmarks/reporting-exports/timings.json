@@ -1,0 +1,831 @@
+{
+  "started": "2026-12-30T11:46:35.227Z",
+  "node": "v24.22.1",
+  "platform": "darwin",
+  "release": "27.2.0",
+  "cpu": "Apple M1 Pro",
+  "ramGiB": 16,
+  "versions": {
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.13.4",
+    "@revolist/revogrid": "4.35.0",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.13.4",
+    "ag-grid-community": "37.0.0",
+    "ag-grid-enterprise": "37.0.0",
+    "exceljs": "4.4.0",
+    "fflate": "0.8.3",
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "pdfmake": "0.3.9",
+    "puppeteer-core": "24.40.0"
+  },
+  "warmupRows": 1000,
+  "trials": 3,
+  "puppeteerTagged": false,
+  "puppeteerRerunStarted": "2026-12-30T11:58:03.635Z",
+  "puppeteerMaxRowsPerSection": 10000,
+  "cases": [
+    {
+      "name": "revogrid",
+      "format": "xlsx",
+      "size": 1000,
+      "medianMs": 16.85,
+      "samples": [
+        {
+          "ms": 24.75,
+          "bytes": 8167,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 16.85,
+          "bytes": 8167,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 16.44,
+          "bytes": 8167,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        }
+      ]
+    },
+    {
+      "name": "ag-grid",
+      "format": "xlsx",
+      "size": 1000,
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "medianMs": 98,
+      "samples": [
+        {
+          "ms": 96.6,
+          "bytes": 79533,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 98,
+          "bytes": 79533,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 98.2,
+          "bytes": 79533,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        }
+      ]
+    },
+    {
+      "name": "exceljs-summary",
+      "format": "xlsx",
+      "size": 1000,
+      "medianMs": 17.38,
+      "samples": [
+        {
+          "ms": 19.53,
+          "bytes": 11382,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 17.38,
+          "bytes": 11382,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 16.14,
+          "bytes": 11382,
+          "sheets": 1,
+          "numeric": 500,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        }
+      ]
+    },
+    {
+      "name": "exceljs",
+      "format": "xlsx",
+      "size": 1000,
+      "medianMs": 42.42,
+      "samples": [
+        {
+          "ms": 45.6,
+          "bytes": 35868,
+          "sheets": 2,
+          "numeric": 500,
+          "formulas": 500,
+          "details": 1000,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 42.42,
+          "bytes": 35868,
+          "sheets": 2,
+          "numeric": 500,
+          "formulas": 500,
+          "details": 1000,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        },
+        {
+          "ms": 40.89,
+          "bytes": 35868,
+          "sheets": 2,
+          "numeric": 500,
+          "formulas": 500,
+          "details": 1000,
+          "pivotParts": 0,
+          "totalCents": 1950000
+        }
+      ]
+    },
+    {
+      "name": "autotable",
+      "format": "pdf",
+      "size": 1000,
+      "medianMs": 115.72,
+      "samples": [
+        {
+          "ms": 115.31,
+          "bytes": 58842,
+          "pages": 24,
+          "headers": 24,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        },
+        {
+          "ms": 115.72,
+          "bytes": 58842,
+          "pages": 24,
+          "headers": 24,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        },
+        {
+          "ms": 115.74,
+          "bytes": 58842,
+          "pages": 24,
+          "headers": 24,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        }
+      ]
+    },
+    {
+      "name": "pdfmake",
+      "format": "pdf",
+      "size": 1000,
+      "medianMs": 139.87,
+      "samples": [
+        {
+          "ms": 133.54,
+          "bytes": 94250,
+          "pages": 23,
+          "headers": 23,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        },
+        {
+          "ms": 139.87,
+          "bytes": 94250,
+          "pages": 23,
+          "headers": 23,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        },
+        {
+          "ms": 141.83,
+          "bytes": 94250,
+          "pages": 23,
+          "headers": 23,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        }
+      ]
+    },
+    {
+      "name": "puppeteer",
+      "format": "pdf",
+      "size": 1000,
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "medianMs": 88.66,
+      "samples": [
+        {
+          "ms": 88.66,
+          "htmlMs": 7.34,
+          "printMs": 81.32,
+          "bytes": 76837,
+          "pages": 28,
+          "headers": 28,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        },
+        {
+          "ms": 89.84,
+          "htmlMs": 7.31,
+          "printMs": 82.53,
+          "bytes": 76837,
+          "pages": 28,
+          "headers": 28,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        },
+        {
+          "ms": 84.81,
+          "htmlMs": 7.11,
+          "printMs": 77.7,
+          "bytes": 76837,
+          "pages": 28,
+          "headers": 28,
+          "matchingRows": 1000,
+          "credits": 125,
+          "amountDue": "$19,500.00"
+        }
+      ]
+    },
+    {
+      "name": "revogrid",
+      "format": "xlsx",
+      "size": 10000,
+      "medianMs": 126.4,
+      "samples": [
+        {
+          "ms": 146.23,
+          "bytes": 58474,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 126.4,
+          "bytes": 58474,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 103.42,
+          "bytes": 58474,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        }
+      ]
+    },
+    {
+      "name": "ag-grid",
+      "format": "xlsx",
+      "size": 10000,
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "medianMs": 124.1,
+      "samples": [
+        {
+          "ms": 124.1,
+          "bytes": 660178,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 128.8,
+          "bytes": 660178,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 123.9,
+          "bytes": 660178,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        }
+      ]
+    },
+    {
+      "name": "exceljs-summary",
+      "format": "xlsx",
+      "size": 10000,
+      "medianMs": 52.96,
+      "samples": [
+        {
+          "ms": 60.12,
+          "bytes": 55286,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 51.3,
+          "bytes": 55286,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 52.96,
+          "bytes": 55286,
+          "sheets": 1,
+          "numeric": 5000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        }
+      ]
+    },
+    {
+      "name": "exceljs",
+      "format": "xlsx",
+      "size": 10000,
+      "medianMs": 233.71,
+      "samples": [
+        {
+          "ms": 230.13,
+          "bytes": 296782,
+          "sheets": 2,
+          "numeric": 5000,
+          "formulas": 5000,
+          "details": 10000,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 233.71,
+          "bytes": 296782,
+          "sheets": 2,
+          "numeric": 5000,
+          "formulas": 5000,
+          "details": 10000,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        },
+        {
+          "ms": 244.19,
+          "bytes": 296782,
+          "sheets": 2,
+          "numeric": 5000,
+          "formulas": 5000,
+          "details": 10000,
+          "pivotParts": 0,
+          "totalCents": 19500000
+        }
+      ]
+    },
+    {
+      "name": "autotable",
+      "format": "pdf",
+      "size": 10000,
+      "medianMs": 854.98,
+      "samples": [
+        {
+          "ms": 854.98,
+          "bytes": 565654,
+          "pages": 239,
+          "headers": 239,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        },
+        {
+          "ms": 908.56,
+          "bytes": 565654,
+          "pages": 239,
+          "headers": 239,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        },
+        {
+          "ms": 853.74,
+          "bytes": 565654,
+          "pages": 239,
+          "headers": 239,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        }
+      ]
+    },
+    {
+      "name": "pdfmake",
+      "format": "pdf",
+      "size": 10000,
+      "medianMs": 859.98,
+      "samples": [
+        {
+          "ms": 838.59,
+          "bytes": 850871,
+          "pages": 228,
+          "headers": 228,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        },
+        {
+          "ms": 859.98,
+          "bytes": 850871,
+          "pages": 228,
+          "headers": 228,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        },
+        {
+          "ms": 885.16,
+          "bytes": 850871,
+          "pages": 228,
+          "headers": 228,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        }
+      ]
+    },
+    {
+      "name": "puppeteer",
+      "format": "pdf",
+      "size": 10000,
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "medianMs": 1072.09,
+      "samples": [
+        {
+          "ms": 1268.16,
+          "htmlMs": 52.43,
+          "printMs": 1215.73,
+          "bytes": 568260,
+          "pages": 271,
+          "headers": 271,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        },
+        {
+          "ms": 1056.86,
+          "htmlMs": 45.19,
+          "printMs": 1011.67,
+          "bytes": 568260,
+          "pages": 271,
+          "headers": 271,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        },
+        {
+          "ms": 1072.09,
+          "htmlMs": 44.69,
+          "printMs": 1027.4,
+          "bytes": 568260,
+          "pages": 271,
+          "headers": 271,
+          "matchingRows": 10000,
+          "credits": 1250,
+          "amountDue": "$195,000.00"
+        }
+      ]
+    },
+    {
+      "name": "revogrid",
+      "format": "xlsx",
+      "size": 100000,
+      "medianMs": 936.94,
+      "samples": [
+        {
+          "ms": 1055.47,
+          "bytes": 560941,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 936.94,
+          "bytes": 560941,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 915.01,
+          "bytes": 560941,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        }
+      ]
+    },
+    {
+      "name": "ag-grid",
+      "format": "xlsx",
+      "size": 100000,
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "medianMs": 338,
+      "samples": [
+        {
+          "ms": 338,
+          "bytes": 6601448,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 333.5,
+          "bytes": 6601448,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 340.9,
+          "bytes": 6601448,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        }
+      ]
+    },
+    {
+      "name": "exceljs-summary",
+      "format": "xlsx",
+      "size": 100000,
+      "medianMs": 383.54,
+      "samples": [
+        {
+          "ms": 383.54,
+          "bytes": 494936,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 359.59,
+          "bytes": 494936,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 390.83,
+          "bytes": 494936,
+          "sheets": 1,
+          "numeric": 50000,
+          "formulas": 0,
+          "details": 0,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        }
+      ]
+    },
+    {
+      "name": "exceljs",
+      "format": "xlsx",
+      "size": 100000,
+      "medianMs": 2145.06,
+      "samples": [
+        {
+          "ms": 2719.9,
+          "bytes": 2932411,
+          "sheets": 2,
+          "numeric": 50000,
+          "formulas": 50000,
+          "details": 100000,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 2061.23,
+          "bytes": 2932411,
+          "sheets": 2,
+          "numeric": 50000,
+          "formulas": 50000,
+          "details": 100000,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        },
+        {
+          "ms": 2145.06,
+          "bytes": 2932411,
+          "sheets": 2,
+          "numeric": 50000,
+          "formulas": 50000,
+          "details": 100000,
+          "pivotParts": 0,
+          "totalCents": 195000000
+        }
+      ]
+    },
+    {
+      "name": "autotable",
+      "format": "pdf",
+      "size": 100000,
+      "medianMs": 10671.75,
+      "samples": [
+        {
+          "ms": 9577.57,
+          "bytes": 5657151,
+          "pages": 2381,
+          "headers": 2381,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        },
+        {
+          "ms": 10671.75,
+          "bytes": 5657151,
+          "pages": 2381,
+          "headers": 2381,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        },
+        {
+          "ms": 11479.68,
+          "bytes": 5657151,
+          "pages": 2381,
+          "headers": 2381,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        }
+      ]
+    },
+    {
+      "name": "pdfmake",
+      "format": "pdf",
+      "size": 100000,
+      "medianMs": 18484.11,
+      "samples": [
+        {
+          "ms": 26640.19,
+          "bytes": 8433716,
+          "pages": 2273,
+          "headers": 2273,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        },
+        {
+          "ms": 18484.11,
+          "bytes": 8433716,
+          "pages": 2273,
+          "headers": 2273,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        },
+        {
+          "ms": 8149.31,
+          "bytes": 8433716,
+          "pages": 2273,
+          "headers": 2273,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        }
+      ]
+    },
+    {
+      "name": "puppeteer",
+      "format": "pdf",
+      "size": 100000,
+      "browser": "HeadlessChrome/151.0.7922.34",
+      "medianMs": 11514.51,
+      "samples": [
+        {
+          "ms": 11868.55,
+          "sections": 10,
+          "htmlMs": 449.04,
+          "printMs": 10263.36,
+          "pageSetupAndMergeMs": 1156.15,
+          "bytes": 4985061,
+          "pages": 2710,
+          "headers": 2710,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        },
+        {
+          "ms": 11514.51,
+          "sections": 10,
+          "htmlMs": 439.29,
+          "printMs": 9975.72,
+          "pageSetupAndMergeMs": 1099.5,
+          "bytes": 4985061,
+          "pages": 2710,
+          "headers": 2710,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        },
+        {
+          "ms": 11465,
+          "sections": 10,
+          "htmlMs": 442.1,
+          "printMs": 9898.32,
+          "pageSetupAndMergeMs": 1124.58,
+          "bytes": 4985053,
+          "pages": 2710,
+          "headers": 2710,
+          "matchingRows": 100000,
+          "credits": 12500,
+          "amountDue": "$1,950,000.00"
+        }
+      ]
+    }
+  ]
+}

@@ -1,68 +1,45 @@
 ---
-description: Compare RevoGrid Community, Pro and Pro Advanced licenses. See what the MIT license covers, which features require a commercial plan and how to start a trial.
+description: Estimate RevoGrid Pro seats for your team and check hosted applications, distribution, evaluation, source access and annual renewal.
 ---
 
-# Licensing
+# RevoGrid licensing for teams
 
-RevoGrid is an open-core, MIT-licensed Data Grid library. Purchase a [commercial license](/pro) for advanced features and support.
+The [Community grid](https://github.com/revolist/revogrid) uses the MIT license. Keep its copyright and license notice. Pro packages use a separate commercial license.
 
+Start with [plan prices](/pricing) and [compare features](/pro/feature-table). These examples summarize the [Pro license](/pro/policies/license) and [terms of service](/pro/policies/terms). Your applicable agreements govern.
 
-## MIT vs. Commercial licenses
+## Who needs a seat?
 
-The Revolist team has been building MIT-licensed components and we’re committed to the continued advancement of our open-source libraries. Anything we release under an MIT license will remain MIT-licensed forever.
+Count front-end contributors on projects using Pro, including developers who work through a wrapper or change other parts of the same front end. A person who only runs tests without changing front-end code does not count.
 
-We offer commercial licenses to developers who need the most advanced components and features that can’t reasonably be maintained by the open-source community alone. These licenses make it possible for us to support a full-time staff of engineers.
+| Example | Seat estimate |
+| --- | --- |
+| Two developers edit the app on the same day. One uses a wrapper. Three colleagues only run tests. | Two |
+| Four developers change the front end on the same day. Only one edits grid configuration. | Four |
+| One developer builds the interface. A thousand customers use it. | One |
 
-Rest assured that when we release features commercially, it’s only because we believe you won’t find a better MIT-licensed alternative anywhere else.
+Section 3.4.1 refers to both a continuous 24-hour period and a calendar day. If shifts cross midnight or time zones and the counts differ, send both counts for written confirmation before ordering.
 
-See the [Pricing page](/pro) for a detailed feature comparison.
+## Can customers sign in to a hosted app?
 
-## Plans
+You can integrate Pro into your product. For a hosted application where customers use its screens, [pricing](/pricing) counts developer seats. End users, servers and deployment environments do not add license fees.
 
-### Community plan
+Distributing your application with Pro embedded is different from supplying a reusable component. Sections 3.1–3.4 prohibit standalone redistribution and sublicensing. If customers receive a developer kit, source, a reusable wrapper or access to a package mirror, request a written scope review before delivery.
 
-The free Community version of RevoGrid contains components and features that we believe are maintainable by contributions from the open-source community. It’s published under an MIT license and it’s free forever.
+## Which plan includes original source?
 
-### Pro
+Pro Lite includes private packages and development examples. Pro Advanced adds original private source repository access, priority support, Pivot, Gantt, Scheduler and Kanban. For a source review, list the modules and versions you need and ask which repositories and third-party dependencies are covered. Keep credentials personal and source private.
 
-The Pro version is available under a commercial license and is distributed through an [advanced portal](https://pro.rv-grid.com/) aimed at providing comprehensive user support and extended documentation. [This portal](https://pro.rv-grid.com/) offers users exclusive access to detailed guides, use case examples, troubleshooting, and more to help streamline the development process.
+## Can we evaluate on staging?
 
-#### Light plan
+The [trial](/trial) is for 30 days of evaluation. Before a shared staging test, confirm the start and end dates, who can sign in and whether any customers will see it. Use licensed packages for production.
 
-RevoGrid Pro expands on the Community version with more advanced features and functionality. The Pro version comes with cell merge, formula, charts, and excel export; you also gain access to the advanced column stretching, and expandable Tree View.
+## What happens if we do not renew?
 
-The Pro version is available under a commercial license — visit the [Pricing page](/pro) for details.
+Under sections 3.8 and 8, you can continue production use and distribution of previously released versions embedded in your product. Further development, modification or integration requires active licenses. Repository access, updates and support end with the term.
 
-#### Advanced plan
+Check the billing period and renewal settings on your order. Section 8 specifies one week's notice to end the service at the end of the current billing period. A perpetual license requires a separate request and confirmation. Ask which version, development rights and maintenance terms the offer covers.
 
-Unlocks the most advanced features of RevoGrid, including the JavaScript Pivot Table component, Gantt Chart, AI, premium support, private GitHub repository access, totals, drill-down, field panels, custom aggregations, and server-side analytics contracts. It also includes everything offered in the Pro Lite plan.
+## Adding seats or changing plans
 
-The Pro Advanced version is available under a commercial license—visit the [Licensing page](/pro/policies/license) for details.
-
-
-## Upgrading
-
-The npm packages of any given plan are an extension for the Community version. To upgrade, you must install the respective paid package and add all imports accordingly.
-
-Below are upgrading scenarios:
-
-### From Community to Pro
-
-Install the Pro package, then update all imports accordingly:
-
-```typescript
-import RevoGrid from '@revolist/vue3-datagrid';
-+import { PivotPlugin } from '@revolist/revogrid-pro';
-```
-
-### From Pro to Pro Advanced
-
-Contact us to upgrade to Pro Advanced.
-
-### Evaluation (trial) access
-
-Yes, you can evaluate RevoGrid Pro before purchasing. The public trial lasts 30 days and can be installed immediately by teams that need to validate Pro or Pro Advanced modules.
-
-Start with the [Get Pro Trial](/trial) page for installation instructions, public demo links, trial limits, and the path from evaluation to production.
-
-For production license quantity details, see the relevant clause in the [EULA](https://rv-grid.com/pro/policies/license).
+Send [Revolist](mailto:contact@revolist.eu) your billing account, existing plan, current and proposed seat counts, and preferred effective date. Ask for the amount due and the next renewal total before placing another order.

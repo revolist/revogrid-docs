@@ -19,10 +19,19 @@
         />
       </div>
       <p v-if="section?.note" class="rg-pricing-note">
-        <span class="rg-pricing-note-icon" aria-hidden="true">
-          <FontAwesomeSvgIcon class="rg-pricing-note-shield" name="shield" />
-          <FontAwesomeSvgIcon class="rg-pricing-note-check" name="check" />
-        </span>
+        <svg
+          class="rg-pricing-note-icon"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path
+            d="M12 2.75 5.2 5.7a2 2 0 0 0-1.2 1.84v.96c0 6 3.1 10.15 8 12.75 4.9-2.6 8-6.75 8-12.75v-.96a2 2 0 0 0-1.2-1.84L12 2.75Z"
+          />
+        </svg>
         <span>{{ section.note }}</span>
       </p>
     </div>
@@ -32,7 +41,6 @@
 <script lang="ts" setup>
 import { computed } from 'vue';
 import { getPlan } from '../../commercial/productCatalog';
-import FontAwesomeSvgIcon from '../../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
 import { resolvePlanPrice, type PriceTimestamp } from '../prices';
 import type {
   PricingCardData,
@@ -60,7 +68,6 @@ const resolveCard = (card: PricingCardData): ResolvedPricingCardData => {
       name: plan.name,
       action: plan.actionLabel,
       features: [...plan.pricingHighlights],
-      badge: undefined,
       price: `$${price.year}`,
       compareAtPrice: price.compareAtYear
         ? `$${price.compareAtYear}`
@@ -132,7 +139,7 @@ const pricingCards = computed<ResolvedPricingCardData[]>(() =>
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 6px;
   color: var(--rg-text-2);
   font-size: 14px;
   line-height: 1.5;
@@ -140,36 +147,10 @@ const pricingCards = computed<ResolvedPricingCardData[]>(() =>
 }
 
 .rg-pricing-note-icon {
-  position: relative;
-  display: inline-flex;
   flex: 0 0 19.2px;
   width: 19.2px;
   height: 22.4px;
   color: var(--rg-font-green);
-}
-
-:deep(.rg-pricing-note-shield) {
-  width: 19.2px;
-  height: 22.4px;
-}
-
-:deep(.rg-pricing-note-shield svg) {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 24px;
-  stroke-linejoin: round;
-}
-
-:deep(.rg-pricing-note-check) {
-  position: absolute;
-  top: 7.2px;
-  left: 5.6px;
-  width: 8px;
-  height: 8px;
-}
-
-:deep(.rg-pricing-note-check svg) {
-  fill: currentColor;
 }
 
 @media (max-width: 1023px) {

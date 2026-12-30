@@ -49,14 +49,6 @@ onBeforeUnmount(() => root?.unmount());
   align-items: center;
   gap: 0.75rem;
 }
-.react-pivot-example button {
-  padding: 0.25rem 0.65rem;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 6px;
-}
-.react-pivot-example button:disabled {
-  opacity: 0.5;
-}
 .react-pivot-example .pivot-plot {
   min-height: 320px;
 }

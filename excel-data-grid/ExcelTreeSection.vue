@@ -1,5 +1,9 @@
 <template>
-  <section id="tree" class="excel-story-section" aria-labelledby="tree-title">
+  <section
+    :id="embedded ? undefined : 'tree'"
+    class="excel-story-section"
+    aria-labelledby="tree-title"
+  >
     <div class="excel-container">
       <div class="excel-story-heading">
         <div>
@@ -59,7 +63,7 @@ import {
 } from './excelFormattingPlugins';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['tree'] }>();
+defineProps<{ embedded?: boolean; content: ExcelLandingContent['tree'] }>();
 
 const treeShapeCode = `{
   id: 'ws-2',

@@ -247,6 +247,7 @@ See [Column Types and Formats](/guide/column/types) for reusable type definition
 
 ## Related guides
 
+- [Save grid edits to Supabase in a TypeScript starter](/blog/build-airtable-nocodb-app-supabase#save-grid-edits)
 - [Cell Editor](/guide/cell/editor)
 - [Proxy Source Editing](/guide/proxy-source)
 - [Programmatic Grid Control](/guide/programmatic-control)

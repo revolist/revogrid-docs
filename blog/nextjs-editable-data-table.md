@@ -5,6 +5,7 @@ image: "/blog/nextjs-editable-data-table/initial.png"
 imageAlt: "Next.js order editor with twenty synthetic rows and Save and Cancel controls."
 outline: deep
 date: 2026-11-10
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Data Grid
 tags: ["Next.js", "React", "Data Grid", "Editing", "TypeScript"]
@@ -37,9 +38,9 @@ The example uses 20 synthetic order lines. It deliberately concentrates on editi
 
 ## Try editing and saving an order line
 
-Select **OL-0001**, change Quantity from **12** to **15**, and press Enter to finish the cell edit. The row now shows **Unsaved changes**. Click **Save row**. After the server accepts the update, the notice reads **Saved OL-0001. Version 2.** Reload the starter and the quantity remains 15.
+Select **OL-0001**, change Quantity from **12** to **15**, and press Enter to finish the cell edit. Enter also moves grid focus to the next row. Use the **Selected order line** dropdown to reselect **OL-0001**; its draft still shows **Unsaved changes**. Click **Save row**. After the server accepts the update, the notice reads **Saved OL-0001. Version 2.** Reload the starter and the quantity remains 15.
 
-Try a second edit and choose **Cancel changes**. The selected row returns to its last confirmed values. Cancel affects that row only; drafts on other rows remain available.
+Try a second edit, finish it, reselect the edited row in the toolbar, and choose **Cancel changes**. The selected row returns to its last confirmed values. Cancel affects that row only; drafts on other rows remain available.
 
 [Download the complete Next.js starter](/downloads/nextjs-editable-data-table.zip). This documentation site is static; the recording and screenshots below come from the starter running locally in production mode with a real SQLite database. Run it on your machine to edit the example.
 
@@ -50,7 +51,7 @@ Try a second edit and choose **Cancel changes**. The selected row returns to its
 
 ### Run the complete starter
 
-Extract the ZIP, open its `nextjs-editable-data-table` folder, and use **Node 24.13 or later** with pnpm:
+Extract the ZIP, open its `nextjs-editable-data-table` folder, and use **Node 24.13 or later** with **pnpm 10.25.0** (check `pnpm --version`). If you have another pnpm version, use `npx --yes pnpm@10.25.0` instead of each `pnpm` command. The optional `@parcel/watcher` ignored-build warning in pnpm 10 does not prevent the build; no dependency build-script approval is required.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -59,7 +60,7 @@ NEXT_TELEMETRY_DISABLED=1 pnpm build
 DEMO_ACTIONS=1 NEXT_TELEMETRY_DISABLED=1 pnpm start
 ```
 
-Open **http://127.0.0.1:49302**. `pnpm dev` runs development mode; `pnpm test` runs the focused model/database checks. The verified stack is Next.js **16.4.6**, React/React DOM **19.2.7**, RevoGrid Core/React wrapper **4.31.4**, Revo UI **4.0.6**, and TypeScript **5.9.3**, tested on Node **24.22.1**. The source and lockfile are included.
+Open **http://127.0.0.1:49302**. `pnpm dev` runs development mode; `pnpm test` runs the focused model/database checks. The starter pins Next.js **16.4.6**, React/React DOM **19.2.7**, RevoGrid Core/React wrapper **4.35.0**, Revo UI **4.13.4**, and TypeScript **5.9.3**, tested on Node **24.22.1**. The source and lockfile are included.
 
 `pnpm seed` resets only this example's synthetic database. Normal restarts preserve existing rows in `.data/orders.sqlite`. `DEMO_ACTIONS=1` enables the reset and external-writer controls on loopback; omit it when those controls are unwanted. This tutorial has a fixed server-owned demo workspace and no login. A public deployment needs its own authenticated scope and durable database hosting.
 
@@ -156,7 +157,7 @@ RevoGrid’s [React documentation](https://rv-grid.com/guide/react/) recommends 
 Install the wrapper in your Next.js application:
 
 ```sh
-pnpm add @revolist/react-datagrid@4.31.4 @revolist/revogrid@4.31.4
+pnpm add @revolist/react-datagrid@4.35.0 @revolist/revogrid@4.35.0
 ```
 
 The actual binding lives in `app/OrdersGrid.tsx` in the source download. Columns are created once, and the grid edits a stable draft source. The central binding uses the wrapper's typed events:

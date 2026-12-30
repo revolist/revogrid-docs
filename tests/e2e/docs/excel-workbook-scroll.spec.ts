@@ -15,6 +15,14 @@ test('Excel scrolls the small Budget sheet without recycling rows', async ({
   const last = viewport.locator('.rgCell[data-rgrow="31"][data-rgcol="13"]');
 
   await expect(first).toBeInViewport();
+  await expect
+    .poll(() =>
+      page.evaluate(() => {
+        const documentRoot = document.documentElement;
+        return documentRoot.scrollHeight - documentRoot.clientHeight;
+      }),
+    )
+    .toBe(0);
   await expect(lastRow).toBeAttached();
   await expect(lastRow).not.toBeInViewport();
   await expect(last).toHaveCount(0);
@@ -24,6 +32,7 @@ test('Excel scrolls the small Budget sheet without recycling rows', async ({
   await expect.poll(() => viewport.evaluate((el) => el.scrollTop)).toBe(72);
   await page.mouse.wheel(0, 1000);
   await expect(lastRow).toBeInViewport();
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
   await expect(first).toBeAttached();
   await expect(first).not.toBeInViewport();
 

@@ -56,6 +56,10 @@ This guide assumes your Vue project already exists. If not, start with the offic
 <!--@include: ../../demo/vue/vue3-datagrid.options.getstarted.vue-->
 ```
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use the revogrid skill to add an editable Status column to the Vue 3 example. Keep the component’s current style. Open a Status cell and change its value.
+
 ## Passing `columns` and `source`
 
 The most common Vue pattern is:

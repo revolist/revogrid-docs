@@ -5,11 +5,13 @@
   >
     <div class="rg-container rg-showcase-layout">
       <div class="rg-showcase-copy">
-        <div v-if="section?.label" class="rg-section-label rg-left">
-          {{ section.label }}
+        <div class="rg-showcase-heading">
+          <div v-if="section?.label" class="rg-section-label rg-left">
+            {{ section.label }}
+          </div>
+          <h2 class="rg-showcase-title" v-html="sectionTitle"></h2>
+          <p class="rg-showcase-description">{{ section?.description }}</p>
         </div>
-        <h2 class="rg-showcase-title" v-html="sectionTitle"></h2>
-        <p class="rg-showcase-description">{{ section?.description }}</p>
 
         <CapabilityFeatureList
           :features="features"
@@ -18,17 +20,19 @@
         />
       </div>
 
-      <CapabilityPreview
-        :feature="activeFeature"
-        :example="activeExample"
-        :snippet="activeSnippet"
-      />
+      <slot name="preview" :feature="activeFeature">
+        <CapabilityPreview
+          :feature="activeFeature"
+          :example="activeExample"
+          :snippet="activeSnippet"
+        />
+      </slot>
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
-import { computed, ref } from 'vue';
+import { computed, onMounted, onUnmounted, ref } from 'vue';
 import { emphasizeText, type HomeV2Record } from '../homeV2Utils';
 import CapabilityFeatureList from './components/CapabilityFeatureList.vue';
 import CapabilityPreview from './components/CapabilityPreview.vue';
@@ -38,12 +42,28 @@ import type { CapabilitySnippet, ShowcaseFeature } from './types';
 const props = defineProps<{
   section?: HomeV2Record;
   snippets?: CapabilitySnippet[];
+  syncHash?: boolean;
 }>();
 
 const sectionTitle = computed(() =>
   emphasizeText(props.section?.title ?? '', props.section?.emphasis),
 );
 const selectedId = ref<string>();
+function syncSelectionFromHash() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (features.value.some((feature) => feature.id === id))
+    selectedId.value = id;
+}
+onMounted(() => {
+  if (props.syncHash) {
+    syncSelectionFromHash();
+    window.addEventListener('hashchange', syncSelectionFromHash);
+  }
+});
+onUnmounted(() => {
+  if (props.syncHash)
+    window.removeEventListener('hashchange', syncSelectionFromHash);
+});
 
 const fallbackFeature: ShowcaseFeature = {
   id: 'editing',

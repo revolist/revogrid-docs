@@ -1,69 +1,57 @@
 ---
-title: TSX Template
+title: JSX and TSX templates
+description: Render custom RevoGrid cells and headers with the grid's JSX factory or a framework template adapter.
 ---
 
-# JSX/TSX - Custom Content Rendering
+# JSX and TSX templates
 
-JSX (or TSX if you're using TypeScript) is a syntax extension to JavaScript that simplifies template rendering. We highly recommend using JSX/TSX as it will make your development process much easier.
+Use `cellTemplate` for cell content and `columnTemplate` for column headers. A native grid template returns a RevoGrid VNode. When rendering an actual framework component, use the framework wrapper's template adapter.
 
-```jsx
-const MyTemplate = (h, column) =>
-  <span style={{ color: 'red' }}>
-    <div class="me">{ column.name }</div>
-  </span>
-```
+## Configure the JSX transform
 
-While JSX is commonly associated with React, it is not exclusive to it. JSX is simply a way to render content and can be used in any project you choose. We use JSX/TSX in all our projects because it simplifies the rendering process. 
+For a standalone template project, configure TypeScript's classic JSX transform with RevoGrid's `h` factory. The value `"react"` selects the classic transform.
 
-For example, consider a regular column header rendered with `createElement`:
-
-```js
-const columnTemplate = (createElement, column) => {
-  return createElement('span', {
-    style: {
-      color: 'red'
-    },
-  }, createElement('div', {
-    class: 'me'
-  }, column.name));
-};
-const columns = [{
-  name: 'Person name',
-  prop: 'name',
-  columnTemplate 
-}];
-```
-
-Now imagine having 10 or more child nodes. This can quickly become complex. Let's simplify it with JSX or TSX.
-
-> [!WARNING]
-> Remember to escape any HTML code to prevent XSS attacks.
-
-
-First, create a myJsx.jsx file:
-
-```jsx
-export const myTemplate = (h, column) => {
-  return <span style={{color: 'red'}}>
-    <div class="me">{column.name}</div>
-  </span>;
+```json [tsconfig.json]
+{
+  "compilerOptions": {
+    "jsx": "react",
+    "jsxFactory": "h"
+  }
 }
 ```
 
-Then in our main file:
+Import `h` in the TSX module. Keep your framework's JSX transform for other modules. If a framework build also transforms this file, call the template's `createElement` argument directly or isolate the native TSX module under a build that uses the grid factory.
 
-```js
-import { myTemplate } from `./myJsx`;
-const columns = [{
-  name: 'Person name',
-  prop: 'name',
-  columnTemplate: myTemplate
-}];
+```tsx [status-cell.tsx]
+import { h, type CellTemplate } from '@revolist/revogrid';
+
+export const statusCell: CellTemplate = (_createElement, { value }) => (
+  <span class="task-status">{String(value ?? '')}</span>
+);
 ```
 
-Quite simple, right?
+Bind the template on a column. Values inserted as children are rendered as text.
 
-## Using Keys in JSX Templates
+```ts
+import { statusCell } from './status-cell';
+
+const columns = [{ prop: 'status', name: 'Status', cellTemplate: statusCell }];
+```
+
+The header version uses the column metadata. It also works in a plain TypeScript file by calling the supplied factory.
+
+```ts
+import type { ColumnTemplateFunc } from '@revolist/revogrid';
+
+const statusHeader: ColumnTemplateFunc = (createElement, column) =>
+  createElement('span', { class: 'status-header' }, column.name);
+
+const columns = [{ prop: 'status', name: 'Status', columnTemplate: statusHeader }];
+```
+
+Keep render callbacks focused on presentation. Derive the content from current row and column values, and run requests, subscriptions or data updates in an event handler or [plugin](./plugin/). Use the [editor API](./cell/editor) when the task needs edit completion, Escape handling or validation.
+
+## Use stable keys
 
 <!--@include: ./cell/_key.warning.md-->
 

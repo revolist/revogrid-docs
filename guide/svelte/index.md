@@ -42,6 +42,10 @@ RevoGrid provide special wrapper based on [stenciljs svelte adapter](https://www
 
 
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use the revogrid skill to make the first column read-only in this Svelte example. Check that a cell in the next column still opens for editing.
+
 ## SvelteKit
 
 ::: warning

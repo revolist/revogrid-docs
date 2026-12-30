@@ -6,6 +6,7 @@ Welcome to the RevoGrid documentation repository. This project uses VitePress to
 
 - [Introduction](#introduction)
 - [Setup](#setup)
+- [AI Agent Skills](#ai-agent-skills)
 - [Project Structure](#project-structure)
 - [Filling the Documentation](#filling-the-documentation)
 - [Contributing](#contributing)
@@ -52,6 +53,24 @@ through CORS. Use the public demo proxy URL when the backend requires a service
 token. Keep the token on the server. With the variable unset, the demo uses
 `/api/ai-view/interpret` on the docs origin. Restart the dev server or rebuild
 the static site after changing the URL.
+
+## AI Agent Skills
+
+Install [RevoGrid skills](https://github.com/revolist/skills) for shared grid workflows and focused Pivot, Gantt, Scheduler, Spreadsheet, Kanban and Financial Reporting (preview) tasks. Run the combined setup with Node.js 22.20 or newer.
+
+```sh
+npx --yes --package=github:revolist/skills revogrid-setup
+```
+
+Try asking the agent to find the file that supplies rows to your grid. See the [Agent Skills guide](guide/ai-agents/index.md) for client setup and example prompts. Framework starters share [one installation snippet](guide/parts/_agent-skills.md). Keep each starter’s prompt specific to its framework.
+
+See the [AI agent benchmark and reproducible evidence](blog/revogrid-ai-agent-benchmark.md) for the published Core evaluation.
+
+Run `node scripts/generate-llms.mjs` to refresh both text exports under `.vitepress/dist/` after changing guides or sidebar links.
+
+### Blog contributors
+
+For work on this site, start with [technical writing](.agents/skills/revogrid-technical-writing/SKILL.md) or [article review](.agents/skills/revogrid-article-review/SKILL.md). The [editorial playbook](tests/editorial/README.md) covers all seven repository skills, examples and the benchmark. These are contributor tools. No change to application setup is required.
 
 ## Project Structure
 

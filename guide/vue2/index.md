@@ -18,6 +18,10 @@ This page covers the key concepts of RevoGrid - a high-performance, customizable
 
 <!--@include: ./_install.md-->
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use revogrid with this Vue 2 guide and the installed @revolist/vue-datagrid wrapper. Bind rows and columns through the Options API and stay on Vue 2.
+
 ## Vue 2 Data Grid Usage
 
 ```vue

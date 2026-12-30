@@ -32,9 +32,21 @@ import QuickStartCdnExample from './QuickStartCdnExample.vue';
 import TreeDataProDemo from './TreeDataProDemo.vue';
 import RevoGridHomeLayout from './RevoGridHomeLayout.vue';
 import DemoFeedbackSurvey from './DemoFeedbackSurvey.vue';
+import { trackTrialLink } from './trialLinkAnalytics';
 import InterestAnalytics from './InterestAnalytics.vue';
 import CommercialFaq from '../../pro/CommercialFaq.vue';
 import { enhanceAppWithTabs } from 'vitepress-plugin-tabs/client';
+
+// VitePress installs a window capture listener when it creates the router.
+// Register while the theme loads so GTM sees the source URL before pushState.
+if (typeof window !== 'undefined') {
+  window.addEventListener('click', trackTrialLink, true);
+  window.addEventListener('auxclick', trackTrialLink, true);
+  import.meta.hot?.dispose(() => {
+    window.removeEventListener('click', trackTrialLink, true);
+    window.removeEventListener('auxclick', trackTrialLink, true);
+  });
+}
 
 export default {
   extends: DefaultTheme,

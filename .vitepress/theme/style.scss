@@ -84,11 +84,6 @@ html:has(.demo-page-class) {
 .demo-page-class {
   --demo-sidebar-width: 276px;
   --demo-focus-color: var(--vp-c-brand-1);
-  --demo-focus-ring: color-mix(
-    in srgb,
-    var(--demo-focus-color) 22%,
-    transparent
-  );
   --vp-sidebar-width: var(--demo-sidebar-width);
 }
 
@@ -111,11 +106,6 @@ html:has(.demo-page-class) {
   border-color: #505a55;
   background: transparent;
   box-shadow: none;
-}
-
-.dark .demo-page-class .demo-nav {
-  border-right-color: #414945;
-  box-shadow: inset -1px 0 #343b37;
 }
 
 @media (max-width: 1099px) {
@@ -141,11 +131,6 @@ html:has(.demo-page-class) {
   }
 }
 
-.dark .demo-page-class .demo-nav > label {
-  border-color: #515b56;
-  background: #191c1b;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
-}
 .dark .demo-page-class .demo-nav a:hover {
   background: #2b302e;
 }
@@ -173,22 +158,24 @@ html:has(.demo-page-class) {
     max-width: none;
   }
 
-  body:has(.demo-page-class) .VPNavBar.has-sidebar .divider {
+  // Match the layout directly. A body-wide :has() here makes virtual row
+  // replacements invalidate styles across the page during grid scrolling.
+  .Layout.demo-page-class .VPNavBar.has-sidebar .divider {
     padding-left: 0;
   }
 
-  body:has(.demo-page-class) .VPNavBar.has-sidebar .content {
+  .Layout.demo-page-class .VPNavBar.has-sidebar .content {
     padding-left: var(--demo-sidebar-width, 276px);
   }
 
-  body:has(.demo-page-class) .VPNavBarTitle .title {
+  .Layout.demo-page-class .VPNavBarTitle .title {
     border-bottom: 0 !important;
   }
 
   // VitePress widens this title region at 1440px to align ordinary docs with
   // their centered content. Demo pages own a fixed sidebar, so keep the outer
   // title region and its logo on the sidebar's 32px content inset instead.
-  body:has(.demo-page-class)
+  .Layout.demo-page-class
     .VPNavBar.has-sidebar
     > .wrapper
     > .container
@@ -277,10 +264,21 @@ html:has(.demo-page-class) {
 
 :root {
   --rg-green: var(--vp-c-brand-3);
+  --rg-showcase-rail: #0d1210;
   --rg-font-green: var(--vp-badge-tip-text);
   --rg-green-dim: var(--vp-c-brand-2);
   --rg-green-bg: color-mix(in srgb, var(--rg-green) 8%, transparent);
   --rg-green-border: color-mix(in srgb, var(--rg-green) 24%, transparent);
+  --rg-featured-card-start: color-mix(
+    in srgb,
+    var(--rg-green-dim) 20%,
+    var(--rg-bg)
+  );
+  --rg-featured-card-gradient: linear-gradient(
+    135deg,
+    var(--rg-featured-card-start),
+    color-mix(in srgb, var(--rg-green) 6%, var(--rg-bg))
+  );
   --rg-bg: #0a0a0a;
   --rg-bg-2: #111;
   --rg-bg-3: #181818;

@@ -406,7 +406,7 @@ async function previewSchedule(file: File) {
 }
 ```
 
-The [React import walkthrough](/blog/react-gantt-microsoft-project-import) includes the file picker, preview and apply flow.
+The [React import walkthrough](/blog/react-gantt-microsoft-project-import) includes the file picker, preview and apply flow. To try editing before connecting your own files, [run the React Gantt starter](/gantt/react-gantt-component#starter).
 
 ## Migration checklist for product teams
 

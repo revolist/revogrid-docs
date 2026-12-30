@@ -1,0 +1,47 @@
+.gantt-starter {
+  --starter-background: var(--vp-c-bg, light-dark(#fff, #171c26));
+  --starter-text: var(--vp-c-text-1, light-dark(#182233, #e5eaf2));
+  --starter-border: var(--vp-c-divider, light-dark(#d5dce5, #424a59));
+  background: var(--starter-background);
+  color: var(--starter-text);
+  border: 1px solid var(--starter-border);
+  border-radius: 12px;
+  min-width: 0;
+}
+.gantt-starter[data-theme='darkCompact'] {
+  color-scheme: dark;
+}
+.gantt-starter[data-theme='compact'] {
+  color-scheme: light;
+}
+.gantt-starter .starter-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid var(--starter-border);
+}
+.gantt-starter .starter-controls button {
+  background: var(--starter-background);
+  color: var(--starter-text);
+  border: 1px solid var(--starter-border);
+  border-radius: 6px;
+  min-height: 36px;
+  padding: 5px 12px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.gantt-starter .starter-controls button:first-child {
+  background: #12634d;
+  border-color: #12634d;
+  color: #fff;
+}
+.gantt-starter .starter-status {
+  font-size: 13px;
+}
+.gantt-starter revo-grid {
+  display: block;
+  height: 200px;
+}

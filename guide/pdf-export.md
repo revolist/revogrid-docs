@@ -27,6 +27,8 @@ PDF export is delivered as a separate package. Core RevoGrid includes CSV export
 - Provides a cancelable `beforepdfexport` hook for customization.
 - Keeps the first version focused: fast to adopt, easy to reason about, and simple to extend.
 
+For invoices that must include charges hidden by a grid filter, build the document from the full billing data. [Compare pdfmake, AutoTable and Puppeteer on the same invoice](/blog/best-javascript-reporting-libraries#pdf-results) to see how each places the total.
+
 ## Install
 
 ```sh

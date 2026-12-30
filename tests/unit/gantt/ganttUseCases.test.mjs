@@ -34,33 +34,33 @@ const slugs = [
   'internal-tools',
 ];
 
-test('presents six linked Gantt use cases with accessible visual previews', () => {
-  assert.equal(useCasesSection.match(/^ {6}- title: /gm)?.length, 6);
-  assert.equal(
-    useCasesSection.match(/^ {8}media: \/img\/gantt-use-cases\//gm)?.length,
-    6,
+test('features Construction, ERP, PSA, and Resource Planning with video previews and posters', () => {
+  const titles = [...useCasesSection.matchAll(/^ {6}- title: (.+)$/gm)].map(
+    ([, title]) => title,
   );
-  assert.doesNotMatch(useCasesSection, /\/video\/gantt-use-cases\//);
-  assert.doesNotMatch(useCasesSection, /^ {8}mediaKind: video$/m);
-  assert.doesNotMatch(useCasesSection, /^ {8}poster:/m);
-  assert.equal(useCasesSection.match(/^ {8}mediaAlt: /gm)?.length, 6);
-  assert.equal(useCasesSection.match(/^ {8}href: \/gantt\//gm)?.length, 5);
-  assert.equal(useCasesSection.match(/^ {8}cta: /gm)?.length, 6);
+  assert.deepEqual(titles, ['Construction', 'ERP', 'PSA', 'Resource Planning']);
+  assert.equal(useCasesSection.match(/^ {8}mediaKind: video$/gm)?.length, 4);
+  assert.equal(useCasesSection.match(/^ {8}mediaAlt: /gm)?.length, 4);
+  assert.equal(useCasesSection.match(/^ {8}href: \/gantt\//gm)?.length, 3);
+  assert.equal(useCasesSection.match(/^ {8}cta: /gm)?.length, 4);
 
   const mediaPaths = [
     ...useCasesSection.matchAll(
-      /^ {8}media: (\/img\/gantt-use-cases\/[^\n]+)$/gm,
+      /^ {8}media: (\/video\/gantt-use-cases\/[^\n]+\.mp4)\n {8}mediaKind: video\n {8}poster: (\/img\/gantt-use-cases\/[^\n]+\.webp)$/gm,
     ),
-  ].map(([, path]) => path);
-  for (const mediaPath of mediaPaths) {
-    const filePath = mediaPath.split('?')[0];
-    assert.ok(
-      existsSync(new URL(`../../../public${filePath}`, import.meta.url)),
-      `Missing use-case preview: ${mediaPath}`,
-    );
+  ];
+  assert.equal(mediaPaths.length, 4);
+  for (const [, video, poster] of mediaPaths) {
+    for (const path of [video, poster]) {
+      assert.ok(
+        existsSync(new URL(`../../../public${path}`, import.meta.url)),
+        `Missing use-case preview: ${path}`,
+      );
+    }
   }
 
   assert.ok(useCasesSection.includes('href: /demo/construction-operations'));
+  assert.ok(useCasesSection.includes('href: /gantt/resource-planning'));
   assert.ok(
     existsSync(
       new URL('../../../demo/construction-operations.md', import.meta.url),
@@ -86,18 +86,32 @@ test('keeps the customer use-case library separate from demo routes', () => {
   );
   assert.match(libraryRouteSource, /<GanttUseCasesPage \/>/);
   assert.doesNotMatch(libraryRouteSource, /\/demo\//);
-  assert.equal(
-    libraryPageSource.match(/image:\s*'\/img\/gantt-use-cases\//g)?.length,
-    6,
-  );
-  assert.doesNotMatch(libraryPageSource, /\/video\/gantt-use-cases\//);
-  assert.doesNotMatch(libraryPageSource, /<video/);
+  const libraryPreviews = [
+    ...libraryPageSource.matchAll(/preview: '([\w-]+)'/g),
+  ].map(([, slug]) => slug);
+  assert.deepEqual(libraryPreviews, slugs);
+  for (const slug of libraryPreviews) {
+    for (const path of [
+      `/img/gantt-use-cases/previews/${slug}.webp`,
+      `/video/gantt-use-cases/${slug}.mp4`,
+    ]) {
+      assert.ok(
+        existsSync(new URL(`../../../public${path}`, import.meta.url)),
+        `Missing use-case library asset: ${path}`,
+      );
+    }
+  }
+  assert.match(libraryPageSource, /<InViewVideoPreview/);
+  assert.match(libraryPageSource, /fit="contain"/);
   assert.equal(libraryPageSource.match(/\?use-case=industry-/g)?.length, 5);
   assert.ok(
     libraryPageSource.includes("liveHref: '/demo/construction-operations'"),
   );
   assert.doesNotMatch(libraryPageSource, /\?example=industry-/);
-  assert.match(libraryPageSource, /<h1>Gantt chart use cases by industry<\/h1>/);
+  assert.match(
+    libraryPageSource,
+    /<h1>Gantt chart use cases by industry<\/h1>/,
+  );
   assert.match(libraryPageSource, /\/gantt\/benefits-of-gantt-chart/);
   assert.ok(
     existsSync(
@@ -214,7 +228,10 @@ test('renders visual use-case cards as lazy, focusable links with a text fallbac
   assert.match(componentSource, /width="1200"/);
   assert.match(componentSource, /height="675"/);
   assert.match(componentSource, /loading="lazy"/);
-  assert.doesNotMatch(useCasesSection, /mediaKind: video/);
+  assert.match(
+    componentSource,
+    /class="use-case-media">\s*<InViewVideoPreview/,
+  );
   assert.match(componentSource, /\.use-case-card/);
   assert.match(componentSource, /\[href\]:focus-visible/);
   assert.match(configSource, /mediaAlt\?: string/);

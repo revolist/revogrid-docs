@@ -46,3 +46,60 @@ Google requires Measurement Protocol session joins within 24 hours of session st
 The billing outbox exposes `pending`, `sending`, `sent`, `unattributed`, and `expired` states. Reconcile paid Stripe Checkout Session IDs with the outbox and GA4 transaction IDs. Track pending age, expired deliveries and the share of unattributed checkouts. `unmapped` interest events expose taxonomy gaps. Add explicit mappings and source-verified demo events as new screens/capabilities are released.
 
 Attribution references expire after 30 days; terminal outbox records are retained for 90 days. The captured landing/campaign context and last feature are scoped to the current browser tab's sessionStorage; this does not claim cross-device or lifetime first-touch tracking.
+
+## Gantt hub link clicks
+
+The public `/gantt` hub emits `gantt_hub_link_click` after a consented link activation. The event includes `source_page`, `destination_page` and `link_section`. The section is the label of the link group or placement. The destination contains the public path and, for another host, its hostname. The hosted Gantt showcase retains its validated example selector. Other queries and fragments are omitted.
+
+Import `gtm-gantt-hub-import.json` into the rv-grid.com GTM workspace using **Merge**. In GTM Preview, accept analytics cookies on `/gantt`, follow a resource link and check that **GA4 - Gantt hub link click** fires once with all three parameters. Confirm the event in GA4 DebugView before publishing the container. Register event-scoped dimensions for `destination_page` and `link_section`. Reuse `source_page` if it is already registered.
+
+In GA4 Explore, filter Event name to `gantt_hub_link_click` and Source page to `/gantt`. Use Link section and Destination page as rows, and Event count and Total users as values. To compare destinations across placements, use Destination page alone. Tracking begins once the site and tag are live.
+
+### Excel landing-page CTA measurement
+
+The primary hero and footer links to `/demo/excel`, hero link to `/trial`, and
+footer documentation link on `/excel-data-grid` use the existing consent-gated
+`feature_interest` event with `feature_id=excel-import-export` and a stable
+`action_id`:
+
+| Evaluation action | Placement and destination |
+| --- | --- |
+| `excel_hero_workbook` | Hero → workbook demo |
+| `excel_hero_trial` | Hero → free trial |
+| `excel_footer_workbook` | Footer → workbook demo |
+| `excel_footer_documentation` | Footer → formula documentation |
+
+The event records an activation request, not an arrival, an edit, an install,
+or a purchase. It fires at most once per action per page visit; it does not
+collect raw URLs, spreadsheet contents, or query strings, and does not change
+existing last-interest attribution. The existing GA4 Product and feature
+interest GTM tag already forwards `action_id`, `source_page`, `feature_id`,
+`interest_stage`, and `action_status`; no extra GTM tag or definition is needed
+if that container and its custom definitions are live. Verify DebugView and
+processed reports after site deployment.
+
+To assess the CTA in GA4 Explore, count unique consented users for each action
+above and divide by unique `interest_screen_view` users with Source page
+`/excel-data-grid` over the same dates. Do not sum hero and footer user counts:
+the same person may activate both. For downstream engagement, use a closed
+funnel from the Excel page to the exact action and then `page_view` at the
+intended destination. Measure the workbook-to-trial, trial install click, and
+checkout/purchase steps separately; a page view or a registry request alone is
+not a purchase or a verified installation. Segment by initial acquisition
+channel/device if sample sizes permit. Exclude rollout days; use matched
+complete weeks, a minimum 28-day observation window, and report sample sizes
+and uncertainty rather than attributing any change in sales to a CTA.
+
+## Trial link attribution
+
+Each consented activation of a link to the trial page from another page sends
+`demo_trial_click` before navigation. Count `eventCount` for clicks and
+`totalUsers` for distinct visitors. Group by `customEvent:demo_id` and
+`customEvent:source_page` in Growth MCP. The deployed tag reads the current
+path when the event fires. A historical source of `/trial` is ambiguous.
+
+The event now covers links outside demos and repeat activations. Exclude
+`demo_id=no_demo` for demo-only reports. Keep missing IDs separate. The
+planning workspace uses the same ID on `/demo/` and `/demo/planning`.
+Feature interest and comparison clicks can describe the same activation,
+so avoid adding their counts to trial clicks.

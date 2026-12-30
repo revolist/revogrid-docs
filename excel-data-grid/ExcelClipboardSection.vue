@@ -1,11 +1,11 @@
 <template>
   <section
-    id="copy-paste"
+    :id="embedded ? undefined : 'copy-paste'"
     class="excel-story-section excel-story-section--clipboard"
     aria-labelledby="copy-paste-title"
   >
     <div class="excel-container">
-      <div class="excel-copy-heading">
+      <div v-if="!embedded" class="excel-copy-heading">
         <div>
           <span class="excel-section-index">{{ content.index }}</span>
           <h2 id="copy-paste-title">{{ content.title }}</h2>
@@ -40,7 +40,15 @@
           </div>
         </div>
 
-        <div class="excel-transfer-arrow" aria-hidden="true">
+        <div
+          v-if="embedded"
+          class="excel-copy-actions excel-copy-actions--between"
+        >
+          <button class="excel-demo-button" type="button" @click="pasteSample">
+            {{ content.action }}
+          </button>
+        </div>
+        <div v-else class="excel-transfer-arrow" aria-hidden="true">
           <i></i><b><FontAwesomeSvgIcon name="arrowRight" /></b><i></i>
         </div>
 
@@ -67,8 +75,7 @@
             @afterpasteapply="onClipboardPaste"
           />
           <div class="excel-sheet-card__status" aria-live="polite">
-            <strong>{{ targetStatus }}</strong
-            ><span>{{ targetDetail }}</span>
+            <strong>{{ targetStatus }}</strong><span>{{ targetDetail }}</span>
           </div>
         </div>
       </div>
@@ -96,7 +103,10 @@ import { excelNumberFormat } from './excelFormattingPlugins';
 import { applyClipboardSample } from './excelLandingState.mjs';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['clipboard'] }>();
+defineProps<{
+  embedded?: boolean;
+  content: ExcelLandingContent['clipboard'];
+}>();
 
 const sourceColumns = [
   { prop: 'product', name: 'A', size: 122 },
@@ -166,14 +176,13 @@ const createClipboardFormatting = (
       format: {
         value: { kind: 'code', formatCode: '#,##0' },
         appearance: {
-          fontFamily: '"SFMono-Regular", Menlo, Consolas, monospace',
           horizontal: 'right',
         },
       },
     },
     {
       range: { start: { row: 2 + rowOffset, column: 0 } },
-      format: { appearance: { bold: true, textColor: palette.blue } },
+      format: { appearance: { textColor: palette.blue } },
     },
     {
       range: { start: { row: 3 + rowOffset, column: 1 } },
@@ -185,7 +194,6 @@ const createClipboardFormatting = (
         appearance: {
           fillColor: palette.accentSoft,
           textColor: palette.accent,
-          bold: true,
         },
       },
     },

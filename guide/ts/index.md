@@ -44,6 +44,10 @@ grid!.columns = columns;
 grid!.source = source;
 ```
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use the revogrid skill to type these columns for PersonRow. Check that each column’s prop matches a row field, then run the TypeScript compiler.
+
 ## Good TypeScript patterns
 
 - define a dedicated row interface for each grid

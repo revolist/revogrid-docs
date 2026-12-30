@@ -149,6 +149,7 @@ const variantClasses = computed(() => ({
   --trusted-strip-accent: var(--rg-font-green, var(--vp-c-brand-1));
   --trusted-strip-inner-width: min(1152px, calc(100% - 48px));
 
+  border-block: 0;
   padding: 1.55rem 0;
 }
 

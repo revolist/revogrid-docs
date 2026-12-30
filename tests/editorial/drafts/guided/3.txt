@@ -1,0 +1,81 @@
+---
+title: "Next.js Data Table: Editing, Validation, and Row Saving"
+description: "Build an editable Next.js App Router table with RevoGrid Core. Validate drafts, save rows to SQLite and recover a stale edit without losing another user’s changes."
+image: "/blog/nextjs-editable-data-table/initial.png"
+imageAlt: "Next.js order editor with twenty synthetic rows and Save and Cancel controls."
+outline: deep
+date: 2026-11-10
+author: RevoGrid Team
+category: Data Grid
+tags: ["Next.js", "React", "Data Grid", "Editing", "TypeScript"]
+---
+
+# Build an editable Next.js data table with row saving
+
+Open the same order in two browser tabs. In one, a colleague confirms the order and changes the quantity to 9. In the other, you still see 6. What should happen when you type 8 and click **Save row**?
+
+Keep 8 visible as a draft. Ask SQLite to update the row only if its version still matches the one you loaded. When that check fails, show the newer order alongside your changes so you can decide what to keep.
+
+This Next.js App Router example uses RevoGrid Core through its React wrapper for cell editing. Your application handles validation, drafts and database writes. The workflow needs no Pro plugins.
+
+## Run the order editor locally
+
+[Download the Next.js starter](https://rv-grid.com/downloads/nextjs-editable-data-table.zip) and open the extracted project directory. It uses Next.js 16.4.6, React 19.2.7 and RevoGrid 4.31.4. With Node 24.13 or later and pnpm, run the following commands. Seeding resets the starter’s synthetic orders.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm seed
+pnpm build
+pnpm start
+```
+
+Open [the local editor](http://127.0.0.1:49302). Change Quantity on **OL-0003** from 6 to 8. Press Enter to commit the cell to the browser draft, then click **Cancel changes**. The quantity should return to 6 without a server request.
+
+## Load the grid inside a Client Component
+
+Keep the initial database read in `app/page.tsx`. Convert SQLite records to plain objects before passing them to the client. Define column callbacks and event handlers in the browser-side grid module.
+
+Next.js can prerender Client Components. If the grid module accesses browser globals during initialization, the `use client` directive alone won’t prevent a server error. In `app/OrdersClient.tsx`, use this [dynamic import](https://nextjs.org/docs/app/guides/lazy-loading) inside the client boundary.
+
+```tsx
+'use client'
+
+import dynamic from 'next/dynamic'
+
+const OrdersGrid = dynamic(() => import('./OrdersGrid'), {
+  ssr: false,
+  loading: () => <div role="status">Loading order editor…</div>,
+})
+```
+
+This excerpt leaves the page shell on the server. Pass the initial rows into `OrdersGrid` and keep the [RevoGrid React imports](https://rv-grid.com/guide/react/) in that module.
+
+## Keep Cancel reliable and validate the draft
+
+Give each row two independent objects keyed by order ID. One holds the last record the server confirmed. The other supplies editable values to the grid. If both references point to the same object, changing 6 to 8 also overwrites the value Cancel needs.
+
+Keep the raw text until validation. Try entering `0` for Quantity. The starter accepts whole quantities from 1 to 9,999, so it should keep the invalid text visible, explain the allowed range and disable Save. A unit price of zero is valid because the price field has its own rules.
+
+Finish the active cell with Enter or Escape before saving. Capture the selected ID, editable fields and expected version, then lock that row until the request settles. Apply the response by ID even if the user has since selected another order.
+
+## Make the version check part of the SQLite update
+
+In the [PATCH Route Handler](https://nextjs.org/docs/app/getting-started/route-handlers), validate the editable fields again. The local demo uses a fixed workspace without login. In a deployed app, derive workspace access from the authenticated session and bind the parameters in this query.
+
+```sql
+UPDATE order_lines
+SET sku = :sku, quantity = :quantity,
+    unitPriceCents = :unitPriceCents, status = :status,
+    version = version + 1
+WHERE workspace = :trustedWorkspaceId
+  AND id = :id AND version = :expectedVersion
+RETURNING id, sku, quantity, unitPriceCents, status, version;
+```
+
+Use the returned row to refresh both copies. If nothing comes back, check whether the order still exists within the same access scope. An accessible row with a newer version calls for conflict review. Treat an unavailable row as missing.
+
+## Verify the conflict in two tabs
+
+Load OL-0003 at version 4 in both tabs. In tab A, save quantity 9 and status `confirmed`. In tab B, save quantity 8. Expect tab B to show the original 6, your draft 8 and the server’s 9.
+
+Choose **Reapply my changed fields**. Check that the draft now shows 8 and retains the confirmed status from version 5. Save explicitly, then hard-reload both tabs. Each should show quantity 8, status `confirmed` and version 6.

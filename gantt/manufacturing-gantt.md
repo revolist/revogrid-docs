@@ -17,9 +17,14 @@ faq:
 ---
 
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
+import { useData } from 'vitepress'
 import showcaseDataUrl from '../revogrid-demos/pro-advanced-gantt/src/use-cases/manufacturing/manufacturing.data.ts?url&no-inline'
 import GanttClusterCta from './GanttClusterCta.vue'
 import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
+
+const { isDark } = useData()
+const IndustryScheduleDemo = defineAsyncComponent(() => import('./IndustryScheduleDemo.vue'))
 </script>
 
 # Manufacturing Gantt for Production Scheduling
@@ -27,6 +32,21 @@ import GanttUseCaseMedia from './GanttUseCaseMedia.vue'
 A production planner rarely needs another isolated schedule. They need to see the customer promise, the operation that is slipping, the machine or material holding it back, and the people who must respond—all without reconciling separate screens.
 
 A manufacturing Gantt brings those commitments, constraints, and handoffs into one working view. Planners can see when jobs run, what blocks them, which resource owns each operation, and how a proposed change may affect delivery.
+
+## Try a production delay
+
+Select **Delay changeover** to move the line setup two working days later. The Gantt scheduler follows the finish-to-start links through coating and inspection to recalculate delivery for order WO-1042. **Download CSV** exports the effective dates shown in the chart.
+
+<ClientOnly>
+  <IndustryScheduleDemo :dark="isDark" />
+</ClientOnly>
+
+::: details Source for the interactive example
+
+Save this file as `IndustryScheduleDemo.vue` in a Vue 3 app with the [RevoGrid Gantt packages](/gantt/vue-gantt-component) and render `<IndustryScheduleDemo />`.
+
+<<< @/gantt/IndustryScheduleDemo.vue
+:::
 
 <GanttUseCaseMedia
   slug="manufacturing"

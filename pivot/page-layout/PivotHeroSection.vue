@@ -2,9 +2,8 @@
   <section class="pivot-hero">
     <div class="rg-container hero-inner">
       <div class="hero-copy">
-        <div class="eyebrow fade-up">
-          <span class="eyebrow-dot"></span>
-          {{ hero.eyebrow }}
+        <div class="fade-up" style="margin-bottom: 22px">
+          <ProductHeroBadge view="pivot">{{ hero.eyebrow }}</ProductHeroBadge>
         </div>
         <h1 class="hero-title fade-up-2">
           <template v-if="hero.titlePrefix">{{ hero.titlePrefix }} </template>
@@ -51,6 +50,7 @@
 </template>
 
 <script lang="ts" setup>
+import ProductHeroBadge from '../../.vitepress/theme/ProductHeroBadge.vue';
 import PivotHeroTour from './hero/PivotHeroTour.vue';
 import ProDocButton from '../../pro/ProDocButton.vue';
 import type { PivotLandingPage } from './types';

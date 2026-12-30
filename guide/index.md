@@ -9,7 +9,7 @@ head:
 
 # JavaScript Data Grid Quick Start
 
-RevoGrid is an [MIT-licensed](/guide/licensing) JavaScript data grid. Try editing a cell, sorting the Task column, or filtering by Status in the grid below.
+RevoGrid is an [MIT-licensed](/guide/licensing) JavaScript data grid. Try editing a cell, sorting the Task column, or filtering by Status in the grid below. If you are evaluating libraries before choosing one, see the [JavaScript data grid overview](/) for product capabilities, including open-source Core and commercial Pro options.
 
 ## Quick start in 60 seconds
 
@@ -45,6 +45,10 @@ To build a two-column grid of your own, save this example as an HTML file and op
 ```
 
 
+<!--@include: ./parts/_agent-skills.md-->
+
+> Use the revogrid skill to make the Role column sortable in this HTML file. Keep the CDN setup. Click Role and check that each name stays with its role.
+
 ## Why teams use RevoGrid
 
 - [Virtual rows and columns](/guide/performance) keep rendering fast as datasets grow.
@@ -71,7 +75,7 @@ Choose the path that matches what you are building:
 - [Installation](/guide/installation): package managers, CDN usage, and loader setup.
 - [Get Pro Trial](/trial): install the 30-day Pro trial and compare public demos before purchasing.
 - [Overview](/guide/overview): how the grid is structured and when to use it.
-- [AI Agents and MCP](/guide/mcp): connect Codex, Cursor, Claude Code, or VS Code to version-aware RevoGrid docs, examples, migrations, and typed API context.
+- [Connect MCP](/guide/mcp) or share the [LLM documentation](/guide/ai-agents/llms) with your coding agent.
 - [Filtering](/guide/filters): enable built-in filtering and custom filter logic.
 - [Editing](/guide/editing): inline editing, events, and read-only behavior.
 - [Understanding Viewports](/guide/viewports): physical vs virtual indexes, pinned areas, and event coordinates.
@@ -97,3 +101,63 @@ If you are integrating RevoGrid into an application framework, start with the wr
 />
 
 [![Edit RevoGrid - Quick Start](https://codesandbox.io/static/img/play-codesandbox.svg)](https://codesandbox.io/p/sandbox/revogrid-60s-tlxgwn)
+
+## Embed this live demo
+
+Use the hosted widget in a documentation page or sandbox without installing a
+package. The example runs on the demo host with its own sample data; it is not
+a way to integrate application records or a production license.
+
+Copy this HTML into a page you control:
+
+```html
+<iframe
+  id="revogrid-example"
+  src="https://demo.rv-grid.com/demo.html?demo=core-60s&amp;framework=ts&amp;widget=1&amp;theme=light"
+  title="Interactive RevoGrid quick-start demo"
+  width="100%"
+  height="320"
+  style="display:block;width:100%;border:0"
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allowfullscreen
+></iframe>
+<p>
+  <a href="https://demo.rv-grid.com/core-60s/ts">Open the full demo</a>
+</p>
+<script type="module">
+  const frame = document.querySelector('#revogrid-example');
+  const widgetOrigin = 'https://demo.rv-grid.com';
+
+  window.addEventListener('message', (event) => {
+    const message = event.data;
+    if (
+      event.origin !== widgetOrigin ||
+      event.source !== frame.contentWindow ||
+      message?.source !== 'revogrid-demos' ||
+      message?.type !== 'revogrid-demo-widget:resize' ||
+      message?.demo !== 'core-60s' ||
+      !Number.isFinite(message?.height) ||
+      message.height <= 0
+    ) {
+      return;
+    }
+    // The source panel needs extra room. Limit what the child can request.
+    frame.height = String(Math.min(900, Math.max(300, Math.ceil(message.height))));
+  });
+</script>
+```
+
+Try selecting **Toggle source** inside the widget, then close it again. The
+resize listener grows and shrinks the iframe to keep the example usable.
+Use `theme=dark` for a dark widget and retain a descriptive iframe title.
+If your site restricts frames with Content Security Policy (CSP), allow
+`https://demo.rv-grid.com` in its `frame-src` directive.
+
+The frame is cross-origin; do not read its DOM or forward real customer data,
+credentials, session tokens or application records into it. Have your consent
+and privacy policy cover the hosted third-party experience before using it.
+The resize message is display metadata, not a data, authorization or
+persistence API. In a single-page application, remove the message listener
+when removing the frame. For an application you control, use
+[RevoGrid's npm installation](/guide/installation) instead.

@@ -41,7 +41,7 @@ test('Pivot support panels fill the workspace with scrolling inside the tables',
     pivotGridBox,
     pivotHostBox,
     controlsBox,
-    demoBox,
+    workspaceBox,
   ] = await Promise.all([
     panels.boundingBox(),
     demo.locator('.pivot-panel').boundingBox(),
@@ -50,9 +50,11 @@ test('Pivot support panels fill the workspace with scrolling inside the tables',
     pivotGrid.boundingBox(),
     pivotHost.boundingBox(),
     demo.locator('.controls').boundingBox(),
-    demo.boundingBox(),
+    workspace.boundingBox(),
   ]);
-  expect(Math.abs(controlsBox!.width - demoBox!.width)).toBeLessThanOrEqual(2);
+  expect(controlsBox!.x).toBeGreaterThan(workspaceBox!.x + 12);
+  expect(Math.abs(controlsBox!.width - panelBox!.width)).toBeLessThanOrEqual(2);
+  expect(Math.abs(controlsBox!.x - panelBox!.x)).toBeLessThanOrEqual(2);
   expect(Math.abs(pivotBox!.height - detailBox!.height)).toBeLessThanOrEqual(2);
   expect(
     Math.abs(pivotBox!.y + pivotBox!.height - panelBox!.y - panelBox!.height),

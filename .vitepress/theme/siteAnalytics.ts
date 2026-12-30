@@ -42,10 +42,15 @@ export const trackSiteAnalytics = (
 ): boolean => {
   if (!target) return false;
   const safeProperties = safeAnalyticsProperties(properties);
-  const effectiveDedupeKey =
-    dedupeKey ?? `${event}:${JSON.stringify(safeProperties)}`;
-  if (emittedKeys.has(effectiveDedupeKey)) return false;
-  emittedKeys.add(effectiveDedupeKey);
+  if (event === 'demo_trial_click') {
+    // Each activation counts, including repeat visits in the same SPA session.
+    safeProperties.source_page = target.location.pathname;
+  } else {
+    const effectiveDedupeKey =
+      dedupeKey ?? `${event}:${JSON.stringify(safeProperties)}`;
+    if (emittedKeys.has(effectiveDedupeKey)) return false;
+    emittedKeys.add(effectiveDedupeKey);
+  }
 
   const analyticsWindow = target as DataLayerWindow;
   analyticsWindow.dataLayer ??= [];

@@ -2,18 +2,24 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PRODUCT_CATALOG } from '../../../../commercial/productCatalog';
+import { getDemoPageConfig } from '../../../../.vitepress/theme/demoPageLayout';
 import {
   DEMO_SOURCE_REGISTRY,
   getDemoSources,
   getRegisteredDemoSourcePaths,
 } from '../../../../.vitepress/theme/demoSources';
 
-test('registers four real framework entries for every docs demo', () => {
+test('registers every docs demo with four real framework entries or its explicit link-only implementation', () => {
   assert.deepEqual(
     Object.keys(DEMO_SOURCE_REGISTRY).sort(),
     Object.keys(PRODUCT_CATALOG.demos).sort(),
   );
+  const linkOnly = Object.entries(DEMO_SOURCE_REGISTRY)
+    .filter(([, sources]) => sources === null)
+    .map(([demoId]) => demoId);
+  assert.deepEqual(linkOnly, ['financial-reporting']);
   for (const [demoId, frameworks] of Object.entries(DEMO_SOURCE_REGISTRY)) {
+    if (frameworks === null) continue;
     assert.deepEqual(
       Object.keys(frameworks),
       ['vue', 'ts', 'react', 'angular'],
@@ -28,12 +34,42 @@ test('registers four real framework entries for every docs demo', () => {
       assert.match(
         entry.command,
         new RegExp(
-          `\\bdev(?::${framework})?(?: --open '/previews/[a-z0-9-]+/${previewFramework}/')?$`,
+          `\\bdev(?::${framework})?(?: --open '/previews/[a-z0-9-]+/${previewFramework}/'| --open '/\\?use-case=industry-[a-z-]+')?$`,
         ),
       );
       assert.match(entry.documentationUrl, /^\//);
     }
   }
+});
+
+test('financial reporting links the actual docs-local Vue implementation instead of fictitious framework examples', () => {
+  assert.equal(getDemoSources('financial-reporting'), null);
+  const source = new URL(
+    getDemoPageConfig('financial-reporting').implementationUrl,
+  );
+  assert.equal(source.origin, 'https://github.com');
+  assert.equal(
+    source.pathname,
+    '/revolist/revogrid-docs/tree/7202aa909b7414cf01a25c9af843f0f671015f0e/.vitepress/theme/components/financial-reporting',
+  );
+  const path = '../../../../.vitepress/theme/components/financial-reporting/';
+  for (const file of [
+    'FinancialReportingShowcase.vue',
+    'FinancialReporting.vue',
+    'finance/index.ts',
+  ]) {
+    assert.ok(existsSync(new URL(path + file, import.meta.url)), file);
+  }
+  const page = readFileSync(
+    new URL('../../../../demo/financial-reporting.md', import.meta.url),
+    'utf8',
+  );
+  assert.match(
+    page,
+    /components\/financial-reporting\/FinancialReportingShowcase\.vue/,
+  );
+  assert.match(page, /<DemoPageLayout demo-id="financial-reporting"/);
+  assert.match(page, /<FinancialReportingShowcase/);
 });
 
 test('points every source panel file at an existing local source file', () => {
@@ -313,15 +349,6 @@ test('keeps demo navigation at its specified breakpoint', () => {
   assert.match(navigation, /--demo-sidebar-width,\s*276px/);
   assert.match(navigation, /background:\s*var\(--vp-c-brand-soft\)/);
   assert.match(
-    navigation,
-    /demo-nav\s*>\s*label\s*\{[^}]*background:\s*var\(--vp-c-default-soft\)[^}]*\}/,
-  );
-  assert.doesNotMatch(navigation, /demo-nav\s*>\s*label\s*\{[^}]*box-shadow/);
-  assert.match(
-    navigation,
-    /demo-nav\s*>\s*label:focus-within\s*\{[^}]*border-color:\s*var\(--demo-focus-color\)[^}]*box-shadow:[^}]*var\(--demo-focus-ring\)/,
-  );
-  assert.match(
     readFileSync(
       new URL('../../../../.vitepress/theme/style.scss', import.meta.url),
       'utf8',
@@ -332,7 +359,7 @@ test('keeps demo navigation at its specified breakpoint', () => {
   assert.doesNotMatch(navigation, /font(?:-family)?:[^;}]*Geist/);
 });
 
-test('uses the docs sidebar surface and header geometry on desktop demo pages', () => {
+test('keeps the docs sidebar and header aligned on desktop demo pages', () => {
   const navigation = readFileSync(
     new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
     'utf8',
@@ -342,10 +369,7 @@ test('uses the docs sidebar surface and header geometry on desktop demo pages', 
     'utf8',
   );
 
-  assert.match(
-    navigation,
-    /\.demo-nav\s*\{[^}]*top: 0[^}]*background: var\(--vp-c-bg-soft\)/s,
-  );
+  assert.match(navigation, /\.demo-nav\s*\{[^}]*top: 0/);
   assert.match(
     navigation,
     /padding:\s*calc\(var\(--vp-nav-height\) \+ 16px\) 0 0 10px/,
@@ -368,15 +392,10 @@ test('uses the docs sidebar surface and header geometry on desktop demo pages', 
   );
 });
 
-test('keeps the demo search label screen-reader-only and demo links hoverable', () => {
+test('keeps demo links hoverable', () => {
   const navigation = readFileSync(
     new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
     'utf8',
-  );
-  assert.match(navigation, /<span class="sr-only">Find a demo<\/span\s*>/);
-  assert.match(
-    navigation,
-    /\.demo-nav \.sr-only\s*\{[^}]*position: absolute[^}]*clip: rect\(0, 0, 0, 0\)/,
   );
   assert.match(
     navigation,
@@ -464,7 +483,7 @@ test('locks page scrolling while the mobile demo drawer is open', () => {
   );
   assert.match(
     navigation,
-    /watch\(open,\s*\(?value\)?\s*=>\s*\(isPageScrollLocked\.value = value\)\)/,
+    /isPageScrollLocked\.value = isDemo\.value && isDrawer\.value && open\.value/,
   );
 });
 
@@ -535,7 +554,7 @@ test('badges open-source demos as Free and keeps the scale demo label concise', 
   assert.match(navigation, /planId === 'open-source'\s*\? 'Free'/);
   assert.match(
     navigation,
-    /createItem\(\s*'grid-at-scale',\s*'Performance',\s*'\/demo\/grid-at-scale',\s*'grid'/,
+    /createItem\(\s*'grid-at-scale',\s*'Performance',\s*'\/demo\/grid-at-scale'/,
   );
 });
 
@@ -548,7 +567,7 @@ test('keeps onboarding demos inside the navigation scroll region before collapsi
   assert.match(navigation, /ref="featureList"/);
   assert.match(
     navigation,
-    /<nav ref="featureList">[\s\S]*?class="demo-nav__pinned"[\s\S]*?>Explore demos<\/p>/,
+    /<nav ref="featureList">[\s\S]*?class="demo-nav__pinned"[\s\S]*?>Product demos<\/p>/,
   );
   assert.match(navigation, /class="demo-nav__group-toggle"/);
   assert.match(navigation, /:aria-expanded="isGroupExpanded\(group\)"/);
@@ -569,9 +588,9 @@ test('uses the compact explorer hierarchy in demo navigation', () => {
     new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
     'utf8',
   );
-  assert.match(navigation, />Explore demos<\/p>/);
+  assert.match(navigation, />Product demos<\/p>/);
   assert.match(navigation, /new Set\(\['data-grid'\]\)/);
-  assert.match(navigation, /<FontAwesomeSvgIcon :name="group\.icon" \/>/);
+  assert.match(navigation, /<ShowcaseViewIcon\s+v-if="group\.productIcon"/);
   assert.match(navigation, /class="demo-nav__children"/);
   assert.doesNotMatch(navigation, /\.demo-nav__pinned a\.active/);
   assert.match(
@@ -626,12 +645,9 @@ test('keeps planning tabs simple and leaves only working shared top actions', ()
   assert.doesNotMatch(vueSource, /planning-demo__pro|>More</);
   assert.doesNotMatch(vueSource, /name="code"\/>Code/);
   assert.doesNotMatch(vueSource, /name="bookOpen"\/>Docs/);
-  assert.match(layout, /:aria-label="embeddedHeader \? \'Code\' : undefined"/);
+  assert.match(layout, /aria-label="Code"/);
   assert.doesNotMatch(layout, /name="bookOpen"\/>Docs/);
-  assert.match(
-    layout,
-    /name="github"\s*\/>[\s\S]*?embeddedHeader \? \'Try it\' : \'Try in your app\'/,
-  );
+  assert.match(layout, /name="github"\s*\/>[\s\S]*?Use in your app/);
   assert.match(
     layout,
     /demo-page-header-link\s*\{[^}]*width:\s*96px[^}]*justify-content:\s*center/,

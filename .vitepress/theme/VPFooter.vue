@@ -114,9 +114,7 @@ const contactUrl = computed(() => homeLink('/contact/'));
   z-index: var(--vp-z-index-footer);
   overflow: hidden;
   border-top: 1px solid color-mix(in srgb, var(--vp-c-brand-1) 18%, #334155);
-  background:
-    radial-gradient(circle at 20% 0%, rgba(71, 85, 105, 0.24), transparent 34%),
-    linear-gradient(110deg, #1f2d3d, #172433);
+  background: #07100c;
   color: #cbd5e1;
 }
 

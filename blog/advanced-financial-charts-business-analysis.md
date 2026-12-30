@@ -5,6 +5,7 @@ title: "Which Advanced Chart Should You Use for Business Analysis?"
 description: "Choose complex business charts: grouped polar profiles, stacked actual-versus-budget series, weighted histogram bins, allocation flows, forecasts and price-volume analysis."
 outline: [2, 3]
 date: 2026-10-17
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Charts
 tags:
@@ -196,6 +197,10 @@ Our example contains **120 fictional weekday sessions and five bound measures**:
 | Compare payment tails | Shared histogram bins + paired value fields | Count, sum, mean or density |
 | Assess the outlook | Observations + forecast + prediction interval | Training periods and model assumptions |
 | Inspect a market move | OHLC + volume + annotations | Price/volume scales and authored guides |
+
+## Publish a fixed version of a report chart
+
+For a scheduled report, prepare the authorized data for that reporting period and [render a native chart to SVG in Node.js](/blog/javascript-charts-for-dashboards#Render-a-dashboard-chart-to-SVG-in-Node-js). Save the SVG alongside the period, currency, and source dataset version used to generate it. For the forecast example, retain the training cutoff with the report. An on-screen date window and a fixed reporting period can describe different sets of observations.
 
 For implementation, see the [Charts guides](https://pro.rv-grid.com/guides/charts/) and [analysis tools](https://pro.rv-grid.com/guides/charts/analysis/). [Interactive Pivot Charts](/blog/interactive-pivot-charts-javascript) covers the path from summaries to supporting records. Charts and Pivot are commercial products; confirm the options available in your installed licensed or trial release.
 

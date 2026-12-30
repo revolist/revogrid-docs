@@ -14,12 +14,12 @@ const filteringSection = readFileSync(
   'utf8',
 );
 
-test('keeps the hero grid filter-free without changing the filtering example', () => {
+test('uses the workbook demo in the hero and retains the filtering example', () => {
   assert.doesNotMatch(
     heroSection,
     /AdvanceFilterPlugin|heroFilterConfig|:filter=|\bfilter:/,
   );
-  assert.match(heroSection, /const heroPlugins = \[FormulaPlugin\]/);
+  assert.match(heroSection, /<ExcelWorkbookDemo/);
   assert.match(filteringSection, /AdvanceFilterPlugin/);
   assert.match(filteringSection, /FilterHeaderPlugin/);
 });

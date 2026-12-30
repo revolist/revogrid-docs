@@ -14,6 +14,35 @@ test('every catalog demo mounts in the shared docs shell', async ({ page }) => {
   }
 });
 
+test('financial reporting uses the shared GitHub action without code or fullscreen controls', async ({
+  page,
+}) => {
+  await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
+  await page.goto('/demo/financial-reporting');
+  const layout = page.locator('.demo-page-layout');
+  await expect(layout).toHaveAttribute('data-demo-id', 'financial-reporting');
+  const header = layout.locator('header.demo-shell__heading');
+  const actions = header.getByLabel('Demo actions');
+  const github = actions.getByRole('link', { name: 'GitHub', exact: true });
+  await expect(github).toBeVisible();
+  await expect(github).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\/revolist\/revogrid-docs\/tree\/7202aa909b7414cf01a25c9af843f0f671015f0e\/\.vitepress\/theme\/components\/financial-reporting(?:\?|$)/,
+  );
+  await expect(github).toHaveAttribute('target', '_blank');
+  await expect(
+    header.getByRole('button', { name: /^[0-9]+ to review$/ }),
+  ).toBeVisible();
+  await expect(
+    header.getByRole('button', {
+      name: /^(Code|How it’s built|Open fullscreen)$/,
+    }),
+  ).toHaveCount(0);
+  await expect(
+    layout.getByRole('region', { name: 'How it’s built' }),
+  ).toHaveCount(0);
+});
+
 test('compatibility routes resolve to the canonical demo identity', async ({
   page,
 }) => {
@@ -36,7 +65,8 @@ test('navigation search finds demos by category, feature, and alias without chan
   await expect(page.locator('.demo-nav a[href="/demo/"]')).toHaveClass(
     /active/,
   );
-  const search = page.getByPlaceholder('Find a demo…');
+  const search = page.getByRole('searchbox', { name: 'Find a demo' });
+  await expect(search).toHaveAttribute('placeholder', 'Find a demo');
 
   await search.fill('kanban');
   await expect(page).toHaveURL(/\/demo\/$/);
@@ -44,10 +74,14 @@ test('navigation search finds demos by category, feature, and alias without chan
   await expect(page.locator('.demo-nav nav')).toContainText('Kanban');
 
   await search.fill('scheduler');
-  await expect(page.locator('.demo-nav nav a')).toHaveCount(1);
-  await expect(page.locator('.demo-nav nav a')).toContainText(
-    'Shift scheduling',
-  );
+  await expect(
+    page
+      .locator('.demo-nav nav')
+      .getByRole('link', { name: /Shift scheduling/ }),
+  ).toBeVisible();
+  await expect(
+    page.locator('.demo-nav nav').getByRole('link', { name: /Calendar/ }),
+  ).toBeVisible();
 
   await search.fill('WIP limits');
   await expect(page.locator('.demo-nav nav a')).toHaveCount(1);
@@ -58,6 +92,73 @@ test('navigation search finds demos by category, feature, and alias without chan
   await expect(page.locator('.demo-nav nav a')).toContainText(
     'Server-side scrolling',
   );
+});
+
+test('showcases appear under their products and keep active navigation', async ({
+  page,
+}) => {
+  await page.goto('/demo/construction-operations');
+  const navigation = page.locator('.demo-nav');
+  await expect(
+    navigation.getByRole('button', { name: 'Spreadsheet' }),
+  ).toHaveCount(0);
+  await expect(
+    navigation.getByRole('button', { name: 'Showcases' }),
+  ).toHaveCount(0);
+  for (const [group, path] of [
+    ['data-grid', '/demo/tree-data'],
+    ['data-grid', '/demo/collaboration'],
+    ['pivot', '/demo/pivot-financial'],
+    ['gantt', '/demo/construction-operations'],
+    ['scheduler', '/demo/property-booking'],
+  ] as const) {
+    await expect(
+      navigation.locator(`#demo-nav-group-${group} a[href="${path}"]`),
+    ).toHaveCount(1);
+  }
+  const featured = navigation.locator('.demo-nav__pinned');
+  await expect(featured.locator('a > span:not(.fa-svg-icon)')).toHaveText([
+    'Project workspace',
+    'Excel Workbook',
+    'Analytics Dashboard',
+    'Financial Reporting',
+  ]);
+  await expect(featured.locator('a').nth(1)).toHaveAttribute(
+    'href',
+    '/demo/excel',
+  );
+  await expect(featured.locator('a').nth(2)).toHaveAttribute(
+    'href',
+    '/demo/pivot-charts',
+  );
+  const reporting = featured.getByRole('link', { name: /Financial Reporting/ });
+  await expect(reporting).toHaveAttribute('href', '/demo/financial-reporting');
+  await expect(reporting.locator('svg')).toHaveAttribute(
+    'data-view',
+    'financial-reporting',
+  );
+  await expect(
+    navigation.getByRole('link', { name: /Financial Reporting/ }),
+  ).toHaveCount(1);
+  await expect(navigation.locator('.demo-nav__technical a')).toHaveAttribute(
+    'href',
+    '/demo/grid-at-scale',
+  );
+  await expect(
+    navigation.getByRole('button', { name: 'Gantt' }),
+  ).toHaveAttribute('aria-expanded', 'true');
+  await expect(
+    navigation.locator('#demo-nav-group-gantt a.active'),
+  ).toHaveAttribute('href', '/demo/construction-operations');
+  await page.getByRole('searchbox', { name: 'Find a demo' }).fill('showcases');
+  await expect(
+    navigation.locator(
+      '#demo-nav-group-scheduler a[href="/demo/property-booking"]',
+    ),
+  ).toBeVisible();
+  await expect(
+    navigation.locator('#demo-nav-group-gantt a[href="/demo/gantt"]'),
+  ).toHaveCount(0);
 });
 
 test('navigation scrolls onboarding demos with collapsible feature groups', async ({
@@ -73,7 +174,11 @@ test('navigation scrolls onboarding demos with collapsible feature groups', asyn
   await expect(
     pinned.getByRole('link', { name: /Project workspace/ }),
   ).toBeVisible();
-  await expect(pinned.getByRole('link', { name: /Performance/ })).toBeVisible();
+  await expect(
+    page
+      .locator('.demo-nav__technical')
+      .getByRole('link', { name: /Performance/ }),
+  ).toBeVisible();
   expect(
     await page
       .locator('.demo-nav nav')
@@ -145,6 +250,10 @@ test('mobile navigation opens on an opaque full-width surface', async ({
   expect(bounds!.y).toBe(0);
   expect(bounds!.width).toBe(390);
   expect(bounds!.height).toBe(844);
+  await drawer.getByRole('searchbox', { name: 'Find a demo' }).fill('Excel');
+  await expect(
+    drawer.getByRole('link', { name: /Excel Workbook/ }),
+  ).toBeVisible();
 });
 
 test('closed off-canvas navigation does not reserve workspace width at tablet size', async ({

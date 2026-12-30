@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { createTailoredPackageRequestPayload } from '../../../pricing-page/pricingTailoredPackageRequest.ts';
+import { createLeadAttribution } from '../../../.vitepress/theme/leadAttribution.ts';
+
+const leadAttribution = createLeadAttribution({
+  origin: 'pricing-tailored-package',
+  relativePath: 'pricing.md',
+  analyticsConsent: false,
+});
 
 test('includes every selected capability and provided field in the email payload', () => {
   const payload = createTailoredPackageRequestPayload({
@@ -11,7 +18,7 @@ test('includes every selected capability and provided field in the email payload
       { id: 'undo-redo-history', name: 'Undo, redo & history' },
     ],
     describeItMyself: false,
-    pageUrl: 'https://rv-grid.com/pricing',
+    leadAttribution,
   });
 
   assert.equal(payload.name, 'Pricing tailored package request');
@@ -36,6 +43,13 @@ test('includes every selected capability and provided field in the email payload
   assert.match(payload.message, /Describe it myself: No/);
   assert.match(payload.message, /Source: pricing-tailored-package/);
   assert.match(payload.message, /Page URL: https:\/\/rv-grid\.com\/pricing/);
+  assert.match(payload.message, /Acquisition status: not_consented/);
+  assert.deepEqual(payload.leadAttribution, leadAttribution);
+  assert.equal(
+    payload.requestMessage,
+    'We need these tools for a planning application.',
+  );
+  assert.equal(payload.applicationInfo, payload.message);
 });
 
 test('marks a free-form request without inventing selected capabilities', () => {
@@ -44,7 +58,7 @@ test('marks a free-form request without inventing selected capabilities', () => 
     message: 'We need a custom component.',
     selectedCapabilities: [],
     describeItMyself: true,
-    pageUrl: 'https://rv-grid.com/pricing',
+    leadAttribution,
   });
 
   assert.deepEqual(payload.selectedCapabilities, []);

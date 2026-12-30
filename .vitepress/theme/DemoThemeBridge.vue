@@ -8,7 +8,10 @@ function applyDemoThemeMarker(dark: boolean) {
   if (typeof document === 'undefined') return;
 
   const root = document.documentElement;
-  root.dataset.theme = dark ? 'dark' : 'light';
+  const scheme = dark ? 'dark' : 'light';
+  root.dataset.theme = scheme;
+  // Revo UI uses its own scheme marker for controls and shared surfaces.
+  root.dataset.rvColorScheme = scheme;
   root.classList.toggle('dark', dark);
 }
 

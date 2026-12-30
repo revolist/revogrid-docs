@@ -13,6 +13,7 @@ footer: true
 prev: false
 next: false
 commercialFaqKeys:
+  - build-vs-buy
   - plan-difference
   - trial
   - source-access

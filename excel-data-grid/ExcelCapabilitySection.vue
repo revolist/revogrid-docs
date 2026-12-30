@@ -1,41 +1,36 @@
 <template>
-  <section
-    id="matrix"
-    class="excel-story-section"
-    aria-labelledby="matrix-title"
-  >
-    <div class="excel-container">
-      <div class="excel-story-heading">
-        <div>
-          <span class="excel-section-index">{{ content.index }}</span>
-          <h2 id="matrix-title">{{ content.title }}</h2>
-        </div>
-        <p>{{ content.description }}</p>
-      </div>
-      <div class="excel-capability-grid">
-        <article v-for="group in content.groups" :key="group.title">
-          <span>{{ group.tier }}</span>
-          <h3>{{ group.title }}</h3>
-          <ul>
-            <li v-for="item in group.items" :key="item">
-              <FontAwesomeSvgIcon name="check" />{{ item }}
-            </li>
-          </ul>
-        </article>
-      </div>
-      <div class="excel-license-note">
-        <FontAwesomeSvgIcon name="circleCheck" />
-        <p>
-          <strong>{{ content.noteTitle }}</strong> {{ content.noteDetail }}
-        </p>
-      </div>
-    </div>
-  </section>
+  <PlanComparison
+    section-id="matrix"
+    heading-id="matrix-title"
+    :content="comparison"
+  />
 </template>
 
 <script setup lang="ts">
-import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import { computed } from 'vue';
+import PlanComparison from '../.vitepress/theme/home-v2/PlanComparison.vue';
+import {
+  comparisonTrial,
+  type PlanComparisonContent,
+} from '../.vitepress/theme/home-v2/planComparison';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['capability'] }>();
+const props = defineProps<{ content: ExcelLandingContent['capability'] }>();
+
+const comparison = computed<PlanComparisonContent>(() => ({
+  ...props.content,
+  tableLabel: 'Core and Pro feature comparison',
+  plans: [
+    { name: 'Core', detail: 'MIT · free' },
+    { name: 'Pro', detail: comparisonTrial.detail },
+  ],
+  groups: props.content.groups.map((group) => ({
+    title: group.title,
+    rows: group.rows.map((row) => ({
+      label: row.label,
+      included: [row.core, true],
+    })),
+  })),
+  secondary: { href: '/pricing', label: 'See pricing' },
+}));
 </script>

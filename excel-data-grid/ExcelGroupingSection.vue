@@ -1,6 +1,6 @@
 <template>
   <section
-    id="grouping"
+    :id="embedded ? undefined : 'grouping'"
     class="excel-story-section"
     aria-labelledby="grouping-title"
   >
@@ -14,7 +14,7 @@
       </div>
 
       <div class="excel-grid-card excel-grid-card--grouping">
-        <div class="excel-group-actions">
+        <div v-if="!embedded" class="excel-group-actions">
           <button type="button" @click="collapseAllGroups">Collapse all</button>
           <button type="button" @click="expandAllGroups">Expand all</button>
         </div>
@@ -62,7 +62,7 @@ import {
 } from './excelFormattingPlugins';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['grouping'] }>();
+defineProps<{ embedded?: boolean; content: ExcelLandingContent['grouping'] }>();
 
 interface ProjectRow {
   id: string;

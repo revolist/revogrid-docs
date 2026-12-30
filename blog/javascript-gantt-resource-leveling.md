@@ -60,6 +60,8 @@ The table beneath the timeline uses the same public scheduling engine to show ca
 
 [Explore the larger resource planning demo](https://demo.rv-grid.com/gantt-resource-planning/react) · [Resource leveling API guide](https://pro.rv-grid.com/guides/gantt/scheduling/leveling/)
 
+Try the [interactive Resource Gantt Chart](/gantt/resource-planning#interactive-resource-planner) to compare automatic leveling with moving a booking or reassigning it to a second lab.
+
 ## Run the two-task React example
 
 The [companion app](https://github.com/revolist/revogrid-docs/tree/main/examples/gantt-workflows) contains this same component and fixture, plus a working-calendar example. It uses pinned Gantt and Pro trial packages:

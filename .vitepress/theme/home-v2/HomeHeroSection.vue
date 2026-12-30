@@ -1,6 +1,6 @@
 <template>
   <section
-    class="rg-hero"
+    class="rg-hero rg-hero-dotted rg-hero-palette"
     :class="{ 'rg-hero-framework-page': frameworkId }"
     :style="frameworkColors"
     aria-labelledby="rg-hero-title"
@@ -8,7 +8,7 @@
     @focusout="onHeroFocusOut"
   >
     <div class="rg-container rg-hero-grid">
-      <div class="rg-hero-copy">
+      <div class="rg-hero-copy rg-hero-intro">
         <div v-if="frameworkDetails" class="rg-hero-framework-label">
           <span class="rg-hero-framework-icon">
             <img
@@ -35,11 +35,15 @@
         />
         <p class="rg-hero-sub">
           <span v-if="hero?.benchmarkClaim" class="rg-hero-performance">
-            <a :href="linkOf('/benchmarks#Results')">{{
+            <a class="rg-hero-lead" :href="linkOf('/benchmarks#Results')">{{
               hero.benchmarkClaim
             }}</a><br />
           </span>
           <span v-html="linkProductMentions(hero?.tagline, linkOf)"></span>
+          <template v-if="hero?.taglineNote">
+            <br />
+            <span>{{ hero.taglineNote }}</span>
+          </template>
         </p>
         <div class="rg-actions">
           <VPButton
@@ -87,25 +91,62 @@
             {{ installCopied ? 'copied' : 'copy' }}
           </VPButton>
         </div>
-        <div v-else-if="hero?.frameworks?.length" class="rg-frameworks">
-          <span class="rg-frameworks-label">{{
-            hero?.frameworksLabel ?? 'Works with'
-          }}</span>
-          <a
-            v-for="fw in hero?.frameworks"
-            :key="fw.name"
-            class="rg-framework"
-            :href="linkOf(fw.link)"
+        <div
+          v-else-if="hero?.frameworks?.length || hero?.aiAgents?.items?.length"
+          class="rg-hero-integrations"
+        >
+          <div
+            v-if="hero?.frameworks?.length"
+            class="rg-frameworks"
+            role="group"
+            :aria-label="hero.frameworksLabel ?? 'Frameworks'"
           >
-            <img
-              v-if="fw.icon"
-              :src="linkOf(fw.icon)"
-              alt=""
-              width="18"
-              height="18"
-            />
-            {{ fw.name }}
-          </a>
+            <span v-if="hero.frameworksLabel" class="rg-integration-label">
+              {{ hero.frameworksLabel }}
+            </span>
+            <a
+              v-for="fw in hero.frameworks"
+              :key="fw.name"
+              class="rg-framework"
+              :href="linkOf(fw.link)"
+            >
+              <img
+                v-if="fw.icon"
+                :src="linkOf(fw.icon)"
+                alt=""
+                width="18"
+                height="18"
+              />
+              {{ fw.name }}
+            </a>
+          </div>
+          <div
+            v-if="hero?.aiAgents?.items?.length"
+            class="rg-hero-agents"
+            role="group"
+            :aria-label="hero.aiAgents.label"
+          >
+            <a
+              class="rg-integration-label rg-agents-guide"
+              :href="linkOf(hero.aiAgents.link)"
+            >
+              {{ hero.aiAgents.label }}
+            </a>
+            <a
+              v-for="agent in hero.aiAgents.items"
+              :key="agent.name"
+              class="rg-agent"
+              :href="linkOf(agent.link)"
+              :aria-label="agent.name"
+              :title="agent.name"
+            >
+              <span
+                class="rg-agent-icon"
+                aria-hidden="true"
+                :style="{ '--rg-agent-icon': `url(${linkOf(agent.icon)})` }"
+              />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -138,6 +179,7 @@ import { computed, defineAsyncComponent, ref } from 'vue';
 import { getFilmProductLabels } from '../../../scripts/product-film/timeline.mjs';
 import { VPButton } from 'vitepress/theme';
 import '@revolist/ui/styles.css';
+import './hero/hero-intro.css';
 import HomeChevron from './HomeChevron.vue';
 import FrameworkHeroPreview from './hero/FrameworkHeroPreview.vue';
 import {
@@ -227,82 +269,8 @@ async function copyInstallCommand() {
 </script>
 
 <style lang="scss" scoped>
-.rg-hero,
-.rg-hero :deep([data-product='0']) {
-  --hero-product-fill: #e0f5eb;
-  --hero-product-ink: #087f55;
-  --hero-product-icon-detail: #14a782;
-}
-.rg-hero :deep([data-product='1']) {
-  --hero-product-fill: #ece7ff;
-  --hero-product-ink: #6245cb;
-  --hero-product-icon-detail: #a166e4;
-}
-.rg-hero :deep([data-product='2']) {
-  --hero-product-fill: #e3efff;
-  --hero-product-ink: #266fc2;
-  --hero-product-icon-detail: #0e9fb7;
-}
-.rg-hero :deep([data-product='3']) {
-  --hero-product-fill: #ffecd9;
-  --hero-product-ink: #a85513;
-  --hero-product-icon-detail: #e98536;
-}
-.rg-hero :deep([data-product='4']) {
-  --hero-product-fill: #fce4f4;
-  --hero-product-ink: #ae307d;
-  --hero-product-icon-detail: #d65b9f;
-}
-.rg-hero :deep([data-product='5']) {
-  --hero-product-fill: #e1f2fa;
-  --hero-product-ink: #176a91;
-  --hero-product-icon-detail: #15a69d;
-}
-
-.rg-hero :deep([data-product]) {
-  --hero-selection-fill: var(--hero-product-fill);
-  --hero-selection-ink: var(--hero-product-ink);
-}
-.dark .rg-hero :deep([data-product]) {
-  --hero-selection-fill: color-mix(
-    in srgb,
-    var(--hero-product-fill) 12%,
-    #17191d
-  );
-  --hero-selection-ink: color-mix(
-    in srgb,
-    var(--hero-product-ink) 55%,
-    #f0f3f8
-  );
-}
-
 .rg-hero {
-  position: relative;
-  isolation: isolate;
   padding: 56px 0 28px;
-}
-
-.rg-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image: radial-gradient(
-    circle,
-    rgb(15 23 42 / 16%) 1.2px,
-    transparent 1.2px
-  );
-  background-size: 24px 24px;
-  mask-image: linear-gradient(to top, #000, transparent);
-}
-
-.dark .rg-hero::before {
-  background-image: radial-gradient(
-    circle,
-    rgb(255 255 255 / 16%) 1.2px,
-    transparent 1.2px
-  );
 }
 
 .rg-hero-grid {
@@ -318,53 +286,71 @@ async function copyInstallCommand() {
   text-align: center;
 }
 
-.rg-hero-eyebrow {
-  color: var(--vp-c-brand-1);
-  font-size: 12px;
-  font-weight: 650;
-  letter-spacing: 1.8px;
-  text-transform: uppercase;
-}
-
-.rg-hero-sub {
-  max-width: 820px;
-  margin: auto;
-  color: var(--vp-c-text-2);
-  font-size: 16px;
-  line-height: 1.8;
-  padding: 10px 0;
-}
-
 .rg-hero-performance a {
-  color: var(--vp-c-text-1);
   font-weight: inherit;
   text-decoration: none;
 }
 
-.rg-actions,
 .rg-frameworks {
   justify-content: center;
-}
-
-.rg-actions {
-  gap: 12px;
-  margin: 16px 0;
-}
-
-.rg-actions :deep(.VPButton) {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.rg-frameworks {
   margin-top: 0;
   gap: 8px 18px;
 }
 
-.rg-frameworks-label {
-  display: none;
+.rg-hero-integrations {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.rg-integration-label {
+  color: var(--rg-text-3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.rg-hero-agents {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--rg-border);
+}
+
+.rg-agents-guide,
+.rg-agent {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.rg-agents-guide {
+  margin-inline-end: 4px;
+}
+
+.rg-agent {
+  justify-content: center;
+  width: 28px;
+  border-radius: 6px;
+  color: var(--rg-text-2);
+}
+
+.rg-agent:hover,
+.rg-agents-guide:hover {
+  color: var(--rg-text);
+}
+
+.rg-agent:hover {
+  background: var(--rg-bg-2);
+}
+
+.rg-agent-icon {
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--rg-agent-icon) center / contain no-repeat;
 }
 
 .rg-framework {
@@ -415,24 +401,37 @@ async function copyInstallCommand() {
     padding-bottom: 0;
   }
 
-  .rg-hero-sub {
-    font-size: 16px;
-  }
-  .rg-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
-  }
-  .rg-actions :deep(.VPButton) {
-    min-height: 44px;
-    padding-inline: 8px;
-    font-size: 12px;
+  .rg-hero-tertiary {
+    grid-column: 1 / -1;
   }
   .rg-frameworks {
     gap: 8px;
   }
   .rg-framework {
     font-size: 11px;
+  }
+
+  .rg-hero-integrations {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rg-frameworks .rg-integration-label {
+    flex-basis: 100%;
+  }
+
+  .rg-hero-agents {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .rg-agent,
+  .rg-agents-guide {
+    min-height: 40px;
+  }
+
+  .rg-agent {
+    width: 40px;
   }
 
   .rg-hero-showcase {

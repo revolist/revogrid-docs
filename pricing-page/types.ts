@@ -20,7 +20,6 @@ export interface PricingCardData {
   action?: string;
   features?: PricingFeatureEntry[];
   featured?: boolean;
-  badge?: string;
   price?: string;
   period?: string;
   sub?: string;

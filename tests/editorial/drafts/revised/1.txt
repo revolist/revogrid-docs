@@ -1,0 +1,99 @@
+---
+title: "TanStack Table vs AG Grid vs RevoGrid: Editable React Tables"
+titleTemplate: false
+description: "Compare TanStack Table, AG Grid Community and RevoGrid Core for editable React tables. Test what happens when a filter hides an unsaved edit."
+slug: "tanstack-table-vs-ag-grid-vs-revogrid"
+outline: deep
+date: 2026-10-16
+dateModified: 2026-10-16
+author: RevoGrid Team
+category: Data Grid
+tags:
+  - React
+  - TanStack Table
+  - AG Grid
+  - RevoGrid
+  - Editable Tables
+cardTitle: "TanStack Table vs AG Grid vs RevoGrid"
+excerpt: "One editable React table, three approaches. See which editing, filtering, and keyboard behaviors the library handles—and which your application owns."
+image: /blog/tanstack-table-vs-ag-grid-vs-revogrid/cover.webp
+imageAlt: "Conceptual comparison of TanStack Table's headless approach, AG Grid's rendered grid, and RevoGrid's virtualized grid"
+head:
+  - - link
+    - rel: canonical
+      href: https://rv-grid.com/blog/tanstack-table-vs-ag-grid-vs-revogrid
+---
+
+# TanStack Table vs AG Grid vs RevoGrid: Editable React Tables
+
+Choose **TanStack Table** if your design system dictates the table markup. Choose **AG Grid Community** if its built-in editors and filters fit your existing grid setup. Try **RevoGrid Core** if you want spreadsheet keyboard controls and virtualized rows and columns under an MIT license. All three leave saving to your application.
+
+We make RevoGrid. This comparison uses the documented APIs for TanStack Table v8, AG Grid v36 and RevoGrid Core v4 as of October 2026. The exercise below is a proposed test for your React app.
+
+<figure>
+  <img src="/blog/tanstack-table-vs-ag-grid-vs-revogrid/cover.webp" alt="Conceptual comparison of TanStack Table's headless approach, AG Grid's rendered grid, and RevoGrid's virtualized grid" width="1536" height="1024" fetchpriority="high" />
+  <figcaption>One editable React table, three approaches to rendering and interaction. Conceptual illustration.</figcaption>
+</figure>
+
+## TanStack Table vs AG Grid vs RevoGrid at a glance
+
+| Task | TanStack Table v8 | AG Grid Community | RevoGrid Core |
+| --- | --- | --- | --- |
+| Edit text | Build an input | Built-in editor | Built-in editor |
+| Filter by Status | Supplied logic, custom controls | Text Filter | Standard text filter |
+| Move between cells with arrows | Implement focus handling | Built in | Built in |
+| Virtualize rows | Add a virtualizer | Built in | Built in |
+| Recover from a rejected save | App code | App code | App code |
+
+## The editable React table we are comparing
+
+Filter a customer list to Active. Change Alice Morgan’s Status from Active to Trial and press Enter. Once the filter runs again, Alice disappears. What will **Save changes** send?
+
+Keep the complete customer list in React and derive the visible rows from it. Give every customer a stable ID. For this test, only Status is writable. Keep a separate copy of the last confirmed rows so reverting a status clears its dirty flag.
+
+## 1. Building the editable table with TanStack Table
+
+Start with the [v8 editable-data example](https://tanstack.com/table/v8/docs/framework/react/examples/editable-data). Render a Status input and commit its value on blur. Have Enter blur the input so both paths share one commit. Pass the original customer ID to your update function. Connect your filter control to the column filter state and enable `getFilteredRowModel()`.
+
+When Alice leaves the table, decide which control receives focus. Native Tab navigation alone won’t implement arrow-key movement. If your product already has accessible inputs and focus conventions, reusing them may justify that work.
+
+## 2. Building the same table with AG Grid
+
+Use a [Community column editor](https://www.ag-grid.com/react-data-grid/cell-editing/) with `{ field: 'status', editable: true, filter: 'agTextColumnFilter' }`. Give the grid working copies of your records so an edit can’t mutate the confirmed baseline. On `cellValueChanged`, copy the changed status into React state by ID.
+
+Check [keyboard navigation](https://www.ag-grid.com/react-data-grid/keyboard-navigation/) again if you replace the editor with a custom menu. The Community Text Filter covers this exercise. AG Grid’s [Set Filter](https://www.ag-grid.com/react-data-grid/filter-set/) and [batch editing](https://www.ag-grid.com/react-data-grid/cell-editing-batch/) require Enterprise.
+
+## 3. Building the same table with RevoGrid
+
+In [RevoGrid Core](/guide/editing), cancel the default write and let React commit the change. This excerpt goes inside a component with `[data, setData]` holding all customers. Import `BeforeSaveDataDetails` as a type from `@revolist/react-datagrid`.
+
+```tsx
+function handleBeforeEdit(event: CustomEvent<BeforeSaveDataDetails<Customer>>) {
+  event.preventDefault()
+  const { model, prop, val } = event.detail
+  if (prop !== 'status' || typeof val !== 'string') return
+  setData(rows => rows.map(row =>
+    row.id === model.id ? { ...row, status: val } : row
+  ))
+}
+```
+
+Bind `source={data}`, `filter={true}` and `onBeforeedit={handleBeforeEdit}` on `RevoGrid`. Mark other columns read-only. Cancel `beforerangeedit` for this single-cell test. Bulk paste needs [separate handling](/guide/editing#Editing-lifecycle-events).
+
+## Code ownership matters more than feature count
+
+For each implementation, sort by Name after committing. Clear and reapply the Active filter to force reevaluation. Record whether Alice disappeared earlier and where keyboard focus went.
+
+Inspect the request to your example `PUT /api/customers` endpoint. If it accepts the full list, send `JSON.stringify(data)`. Alice should appear exactly once with Trial, even while hidden. Reject the request and verify that clearing the filter recovers her draft. Retry, then reload from the server to confirm the saved status.
+
+## What if you already use TanStack Table?
+
+The [React integration demo](/guide/demos/tanstack/) pairs TanStack state with RevoGrid rendering. Budget for the demo’s custom column adapter, new edit handlers and accessibility tests. Keep one owner for filtering. Stick with TanStack if replacing your markup breaks a design requirement.
+
+## What happens when the dataset becomes large?
+
+Repeat the task with production-sized rows and real editors. TanStack Table needs a [separate virtualizer](https://tanstack.com/table/v8/docs/guide/virtualization). Both rendered grids include virtualization. None of these choices reduces the size of a full-list save.
+
+## Try the same table yourself
+
+Start with the [AG Grid React quick start](https://www.ag-grid.com/react-data-grid/getting-started/) or [RevoGrid React demo](/guide/demos/react/react-datagrid). Test Alice’s disappearing row before porting the rest of your columns.

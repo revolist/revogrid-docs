@@ -9,6 +9,7 @@ prev: false
 next: false
 layout: page
 commercialFaqKeys:
+  - build-vs-buy
   - developer-licenses
   - deployment-fees
   - plan-difference
@@ -52,6 +53,8 @@ pricingPage:
     items:
       - label: Explore grid comparisons
         href: /compare/
+      - label: Build vs. buy a data grid
+        href: /build-vs-buy/
 faq:
   heading: Frequently asked questions
   items:
@@ -77,7 +80,6 @@ pricing:
       description: For individual developers building production data apps.
     - id: advanced
       featured: true
-      badge: Best overall
       description: For teams and developers who need faster integration, priority support, and deeper project-level guidance.
     - id: enterprise
       description: For larger teams with procurement, security review, and custom terms.

@@ -1,6 +1,6 @@
 <template>
   <template v-if="titleParts.length === 2 && products.length">
-    <h1 id="rg-hero-title" class="rg-hero-semantic-title">{{ title }}</h1>
+    <h1 :id="headingId" class="rg-hero-semantic-title">{{ title }}</h1>
     <div
       class="rg-hero-title"
       aria-hidden="true"
@@ -35,7 +35,7 @@
       ><span v-html="titleParts[1]"></span>
     </div>
   </template>
-  <h1 v-else id="rg-hero-title" class="rg-hero-title" v-html="heroTitle"></h1>
+  <h1 v-else :id="headingId" class="rg-hero-title" v-html="heroTitle"></h1>
 </template>
 
 <script setup lang="ts">
@@ -45,13 +45,14 @@ import { emphasizeText, escapeHtml } from '../homeV2Utils';
 const props = withDefaults(
   defineProps<{
     title?: string;
+    headingId?: string;
     emphasis?: string;
     rotatingTerm?: string;
     products?: string[];
     paused?: boolean;
     activeIndex?: number;
   }>(),
-  { products: () => [], paused: false },
+  { headingId: 'rg-hero-title', products: () => [], paused: false },
 );
 
 const heroTitle = computed(() => emphasizeText(props.title, props.emphasis));

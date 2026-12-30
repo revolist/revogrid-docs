@@ -1,6 +1,6 @@
 ---
 title: Export Excel
-description: Export RevoGrid Pro data to Excel workbooks with visible grid layout, styles, frozen panes, merged cells, formulas, and workbook options.
+description: Export RevoGrid Pro data to XLSX, choose the workbook writer and import workflow, and validate layout, styles, frozen panes, merged cells and formulas.
 head:
   - - meta
     - name: keywords
@@ -11,7 +11,7 @@ head:
 
 Export production grid views to Excel with [RevoGrid Pro](/pro/). The Pro Excel export is built for teams that need more than a raw data dump: it creates workbook files that keep the structure and feel of the grid your users already work with.
 
-Use Excel export when a report needs to leave the browser and still feel like the original table - column order, visible columns, frozen panes, styling, merged cells, and formulas can travel with the exported workbook.
+Use Excel export when a report needs to leave the browser as a spreadsheet. The file can include column order, visible columns, frozen panes, styling, merged cells and formulas according to the installed writer and export configuration. Check the workbook independently for any features that matter to your users.
 
 ::: tip Pro feature
 Excel export and import are part of [RevoGrid Pro](/pro/). Core RevoGrid includes [CSV export](/guide/export.plugin), and browser-side PDF export is available through the [`@revolist/revogrid-pdf-export`](/guide/pdf-export) add-on.
@@ -26,12 +26,12 @@ Excel export and import are part of [RevoGrid Pro](/pro/). Core RevoGrid include
 - Export styled cells for report-ready workbooks.
 - Support merged cells and spanned report layouts.
 - Keep formula-driven data useful outside the application.
-- Use workbook options for file name, sheet name, compression, and format.
-- Pair export with Pro import workflows for spreadsheet round trips.
+- Use writer-specific options for file name, sheet name and supported workbook settings.
+- Use the appropriate Pro workflow for values-only import or editing an existing workbook.
 
 ## What Gets Preserved
 
-RevoGrid Pro Excel export is designed around the rendered grid state, not only the original source array.
+RevoGrid Pro Excel export uses the projected grid state, not only the original source array or the mounted DOM cells. The table describes available capabilities; exact fidelity depends on the selected provider, active plugins and configuration.
 
 | Grid capability | Excel export behavior |
 | --- | --- |
@@ -53,11 +53,6 @@ The exact plugin registration depends on your Pro package setup, but the export 
 const exportConfig: ExportExcelEvent = {
   sheetName: 'Property Data',
   workbookName: 'Properties.xlsx',
-  writingOptions: {
-    type: 'file',
-    bookType: 'xlsx',
-    compression: true,
-  },
 };
 ```
 
@@ -65,40 +60,26 @@ Use your Pro setup to pass this configuration to `ExportExcelPlugin`. The plugin
 
 ## Workbook Formats
 
-The Pro Excel export workflow targets common spreadsheet formats used by Excel-compatible tools. The Pro feature catalog includes `xlsx`, `xlsm`, `xlsb`, `xls`, and related workbook formats.
+The bundled sheet writer and the optional ExcelJS adapter target modern `.xlsx` files. With these providers, do not select `.xlsm`, `.xlsb`, `.xls` or `.csv` by changing the workbook filename or a `bookType` setting: a different filename does not convert the file contents. An explicitly configured external writer, such as the optional SheetJS adapter, may support other formats; verify the selected writer’s format and feature support. For CSV, use the [CSV export](/guide/export.plugin).
 
-| Option | Use case |
+The appropriate Excel workflow also depends on what you need to preserve:
+
+| Task | Workflow |
 | --- | --- |
-| `xlsx` | Default modern Excel workbook format. |
-| `xlsm` | Macro-enabled workbook workflows. |
-| `xlsb` | Binary workbook workflows where supported. |
-| `xls` | Legacy Excel compatibility. |
+| Import CSV rows | The export plugin’s `importFile()` method handles CSV, not XLSX. |
+| Preview cell values from an uploaded XLSX | Optional values-only reader, such as read-excel-file. Do not assume it preserves a full Excel workbook or recalculates formulas. |
+| Open an existing workbook for editing | Workbook editing with an optional ExcelJS provider. Validate worksheet structure and required features on real files. |
+| Create a new XLSX from the grid | Sheet export using the bundled or a separately selected writer. |
 
-Implementation dependencies are versioned with RevoGrid Pro. See the [RevoGrid Pro third-party policy](/pro/policies/3rdparty) for writer package and licensing notes.
+The reader and writer can be selected independently. Review [Export Providers](https://pro.rv-grid.com/guides/excel-export/providers/) before choosing one. The installed package's TypeScript declarations define the available provider options.
 
 ## Writing Options
 
-`writingOptions` controls how the workbook is generated. Individual writer options can vary by Pro version, so use the TypeScript types shipped with your installed Pro package as the final source of truth.
+`writingOptions` is writer-specific. Do not pass an option supported only by another spreadsheet library and assume the selected writer will honor it. Use the exact types from the installed package rather than an untyped configuration object.
 
-| Option | Description |
-| --- | --- |
-| `type` | Output mode used by the workbook writer. |
-| `bookType` | Workbook format such as `xlsx`, `xlsm`, `xlsb`, or `xls`. |
-| `compression` | Enables compression for supported workbook formats. |
-| `ignoreEC` | Suppresses compatible spreadsheet warnings such as number-stored-as-text checks when supported. |
+For example, in the published Trial 4.13.4, dates from the values-only importer need an explicit date format when passed to the default sheet writer, and ExcelJS exports with vertical merges or additional worksheet layout require careful readback. Test those paths with your exact installed version; do not assume a provider change preserves the full workbook.
 
-```ts
-const exportConfig: ExportExcelEvent = {
-  sheetName: 'Q4 Revenue',
-  workbookName: 'q4-revenue.xlsx',
-  writingOptions: {
-    type: 'file',
-    bookType: 'xlsx',
-    compression: true,
-    ignoreEC: true,
-  },
-};
-```
+Before deploying a spreadsheet workflow, download the file, open or parse it independently, and verify the actual extension and format, row/column coordinates, merged ranges, date/number formats, formula behavior and any additional worksheets. A rendered grid is not proof of full workbook fidelity; unsupported Excel features and formula recalculation can require another workflow. If the grid represents a remote window, an export of that window is not necessarily a report for the entire backend dataset. In Trial 4.13.4, direct Excel export rejects when `InfinityScrollPlugin` owns the source. For complete remote reports, fetch a bounded authorized snapshot explicitly or use an application-owned server export.
 
 ## Best Use Cases
 

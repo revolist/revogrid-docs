@@ -1,0 +1,12 @@
+@font-face {
+  font-family: Geist;
+  src: url('/fonts/geist-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.workbook-typography {
+  --workbook-font: Geist, system-ui, sans-serif;
+  --rv-ui-font-family: var(--workbook-font);
+  font-family: var(--workbook-font);
+}

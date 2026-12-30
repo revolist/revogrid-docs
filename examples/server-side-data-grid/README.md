@@ -22,7 +22,7 @@ Open http://127.0.0.1:49303. `pnpm dev` starts Vite on 49303 and the API on 4930
 and API on one loopback origin. `PORT` overrides the production port.
 
 Pagination is a **commercial Pro feature**. This download installs its official
-trial through the npm alias `@revolist/revogrid-pro: npm:@revolist/rv-pro-trial@4.11.0`.
+trial through the npm alias `@revolist/revogrid-pro: npm:@revolist/rv-pro-trial@4.13.4`.
 The included `.npmrc` routes the scope through `https://trial.rv-grid.com`.
 No private registry token or embedded credential is included. Trial behavior
 belongs to that package and remains enabled. Licensed consumers replace the
@@ -83,7 +83,7 @@ There is no custom pager or request-generation/abort controller in this starter.
 imported from Pro, `@revolist/ui/styles.css` and the exported UI dropdown SCSS;
 Sass is included. Application CSS owns only layout.
 
-Tested versions: Node 24.22.1, Core 4.31.4, official Pro trial 4.0.6, Revo UI 4.0.6,
+The starter pins Core 4.35.0, the official Pro trial 4.13.4, Revo UI 4.13.4,
 Vite 8.3.5 and TypeScript 5.9.3. The trial entry produces a full-package chunk-size
 warning during the build; no size or performance claim is made by this tutorial.
 
@@ -97,7 +97,7 @@ it does not host the SQL service.
 
 ## Status badges and connected Pivot chart
 
-The official Pivot trial 4.11.0 is aliased as `@revolist/pivot` from the same public trial registry. Replace both trial aliases with licensed packages for licensed use. `src/page-chart.ts` uses the public headless Pivot controller to count the accepted page by status and the native standalone Pivot chart renderer for a donut. It performs no extra HTTP fetch. The explicit **Current page only** label prevents confusion with the full matching total. Loading/errors hide the old chart; no-match results show an empty notice. Semantic colors remain stable across filtered subsets. The grid and filter labels share `src/status-badges.ts`, Revo UI badge presentation and the bright shared chart palette. Apply/Clear/page-size controls align on the same baseline.
+The official Pivot trial 4.13.4 is aliased as `@revolist/pivot` from the same public trial registry. Replace both trial aliases with licensed packages for licensed use. `src/page-chart.ts` uses the public headless Pivot controller to count the accepted page by status and the native standalone Pivot chart renderer for a donut. It performs no extra HTTP fetch. The explicit **Current page only** label prevents confusion with the full matching total. Loading/errors hide the old chart; no-match results show an empty notice. Semantic colors remain stable across filtered subsets. The grid and filter labels share `src/status-badges.ts`, Revo UI badge presentation and the bright shared chart palette. Apply/Clear/page-size controls align on the same baseline.
 
 ## UTC date filters
 

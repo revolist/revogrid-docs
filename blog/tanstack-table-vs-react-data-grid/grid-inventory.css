@@ -1,0 +1,42 @@
+.inventory-comparison revo-grid.inventory-core-grid {
+  display: block;
+  width: 100%;
+  height: 330px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 8px;
+  --revo-grid-background: var(--inventory-bg);
+  --revo-grid-border: var(--inventory-border);
+  --revo-grid-cell-border: var(--inventory-border);
+  --revo-grid-header-border: var(--inventory-border);
+  --revo-grid-header-bg: var(--inventory-bg-soft);
+  --revo-grid-header-color: var(--inventory-text);
+  --revo-grid-header-font-size: 13px;
+  --revo-grid-header-font-weight: 600;
+  --revo-grid-header-height: 40px;
+  --revo-grid-header-padding: 0 7px;
+  --revo-grid-header-text-align: left;
+  --revo-grid-header-text-transform: none;
+  --revo-grid-cell-padding: 0 7px;
+  --revo-grid-font-size: 13px;
+  --revo-grid-font-family: inherit;
+  --revo-grid-foreground: var(--inventory-text);
+  --revo-grid-text: var(--inventory-text);
+  --revo-grid-row-hover: var(--inventory-bg-soft);
+  --revo-grid-focused-bg: var(--inventory-accent-soft);
+  --revo-grid-selection-border: var(--inventory-accent);
+}
+
+.inventory-core-grid .inventory-grid-number,
+.inventory-core-grid .inventory-grid-draft {
+  font-variant-numeric: tabular-nums;
+}
+
+.inventory-core-grid .inventory-grid-draft {
+  padding: 3px 6px;
+  margin-inline-start: -6px;
+  border-radius: 4px;
+  background: var(--inventory-accent-soft);
+  color: var(--inventory-accent);
+  font-weight: 600;
+}

@@ -1,0 +1,95 @@
+---
+title: "TanStack Table vs AG Grid vs RevoGrid for Editable React Tables"
+description: "Compare how three React libraries handle cell editing, filters, keyboard navigation and saving. See which features you can ship on a free license."
+---
+
+# TanStack Table vs AG Grid vs RevoGrid for Editable React Tables
+
+Choose **TanStack Table** if your team wants to design the table markup and every interaction. **AG Grid Community** and **RevoGrid Core** both give you a working grid with cell editors, keyboard navigation, filters and virtualization. All three can handle a basic editable customer table for free.
+
+Here at RevoGrid, we’d start the comparison with a small task. Filter customers by company, change Alice Morgan’s role from Engineer to Manager, move to the next cell with the keyboard and save the changes. How much code will your team maintain to make that work?
+
+## What each React table library handles
+
+| Feature | TanStack Table v8 | AG Grid v36 Community | RevoGrid v4 Core |
+| --- | --- | --- | --- |
+| Table markup | You render it | Built in | Built in |
+| Text editor | You supply it | Built in | Built in |
+| Client-side filtering | Built-in logic, custom controls | Built-in controls | Built-in controls |
+| Arrow keys between cells | You implement it | Built in | Built in |
+| Virtualization | Add a virtualizer | Built in | Built in |
+| Saving to your API | Your code | Your code | Your code |
+
+The following excerpts focus on the Role column. Assume each customer has a stable numeric ID and your component holds the full customer list in React state.
+
+## TanStack Table gives you control over the editor
+
+If your design system already has an accessible role picker, you might want to use it inside your own HTML table. TanStack Table supplies the row and column information. You render the picker and decide when to commit a change.
+
+Here’s a minimal text editor inside a column definition, with the column typed as `ColumnDef<Customer>` in the surrounding code.
+
+```tsx
+{
+  accessorKey: 'role',
+  cell: ({ row }) => (
+    <input
+      aria-label={`Role for ${row.original.name}`}
+      defaultValue={row.original.role}
+      onBlur={event => updateRole(row.original.id, event.target.value)}
+      onKeyDown={event => {
+        if (event.key === 'Enter') event.currentTarget.blur()
+      }}
+    />
+  ),
+}
+```
+
+Your `updateRole` function maps over the customer list and replaces the matching record. This input reads its initial value on mount. If server updates can arrive mid-edit, give the editor explicit draft state and decide how to reconcile those updates.
+
+Tab moves between inputs naturally. Arrow keys inside an input move the caret. To make those keys navigate the table, you’ll need a way to distinguish editing from navigation and manage focus across cells. See the [TanStack editable data example](https://tanstack.com/table/v8/docs/framework/react/examples/editable-data) for the surrounding setup.
+
+## AG Grid lets you configure the column
+
+With [AG Grid Community modules registered](https://www.ag-grid.com/react-data-grid/getting-started/), pass this column definition to `AgGridReact` through `columnDefs`.
+
+```tsx
+{
+  field: 'role',
+  editable: true,
+  filter: 'agTextColumnFilter',
+}
+```
+
+The grid supplies the editor and text filter. Use `onCellValueChanged` to capture a committed change and identify Alice by `event.data.id`. If your team needs Excel-style Set Filters, cell-range selection or batch editing, check the [Enterprise feature list](https://www.ag-grid.com/react-data-grid/community-vs-enterprise/) before budgeting.
+
+## RevoGrid can hand each edit to React
+
+In RevoGrid Core, ordinary text cells are editable by default. To keep React in charge of individual commits, cancel the default write and update your state in the same handler.
+
+```tsx
+const columns = [
+  { prop: 'company', name: 'Company', filter: 'string' },
+  { prop: 'role', name: 'Role', filter: 'string' },
+]
+
+return <RevoGrid
+  columns={columns}
+  source={data}
+  filter={true}
+  onBeforeedit={event => {
+    event.preventDefault()
+    const { model, prop, val } = event.detail
+    setData(rows => rows.map(row =>
+      row.id === model.id ? { ...row, [prop]: val } : row
+    ))
+  }}
+/>
+```
+
+Bulk paste requires separate handling through `beforerangeedit`. For larger grids, profile the cost of mapping the entire list after each edit. A stable draft source with incremental updates may suit a busy order entry screen better. Check the [editing lifecycle](/guide/editing) if users routinely paste from spreadsheets. Advanced filter interfaces such as sliders and date controls are available through RevoGrid Pro.
+
+## Test the save before choosing
+
+Clear the company filter and confirm Alice’s new role appears on the right record. If your endpoint replaces the whole list, send the full updated dataset. Sending only filtered rows could drop customers from the saved list.
+
+Then repeat the task with your real editors and several thousand records. Try the [RevoGrid React demo](/guide/demos/react/react-datagrid) and time how long it takes to complete the keyboard workflow. The most useful comparison is often how many custom focus handlers and editing rules you’ll have to maintain.

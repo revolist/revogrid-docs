@@ -15,10 +15,13 @@
       :at="pricingClock"
       @contact-sales="showContactForm = true"
     />
-    <PricingFeatureComparison
-      :differences="pricingPage.keyDifferences"
-      @tailored-package="showTailoredPackageForm = true"
-    />
+    <PricingBreakEven :at="pricingClock" />
+    <nav class="pricing-container team-links" aria-label="Team purchasing">
+      <a :href="linkOf('/guide/licensing')">Count developer seats</a>
+      <a :href="linkOf('/enterprise')">Prepare a team quote request</a>
+      <a :href="linkOf('/enterprise-deployment')">Review deployment</a>
+    </nav>
+    <PricingFeatureComparison :differences="pricingPage.keyDifferences" />
     <PricingEvaluation :evaluation="pricingPage.evaluation" />
     <PricingFaq :faq="faq" />
     <PricingCompareLinks :compare-links="pricingPage.compareLinks" />
@@ -26,15 +29,12 @@
       :is-visible="showContactForm"
       @close="showContactForm = false"
     />
-    <PricingTailoredPackageForm
-      :is-visible="showTailoredPackageForm"
-      @close="showTailoredPackageForm = false"
-    />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, ref } from 'vue';
+import { usePricingLinks } from './home-design/pricingDesignUtils';
 import { useData } from 'vitepress';
 import {
   getPricingDifferenceRows,
@@ -43,24 +43,24 @@ import {
   type CommercialFaqKey,
 } from '../commercial/productCatalog';
 import ContactForm from '../pro/ContactForm.vue';
+import PricingBreakEven from './PricingBreakEven.vue';
 import PricingCompareLinks from './PricingCompareLinks.vue';
 import PricingEvaluation from './PricingEvaluation.vue';
 import PricingFaq from './PricingFaq.vue';
 import PricingFeatureComparison from './PricingFeatureComparison.vue';
-import PricingTailoredPackageForm from './PricingTailoredPackageForm.vue';
 import HomePricing from './home-design/HomePricing.vue';
-import { resolvePlanPrice, SUMMER_SALE_CUTOFF } from './prices';
+import { resolvePlanPrice } from './prices';
+import { usePricingClock } from './usePricingClock';
 import type {
   PricingFaqData,
   PricingPageData,
   PricingSectionData,
 } from './types';
 
+const { linkOf } = usePricingLinks();
 const { frontmatter } = useData();
-const pricingClock = ref(new Date());
+const pricingClock = usePricingClock();
 const showContactForm = ref(false);
-const showTailoredPackageForm = ref(false);
-let promotionTimer: ReturnType<typeof setTimeout> | undefined;
 
 const pricingPage = computed(() => {
   const page = frontmatter.value.pricingPage as PricingPageData;
@@ -90,40 +90,36 @@ const faq = computed(() => {
 const pricingPromo = computed(
   () => resolvePlanPrice('light', pricingClock.value).promotion,
 );
-
-const schedulePromotionRefresh = () => {
-  if (promotionTimer) clearTimeout(promotionTimer);
-
-  const remaining = new Date(SUMMER_SALE_CUTOFF).getTime() - Date.now();
-  if (remaining <= 0) {
-    pricingClock.value = new Date();
-    return;
-  }
-
-  promotionTimer = setTimeout(
-    () => {
-      pricingClock.value = new Date();
-      schedulePromotionRefresh();
-    },
-    Math.min(remaining + 100, 2_147_483_647),
-  );
-};
-
-onMounted(schedulePromotionRefresh);
-onBeforeUnmount(() => {
-  if (promotionTimer) clearTimeout(promotionTimer);
-});
 </script>
 
 <style lang="scss" scoped>
 .pricing-page {
   --green: var(--vp-c-brand-3);
   --purple: oklch(0.65 0.22 290);
+  --pricing-panel-fill: var(--rg-bg-2);
+  --pricing-panel-border: var(--rg-border);
+  --pricing-panel-radius: 12px;
   overflow-x: clip;
 }
 
 :global(.dark) .pricing-page {
   --green: var(--vp-c-brand-3);
+}
+
+.team-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  padding-bottom: 32px;
+
+  a {
+    padding: 10px 0;
+    color: var(--vp-c-brand-1);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+  }
 }
 
 .pricing-promo-ribbon {

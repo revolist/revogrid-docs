@@ -26,6 +26,10 @@ RevoGrid gives React applications a fast virtualized [React data grid](/react-da
 
 For an interactive example and sandbox, open the [React Data Grid demo](/guide/demos/react/react-datagrid).
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use the revogrid skill to make the first column in my React grid read-only. Check that I can still edit a cell in the next column.
+
 ## Working with `columns` and `source`
 
 In React, the most maintainable pattern is:
@@ -91,6 +95,6 @@ For a working example with save conflict recovery, see how to [mount an editable
 - [Advanced Configuration](/guide/advanced-configuration)
 - [Grid Performance and Virtualization](/guide/performance)
 
-If you are choosing a library, [compare React data grids](/blog/top-5-react-datagrid-libraries-2026) by features, integration and licensing.
+[Compare React data grids](/blog/top-5-react-datagrid-libraries-2026) by editing, Excel support, and licensing.
 
 <!--@include: ./_examples.md-->

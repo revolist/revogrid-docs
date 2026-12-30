@@ -1,7 +1,12 @@
 <template>
   <Teleport :to="feedbackTriggerTarget">
     <button
-      v-if="activeDemoId && !cardVisible && !flowVisible"
+      v-if="
+        frontmatter.demoFeedbackButton !== false &&
+        activeDemoId &&
+        !cardVisible &&
+        !flowVisible
+      "
       class="demo-feedback-trigger"
       :class="{
         'demo-feedback-trigger--inline': feedbackTriggerTarget !== 'body',
@@ -94,7 +99,7 @@
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
-import { useRoute } from 'vitepress';
+import { useData, useRoute } from 'vitepress';
 import type { CatalogDemo, DemoId } from '../../commercial/productCatalog';
 import DemoFeedbackFlow, {
   type DemoFeedbackFlowCloseReason,
@@ -162,6 +167,7 @@ type SubmissionState = 'idle' | 'submitting' | 'succeeded' | 'error';
 type DataLayerWindow = Window & { dataLayer?: Array<Record<string, unknown>> };
 
 const route = useRoute();
+const { frontmatter } = useData();
 const cardVisible = ref(false);
 const flowVisible = ref(false);
 const feedbackDemo = ref<CatalogDemo | null>(null);

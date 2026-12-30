@@ -25,10 +25,7 @@
             <tr v-for="row in differences.rows" :key="featureText(row.feature)">
               <th scope="row">
                 <span class="capability-layout">
-                  <FontAwesomeSvgIcon
-                    class="capability-icon"
-                    :name="featureIcon(row.feature)"
-                  />
+                  <PricingCapabilityIcon :name="featureIcon(row.feature)" />
                   <span class="capability-copy">
                     <span class="capability-title">
                       <template
@@ -64,16 +61,14 @@
           <FontAwesomeSvgIcon class="action-arrow" name="arrowDown" />
         </a>
       </div>
-
-      <PricingTailoredPackage @contact-sales="$emit('tailored-package')" />
     </div>
   </section>
 </template>
 
 <script lang="ts" setup>
 import FontAwesomeSvgIcon from '../.vitepress/theme/home-v2/FontAwesomeSvgIcon.vue';
+import PricingCapabilityIcon from './PricingCapabilityIcon.vue';
 import PricingDifferenceCell from './PricingDifferenceCell.vue';
-import PricingTailoredPackage from './PricingTailoredPackage.vue';
 import type {
   PricingDifferenceFeature,
   PricingDifferenceFeaturePart,
@@ -83,10 +78,6 @@ import { usePricingLinks } from './home-design/pricingDesignUtils';
 
 defineProps<{
   differences: PricingKeyDifferencesData;
-}>();
-
-defineEmits<{
-  (event: 'tailored-package'): void;
 }>();
 
 const { linkOf } = usePricingLinks();
@@ -109,13 +100,14 @@ const featureIcon = (feature: PricingDifferenceFeature) =>
 </script>
 
 <style lang="scss" scoped>
-.comparison-section {
-  padding: 72px 0 76px;
+.comparison-section > .pricing-container {
+  padding: 72px 0 44px;
   border-top: 1px solid var(--rg-border);
 }
 
 .section-heading {
   margin-bottom: 16px;
+  text-align: center;
 
   h2 {
     color: var(--rg-text);
@@ -138,8 +130,8 @@ const featureIcon = (feature: PricingDifferenceFeature) =>
   max-width: 100%;
   overflow-x: auto;
   contain: inline-size paint;
-  border: 1px solid var(--rg-border);
-  border-radius: 12px;
+  border: 1px solid var(--pricing-panel-border);
+  border-radius: var(--pricing-panel-radius);
   background: var(--rg-bg);
   outline: none;
 
@@ -169,7 +161,7 @@ th,
 
 thead th {
   color: var(--rg-text);
-  background: var(--rg-bg-2);
+  background: var(--pricing-panel-fill);
   font-size: 13px;
   font-weight: 600;
 }
@@ -185,19 +177,7 @@ th:first-child {
 .capability-layout {
   display: flex;
   align-items: center;
-  gap: 20px;
-}
-
-.capability-icon {
-  flex: 0 0 28px;
-  width: 28px;
-  height: 28px;
-  color: var(--rg-font-green);
-}
-
-:deep(.capability-icon svg) {
-  fill: currentColor;
-  opacity: 1;
+  gap: 12px;
 }
 
 .capability-copy,
@@ -267,7 +247,7 @@ tbody tr:hover :deep(td) {
     gap: 10px;
     color: var(--rg-font-green);
     font-size: 14px;
-    font-weight: 600;
+    font-weight: 400;
     text-decoration: none;
 
     &:hover {
@@ -293,8 +273,8 @@ tbody tr:hover :deep(td) {
 }
 
 @media (max-width: 800px) {
-  .comparison-section {
-    padding: 64px 0;
+  .comparison-section > .pricing-container {
+    padding: 64px 0 32px;
   }
 
   .scroll-hint {
@@ -316,8 +296,8 @@ tbody tr:hover :deep(td) {
 }
 
 @media (max-width: 520px) {
-  .comparison-section {
-    padding: 56px 0 60px;
+  .comparison-section > .pricing-container {
+    padding-top: 56px;
   }
 }
 </style>

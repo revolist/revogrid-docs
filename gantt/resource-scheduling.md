@@ -48,13 +48,23 @@ The [resource leveling example](/blog/javascript-gantt-resource-leveling) assign
 
 <<< @/examples/gantt-workflows/src/projects.ts#leveling-project
 
+## Compare what-if schedules for a shared lab {#compare-what-if-schedules-for-a-shared-lab}
+
+Start with the [interactive resource planner](/gantt/resource-planning#interactive-resource-planner). Lab A is at 175% from September 29 through October 1, 2026, because Atlas uses 100% and Northstar uses 75%. Compare each option from the same starting point.
+
+1. Choose **Move to Oct 5** to keep both projects on Lab A. In **Tasks**, check that Northstar now runs October 5–7. The move frees 75% of Lab A on the original dates.
+2. Choose **Reset**, then **Reassign to Lab B**. Return to **Resources** to check that Lab A carries Atlas at 100% while Lab B carries Northstar at 75% over the original overlap.
+3. Choose **Reset**, then turn on **Auto-level**. Check the effective dates in **Tasks** and the resulting load in **Resources**. The scheduling engine delays eligible work to resolve the conflict using the working calendar. Compare the resulting dates with any delivery commitments before accepting a move.
+
+Use [JavaScript, React, Vue, or Angular and download its runnable ZIP](/gantt/resource-planning#resource-planner-source) to reproduce the same decisions in your integration.
+
 ## Resource scheduling edge cases
 
 Test part-time calendars, multiple assignments, units below or above 100%, locked dates, deadlines, task priorities, split work, shared resources across projects, and capacity changes during execution. Decide whether a resource is allowed to be overbooked and whether different resource types use different units.
 
 For production architecture, keep the backend authoritative when assignments affect payroll, inventory, machine availability, or customer commitments. The Gantt can provide fast planning interaction while your service validates domain-specific constraints.
 
-Open the [resource-planning demo from the main Gantt page](/gantt#live-gantt-demos). Related pages cover [resource planning use cases](/gantt/resource-planning), the calendar-first [JavaScript Scheduler](/jsscheduler), [manufacturing Gantt](/gantt/manufacturing-gantt), [critical path](/gantt/critical-path), and [large datasets](/gantt/javascript-gantt-large-datasets).
+Related pages cover the [resource Gantt chart and multi-project walkthrough](/gantt/resource-planning#plan-shared-resources-across-projects), the calendar-first [JavaScript Scheduler](/jsscheduler), [manufacturing Gantt](/gantt/manufacturing-gantt), [critical path](/gantt/critical-path), and [large datasets](/gantt/javascript-gantt-large-datasets).
 
 ## Resource scheduling FAQ
 

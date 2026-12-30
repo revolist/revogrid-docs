@@ -122,14 +122,16 @@ test.describe('shared docs shell scenarios', () => {
     page,
   }) => {
     await page.goto('/demo/');
-    const taskSearch = page.getByRole('searchbox', {
-      name: 'Quick search tasks',
+    const workspace = page.locator('.planning-demo');
+    const taskSearch = workspace.getByRole('searchbox', {
+      name: 'Search tasks',
     });
-    const demoSearch = page.getByPlaceholder('Find a demo…');
-    await taskSearch.fill('Maya');
-    await expect(page.locator('.planning-demo__footer')).toContainText(
-      '20 of 100 tasks',
-    );
+    const demoSearch = page.getByRole('searchbox', { name: 'Find a demo' });
+    const taskQuery = 'Define requirements';
+    await taskSearch.fill(taskQuery);
+    await expect(
+      workspace.locator('revogr-data .rgCell').filter({ hasText: taskQuery }),
+    ).toBeVisible();
 
     const visibleDemoLinks = page.locator('.demo-nav nav a:visible');
     await demoSearch.fill('kanban');
@@ -140,48 +142,55 @@ test.describe('shared docs shell scenarios', () => {
       '50K cards',
       'Server loading',
     ]);
-    await expect(taskSearch).toHaveValue('Maya');
+    await expect(taskSearch).toHaveValue(taskQuery);
 
     await demoSearch.fill('zz-no-demo-qa');
     await expect(
       page.getByText('No matching demos', { exact: true }),
     ).toBeVisible();
-    await expect(taskSearch).toHaveValue('Maya');
+    await expect(taskSearch).toHaveValue(taskQuery);
 
     await demoSearch.fill('  KANBAN  ');
     await expect(visibleDemoLinks).toHaveCount(3);
     await demoSearch.fill('');
-    await expect(visibleDemoLinks).toHaveCount(11);
+    await expect(
+      page
+        .locator('.demo-nav nav')
+        .getByRole('link', { name: /Project workspace/ }),
+    ).toBeVisible();
     await page.locator('.demo-nav a[href="/demo/filtering"]').click();
     await expect(page).toHaveURL(/\/demo\/filtering$/);
     await expect(page.locator('.order-explorer__count')).toContainText(
-      '217 of 10,000',
+      'of 10,000 orders',
     );
   });
 
-  test('the Excel landing page features the first workbook showcase', async ({
+  test('both Excel landing CTAs open the featured workbook', async ({
     page,
   }) => {
-    await page.goto('/excel-data-grid', { waitUntil: 'domcontentloaded' });
     const callsToAction = page.locator('.excel-landing').getByRole('link', {
       name: 'Try the Excel Workbook',
       exact: true,
     });
-    await expect(callsToAction).toHaveCount(2);
-    await expect(callsToAction.first()).toHaveAttribute('href', '/demo/excel');
-    await expect(callsToAction.last()).toHaveAttribute('href', '/demo/excel');
-    await callsToAction.first().click();
-    await expect(page).toHaveURL(/\/demo\/excel$/);
+    for (const cta of [callsToAction.first(), callsToAction.last()]) {
+      await page.goto('/excel-data-grid', { waitUntil: 'domcontentloaded' });
+      await expect(callsToAction).toHaveCount(2);
+      await expect(cta).toHaveAttribute('href', '/demo/excel');
+      await cta.click();
+      await expect(page).toHaveURL(/\/demo\/excel$/);
+      await expect(page.locator(demoReadiness['excel-workbook'])).toBeVisible();
+    }
 
     const navigation = page.getByRole('complementary', {
       name: 'Demo examples',
     });
-    const showcases = navigation.locator('section').filter({
-      has: page.getByRole('button', { name: 'Showcases', exact: true }),
+    const featured = navigation.locator('section').filter({
+      has: page.getByRole('heading', { name: 'Featured applications' }),
     });
-    const firstShowcase = showcases.getByRole('link').first();
-    await expect(firstShowcase).toHaveText(/Excel Workbook/);
-    await expect(firstShowcase).toHaveAttribute('href', '/demo/excel');
+    const workbookLink = featured.getByRole('link', { name: /Excel Workbook/ });
+    await expect(workbookLink).toBeVisible();
+    await expect(workbookLink).toHaveAttribute('href', '/demo/excel');
+    await expect(workbookLink).toHaveAttribute('aria-current', 'page');
   });
 
   test('demo search lists Excel Workbook and Collaboration separately', async ({
@@ -210,9 +219,12 @@ test.describe('shared docs shell scenarios', () => {
       workbook.getByRole('button', { name: 'Export XLSX' }),
     ).toBeEnabled();
     await expect(
-      page.getByText('Cell edits and saved notes reset when you leave this demo.', {
-        exact: false,
-      }),
+      page.getByText(
+        'Cell edits and saved notes reset when you leave this demo.',
+        {
+          exact: false,
+        },
+      ),
     ).toBeVisible();
     const address = workbook.getByRole('textbox', { name: 'Cell address' });
     await address.fill('D18');

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { ADVANCED_GRID_SHOWCASES } from '../../../../commercial/advancedGridShowcases.ts';
 import { PRODUCT_CATALOG } from '../../../../commercial/productCatalog.ts';
@@ -22,12 +22,30 @@ test('advanced grid showcases have a working docs route and framework source ent
       'utf8',
     );
     assert.match(page, new RegExp(`<DemoPageLayout demo-id="${id}"(?:\\s|>)`));
+    const sources = getDemoSources(id);
+    // Each route imports a real Vue entry from the same registered source
+    // graph. Demand Forecast uses a standalone package, unlike the other
+    // showcases under pro-advanced-grids/src/examples.
+    const entry = page.match(
+      /const (\w+) = defineAsyncComponent\(\(\) =>\s*import\('@revogrid-demos\/([^']+\.vue)'\)\s*\)/,
+    );
+    assert.ok(entry, `${id}: embedded Vue entry import`);
+    const [, component, sourcePath] = entry;
     assert.ok(
-      page.includes(`example-id="${id}"`) ||
-        page.includes(`/src/examples/${showcase.directory}/vue/`),
+      sources.vue.files.some((file) => file.path === sourcePath),
+      `${id}: actual Vue entry ${sourcePath} is registered`,
+    );
+    assert.ok(
+      existsSync(
+        new URL(`../../../../revogrid-demos/${sourcePath}`, import.meta.url),
+      ),
+      `${id}: actual Vue entry exists`,
+    );
+    assert.match(
+      page,
+      new RegExp(`<${component}(?:\\s|>)`),
       `${id}: embedded view`,
     );
-    const sources = getDemoSources(id);
     for (const framework of ['vue', 'ts', 'react', 'angular'] as const) {
       assert.ok(sources[framework].files.length > 0, `${id}: ${framework}`);
     }

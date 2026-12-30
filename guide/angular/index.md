@@ -76,6 +76,10 @@ export class AppComponent {
 
 <!--@include: ./_dynamic-warn.md-->
 
+<!--@include: ../parts/_agent-skills.md-->
+
+> Use the revogrid skill to add one row to this Angular grid. Keep the existing Angular setup and check that the new row appears under the right headers.
+
 ## Accessing grid instance methods
 
 When you need to call public methods such as `scrollToRow`, `setCellEdit`, or `getVisibleSource`, grab the underlying element and call the API on that instance.

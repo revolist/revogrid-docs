@@ -42,7 +42,7 @@ AI coding agents are now part of the developer workflow. Whether we like that sh
 
 We ran into the obvious problem: the docs were written for people. A person can use the sidebar, search, breadcrumbs, examples, and product context. An agent often starts with a URL and a vague instruction. If it cannot find the right entry point quickly, it guesses.
 
-There are several ways to make a site easier for agents to use: an [MCP server for live retrieval](/guide/mcp), skill bundles for structured on-demand context, and `llms.txt` as a public discovery layer.
+An `llms.txt` index helps an agent find the right page. [RevoGrid MCP](/guide/mcp) lets it search the catalog from its tools. [RevoGrid Agent Skills](/guide/ai-agents/) give it instructions for tasks such as building a grid or planning an upgrade.
 
 That is where `llms.txt` helps. It is a public, text-first entry point that tells AI agents where the important documentation lives: installation guides, API reference, examples, migration notes, troubleshooting, full text exports, and any richer machine-readable bundles.
 
@@ -50,7 +50,8 @@ For RevoGrid, there are two documentation surfaces: the public docs at [`rv-grid
 
 - a concise [`llms.txt`](https://pro.rv-grid.com/llms.txt) index;
 - a full [`llms-full.txt`](https://pro.rv-grid.com/llms-full.txt) Markdown corpus;
-- an installable [`revogrid-pro.skill`](https://pro.rv-grid.com/revogrid-pro.skill) bundle with split reference files;
+- a downloadable [`revogrid-pro.skill`](https://pro.rv-grid.com/revogrid-pro.skill) archive of split Pro reference files;
+- public [Agent Skills](https://github.com/revolist/skills) for Core and shared Pro workflows, upgrades, design, and six product-specific workflows;
 - a hosted RevoGrid MCP endpoint for tools that support live retrieval.
 
 The goal is not to “optimize for bots” at the expense of people. The goal is to make sure that when a user asks an agent to build with RevoGrid, the agent can find the same source material a careful developer would read first.
@@ -142,7 +143,7 @@ If your product has paid, enterprise, or advanced modules, say so directly. Agen
 
 ## RevoGrid AI Agent Support
 
-For RevoGrid we use more than one format because different agents behave differently. Some fetch URLs. Some use MCP. Some work better with a local skill-style reference folder. These layers solve different problems: `llms.txt` supports discovery, Markdown pages provide readable content, Skills package instructions and references, and MCP enables live retrieval.
+If your assistant can follow links, start with the [Core Markdown index](https://rv-grid.com/llms.txt). If you work in a coding agent, use the [project setup guide](/guide/ai-agents/) to install the public skills and connect MCP.
 
 ### `llms.txt`
 
@@ -163,7 +164,7 @@ It works best when:
 
 ### Split Documentation Skill
 
-For large docs, a split skill is usually better than asking an agent to read one giant file. The RevoGrid skill gives agents a `SKILL.md` index and one reference file per docs page.
+For large docs, a split reference lets the agent open just the pages relevant to its task. The generated Pro archive gives agents a `SKILL.md` index and one reference file per docs page. Use it when your client imports a skill archive and you want to make the Pro docs available locally.
 
 This structure is no longer limited to one agent. [Anthropic introduced Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) as folders containing instructions, scripts, and resources, and later released the format as an open standard. [OpenAI's Codex documentation](https://developers.openai.com/codex/skills) also recommends a `SKILL.md` file with optional `references/`, `scripts/`, and `assets/` directories. Both describe progressive disclosure: the agent sees a small description first and loads the full skill or individual references only when the task needs them. The format and current ecosystem are documented at [Agent Skills](https://agentskills.io/).
 
@@ -174,6 +175,14 @@ This is the best format when:
 - the agent needs exact page-level context;
 - examples need surrounding explanation;
 - users work in tools that support skill-style uploads or local reference folders.
+
+### Public RevoGrid Agent Skills
+
+The public [Revolist skills repo](https://github.com/revolist/skills) packages task instructions, examples, and checks for your coding agent. For example, the Core skill can use your installed types to check which options the grid supports. The design skill can guide a review of the grid at a narrow width, including whether the user can see the row name and reach the main action.
+
+> Use the revogrid skill to find the file that supplies rows to my grid. Tell me the installed RevoGrid version and show me one column I could make sortable.
+
+Try this in an existing project after [installing the skills](/guide/ai-agents/). For a complete walkthrough, [build a React grid with a coding agent and MCP](/blog/coding-with-ai-revogrid).
 
 ### RevoGrid MCP
 
@@ -227,9 +236,10 @@ RevoGrid exposes several agent-readable documentation formats:
 - [`/llms.txt`](https://pro.rv-grid.com/llms.txt): a concise index of high-signal docs, examples, API pages, and AI/MCP guidance.
 - [`/llms-full.txt`](https://pro.rv-grid.com/llms-full.txt): a complete normalized Markdown export of the documentation corpus.
 - [`/revogrid-pro.skill`](https://pro.rv-grid.com/revogrid-pro.skill): an installable split documentation skill with `SKILL.md` and one reference file per docs page.
+- [`revolist/skills`](https://github.com/revolist/skills): installable workflows for developing, upgrading, and designing RevoGrid applications.
 - RevoGrid MCP: live retrieval for tools that support Model Context Protocol.
 
-The split skill is generated from the same source as the docs site. It is not a separate hand-maintained document. That matters because stale AI docs are worse than no AI docs: agents will confidently generate code against old APIs.
+The Pro reference archive is generated from the portal docs. The public workflow skills live in the Revolist repo, including focused Pivot, Gantt, Scheduler, Spreadsheet, Kanban and Financial Reporting (preview) instructions. [Choose a product skill](/guide/ai-agents/#Choose-a-product-skill) and check the installed types before applying examples.
 
 ## How to Generate AI-Readable Docs
 

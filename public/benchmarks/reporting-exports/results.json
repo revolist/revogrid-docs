@@ -1,0 +1,60 @@
+{
+  "node": "v24.22.1",
+  "browser": "HeadlessChrome/151.0.7922.34",
+  "inputRows": 1000,
+  "pdf": {
+    "pdfmake": {
+      "bytes": 94250,
+      "pages": 23,
+      "headers": 23,
+      "matchingRows": 1000,
+      "credits": 125,
+      "amountDue": "$19,500.00"
+    },
+    "autotable": {
+      "bytes": 58842,
+      "pages": 24,
+      "headers": 24,
+      "matchingRows": 1000,
+      "credits": 125,
+      "amountDue": "$19,500.00"
+    },
+    "puppeteer": {
+      "bytes": 1361822,
+      "pages": 28,
+      "headers": 28,
+      "matchingRows": 1000,
+      "credits": 125,
+      "amountDue": "$19,500.00"
+    }
+  },
+  "xlsx": {
+    "revogrid": {
+      "bytes": 8167,
+      "sheets": 1,
+      "numeric": 500,
+      "formulas": 0,
+      "details": 0,
+      "pivotParts": 0,
+      "totalCents": 1950000
+    },
+    "ag-grid": {
+      "bytes": 79533,
+      "sheets": 1,
+      "numeric": 500,
+      "formulas": 0,
+      "details": 0,
+      "pivotParts": 0,
+      "totalCents": 1950000
+    },
+    "exceljs": {
+      "bytes": 35868,
+      "sheets": 2,
+      "numeric": 500,
+      "formulas": 500,
+      "details": 1000,
+      "pivotParts": 0,
+      "totalCents": 1950000
+    }
+  }
+}

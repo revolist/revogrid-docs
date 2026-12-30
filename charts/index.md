@@ -21,6 +21,8 @@ head:
   - - meta
     - name: twitter:image:alt
       content: RevoGrid Charts combination chart and treemap with illustrative dashboard data
+commercialFaqKeys:
+  - build-vs-buy
 faq:
   heading: JavaScript charts — common questions
   items:

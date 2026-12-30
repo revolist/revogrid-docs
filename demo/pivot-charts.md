@@ -28,4 +28,24 @@ import ChartsDashboard from '@revogrid-demos/pro-advanced-pivot/src/charts-dashb
   width: 100%;
   max-width: none;
 }
+.demo-main-widget :deep(.dashboard-controls),
+.demo-main-widget :deep(.dashboard-charts) {
+  padding-inline: clamp(10px, 1.5vw, 16px);
+}
+.demo-main-widget :deep(.dashboard-controls) {
+  --rv-control-font-size: 13px;
+  padding-block: 12px;
+  font-size: 13px;
+}
+.demo-main-widget :deep(.dashboard-charts .dashboard-card) {
+  padding: clamp(12px, 1.25vw, 16px);
+}
+.demo-main-widget :deep(:is(.dashboard-field > span, .dashboard-card-kicker)) {
+  font-weight: 500;
+}
+.demo-main-widget :deep(.dashboard-charts .dashboard-card h2) {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 22px;
+}
 </style>

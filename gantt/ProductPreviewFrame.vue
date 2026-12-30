@@ -1,21 +1,23 @@
 <template>
-  <div class="product-preview-frame">
+  <div class="product-preview-frame" :class="{ 'product-preview-frame--minimal': minimal }">
     <div class="product-preview-toolbar">
       <span class="traffic red"></span>
       <span class="traffic yellow"></span>
       <span class="traffic green"></span>
-      <span class="product-preview-title">{{ preview.title }}</span>
-      <span
-        v-for="pill in preview.pills"
-        :key="pill.label"
-        class="product-preview-pill"
-        :class="{ active: pill.active }"
-      >
-        {{ pill.label }}
-      </span>
-      <span v-if="preview.liveLabel" class="product-preview-live">{{
-        preview.liveLabel
-      }}</span>
+      <template v-if="!minimal">
+        <span class="product-preview-title">{{ preview.title }}</span>
+        <span
+          v-for="pill in preview.pills"
+          :key="pill.label"
+          class="product-preview-pill"
+          :class="{ active: pill.active }"
+        >
+          {{ pill.label }}
+        </span>
+        <span v-if="preview.liveLabel" class="product-preview-live">{{
+          preview.liveLabel
+        }}</span>
+      </template>
     </div>
     <slot />
   </div>
@@ -26,6 +28,7 @@ import type { GanttLandingPage } from './ganttLanding';
 
 defineProps<{
   preview: GanttLandingPage['preview'];
+  minimal?: boolean;
 }>();
 </script>
 
@@ -50,6 +53,9 @@ defineProps<{
     );
   }
 }
+.product-preview-frame--minimal::before {
+  display: none;
+}
 
 .product-preview-toolbar {
   display: flex;
@@ -59,6 +65,9 @@ defineProps<{
   padding: 9px 14px;
   border-bottom: 1px solid var(--vp-c-divider);
   background: var(--vp-c-bg-soft);
+}
+.product-preview-frame--minimal .product-preview-toolbar {
+  background: transparent;
 }
 
 .traffic {

@@ -1,6 +1,6 @@
 <template>
   <section
-    id="structure"
+    :id="embedded ? undefined : 'structure'"
     class="excel-story-section"
     aria-labelledby="structure-title"
   >
@@ -58,11 +58,14 @@ import {
   rowHeaders,
 } from '@revolist/revogrid-pro';
 import ExcelRevoGrid from './ExcelRevoGrid.vue';
-import { excelBoldFormat, excelNumberFormat } from './excelFormattingPlugins';
+import { excelNumberFormat } from './excelFormattingPlugins';
 import { summarizeNumericGridSelection } from './excelLandingState.mjs';
 import type { ExcelLandingContent } from './excelLandingContent';
 
-defineProps<{ content: ExcelLandingContent['structure'] }>();
+defineProps<{
+  embedded?: boolean;
+  content: ExcelLandingContent['structure'];
+}>();
 
 const structurePlugins = [
   DataGridContextMenuPlugin,
@@ -103,7 +106,6 @@ const structureColumns = [
     size: 200,
     pin: 'colPinStart',
     readonly: true,
-    dataGridFormat: excelBoldFormat,
   },
   { name: 'Format', prop: 'format', size: 118, readonly: true },
   ...['w32', 'w33', 'w34', 'w35', 'w36', 'w37'].map((prop, index) => ({

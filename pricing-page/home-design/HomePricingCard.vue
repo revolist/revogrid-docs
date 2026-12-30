@@ -1,6 +1,5 @@
 <template>
   <article class="rg-pricing-card" :class="{ featured: card.featured }">
-    <span v-if="card.badge" class="rg-featured-tag">{{ card.badge }}</span>
     <div class="rg-plan-head">
       <h2>{{ card.name }}</h2>
       <p class="rg-plan-desc">{{ card.description }}</p>
@@ -89,8 +88,7 @@ const featureKey = (feature: PricingFeatureEntry) =>
   min-width: 0;
   border: 1px solid var(--rg-border);
   border-radius: 16px;
-  padding: 28px 24px;
-  position: relative;
+  padding: 28px 24px 32px;
   display: flex;
   flex-direction: column;
   background: var(--rg-bg);
@@ -99,15 +97,22 @@ const featureKey = (feature: PricingFeatureEntry) =>
     border-color: var(--rg-border-hover);
   }
 
-  &.featured {
-    border-color: var(--rg-font-green);
-    background: color-mix(in srgb, var(--rg-font-green) 1%, var(--rg-bg-2));
-  }
-
   h2 {
     color: var(--rg-text);
     margin: 0 0 5px;
     font-size: 16px;
+    font-weight: 500;
+  }
+
+  &.featured {
+    border-color: color-mix(in srgb, var(--rg-font-green) 12%, transparent);
+    background: var(--rg-featured-card-gradient);
+    box-shadow: 0 14px 40px 4px
+      color-mix(in srgb, var(--rg-font-green) 16%, transparent);
+
+    h2 {
+      color: color-mix(in srgb, var(--rg-font-green) 75%, var(--rg-text));
+    }
   }
 
   ul {
@@ -138,6 +143,11 @@ const featureKey = (feature: PricingFeatureEntry) =>
   }
 }
 
+.dark .rg-pricing-card.featured {
+  border-color: rgb(0 0 0 / 28%);
+  box-shadow: 0 14px 40px 4px rgb(0 0 0 / 48%);
+}
+
 :deep(.rg-feature-check) {
   flex: 0 0 auto;
   width: 13px;
@@ -148,26 +158,6 @@ const featureKey = (feature: PricingFeatureEntry) =>
 
 .rg-plan-head {
   min-height: 166px;
-}
-
-.rg-featured-tag {
-  position: absolute;
-  z-index: 1;
-  top: -13px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: max-content;
-  max-width: calc(100% - 32px);
-  white-space: normal;
-  overflow-wrap: anywhere;
-  background: var(--rg-font-green);
-  color: #fff;
-  border-radius: 999px;
-  padding: 5px 12px;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
 }
 
 .rg-plan-desc,
@@ -218,7 +208,7 @@ const featureKey = (feature: PricingFeatureEntry) =>
 }
 
 .rg-billing-note {
-  margin-top: 6px;
+  margin-top: 2px;
 
   span {
     color: var(--rg-text-2);

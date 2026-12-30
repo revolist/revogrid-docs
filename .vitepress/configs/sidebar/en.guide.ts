@@ -54,6 +54,15 @@ const coreGridSidebar: DefaultTheme.SidebarItem[] = [
     ],
   },
   {
+    text: 'AI Agents',
+    collapsed: false,
+    items: [
+      { text: 'Agent Skills', link: '/guide/ai-agents/' },
+      { text: 'MCP Server', link: '/guide/mcp' },
+      { text: 'LLM Documentation', link: '/guide/ai-agents/llms' },
+    ],
+  },
+  {
     text: 'Essentials',
     collapsed: true,
     items: [
@@ -76,10 +85,6 @@ const coreGridSidebar: DefaultTheme.SidebarItem[] = [
       {
         text: 'Proxy Source Editing',
         link: '/guide/proxy-source',
-      },
-      {
-        text: 'AI Agents and MCP',
-        link: '/guide/mcp',
       },
       {
         text: 'Advanced Configuration',
@@ -344,6 +349,10 @@ export const sidebarGuideEn: DefaultTheme.SidebarItem[] = withProBadges([
         'Data Filter': 'Filtering',
         'Excel Export': 'Export Excel',
       }),
+      {
+        text: 'Financial Reporting',
+        link: '/guide/financial-reporting-capabilities',
+      },
     ],
   },
   ...sidebarProEn.filter((section) => section !== dataGrid),
