@@ -39,7 +39,7 @@ import FlexmonsterReconciliation from './FlexmonsterReconciliation.vue'
 
 # Flexmonster alternatives: which pivot table fits your application?
 
-In our migration test, a $240 sales report still showed $240 after we deliberately mapped the wrong field. North lost $70 and South gained $70. The new report grouped invoices by delivery address, while finance used billing address. [Run the comparison](#Try-the-pivot-table-migration-demo) to see how two errors cancel out.
+In our migration test, a $240 sales report still showed $240 after we deliberately mapped the wrong field. North lost $70 and South gained $70. The new report grouped invoices by delivery address, while finance used billing address. [Run the comparison](#try-the-pivot-table-migration-demo) to see how two errors cancel out.
 
 **RevoGrid Pivot is our first choice for an editable application that also runs reports in Node.js.** A user can correct an invoice in [RevoGrid](/), review the new totals in [Pivot](/pivot/) and get a scheduled report calculated from the same field definitions. Your application needs to validate and save the edit, refresh the summary and supply the job with the same authorized records.
 
@@ -71,15 +71,15 @@ If users only want to correct a record behind a total, try [Flexmonster editing]
 | Sum by billing region | North $190, South $50, total $240 | All three match |
 | Average invoice by billing region | North $95, South $50, overall $80 | All three match |
 | Sum mapped to delivery by mistake | The approved billing total is $240 | North $120, South $120, total $240. Two errors cancel out |
-| Sum with a North-only filter | North $190, total $190 | The example stops before creating a report |
+| Sum with a North-only filter | North $190, total $190 | The mapper blocks the report until the North mapping is confirmed. After confirmation, both amounts match. |
 
-The last row is a limit of our mapper. A converter that silently drops the filter would add South’s $50 to the report. The third row is harder to catch because every invoice still contributes to the grand total.
+The filter needs an explicit mapping. A converter that drops it would add South’s $50 to the report. The delivery-field error is harder to catch because every invoice still contributes to the grand total.
 
-## Try the pivot table migration demo
+## Try the pivot table migration demo {#try-the-pivot-table-migration-demo}
 
 Finance reports sales by billing region. The old dataset called that field `Region`. The new system has two candidates, `billing` and `delivery`. Invoice B lists North as the billing region and South as the delivery region.
 
-Choose **Run comparison** to load Pivot and see the two differences. Switch **Delivery region** to **Billing region**, then change **Sum** to **Average**. Select **Try a North-only Flexmonster filter** to see a blocked migration. Expand the configuration panel to see the filter and the missing target report. Clear the checkbox to resume.
+Choose **Run comparison** to load Pivot and see the two differences. Switch **Delivery region** to **Billing region**, then change **Sum** to **Average**. Select **Try a North-only Flexmonster filter** to see a blocked migration. Expand the configuration panel to see the original filter. With **Billing region** selected, confirm that the North member means billing region North. The target report then shows a North member filter and a single region. Switch back to **Sum** to verify both North and the filtered total show $190.
 
 <FlexmonsterReconciliation />
 
@@ -157,7 +157,7 @@ The report owner needs to confirm whether “Region” means where the customer 
 | Measure `Amount` | Field ID `Amount`, source property `amount` | Use one row per invoice with a numeric amount in dollars. |
 | `sum` or `average` | Aggregator `sum` or `avg` | Compare the total and each region separately. |
 
-The example accepts exactly one Region row, the `[Measures]` marker and a single Amount measure. It rejects extra fields, filters, formulas and unrecognized options inside the slice. It cannot inspect settings outside the slice. Keep the original report available while you review those separately.
+The example accepts exactly one Region row, the `[Measures]` marker and a single Amount measure. It rejects extra fields, formulas and unrecognized options. The exact North member is the only filter it can translate, after you confirm how the member maps. Review settings outside the slice in the original report.
 
 ### Run the migration check in Node.js
 
@@ -181,16 +181,18 @@ npm install @revolist/revogrid@4.35.0 \
   @revolist/pivot@npm:@revolist/pivot-trial@4.13.4
 ```
 
-Save this as `check.mjs`. It exits with code 1 for mismatched results and code 2 if the report cannot run.
+Save this as `check.mjs`. It exits with code 1 for mismatched results and code 2 if the report cannot run. The optional fourth command-line argument confirms the North filter for this fixture.
 
 ```js
 import { readFile } from 'node:fs/promises';
 import { reconcileSlice } from './flexmonster-reconciliation.mjs';
 
-const [, , file, region = 'billing'] = process.argv;
+const [, , file, region = 'billing', option] = process.argv;
 try {
   const slice = JSON.parse(await readFile(file, 'utf8'));
-  const rows = await reconcileSlice(slice, region);
+  const rows = await reconcileSlice(slice, region, undefined, {
+    confirmNorthFilter: option === '--confirm-north',
+  });
   console.table(rows);
   if (rows.some(row => row.delta !== 0)) process.exitCode = 1;
 } catch (error) {
@@ -199,7 +201,7 @@ try {
 }
 ```
 
-Run these commands individually. The last two deliberately fail.
+Run these commands individually. The wrong mapping and the unreviewed filter deliberately fail.
 
 | Command | Expected result |
 | --- | --- |
@@ -207,6 +209,7 @@ Run these commands individually. The last two deliberately fail.
 | `node check.mjs average.json` | The overall average is $80 |
 | `node check.mjs sum.json delivery` | North −$70, South +$70, total $0 difference |
 | `node check.mjs filtered.json` | The mapper stops at `rows[0].filter` |
+| `node check.mjs filtered.json billing --confirm-north` | North and the filtered total both show $190. South is absent. |
 
 `reconcileSlice` calls `mapInvoiceSlice`, then passes the report and invoices to [`createPivotController`](/blog/headless-pivot-nodejs) from `@revolist/pivot/headless`. After the refresh commits, it reads the regions from `model.source` and the grand total from `model.pinnedBottomSource`. For another dataset, pass the target records and an independent set of approved values as the third argument. This example adds a $10 West invoice. Run it in the same directory as `check.mjs`.
 
@@ -224,9 +227,9 @@ All four deltas should be zero. Supply the reference for the chosen aggregation,
 
 ### What should happen to an unsupported filter?
 
-The saved filter contains `region.[north]`. Confirm which target field and value represent that member. Translate the filter explicitly and test that only A and B contribute to the $190 total. Until that works, keep the filtered report in Flexmonster. Deleting the filter to make the converter succeed changes the answer.
+The saved filter contains `region.[north]`. Confirm that it maps to the `North` member of the target billing field. The reviewed example adds `memberFilters: [{ fieldId: 'Region', selection: ['North'] }]` to the [portable report](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications/). `Region` is the report field ID and its source property is `billing`. Check that A and B are the only contributing records. With a different source member or lookup rule, keep the report in Flexmonster until you have a reviewed mapping and a matching test.
 
-Look up the original member with [`await pivot.getMembersAsync('Region')`](https://www.flexmonster.com/api/getmembersasync/) and match its unique name before mapping its caption. Then remove North from a copy of the input and rerun the saved filter. When none of the selected members exist, Flexmonster can show all members by default. For JSON and CSV, [`filter.allowEmptyMembersFilter`](https://www.flexmonster.com/api/options-object/) can make the grid empty instead. Decide which result the user expects. Enforce access restrictions on the server independently of report filters.
+Look up the original member with [`await pivot.getMembersAsync('Region')`](https://www.flexmonster.com/api/getmembersasync/) and match its unique name before mapping its caption. Then remove North from a copy of the input and rerun the saved filter. When none of the selected members exist, Flexmonster can show all members by default. For JSON and CSV, [`filter.allowEmptyMembersFilter`](https://www.flexmonster.com/api/options-object/) can make the grid empty instead. The filtered Pivot fixture commits an empty model in that case, and the reconciliation fails because the approved North row is missing. Confirm what the report should show before switching. Enforce access restrictions on the server independently of report filters.
 
 ### Apply the translated report in RevoGrid
 
@@ -277,7 +280,7 @@ For a one-developer internal project the annual difference is $300. At an illust
 
 You can check the field mapping without writing code. The upload demo reads invoice data. It does not convert Flexmonster report JSON.
 
-1. Expand **Inspect the three invoices** in the [comparison above](#Try-the-pivot-table-migration-demo) and download the CSV.
+1. Expand **Inspect the three invoices** in the [comparison above](#try-the-pivot-table-migration-demo) and download the CSV.
 2. Open [Pivot Your Data](/demo/pivot-import), choose `invoices.csv` and select **Start empty** after reviewing the three rows.
 3. In **Build your pivot**, use the **+** beside **Rows** to add `billing`. Add `amount` to **Values** and check that it uses **Sum**.
 4. Replace `billing` with `delivery` in Rows. North and South should each show $120 while the grand total stays at $240.
