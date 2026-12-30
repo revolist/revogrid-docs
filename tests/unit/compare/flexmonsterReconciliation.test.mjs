@@ -150,3 +150,56 @@ test('custom references must match the complete set of source regions', async ()
     /approved/,
   );
 });
+
+test('translates only the explicitly reviewed North billing member', async () => {
+  const { invoices, invoiceSlice, reconcileSlice } =
+    await import('../../../compare/flexmonster-reconciliation.mjs');
+  const options = { confirmNorthFilter: true };
+  for (const [operation, amount] of [
+    ['sum', 190],
+    ['average', 95],
+  ]) {
+    const sourceSlice = invoiceSlice(operation, true);
+    assert.deepEqual(
+      mapInvoiceSlice(sourceSlice, 'billing', options).memberFilters,
+      [{ fieldId: 'Region', selection: ['North'] }],
+    );
+    const result = await reconcileSlice(
+      sourceSlice,
+      'billing',
+      undefined,
+      options,
+    );
+    assert.deepEqual(
+      result,
+      ['North', 'Total'].map((label) => ({
+        label,
+        target: amount,
+        value: amount,
+        delta: 0,
+      })),
+    );
+    assert.throws(
+      () => mapInvoiceSlice(sourceSlice, 'delivery', options),
+      /rows\[0\]\.filter/,
+    );
+  }
+  const unknown = invoiceSlice('sum', true);
+  unknown.rows[0].filter.members.push('region.[south]');
+  assert.throws(
+    () => mapInvoiceSlice(unknown, 'billing', options),
+    /rows\[0\]\.filter/,
+  );
+  await assert.rejects(
+    reconcileSlice(
+      invoiceSlice('sum', true),
+      'billing',
+      {
+        source: [invoices[2]],
+        approved: { North: 190, Total: 190 },
+      },
+      options,
+    ),
+    /approved region/,
+  );
+});
