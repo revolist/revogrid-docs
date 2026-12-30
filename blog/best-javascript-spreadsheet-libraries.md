@@ -27,7 +27,7 @@ A customer sends a quote in Excel. Your team changes the hours, checks the total
 
 One question can change that shortlist. **Who reads the exported file first?** A designer changes an estimate from eight hours to twelve at $90 per hour. After [recalculation in Excel](https://support.microsoft.com/en-us/excel/change-formula-recalculation-iteration-or-precision-in-excel), the quote shows $1,080. In manual mode the previous result can remain visible. A billing service reads $720 from the same file. [Try both files](#workbook-check) to see which amount your software reads.
 
-We build RevoGrid. We reviewed the vendors’ documentation on December 29, 2026. We [tested four quote files](#measured-results) with RevoGrid Trial, ExcelJS and an older SheetJS CE build, then repeated the export tests with a proposed RevoGrid fix and an additional unsupported formula case. The other recommendations come from documentation. We didn’t measure relative speed or rank products by feature count.
+We build RevoGrid. We reviewed the vendors’ documentation on December 29, 2026. We [tested four quote files](#measured-results) with RevoGrid Trial, ExcelJS and an older SheetJS CE build, then repeated the export tests with RevoGrid source changes and an additional unsupported formula case. The other recommendations come from documentation. We didn’t measure relative speed or rank products by feature count.
 
 ## Compare JavaScript spreadsheet libraries by workflow
 
@@ -58,22 +58,36 @@ Now try **8 hours**. Both files should return $720. Testing only the original es
 
 ### What we measured in the exported files {#measured-results}
 
-**The quote looked right on screen. Would a billing service read the same amount?** In RevoGrid Trial 4.13.4, opening the stale quote and selecting the Quote tab showed $1,080. Exporting without an edit left $720 in the file. A proposed change to the RevoGrid exporter corrected that result without requiring an edit.
+**The quote looked right on screen. Would a billing service read the same amount?** In RevoGrid Trial 4.13.4, opening the stale quote and selecting the Quote tab showed $1,080. Exporting without an edit left $720 in the file. A subsequent RevoGrid source change corrected that result without requiring an edit.
 
 We ran the trial in Chromium with Core 4.35.0 and ExcelJS 4.4.0. Alongside the two downloads, we wrote one file without a formula `result` and another with both hours and result set to zero. The widget above uses ExcelJS alone.
 
-| Input | ExcelJS 4.4.0 read | SheetJS CE 0.18.5 read | Trial display | Trial export | Proposed export |
+| Input | ExcelJS 4.4.0 read | SheetJS CE 0.18.5 read | Trial display | Trial export | Corrected source export |
 | --- | --- | --- | --- | --- | --- |
 | 12 hours, old total | 720 | 720 | $1,080 | 720 | **1080** |
 | 12 hours, current total | 1080 | 1080 | $1,080 | 1080 | 1080 |
 | 12 hours, missing result | `undefined` | Cell omitted | $1,080 | Absent | **1080** |
 | 0 hours, valid zero | 0 | 0 | $0 | 0 | 0 |
 
-Both export columns show the stored result **without editing**. On December 30, 2026, we ran the workbook reader, calculation engine and writer in an isolated Chromium test against the baseline and the proposed change. The last column describes that source build. Check your installed version before relying on it.
+Both export columns show the stored result **without editing**. On December 30, 2026, we ran the workbook reader, calculation engine and writer in an isolated Chromium test against the baseline and the corrected source. The last column describes that source build. Check your installed version before relying on it.
 
 **After an edit**, the trial and the patched writer agreed. Changing `Inputs!B2` to 15 at $90 per hour saved 1350 in both downloadable quotes. We inspected the worksheet XML and read the results with [openpyxl 3.1.5](https://openpyxl.readthedocs.io/en/stable/tutorial.html) in formula and data-only modes. Both files retained numeric hours, the cross-sheet expression and the dollar format.
 
-**One unsupported expression changed the outcome.** We added `=IFERROR(UNSUPPORTEDXYZ(1),0)` in `Quote!C2` with a saved value of 42. The engine couldn’t evaluate the inner function reliably, so the exporter preserved existing caches across the workbook. Even after we changed the hours to 15, the saved total in `B2` stayed at 720. If your importer bills from saved values, check for unsupported formulas elsewhere in the workbook and verify the total against the inputs.
+### Mixed supported and unsupported formulas
+
+We added `=IFERROR(UNSUPPORTEDXYZ(1),0)` in `Quote!C2` with a saved value of 42. The earlier exporter preserved all workbook caches when evaluation encountered the unsupported function. Even changing the hours to 15 left the unrelated quote total at 720.
+
+We repeated the same cases with an unreleased source change that tracks dependencies. In Chromium, the exported quote contained the following values. We reopened both files with openpyxl in data-only mode and checked the original expression in formula mode.
+
+| Mixed workbook | Earlier source | Dependency-aware candidate |
+| --- | ---: | ---: |
+| Export without edits, Quote!B2 | 720 | 1080 |
+| Change hours to 15, Quote!B2 | 720 | 1350 |
+| Unsupported expression, Quote!C2 | 42 | 42 |
+
+A separate source regression verified that `IFERROR(C2,0)` with no existing saved result remained uncached and that a dependent with a previously saved value retained it. Strict export rejected an unresolved formula before writing workbook bytes. Fixed array regions and uncertain dependency graphs still use a conservative fallback.
+
+These are results from development builds and a focused source harness. They do not establish Excel parity or availability in the published Trial. For a billing workflow, keep the same checks against the package version you deploy.
 
 There’s a second trap in the zero-hour file. In [ExcelJS 4.4.0](https://github.com/exceljs/exceljs/blob/v4.4.0/lib/doc/cell.js#L749-L766), `cell.value.result` omitted the zero while `cell.result` returned it. The value getter copies only truthy fields. Here’s how to inspect a file without accidentally treating a free service as an unpriced one.
 
