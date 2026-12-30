@@ -92,6 +92,35 @@ test('reset restores editable values and the original policy after a conflict', 
   );
 });
 
+test('reset discards a pending grid edit before the next export', async ({
+  page,
+}) => {
+  await page.goto('/compare/spreadjs-alternative');
+  const lab = page.getByRole('region', { name: 'Workbook check' });
+  const grid = lab.locator('revo-grid');
+  const reserve = lab.getByRole('combobox');
+  await reserve.selectOption('3');
+  await grid.getByText('4', { exact: true }).dblclick();
+  const input = grid.locator('revogr-edit input');
+  await input.fill('7');
+  await expect(input).toHaveValue('7');
+
+  await lab.getByRole('button', { name: 'Reset example' }).click();
+  await expect(input).toHaveCount(0);
+  await expect(reserve).toHaveValue('2');
+  await expect(grid.getByText('4', { exact: true })).toBeVisible();
+  await expect(lab.getByRole('status')).toContainText(
+    '"block":"B-14","release":4',
+  );
+
+  const pending = page.waitForEvent('download');
+  await lab.getByRole('button', { name: 'Download XLSX' }).click();
+  const workbook = new ExcelJS.Workbook();
+  await workbook.xlsx.readFile(await (await pending).path());
+  expect(workbook.getWorksheet('Policy')?.getCell('B2').value).toBe(2);
+  expect(workbook.getWorksheet('Blocks')?.getCell('B2').value).toBe(4);
+});
+
 test('each source tab matches its file download', async ({ page }) => {
   await page.goto('/compare/spreadjs-alternative');
   const group = page.locator('.vp-code-group');
@@ -131,7 +160,10 @@ test('download uses the quantity in the active editor and blocks a pending inval
   expect(workbook.getWorksheet('Blocks')!.getCell('B2').value).toBe(6);
   await grid.getByText('6', { exact: true }).dblclick();
   await input.fill('7');
-  await button.click();
+  const unexpectedDownload = page.waitForEvent('download', { timeout: 1000 });
+  const blocked = expect(unexpectedDownload).rejects.toThrow(/Timeout/);
+  await button.click({ delay: 42 });
   await expect(button).toBeDisabled();
   await expect(lab.getByRole('status')).toContainText('B-14 needs review');
+  await blocked;
 });

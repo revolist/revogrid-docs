@@ -8,6 +8,7 @@ import {
   shallowRef,
   triggerRef,
 } from 'vue';
+import type { BeforeSaveDataDetails } from '@revolist/revogrid';
 import {
   columns,
   createWorkbook,
@@ -40,6 +41,19 @@ const visibleColumns = computed(() => {
 });
 
 const rows = shallowRef(newBlocks());
+const gridVersion = ref(0);
+
+function applyEdit(event: CustomEvent<BeforeSaveDataDetails>) {
+  event.preventDefault();
+  const { model, prop, val } = event.detail;
+  if (prop !== 'release' || !rows.value.some((row) => row === model)) return;
+
+  // Commit before a close-triggered edit can race an export snapshot.
+  rows.value = rows.value.map((row) =>
+    row === model ? { ...row, release: val } : row,
+  );
+}
+
 function edited() {
   triggerRef(rows);
 }
@@ -55,6 +69,8 @@ const payload = computed(() =>
 );
 
 function reset() {
+  // Closing the previous editor must leave the new rows untouched.
+  gridVersion.value += 1;
   rows.value = newBlocks();
   reserve.value = 2;
   error.value = false;
@@ -65,7 +81,7 @@ async function download() {
   busy.value = true;
   error.value = false;
   try {
-    // Closing a cell can commit after the button's click handler.
+    // If the editor is still open, close it before taking the snapshot.
     const grid = host.value?.querySelector('revo-grid');
     if (!grid) return;
     if (grid.querySelector('revogr-edit input')) {
@@ -124,12 +140,14 @@ async function download() {
       </div>
     </div>
     <VGrid
+      :key="gridVersion"
       style="min-height: 0; height: 164px; width: 100%"
       :theme="dark ? 'darkCompact' : 'compact'"
       :columns="visibleColumns"
       :source="rows"
       :row-size="36"
       :apply-on-close="true"
+      @beforeedit="applyEdit"
       @afteredit="edited"
     />
 

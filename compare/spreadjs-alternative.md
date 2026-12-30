@@ -54,7 +54,7 @@ A hotel sets aside 30 rooms for a conference. Guests have booked 22. Holding two
   <RoomRelease :dark="isDark" />
 </ClientOnly>
 
-**Reset example** restores the starting quantities and reserve. Only Release is editable in the grid. Leaving the cell commits the edit. Press Escape to cancel it. A blank means the desk has yet to decide. Zero explicitly keeps all remaining rooms. Try both in B-14. Neither the preview nor the download sends data to a service.
+**Reset example** discards unfinished typing and restores the starting quantities and reserve. Only Release is editable in the grid. Leaving the cell commits the edit. Press Escape to cancel it. A blank means the desk has yet to decide. Zero explicitly keeps all remaining rooms. Try both in B-14. Neither the preview nor the download sends data to a service.
 
 ### What changes when the planner edits Excel?
 
@@ -110,7 +110,7 @@ Capture one successful request and one rejection from your current application. 
 | --- | --- |
 | Bound rows | Map field names to `columns[].prop` and pass records to `source`. Use the block ID in requests even after sorting. |
 | Editable cells | Mark Block, Held and Booked read-only. Recreate any custom editors and check keyboard navigation, focus and [clipboard paste](/guide/clipboard). |
-| Edit events | Core updates the row on commit. The Vue component uses `afteredit` to refresh the limits and request preview. Reloading discards this local draft. |
+| Edit events | The Vue component commits single-cell edits in `beforeedit` so the row and its limits are current before a download. It refreshes the preview after range edits through `afteredit`. Reloading discards this local draft. |
 | Save and rejection | Have the service read current bookings and policy, validate the entire batch and commit in one transaction. Return the block ID and new limit on conflict. Keep the draft available for correction. |
 
 ### Can two desks save at once?
