@@ -8,7 +8,7 @@
           <p>{{ description }}</p>
           <ClientOnly>
             <Stepper
-              class="integration__steps"
+              class="landing-stepper"
               label="Getting started"
               orientation="vertical"
               :step="0"
@@ -97,6 +97,7 @@ import ProDocButton from '../../../pro/ProDocButton.vue';
 import FontAwesomeSvgIcon from './FontAwesomeSvgIcon.vue';
 import SharedCodePanel from './SharedCodePanel.vue';
 import '@revolist/ui/styles.css';
+import './landing-stepper.css';
 
 const props = withDefaults(
   defineProps<{
@@ -195,54 +196,6 @@ async function copyInstall(id: string, value: string) {
   font-size: 16px;
   line-height: 26px;
   color: var(--xl-muted, var(--rg-text-2));
-}
-/* Keep VitePress typography and list rules from changing the UI stepper. */
-.integration__copy :deep(.rv-stepper) {
-  --rv-ui-accent: var(--xl-accent-strong, var(--rg-green));
-  --rv-ui-text: var(--xl-text, var(--rg-text));
-  --rv-ui-text-muted: var(--xl-muted, var(--rg-text-2));
-  --rv-ui-surface: var(--xl-surface, var(--rg-bg));
-  --rv-ui-border-strong: var(--xl-line, var(--rg-border));
-  --rv-stepper-marker-size: 32px;
-  --rv-stepper-inset: 0px;
-}
-.integration__copy
-  :deep(.rv-stepper[data-orientation='vertical'] .rv-stepper-list > li > span) {
-  align-items: flex-start;
-  gap: 18px;
-}
-.integration__copy
-  :deep(.rv-stepper-list > li[data-state='upcoming'] .rv-stepper-number) {
-  background: var(--xl-surface, var(--rg-bg));
-  border-color: var(--xl-accent, var(--rg-font-green));
-  color: var(--xl-accent, var(--rg-font-green));
-}
-.integration__copy :deep(.rv-stepper-list > li:not(:last-child)::after) {
-  background: var(--xl-line, var(--rg-border));
-}
-.integration__copy :deep(.rv-stepper [data-part='title']) {
-  color: var(--xl-text, var(--rg-text));
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 32px;
-}
-.integration__copy :deep(.rv-stepper [data-part='description']) {
-  color: var(--xl-muted, var(--rg-text-2));
-  font-size: 14px;
-  line-height: 22px;
-}
-.integration__copy :deep(.rv-stepper-step-details) {
-  padding-inline-start: 50px !important;
-}
-
-.integration__copy :deep(.rv-stepper-list) {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.integration__copy :deep(.rv-stepper-list > li) {
-  list-style: none;
-  margin: 0;
 }
 .integration__install-steps {
   margin-top: 12px;

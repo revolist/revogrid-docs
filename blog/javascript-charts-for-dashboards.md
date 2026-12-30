@@ -54,16 +54,12 @@ head:
         "description": "Explore RevoGrid Charts through four dashboard questions: compare categories, track targets, reveal hierarchies, and spot patterns. Start standalone, then connect to Pivot.",
         "image": "https://rv-grid.com/blog/revogrid-charts/cover.png",
         "datePublished": "2026-10-15",
-        "dateModified": "2026-10-15",
+        "dateModified": "2026-12-26",
         "author": { "@type": "Organization", "name": "RevoGrid Team" },
         "publisher": { "@type": "Organization", "name": "RevoGrid", "url": "https://rv-grid.com/" },
         "mainEntityOfPage": { "@type": "WebPage", "@id": "https://rv-grid.com/blog/javascript-charts-for-dashboards" }
       }
 ---
-
-<!-- Publication dependency: the standalone Charts overview returned 404 on 2026-10-15.
-Verify both Charts guide links and licensed package availability before publishing.
-The local gallery establishes rendering, not released availability. -->
 
 # Meet RevoGrid Charts: JavaScript Charts for Your Next Dashboard
 
@@ -154,6 +150,35 @@ Themes, presentation settings and export help the result fit into the rest of th
   </a>
   <figcaption>The same combination chart in a dark theme. Actual local render with illustrative sample data.</figcaption>
 </figure>
+
+## Render a dashboard chart to SVG in Node.js
+
+For a static dashboard or scheduled report, generate the initial chart on a Node.js server. With licensed `@revolist/charts` 4.13.4 installed, save this as `render-revenue.mjs` and run `node render-revenue.mjs`:
+
+```js
+import { writeFile } from 'node:fs/promises';
+import { renderChartToSVG } from '@revolist/charts/server';
+
+const { svg } = await renderChartToSVG({
+  chartId: 'monthly-revenue',
+  chartType: 'line',
+  width: 800,
+  height: 400,
+  data: [
+    { month: 'Apr', revenue: 50 },
+    { month: 'Jun', revenue: 80 },
+  ],
+  mapping: {
+    category: { field: 'month' },
+    series: [{ field: 'revenue', label: 'Revenue' }],
+  },
+  presentation: { title: 'Monthly revenue' },
+});
+
+await writeFile('monthly-revenue.svg', svg, 'utf8');
+```
+
+Open the SVG to check the title and both month labels. Fetch or aggregate the rows before calling the server renderer. To make the initial SVG interactive after the page loads, pass the returned model to `hydrateChart` in the browser or use the matching React wrapper's `serverRender` prop. Use the native SVG renderer on Node.js. The server entry does not run custom renderers or fetch runtime data sources. See the [server rendering guide](https://pro.rv-grid.com/guides/charts/server-rendering/) for hydration and framework examples.
 
 ## Add context with notes, annotations and ranges
 

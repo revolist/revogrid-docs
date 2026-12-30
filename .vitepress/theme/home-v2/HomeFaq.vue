@@ -1,9 +1,14 @@
 <template>
-  <section class="rg-section rg-faq-section" :aria-labelledby="headingId">
+  <section
+    class="rg-section rg-faq-section"
+    :class="{ 'rg-faq-section--article': articleLayout }"
+    :aria-labelledby="headingId"
+  >
     <div class="rg-container">
-      <slot name="heading"
-        ><HomeSectionHeader :section="section" :title-id="headingId"
-      /></slot>
+      <slot name="heading">
+        <h2 v-if="articleLayout" :id="headingId">{{ section?.title }}</h2>
+        <HomeSectionHeader v-else :section="section" :title-id="headingId" />
+      </slot>
       <div class="rg-faq-list">
         <div
           v-for="(item, index) in section?.items"
@@ -49,6 +54,7 @@ const props = defineProps<{
   section?: HomeV2Record;
   answersAreHtml?: boolean;
   headingAnchor?: string;
+  articleLayout?: boolean;
 }>();
 
 const faqId = useId();
@@ -126,8 +132,21 @@ function toggleFaq(index: number) {
   max-width: 760px;
   margin: 0 auto;
 }
+.rg-faq-section--article {
+  padding: 0;
+}
+.rg-faq-section--article .rg-container {
+  max-width: none;
+  padding: 0;
+}
+.rg-faq-section--article .rg-faq-list {
+  max-width: none;
+}
 .rg-faq-item {
   border-bottom: 1px solid var(--rg-border, var(--vp-c-divider));
+}
+.rg-faq-section--article .rg-faq-item:last-child {
+  border-bottom: 0;
 }
 .rg-faq-item button {
   width: 100%;

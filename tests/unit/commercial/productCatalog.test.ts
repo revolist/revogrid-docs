@@ -69,7 +69,7 @@ test('preserves plan inheritance and feature ownership', () => {
   assert.equal(planIncludesFeature('open-source', 'charts'), false);
 });
 
-test('propagates stable, beta, and preview-capable statuses', () => {
+test('publishes the released product and feature statuses', () => {
   for (const productId of [
     'pivot',
     'kanban',
@@ -79,15 +79,12 @@ test('propagates stable, beta, and preview-capable statuses', () => {
   ] as const) {
     assert.equal(getProduct(productId).status, 'stable');
   }
-  assert.equal(getFeature('collaborative-editing')?.status, 'beta');
-  assert.equal(getFeature('revogrid-mcp')?.status, 'beta');
+  assert.equal(getFeature('collaborative-editing')?.status, 'stable');
+  assert.equal(getFeature('revogrid-mcp')?.status, 'stable');
 
-  const statuses: Array<'stable' | 'beta' | 'preview'> = [
-    'stable',
-    'beta',
-    'preview',
-  ];
-  assert.deepEqual(statuses, ['stable', 'beta', 'preview']);
+  assert.ok(
+    PRODUCT_CATALOG.features.every((feature) => feature.status !== 'beta'),
+  );
 });
 
 test('defines Kanban as a stable Pro Advanced product and offer', () => {

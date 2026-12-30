@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
+import { Badge as UiBadge, Button as UiButton } from '@revolist/ui/vue';
+import '@revolist/ui/styles.css';
 
 const selected = ref('all');
 const workflows = [
@@ -10,6 +12,18 @@ const workflows = [
   { id: 'material', label: 'Material UI app' },
 ];
 const libraries = [
+  {
+    id: 'revogrid',
+    name: 'RevoGrid Charts',
+    tag: 'Standalone → Pivot',
+    license: 'Commercial',
+    groups: ['reporting'],
+    color: '#6554c0',
+    fit: 'Start with charts, then connect configurable reports.',
+    boundary: 'Public React component with a licensed chart engine.',
+    demo: '/charts/#chart-gallery',
+    action: 'Switch chart types in the live gallery.',
+  },
   {
     id: 'recharts',
     name: 'Recharts',
@@ -82,18 +96,6 @@ const libraries = [
     demo: 'https://mui.com/x/react-charts/overview/',
     action: 'Explore live examples and their React source.',
   },
-  {
-    id: 'revogrid',
-    name: 'RevoGrid Charts',
-    tag: 'Standalone → Pivot',
-    license: 'Commercial',
-    groups: ['reporting'],
-    color: '#6554c0',
-    fit: 'Start with charts, then connect configurable reports.',
-    boundary: 'Public React component with a licensed chart engine.',
-    demo: '/charts/#chart-gallery',
-    action: 'Switch chart types in the live gallery.',
-  },
 ];
 const shortlist = computed(() =>
   libraries.filter(
@@ -107,33 +109,33 @@ const shortlist = computed(() =>
     class="blog-demo-card library-chooser"
     aria-label="Interactive React chart library shortlist"
   >
-    <p class="chooser-eyebrow">START WITH YOUR WORKFLOW</p>
     <p class="chooser-title">What are you building?</p>
     <div
       class="chooser-filters"
       role="group"
       aria-label="Dashboard requirements"
     >
-      <button
+      <UiButton
         v-for="workflow in workflows"
         :key="workflow.id"
         type="button"
+        size="compact"
+        :variant="selected === workflow.id ? 'primary' : 'secondary'"
         :aria-pressed="selected === workflow.id"
         @click="selected = workflow.id"
       >
         {{ workflow.label }}
-      </button>
+      </UiButton>
     </div>
     <p class="chooser-count" role="status">
       {{ shortlist.length }}
-      {{ shortlist.length === 1 ? 'candidate' : 'candidates' }} to evaluate ·
-      editorial shortlist, not a capability limit
+      {{ shortlist.length === 1 ? 'library' : 'libraries' }}
     </p>
     <div class="chooser-grid">
       <article
         v-for="library in shortlist"
         :key="library.id"
-        class="library-card"
+        class="rv-panel library-card"
         :style="{ '--library-accent': library.color }"
       >
         <div class="card-heading">
@@ -184,17 +186,25 @@ const shortlist = computed(() =>
           <span>{{ library.tag }}</span>
         </div>
         <h3>{{ library.name }}</h3>
-        <p class="card-license">{{ library.license }}</p>
+        <UiBadge class-name="card-license" variant="neutral">{{
+          library.license
+        }}</UiBadge>
         <p>{{ library.fit }}</p>
         <p class="card-boundary">
           <strong>Plan for:</strong> {{ library.boundary }}
         </p>
-        <a :href="`#${library.id}`">Read the evaluation →</a>
-        <a
-          :href="library.demo"
-          :aria-label="`Explore ${library.name} interactive examples`"
-          >Interactive examples ↗</a
-        >
+        <div class="card-actions">
+          <a class="rv-btn rv-btn-link" :href="`#${library.id}`">
+            Read the evaluation →
+          </a>
+          <a
+            class="rv-btn rv-btn-link"
+            :href="library.demo"
+            :aria-label="`Explore ${library.name} interactive examples`"
+          >
+            Interactive examples {{ library.demo.startsWith('/') ? '→' : '↗' }}
+          </a>
+        </div>
         <p class="card-task">{{ library.action }}</p>
       </article>
     </div>
@@ -206,13 +216,6 @@ const shortlist = computed(() =>
   margin: 28px 0;
   padding: 24px;
 }
-.chooser-eyebrow {
-  margin: 0 !important;
-  color: var(--vp-c-brand-1);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
 .chooser-title {
   margin: 8px 0 16px !important;
   font-size: 24px;
@@ -223,26 +226,6 @@ const shortlist = computed(() =>
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.chooser-filters button {
-  padding: 7px 12px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 20px;
-  background: var(--vp-c-bg);
-  color: var(--vp-c-text-1);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-.chooser-filters button[aria-pressed='true'] {
-  background: #087348;
-  color: #fff;
-  border-color: #087348;
-}
-.chooser-filters button:focus-visible,
-.library-card a:focus-visible {
-  outline: 2px solid var(--vp-c-brand-1);
-  outline-offset: 4px;
 }
 .chooser-count {
   color: var(--vp-c-text-2);
@@ -257,9 +240,6 @@ const shortlist = computed(() =>
 .library-card {
   min-width: 0;
   padding: 20px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
 }
 .card-heading {
   display: flex;
@@ -284,18 +264,14 @@ const shortlist = computed(() =>
   font-size: 13px;
   line-height: 1.7;
 }
-.library-card .card-license {
-  margin: 0 0 12px;
-  color: var(--vp-c-text-2);
-  font-size: 11px;
-}
 .card-boundary {
   color: var(--vp-c-text-2);
 }
-.library-card a {
-  display: block;
-  margin-top: 10px;
-  font-size: 13px;
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  margin-top: 12px;
 }
 .library-card .card-task {
   color: var(--vp-c-text-2);

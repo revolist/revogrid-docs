@@ -13,7 +13,7 @@
     "@mui/material": "9.6.0",
     "@mui/system": "9.6.0",
     "@mui/x-data-grid-premium": "9.19.0",
-    "@revolist/revogrid": "4.34.0",
+    "@revolist/revogrid": "4.35.0",
     "@slickgrid-universal/excel-export": "11.2.0",
     "@slickgrid-universal/vanilla-bundle": "11.2.0",
     "@stencil/core": "4.43.5",

@@ -424,11 +424,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       };
     }
 
-    prepareBlogFrontmatter(
+    const articleModified = prepareBlogFrontmatter(
       frontmatter,
       pageData.relativePath,
       canonicalSiteUrl,
     );
+    if (articleModified && frontmatter.lastUpdated !== false) {
+      // VitePress uses PageData.lastUpdated for sitemap lastmod.
+      pageData.lastUpdated = Date.parse(articleModified);
+    }
 
     if (!isArchiveBuild) {
       return;
@@ -581,6 +585,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           title: 'Legal',
           links: [
             {
+              link: '/trust-center',
+              text: 'Trust Center',
+            },
+            {
               link: '/pro/policies/license',
               text: 'License',
             },
@@ -726,8 +734,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               '@revolist/gantt',
               '@revolist/kanban',
               '@revolist/pivot',
+              '@revolist/pivot/headless',
               ...(useLocalScheduler ? [] : ['@revolist/scheduler']),
             ]),
+        '@revolist/ui/html-controls',
+        '@revolist/ui/preact',
+        '@revolist/ui/segmented-switch/index',
         '@braintree/sanitize-url',
         'dayjs',
         'debug',
@@ -820,6 +832,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ? [
         '_research/**',
         'examples/**',
+        '.agents/**',
         'tests/**',
         '**/test-results/**',
         '**/playwright-report/**',
@@ -837,6 +850,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     : [
         '_research/**',
         'examples/**',
+        '.agents/**',
         'tests/**',
         '**/test-results/**',
         '**/playwright-report/**',

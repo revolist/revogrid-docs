@@ -258,7 +258,7 @@ const DEMO_PAGE_CONTENT = {
   excel: {
     title: 'Collaboration Demo',
     description:
-      'Edit formulas, validation, formatting, presence, and Excel files in a spreadsheet workspace.',
+      'Edit cells and formulas, validate input, format data and export XLSX. Collaborator presence and remote edits are simulated (no multi-user server).',
     implementationUrl:
       'https://github.com/revolist/revogrid-demos/blob/main/pro-excel/src/excel.vue',
     featureBadges: [
@@ -267,10 +267,13 @@ const DEMO_PAGE_CONTENT = {
         source: 'RevoGrid Pro workbook configuration',
       },
       {
-        label: 'Excel import and export',
-        source: 'Excel import/export plugin',
+        label: 'Excel export',
+        source: 'ExportExcelPlugin',
       },
-      { label: 'Presence', source: 'Shared spreadsheet presence model' },
+      {
+        label: 'Simulated presence',
+        source: 'CollaborativePresencePlugin + local scenario',
+      },
     ],
   },
   'excel-workbook': {
@@ -304,11 +307,11 @@ const DEMO_PAGE_CONTENT = {
       href: '/blog/interactive-pivot-charts-javascript',
     },
     description:
-      'Filter a 20,000-row synthetic sales dataset and explore three linked charts above a Pivot report.',
+      'Filter a synthetic dataset of over 20,000 sales lines and explore three linked charts and a Pivot report.',
     implementationUrl:
       'https://github.com/revolist/pivot/blob/main/src/charts-dashboard.vue',
     featureBadges: [
-      { label: 'Linked charts', source: 'PivotChartsPlugin + mountPivotChart' },
+      { label: 'Linked charts', source: 'PivotChartsPlugin.createChart' },
       { label: 'Shared filters', source: 'PivotConfig + filtered source rows' },
     ],
   },
@@ -316,7 +319,7 @@ const DEMO_PAGE_CONTENT = {
     title: 'Financial Reporting',
     description: 'Meridian Group reports.',
     implementationUrl:
-      'https://github.com/revolist/revogrid-docs/tree/2801e710d1f207710fcc210bb75781004c0a4524/.vitepress/theme/components/financial-reporting',
+      'https://github.com/revolist/revogrid-docs/tree/7202aa909b7414cf01a25c9af843f0f671015f0e/.vitepress/theme/components/financial-reporting',
     featureBadges: [
       {
         label: 'Financial statements',
@@ -398,6 +401,39 @@ const DEMO_PAGE_CONTENT = {
       { label: 'Context menus', source: 'ContextMenuPlugin' },
       { label: 'Calendars', source: 'GanttPlugin + ganttCalendars' },
       { label: 'Undo / redo', source: 'HistoryPlugin' },
+    ],
+  },
+  'gantt-erp': {
+    title: PRODUCT_CATALOG.demos['gantt-erp'].title,
+    description:
+      'Track work orders, find scheduling conflicts, and review production commitments.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-advanced-gantt/src/use-cases/erp',
+    featureBadges: [
+      { label: 'Gantt timeline', source: 'GanttPlugin' },
+      { label: 'Schedule conflicts', source: 'ERP conflict diagnostics' },
+    ],
+  },
+  'gantt-resource-planning': {
+    title: PRODUCT_CATALOG.demos['gantt-resource-planning'].title,
+    description:
+      'Compare team workloads with capacity and try leveling resource assignments.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-advanced-gantt/src/use-cases/resource-planning',
+    featureBadges: [
+      { label: 'Gantt timeline', source: 'GanttPlugin' },
+      { label: 'Resource leveling', source: 'Resource planning workspace' },
+    ],
+  },
+  'gantt-professional-services': {
+    title: PRODUCT_CATALOG.demos['gantt-professional-services'].title,
+    description:
+      'Schedule client delivery, review consultant capacity, and investigate staffing conflicts.',
+    implementationUrl:
+      'https://github.com/revolist/revogrid-demos/tree/main/pro-advanced-gantt/src/use-cases/professional-services',
+    featureBadges: [
+      { label: 'Gantt timeline', source: 'GanttPlugin' },
+      { label: 'Consultant capacity', source: 'Delivery capacity grid' },
     ],
   },
   'construction-operations': {

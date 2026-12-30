@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
+import { Button as UiButton, Checkbox as UiCheckbox } from '@revolist/ui/react';
+import '@revolist/ui/styles.css';
 import { PivotChart, type PivotChartOptions } from '@revolist/pivot/react';
 import {
   createPivotChartsRenderer,
@@ -17,6 +19,10 @@ import '@revolist/pivot/styles.css';
 
 const plugins = [PivotPlugin, PivotChartsPlugin];
 const chartConfig = { renderer: createPivotChartsRenderer() };
+const reportDimensions = pivotConfig.dimensions?.map((field) => ({
+  ...field,
+  size: field.prop === 'revenue' ? 148 : 176,
+}));
 const options: PivotChartOptions = {
   chartType: 'groupedColumn',
   linked: true,
@@ -47,6 +53,7 @@ export function SalesPivotChart({ dark }: { dark: boolean }) {
   const pivot = useMemo(
     () => ({
       ...pivotConfig,
+      dimensions: reportDimensions,
       filterSelections: february ? { month: ['Feb'] } : {},
     }),
     [february],
@@ -148,33 +155,38 @@ export function SalesPivotChart({ dark }: { dark: boolean }) {
       aria-label="React sales Pivot Charts"
     >
       <div className="pivot-actions">
-        <button
+        <UiButton
+          size="compact"
+          variant="secondary"
           disabled={!ready || busy || !path.length}
           onClick={() => act('reset')}
         >
           All regions
-        </button>
-        <button
+        </UiButton>
+        <UiButton
+          size="compact"
           disabled={!ready || busy || path[0] === 'Europe'}
           onClick={() => act('europe')}
         >
           Explore Europe
-        </button>
-        <label>
-          <input
-            type="checkbox"
-            checked={february}
-            disabled={!ready || busy}
-            onChange={(e) => {
-              setFebruary(e.target.checked);
-              track('demo_action');
-            }}
-          />{' '}
-          February only
-        </label>
-        <button disabled={!ready || busy} onClick={() => act('export')}>
+        </UiButton>
+        <UiCheckbox
+          label="February only"
+          checked={february}
+          disabled={!ready || busy}
+          onChange={(checked) => {
+            setFebruary(checked);
+            track('demo_action');
+          }}
+        />
+        <UiButton
+          size="compact"
+          variant="secondary"
+          disabled={!ready || busy}
+          onClick={() => act('export')}
+        >
           Export chart CSV
-        </button>
+        </UiButton>
       </div>
       <p aria-live="polite">{['All regions', ...path].join(' / ')}</p>
       {error && <p role="alert">{error}</p>}

@@ -2,7 +2,7 @@
 title: What Is a Pivot Table?
 description: Learn what pivot tables are, how rows, columns, values, filters, and aggregations work, and how RevoGrid Pivot supports embedded analytics in web apps.
 date: 2026-05-25
-dateModified: 2026-12-06
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Pivot
 tags:
@@ -208,8 +208,10 @@ RevoGrid Pivot supports:
 - Nested row and column groups.
 - Subtotals, grand totals, and custom total labels.
 - Heatmap cells and custom cell rendering.
-- Drill-down and persisted pivot state.
-- Excel and CSV export for report workflows.
+- Drill-down, saved layouts, and [portable report definitions](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications/).
+- [Exact calendar comparisons](/blog/javascript-pivot-calculations#Compare-exact-calendar-months-when-data-has-gaps) for local V2 reports.
+- Linked [Pivot Charts](/blog/interactive-pivot-charts-javascript) for exploring an aggregated report.
+- Excel and CSV export for the loaded report, with a [complete filtered export](https://pro.rv-grid.com/guides/pivot/server-side/complete-export/) for compatible server adapters.
 - Client-side pivoting for responsive in-browser analysis.
 - Server-side pivot models for larger or remote datasets.
 
@@ -221,7 +223,7 @@ That is what RevoGrid Pivot is designed for.
 
 Try the [RevoGrid Pivot demo](/demo/pivot) to see how pivot analytics can work inside a web app.
 
-Evaluate the framework-specific Pivot Table Component for [React](/pivot/react-pivot-table), [Vue](/pivot/vue-pivot-table), [Angular](/pivot/angular-pivot-table), or [JavaScript/TypeScript](/pivot/javascript-pivot-table). React developers who want the complete runnable walkthrough can continue with [How to Build a React Pivot Table for Large Datasets](/blog/react-pivot-table-large-datasets).
+Evaluate the framework-specific Pivot Table Component for [React](/pivot/react-pivot-table), [Vue](/pivot/vue-pivot-table), [Angular](/pivot/angular-pivot-table), or [JavaScript/TypeScript](/pivot/javascript-pivot-table). React developers who want the complete runnable walkthrough can continue with [How to Build a React Pivot Table for Large Datasets](/blog/react-pivot-table-large-datasets). Developers who want to own their own aggregation model can also [build a custom JavaScript pivot grid](/blog/build-pivot-grid) and compare it with the ready-made Pivot engine.
 
 ## The Short Version
 

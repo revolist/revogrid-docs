@@ -13,12 +13,18 @@
       <h2 id="excel-final-title">{{ content.title }}</h2>
       <p>{{ content.description }}</p>
       <div class="excel-actions excel-actions--center">
-        <ProDocButton :href="content.primary.href" arrow>{{
-          content.primary.label
-        }}</ProDocButton>
-        <a class="excel-text-link" :href="content.secondary.href">{{
-          content.secondary.label
-        }}</a>
+        <ProDocButton
+          :href="content.primary.href"
+          data-excel-cta="excel_footer_workbook"
+          arrow
+          >{{ content.primary.label }}</ProDocButton
+        >
+        <a
+          class="excel-text-link"
+          :href="content.secondary.href"
+          data-excel-cta="excel_footer_documentation"
+          >{{ content.secondary.label }}</a
+        >
       </div>
       <small>{{ content.footnote }}</small>
     </div>

@@ -108,16 +108,6 @@
   background-color: var(--revo-grid-header-focused-bg);
 }
 
-.fr-app--full,
-.fr-app:fullscreen {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  height: 100dvh;
-  min-height: 0;
-  width: 100%;
-}
-
 .fr-app *,
 .fr-app *::before,
 .fr-app *::after {
@@ -191,10 +181,6 @@
 .fr-header-actions {
   justify-content: flex-end;
 }
-.fr-header-actions .rv-btn-icon {
-  width: 36px;
-  padding-inline: 0;
-}
 .financial-reporting-page .workbench-header-title-row h1 {
   white-space: nowrap;
 }
@@ -212,11 +198,9 @@
   background: var(--fr-surface);
   overflow: hidden;
 }
-.fr-header-actions,
 .fr-actions {
   gap: 7px;
 }
-.fr-header-actions .fa-svg-icon,
 .fr-actions .fa-svg-icon {
   display: inline-flex;
   height: 12px;
@@ -723,26 +707,6 @@
   flex: 1 1 0;
   min-height: 0;
 }
-.fr-built {
-  display: flex;
-  flex: none;
-  justify-content: space-between;
-  gap: 12px;
-  background: var(--fr-accent-soft);
-  padding: 10px 24px;
-  border-bottom: 1px solid var(--fr-line);
-}
-.fr-built p {
-  max-width: 72ch;
-  font-size: 12px;
-  margin-top: 4px;
-}
-.fr-built-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: center;
-  gap: 5px 12px;
-}
 @media (max-width: 900px) {
   .fr-app-header {
     flex-wrap: wrap;
@@ -773,9 +737,6 @@
     white-space: nowrap;
     overflow-x: auto;
   }
-  .fr-built {
-    display: grid;
-  }
 }
 
 .fr-grid-area revo-grid {
@@ -789,14 +750,14 @@
   color: var(--fr-accent);
 }
 
-.financial-reporting-page .fr-app:not(.fr-app--full, :fullscreen) {
+.financial-reporting-page .fr-app {
   height: 100%;
   min-height: 0;
   padding: 0;
 }
 
 @media (max-width: 700px) {
-  .financial-reporting-page .fr-app:not(.fr-app--full, :fullscreen) {
+  .financial-reporting-page .fr-app {
     height: max(560px, calc(100dvh - var(--vp-nav-height, 64px) - 184px));
   }
   .financial-reporting-page .fr-report-card {
@@ -1003,27 +964,6 @@
   flex: none;
   padding-block: 4px;
   font-variant-numeric: tabular-nums;
-}
-.fr-built {
-  position: absolute;
-  inset: 40px 0 0 auto;
-  z-index: 9;
-  width: min(432px, 100%);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  overflow: auto;
-  padding: 16px;
-  background: var(--fr-surface);
-  border-inline-start: 1px solid var(--fr-line);
-  box-shadow: -8px 0 24px #12182118;
-}
-.fr-built-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding-bottom: 12px;
 }
 
 .fr-account-trend {

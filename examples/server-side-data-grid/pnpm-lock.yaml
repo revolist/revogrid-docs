@@ -12,8 +12,8 @@ importers:
         specifier: npm:@revolist/pivot-trial@4.13.4
         version: '@revolist/pivot-trial@4.13.4(@angular/core@22.3.0(rxjs@7.8.2))(react@19.3.1)(vue@3.5.46(typescript@5.9.3))'
       '@revolist/revogrid':
-        specifier: 4.34.0
-        version: 4.34.0
+        specifier: 4.35.0
+        version: 4.35.0
       '@revolist/revogrid-pro':
         specifier: npm:@revolist/rv-pro-trial@4.13.4
         version: '@revolist/rv-pro-trial@4.13.4'
@@ -242,8 +242,8 @@ packages:
       react: '>=18'
       vue: ^3.5.0
 
-  '@revolist/revogrid@4.34.0':
-    resolution: {integrity: sha512-KipxCK9uxVZw7yfKPOLt2v8qPlAIQemkll+KZqDIalWV2T4KjNJhn+PonInTNsyUncaeaEkV7Dl5Pr41VLMJ5Q==}
+  '@revolist/revogrid@4.35.0':
+    resolution: {integrity: sha512-xjqigrqUcuDGh0CDcIkclMSVbzPM4Y1Mih1VfPSJxjNonbPR0OPGhL2uuc5SRteIZr2Bcct/M+TQUxPMTm9PWw==}
 
   '@revolist/rv-pro-trial@4.13.4':
     resolution: {integrity: sha512-qdHuN3xl7buVxsRNxZsoYcdv9DuK1DnsODSNTCOjdFjRHX32KdlLqk7vUthebVjGOpRuQQvpL9gkDAyvcuF3ng==, tarball: https://trial.rv-grid.com/@revolist/rv-pro-trial/-/dafabdc1d56c67e49a380bb6d0e8aa94faaf342e}
@@ -827,9 +827,9 @@ snapshots:
       '@parcel/watcher-win32-x64': 2.6.0
     optional: true
 
-  '@revolist/charts-trial@4.13.4(@revolist/revogrid@4.34.0)':
+  '@revolist/charts-trial@4.13.4(@revolist/revogrid@4.35.0)':
     dependencies:
-      '@revolist/revogrid': 4.34.0
+      '@revolist/revogrid': 4.35.0
       '@tanstack/query-core': 5.104.5
       d3-shape: 3.2.0
       fflate: 0.8.3
@@ -844,8 +844,8 @@ snapshots:
     dependencies:
       '@angular/core': 22.3.0(rxjs@7.8.2)
       '@fortawesome/fontawesome-free': 7.3.1
-      '@revolist/charts-trial': 4.13.4(@revolist/revogrid@4.34.0)
-      '@revolist/revogrid': 4.34.0
+      '@revolist/charts-trial': 4.13.4(@revolist/revogrid@4.35.0)
+      '@revolist/revogrid': 4.35.0
       '@revolist/rv-pro-trial': 4.13.4
       '@tanstack/query-core': 5.104.5
       fflate: 0.8.3
@@ -857,12 +857,12 @@ snapshots:
       - preact-render-to-string
       - utf-8-validate
 
-  '@revolist/revogrid@4.34.0': {}
+  '@revolist/revogrid@4.35.0': {}
 
   '@revolist/rv-pro-trial@4.13.4':
     dependencies:
       '@formulajs/formulajs': 4.6.1
-      '@revolist/revogrid': 4.34.0
+      '@revolist/revogrid': 4.35.0
       fflate: 0.8.3
       write-excel-file: 4.1.1
 

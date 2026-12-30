@@ -1,0 +1,92 @@
+---
+title: "Build an Editable Next.js Data Table with RevoGrid and SQLite"
+description: "Build a Next.js App Router table with row validation, Save and Cancel controls, and a SQLite version check that preserves drafts after a conflict."
+---
+
+# Build an Editable Next.js Data Table with RevoGrid and SQLite
+
+Change an order quantity from 12 to 15 and press Enter. Should the warehouse see the new quantity immediately? In this editor, Enter finishes the cell edit. **Save row** sends the entire order line to the server. That gives the user a chance to check the price and status before committing all three changes together.
+
+We’ll use RevoGrid Core for editing, a Next.js App Router Route Handler for saving and SQLite for persistence. The important part is what happens when two people edit the same order.
+
+## Run the order editor locally
+
+[Download the Next.js starter](/downloads/nextjs-editable-data-table.zip), extract it and open the `nextjs-editable-data-table` directory. With Node 24.13 or later and pnpm installed, run these commands.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm seed
+pnpm build
+pnpm start
+```
+
+Open [the local editor](http://127.0.0.1:49302). Select OL-0001, change Quantity to 15, press Enter and click **Save row**. A hard reload should show quantity 15 and version 2. Running `pnpm seed` again resets the sample database.
+
+The starter uses a fixed demo workspace with 20 synthetic orders and no login. For a public application, add authentication and derive workspace access on the server.
+
+## Load RevoGrid in a Client Component
+
+Read the initial rows in `app/page.tsx` and pass plain objects to the client. SQLite driver records in this starter have null prototypes, so the store converts them before passing them to React.
+
+A Client Component can still be prerendered. To keep browser-dependent grid imports out of that step, load the editor dynamically inside `app/OrdersClient.tsx`. Here’s the essential part of the component.
+
+```tsx
+'use client'
+
+import dynamic from 'next/dynamic'
+import type { OrderLine } from '../shared/order-model'
+
+const OrdersGrid = dynamic(() => import('./OrdersGrid'), {
+  ssr: false,
+  loading: () => <div role="status">Loading orders…</div>,
+})
+
+export default function OrdersClient({
+  initialRows,
+}: { initialRows: OrderLine[] }) {
+  return <OrdersGrid initialRows={initialRows} demoActions={false} />
+}
+```
+
+The page heading can render on the server while the editor loads. Define the columns and [RevoGrid edit handlers](https://rv-grid.com/guide/events-guide) inside `OrdersGrid`.
+
+## Keep drafts separate from saved rows
+
+Store the last server-confirmed record and an independent editable copy for each order ID. Sharing a mutable object between them would let an edit overwrite the very value Cancel needs to restore.
+
+Keep the active cell’s text intact until the user presses Enter or Escape. While that editor is open, ask the user to finish the cell before saving. Otherwise the request might contain 12 while the input already shows 15.
+
+Validate the complete draft before enabling Save. A blank price is particularly easy to mishandle because `Number('')` returns zero, and this application allows free items.
+
+```ts
+function parseInteger(raw: string, min: number, max: number) {
+  const text = raw.trim()
+  if (!/^\d+$/.test(text)) return null
+  const n = Number(text)
+  return Number.isSafeInteger(n) && n >= min && n <= max ? n : null
+}
+```
+
+Use bounds of 1 through 9,999 for quantity and 0 through 99,999,999 for price in cents. Identify the affected field in the error message. **Cancel changes** restores only the selected row and leaves other drafts alone.
+
+## Catch conflicting saves in SQLite
+
+Send a `PATCH` request with the editable fields and the row’s last confirmed version. Lock that row during the request and associate the response with its ID, even if the user selects another order.
+
+The Route Handler checks access and validates the fields again. Bind the values to a single conditional update so another writer can’t slip between a separate version check and the write.
+
+```sql
+UPDATE order_lines
+SET sku = :sku, quantity = :quantity,
+    unitPriceCents = :unitPriceCents, status = :status,
+    version = version + 1
+WHERE workspace = :trustedWorkspaceId
+  AND id = :id AND version = :expectedVersion
+RETURNING id, sku, quantity, unitPriceCents, status, version;
+```
+
+On success, update both copies from the returned row. If nothing matched, check whether the order is still accessible. A newer accessible record means a conflict. Keep the draft available for review.
+
+## Try a conflicting edit
+
+Open OL-0003 in two tabs at version 4. In the first, save quantity 9 and status `confirmed`. In the second, try saving quantity 8. Choose **Reapply my changed fields**. You should see an unsaved quantity of 8 alongside the first tab’s confirmed status. Review that combination before saving again.

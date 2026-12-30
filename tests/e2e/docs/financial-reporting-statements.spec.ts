@@ -6,6 +6,7 @@ import {
   withReportPopover,
 } from './financial-reporting-ui';
 import { expect, test, type Page } from '@playwright/test';
+import { assertFinancialWorkbookReconciles } from './financial-reporting-export-assertions';
 import { readSheet } from 'read-excel-file/node';
 import ExcelJS from 'exceljs';
 import type {} from '@revolist/revogrid';
@@ -93,6 +94,52 @@ test('income statement opens with period groups and ordered hierarchy', async ({
     .getByRole('button', { name: 'Expand Product Revenue' })
     .click();
   await expect(subscriptions).toBeVisible();
+});
+
+test('Profit & Loss recycles rows and columns while keeping accounts aligned', async ({
+  page,
+}) => {
+  await open(page, 'profit-loss');
+  const sheet = grid(page);
+  const revenue = sheet.getByText('Revenue', { exact: true });
+  const margin = sheet.getByRole('gridcell', { name: 'Net Margin %' });
+  await expect(revenue).toBeInViewport();
+  await expect(margin).toHaveCount(0);
+
+  await sheet.locator('.fr-number-cell').first().hover();
+  await page.mouse.wheel(0, 1000);
+  await expect(margin).toBeInViewport();
+  await expect(revenue).toHaveCount(0);
+  const row = await margin.getAttribute('data-rgrow');
+  const value = sheet.locator(
+    `.fr-number-cell[data-rgrow="${row}"][data-rgcol="0"]`,
+  );
+  await expect(value).toBeInViewport();
+  const accountTop = await margin.evaluate(
+    (el) => el.getBoundingClientRect().top,
+  );
+  expect(await value.evaluate((el) => el.getBoundingClientRect().top)).toBe(
+    accountTop,
+  );
+
+  await page.mouse.wheel(0, -1000);
+  await expect(revenue).toBeInViewport();
+  await selectDropdown(dropdown(page, 'Reporting period'), 'Monthly');
+  const january = sheet.locator(
+    '.fr-number-cell[data-rgrow="0"][data-rgcol="0"]',
+  );
+  const december = sheet.locator(
+    '.fr-number-cell[data-rgrow="0"][data-rgcol="47"]',
+  );
+  await expect(january).toBeInViewport();
+  await expect(december).toHaveCount(0);
+  await january.hover();
+  await page.mouse.wheel(5000, 0);
+  await expect(december).toBeInViewport();
+  await expect(january).toHaveCount(0);
+  await expect(revenue).toBeInViewport();
+  await page.mouse.wheel(-5000, 0);
+  await expect(january).toBeInViewport();
 });
 
 test('the variance bridge follows the selected subtotal and displays exact bridge values', async ({
@@ -688,9 +735,68 @@ test('financial workbook includes five worksheets with numeric amounts', async (
   );
   expect(details[0]).toContain('Reporting amount (EUR)');
   expect(typeof details[1][9]).toBe('number');
+  const sourcePostings = model.ledger({ currency: 'EUR' });
+  assertFinancialWorkbookReconciles(
+    profit,
+    balance,
+    cash,
+    comparison,
+    details,
+    sourcePostings,
+  );
+  // A balanced pair can disappear without changing any tested P&L leaf.
+  expect(() =>
+    assertFinancialWorkbookReconciles(
+      profit,
+      balance,
+      cash,
+      comparison,
+      [details[0], ...details.slice(3)],
+      sourcePostings,
+    ),
+  ).toThrow('Complete source posting scope');
+  // A non-revenue line corrupted in the file must fail the posting oracle.
+  const corruptedProfit = profit.map((row) =>
+    row[0] === 'Legal' ? [row[0], Number(row[1]) + 0.01, ...row.slice(2)] : row,
+  );
+  expect(() =>
+    assertFinancialWorkbookReconciles(
+      corruptedProfit,
+      balance,
+      cash,
+      comparison,
+      details,
+      sourcePostings,
+    ),
+  ).toThrow('Q1 2026 Legal');
   const workbook = new ExcelJS.Workbook();
   await workbook.xlsx.readFile(path);
+  expect(workbook.worksheets.map((sheet) => sheet.name)).toEqual([
+    'Profit & Loss',
+    'Balance Sheet',
+    'Cash Flow',
+    'Budget Comparison',
+    'Supporting Details',
+  ]);
   const profitSheet = workbook.getWorksheet('Profit & Loss')!;
+  for (const sheet of workbook.worksheets.slice(0, 4)) {
+    sheet.eachRow((row, rowNumber) => {
+      if (rowNumber <= 2) return;
+      row.eachCell((cell, column) => {
+        if (column === 1 || typeof cell.value !== 'number') return;
+        const ratio = String(row.getCell(1).value).endsWith('Margin %');
+        const measure = (column - 2) % 4;
+        const format = ratio
+          ? measure <= 1
+            ? '0.00%'
+            : '0.00" pp"'
+          : measure === 3
+            ? '0.00%'
+            : '"EUR " #,##0.00';
+        expect(cell.numFmt, `${sheet.name} ${cell.address}`).toContain(format);
+      });
+    });
+  }
   expect(profitSheet.getColumn(2).width).toBeGreaterThanOrEqual(24);
   const subscriptionRow =
     profit.findIndex((row) => row[0] === 'Enterprise Subscriptions') + 1;

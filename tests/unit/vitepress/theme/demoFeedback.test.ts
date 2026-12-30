@@ -636,6 +636,29 @@ test('keeps typed verification choices centralized for all catalog demos', () =>
   );
 });
 
+test('financial reporting has real evaluation choices and implementation attribution without enabling its feedback button', () => {
+  const demo = PRODUCT_CATALOG.demos['financial-reporting'];
+  assert.equal(getDemoByPath('/demo/financial-reporting')?.id, demo.id);
+  const config = DEMO_FEEDBACK_DEMO_CONFIG[demo.id];
+  assert.deepEqual(config.verificationOptions.map(({ code }) => code), [
+    'statement_reconciliation',
+    'ledger_export',
+    'app_integration',
+    'core_pro_differences',
+    'pricing_licensing',
+  ]);
+  assert.equal(
+    getDemoFeedbackReadyBranch(demo).actions.find(
+      ({ code }) => code === 'view_documentation',
+    )?.href,
+    '/financial-reporting?source=demo-feedback&demo=financial-reporting',
+  );
+  assert.match(
+    readFileSync(new URL('../../../../demo/financial-reporting.md', import.meta.url), 'utf8'),
+    /^demoFeedbackButton: false$/m,
+  );
+});
+
 test('uses the practical compact question and six concise missing reasons', () => {
   assert.equal(DEMO_FEEDBACK_COPY.card.kicker, 'One quick follow-up');
   assert.equal(

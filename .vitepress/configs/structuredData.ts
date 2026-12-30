@@ -225,7 +225,15 @@ const softwareApplicationJsonLd = (
               'Custom cards, headers, editors, empty states, and themes',
               'JavaScript, TypeScript, React, Vue, Angular, and Svelte support',
             ]
-          : undefined,
+          : productId === 'revogrid' && relativePath === 'index.md'
+            ? [
+                'Row and column virtualization',
+                'Inline cell editing, sorting, filtering, and range selection',
+                'Custom cell renderers and editors',
+                'JavaScript, TypeScript, React, Vue, Angular, and Svelte support',
+                'MIT-licensed core with optional commercial Pro plugins',
+              ]
+            : undefined,
     author: {
       '@type': 'Organization',
       name: 'Revolist OU',

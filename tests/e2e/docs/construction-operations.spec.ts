@@ -9,11 +9,14 @@ test('opens the Construction Operations showcase and retains its filters when ch
 }) => {
   await page.goto('/demo/gantt');
   const nav = page.getByRole('complementary', { name: 'Demo examples' });
-  await nav.getByRole('button', { name: 'Showcases', exact: true }).click();
+  const ganttDemos = nav.locator('#demo-nav-group-gantt');
   await expect(
-    nav.getByRole('heading', { name: 'Gantt', level: 3 }),
+    nav.getByRole('button', { name: 'Gantt', exact: true }),
+  ).toHaveAttribute('aria-expanded', 'true');
+  await expect(
+    ganttDemos.getByRole('heading', { name: 'Showcases', level: 3 }),
   ).toBeVisible();
-  await nav
+  await ganttDemos
     .getByRole('link', { name: 'Construction Operations Advanced' })
     .click();
   await expect(

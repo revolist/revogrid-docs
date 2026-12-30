@@ -116,4 +116,5 @@ export function prepareBlogFrontmatter(
       `${frontmatter.pageClass || ''} blog-article-page`.trim().split(/\s+/),
     ),
   ].join(' ');
+  return metadata.modified;
 }

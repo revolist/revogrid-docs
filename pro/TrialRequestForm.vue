@@ -67,15 +67,23 @@
           </label>
           <label class="form-field form-field-wide" for="trialApplicationInfo">
             <span>
-              Tell us more about your application
+              {{
+                isTeamQuote
+                  ? 'Quote details'
+                  : 'Tell us more about your application'
+              }}
               <small v-if="isTrialRequest">(optional)</small>
             </span>
             <textarea
               id="trialApplicationInfo"
               v-model.trim="form.applicationInfo"
-              :rows="initialApplicationInfo ? 8 : undefined"
+              :rows="initialApplicationInfo ? 9 : undefined"
               :disabled="isSubmitting"
-              placeholder="Timeline, team size, frameworks, or modules you want to evaluate"
+              :placeholder="
+                isTeamQuote
+                  ? 'Plan, developer seats, billing country and purchase requirements'
+                  : 'Timeline, team size, frameworks, or modules you want to evaluate'
+              "
             ></textarea>
           </label>
         </div>
@@ -90,7 +98,8 @@
           />
           <span>
             I give my consent to the processing of my personal data for the
-            purpose of addressing this inquiry.
+            purpose of addressing this inquiry. We include the current page and,
+            if enabled in your cookie preferences, a limited referral category.
           </span>
         </label>
 
@@ -135,18 +144,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, useId } from 'vue';
+import { useData } from 'vitepress';
 import { VPButton } from 'vitepress/theme';
 import successIcon from '../.vitepress/theme/images/wcag.svg';
 import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics';
+import { createContactRequestPayload } from '../.vitepress/theme/leadAttribution';
+import {
+  currentLeadAttribution,
+  leadAnalyticsAllowed,
+  postLeadRequest,
+} from '../.vitepress/theme/leadAttributionBrowser';
 
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = (import.meta.env.VITE_API_URL || '').trim();
+const { page } = useData();
+const formLifecycle = useId();
 type RequestType = 'contact' | 'trial';
 type AnalyticsAction =
-  | 'started'
-  | 'validation_error'
-  | 'submitted'
-  | 'submit_failed';
+  'started' | 'validation_error' | 'submitted' | 'submit_failed';
 
 const requestLabels: Record<RequestType, string> = {
   contact: 'Contact request',
@@ -193,6 +208,7 @@ type TrialRequestPayload = {
 
 const emit = defineEmits<{
   (event: 'submit', formData: TrialRequestPayload): void;
+  (event: 'submitting', pending: boolean): void;
 }>();
 
 const formElement = ref<HTMLFormElement | null>(null);
@@ -210,6 +226,10 @@ const errorMessage = ref('');
 const hasStarted = ref(false);
 
 const isTrialRequest = computed(() => props.requestType === 'trial');
+const isTeamQuote = computed(
+  () =>
+    props.requestType === 'contact' && props.contactPurpose === 'team-quote',
+);
 const isFormValid = computed(() => {
   const hasRequiredName = isTrialRequest.value || Boolean(form.value.fullName);
   const hasRequiredCompany =
@@ -226,18 +246,27 @@ const pushAnalytics = (
   action: AnalyticsAction,
   properties: Record<string, string | number | boolean | undefined> = {},
 ) => {
+  if (!leadAnalyticsAllowed()) return;
   const event =
     props.requestType === 'trial' && action === 'submitted'
       ? 'trial_contact_submit'
       : `${props.requestType}_request_form_${action}`;
-  trackSiteAnalytics(event, {
-    request_type: props.requestType,
-    ...(props.demoId ? { demo_id: props.demoId } : {}),
-    ...(props.experimentVariant
-      ? { experiment_variant: props.experimentVariant }
-      : {}),
-    ...properties,
-  });
+  try {
+    trackSiteAnalytics(
+      event,
+      {
+        request_type: props.requestType,
+        ...(props.demoId ? { demo_id: props.demoId } : {}),
+        ...(props.experimentVariant
+          ? { experiment_variant: props.experimentVariant }
+          : {}),
+        ...properties,
+      },
+      `lead-form:${formLifecycle}:${event}:${JSON.stringify(properties)}`,
+    );
+  } catch {
+    // A measurement failure is not a failed inquiry.
+  }
 };
 
 const handleFormStart = () => {
@@ -263,7 +292,7 @@ const handleInvalid = (event: Event) => {
 };
 
 const handleSubmit = async () => {
-  if (isSubmitting.value) return;
+  if (isSubmitting.value || isSent.value) return;
 
   handleFormStart();
   if (!isFormValid.value) {
@@ -274,39 +303,49 @@ const handleSubmit = async () => {
   }
 
   errorMessage.value = '';
+  if (!API_URL) {
+    pushAnalytics('submit_failed');
+    errorMessage.value =
+      'We could not send the request. Please try again or email contact@revolist.eu.';
+    return;
+  }
   isSubmitting.value = true;
+  emit('submitting', true);
   const payload: TrialRequestPayload = {
     ...form.value,
     requestType: props.requestType,
-    requestLabel:
-      props.requestType === 'contact' && props.contactPurpose === 'team-quote'
-        ? 'Team quotation request'
-        : requestLabels[props.requestType],
+    requestLabel: isTeamQuote.value
+      ? 'Team quotation request'
+      : requestLabels[props.requestType],
   };
 
   try {
-    const response = await fetch(API_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(payload),
-    });
+    await postLeadRequest(
+      API_URL,
+      createContactRequestPayload(
+        payload,
+        currentLeadAttribution(
+          isTrialRequest.value
+            ? 'trial-contact-form'
+            : isTeamQuote.value
+              ? 'pricing-team-quote'
+              : 'contact-form',
+          page.value.relativePath,
+        ),
+      ),
+    );
 
-    if (!response.ok) {
-      throw new Error(response.statusText || 'Request failed');
-    }
-
+    isSent.value = true;
     emit('submit', payload);
     pushAnalytics('submitted');
-    isSent.value = true;
   } catch (error) {
     console.error('Error sending trial request:', error);
     pushAnalytics('submit_failed');
     errorMessage.value =
-      'We could not send the request. Please try again or email contact@revolist.eu.';
+      'We could not confirm receipt of your request. Retrying may send it twice. You can also email contact@revolist.eu.';
   } finally {
     isSubmitting.value = false;
+    emit('submitting', false);
   }
 };
 </script>

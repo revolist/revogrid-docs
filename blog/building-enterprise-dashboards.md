@@ -1550,6 +1550,8 @@ It is especially strong for:
 
 Start with a clear dashboard type, build the RevoGrid layer as the main investigation and action surface, then add KPI cards, charts, exports, validation, auditability, and Pro modules where the workflow requires them.
 
+If customers also need a printable statement, [compare JavaScript reporting libraries](/blog/best-javascript-reporting-libraries) and test whether a dashboard filter changes the amount on the bill.
+
 If your dashboard needs advanced filtering, remote data workflows, Excel operations, master-detail views, Pivot Table, Gantt, or Scheduler, review [RevoGrid Pro](/pro/) and compare available modules in the [feature table](/pro/feature-table).
 
 ::: tip Build faster with Pro

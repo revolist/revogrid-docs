@@ -50,12 +50,24 @@ Open **http://127.0.0.1:49303** to use the grid. The same server handles `POST /
 
 ### Try a paginated request
 
-With the starter running, paste this command into a second terminal. It asks for one order, sorted by total descending, across all customers or order IDs matching “Needle”.
+With the starter running, save the request below as `query.json`. It asks for one order, sorted by total descending, across all customers or order IDs matching “Needle”.
+
+```json
+{
+  "offset": 0,
+  "limit": 1,
+  "search": "Needle",
+  "sort": [{ "field": "totalCents", "order": "desc" }],
+  "filter": null
+}
+```
+
+Send the request from the directory containing `query.json`.
 
 ```sh
 curl -sS http://127.0.0.1:49303/api/orders/query \
   -H 'Content-Type: application/json' \
-  -d '{"offset":0,"limit":1,"search":"Needle","sort":[{"field":"totalCents","order":"desc"}],"filter":null}'
+  --data-binary @query.json
 ```
 
 ```json

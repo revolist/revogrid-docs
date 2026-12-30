@@ -83,7 +83,7 @@ There is no custom pager or request-generation/abort controller in this starter.
 imported from Pro, `@revolist/ui/styles.css` and the exported UI dropdown SCSS;
 Sass is included. Application CSS owns only layout.
 
-Tested versions: Node 24.22.1, Core 4.31.4, official Pro trial 4.0.6, Revo UI 4.0.6,
+The starter pins Core 4.35.0, the official Pro trial 4.13.4, Revo UI 4.13.4,
 Vite 8.3.5 and TypeScript 5.9.3. The trial entry produces a full-package chunk-size
 warning during the build; no size or performance claim is made by this tutorial.
 

@@ -1,0 +1,334 @@
+.trial-page {
+  --trial-width: 72rem;
+  --trial-muted: var(--vp-c-text-2);
+  --trial-accent: var(--rg-font-green);
+  --trial-surface: var(--rg-bg-2);
+  background: var(--vp-c-bg);
+}
+
+.dark .trial-page :deep(.shared-code-panel) {
+  border: 1px solid var(--rg-border-hover);
+}
+
+.trial-container {
+  width: min(var(--trial-width), calc(100% - 3rem));
+  margin-inline: auto;
+}
+
+.trial-page :is(a, button, summary):focus-visible {
+  outline: 2px solid var(--trial-accent);
+  outline-offset: 3px;
+}
+
+.trial-terms a,
+.trial-section a:not(.rg-btn),
+.trial-guide a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.trial-section {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(1.25rem, 5vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4rem);
+}
+
+.trial-section-heading h2 {
+  margin: 0;
+  color: var(--vp-c-text-1);
+  font-size: clamp(1.8rem, 4vw, 2.7rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.trial-section-heading p {
+  margin-top: 0.85rem;
+  color: var(--trial-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.trial-section-content {
+  display: grid;
+  min-width: 0;
+  gap: 0.85rem;
+  color: var(--trial-muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.trial-section-content p {
+  margin: 0;
+}
+
+.starter-section,
+.trial-support {
+  background: var(--trial-surface);
+}
+
+.starter-section,
+#trial-build {
+  scroll-margin-top: calc(var(--vp-nav-height) + 1rem);
+}
+
+.trial-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.trial-actions :deep(.rg-btn) {
+  min-height: 46px;
+}
+
+.trial-actions button :deep(.fa-svg-icon) {
+  width: 12px;
+  height: 12px;
+}
+
+.trial-page :not(pre) > code {
+  border-radius: 0.25rem;
+  padding: 0.12em 0.36em;
+  background: var(--vp-code-bg);
+  color: var(--vp-code-color);
+  font-size: var(--vp-code-font-size);
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+}
+
+.trial-build-notice,
+.trial-form-panel,
+.trial-page :deep(.trial-example) {
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 12px;
+  background: var(--vp-c-bg);
+}
+
+.trial-page :deep(.trial-example) {
+  padding-inline: 1rem;
+  --rv-configurator-text: var(--vp-c-text-1);
+  --rv-configurator-accent-text: var(--trial-accent);
+}
+
+.trial-page :deep(.trial-example > summary) {
+  min-height: 46px;
+  font-size: 0.94rem;
+  font-weight: 600;
+}
+
+.trial-page :deep(.trial-example .rv-collapsible-section__content) {
+  gap: 0.85rem;
+}
+
+.trial-build-notice,
+.trial-form-panel {
+  padding: clamp(1rem, 3vw, 1.65rem);
+}
+
+.trial-build-notice h3 {
+  margin: 0;
+  color: var(--vp-c-text-1);
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.trial-build-notice p {
+  margin-top: 0.6rem;
+}
+
+.trial-migration-steps {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0;
+  padding-inline-start: 1.4rem;
+  list-style: decimal;
+}
+
+.trial-migration-packages {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.trial-form-panel :deep(.trial-request-form h2) {
+  font-weight: 500;
+}
+
+.trial-form-panel {
+  min-width: 0;
+}
+
+.trial-faq {
+  padding-block: 1rem 3rem;
+}
+
+@media (max-width: 720px) {
+  .trial-container {
+    width: calc(100% - 2rem);
+  }
+
+  .trial-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .trial-actions {
+    display: grid;
+  }
+}
+
+.trial-opening {
+  padding: clamp(2.6rem, 7vw, 6.5rem) 0;
+  background:
+    linear-gradient(125deg, var(--rg-bg) 25%, var(--rg-bg-2)), var(--rg-bg);
+}
+
+.trial-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: clamp(1.75rem, 5vw, 4.5rem);
+  align-items: center;
+}
+
+.trial-hero-copy.rg-hero-intro {
+  text-align: left;
+}
+
+.trial-hero-copy :deep(.rg-hero-title) {
+  margin-top: 0;
+  text-wrap: balance;
+}
+
+.trial-hero-copy :deep(.rg-hero-title-line) {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+}
+
+.trial-hero-copy .rg-hero-sub {
+  margin-inline: 0;
+  max-width: 42ch;
+}
+
+.trial-hero-copy .rg-actions {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.quick-start-panel {
+  min-width: 0;
+  scroll-margin-top: calc(var(--vp-nav-height) + 1rem);
+  border-radius: 16px;
+  outline: 2px solid transparent;
+  outline-offset: 3px;
+}
+
+.quick-start-panel:focus {
+  outline-color: var(--rg-green);
+}
+
+.trial-terms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 1rem 0 0;
+  color: var(--trial-muted);
+  font-size: 0.85rem;
+  justify-content: flex-start;
+  gap: 0.35rem 1rem;
+}
+
+.trial-terms strong {
+  color: var(--vp-c-text-1);
+  font-weight: 500;
+}
+
+.trial-integration {
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  padding-block: clamp(1.7rem, 4vw, 2.8rem);
+}
+
+.trial-integration h2 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.trial-integration h3 {
+  margin-top: 1.3rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.trial-starter-grid {
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+
+.trial-starter-grid .trial-actions {
+  margin-top: 1.2rem;
+}
+
+.trial-starter-instructions {
+  margin-top: 1rem;
+}
+
+.trial-starter-instructions :deep(.rv-stepper-step-details) {
+  min-width: 0;
+  margin-top: 0.55rem;
+}
+
+.trial-guide {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  margin-block: clamp(2.5rem, 6vw, 5rem);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 16px;
+  background: var(--vp-c-divider);
+}
+
+.trial-guide-item {
+  display: grid;
+  align-content: start;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  background: var(--vp-c-bg);
+}
+
+.trial-guide-item h2 {
+  font-size: clamp(1.5rem, 3vw, 2.15rem);
+  text-wrap: pretty;
+}
+
+.trial-guide-item .trial-build-notice {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+
+.trial-support .trial-section {
+  align-items: center;
+}
+
+@media (max-width: 850px) {
+  .trial-hero,
+  .trial-integration,
+  .trial-starter-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .trial-hero-copy .rg-actions {
+    margin-bottom: 1rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .trial-guide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -60,7 +60,7 @@ test('pricing offers a direct team quote and an optional unsent email draft', as
   ).toBeFocused();
   await expect(
     dialog.getByRole('textbox', {
-      name: 'Tell us more about your application',
+      name: 'Quote details',
     }),
   ).toHaveValue(
     /I would like a written team quotation\.[\s\S]*Developer seats:/,
@@ -86,7 +86,7 @@ test('pricing offers a direct team quote and an optional unsent email draft', as
   await primary.click();
   await expect(
     dialog.getByRole('textbox', {
-      name: 'Tell us more about your application',
+      name: 'Quote details',
     }),
   ).toHaveValue(/I would like a written team quotation\./);
   await dialog.getByRole('button', { name: 'Close contact form' }).click();
@@ -158,7 +158,7 @@ test('team quote works on mobile and retries locally mocked contact failures wit
   const dialog = page.getByRole('dialog', { name: 'Request a team quote' });
   await expect(dialog).toBeVisible();
   const details = dialog.getByRole('textbox', {
-    name: 'Tell us more about your application',
+    name: 'Quote details',
   });
   const quote = (await details.inputValue()).replace(
     'Developer seats:',
@@ -192,15 +192,12 @@ test('team quote works on mobile and retries locally mocked contact failures wit
     requestLabel: 'Team quotation request',
     consent: true,
   });
-  // The optional attribution enrichment retains the original requestMessage
-  // and appends context to applicationInfo, while the base form sends it verbatim.
   const expectQuoteDetails = (payload: Record<string, unknown>) => {
-    if ('requestMessage' in payload) {
-      expect(payload.requestMessage).toBe(quote);
-      expect(payload.applicationInfo).toEqual(expect.stringContaining(quote));
-    } else {
-      expect(payload.applicationInfo).toBe(quote);
-    }
+    expect(payload.requestMessage).toBe(quote);
+    expect(payload.applicationInfo).toEqual(expect.stringContaining(quote));
+    expect(payload.leadAttribution).toMatchObject({
+      inquiry_origin: 'pricing-team-quote',
+    });
   };
   expectQuoteDetails(requests[0]);
 
@@ -271,14 +268,24 @@ test('quote purpose survives clearing or replacing the editable draft, without c
       .getByRole('textbox', { name: 'Company Name' })
       .fill('Example Fixture');
     await dialog
-      .getByRole('textbox', { name: 'Tell us more about your application' })
+      .getByRole('textbox', {
+        name:
+          trigger === quoteButton
+            ? 'Quote details'
+            : 'Tell us more about your application',
+      })
       .fill(message);
     await dialog.getByRole('checkbox').check();
     await dialog.getByRole('button', { name: submitName }).click();
     await expect(dialog.getByRole('status')).toContainText('Thank you');
     const payload = requests.at(-1)!;
     expect(payload).toMatchObject({ requestType: 'contact', requestLabel });
-    expect(payload.requestMessage ?? payload.applicationInfo).toBe(message);
+    expect(payload.requestMessage).toBe(message);
+    const origin =
+      trigger === quoteButton ? 'pricing-team-quote' : 'contact-form';
+    expect(payload.leadAttribution).toMatchObject({ inquiry_origin: origin });
+    expect(payload.applicationInfo).toContain(`Form: ${origin}\n`);
+    expect(payload.message).toBe(payload.applicationInfo);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   }

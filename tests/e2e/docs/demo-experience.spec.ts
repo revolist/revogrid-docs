@@ -14,6 +14,35 @@ test('every catalog demo mounts in the shared docs shell', async ({ page }) => {
   }
 });
 
+test('financial reporting uses the shared GitHub action without code or fullscreen controls', async ({
+  page,
+}) => {
+  await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
+  await page.goto('/demo/financial-reporting');
+  const layout = page.locator('.demo-page-layout');
+  await expect(layout).toHaveAttribute('data-demo-id', 'financial-reporting');
+  const header = layout.locator('header.demo-shell__heading');
+  const actions = header.getByLabel('Demo actions');
+  const github = actions.getByRole('link', { name: 'GitHub', exact: true });
+  await expect(github).toBeVisible();
+  await expect(github).toHaveAttribute(
+    'href',
+    /^https:\/\/github\.com\/revolist\/revogrid-docs\/tree\/7202aa909b7414cf01a25c9af843f0f671015f0e\/\.vitepress\/theme\/components\/financial-reporting(?:\?|$)/,
+  );
+  await expect(github).toHaveAttribute('target', '_blank');
+  await expect(
+    header.getByRole('button', { name: /^[0-9]+ to review$/ }),
+  ).toBeVisible();
+  await expect(
+    header.getByRole('button', {
+      name: /^(Code|How it’s built|Open fullscreen)$/,
+    }),
+  ).toHaveCount(0);
+  await expect(
+    layout.getByRole('region', { name: 'How it’s built' }),
+  ).toHaveCount(0);
+});
+
 test('compatibility routes resolve to the canonical demo identity', async ({
   page,
 }) => {
@@ -92,6 +121,7 @@ test('showcases appear under their products and keep active navigation', async (
     'Project workspace',
     'Excel Workbook',
     'Analytics Dashboard',
+    'Financial Reporting',
   ]);
   await expect(featured.locator('a').nth(1)).toHaveAttribute(
     'href',
@@ -101,6 +131,15 @@ test('showcases appear under their products and keep active navigation', async (
     'href',
     '/demo/pivot-charts',
   );
+  const reporting = featured.getByRole('link', { name: /Financial Reporting/ });
+  await expect(reporting).toHaveAttribute('href', '/demo/financial-reporting');
+  await expect(reporting.locator('svg')).toHaveAttribute(
+    'data-view',
+    'financial-reporting',
+  );
+  await expect(
+    navigation.getByRole('link', { name: /Financial Reporting/ }),
+  ).toHaveCount(1);
   await expect(navigation.locator('.demo-nav__technical a')).toHaveAttribute(
     'href',
     '/demo/grid-at-scale',

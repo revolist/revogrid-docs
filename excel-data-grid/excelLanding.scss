@@ -200,20 +200,22 @@ body:has(.excel-data-grid-doc) {
 }
 
 .excel-hero-title__gesture {
-  position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1em;
+  margin-block-start: 0.45em;
   margin-inline-start: 0.04em;
+  vertical-align: top;
+  white-space: nowrap;
 }
 
 .excel-hero-title__snap {
-  position: absolute;
-  inset-inline-start: 64%;
-  bottom: 112%;
   display: inline-grid;
+  flex: none;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   width: clamp(62px, 4.8vw, 78px);
-  height: clamp(29px, 2.25vw, 36px);
+  height: clamp(62px, 4.8vw, 78px);
   color: #7c3aed;
-  aspect-ratio: 2.15 / 1;
   place-items: center;
   filter: drop-shadow(0 10px 16px color-mix(in srgb, #7c3aed 28%, transparent));
   transform: rotate(-4deg);
@@ -1384,17 +1386,12 @@ body:has(.excel-data-grid-doc) {
   .excel-landing .excel-container {
     width: min(calc(100% - 24px), 1220px);
   }
-  .excel-hero-title__line {
-    white-space: nowrap;
-  }
   .excel-hero h1 {
     font-size: clamp(2.2rem, 11vw, 2.8rem);
   }
   .excel-hero-title__snap {
-    inset-inline-start: 60%;
-    bottom: 116%;
     width: 44px;
-    height: 21px;
+    height: 44px;
   }
   .excel-hero-title__snap strong {
     font-size: 7px;

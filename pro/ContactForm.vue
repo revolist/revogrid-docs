@@ -1,6 +1,7 @@
 <template>
   <ModalDialog
     :is-visible="isVisible"
+    :close-disabled="isSubmitting"
     title-id="contact-dialog-title"
     description-id="contact-dialog-description"
     close-label="Close contact form"
@@ -30,12 +31,14 @@
       "
       :contact-purpose="intent === 'team-quote' ? 'team-quote' : undefined"
       request-type="contact"
+      @submitting="isSubmitting = $event"
       @submit="handleSubmit"
     />
   </ModalDialog>
 </template>
 
 <script setup lang="ts">
+import { ref } from 'vue';
 import ModalDialog from '../.vitepress/theme/ModalDialog.vue';
 import TrialRequestForm from './TrialRequestForm.vue';
 import { TEAM_QUOTE_DETAILS } from './teamQuote';
@@ -63,6 +66,7 @@ const emit = defineEmits<{
   (event: 'submit', formData: ContactRequestPayload): void;
 }>();
 
+const isSubmitting = ref(false);
 const closeModal = () => emit('close');
 
 const handleSubmit = (formData: ContactRequestPayload) => {

@@ -90,6 +90,39 @@
         fill="var(--view-icon-detail)"
       />
     </g>
+    <g v-else-if="view === 'financial-reporting'">
+      <path
+        d="M4 8.5h12V16a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"
+        fill="var(--view-icon-ink)"
+        opacity=".28"
+      />
+      <rect
+        x="4"
+        y="2"
+        width="12"
+        height="16"
+        rx="2"
+        stroke="var(--view-icon-ink)"
+        stroke-width="1.5"
+      />
+      <rect
+        x="6"
+        y="4"
+        width="8"
+        height="3"
+        rx=".65"
+        fill="var(--view-icon-detail)"
+      />
+      <path d="M4.5 8.5h11" stroke="var(--view-icon-ink)" stroke-width="1.25" />
+      <g fill="var(--view-icon-ink)">
+        <circle cx="7" cy="11.25" r=".85" />
+        <circle cx="10" cy="11.25" r=".85" />
+        <circle cx="13" cy="11.25" r=".85" />
+        <circle cx="7" cy="14.75" r=".85" />
+        <circle cx="10" cy="14.75" r=".85" />
+        <circle cx="13" cy="14.75" r=".85" />
+      </g>
+    </g>
     <g v-else-if="view === 'workbook'">
       <rect
         x="2.5"
@@ -277,6 +310,10 @@ defineProps<{ view: string }>();
 [data-view='charts'] {
   --product-icon-color: #266fc2;
   --product-icon-detail: #0e9fb7;
+}
+[data-view='financial-reporting'] {
+  --product-icon-color: #967116;
+  --product-icon-detail: #14a782;
 }
 [data-view='planning'] {
   --product-icon-color: #7650c5;

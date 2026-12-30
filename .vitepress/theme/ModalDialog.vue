@@ -25,6 +25,7 @@
           class="modal-dialog-close"
           type="button"
           :aria-label="closeLabel"
+          :disabled="closeDisabled"
           @click="emit('close', 'close')"
         >
           <VPImage :image="{ src: 'plus.svg' }" aria-hidden="true" />
@@ -53,6 +54,7 @@ const props = withDefaults(
     size?: 'default' | 'wide';
     mobilePresentation?: 'dialog' | 'sheet';
     closeOnBackdrop?: boolean;
+    closeDisabled?: boolean;
   }>(),
   {
     descriptionId: '',
@@ -63,6 +65,7 @@ const props = withDefaults(
     size: 'default',
     mobilePresentation: 'dialog',
     closeOnBackdrop: true,
+    closeDisabled: false,
   },
 );
 
@@ -94,7 +97,7 @@ const visibleFocusableElements = () => {
 const handleDialogKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
     event.preventDefault();
-    emit('close', 'escape');
+    if (!props.closeDisabled) emit('close', 'escape');
     return;
   }
 
@@ -109,7 +112,13 @@ const handleDialogKeydown = (event: KeyboardEvent) => {
 
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
-  if (event.shiftKey && document.activeElement === first) {
+  if (
+    !dialogRef.value.contains(document.activeElement) ||
+    !focusable.includes(document.activeElement as HTMLElement)
+  ) {
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  } else if (event.shiftKey && document.activeElement === first) {
     event.preventDefault();
     last.focus();
   } else if (!event.shiftKey && document.activeElement === last) {
@@ -129,7 +138,7 @@ const restorePageState = () => {
 };
 
 const handleBackdrop = () => {
-  if (props.closeOnBackdrop) emit('close', 'backdrop');
+  if (props.closeOnBackdrop && !props.closeDisabled) emit('close', 'backdrop');
 };
 
 watch(
@@ -219,7 +228,12 @@ onBeforeUnmount(() => {
   color: var(--vp-c-text-2);
   cursor: pointer;
 
-  &:hover {
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  &:hover:not(:disabled) {
     border-color: var(--vp-c-divider);
     background: var(--vp-c-bg-soft);
     color: var(--vp-c-text-1);

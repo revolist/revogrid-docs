@@ -2,18 +2,24 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { PRODUCT_CATALOG } from '../../../../commercial/productCatalog';
+import { getDemoPageConfig } from '../../../../.vitepress/theme/demoPageLayout';
 import {
   DEMO_SOURCE_REGISTRY,
   getDemoSources,
   getRegisteredDemoSourcePaths,
 } from '../../../../.vitepress/theme/demoSources';
 
-test('registers four real framework entries for every docs demo', () => {
+test('registers every docs demo with four real framework entries or its explicit link-only implementation', () => {
   assert.deepEqual(
     Object.keys(DEMO_SOURCE_REGISTRY).sort(),
     Object.keys(PRODUCT_CATALOG.demos).sort(),
   );
+  const linkOnly = Object.entries(DEMO_SOURCE_REGISTRY)
+    .filter(([, sources]) => sources === null)
+    .map(([demoId]) => demoId);
+  assert.deepEqual(linkOnly, ['financial-reporting']);
   for (const [demoId, frameworks] of Object.entries(DEMO_SOURCE_REGISTRY)) {
+    if (frameworks === null) continue;
     assert.deepEqual(
       Object.keys(frameworks),
       ['vue', 'ts', 'react', 'angular'],
@@ -28,12 +34,42 @@ test('registers four real framework entries for every docs demo', () => {
       assert.match(
         entry.command,
         new RegExp(
-          `\\bdev(?::${framework})?(?: --open '/previews/[a-z0-9-]+/${previewFramework}/')?$`,
+          `\\bdev(?::${framework})?(?: --open '/previews/[a-z0-9-]+/${previewFramework}/'| --open '/\\?use-case=industry-[a-z-]+')?$`,
         ),
       );
       assert.match(entry.documentationUrl, /^\//);
     }
   }
+});
+
+test('financial reporting links the actual docs-local Vue implementation instead of fictitious framework examples', () => {
+  assert.equal(getDemoSources('financial-reporting'), null);
+  const source = new URL(
+    getDemoPageConfig('financial-reporting').implementationUrl,
+  );
+  assert.equal(source.origin, 'https://github.com');
+  assert.equal(
+    source.pathname,
+    '/revolist/revogrid-docs/tree/7202aa909b7414cf01a25c9af843f0f671015f0e/.vitepress/theme/components/financial-reporting',
+  );
+  const path = '../../../../.vitepress/theme/components/financial-reporting/';
+  for (const file of [
+    'FinancialReportingShowcase.vue',
+    'FinancialReporting.vue',
+    'finance/index.ts',
+  ]) {
+    assert.ok(existsSync(new URL(path + file, import.meta.url)), file);
+  }
+  const page = readFileSync(
+    new URL('../../../../demo/financial-reporting.md', import.meta.url),
+    'utf8',
+  );
+  assert.match(
+    page,
+    /components\/financial-reporting\/FinancialReportingShowcase\.vue/,
+  );
+  assert.match(page, /<DemoPageLayout demo-id="financial-reporting"/);
+  assert.match(page, /<FinancialReportingShowcase/);
 });
 
 test('points every source panel file at an existing local source file', () => {
@@ -447,7 +483,7 @@ test('locks page scrolling while the mobile demo drawer is open', () => {
   );
   assert.match(
     navigation,
-    /watch\(open,\s*\(?value\)?\s*=>\s*\(isPageScrollLocked\.value = value\)\)/,
+    /isPageScrollLocked\.value = isDemo\.value && isDrawer\.value && open\.value/,
   );
 });
 
@@ -531,7 +567,7 @@ test('keeps onboarding demos inside the navigation scroll region before collapsi
   assert.match(navigation, /ref="featureList"/);
   assert.match(
     navigation,
-    /<nav ref="featureList">[\s\S]*?class="demo-nav__pinned"[\s\S]*?>Explore demos<\/p>/,
+    /<nav ref="featureList">[\s\S]*?class="demo-nav__pinned"[\s\S]*?>Product demos<\/p>/,
   );
   assert.match(navigation, /class="demo-nav__group-toggle"/);
   assert.match(navigation, /:aria-expanded="isGroupExpanded\(group\)"/);
@@ -552,7 +588,7 @@ test('uses the compact explorer hierarchy in demo navigation', () => {
     new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
     'utf8',
   );
-  assert.match(navigation, />Explore demos<\/p>/);
+  assert.match(navigation, />Product demos<\/p>/);
   assert.match(navigation, /new Set\(\['data-grid'\]\)/);
   assert.match(navigation, /<ShowcaseViewIcon\s+v-if="group\.productIcon"/);
   assert.match(navigation, /class="demo-nav__children"/);

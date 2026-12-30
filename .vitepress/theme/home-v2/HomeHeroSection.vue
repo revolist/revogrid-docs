@@ -1,6 +1,6 @@
 <template>
   <section
-    class="rg-hero rg-hero-dotted"
+    class="rg-hero rg-hero-dotted rg-hero-palette"
     :class="{ 'rg-hero-framework-page': frameworkId }"
     :style="frameworkColors"
     aria-labelledby="rg-hero-title"
@@ -40,6 +40,10 @@
             }}</a><br />
           </span>
           <span v-html="linkProductMentions(hero?.tagline, linkOf)"></span>
+          <template v-if="hero?.taglineNote">
+            <br />
+            <span>{{ hero.taglineNote }}</span>
+          </template>
         </p>
         <div class="rg-actions">
           <VPButton
@@ -87,25 +91,62 @@
             {{ installCopied ? 'copied' : 'copy' }}
           </VPButton>
         </div>
-        <div v-else-if="hero?.frameworks?.length" class="rg-frameworks">
-          <span class="rg-frameworks-label">{{
-            hero?.frameworksLabel ?? 'Works with'
-          }}</span>
-          <a
-            v-for="fw in hero?.frameworks"
-            :key="fw.name"
-            class="rg-framework"
-            :href="linkOf(fw.link)"
+        <div
+          v-else-if="hero?.frameworks?.length || hero?.aiAgents?.items?.length"
+          class="rg-hero-integrations"
+        >
+          <div
+            v-if="hero?.frameworks?.length"
+            class="rg-frameworks"
+            role="group"
+            :aria-label="hero.frameworksLabel ?? 'Frameworks'"
           >
-            <img
-              v-if="fw.icon"
-              :src="linkOf(fw.icon)"
-              alt=""
-              width="18"
-              height="18"
-            />
-            {{ fw.name }}
-          </a>
+            <span v-if="hero.frameworksLabel" class="rg-integration-label">
+              {{ hero.frameworksLabel }}
+            </span>
+            <a
+              v-for="fw in hero.frameworks"
+              :key="fw.name"
+              class="rg-framework"
+              :href="linkOf(fw.link)"
+            >
+              <img
+                v-if="fw.icon"
+                :src="linkOf(fw.icon)"
+                alt=""
+                width="18"
+                height="18"
+              />
+              {{ fw.name }}
+            </a>
+          </div>
+          <div
+            v-if="hero?.aiAgents?.items?.length"
+            class="rg-hero-agents"
+            role="group"
+            :aria-label="hero.aiAgents.label"
+          >
+            <a
+              class="rg-integration-label rg-agents-guide"
+              :href="linkOf(hero.aiAgents.link)"
+            >
+              {{ hero.aiAgents.label }}
+            </a>
+            <a
+              v-for="agent in hero.aiAgents.items"
+              :key="agent.name"
+              class="rg-agent"
+              :href="linkOf(agent.link)"
+              :aria-label="agent.name"
+              :title="agent.name"
+            >
+              <span
+                class="rg-agent-icon"
+                aria-hidden="true"
+                :style="{ '--rg-agent-icon': `url(${linkOf(agent.icon)})` }"
+              />
+            </a>
+          </div>
         </div>
       </div>
 
@@ -228,55 +269,6 @@ async function copyInstallCommand() {
 </script>
 
 <style lang="scss" scoped>
-.rg-hero,
-.rg-hero :deep([data-product='0']) {
-  --hero-product-fill: #e0f5eb;
-  --hero-product-ink: #087f55;
-  --hero-product-icon-detail: #14a782;
-}
-.rg-hero :deep([data-product='1']) {
-  --hero-product-fill: #ece7ff;
-  --hero-product-ink: #6245cb;
-  --hero-product-icon-detail: #a166e4;
-}
-.rg-hero :deep([data-product='2']) {
-  --hero-product-fill: #e3efff;
-  --hero-product-ink: #266fc2;
-  --hero-product-icon-detail: #0e9fb7;
-}
-.rg-hero :deep([data-product='3']) {
-  --hero-product-fill: #ffecd9;
-  --hero-product-ink: #a85513;
-  --hero-product-icon-detail: #e98536;
-}
-.rg-hero :deep([data-product='4']) {
-  --hero-product-fill: #fce4f4;
-  --hero-product-ink: #ae307d;
-  --hero-product-icon-detail: #d65b9f;
-}
-.rg-hero :deep([data-product='5']) {
-  --hero-product-fill: #e1f2fa;
-  --hero-product-ink: #176a91;
-  --hero-product-icon-detail: #15a69d;
-}
-
-.rg-hero :deep([data-product]) {
-  --hero-selection-fill: var(--hero-product-fill);
-  --hero-selection-ink: var(--hero-product-ink);
-}
-.dark .rg-hero :deep([data-product]) {
-  --hero-selection-fill: color-mix(
-    in srgb,
-    var(--hero-product-fill) 12%,
-    #17191d
-  );
-  --hero-selection-ink: color-mix(
-    in srgb,
-    var(--hero-product-ink) 55%,
-    #f0f3f8
-  );
-}
-
 .rg-hero {
   padding: 56px 0 28px;
 }
@@ -305,8 +297,60 @@ async function copyInstallCommand() {
   gap: 8px 18px;
 }
 
-.rg-frameworks-label {
-  display: none;
+.rg-hero-integrations {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+
+.rg-integration-label {
+  color: var(--rg-text-3);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.rg-hero-agents {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-inline-start: 14px;
+  border-inline-start: 1px solid var(--rg-border);
+}
+
+.rg-agents-guide,
+.rg-agent {
+  display: inline-flex;
+  align-items: center;
+  min-height: 28px;
+}
+
+.rg-agents-guide {
+  margin-inline-end: 4px;
+}
+
+.rg-agent {
+  justify-content: center;
+  width: 28px;
+  border-radius: 6px;
+  color: var(--rg-text-2);
+}
+
+.rg-agent:hover,
+.rg-agents-guide:hover {
+  color: var(--rg-text);
+}
+
+.rg-agent:hover {
+  background: var(--rg-bg-2);
+}
+
+.rg-agent-icon {
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  mask: var(--rg-agent-icon) center / contain no-repeat;
 }
 
 .rg-framework {
@@ -365,6 +409,29 @@ async function copyInstallCommand() {
   }
   .rg-framework {
     font-size: 11px;
+  }
+
+  .rg-hero-integrations {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .rg-frameworks .rg-integration-label {
+    flex-basis: 100%;
+  }
+
+  .rg-hero-agents {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .rg-agent,
+  .rg-agents-guide {
+    min-height: 40px;
+  }
+
+  .rg-agent {
+    width: 40px;
   }
 
   .rg-hero-showcase {

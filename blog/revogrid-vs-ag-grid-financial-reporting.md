@@ -4,6 +4,8 @@ description: Compare RevoGrid and AG Grid Enterprise by testing financial statem
 date: 2026-12-23
 author: RevoGrid Team
 category: Data Grid
+image: /blog/revogrid-vs-ag-grid-financial-reporting.webp
+imageAlt: Illustration of RevoGrid and AG Grid displaying the same financial sample data
 tags:
   - Financial Reporting
   - AG Grid
@@ -27,6 +29,8 @@ A financial reporting grid has to preserve accounting context across several act
 AG Grid offers a direct, integrated experience for analysts who want to right-click an arbitrary range and create a live chart. Validate the chart types required by your workflow and the row models with which they operate. If your reporting application depends on server-side pivot aggregation, prototype the query and returned column contract as a first-class part of the evaluation. [Range Chart](https://www.ag-grid.com/javascript-data-grid/integrated-charts-range-chart/) · [Server-side pivot](https://www.ag-grid.com/javascript-data-grid/server-side-model-pivoting/)
 
 ## Run a short proof of concept
+
+[Explore financial reporting features in RevoGrid](/financial-reporting) to see how a budget overrun, its journal entries and the forecast fit together.
 
 1. Deploy one consistent fixture with a revenue beat, an expense overrun, a zero budget and two entities with different local currencies. Check that the markup makes each variance intelligible without color.
 2. Select a scoped statement value, open its detail, and add up the reporting amounts independently. Then inspect a margin to see how its denominator and numerator are explained.

@@ -50,9 +50,9 @@ test('the product page launches the shared demo and old report links retain thei
   await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
   await page.goto('/financial-reporting');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(
-    'Review performance. Explain what changed.',
+    'JavaScript Data Grid for Financial Reporting',
   );
-  await page.getByRole('link', { name: 'Open the live application' }).click();
+  await page.getByRole('link', { name: 'Open the application' }).click();
   await expect(page).toHaveURL(/\/demo\/financial-reporting$/);
   const shell = page.locator('[data-demo-id="financial-reporting"]');
   const header = shell.locator('header.demo-shell__heading');
@@ -63,27 +63,12 @@ test('the product page launches the shared demo and old report links retain thei
     header.getByRole('region', { name: 'Report highlights' }),
   ).toContainText('Revenue YTD');
   await expect(
-    header.getByRole('button', { name: 'How it’s built' }),
-  ).toBeVisible();
-  const fullscreen = header.getByRole('button', { name: 'Open fullscreen' });
-  await expect(fullscreen).toBeVisible();
-  await expect(
     shell.getByRole('heading', { name: 'Meridian Group', exact: true }),
   ).toHaveCount(0);
   await expect(
     shell.getByRole('link', { name: 'Use in your app' }),
   ).toHaveCount(0);
   await expect(grid(page).getByText('Revenue', { exact: true })).toBeVisible();
-  await fullscreen.click();
-  const report = shell.getByRole('region', {
-    name: 'Meridian Group Financial Reporting',
-  });
-  await expect(report).toHaveClass(/fr-app--full/);
-  await expect(
-    report.getByRole('region', { name: 'Report highlights' }),
-  ).toBeVisible();
-  await report.getByRole('button', { name: 'Exit fullscreen' }).click();
-  await expect(fullscreen).toBeVisible();
   await page.goto('/demo/financial-reporting-app?report=cash-flow', {
     waitUntil: 'commit',
   });
@@ -216,7 +201,7 @@ for (const [width, height] of [
     );
     await expect(report.locator('.fr-report-card')).toHaveCSS(
       'border-top-width',
-      '1px',
+      width <= 700 ? '0px' : '1px',
     );
     await expect(
       shell.getByRole('button', { name: /Switch to (light|dark) theme/ }),
@@ -494,32 +479,6 @@ test('hide comparison columns, switch time windows and reload the saved layout',
   await expect(
     grid(page).getByRole('columnheader', { name: 'Budget', exact: true }),
   ).toHaveCount(0);
-});
-
-test('opening developer help preserves selected report and exposes adoption paths', async ({
-  page,
-}) => {
-  await start(page);
-  await tab(page, 'Balance Sheet').click();
-  await page.getByRole('button', { name: 'How it’s built' }).click();
-  const guide = page.getByRole('region', { name: 'How it’s built' });
-  await expect(guide).toContainText('RevoGrid Pro');
-  await expect(
-    guide.getByText('defineWorksheetTabs', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    guide.getByText('ExportExcelPlugin', { exact: true }),
-  ).toBeVisible();
-  await expect(
-    guide.getByRole('link', { name: 'View source' }),
-  ).toHaveAttribute('href', /github\.com\/revolist\/revogrid-docs/);
-  await expect(
-    guide.getByRole('link', { name: 'Contact sales' }),
-  ).toHaveAttribute('href', /^mailto:/);
-  await expect(tab(page, 'Balance Sheet')).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
 });
 
 test('collapsed hierarchy reopens to the saved level after switching to ledger and returning', async ({
@@ -844,7 +803,7 @@ test('mobile inspection gives posting rows the workspace and returns to the stat
   ).toBeVisible();
 });
 
-test('review list shares the period and opens the flagged account variance', async ({
+test('review list opens flagged variances, journal entries, and Period Close', async ({
   page,
 }) => {
   await start(page);
@@ -874,7 +833,13 @@ test('review list shares the period and opens the flagged account variance', asy
   ).toBeVisible();
   await review.click();
   await issues.getByRole('button', { name: /^Close task is late/ }).click();
+  await expect(page).toHaveURL(/\?report=period-close$/);
+  await expect(tab(page, 'Period close')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
   await expect(
     page.getByRole('region', { name: 'Period close plan' }),
   ).toBeVisible();
+  await expect(issues).toBeHidden();
 });

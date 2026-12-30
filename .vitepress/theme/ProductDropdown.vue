@@ -56,7 +56,7 @@ const details: Record<
     description: 'Schedule events, teams, and resources.',
   },
   '/financial-reporting': {
-    view: 'charts',
+    view: 'financial-reporting',
     description: 'Build financial statements, budgets, and forecasts.',
   },
 };

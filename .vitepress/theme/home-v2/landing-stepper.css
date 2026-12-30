@@ -1,0 +1,52 @@
+/* Keep VitePress typography and list rules from changing the UI stepper. */
+.landing-stepper.rv-stepper {
+  --rv-ui-accent: var(--xl-accent-strong, var(--rg-green));
+  --rv-ui-text: var(--xl-text, var(--rg-text));
+  --rv-ui-text-muted: var(--xl-muted, var(--rg-text-2));
+  --rv-ui-surface: var(--xl-surface, var(--rg-bg));
+  --rv-ui-border-strong: var(--xl-line, var(--rg-border));
+  --rv-stepper-marker-size: 32px;
+  --rv-stepper-inset: 0px;
+}
+.landing-stepper.rv-stepper[data-orientation='vertical']
+  .rv-stepper-list
+  > li
+  > span {
+  align-items: flex-start;
+  gap: 18px;
+}
+.landing-stepper
+  .rv-stepper-list
+  > li[data-state='upcoming']
+  .rv-stepper-number {
+  background: var(--xl-surface, var(--rg-bg));
+  border-color: var(--xl-accent, var(--rg-font-green));
+  color: var(--xl-accent, var(--rg-font-green));
+}
+.landing-stepper .rv-stepper-list > li:not(:last-child)::after {
+  background: var(--xl-line, var(--rg-border));
+}
+.landing-stepper.rv-stepper [data-part='title'] {
+  color: var(--xl-text, var(--rg-text));
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 32px;
+}
+.landing-stepper.rv-stepper [data-part='description'] {
+  color: var(--xl-muted, var(--rg-text-2));
+  font-size: 14px;
+  line-height: 22px;
+}
+.landing-stepper .rv-stepper-step-details {
+  padding-inline-start: 50px !important;
+}
+
+.landing-stepper .rv-stepper-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.landing-stepper .rv-stepper-list > li {
+  list-style: none;
+  margin: 0;
+}

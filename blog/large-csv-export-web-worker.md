@@ -8,7 +8,7 @@ imageAlt: "Orders grid with an active cell selection and a CSV export panel show
 socialImage: /blog/large-csv-export-web-worker.png
 outline: deep
 date: 2026-12-02
-dateModified: 2026-12-05
+dateModified: 2026-12-26
 author: RevoGrid Team
 category: Engineering
 tags:
@@ -167,14 +167,14 @@ CSV quoting is also not protection against spreadsheet formula injection. If fie
 
 ## Worker versus main-thread measurements
 
-On an Apple M1 Pro with 16 GB of RAM and headless Chromium 158, we exported the same 100,000 loaded rows and eight columns through the RevoGrid Pro 4.5.1 trial build in a local docs preview. The fixture included quoted customer names, Unicode, missing values, and multiline text. We ran one warm-up per mode, then five measured runs per mode in alternating order. CPU throttling was off, and the timing ends when `exportBlob()` resolves. To trigger the plugin’s main-thread fallback, we blocked its worker script request and kept the grid data and export options identical.
+We reran this comparison on December 26, 2026 with RevoGrid Core 4.35.0, Pro 4.13.4, and headless Chrome 159. Each mode exported the same 100,000 loaded rows and eight columns. The fixture includes quoted customer names, Unicode, missing values, and multiline text. After one warm-up per mode, we ran five measurements per mode in alternating order without CPU throttling. We timed `exportBlob()` and forced the fallback by blocking worker creation before export.
 
 | Export path | Median (range) | Longest main-thread task observed |
 | --- | ---: | --- |
-| Web Worker | 242 ms (233–256 ms) | None at 50 ms or longer |
-| Batched main-thread fallback | 321 ms (316–330 ms) | None at 50 ms or longer |
+| Web Worker | 232 ms (225–252 ms) | None at 50 ms or longer |
+| Batched main-thread fallback | 338 ms (328–359 ms) | None at 50 ms or longer |
 
-All 12 exports produced the same 5,397,865 bytes and SHA-256 digest. The worker finished sooner on this fixture, and both paths stayed below Chromium’s Long Tasks threshold. Batch cost, device speed, data shape, and worker startup can change the result.
+All 12 exports produced the same 5,397,865 bytes and SHA-256 digest. The worker finished sooner on this fixture, and both paths stayed below Chrome’s Long Tasks threshold. Batch cost, device speed, data shape, and worker startup can change the result.
 
 ::: details Recreate the 100,000-row fixture
 

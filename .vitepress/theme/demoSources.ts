@@ -101,6 +101,11 @@ const planningDataFiles = [
       (module) => module.default,
     ),
   ),
+  planningDataFile('sorting-state.ts', () =>
+    import('../../revogrid-demos/pro-advanced-planning/src/data/sorting-state.ts?raw').then(
+      (module) => module.default,
+    ),
+  ),
   planningDataFile('gantt-source.ts', () =>
     import('../../revogrid-demos/pro-advanced-planning/src/data/gantt-source.ts?raw').then(
       (module) => module.default,
@@ -556,6 +561,7 @@ const demoSourceFile = (path: string) =>
         '../../revogrid-demos/pro-advanced-pivot/src/**/*.{ts,scss}',
         '../../revogrid-demos/pro-advanced-gantt/src/**/*.{ts,scss}',
         '../../revogrid-demos/pro-advanced-gantt/src/examples/{showcase,big-data,horizontal-big-data}/*.{vue,tsx}',
+        '../../revogrid-demos/pro-advanced-gantt/src/use-cases/{erp,resource-planning,professional-services}/*.{html,vue,tsx}',
         '../../revogrid-demos/pro-construction-operations/src/**/*.{ts,tsx,vue,scss,csv}',
         '../../revogrid-demos/pro-advanced-kanban/src/**/*.ts',
         '../../revogrid-demos/pro-advanced-kanban/src/examples/{showcase,performance,server-loading}/*.{vue,tsx,scss}',
@@ -2183,19 +2189,28 @@ const productExampleSources = (
   documentationUrl: string,
   entry: string,
   supportingFiles: readonly string[],
+  options?: {
+    openPath: string;
+    frameworkFiles?: Partial<Record<DemoSourceFramework, readonly string[]>>;
+  },
 ): Record<DemoSourceFramework, DemoSourceEntry> => {
   const directory = `pro-advanced-${product}`;
   const source = `${directory}/src/${entry}`;
   const files = supportFiles(supportingFiles);
+  const open = options ? ` --open '${options.openPath}'` : '';
   const frameworkEntry = (
     framework: DemoSourceFramework,
     label: string,
     extension: string,
   ): DemoSourceEntry => ({
     label,
-    command: `pnpm --dir revogrid-demos/${directory} dev:${framework}`,
+    command: `pnpm --dir revogrid-demos/${directory} dev:${framework}${open}`,
     documentationUrl,
-    files: [demoSourceFile(`${source}.${extension}`), ...files],
+    files: [
+      demoSourceFile(`${source}.${extension}`),
+      ...files,
+      ...supportFiles(options?.frameworkFiles?.[framework] ?? []),
+    ],
   });
 
   return {
@@ -2204,6 +2219,38 @@ const productExampleSources = (
     react: frameworkEntry('react', 'React', 'react.tsx'),
     angular: frameworkEntry('angular', 'Angular', 'angular.ts'),
   };
+};
+
+const ganttIndustrySources = (
+  industry: string,
+  documentationUrl: string,
+  files: readonly string[],
+  frameworkFiles?: Partial<Record<DemoSourceFramework, readonly string[]>>,
+) => {
+  const directory = `pro-advanced-gantt/src/use-cases/${industry}`;
+  const paths = (names: readonly string[]) =>
+    names.map((name) => `${directory}/${name}`);
+
+  return productExampleSources(
+    'gantt',
+    documentationUrl,
+    `use-cases/${industry}/${industry}`,
+    [
+      ...paths([`${industry}.data.ts`, `${industry}.presentation.scss`, ...files]),
+      'pro-advanced-gantt/src/theme.ts',
+      'pro-advanced-gantt/src/use-cases/shared/industry-use-case.types.ts',
+      'pro-advanced-gantt/src/use-cases/shared/industry-use-case.shared.ts',
+    ],
+    {
+      openPath: `/?use-case=industry-${industry}`,
+      frameworkFiles: {
+        vue: paths(frameworkFiles?.vue ?? []),
+        ts: paths(frameworkFiles?.ts ?? []),
+        react: paths(frameworkFiles?.react ?? []),
+        angular: paths(frameworkFiles?.angular ?? []),
+      },
+    },
+  );
 };
 
 const workbookSource = (
@@ -2233,11 +2280,18 @@ const workbookSource = (
   ],
 });
 
-export const DEMO_SOURCE_REGISTRY: Record<
-  DemoId,
-  Record<DemoSourceFramework, DemoSourceEntry>
-> = {
+// Full framework examples live in revogrid-demos. The financial reporting
+// application instead lives in the docs repository and links its real Vue
+// implementation through DemoPageLayout's GitHub action.
+type DemoSourceRegistry = {
+  [Id in DemoId]: Id extends 'financial-reporting'
+    ? null
+    : Record<DemoSourceFramework, DemoSourceEntry>;
+};
+
+export const DEMO_SOURCE_REGISTRY: DemoSourceRegistry = {
   ...advancedGridSources,
+  'financial-reporting': null,
   'excel-workbook': {
     vue: workbookSource('vue', 'Vue', 'workbook.vue'),
     ts: workbookSource('ts', 'TypeScript', 'workbook.ts'),
@@ -2248,6 +2302,46 @@ export const DEMO_SOURCE_REGISTRY: Record<
     'pro-advanced-gantt/src/examples/showcase/gantt.scss',
     ...ganttShowcaseSupportingFiles,
   ]),
+  'gantt-erp': ganttIndustrySources('erp', '/gantt/erp-gantt', [
+    'erp-cockpit.ts',
+    'erp-cockpit-views.ts',
+    'erp-conflict-findings.ts',
+    'erp-conflict-panel.ts',
+    'erp-conflict-panel.scss',
+    'erp-conflicts.ts',
+    'erp-diagnostics.ts',
+    'erp-timeline.ts',
+  ]),
+  'gantt-resource-planning': ganttIndustrySources(
+    'resource-planning',
+    '/gantt/resource-planning',
+    [
+      'resource-planning.capacity.ts',
+      'resource-planning.locale.ts',
+      'resource-planning.workspace.ts',
+    ],
+    { angular: ['resource-planning.angular.html'] },
+  ),
+  'gantt-professional-services': ganttIndustrySources(
+    'professional-services',
+    '/gantt/professional-services-gantt',
+    [
+      'professional-services.capacity.ts',
+      'professional-services.capacity-grid.ts',
+      'professional-services.portraits.ts',
+      'professional-services.schedule.ts',
+    ],
+    {
+      vue: ['professional-services.capacity.vue'],
+      ts: ['professional-services.capacity.dom.ts'],
+      react: ['professional-services.capacity.react.tsx'],
+      angular: [
+        'professional-services.angular.html',
+        'professional-services.capacity.angular.ts',
+        'professional-services.capacity.angular.html',
+      ],
+    },
+  ),
   'gantt-big-data': productExampleSources(
     'gantt',
     '/gantt',
@@ -4925,12 +5019,15 @@ export const DEMO_SOURCE_REGISTRY: Record<
   },
 };
 
-export const getDemoSources = (demoId: DemoId) => DEMO_SOURCE_REGISTRY[demoId];
+export const getDemoSources = <Id extends DemoId>(demoId: Id) =>
+  DEMO_SOURCE_REGISTRY[demoId];
 export const loadDemoSource = (source: DemoSourceFile): Promise<string> =>
   source.load();
 export const getRegisteredDemoSourcePaths = () =>
   Object.values(DEMO_SOURCE_REGISTRY).flatMap((group) =>
-    Object.values(group).flatMap((entry) =>
-      entry.files.map((item) => item.path),
-    ),
+    group
+      ? Object.values(group).flatMap((entry) =>
+          entry.files.map((item) => item.path),
+        )
+      : [],
   );

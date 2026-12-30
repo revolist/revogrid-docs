@@ -158,22 +158,24 @@ html:has(.demo-page-class) {
     max-width: none;
   }
 
-  body:has(.demo-page-class) .VPNavBar.has-sidebar .divider {
+  // Match the layout directly. A body-wide :has() here makes virtual row
+  // replacements invalidate styles across the page during grid scrolling.
+  .Layout.demo-page-class .VPNavBar.has-sidebar .divider {
     padding-left: 0;
   }
 
-  body:has(.demo-page-class) .VPNavBar.has-sidebar .content {
+  .Layout.demo-page-class .VPNavBar.has-sidebar .content {
     padding-left: var(--demo-sidebar-width, 276px);
   }
 
-  body:has(.demo-page-class) .VPNavBarTitle .title {
+  .Layout.demo-page-class .VPNavBarTitle .title {
     border-bottom: 0 !important;
   }
 
   // VitePress widens this title region at 1440px to align ordinary docs with
   // their centered content. Demo pages own a fixed sidebar, so keep the outer
   // title region and its logo on the sidebar's 32px content inset instead.
-  body:has(.demo-page-class)
+  .Layout.demo-page-class
     .VPNavBar.has-sidebar
     > .wrapper
     > .container
