@@ -10,8 +10,7 @@ const expected = {
   average: { North: 95, South: 50, Total: 80 },
 };
 
-// Accept exactly the fields exercised by this example. Extra properties can
-// change the result (e.g. a row filter), so leave other slices for review.
+// Extra properties can change the result, so accept only the fixture shapes.
 function hasKeys(object, keys) {
   return (
     object != null &&
@@ -29,16 +28,36 @@ function singleField(fields, name, keys = ['uniqueName']) {
   );
 }
 
-export function mapInvoiceSlice(slice, region) {
-  if (slice?.rows?.[0] && Object.hasOwn(slice.rows[0], 'filter')) {
-    throw new Error(
-      'Unsupported mapping: rows[0].filter requires a member filter.',
-    );
+export function mapInvoiceSlice(
+  slice,
+  region,
+  { confirmNorthFilter = false } = {},
+) {
+  const dimension = slice?.rows?.[0];
+  const hasFilter = dimension && Object.hasOwn(dimension, 'filter');
+  if (hasFilter) {
+    const filter = dimension.filter;
+    if (
+      !confirmNorthFilter ||
+      region !== 'billing' ||
+      !hasKeys(filter, ['members']) ||
+      !Array.isArray(filter.members) ||
+      filter.members.length !== 1 ||
+      filter.members[0] !== 'region.[north]'
+    ) {
+      throw new Error(
+        'Unsupported mapping: rows[0].filter needs a reviewed member mapping.',
+      );
+    }
   }
   if (
     !['billing', 'delivery'].includes(region) ||
     !hasKeys(slice, ['rows', 'columns', 'measures']) ||
-    !singleField(slice.rows, 'Region') ||
+    !singleField(
+      slice.rows,
+      'Region',
+      hasFilter ? ['uniqueName', 'filter'] : ['uniqueName'],
+    ) ||
     !singleField(slice.columns, '[Measures]') ||
     !singleField(slice.measures, 'Amount', ['uniqueName', 'aggregation']) ||
     !['sum', 'average'].includes(slice.measures[0].aggregation)
@@ -46,7 +65,6 @@ export function mapInvoiceSlice(slice, region) {
     throw new Error('Unsupported mapping for the invoice report');
   }
   const names = { Region: region, Amount: 'amount' };
-  const [dimension] = slice.rows;
   const [measure] = slice.measures;
   return {
     kind: 'revogrid:pivot.report',
@@ -59,6 +77,9 @@ export function mapInvoiceSlice(slice, region) {
     rows: [dimension.uniqueName],
     columns: [],
     filters: [],
+    ...(hasFilter && {
+      memberFilters: [{ fieldId: 'Region', selection: ['North'] }],
+    }),
     measures: [
       {
         id: 'amount-by-region',
@@ -93,12 +114,16 @@ export async function reconcile(aggregation, region) {
 }
 
 // Supply the source and its independent reference together for a new dataset.
-export async function reconcileSlice(slice, region, dataset) {
-  const report = mapInvoiceSlice(slice, region);
+export async function reconcileSlice(slice, region, dataset, options) {
+  const report = mapInvoiceSlice(slice, region, options);
   const aggregation = slice.measures[0].aggregation;
+  const selection = report.memberFilters?.[0].selection;
+  const fixture = expected[aggregation];
   const { source, approved } = dataset ?? {
     source: invoices,
-    approved: expected[aggregation],
+    approved: selection
+      ? { North: fixture.North, Total: fixture.North }
+      : fixture,
   };
   if (
     !Array.isArray(source) ||
@@ -115,7 +140,10 @@ export async function reconcileSlice(slice, region, dataset) {
   if (
     source.some(
       (row) =>
-        !row || !regions.includes(row[region]) || !Number.isFinite(row.amount),
+        typeof row?.[region] !== 'string' ||
+        !Number.isFinite(row.amount) ||
+        ((selection?.includes(row[region]) ?? true) &&
+          !regions.includes(row[region])),
     )
   ) {
     throw new Error('Check invoice amounts and approved region names');
