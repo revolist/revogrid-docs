@@ -19,6 +19,8 @@ tags:
 
 <script setup>
 import WorkbookCheck from './best-javascript-spreadsheet-libraries/WorkbookCheck.vue'
+import workbookSource from './best-javascript-spreadsheet-libraries/WorkbookCheck.vue?raw'
+const workbookSourceUrl = 'data:text/plain;charset=utf-8,' + encodeURIComponent(workbookSource)
 </script>
 
 # Best JavaScript Spreadsheet Libraries in 2027
@@ -54,7 +56,7 @@ Leave **Hours** at 12 and press Enter or select **Run XLSX check**. The browser 
 
 Download both files. Send the one with the old total to your importer first, then the updated file. Keep both out of Excel until you’ve read the results. If the importer returns **720 and 1080**, it reads the saved results. If it returns **1080 twice**, check whether it recalculates the formula or derives the amount from the inputs. If the total is blank, check whether it exposes formula cells separately.
 
-Now try **8 hours**. Both files should return $720. Testing only the original estimate would let a broken export pass.
+Try **8 hours** as a control. Both files should return $720. Then try **0 hours**. The first file should still return $720 and the updated file should return a numeric zero. A blank from the updated file means the reader or the import mapping may be dropping zero.
 
 ### What we measured in the exported files {#measured-results}
 
@@ -97,7 +99,9 @@ async function readSavedQuote(file) {
   await book.xlsx.load(await file.arrayBuffer());
   const total = book.getWorksheet('Quote')?.getCell('B2');
   if (!total?.formula) throw new Error('Expected a formula in Quote!B2');
-  if (typeof total.result !== 'number') throw new Error('No numeric result');
+  if (typeof total.result !== 'number' || !Number.isFinite(total.result)) {
+    throw new Error('No finite numeric result');
+  }
   return total.result;
 }
 ```
@@ -118,7 +122,7 @@ In [SpreadsheetML](https://learn.microsoft.com/en-us/office/open-xml/spreadsheet
 
 [ExcelJS writes the result you supply](https://github.com/exceljs/exceljs#formula-value). A service that reads `<v>` from the first file will still bill eight hours. Opening and saving the file in a recalculating editor before testing can hide the problem.
 
-Here is the essential part of the [second write](https://github.com/revolist/revogrid-docs/blob/main/blog/best-javascript-spreadsheet-libraries/WorkbookCheck.vue), using an ExcelJS workbook with the two sheets already present.
+The second write supplies the fresh result to an ExcelJS workbook that already has the two sheets. You can also <a :href="workbookSourceUrl" download="WorkbookCheck.vue">download the Vue example</a>.
 
 ```js
 const inputs = workbook.getWorksheet('Inputs');
