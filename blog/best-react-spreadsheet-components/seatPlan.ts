@@ -11,7 +11,10 @@ export function proposeSeats(
 ): { error: string } | { rows: typeof initial } {
   if (!rows.some((row) => row.id === id))
     return { error: 'Workshop no longer available.' };
-  const raw = String(value).trim();
+  const raw =
+    typeof value === 'string' || typeof value === 'number'
+      ? String(value).trim()
+      : '';
   if (!/^\d+$/.test(raw) || Number(raw) > 32) {
     return { error: 'Enter a whole number from 0 to 32.' };
   }
