@@ -47,7 +47,7 @@ Press Enter after changing a seat count. Where can the booking form read the new
 | [Glide Data Grid](https://docs.grid.glideapps.com/api/dataeditor/editing) | `onCellEdited` supplies the coordinates and the new cell | Update the store so the next `getCellContent` returns the edit |
 | [Syncfusion React Spreadsheet](https://help.syncfusion.com/document-processing/excel/spreadsheet/react/cell-ranges-and-operations/editing) | Check the value in `beforeCellSave` and handle [`cellSave`](https://ej2.syncfusion.com/react/documentation/api/spreadsheet/index-default#cellsave) | Decide how to save the workbook and enforce booking rules |
 
-We make RevoGrid. For this 2027 guide we tested the versions below in December 2026. We checked edits in Chromium, without timing or ranking the components. The embedded planner runs RevoGrid Core. The other screenshots come from three [downloadable React examples](#compare-source) and Syncfusion’s public workbook demo.
+We make RevoGrid. For this 2027 guide we tested the versions below in Chromium. The embedded planner runs RevoGrid Core. The other screenshots come from three [downloadable React examples](#compare-source) and Syncfusion’s public workbook demo. We measured neither rendering speed nor workbook fidelity.
 
 **License and React version matter.** [React Datasheet Grid](https://github.com/nick-keller/react-datasheet-grid), [React Spreadsheet](https://github.com/iddan/react-spreadsheet), [Glide](https://github.com/glideapps/glide-data-grid) and [RevoGrid Core](https://github.com/revolist/revogrid) use MIT licenses. Syncfusion is commercial and offers a [Community License for eligible users](https://www.syncfusion.com/products/communitylicense). For a React 19 project, check [Glide 6.0.3’s peer dependencies](https://unpkg.com/@glideapps/glide-data-grid@6.0.3/package.json) first. They list React through 18, so we used React 18.3.1 for the three comparison examples.
 
@@ -61,7 +61,7 @@ Choose **Add 2 to Print**, then **Show free seats**. The parent component render
 
 Now choose **Reverse rows**. Print moves to the bottom. Double-click its seat count, enter **9** and press Enter. On a touch screen, use **Set Print to 9** instead. You should see one free seat. Choose **Reopen grid**. The instance number changes, but Print still has 9 seats.
 
-Open **Inspect booking draft**. Print still comes first in the JSON with ID `p` and 9 seats. Ink has ID `i` and 10 seats. If the editor had written to Ink by mistake, the total alone could look plausible.
+Open **Inspect booking draft**. Print still comes first in the JSON with ID `p` and 9 seats. Ink has ID `i` and 10 seats. If the editor had written to Ink by mistake, the total alone could look plausible. Choose **Hide Ink** and then **Add 2 to Print**. Ink still counts toward the capacity even while its row is hidden.
 
 Try entering **11** for Print, or choose **Add 2 to Print** now. That would put 33 people in a room with 32 seats. The app rejects the edit and keeps the previous count. Check that the draft still says 9. **Reset** returns all three workshops to their original counts.
 
@@ -75,7 +75,13 @@ Reloading the page resets this example. In a route that unmounts the entire form
 
 ## Which component fits your React state?
 
-The common test starts with Print at 8, Clay at 12 and Ink at 10. Reverse the rows, edit Print to 9, toggle the summary and remount the grid. Each of the four React adapters kept the edit under ID `p`. Only the embedded planner implements the 32-seat limit. For Syncfusion we tested worksheet recalculation separately.
+The common test starts with Print at 8, Clay at 12 and Ink at 10. Reverse the rows, edit Print to 9, toggle the summary and remount the grid. Check the draft by ID after each action. The expected draft is `p = 9`, `c = 12`, `i = 10`, with one free seat. Filtering Ink should leave those counts intact.
+
+| Test surface | What the Chromium test exercised |
+| --- | --- |
+| Embedded RevoGrid Core 4.35.0 planner | Edit by ID after reversing and filtering the rows, preserve the edit through remount, and reject a 33-seat draft even when Ink is hidden. |
+| React Datasheet Grid 4.11.6, React Spreadsheet 0.10.1 and Glide Data Grid 6.0.3 examples | Apply a valid single-cell edit to the intended record and retain its ID through reorder and remount. The example app owns the draft and summary. |
+| Syncfusion public workbook demo | Recalculate a worksheet total and a dependent free-seat formula after a single edit. React remount and XLSX round trip are untested. |
 
 ### React Datasheet Grid for a form with editable rows
 
