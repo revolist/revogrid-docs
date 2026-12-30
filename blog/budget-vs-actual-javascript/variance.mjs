@@ -28,8 +28,8 @@ export function report(period, data = accounts) {
   if (!Array.isArray(months)) throw new Error('Unknown period');
 
   if (!data.length) throw new Error('No accounts');
-  let plannedProfit = 0;
-  let actualProfit = 0;
+  let plannedProfit = 0n;
+  let actualProfit = 0n;
   const rows = data.map((account) => {
     const { line, kind } = account;
     if (kind !== 'income' && kind !== 'cost') throw new Error(line);
@@ -51,9 +51,17 @@ export function report(period, data = accounts) {
       budget = safe(budget + pair[0]);
       actual = safe(actual + pair[1]);
     }
-    plannedProfit = safe(plannedProfit + sign * budget);
-    actualProfit = safe(actualProfit + sign * actual);
+    plannedProfit += BigInt(sign * budget);
+    actualProfit += BigInt(sign * actual);
     return compare(line, budget, actual, sign);
   });
-  return { rows, profit: compare('Profit', plannedProfit, actualProfit, 1) };
+  return {
+    rows,
+    profit: compare(
+      'Profit',
+      safe(Number(plannedProfit)),
+      safe(Number(actualProfit)),
+      1,
+    ),
+  };
 }
