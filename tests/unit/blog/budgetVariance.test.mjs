@@ -73,6 +73,18 @@ test('reject empty input and unsafe sums or differences, even with valid individ
   );
 });
 
+test('profit stays exact when income and costs arrive in a different order', () => {
+  const max = Number.MAX_SAFE_INTEGER;
+  const large = { line: 'Sales', kind: 'income', jan: [max, max] };
+  const small = { line: 'Other income', kind: 'income', jan: [2, 2] };
+  const cost = { line: 'Costs', kind: 'cost', jan: [3, 3] };
+  for (const data of [[large, small, cost], [cost, small, large]]) {
+    const { profit } = report('jan', data);
+    assert.equal(profit.budget, max - 1);
+    assert.equal(profit.actual, max - 1);
+  }
+});
+
 test('closed ledger keeps unbudgeted actuals and counts each budget once', async () => {
   const { february } =
     await import('../../../blog/budget-vs-actual-javascript/ledger.mjs');
