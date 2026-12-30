@@ -33,13 +33,14 @@ head:
 <script setup>
 import CompareCta from './CompareCta.vue'
 import TicketPayload from './TicketPayload.vue'
+import payloadUrl from './ticket-payload.mjs?url&no-inline'
 </script>
 
 # 7 WebDataRocks alternatives for JavaScript pivot tables
 
 We tried to load 25,000 support tickets into WebDataRocks. The JSON file was too large. Switching to CSV cut the file from **1,271,969 to 471,990 bytes** and kept every ticket ID. If the [1 MB limit](https://www.webdatarocks.com/doc/js/more-features/) is your only reason to switch, [try the files below](#ticket-test) first.
 
-The harder question came from the support manager. “Can I click Billing, find the longest tickets and see what happened?” A 107-byte summary gave her the right total and no way to answer that question. She needed either the individual tickets or a way to ask the database for them.
+Suppose the support manager needs to find the longest Billing tickets and see what happened. A 107-byte summary gives her the right total. Investigating the tickets takes their IDs and durations, either in the file or through a database lookup.
 
 **[RevoGrid Pivot](/pivot/)** is our first choice for that workflow when the report lives inside an application. You can start with ticket rows in the browser, use the same headless calculation in automated tests and connect the interactive Pivot to your backend as the history grows. **Flexmonster** is where we'd start if customers already have hundreds of saved WebDataRocks reports.
 
@@ -83,13 +84,13 @@ There is a separate risk when users put too many fields on columns. With 40 agen
 
 WebDataRocks [cannot use its built-in filters to shrink an oversized input file](https://www.webdatarocks.com/question/data-limitation/). Trim it first, in the export job or API. How many tickets fit depends on the fields you keep. In this example, a single note field adds 94 bytes to each ticket, or 940,000 bytes across 10,000 tickets.
 
-1. Select **Run report**. Under **Inspect queue**, Billing has 3,333 tickets and 33,330 minutes. Ticket T100011 took 15 minutes.
+1. Select **Run report**. Under **Inspect queue**, Billing has 3,333 tickets and 33,330 minutes. Ticket T100011 took 15 minutes. Select **Download Billing tickets (CSV)** for the 3,333 matching records with IDs and durations.
 2. Change **Send to Pivot** to **Tickets without notes**. The ID survives and the note disappears. Choose another queue to compare its minutes with the pivot.
-3. Increase **Ticket count** to **25,000**. Choose **Download input JSON** and **Download CSV**. Both files keep the same three columns. Then choose **Queue totals only** and see which controls disappear.
+3. Increase **Ticket count** to **25,000**. Choose **Download input JSON** and **Download CSV**. Both input files keep the same three columns across all queues. Then choose **Queue totals only**. The report still adds up, and the queue-level ticket download disappears.
 
 <TicketPayload />
 
-The vertical mark represents 1,000,000 bytes. The demo measures compact, uncompressed UTF-8 JSON. This gives you a planning estimate. Check the actual file or response with your WebDataRocks version before committing to a design.
+The vertical mark represents 1,000,000 bytes. The bar measures compact, uncompressed UTF-8 JSON. The all-queues CSV download shows its own byte count. Check the actual file or response with your WebDataRocks version before committing to a design.
 
 | Data sent for 25,000 tickets | File bytes | Can the manager identify individual tickets? |
 | --- | ---: | --- |
@@ -121,7 +122,7 @@ With **Queue totals only**, PivotTable.js returned one Billing row at every size
 To repeat the free-library check, load jQuery 3.7.1 and PivotTable.js 2.23.0 in a browser. Pass the parsed JSON download to this function. This uses the calculation API, so you can leave the drag-and-drop controls out of the test.
 
 ```js
-function inspectBilling(records) {
+function inspectQueues(records) {
   const { PivotData, aggregators } = jQuery.pivotUtilities;
   const pivot = new PivotData(records, {
     rows: ['Queue'],
@@ -132,7 +133,11 @@ function inspectBilling(records) {
   const billing = [];
   pivot.forEachMatchingRecord({ Queue: 'Billing' }, row => billing.push(row));
   return {
-    minutes: pivot.getAggregator(['Billing'], []).value(),
+    minutesByQueue: Object.fromEntries(
+      ['Access', 'Billing', 'Orders'].map(queue => [
+        queue, pivot.getAggregator([queue], []).value(),
+      ]),
+    ),
     total: pivot.getAggregator([], []).value(),
     billing,
   };
@@ -161,7 +166,7 @@ Close **Details**, open **Fields** and look for **Ticket**. Only the larger file
   <figcaption>We checked both field lists. With notes removed, Ticket is still available under All Fields. Loading the summary leaves only Minutes and Queue.</figcaption>
 </figure>
 
-The live example uses RevoGrid’s headless engine for the totals and JavaScript to inspect the input rows. The [interactive Pivot component](/pivot/javascript-pivot-table) adds a field panel for people who want to change the grouping themselves.
+The live example uses RevoGrid’s headless engine for totals. Its ticket inspector and queue CSV filter the local input rows by queue. The standard Pivot export downloads summary cells. If you connect a remote data source, the ticket download needs a separate detail query with the report filters and the user’s permissions. The [interactive Pivot component](/pivot/javascript-pivot-table) adds a field panel for people who want to change the grouping themselves.
 
 <figure class="queue-example">
   <img src="/img/react-pivot-table-large-datasets.webp" alt="RevoGrid Pivot with sales by year and configurable row and column fields." width="1440" height="900" loading="lazy" decoding="async" />
@@ -186,7 +191,7 @@ console.log(measureTickets([
 ]));
 ```
 
-For CSV, check the exported file’s byte size directly. For JSON, measure the data before HTTP compression. A repeated note like the one in our [sample generator](https://github.com/revolist/revogrid-docs/blob/main/compare/ticket-payload.mjs) compresses well, so a small network transfer can conceal a much larger report.
+For CSV, check the exported file’s byte size directly. For JSON, measure the data before HTTP compression. A repeated note like the one in our <a :href="payloadUrl" download="ticket-payload.mjs">sample generator</a> compresses well, so a small network transfer can conceal a much larger report.
 
 If the smaller report works, select only those fields in your API or export job. Dropping notes after the browser receives them still transfers the notes to the user. Check saved filters, exports and drill-through views for references to omitted fields.
 
@@ -228,41 +233,76 @@ Start with the fields the manager uses. The [interactive Pivot editor](https://p
 | Grand total | Set `totals: { grandTotal: true }`. | The unfiltered total is 99,995. |
 | Details | Retain Ticket in the source or request the contributing rows from your API. | T100011 belongs to Billing and took 15 minutes. |
 
-Here is the report definition used by the [demo controller](https://github.com/revolist/revogrid-docs/blob/main/compare/ticket-payload.mjs). It deliberately leaves Ticket off the axes so the report stays at three queues.
+The report definition leaves Ticket off the axes so the report stays at three queues. Save the **10,000 tickets without notes** JSON as `tickets-10000-trim.json` in a new directory. Use Node.js 24.13 or later with the [Pivot trial](/trial). Add `@revolist:registry=https://trial.rv-grid.com` to a local `.npmrc`, then install the versions used here.
+
+```bash
+npm install @revolist/revogrid@4.35.0 \
+  @revolist/revogrid-pro@npm:@revolist/rv-pro-trial@4.13.4 \
+  @revolist/pivot@npm:@revolist/pivot-trial@4.13.4
+```
+
+Save this as `check-queues.mjs` and run `node check-queues.mjs`. It runs the all-queues report, then saves and reopens the Billing layout against the same input. A mismatch fails the check.
 
 ```js
-import { createPivotController } from '@revolist/pivot/headless';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import {
+  createPivotController,
+  parsePivotReport,
+  serializePivotReport,
+} from '@revolist/pivot/headless';
 
-async function queueMinutes(source) {
-  const controller = createPivotController({
-    source,
-    report: {
-      kind: 'revogrid:pivot.report',
-      version: 1,
-      aggregationSemantics: 'local',
-      fields: ['Queue', 'Minutes'].map(id => ({ id, sourceProp: id })),
-      rows: ['Queue'],
-      columns: [],
-      filters: [],
-      measures: [
-        { id: 'time', fieldId: 'Minutes', aggregator: 'sum', label: 'Minutes' },
-      ],
-      totals: { grandTotal: true },
-    },
-  });
+const source = JSON.parse(await readFile('tickets-10000-trim.json', 'utf8'));
+const report = {
+  kind: 'revogrid:pivot.report',
+  version: 1,
+  aggregationSemantics: 'local',
+  fields: ['Queue', 'Minutes'].map(id => ({ id, sourceProp: id })),
+  rows: ['Queue'],
+  columns: [],
+  filters: [],
+  measures: [
+    { id: 'time', fieldId: 'Minutes', aggregator: 'sum', label: 'Minutes' },
+  ],
+  totals: { grandTotal: true },
+};
+
+async function queueMinutes(report) {
+  const controller = createPivotController({ source, report });
   try {
     const outcome = await controller.refresh();
     if (outcome.status !== 'committed') throw new Error('Refresh failed');
-    return controller.getSnapshot().view.model;
+    const { columns, source: rows, pinnedBottomSource } =
+      controller.getSnapshot().view.model;
+    const value = columns
+      .flatMap(column => column.children ?? [column])
+      .find(column => column.name === 'Minutes');
+    assert.ok(value, 'Missing Minutes measure');
+    return {
+      queues: Object.fromEntries(rows.map(row => [row.Queue, row[value.prop]])),
+      total: pinnedBottomSource[0]?.[value.prop],
+    };
   } finally {
     controller.dispose();
   }
 }
+
+const baseline = await queueMinutes(report);
+assert.deepEqual(baseline, {
+  queues: { Access: 33335, Billing: 33330, Orders: 33330 },
+  total: 99995,
+});
+
+const saved = serializePivotReport({
+  ...report,
+  memberFilters: [{ fieldId: 'Queue', selection: ['Billing'] }],
+});
+const reopened = await queueMinutes(parsePivotReport(saved));
+assert.deepEqual(reopened, { queues: { Billing: 33330 }, total: 33330 });
+console.log({ baseline, reopened });
 ```
 
-With the [Pivot package installed](/trial), pass the parsed **Tickets without notes** JSON to `await queueMinutes(tickets)`. Inspect `model.source` for the queue rows and `model.pinnedBottomSource` for the total, where `model` is the returned value. The demo reads the generated column property for Minutes. Hard-coding its position would break when someone rearranges the measures.
-
-When the numbers match, save the **RevoGrid** report definition separately from the input rows. The [portable report API](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications) supports `serializePivotReport` and `parsePivotReport`. These operate on RevoGrid documents. Map the original WebDataRocks fields first. Reopen the saved definition against a fresh data source and verify the filter, measure and sort order. A screenshot of yesterday's result can't catch a broken field mapping.
+The [portable report API](https://pro.rv-grid.com/guides/pivot/concepts/report-specifications/) reads and writes RevoGrid documents. Map the original WebDataRocks fields before using it. In this example the saved report stores the Billing selection while the tickets stay in a separate file. In your app, reopen the saved layout against a fresh data source and verify the filter, measure and sort order.
 
 ### Connect a total to the right tickets
 
@@ -293,7 +333,7 @@ Run these checks with the 10,000-ticket file, then repeat them with your busiest
 
 1. **Reconcile the queues.** Access should show 33,335 minutes. Billing and Orders should each show 33,330. Check the labels as well as the numbers because swapping those last two queues would pass a totals-only test.
 2. **Filter to Billing and open the detail.** Expect 3,333 records including T100011. Return to the same cell by keyboard. Save the layout, reload it and check that Billing is still selected.
-3. **Export the matching tickets.** Compare IDs and minutes with the source system. A worksheet containing one Billing subtotal is a valid pivot export, but the manager asked for a ticket list. Test that download separately.
+3. **Export the matching tickets.** In the demo, **Download Billing tickets (CSV)** should contain exactly 3,333 rows whose durations add up to 33,330 minutes. In your application, compare the exported IDs and minutes with the source system. Test the report summary and the ticket download as separate outputs.
 4. **Repeat with restricted access.** Use an account that can see only Access. Check the grand total, detail requests and exported file for records outside that queue.
 
 If a smaller CSV passes, keep WebDataRocks. If report conversion dominates the project, try Flexmonster with the most customized saved layout. If the manager needs to investigate a live result inside your product, [try RevoGrid Pivot](/demo/pivot) with one real filter and one ticket lookup before moving the rest of the reports.
