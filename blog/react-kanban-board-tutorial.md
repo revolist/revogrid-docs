@@ -109,7 +109,11 @@ This example uses React 18 and its TypeScript types:
 pnpm add react@18.3.1 react-dom@18.3.1
 pnpm add -D typescript@5.9.3 @types/react@18 @types/react-dom@18
 pnpm config set @revolist:registry https://trial.rv-grid.com --location=project
-pnpm add @revolist/revogrid@4.35.0 @revolist/react-datagrid@4.35.0 @revolist/revogrid-pro@npm:@revolist/rv-pro-trial@4.13.4 @revolist/kanban@npm:@revolist/kanban-trial@4.13.4
+pnpm add \
+  @revolist/revogrid@4.35.0 \
+  @revolist/react-datagrid@4.35.0 \
+  @revolist/revogrid-pro@npm:@revolist/rv-pro-trial@4.13.4 \
+  @revolist/kanban@npm:@revolist/kanban-trial@4.13.4
 ```
 
 The trial registry needs no login. Application imports use the production names

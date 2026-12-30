@@ -34,7 +34,7 @@ test('registers every docs demo with four real framework entries or its explicit
       assert.match(
         entry.command,
         new RegExp(
-          `\\bdev(?::${framework})?(?: --open '/previews/[a-z0-9-]+/${previewFramework}/')?$`,
+          `\\bdev(?::${framework})?(?: --open '/previews/[a-z0-9-]+/${previewFramework}/'| --open '/\\?use-case=industry-[a-z-]+')?$`,
         ),
       );
       assert.match(entry.documentationUrl, /^\//);

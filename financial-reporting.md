@@ -1,7 +1,7 @@
 ---
-title: JavaScript Financial Reporting Data Grid | RevoGrid
+title: Financial Reporting Data Grid for JavaScript & React | RevoGrid
 titleTemplate: false
-description: Explore a hierarchical income statement, budget variances, journal drill-down, forecasting, pivot analysis and Excel export in a working RevoGrid financial reporting application.
+description: Build interactive financial statements with a JavaScript data grid. Explore P&L, balance sheets, budgeting, ledger drill-down and Excel export with working examples.
 sidebar: false
 aside: false
 layout: custom
@@ -65,15 +65,15 @@ const reportingFaq = {
     },
     {
       q: 'How can I export a formatted financial report to Excel?',
-      a: 'Use numeric amounts from the report model and apply workbook number formats for currencies and percentages. The demo uses the Pro export plugin for the current statement and assembles the five-sheet reporting package in application code. <a href="/guide/data-grid-export-excel">See the Excel export API</a>.',
+      a: 'Use numeric amounts from the report model and apply workbook number formats for currencies and percentages. The demo uses the Pro export plugin for the current statement and assembles the five-sheet reporting package in application code. <a href="/guide/data-grid-export-excel">See the Excel export API</a> or <a href="/blog/financial-ledger-excel-export-javascript">learn how to export financial statements to Excel</a>.',
     },
     {
       q: 'How can I handle a million financial transactions?',
-      a: 'The demo has a separate synthetic million-posting ledger for testing on-demand loading; it is not the reconciled statement dataset. A production service can filter, sort, and page results through the provider contract. This is a windowed browsing example, not a production memory or throughput guarantee. The separate HTTP reference streams filtered CSV; exporting unloaded rows to Excel requires an application or server export. <a href="/guide/server-side-data">See the server-side data guide</a>.',
+      a: 'The demo uses a separate synthetic million-posting ledger to test on-demand loading. It is not the reconciled statement dataset. A production service can filter, sort, and page results through the provider contract. This is a windowed browsing example, not a production memory or throughput guarantee. The separate HTTP reference streams filtered CSV; exporting unloaded rows to Excel requires an application or server export. <a href="/guide/server-side-data">See the server-side data guide</a>.',
     },
     {
-      q: 'Does it work with React, Angular, and Vue?',
-      a: 'Yes. The same row models and plugin configurations work with the React, Angular, and Vue wrappers. The demo itself uses Vue.',
+      q: 'Can I use RevoGrid for financial reporting in React, Vue, Angular or Svelte?',
+      a: 'Yes. The demo uses Vue. The <a href="#install">income statement examples</a> share one data adapter across React, Vue, Angular, Svelte and plain JavaScript.',
     },
     {
       q: 'How does it compare with AG Grid for financial reporting?',
@@ -95,10 +95,10 @@ const reportingFaq = {
 
 <div class="rg-hero-intro fr-landing-hero-intro vp-raw">
   <div class="rg-hero-eyebrow">Interactive Finance Applications</div>
-  <HomeHeroHeadline title="Build Enterprise Financial Reporting" heading-id="fr-landing-title" />
+  <HomeHeroHeadline title="JavaScript Data Grid for Financial Reporting" heading-id="fr-landing-title" />
   <p class="rg-hero-sub">
-    <span class="rg-hero-lead">Reconcile statements, compare forecasts, and drill into journal entries.</span><br />
-    Explore a separate million-posting ledger simulation below.
+    <span class="rg-hero-lead">Build interactive income statements, balance sheets and cash flow reports.</span><br />
+    Compare budgets, drill into journal entries and export financial reports to Excel.
   </p>
   <div class="rg-actions">
     <VPButton size="big" theme="brand" href="/demo/financial-reporting">Open the application</VPButton>
@@ -120,8 +120,8 @@ const reportingFaq = {
   id="install"
   v-model="integrationFramework"
   class="vp-raw"
-  title="Build reports with your own data"
-  description="Start with the demo’s generated journal data and typed financial model. Reuse its grid configuration with your own ledger or ERP data and application-defined accounting rules."
+  title="Build financial reporting applications with your framework"
+  description="Choose React, Vue, Angular, Svelte or JavaScript to render the same Q2 income statement. Compare actuals with budget using the sample journal, then connect your own ledger or ERP data."
   :steps="financialIntegrationSteps"
   :tabs="financialIntegrationTabs"
   package-manager="npm"

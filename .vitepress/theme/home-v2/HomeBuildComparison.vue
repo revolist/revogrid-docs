@@ -92,8 +92,7 @@ defineProps<{
 }
 
 .rg-build-panel {
-  padding: clamp(16px, 4vw, 48px);
-  padding-block-end: 0;
+  padding-block-start: clamp(16px, 4vw, 48px);
 }
 
 .rg-build-heading {

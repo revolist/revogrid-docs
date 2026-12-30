@@ -5,9 +5,17 @@ description: Install RevoGrid Agent Skills and MCP for Claude Code, Codex, Curso
 
 # RevoGrid Agent Skills
 
-Use RevoGrid Agent Skills in your coding agent to build a table, check whether you need Pro, plan an upgrade, or review a grid on a phone. Each skill is a folder of instructions and examples the agent can use in your project.
+Use RevoGrid Agent Skills with Claude Code, Codex, Cursor, GitHub Copilot, or another supported AI coding agent. Build a Core grid or a product-specific workflow, check Pro requirements, plan an upgrade, or review the grid’s design. Each skill contains instructions and examples your agent can use in your project.
 
 [RevoGrid MCP](/guide/mcp) is an optional connection that lets the agent look up RevoGrid APIs, examples, and migration notes. The skills also work from local references and the types installed in your project. If your assistant can only read links, share the [Markdown documentation](/guide/ai-agents/llms).
+
+## AI agent benchmark: real development tasks
+
+In our December 2026 AI agent benchmark, we evaluated 48 solutions generated with Codex across three rounds on RevoGrid Core 4.35.0, covering editing validation and CSV export. In the final round, **4 of 4 attempts with Agent Skills** passed strict TypeScript, a production build and browser checks on their first try, compared with **1 of 4 without additional resources**. MCP alone and Skills + MCP also passed 4 of 4 attempts each.
+
+The tasks closely resemble existing Core skill examples, and the skill instructions and relevant references were supplied explicitly. This small study does not measure automatic skill discovery or establish equivalent results for other agents, frameworks or Pro products.
+
+[Read the benchmark and reproduce the results](/blog/revogrid-ai-agent-benchmark).
 
 ## Install the skills and MCP
 
@@ -17,7 +25,7 @@ Open a terminal in your app’s project root and run this with Node.js 22.20 or 
 npx --yes --package=github:revolist/skills revogrid-setup
 ```
 
-Setup installs all four skills and adds the public MCP server for detected clients that support combined project setup. The public server needs no token.
+Setup installs the four shared workflow skills and six product skills and adds the public MCP server for detected clients that support combined project setup. The public server needs no token.
 
 ### Choose your coding agent
 
@@ -60,7 +68,13 @@ Run the standard installer and select your agent and scope.
 npx skills add revolist/skills
 ```
 
-Add `--skill revogrid` to install just the Core skill. You can also add `--skills-only` to the combined setup command. For manual use, point your agent to `SKILL.md` in the complete skill folder so it can also read the references and scripts.
+Add `--skill revogrid` to install just the Core skill. The combined setup supports repeatable `--skill` flags for a focused set, for example:
+
+```sh
+npx --yes --package=github:revolist/skills revogrid-setup --skill revogrid --skill revogrid-pro --skill revogrid-pivot
+```
+
+This selects Core, shared Pro guidance and Pivot without the other product skills. You can also add `--skills-only` to the combined setup command. For manual use, point your agent to `SKILL.md` in the complete skill folder so it can also read the references and scripts.
 
 ## Try it in an existing project
 
@@ -69,6 +83,17 @@ Reopen your agent in the same project and approve the project or server if promp
 > Use the revogrid skill to find my grid. Tell me which file supplies the rows and which RevoGrid version the app uses. Report your findings before editing.
 
 You should get a file path and an installed version, or a note that the agent could only read the version range in `package.json`. In a monorepo, point the agent’s [local project inspector](https://github.com/revolist/skills#inspect-a-project) to the package that owns the screen. To check MCP separately, [ask for a lookup and inspect the tool call](/guide/mcp#Check-your-connection).
+
+## Agent Skills or MCP?
+
+- **Agent Skills** give your agent implementation workflows, examples and verification steps. Use them when building, modifying or reviewing an integration.
+- **RevoGrid MCP** retrieves API documentation, examples and migration references. Use it when you need to check APIs against a particular package version or find supporting documentation.
+
+In the [published AI agent study](/blog/revogrid-ai-agent-benchmark), replaying the same 24 MCP requests returned records for 24 of 24 after the index rebuild, rather than 4 of 24 before it. A returned record does not guarantee that the result is relevant to your task.
+
+Start with the skill relevant to your task. Use MCP when additional documentation is needed, and verify any implementation against the installed package declarations and your application's tests. For example:
+
+> Use the relevant RevoGrid skill to inspect my project and identify the installed package and wrapper versions. Check the relevant APIs against the installed TypeScript declarations. Use RevoGrid MCP if you need additional documentation. Implement the requested change and verify it through type checking and relevant browser tests. Report any behavior you could not verify.
 
 ## Pick a skill and try a prompt
 
@@ -80,9 +105,9 @@ Click **Name** and check that the full rows move together. [Read `revogrid`](htt
 
 ### Check what a paid feature needs
 
-> Use the revogrid-pro skill to tell me what I need to add interactive Pivot to this app. Give me a plan first.
+> Use the revogrid-pro skill to tell me which edition and packages my proposed feature needs. Give me a plan first.
 
-Look for the `@revolist/pivot` package, its license requirement, and a check of your installed dependencies. [Read `revogrid-pro`](https://github.com/revolist/skills/blob/main/skills/revogrid-pro/SKILL.md).
+Look for the relevant product package, its license requirement, and a check of your installed dependencies. [Read `revogrid-pro`](https://github.com/revolist/skills/blob/main/skills/revogrid-pro/SKILL.md).
 
 ### Plan an upgrade
 
@@ -97,6 +122,21 @@ Look for the installed Core and wrapper versions, the target version, and one in
 Look for findings from the actual screen and a way to confirm each suggested fix. [Read `revogrid-design`](https://github.com/revolist/skills/blob/main/skills/revogrid-design/SKILL.md).
 
 For a complete example, [build a React grid with a coding agent and MCP](/blog/coding-with-ai-revogrid).
+
+## Choose a product skill
+
+Use the product skill that matches the actual workflow. For an app combining several products, install the relevant skills and name them together in the prompt. The shared `revogrid-pro` skill handles edition selection, installation and plugin integration; each product skill handles its own behavior and acceptance checks. Read the installed public declarations rather than treating an example as a complete API list.
+
+| Product | Example prompt | Skill |
+| --- | --- | --- |
+| Pivot | Use `revogrid-pivot` to build a sales Pivot report by region and month. Compare leaf values, subtotals and the grand total with the raw records, including negative and zero values. | [Read `revogrid-pivot`](https://github.com/revolist/skills/blob/main/skills/revogrid-pivot/SKILL.md) |
+| Gantt | Use `revogrid-gantt` to add task dependencies and a calendar exception. Check successor dates and dependency endpoints after scrolling. | [Read `revogrid-gantt`](https://github.com/revolist/skills/blob/main/skills/revogrid-gantt/SKILL.md) |
+| Scheduler | Use `revogrid-scheduler` to build a resource timeline with event drag and resize. Check overlap handling within one resource and across different resources. | [Read `revogrid-scheduler`](https://github.com/revolist/skills/blob/main/skills/revogrid-scheduler/SKILL.md) |
+| Spreadsheet | Use `revogrid-spreadsheet` to import a two-sheet XLSX workbook, edit a formula and export it. Reopen the result and verify sheet values, formulas and number formats for the selected provider. | [Read `revogrid-spreadsheet`](https://github.com/revolist/skills/blob/main/skills/revogrid-spreadsheet/SKILL.md) |
+| Kanban | Use `revogrid-kanban` to move a card between lanes. Verify the persisted stage after reload and handle rejected or conflicting writes. | [Read `revogrid-kanban`](https://github.com/revolist/skills/blob/main/skills/revogrid-kanban/SKILL.md) |
+| Financial Reporting (preview) | Use `revogrid-reporting` to build a budget-versus-actual statement. Reconcile totals to source postings and verify drill-through for a variance. Check that the preview package is available. | [Read `revogrid-reporting`](https://github.com/revolist/skills/blob/main/skills/revogrid-reporting/SKILL.md) |
+
+Installing a skill does not install its product package or grant license entitlement. Start from the edition and package versions available in the project.
 
 ## Choose a framework
 

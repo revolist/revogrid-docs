@@ -1,0 +1,28 @@
+{
+  "name": "reporting-exports",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13.0"
+  },
+  "scripts": {
+    "test": "node compare.mjs",
+    "benchmark": "node benchmark.mjs",
+    "benchmark:grids": "node benchmark-grids.mjs"
+  },
+  "dependencies": {
+    "@revolist/pivot": "npm:@revolist/pivot-trial@4.13.4",
+    "@revolist/revogrid": "4.35.0",
+    "@revolist/revogrid-pro": "npm:@revolist/rv-pro-trial@4.13.4",
+    "ag-grid-community": "37.0.0",
+    "ag-grid-enterprise": "37.0.0",
+    "exceljs": "4.4.0",
+    "fflate": "0.8.3",
+    "jspdf": "4.2.1",
+    "jspdf-autotable": "5.0.9",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "pdfmake": "0.3.9",
+    "puppeteer-core": "24.40.0"
+  }
+}

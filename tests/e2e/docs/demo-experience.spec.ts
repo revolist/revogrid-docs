@@ -14,20 +14,32 @@ test('every catalog demo mounts in the shared docs shell', async ({ page }) => {
   }
 });
 
-test('financial reporting exposes its actual implementation repository without a four-framework source panel', async ({
+test('financial reporting uses the shared GitHub action without code or fullscreen controls', async ({
   page,
 }) => {
+  await page.route('**/cdn-cookieyes.com/**', (route) => route.abort());
   await page.goto('/demo/financial-reporting');
   const layout = page.locator('.demo-page-layout');
   await expect(layout).toHaveAttribute('data-demo-id', 'financial-reporting');
-  const github = layout.getByRole('link', { name: 'GitHub', exact: true });
+  const header = layout.locator('header.demo-shell__heading');
+  const actions = header.getByLabel('Demo actions');
+  const github = actions.getByRole('link', { name: 'GitHub', exact: true });
   await expect(github).toBeVisible();
   await expect(github).toHaveAttribute(
     'href',
     /^https:\/\/github\.com\/revolist\/revogrid-docs\/tree\/7202aa909b7414cf01a25c9af843f0f671015f0e\/\.vitepress\/theme\/components\/financial-reporting(?:\?|$)/,
   );
+  await expect(github).toHaveAttribute('target', '_blank');
   await expect(
-    layout.getByRole('button', { name: 'Code', exact: true }),
+    header.getByRole('button', { name: /^[0-9]+ to review$/ }),
+  ).toBeVisible();
+  await expect(
+    header.getByRole('button', {
+      name: /^(Code|How it’s built|Open fullscreen)$/,
+    }),
+  ).toHaveCount(0);
+  await expect(
+    layout.getByRole('region', { name: 'How it’s built' }),
   ).toHaveCount(0);
 });
 
