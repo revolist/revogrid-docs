@@ -179,7 +179,7 @@ async function saveQuote() {
 }
 ```
 
-Open the updated 12-hour file from the [experiment](#workbook-check). Change the hours to 15 and press Enter before switching sheets. On `Quote`, check for $1,350. If a number looks wrong, use [formula auditing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/formula-auditing/) to trace its inputs. To keep revisions on the order, use `await editor.exportBlob()` and upload the blob with the order’s current revision. After persistence succeeds, pass that same blob to `editor.markSaved(blob)` in the tested build. Check for newer unsaved edits before closing. For a user-initiated close, use `requestClose()` with a discard confirmation.
+Open the updated 12-hour file from the [experiment](#workbook-check). Change the hours to 15 and press Enter before switching sheets. On `Quote`, check for $1,350. Reopen the downloaded file with a reader that exposes the saved formula result and check that total again. If a number looks wrong, use [formula auditing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/formula-auditing/) to trace its inputs. To keep revisions on the order, use `await editor.exportBlob()` and upload the blob with the order’s current revision. After persistence succeeds, pass that same blob to `editor.markSaved(blob)` in the tested build. Check for newer unsaved edits before closing. For a user-initiated close, use `requestClose()` with a discard confirmation.
 
 **Check these limits with a real template.** The [workbook editor](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility) accepts up to 25 MiB compressed and 200,000 projected cells. A small compressed file can still exceed the cell limit. At least one worksheet must be visible. Only the leading cell of a merged range is editable.
 
@@ -187,9 +187,9 @@ Supported formulas can reference another sheet in the same file, including a hid
 
 In a development-source regression, we inserted a row into a table with two amounts, 10 and 20, and entered 5. The exported SUM range expanded from `A2:A3` to `A2:A4`. Its cached total was 35 and a dependent formula on a second sheet saved 70. Reopening the original workbook still returned 30 and 60. A separate source regression rejected dimension changes with fixed arrays, including a fixed array on another worksheet. An isolated editor harness also verified undo of a row insertion and reopening the restored XLSX.
 
-We also tested a proposed package inventory that compares features before and after serialization. It detected missing chart and drawing parts and their relationships, and inspected defined names, tables, validation rules, conditional formatting and print areas. A comparison of package entries and counts cannot detect every semantic change to a chart, format or formula. The proposed downloader requires approval when it detects a possible loss. For application-managed uploads, inspect the exact exported Blob before saving it.
+We also tested a proposed package inventory that compares features before and after serialization. It detected missing chart and drawing parts and their relationships, and inspected defined names, tables, validation rules, conditional formatting and print areas. A comparison of package entries and counts cannot detect every semantic change to a chart, format or formula. The proposed downloader requires approval when it detects a possible loss. In the proposed API, application-managed uploads can call `getPackageLosses(blob)` on the exact exported Blob before sending it.
 
-For remote storage, a source example uses HTTP `If-Match` with a strong ETag. Its tests covered conflicting edits and changes made during upload. A conflict requires the application to review the newer server version before retrying. This is a storage pattern for the workbook editor, not a hosted collaboration service.
+For remote storage, a source example uses HTTP `If-Match` with a strong ETag. Its tests covered conflicting edits and changes made during upload. On conflict, keep the local edits open, show the newer server copy for review, and retry against its revision after merging.
 
 ## Browser spreadsheet editors for custom workbooks
 
@@ -221,7 +221,7 @@ A snapshot gives your app workbook data to load. For a shared document, import t
 
 ### Syncfusion EJ2 Spreadsheet {#syncfusion}
 
-Syncfusion is worth a trial if your application already has a document service. The [Spreadsheet API](https://ej2.syncfusion.com/documentation/api/spreadsheet/) exposes `openUrl` and `saveUrl`. In the [standard Excel workflow](https://ej2.syncfusion.com/documentation/spreadsheet/open-save), the service converts the uploaded file into a model for the browser and turns the edited model back into a file. You can also persist the spreadsheet as JSON between editing sessions.
+Syncfusion is worth a trial if your application already has a document service. The [Spreadsheet API](https://ej2.syncfusion.com/documentation/api/spreadsheet/) exposes `openUrl` and `saveUrl`. The open service converts the uploaded file into a model for the browser, and the save service turns the edited model back into a file. You can also persist the spreadsheet as JSON between editing sessions.
 
 That distinction matters for a draft quote. Save the draft, reload it in another session, then generate the XLSX. Check that the conversion service receives the latest hours. Measure upload, conversion and download separately on a slow connection. If files must stay on the device, try the local RevoGrid or SpreadJS workflow first. Syncfusion offers a [Community License](https://www.syncfusion.com/products/communitylicense) for eligible teams alongside its commercial plans.
 
