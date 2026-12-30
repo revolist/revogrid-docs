@@ -28,6 +28,8 @@ The best choice for your application depends on where the data lives and what us
 
 **About this comparison:** RevoGrid publishes this guide and develops one of the products discussed. We reviewed official documentation, pricing and licensing on December 25, 2026 for teams planning their 2027 projects. This is a documented capability and architecture comparison, not a head-to-head performance benchmark or a ranking based on popularity.
 
+If the same team also needs a dashboard or a scheduled statement, [compare JavaScript reporting libraries](/blog/best-javascript-reporting-libraries#analytics) on drill-through, saved views and server-side calculations.
+
 ## Main categories of JavaScript pivot tools
 
 | Category | Examples | Choose this when |

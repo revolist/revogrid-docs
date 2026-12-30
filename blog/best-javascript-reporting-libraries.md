@@ -1,12 +1,12 @@
 ---
 title: Best JavaScript Reporting Libraries in 2027
-description: "Compare 17 JavaScript reporting tools for 2027. See PDF and Excel generation times at 1,000, 10,000 and 100,000 rows and download the sample reports."
+description: "Compare 17 JavaScript reporting tools by drill-through, charts, report design, server requirements and scheduling. See PDF and Excel benchmarks up to 100,000 rows."
 date: 2026-12-27
 dateModified: 2026-12-30
 author: RevoGrid Team
 category: Pivot
 cardTitle: JavaScript reporting libraries compared
-excerpt: Compare 17 tools and see how long six libraries took to export PDF and Excel reports with up to 100,000 input rows.
+excerpt: Compare 17 tools side by side for interactive dashboards, visual report design and scheduled reports. Try a billing example and inspect the generated files.
 demoUrl: "#parcel-billing"
 tags:
   - JavaScript reporting
@@ -22,25 +22,172 @@ outline: deep
 import pdfComparisonUrl from './best-javascript-reporting-libraries/compare-pdf.mjs?url&no-inline'
 import pivotUrl from './best-javascript-reporting-libraries/parcel-pivot.mjs?url&no-inline'
 import statementUrl from './best-javascript-reporting-libraries/statement.mjs?url&no-inline'
+import FeatureComparison from './best-javascript-reporting-libraries/FeatureComparison.vue'
 import ParcelReport from './best-javascript-reporting-libraries/ParcelReport.vue'
 </script>
 
 # Best JavaScript Reporting Libraries in 2027
 
-For interactive reports, start with **RevoGrid Pivot** if you need the same report in a web app and a Node.js job, or **AG Grid Enterprise** if your application already uses AG Grid. For invoices that business users can redesign in the browser, try **ActiveReportsJS**. For reports maintained in code, start with **pdfmake** for PDF or **ExcelJS** for Excel.
+**Best for interactive reports.** Start with [RevoGrid Pivot](#analytics) if the same calculations need to run in a browser and a Node.js job. If users already work in AG Grid, try its Enterprise pivot mode first.
 
-We make RevoGrid. This guide compares **17 tools** across three categories. On December 30, 2026, we [timed six libraries](#performance) with up to 100,000 rows and checked the exported files. The remaining comparisons use vendor documentation and demos.
+**Best for visual design.** Try [ActiveReportsJS](#designers) for invoices with fixed positions, Stimulsoft Reports.JS for browser and server rendering, or Bold Reports for existing RDL templates.
+
+**Best for automated reports.** Use [pdfmake or ExcelJS](#generators) when a developer owns the template. Choose jsreport if you also need a template library and a scheduler.
+
+We make RevoGrid. The feature tables use product documentation and demos as of December 30, 2026. We also [benchmarked six libraries](#performance) with up to 100,000 rows and checked the files they produced.
 
 ## Compare 17 JavaScript reporting libraries and tools
 
-| Reporting task | Libraries and platforms | Key difference |
-| --- | --- | --- |
-| [Interactive analysis](#analytics) | RevoGrid Pivot, AG Grid Enterprise, Flexmonster, Syncfusion PivotView, Metabase | RevoGrid and AG Grid exported summaries. Syncfusion documents a native Excel PivotTable. Metabase shares dashboards across apps. |
-| [Visual report design](#designers) | ActiveReportsJS, Stimulsoft Reports.JS, Bold Reports, Telerik, DevExpress, FastReport, ReportBro | 2 of these 7 designers can render in the browser. The other 5 use a backend. |
-| [PDF generation](#pdf-test) | pdfmake, jsPDF with AutoTable, Puppeteer, jsreport | pdfmake used the fewest pages (23) and AutoTable made the smallest file (59 kB) in our three-library test. jsreport adds scheduling. |
-| [Excel generation](#xlsx-test) | ExcelJS, RevoGrid Pivot, AG Grid Enterprise | All 3 workbooks matched 500 expected totals. Our ExcelJS version also included 500 formulas and 1,000 source rows. |
+[5 analytics tools](#analytics) · [7 report designers](#designers) · [5 code-based tools](#generators) · [Licensing for all 17](#free-editions-and-commercial-licenses)
 
-{tabindex="0" aria-label="Reporting tools by use case"}
+A **✓** marks a built-in feature in the configuration shown. **Unverified** means we couldn't confirm support. Product names link to documentation.
+
+### Interactive reports and dashboards {#analytics}
+
+A customer asks why Express shipping cost **$81**. Can an analyst open the total, find the credit and save the view for next month? Compare how each tool handles that investigation and what the application has to build.
+
+<FeatureComparison group="analytics" />
+
+¹ For AG Grid, we propose an app-built detail view using the group, pivot column and active filters. We haven't verified a built-in equivalent.
+
+**Drill-down or drill-through?** Try both with the [billing data](#parcel-billing) after applying the credit. In a pivot table, drilling down from Express to teams splits $81 into Retail ($36) and Wholesale ($45). Drilling through the Retail Express cell should reveal two shipments ($36 and $24) and one credit (−$24). Filtering by Retail alone also includes Ground, bringing the total to $64.50.
+
+- **For self-service analysis**, try [Flexmonster's Field List](https://www.flexmonster.com/user-interface/) and calculated value editor. [Syncfusion](https://ej2.syncfusion.com/javascript/documentation/pivotview/drill-through) can open the source records from a chart point as well as a pivot cell.
+- **For an embedded grid**, check that [RevoGrid's remote provider](https://pro.rv-grid.com/guides/pivot/concepts/drill-through/) can return the underlying records. In AG Grid, save [grid state](https://www.ag-grid.com/javascript-data-grid/grid-state/) and [chart models](https://www.ag-grid.com/javascript-data-grid/integrated-charts-api-save-restore-charts/) separately.
+- **For a shared dashboard**, [Metabase guest embeds](https://www.metabase.com/docs/latest/embedding/guest-embedding) let viewers use filters the author exposes. Evaluate [modular embedding with SSO](https://www.metabase.com/docs/latest/embedding/modular-embedding) if viewers need to ask new questions or drill through to records.
+
+**Try it with your own data.** Save a team-by-service report and add a new charge. Reopen the report and check the table, chart and source rows. A saved layout should pick up the new charge. An invoice you already sent should stay the same.
+
+[Try linked pivot charts](/blog/interactive-pivot-charts-javascript) · [Compare nine JavaScript pivot tables](/blog/best-js-pivot-in-2026)
+
+### Visual report designers {#designers}
+
+All seven offer a browser editor. **ActiveReportsJS** and **Stimulsoft Reports.JS** can also render the report in the browser. The other five configurations below send work to a backend. That difference matters when you deploy a designer inside a customer portal.
+
+<FeatureComparison group="designers" />
+
+**Start with the template you have.** For a preprinted form, [ActiveReportsJS](#active) lets you position the address and control where overflow continues. For a template shared by a web preview and a Node.js batch, try [Stimulsoft](#stimulsoft). For existing RDL reports, test [Bold Reports](#bold) with your own parameters and subreports.
+
+**Match the designer to your backend.** [Telerik Reporting](https://www.telerik.com/products/reporting/documentation/designing-reports/report-designer-tools/web-report-designer/overview) uses a dedicated ASP.NET REST service. [DevExpress Reporting](https://docs.devexpress.com/XtraReports/401256/web-reporting/knockout-reporting/report-designer/report-designer-integration-with-npm-yarn) pairs its JavaScript client with a .NET backend. [FastReport Online Designer](https://www.fast-report.com/products/online-designer) lists different controls for .NET and VCL. Check the target platform before choosing a chart or matrix.
+
+For Python, [ReportBro](https://github.com/jobsta/reportbro-designer) pairs a JavaScript designer with a Python renderer. Its [grouping example](https://www.reportbro.com/doc/tutorial/5/table-grouping) shows how to repeat a heading for each group. To test a two-dimensional matrix, add a new service and check whether it creates a column automatically.
+
+### Reports in code and scheduled delivery {#generators}
+
+Choose **pdfmake** for documents that combine paragraphs and tables, **jsPDF with AutoTable** for wide tables, or **Puppeteer** for a page you already style with print CSS. **ExcelJS** builds workbooks with formulas. **jsreport** adds a template store, a render API and a scheduler.
+
+<FeatureComparison group="generators" />
+
+**Who runs the Friday report?** With a library, your app starts the job, fetches the data and handles retries. [jsreport](https://jsreport.net/learn/scheduling) can schedule a stored template. If the team already uses Metabase, check whether a [dashboard subscription](https://www.metabase.com/docs/latest/dashboards/subscriptions) covers the request.
+
+Also check what the worker needs to run. [Flexmonster's server example](https://www.flexmonster.com/doc/export-report/) launches a browser with Puppeteer. The [RevoGrid Pivot example](#pivot) uses a Node.js module. Your application still schedules and delivers both reports.
+
+## Free editions and commercial licenses {#free-editions-and-commercial-licenses}
+
+For a customer portal, check who creates reports, who views them and where they run. A team of three developers serving 500 customers can face very different costs depending on whether the vendor counts developers, projects, domains or signed-in viewers.
+
+### Analytics and embedded dashboards
+
+| Product | Starting point | What changes the license decision |
+| --- | --- | --- |
+| [RevoGrid](/pro/feature-table) | MIT Core includes CSV. Pro Lite adds grid XLSX export. | Pivot requires [Pro Advanced](/pricing). Count front-end developers working on the integration. |
+| [AG Grid](https://www.ag-grid.com/license-pricing/) | Community includes CSV. Enterprise adds pivoting and Excel export. | Integrated Charts requires the Enterprise Bundle. Check the terms for customer-facing apps. |
+| [Flexmonster](https://www.flexmonster.com/pivot-table-editions-and-pricing/) | Project license with unlimited developers. SaaS Entry covers development. | Choose internal use, hosted SaaS or OEM distribution according to how customers access the product. |
+| [Syncfusion PivotView](https://www.syncfusion.com/products/communitylicense) | Eligible teams can use Essential Studio under the Community License. | Check revenue, funding and headcount limits. Otherwise budget for a commercial license. |
+| [Metabase](https://www.metabase.com/articles/is-metabase-embedding-free) | The open-source edition supports branded guest embeds. | SSO embedding requires Pro or Enterprise. Include authenticated viewers in the estimate. |
+
+{tabindex="0" aria-label="Licensing for five analytics tools"}
+
+### Report designers
+
+| Designer | License basis | What to check before rollout |
+| --- | --- | --- |
+| [ActiveReportsJS](https://developer.mescius.com/activereportsjs/licensing) | Deployment keys tied to hostnames or domains | Budget separately for client and server execution unless you have unlimited domains. |
+| [Stimulsoft Reports.JS](https://www.stimulsoft.com/en/online-store) | Commercial plans by developer count | Review [redistribution terms](https://www.stimulsoft.com/licenses/DLA-License.pdf) if customers will design their own reports. |
+| [Bold Reports](https://www.boldreports.com/community-license/) | Community covers one app for eligible teams under $1M annual gross revenue, with up to five developers and ten employees. | Kubernetes and autoscaling require a paid plan. |
+| [Telerik Reporting](https://www.telerik.com/faqs/reporting/how-do-telerik-reporting-licenses-work) | Per developer | Include developers designing reports and those integrating viewers. Check [distribution terms](https://www.telerik.com/purchase/license-agreement/reporting-dlw-s) for the embedded designer. |
+| [DevExpress Reporting](https://www.devexpress.com/subscriptions/reporting/web/) | Reporting subscription per developer | Check existing subscriptions for the web report designer before buying additional seats. |
+| [FastReport Online Designer](https://www.fast-report.com/products/online-designer) | Standalone purchase or included in Ultimate .NET and Ultimate VCL | Match the designer to the reporting engine you already deploy. |
+| [ReportBro](https://www.reportbro.com/pricing/index) | AGPLv3 or commercial | Review the commercial option if you need to keep application code proprietary. |
+
+{tabindex="0" aria-label="Licensing for seven report designers"}
+
+### PDF, Excel and scheduling tools
+
+| Tool | License or free allowance | What to budget for |
+| --- | --- | --- |
+| [pdfmake](https://github.com/bpampuch/pdfmake/blob/master/LICENSE) | MIT | Check redistribution rights for any fonts you embed. |
+| [jsPDF](https://github.com/parallax/jsPDF) + [AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable) | Both MIT | Allow development time for custom headers, footers and page breaks. |
+| [Puppeteer](https://github.com/puppeteer/puppeteer) | Apache 2.0 | Size the browser workers for simultaneous print jobs. |
+| [jsreport](https://jsreport.net/learn/faq) | Up to five stored templates on the self-hosted free plan | A sixth stored template exceeds the limit. Complete templates submitted inline to the API don't count. |
+| [ExcelJS](https://github.com/exceljs/exceljs) | MIT | Test workbook memory use and whether the Node.js streaming writer fits your template. |
+
+{tabindex="0" aria-label="Licensing for five code-based reporting tools"}
+
+## How to test a reporting library before buying
+
+Use the same eight records for each trial. In the [billing demo](#parcel-billing), apply the credit, leave **All** selected and download the CSV. Ask the person who will maintain the report to try the tasks that matter to your team.
+
+| Task | What to check |
+| --- | --- |
+| Add a measure | Divide the $156 net bill by seven shipments. The credit reduces revenue but adds no shipment. The average should be $22.29. |
+| Investigate a subtotal | Filter to Express and open Retail. Only S-201, S-204 and C-204 explain the $36 total. |
+| Share a saved view | Open it as a second user. Check the fields, filters and chart, then confirm that the detail rows respect that user's access. |
+| Change the template | Ask a report author to add a tracking barcode and a long address. Check the continuation page and record whether a developer had to intervene. |
+| Repeat a scheduled run | Retry a failed job for the same billing period. Check that the recipient receives one statement and can retrieve that version after rates change. |
+
+{tabindex="0" aria-label="Reporting library evaluation checklist"}
+
+## Invoice and statement designer examples
+
+For SQL data, plan a server endpoint even when the browser renders the report. Stimulsoft provides a [Node.js adapter example](https://www.stimulsoft.com/en/samples/reports-js/nodejs/starting-sql-adapters-from-the-http-server).
+
+### ActiveReportsJS for forms with fixed positions {#active}
+
+Choose a fixed layout when the address must line up with a window envelope on every invoice. [ActiveReportsJS](https://developer.mescius.com/activereportsjs) embeds the designer and viewer in a browser. Its [fixed page layout](https://developer.mescius.com/activereportsjs/docs/ReportAuthorGuide/report-configuration/Report-Layouts) lets authors reserve a region for data and specify where overflow continues.
+
+<figure class="report-example">
+  <img src="/blog/reporting-libraries/activereportsjs.webp" width="1051" height="685" loading="lazy" decoding="async" alt="ActiveReportsJS invoice designer with address expressions, page dimensions and margins" />
+  <figcaption>The invoice author can position the address fields against the page grid. <a href="https://developer.mescius.com/activereportsjs/demos/Reports/Invoice">Open the invoice and choose Edit in Designer →</a></figcaption>
+</figure>
+
+Try the longest customer name and enough shipments to force a continuation page. Print at actual size. If the address shifts, you'll catch the problem before a customer does. Include staging and production hosts when reviewing [deployment keys](https://developer.mescius.com/activereportsjs/licensing).
+
+### Bold Reports for existing RDL files {#bold}
+
+The [JavaScript report designer](https://help.boldreports.com/embedded-reporting/javascript-reporting/report-designer/designer-guide/) edits RDL reports. Its [service configuration](https://help.boldreports.com/embedded-reporting/faq/difference-between-report-service-url-and-report-server-url/) distinguishes the Web API that processes requests from the report server that stores reports.
+
+<figure class="report-example">
+  <img src="/blog/reporting-libraries/bold-reports.webp" width="1185" height="740" loading="lazy" decoding="async" alt="Bold Reports viewer on page one of a two-page order invoice with shipping details and product lines" />
+  <figcaption>Use the page controls to check where a long order continues. <a href="https://demos.boldreports.com/javascript/#/report-viewer/invoice/">Open the Bold Reports invoice →</a></figcaption>
+</figure>
+
+If you already run Bold Reports Report Server, reuse its built-in processing endpoints for the viewer and designer. If your templates live on SSRS, configure a Bold Reports Web API for processing and point the server URL at SSRS. Run the same parameter set through the original system and the new viewer. Compare page count, subreport totals, missing images and expression results. Check [community license eligibility](https://www.boldreports.com/community-license/) before assuming a free deployment.
+
+### Stimulsoft Reports.JS for browser previews and Node.js batches {#stimulsoft}
+
+[Stimulsoft Reports.JS](https://www.stimulsoft.com/en/products/reports-js) supplies report design, viewing and export tools and supports [rendering a PDF in Node.js](https://www.stimulsoft.com/en/samples/reports-js/nodejs/exporting-a-report-to-pdf). You can use one template for a browser preview and a nightly batch job.
+
+<figure class="report-example">
+  <img src="/blog/reporting-libraries/stimulsoft.webp" width="1170" height="775" loading="lazy" decoding="async" alt="Stimulsoft Reports.JS billing statement with invoices, payments and a running balance" />
+  <figcaption>The billing statement puts payments and invoices in the same ledger. <a href="https://demo.stimulsoft.com/#Js/BillingStatement">Open the Stimulsoft statement →</a></figcaption>
+</figure>
+
+Run the worker with the actual container fonts and locale. Check the last line on each page against the browser preview. Review the [developer licensing options](https://www.stimulsoft.com/en/online-store) with the team that will maintain those jobs.
+
+## PDF and Excel template examples
+
+### jsPDF AutoTable vs Puppeteer vs pdfmake {#pdf-options}
+
+AutoTable can split a wide table with `horizontalPageBreak` and repeat a reference column with `horizontalPageBreakRepeat`. For a long document with several sections, [pdfmake](https://pdfmake.github.io/docs/0.3/document-definition-object/tables/) handles repeating table headers and flowing text.
+
+Puppeteer prints the HTML you give it. A virtualized grid may have only a few dozen rows in the DOM. Build a print page from the full dataset before calling `page.pdf()`. For scheduled delivery, [jsreport's Chrome PDF recipe](https://jsreport.net/learn/chrome-pdf) adds browser rendering to a reporting service. Test duplicate jobs before enabling email delivery.
+
+### ExcelJS for a workbook with formulas and multiple sheets {#excel}
+
+In the [ExcelJS sample](/benchmarks/reporting-exports/exceljs.xlsx), each formula sums charges for one team and service. The [grid exports](#xlsx-test) already contain the answers. Sending just the summary keeps the shipment details out of the workbook.
+
+[ExcelJS](https://github.com/exceljs/exceljs) lets you set cell types, formulas and cached results. Write amounts as numbers and apply a currency format when working in dollars. A text value such as `"$36.00"` can disappear from a sum. The [streaming writer](https://github.com/exceljs/exceljs#streaming-io) runs in Node.js. Browser exports keep the workbook in memory. For editing inside your app, try the [RevoGrid workbook](/excel-data-grid).
 
 ## How fast can JavaScript libraries generate a report? {#performance}
 
@@ -147,114 +294,6 @@ We grouped the same 1,000 rows by **250 teams and 2 services**. That gives each 
 **Need Excel's field list?** None of the three files contained a PivotTable or pivot cache. [Syncfusion's server-side example](https://ej2.syncfusion.com/javascript/demos/pivot-table/pivot-table-exporting/) exports a native PivotTable that recipients can rearrange. We didn't run that example.
 
 [Download the 1,000-row CSV](/benchmarks/reporting-exports/charges.csv) · [Results in JSON](/benchmarks/reporting-exports/results.json) · [Run the six exports locally](https://github.com/revolist/revogrid-docs/tree/main/examples/reporting-exports)
-
-## RevoGrid vs AG Grid, Flexmonster, Syncfusion and Metabase {#analytics}
-
-| Tool | What users can change | Export or deployment requirement |
-| --- | --- | --- |
-| [RevoGrid Pivot](/pivot/javascript-pivot-table) | Grouping, measures and [saved report layouts](https://pro.rv-grid.com/guides/pivot/concepts/report-persistence/) | [Pro Advanced](/pro/feature-table) for Pivot. The [headless engine](https://pro.rv-grid.com/guides/pivot/headless/) writes XLSX without a browser. |
-| [AG Grid Enterprise](https://www.ag-grid.com/javascript-data-grid/pivoting/) | Pivot fields inside an existing grid | Enterprise includes Excel export. [Integrated Charts](https://www.ag-grid.com/license-pricing/) requires the grid and charts bundle. |
-| [Flexmonster](https://www.flexmonster.com/api/report-object/) | Fields, calculations and formatting in a dedicated pivot workspace | [Excel and CSV](https://www.flexmonster.com/doc/export-report/) contain grid data even from chart view. Use PDF or an image for charts. |
-| [Syncfusion EJ2 PivotView](https://ej2.syncfusion.com/javascript/documentation/pivotview/tool-bar) | Fields in the app and, with [exportAsPivot](https://ej2.syncfusion.com/javascript/demos/pivot-table/pivot-table-exporting/), in Excel | The native Excel PivotTable example requires a [server-side engine](https://ej2.syncfusion.com/javascript/documentation/pivotview/server-side-pivot-engine). |
-| [Metabase](https://www.metabase.com/docs/latest/embedding/guest-embedding) | A BI team can maintain one dashboard for multiple apps. Guest embeds restrict drill-through. | [Dashboard PDFs](https://www.metabase.com/docs/latest/questions/exporting-results) contain chart screenshots. Export question results for the underlying data. |
-
-{tabindex="0" aria-label="Interactive reporting and Excel export requirements"}
-
-If your users already work in AG Grid, try its pivot mode first. For [pivot charts](https://www.ag-grid.com/javascript-data-grid/integrated-charts-pivot-chart/), save [grid state](https://www.ag-grid.com/javascript-data-grid/grid-state/) and [chart models](https://www.ag-grid.com/javascript-data-grid/integrated-charts-api-save-restore-charts/) separately. Reopen the report and expand a group to check that the chart follows it.
-
-For scheduled reports, compare what needs to run on the server. [Flexmonster's example](https://www.flexmonster.com/doc/export-report/) launches a browser with Puppeteer. [Our RevoGrid example](#pivot) uses a Node.js module. Your application still schedules the job, retries failures and delivers the file.
-
-[Compare more JavaScript pivot tables](/blog/best-js-pivot-in-2026).
-
-## Compare 7 JavaScript report designers {#designers}
-
-Choose **ActiveReportsJS** for fixed forms and **Stimulsoft Reports.JS** for a template shared by the browser and Node.js. If you already maintain RDL files, start with **Bold Reports**.
-
-| Designer | Processing model | Reason to shortlist |
-| --- | --- | --- |
-| [ActiveReportsJS](#active) | Client-side JavaScript | Fixed forms, continuous reports and browser authoring |
-| [Bold Reports](#bold) | Web API or existing Bold Reports server | RDL assets and SSRS workflows |
-| [Stimulsoft Reports.JS](#stimulsoft) | Browser or Node.js | Share templates between preview and batch jobs |
-| [Telerik Reporting](https://www.telerik.com/products/reporting/documentation/designing-reports/report-designer-tools/web-report-designer/overview) | Browser designer backed by a dedicated ASP.NET REST service | A .NET team wants the service to manage report storage and rendering |
-| [DevExpress Reporting](https://docs.devexpress.com/XtraReports/401256/web-reporting/knockout-reporting/report-designer/report-designer-integration-with-npm-yarn) | JavaScript client with a .NET reporting backend | A DevExpress application needs an embedded end-user designer |
-| [FastReport Online Designer](https://www.fast-report.com/products/online-designer) | Browser editor paired with WebReport for .NET or VCL | Existing FastReport templates and infrastructure |
-| [ReportBro](https://github.com/jobsta/reportbro-designer) | JavaScript designer with a Python renderer | Python applications that need visual PDF and XLSX design. Compare [AGPL and commercial options](https://www.reportbro.com/pricing/index). |
-
-{tabindex="0" aria-label="Report designers and backend requirements"}
-
-For SQL data, plan a server endpoint even when the browser renders the report. Stimulsoft provides a [Node.js adapter example](https://www.stimulsoft.com/en/samples/reports-js/nodejs/starting-sql-adapters-from-the-http-server).
-
-### ActiveReportsJS for forms with fixed positions {#active}
-
-Choose a fixed layout when the address must line up with a window envelope on every invoice. [ActiveReportsJS](https://developer.mescius.com/activereportsjs) embeds the designer and viewer in a browser. Its [fixed page layout](https://developer.mescius.com/activereportsjs/docs/ReportAuthorGuide/report-configuration/Report-Layouts) lets authors reserve a region for data and specify where overflow continues.
-
-<figure class="report-example">
-  <img src="/blog/reporting-libraries/activereportsjs.webp" width="1051" height="685" loading="lazy" decoding="async" alt="ActiveReportsJS invoice designer with address expressions, page dimensions and margins" />
-  <figcaption>The invoice author can position the address fields against the page grid. <a href="https://developer.mescius.com/activereportsjs/demos/Reports/Invoice">Open the invoice and choose Edit in Designer →</a></figcaption>
-</figure>
-
-Try the longest customer name and enough shipments to force a continuation page. Print at actual size. If the address shifts, you'll catch the problem before a customer does. Include staging and production hosts when reviewing [deployment keys](https://developer.mescius.com/activereportsjs/licensing).
-
-### Bold Reports for existing RDL files {#bold}
-
-The [JavaScript report designer](https://help.boldreports.com/embedded-reporting/javascript-reporting/report-designer/designer-guide/) edits RDL reports. Its [service configuration](https://help.boldreports.com/embedded-reporting/faq/difference-between-report-service-url-and-report-server-url/) distinguishes the Web API that processes requests from the report server that stores reports.
-
-<figure class="report-example">
-  <img src="/blog/reporting-libraries/bold-reports.webp" width="1185" height="740" loading="lazy" decoding="async" alt="Bold Reports viewer on page one of a two-page order invoice with shipping details and product lines" />
-  <figcaption>Use the page controls to check where a long order continues. <a href="https://demos.boldreports.com/javascript/#/report-viewer/invoice/">Open the Bold Reports invoice →</a></figcaption>
-</figure>
-
-If you already run Bold Reports Report Server, reuse its built-in processing endpoints for the viewer and designer. If your templates live on SSRS, configure a Bold Reports Web API for processing and point the server URL at SSRS. Run the same parameter set through the original system and the new viewer. Compare page count, subreport totals, missing images and expression results. Check [community license eligibility](https://www.boldreports.com/community-license/) before assuming a free deployment.
-
-### Stimulsoft Reports.JS for browser previews and Node.js batches {#stimulsoft}
-
-[Stimulsoft Reports.JS](https://www.stimulsoft.com/en/products/reports-js) supplies report design, viewing and export tools and supports [rendering a PDF in Node.js](https://www.stimulsoft.com/en/samples/reports-js/nodejs/exporting-a-report-to-pdf). You can use one template for a browser preview and a nightly batch job.
-
-<figure class="report-example">
-  <img src="/blog/reporting-libraries/stimulsoft.webp" width="1170" height="775" loading="lazy" decoding="async" alt="Stimulsoft Reports.JS billing statement with invoices, payments and a running balance" />
-  <figcaption>The billing statement puts payments and invoices in the same ledger. <a href="https://demo.stimulsoft.com/#Js/BillingStatement">Open the Stimulsoft statement →</a></figcaption>
-</figure>
-
-Run the worker with the actual container fonts and locale. Check the last line on each page against the browser preview. Review the [developer licensing options](https://www.stimulsoft.com/en/online-store) with the team that will maintain those jobs.
-
-## Compare 5 PDF and Excel reporting tools {#generators}
-
-| Tool | What you write | Where it runs | When to choose it |
-| --- | --- | --- | --- |
-| [pdfmake](#pdfmake) | JavaScript document definition | Browser or Node.js | A PDF combines text, tables and totals |
-| [jsPDF + AutoTable](https://github.com/simonbengtsson/jsPDF-AutoTable) | Table rows and column styles | Browser or Node.js | A wide table needs to split across pages and repeat an ID column |
-| [Puppeteer](https://pptr.dev/api/puppeteer.page.pdf) | HTML and print CSS | Node.js controlling a browser | You already have a printable page |
-| [jsreport](https://jsreport.net/learn/get-started) | Templates in a web studio | Node.js service | You need a template store, render API and [scheduler](https://jsreport.net/learn/scheduling) |
-| [ExcelJS](#excel) | Worksheets, formulas and styles | Browser or Node.js | Recipients need to edit source values in Excel |
-
-{tabindex="0" aria-label="PDF and Excel generation tools by input and runtime"}
-
-### jsPDF AutoTable vs Puppeteer vs pdfmake {#pdf-options}
-
-AutoTable can split a wide table with `horizontalPageBreak` and repeat a reference column with `horizontalPageBreakRepeat`. For a long document with several sections, [pdfmake](https://pdfmake.github.io/docs/0.3/document-definition-object/tables/) handles repeating table headers and flowing text.
-
-Puppeteer prints the HTML you give it. A virtualized grid may have only a few dozen rows in the DOM. Build a print page from the full dataset before calling `page.pdf()`. For scheduled delivery, [jsreport's Chrome PDF recipe](https://jsreport.net/learn/chrome-pdf) adds browser rendering to a reporting service. Test duplicate jobs before enabling email delivery.
-
-### ExcelJS for a workbook with formulas and multiple sheets {#excel}
-
-In the [ExcelJS sample](/benchmarks/reporting-exports/exceljs.xlsx), each formula sums charges for one team and service. The [grid exports](#xlsx-test) already contain the answers. Sending just the summary keeps the shipment details out of the workbook.
-
-[ExcelJS](https://github.com/exceljs/exceljs) lets you set cell types, formulas and cached results. Write amounts as numbers and apply a currency format when working in dollars. A text value such as `"$36.00"` can disappear from a sum. The [streaming writer](https://github.com/exceljs/exceljs#streaming-io) runs in Node.js. Browser exports keep the workbook in memory. For editing inside your app, try the [RevoGrid workbook](/excel-data-grid).
-
-## Free editions and commercial licenses
-
-| Product | What you can use for free | When to check commercial terms |
-| --- | --- | --- |
-| [RevoGrid](https://github.com/revolist/revogrid) | MIT Core with CSV export | [Pro Lite or Advanced](/pro/feature-table) for XLSX export. Pivot requires Advanced. |
-| [AG Grid](https://www.ag-grid.com/license-pricing/) | Community with CSV export | Pivoting and Excel export require Enterprise. Check the bundle for charts. |
-| [pdfmake](https://github.com/bpampuch/pdfmake), [ExcelJS](https://github.com/exceljs/exceljs), [Puppeteer](https://github.com/puppeteer/puppeteer) | MIT for pdfmake and ExcelJS, Apache 2.0 for Puppeteer | Budget for the worker and any browser processes you run. |
-| [jsreport](https://jsreport.net/learn/faq) | Up to **5 stored templates** on the self-hosted free plan | A sixth stored template exceeds the limit. Complete templates sent inline to the API don't count. |
-| [Bold Reports Community](https://www.boldreports.com/community-license/) | **1 app** for eligible organizations with under **$1M** annual gross revenue, up to **5 developers** and **10 employees** in total | Check eligibility and hosting. Kubernetes and autoscaling require a paid plan. |
-| [ReportBro](https://github.com/jobsta/reportbro-designer) | AGPLv3 for compatible open-source projects | [Commercial licensing](https://www.reportbro.com/pricing/index) for proprietary applications |
-
-{tabindex="0" aria-label="Free reporting features and commercial license limits"}
-
-For a designer, ask for a quote that covers production domains, staging, developers, customer authors and unattended workers. [ActiveReportsJS](https://developer.mescius.com/activereportsjs/licensing) generally licenses client and server execution separately. Its unlimited-domain license covers both. Review [Stimulsoft](https://www.stimulsoft.com/licenses/DLA-License.pdf) and [Telerik](https://www.telerik.com/purchase/license-agreement/reporting-dlw-s) redistribution terms if customers will design their own reports.
 
 ## Try CSV, Excel and print on the same 8 rows {#parcel-billing}
 
@@ -415,22 +454,12 @@ To force a page break, replace `[...charges, credit]` with `Array(10).fill(charg
 
 Next, add rows until the total lands alone on the next page. Decide whether to keep it with the last shipment or give it a separate summary section. A developer owns that decision each time the layout changes.
 
-## How to test a reporting library before buying
-
-Give each shortlisted tool the same input and ask a developer and a report author to run these checks together.
-
-1. **Add a credit after the first page.** Confirm the full amount changes exactly once. Regroup by team and reconcile the same amount.
-2. **Change the output scope.** Request a statement while looking at one service. Then request a separate export of that service alone. Label both downloads so the recipient knows what each contains.
-3. **Break the layout.** Use a description that wraps to three lines, a missing logo and a total that barely fits. Check the printed pages and the archived PDF.
-4. **Reproduce last month's statement.** Change a rate and rename a team. Regenerate the old statement using the original data snapshot and template version. Decide whether retaining the original document is simpler.
-5. **Hand off a change.** Ask the person responsible for next month's statement to add a column. Record whether they need a designer license, a developer release or a change to the reporting service.
-
 ## Which reporting library should you choose?
 
-- **For interactive analysis**, choose RevoGrid Pivot for shared browser and Node.js reports, AG Grid Enterprise for an existing AG Grid app or Flexmonster for a dedicated pivot workspace.
-- **For editable invoice layouts**, start with ActiveReportsJS for browser rendering, Bold Reports for existing RDL files or Stimulsoft for browser and Node.js jobs.
-- **For PDF only**, skip the grid. Use AutoTable for wide tables, pdfmake for documents with several sections or Puppeteer for existing print CSS.
-- **For Excel**, use ExcelJS for custom formulas and source sheets. Evaluate Syncfusion's server-side export if users need a native PivotTable.
+- **Analysts need to investigate a number.** Try Flexmonster or Syncfusion for a dedicated pivot UI, AG Grid Enterprise for an existing AG Grid app, or RevoGrid Pivot for shared browser and Node.js calculations.
+- **A BI team owns the dashboard and delivery schedule.** Start with Metabase. With RevoGrid, you'd build the subscription and delivery workflow yourself.
+- **Billing staff need to move fields on an invoice.** Try ActiveReportsJS for a fixed form, Bold Reports for existing RDL files or Stimulsoft for browser and Node.js rendering.
+- **Developers own the template.** Use AutoTable for wide tables, pdfmake for documents with several sections, Puppeteer for existing print CSS or ExcelJS for spreadsheets with formulas. Consider jsreport when several teams need a shared template service.
 
 To investigate a total, open the [financial reporting demo](/demo/financial-reporting) or [test Pivot with your own data](/trial?source=best-javascript-reporting-libraries).
 

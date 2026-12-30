@@ -270,3 +270,73 @@ test('the Chromium comparison matches all 30 verified grid exports', async ({
     ]);
   }
 });
+
+test('readers can shortlist reporting features without mixing up tool columns', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/blog/best-javascript-reporting-libraries');
+  for (const { name, count, pair, feature, values } of [
+    {
+      name: 'Interactive reporting features',
+      count: 5,
+      pair: ['Flexmonster', 'Metabase'],
+      feature: 'See source rows',
+      values: ['Double-click', 'No guest drill-through'],
+    },
+    {
+      name: 'Visual report designer features',
+      count: 7,
+      pair: ['Stimulsoft', 'ReportBro'],
+      feature: 'Render a report',
+      values: ['Browser or Node.js', 'Python'],
+    },
+    {
+      name: 'Code-based reporting features',
+      count: 5,
+      pair: ['jsreport', 'ExcelJS'],
+      feature: 'Schedule runs',
+      values: ['Scheduler', 'App job'],
+    },
+  ]) {
+    const table = page.getByRole('table', { name, exact: true });
+    const filters = page.getByRole('group', { name: 'Filter ' + name });
+    const headers = table.getByRole('columnheader');
+    await expect(headers).toHaveCount(count + 1);
+    await filters.getByRole('button', { name: pair[1] }).press('Enter');
+    await filters.getByRole('button', { name: pair[0] }).click();
+    await expect(headers).toHaveText(['Feature', ...pair]);
+    const row = table.getByRole('row').filter({ hasText: feature });
+    await expect(row.getByRole('cell')).toContainText(values);
+    const region = page.getByRole('region', { name: name + ' comparison' });
+    expect(
+      await region.evaluate((el) => el.scrollWidth <= el.clientWidth),
+    ).toBe(true);
+    await filters.getByRole('button', { name: 'All ' + count }).click();
+    await expect(headers).toHaveCount(count + 1);
+  }
+});
+
+test('each comparison has a matching license entry for every tool', async ({
+  page,
+}) => {
+  await page.goto('/blog/best-javascript-reporting-libraries');
+  const main = page.getByRole('main');
+  const comparisons = main.locator('.feature-comparison table');
+  const licenses = main.getByRole('table', { name: /^Licensing for/ });
+  await expect(comparisons).toHaveCount(3);
+  await expect(licenses).toHaveCount(3);
+  for (let i = 0; i < 3; i++) {
+    const names = await comparisons.nth(i).locator('thead a').allTextContents();
+    const rows = licenses.nth(i).locator('tbody tr');
+    await expect(rows).toHaveCount(names.length);
+    for (const name of names) {
+      const product = name === 'RevoGrid Pivot' ? 'RevoGrid' : name;
+      const row = rows.filter({
+        has: page.locator('td:first-child', { hasText: product }),
+      });
+      await expect(row).toHaveCount(1);
+      await expect(row.locator('td:first-child a[href]').first()).toBeVisible();
+    }
+  }
+});

@@ -73,6 +73,8 @@ Try expanding **Q1 2026** before choosing **Current report .xlsx**. The exported
 
 The five-sheet workbook takes a different route. The app asks the reporting model for the statements and builds the sheets with ExcelJS. It includes accounts even when their parent rows are collapsed on screen. The first column and two header rows stay frozen as you scroll through each statement.
 
+For a smaller example, [compare the RevoGrid, AG Grid and ExcelJS workbooks](/blog/best-javascript-reporting-libraries#xlsx-test). All three contain the same 500 totals. Only the ExcelJS example includes the source rows and formulas.
+
 In the default workbook, **Supporting Details** contains 6,688 postings from the closed months of 2026. The full-year forecast appears on the statement, but future estimates have no posted journals to look up. That’s why the Q2 actual is a good first number to check. [How the reporting model handles actuals and forecasts](/blog/build-financial-reporting-application-javascript)
 
 ## Keep the numbers useful in Excel
