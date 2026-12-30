@@ -30,12 +30,13 @@ test('room releases use the selected policy in the grid and the workbook', async
   const blocks = workbook.getWorksheet('Blocks')!;
   expect(blocks.getCell('B2').value).toBe(6);
   expect(blocks.getCell('E2').value).toEqual({
-    formula: 'MAX(0,C2-D2-RoomReserve)',
+    formula:
+      'IFERROR(IF(AND(ISNUMBER(RoomReserve),RoomReserve>=0,RoomReserve=INT(RoomReserve)),MAX(0,C2-D2-RoomReserve),""),"")',
     result: 7,
   });
   expect(blocks.getCell('F2').value).toEqual({
     formula:
-      'IFERROR(IF(AND(ISNUMBER(B2),B2>=0,B2=INT(B2),B2<=E2),"OK","Review"),"Review")',
+      'IFERROR(IF(AND(ISNUMBER(E2),ISNUMBER(B2),B2>=0,B2=INT(B2),B2<=E2),"OK","Review"),"Review")',
     result: 'OK',
   });
 });
