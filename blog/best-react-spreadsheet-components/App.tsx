@@ -12,14 +12,16 @@ const columns: ComponentProps<typeof RevoGrid>['columns'] = [
 export default function App({ dark = false }: { dark?: boolean }) {
   const [rows, setRows] = useState(initial);
   const [reverse, setReverse] = useState(false);
+  const [hideInk, setHideInk] = useState(false);
   const [instance, setInstance] = useState(1);
   const [showFree, setShowFree] = useState(false);
   const [error, setError] = useState('');
   const total = rows.reduce((sum, row) => sum + row.seats, 0);
   const source = useMemo(() => {
-    const copy = rows.map((row) => ({ ...row }));
+    const visible = hideInk ? rows.filter((row) => row.id !== 'i') : rows;
+    const copy = visible.map((row) => ({ ...row }));
     return reverse ? copy.reverse() : copy;
-  }, [rows, reverse]);
+  }, [rows, reverse, hideInk]);
 
   function commit(id: string, value: unknown) {
     const result = proposeSeats(rows, id, value);
@@ -79,6 +81,9 @@ export default function App({ dark = false }: { dark?: boolean }) {
         <button type="button" onClick={() => setReverse(!reverse)}>
           Reverse rows
         </button>
+        <button type="button" onClick={() => setHideInk(!hideInk)}>
+          {hideInk ? 'Show Ink' : 'Hide Ink'}
+        </button>
         <button type="button" onClick={() => setInstance(instance + 1)}>
           Reopen grid
         </button>
@@ -86,6 +91,7 @@ export default function App({ dark = false }: { dark?: boolean }) {
           type="button"
           onClick={() => {
             setReverse(false);
+            setHideInk(false);
             setRows(initial);
             setShowFree(false);
             setError('');
