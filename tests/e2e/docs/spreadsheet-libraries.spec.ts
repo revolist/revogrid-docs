@@ -1,5 +1,7 @@
+import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 import ExcelJS from 'exceljs';
+import { strFromU8, unzipSync } from 'fflate';
 
 test('spreadsheet comparison exports the recalculated quote', async ({
   page,
@@ -42,10 +44,9 @@ test('spreadsheet comparison exports the recalculated quote', async ({
     expect(workbook.getWorksheet('Quote')?.getCell('B2').numFmt).toBe(
       '"$"#,##0',
     );
-    expect(workbook.getWorksheet('Quote')?.getCell('B2').value).toEqual({
-      formula: 'Inputs!B2*Inputs!B3',
-      result,
-    });
+    const total = workbook.getWorksheet('Quote')?.getCell('B2');
+    expect(total?.formula).toBe('Inputs!B2*Inputs!B3');
+    expect(total?.result).toBe(result);
   }
   await hours.fill('8');
   await expect(download).toHaveCount(0);
@@ -57,4 +58,37 @@ test('spreadsheet comparison exports the recalculated quote', async ({
   await expect(download).toHaveCount(0);
   await expect(previous).toHaveCount(0);
   await expect(hours).toHaveAttribute('aria-invalid', 'true');
+});
+
+test('the updated quote saves a numeric zero with the same cross-sheet formula', async ({
+  page,
+}) => {
+  await page.goto('/blog/best-javascript-spreadsheet-libraries');
+  const lab = page.getByRole('region', { name: 'Workbook cache experiment' });
+  await lab.getByRole('spinbutton').fill('0');
+  await lab.getByRole('button', { name: 'Run XLSX check' }).click();
+  await expect(lab.getByText('Updated cache', { exact: false })).toContainText(
+    '$0',
+  );
+
+  for (const [label, result] of [
+    ['Download XLSX with old total', 720],
+    ['Download updated XLSX', 0],
+  ] as const) {
+    const pending = page.waitForEvent('download');
+    await lab.getByRole('button', { name: label }).click();
+    const path = await (await pending).path();
+    const workbook = new ExcelJS.Workbook();
+    await workbook.xlsx.readFile(path);
+    expect(workbook.getWorksheet('Inputs')?.getCell('B2').value).toBe(0);
+    expect(workbook.getWorksheet('Quote')?.getCell('B2').result).toBe(result);
+
+    const archive = unzipSync(await readFile(path));
+    const quote = strFromU8(archive['xl/worksheets/sheet2.xml']);
+    expect(quote).toMatch(
+      new RegExp(
+        `<c\\b[^>]*\\br="B2"[^>]*><f>Inputs!B2\\*Inputs!B3</f><v>${result}</v></c>`,
+      ),
+    );
+  }
 });
