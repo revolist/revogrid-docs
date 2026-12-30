@@ -25,8 +25,8 @@ test('capacity includes other workshops, allows exactly 32 and recovers after re
   assert.equal(full[1].seats, 12);
   assert.equal(proposeSeats(full, 'c', 0).rows[1].seats, 0);
 });
-test('empty, fractional, negative, oversized and stale edits are rejected', () => {
-  for (const value of ['', ' ', '8.5', '-1', 33, '1e1', null]) {
+test('empty, fractional, negative, oversized, non-scalar and stale edits are rejected', () => {
+  for (const value of ['', ' ', '8.5', '-1', 33, '1e1', null, [1]]) {
     assert.match(proposeSeats(initial, 'p', value).error, /whole number/);
   }
   assert.match(
