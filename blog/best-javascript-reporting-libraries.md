@@ -64,24 +64,24 @@ At 10,000 rows, AutoTable and pdfmake finished just **5 ms apart**. At 100,000 r
 
 ### Excel generation time in Chromium {#excel-speed}
 
-At 100,000 rows, **RevoGrid Pivot and AG Grid finished about 6 ms apart**. The five runs ranged from 359 to 389 ms for Pivot and 356 to 406 ms for AG Grid. At 10,000 rows, Pivot took 59 ms and AG Grid took 128 ms.
+At 100,000 rows, **RevoGrid Pivot took 263 ms** to produce the Excel file and **AG Grid took 362 ms**. AG Grid prepared the report 9.7 ms faster. Pivot wrote the workbook 111.6 ms faster.
 
 We tested **an unreleased RevoGrid Pivot build** and **AG Grid Enterprise 37.0.0** in Chromium 151. Both grouped by team, summed cents by service, included row and column grand totals and returned uncompressed XLSX files.
 
 | Input rows | Grid | Prepare | Write XLSX | Total | File size |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 1,000 | Pivot (unreleased) | 20.3 ms | 2.9 ms | **23.1 ms** | 59 kB |
-| 1,000 | AG Grid | 80.8 ms | 16.9 ms | **97.9 ms** | 90 kB |
-| 10,000 | Pivot (unreleased) | 48.8 ms | 9.9 ms | **59.2 ms** | 563 kB |
-| 10,000 | AG Grid | 92.3 ms | 36.7 ms | **127.6 ms** | 759 kB |
-| 100,000 | Pivot (unreleased) | 308.7 ms | 67.0 ms | **372.0 ms** | 5,740 kB |
-| 100,000 | AG Grid | 180.3 ms | 197.9 ms | **378.2 ms** | 7,616 kB |
+| 1,000 | Pivot (unreleased) | 20.2 ms | 3.6 ms | **23.9 ms** | 59 kB |
+| 1,000 | AG Grid | 90.6 ms | 20.4 ms | **111.0 ms** | 90 kB |
+| 10,000 | Pivot (unreleased) | 38.9 ms | 9.0 ms | **47.9 ms** | 563 kB |
+| 10,000 | AG Grid | 98.4 ms | 36.2 ms | **135.7 ms** | 759 kB |
+| 100,000 | Pivot (unreleased) | 190.3 ms | 71.0 ms | **262.9 ms** | 5,740 kB |
+| 100,000 | AG Grid | 180.6 ms | 182.6 ms | **361.8 ms** | 7,616 kB |
 
 {tabindex="0" aria-label="Grid Excel exports in Chromium"}
 
-At 100,000 rows, AG Grid prepared the report **128 ms faster**. Pivot wrote the workbook **131 ms faster**. Preparation ends when the headless Pivot controller finishes its refresh or AG Grid returns from `createGrid()`. Writing includes any work the grid defers until export. Each column shows its own median.
+Each column shows its own median of five runs. At 100,000 rows, total time ranged from **258 to 314 ms** for Pivot and **356 to 375 ms** for AG Grid. We verified all 50,000 amounts, 25,000 team totals, both service totals and the **$1,950,000** grand total in each of those files.
 
-The Pivot build keeps column collapse enabled. With one column field and one measure, each group has just one child, so Pivot can skip the work of checking for collapsed groups on every input row. We verified all 50,000 amounts, 25,000 team totals, both service totals and the **$1,950,000** grand total in each 100,000-row export.
+Preparation includes setup and grouping. It ends when the headless Pivot controller finishes its refresh or AG Grid returns from `createGrid()` on the page. Writing includes any work the grid defers until export. Pivot kept column collapse enabled. This report has one column field and one measure, so there are no multi-column groups to collapse. The test also skips drill-down, which would trigger Pivot to build its row hierarchy index.
 
 [Download the 30 Chromium timings and build details](/benchmarks/reporting-exports/grid-timings.json) · [Run the grid comparison](https://github.com/revolist/revogrid-docs/tree/main/examples/reporting-exports#compare-both-grids-in-chromium)
 
