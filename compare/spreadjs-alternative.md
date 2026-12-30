@@ -66,15 +66,17 @@ In `room-release.xlsx`, open the **Policy** sheet. Change **B2** from 2 to **3**
 | B-15 | 3 | 6 · OK | 5 · OK |
 | B-16 | 0 | 0 · OK | 0 · OK |
 
-For B-14, `E2` contains `=MAX(0,C2-D2-RoomReserve)`. The floor at zero keeps B-16’s limit from going negative. The decision in `F2` requires a numeric whole quantity between zero and the limit. Clear B2, try −1 or enter 1.5. Each should produce **Review**. A numeric zero should produce **OK**.
+For B-14, the limit in `Blocks!E2` uses `MAX(0,C2-D2-RoomReserve)` when the reserve is a nonnegative whole number. Clearing `Policy!B2` or entering −1 or 1.5 leaves the limits blank and marks all three releases **Review**. Entering a numeric zero applies a valid policy with no reserve. The decision in `Blocks!F2` requires a numeric limit and a whole release between zero and that limit.
 
 ```text
-=IFERROR(IF(AND(ISNUMBER(B2),B2>=0,B2=INT(B2),B2<=E2),"OK","Review"),"Review")
+=IFERROR(IF(AND(ISNUMBER(E2),ISNUMBER(B2),B2>=0,B2=INT(B2),B2<=E2),"OK","Review"),"Review")
 ```
 
-This check assumes the held, booked and reserve inputs are valid. Recheck every field against the current records and policy before accepting a workbook.
+With a valid policy, clear `Blocks!B2` or enter −1 or 1.5 and expect **Review**. Enter a numeric zero and expect **OK**. These checks assume the held and booked inputs are valid. A service accepting a workbook still needs to validate every release against its current bookings and policy.
 
-[ExcelJS writes formulas and the results you supply](https://github.com/exceljs/exceljs#formula-value). A preview can show the cached 6 even if the formula no longer works. To check the calculation, we removed the six cached results from two copies of the download and recalculated with LibreOffice Calc at reserves 2 and 3. Both sets of values matched the table. Repeat the test in your planner’s Excel version.
+[ExcelJS writes formulas and the results you supply](https://github.com/exceljs/exceljs#formula-value). The download requests recalculation on open, but a reader that only exposes saved values may still show the cached **6 · OK** after `Policy!B2` is changed in a file writer. Inspect the formula and its cached value separately, then recalculate in the planner’s Excel version. A cached **OK** should never authorize a release.
+
+We loaded the exported formula text and defined name into HyperFormula 3.3.0, using the workbook’s input values. The engine reproduced the table at reserves 2 and 3, rejected blank, negative and fractional reserves, and accepted numeric zero. Repeat the check on the whole workbook in your candidate editor.
 
 ## SpreadJS vs RevoGrid by workflow
 
@@ -159,10 +161,20 @@ await createWorkbook(ExcelJS, blocks, 2).xlsx.writeFile('room-release.xlsx');
 const copy = new ExcelJS.Workbook();
 await copy.xlsx.readFile('room-release.xlsx');
 assert.equal(copy.getWorksheet('Policy').getCell('B2').name, 'RoomReserve');
-assert.deepEqual(copy.getWorksheet('Blocks').getCell('E2').value, {
-  formula: 'MAX(0,C2-D2-RoomReserve)', result: 6
-});
-console.log('Room release checks passed');
+const saved = copy.getWorksheet('Blocks');
+assert.match(saved.getCell('E2').formula, /MAX\(0,C2-D2-RoomReserve\)/);
+assert.equal(saved.getCell('E2').result, 6);
+assert.equal(saved.getCell('F2').result, 'OK');
+
+// Changing the policy in this file writer leaves saved formula results intact.
+copy.getWorksheet('Policy').getCell('B2').value = 3;
+await copy.xlsx.writeFile('room-release-stale.xlsx');
+const stale = new ExcelJS.Workbook();
+await stale.xlsx.readFile('room-release-stale.xlsx');
+assert.equal(stale.getWorksheet('Policy').getCell('B2').value, 3);
+assert.equal(stale.getWorksheet('Blocks').getCell('E2').result, 6);
+assert.equal(stale.getWorksheet('Blocks').getCell('F2').result, 'OK');
+console.log('Saved workbook and stale-result checks passed');
 ```
 
 ## When the original XLSX has to survive
@@ -170,7 +182,7 @@ console.log('Room release checks passed');
 Use the downloaded file as a small test case for each candidate editor. First save an untouched copy. Then repeat with a single quantity change. Comparing the two copies helps distinguish changes introduced by the file converter from changes caused by an edit.
 
 1. In Excel's Name Manager, confirm that `RoomReserve` still points to `Policy!$B$2`. A hard-coded 2 would pass the first visual check.
-2. Change the reserve and verify all three decisions. Inspect the formula bar to confirm the limit still uses the named cell.
+2. Change the reserve and verify all three decisions. Inspect the formula bar to confirm the limit still uses the named cell. Clear the reserve and confirm all three decisions read **Review** after calculation.
 3. Repeat with a customer workbook. Include the features the planner relies on, such as a hidden rate sheet, protected inputs or a printable summary. Have the planner complete the next task with the saved copy.
 
 MESCIUS lists custom names as supported in both directions in its [client-side Excel compatibility table](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient). Check the import and export columns separately for each feature you need. The [RevoGrid Pro compatibility notes](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility) also describe constraints, including read-only rich text cells. Its values-only preview cannot save changes back to the original workbook. Test the actual editing path before committing to a migration.
