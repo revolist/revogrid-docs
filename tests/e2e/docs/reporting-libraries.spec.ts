@@ -1,4 +1,4 @@
-import { Workbook } from 'exceljs';
+import ExcelJS from 'exceljs';
 import { expect, test } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 
@@ -44,10 +44,12 @@ test('a service filter never narrows the printed statement', async ({
   ]);
   async function workbookRows() {
     const download = page.waitForEvent('download');
-    await lab.getByRole('button', { name: 'Download all services XLSX' }).click();
+    await lab
+      .getByRole('button', { name: 'Download all services XLSX' })
+      .click();
     const file = await download;
     expect(file.suggestedFilename()).toBe('parcel-all-services.xlsx');
-    const workbook = new Workbook();
+    const workbook = new ExcelJS.Workbook();
     await workbook.xlsx.readFile(await file.path());
     const sheet = workbook.worksheets[0];
     return [3, 4, 5].map((row) =>
@@ -105,4 +107,147 @@ test('a service filter never narrows the printed statement', async ({
   const original = await readFile(await (await reversed).path(), 'utf8');
   expect(original).toContain('Amount due $180.00');
   expect(original).not.toContain('C-204');
+});
+
+test('the comparison links to all six measured exports', async ({ page }) => {
+  await page.goto('/blog/best-javascript-reporting-libraries');
+  const root = '/benchmarks/reporting-exports/';
+  const report = await page.request.get(root + 'results.json');
+  const results = await report.json();
+  for (const format of ['pdf', 'xlsx']) {
+    const table = page.getByRole('table', {
+      name: format === 'pdf' ? /PDF results/ : /Excel results/,
+    });
+    await expect(table.getByRole('link')).toHaveCount(3);
+    for (const [name, result] of Object.entries<Record<string, number>>(
+      results[format],
+    )) {
+      const url = root + name + '.' + format;
+      const link = table.locator(`a[href="${url}"]`);
+      await expect(link).toBeVisible();
+      const row = table
+        .getByRole('row')
+        .filter({ has: page.locator(`a[href="${url}"]`) });
+      const response = await page.request.get(url);
+      expect(response.ok()).toBe(true);
+      expect((await response.body()).length).toBe(result.bytes);
+      if (format === 'pdf') {
+        await expect(row).toContainText(`${result.headers}/${result.pages}`);
+        await expect(row.getByRole('cell').nth(1)).toHaveText(
+          Math.round(result.bytes / 1000).toLocaleString('en-US'),
+        );
+      } else {
+        await expect(row.getByRole('cell').nth(1)).toHaveText(
+          `${result.numeric}/500`,
+        );
+        await expect(row.getByRole('cell').nth(2)).toHaveText(
+          String(result.formulas),
+        );
+      }
+    }
+  }
+});
+
+test('the performance tables show the median of each set of three exports', async ({
+  page,
+}) => {
+  await page.goto('/blog/best-javascript-reporting-libraries');
+  const href = '/benchmarks/reporting-exports/timings.json';
+  await expect(page.locator(`main a[href="${href}"]`)).toBeVisible();
+  const response = await page.request.get(href);
+  expect(response.ok()).toBe(true);
+  const { cases } = await response.json();
+  const sizes = [1000, 10000, 100000];
+  const reports = {
+    pdf: ['autotable', 'pdfmake', 'puppeteer'],
+    xlsx: ['revogrid', 'ag-grid', 'exceljs-summary', 'exceljs'],
+  };
+  expect(cases).toHaveLength(21);
+  for (const [format, names] of Object.entries(reports)) {
+    const table = page.getByRole('table', {
+      name:
+        format === 'pdf' ? 'PDF generation times' : 'Excel generation times',
+    });
+    for (const [i, name] of names.entries()) {
+      const row = table.locator('tbody tr').nth(i);
+      for (const [j, size] of sizes.entries()) {
+        const result = cases.find(
+          (entry: { name: string; size: number }) =>
+            entry.name === name && entry.size === size,
+        );
+        expect(result.format).toBe(format);
+        expect(result.samples).toHaveLength(3);
+        const times: number[] = result.samples.map(
+          (sample: { ms: number }) => sample.ms,
+        );
+        const median = times.sort((a, b) => a - b)[1];
+        expect(result.medianMs).toBe(median);
+        const duration = (ms: number) =>
+          ms < 1000
+            ? Math.round(ms) + ' ms'
+            : (ms / 1000).toLocaleString('en-US', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              }) + ' s';
+        await expect(row.getByRole('cell').nth(j + 1)).toHaveText(
+          duration(median),
+        );
+        if (size === 100000) {
+          await expect(row.getByRole('cell').last()).toHaveText(
+            duration(times[0]) + ' to ' + duration(times[2]),
+          );
+        }
+      }
+    }
+  }
+});
+
+test('the Chromium comparison matches all 30 verified grid exports', async ({
+  page,
+}) => {
+  await page.goto('/blog/best-javascript-reporting-libraries');
+  const href = '/benchmarks/reporting-exports/grid-timings.json';
+  await expect(page.locator(`main a[href="${href}"]`)).toBeVisible();
+  const response = await page.request.get(href);
+  expect(response.ok()).toBe(true);
+  const data = await response.json();
+  expect(data.trials).toBe(5);
+  expect(data.compression).toBe(false);
+  expect(data.grandTotals).toBe(true);
+  expect(data.pivotReport.presentation?.columnCollapse).toBeUndefined();
+  expect(data.builds.revogrid.version).toMatch(/unreleased/i);
+  expect(data.builds['ag-grid'].version).toBe('37.0.0');
+  const table = page.getByRole('table', {
+    name: 'Grid Excel exports in Chromium',
+  });
+  const rows = table.locator('tbody tr');
+  expect(data.cases).toHaveLength(6);
+  await expect(rows).toHaveCount(6);
+  for (const [i, result] of data.cases.entries()) {
+    const size = [1000, 10000, 100000][Math.floor(i / 2)];
+    expect(result.size).toBe(size);
+    expect(result.name).toBe(i % 2 ? 'ag-grid' : 'revogrid');
+    expect(result.samples).toHaveLength(5);
+    for (const sample of result.samples) {
+      expect(sample.numeric).toBe(size / 2);
+      expect(sample.teamTotals).toBe(size / 4);
+      expect(sample.grandTotal).toBe(size * 1950);
+      expect(sample.serviceTotals).toEqual([size * 1012.5, size * 937.5]);
+      expect(sample.prepareMs + sample.xlsxMs).toBeCloseTo(sample.totalMs, 1);
+    }
+    const median = (key: string) => {
+      const values = result.samples.map((s: Record<string, number>) => s[key]);
+      const middle = values.sort((a: number, b: number) => a - b)[2];
+      expect(result.median[key]).toBe(middle);
+      return middle;
+    };
+    await expect(rows.nth(i).getByRole('cell')).toHaveText([
+      size.toLocaleString('en-US'),
+      i % 2 ? 'AG Grid' : 'Pivot (unreleased)',
+      ...['prepareMs', 'xlsxMs', 'totalMs'].map(
+        (key) => median(key).toFixed(1) + ' ms',
+      ),
+      Math.round(median('bytes') / 1000).toLocaleString('en-US') + ' kB',
+    ]);
+  }
 });

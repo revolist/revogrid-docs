@@ -1,6 +1,6 @@
 import { createPivotController } from '@revolist/pivot/headless';
 
-const report = {
+export const report = {
   kind: 'revogrid:pivot.report',
   version: 1,
   aggregationSemantics: 'local',

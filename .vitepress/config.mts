@@ -734,6 +734,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               '@revolist/gantt',
               '@revolist/kanban',
               '@revolist/pivot',
+              '@revolist/pivot/headless',
               ...(useLocalScheduler ? [] : ['@revolist/scheduler']),
             ]),
         '@revolist/ui/html-controls',
