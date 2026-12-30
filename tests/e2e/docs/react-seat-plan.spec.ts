@@ -36,6 +36,40 @@ test('seat edits survive a parent render, reordered rows and a new grid', async 
   await expect(cells.nth(1)).toHaveText('8');
 });
 
+test('editing a filtered row keeps the hidden booking in the draft and limit', async ({
+  page,
+}) => {
+  await page.goto('/blog/best-react-spreadsheet-components');
+  const demo = page.getByRole('region', { name: 'Workshop seat plan' });
+  const button = (name: string) =>
+    demo.getByRole('button', { name, exact: true });
+  const cells = demo.locator('revo-grid .rgCell');
+  const status = demo.getByRole('status');
+
+  await button('Reverse rows').click();
+  await button('Hide Ink').click();
+  await expect(cells).toHaveText(['Clay', '12', 'Print', '8']);
+  await expect(status).toHaveText('30 of 32 seats');
+  await cells.last().dblclick();
+  const editor = demo.locator('revogr-edit input');
+  await editor.fill('9');
+  await editor.press('Enter');
+  await expect(status).toHaveText('31 of 32 seats');
+  await button('Add 2 to Print').click();
+  await expect(demo.getByRole('alert')).toContainText('33 seats');
+
+  await button('Reopen grid').click();
+  await expect(cells).toHaveText(['Clay', '12', 'Print', '9']);
+  await button('Show Ink').click();
+  await expect(cells).toHaveText(['Ink', '10', 'Clay', '12', 'Print', '9']);
+  await demo.getByText('Inspect booking draft', { exact: true }).click();
+  expect(JSON.parse(await demo.locator('pre').innerText())).toEqual([
+    { id: 'p', seats: 9 },
+    { id: 'c', seats: 12 },
+    { id: 'i', seats: 10 },
+  ]);
+});
+
 test('touch shortcuts preserve the booking draft after a rejected edit', async ({
   page,
 }) => {
