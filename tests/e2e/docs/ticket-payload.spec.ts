@@ -35,6 +35,19 @@ test('download matches the measured input and queue inspection never invents det
   await lab.getByRole('button', { name: 'Run report' }).click();
   await expect(lab).toContainText('T100011');
   await expect(lab).toContainText('Customer requested');
+  const detailDownload = page.waitForEvent('download');
+  await lab
+    .getByRole('button', { name: 'Download Billing tickets (CSV)' })
+    .click();
+  const detailFile = await detailDownload;
+  expect(detailFile.suggestedFilename()).toBe('tickets-10000-billing.csv');
+  const csvRows = (await readFile(await detailFile.path(), 'utf8'))
+    .trimEnd()
+    .split('\r\n');
+  expect(csvRows.shift()).toBe('Ticket,Queue,Minutes');
+  expect(csvRows).toHaveLength(3333);
+  expect(csvRows).toContain('T100011,Billing,15');
+  expect(csvRows.every((row) => row.split(',')[1] === 'Billing')).toBe(true);
   for (const [shape, size] of [
     ['trim', 508788],
     ['summary', 107],
@@ -66,9 +79,15 @@ test('download matches the measured input and queue inspection never invents det
       await expect(lab).toContainText('3,333 tickets');
       await lab.getByLabel('Inspect queue').selectOption('Access');
       await expect(lab).toContainText('3,334 tickets');
+      await expect(
+        lab.getByRole('button', { name: 'Download Access tickets (CSV)' }),
+      ).toBeVisible();
     } else {
       expect(billing).toEqual([{ Queue: 'Billing', Minutes: 33330 }]);
       await expect(lab.getByLabel('Inspect queue')).toHaveCount(0);
+      await expect(
+        lab.getByRole('button', { name: /Download .* tickets/ }),
+      ).toHaveCount(0);
       await expect(lab).not.toContainText('T100011');
     }
   }
