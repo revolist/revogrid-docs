@@ -57,6 +57,7 @@ export function createWorkbook(
 ) {
   const snapshot = reviewBlocks(blocks, reserve);
   const book = new Excel.Workbook();
+  book.calcProperties.fullCalcOnLoad = true;
   const sheet = book.addWorksheet('Blocks');
   const policy = book.addWorksheet('Policy');
   policy.addRows([
@@ -73,9 +74,14 @@ export function createWorkbook(
       release,
       held,
       booked,
-      { formula: `MAX(0,C${n}-D${n}-RoomReserve)`, result: limit },
       {
-        formula: `IFERROR(IF(AND(ISNUMBER(B${n}),B${n}>=0,B${n}=INT(B${n}),B${n}<=E${n}),"OK","Review"),"Review")`,
+        formula:
+          'IFERROR(IF(AND(ISNUMBER(RoomReserve),RoomReserve>=0,RoomReserve=INT(RoomReserve)),' +
+          `MAX(0,C${n}-D${n}-RoomReserve),""),"")`,
+        result: limit,
+      },
+      {
+        formula: `IFERROR(IF(AND(ISNUMBER(E${n}),ISNUMBER(B${n}),B${n}>=0,B${n}=INT(B${n}),B${n}<=E${n}),"OK","Review"),"Review")`,
         result: 'OK',
       },
     ]);
