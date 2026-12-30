@@ -1,16 +1,77 @@
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { RevoGrid } from '@revolist/react-datagrid';
+import {
+  Alert,
+  Button,
+  Checkbox,
+  Dropdown,
+  Textarea,
+} from '@revolist/ui/react';
+import '@revolist/ui/styles.css';
 import {
   incoming,
   initial,
   readDefinition,
   summarize,
   tickets,
+  type Definition,
   type Ticket,
 } from './report';
 import './builder.css';
 
-const encode = (value: typeof initial) => JSON.stringify(value, null, 2);
+const encode = (definition: Definition) => JSON.stringify(definition, null, 2);
+
+const fields = [
+  {
+    key: 'group',
+    label: 'Group by',
+    options: [
+      { value: 'team', label: 'Team' },
+      { value: 'channel', label: 'Channel' },
+    ],
+  },
+  {
+    key: 'metric',
+    label: 'Count',
+    options: [
+      { value: 'late', label: 'Late replies' },
+      { value: 'tickets', label: 'All tickets' },
+    ],
+  },
+  {
+    key: 'priority',
+    label: 'Priority',
+    options: [
+      { value: 'high', label: 'High' },
+      { value: 'normal', label: 'Normal' },
+      { value: 'all', label: 'All' },
+    ],
+  },
+] as const;
+
+const examples = [
+  {
+    label: 'Late replies by team',
+    definition: initial,
+    includeIncoming: false,
+  },
+  {
+    label: 'Volume by channel',
+    definition: { ...initial, group: 'channel', metric: 'tickets' },
+    includeIncoming: false,
+  },
+  {
+    label: 'Retired priority',
+    definition: initial,
+    includeIncoming: true,
+    draft: JSON.stringify({ ...initial, priority: 'vip' }, null, 2),
+  },
+] satisfies {
+  label: string;
+  definition: Definition;
+  includeIncoming: boolean;
+  draft?: string;
+}[];
 
 export function ReportBuilder({
   dark = false,
@@ -19,6 +80,7 @@ export function ReportBuilder({
   dark?: boolean;
   records?: Ticket[];
 }) {
+  const id = useId();
   const input = useRef<HTMLInputElement>(null);
   const [reading, setReading] = useState(false);
   const [active, setActive] = useState(initial);
@@ -37,13 +99,12 @@ export function ReportBuilder({
       {
         prop: 'label',
         name: active.group === 'team' ? 'Team' : 'Channel',
-        size: 126,
+        size: 128,
       },
       {
         prop: 'count',
         name: active.metric === 'tickets' ? 'Tickets' : 'Late replies',
-        size: 136,
-        pin: 'colPinEnd' as const,
+        size: 126,
         columnProperties: () => ({ style: { textAlign: 'right' } }),
         cellProperties: () => ({ style: { textAlign: 'right' } }),
       },
@@ -51,11 +112,27 @@ export function ReportBuilder({
     [active.group, active.metric],
   );
   const total = rows.reduce((sum, row) => sum + row.count, 0);
+  const [singular, plural] =
+    active.metric === 'tickets'
+      ? ['ticket', 'tickets']
+      : ['late reply', 'late replies'];
+  const theme = dark ? 'dark' : 'light';
 
   function edit(text: string, notice = '') {
     setError('');
     setMessage(notice);
     setDraft(text);
+  }
+
+  function loadExample(example: (typeof examples)[number]) {
+    setActive(example.definition);
+    setAddTicket(example.includeIncoming);
+    edit(
+      example.draft ?? encode(example.definition),
+      example.draft
+        ? 'Draft loaded with the retired priority. Select Run JSON to validate it.'
+        : example.label + ' loaded.',
+    );
   }
 
   async function openFile(file: File) {
@@ -68,7 +145,7 @@ export function ReportBuilder({
     try {
       edit(
         await file.text(),
-        'File loaded into the draft. Review it and run JSON.',
+        'File opened in the draft. Select Run JSON to apply it.',
       );
     } catch {
       setMessage('');
@@ -90,141 +167,135 @@ export function ReportBuilder({
   }
 
   return (
-    <div className="support-builder">
-      <div className="support-heading">
-        <strong>First reply report</strong>
-        <span>
-          {source.length} source {source.length === 1 ? 'ticket' : 'tickets'}
-        </span>
-      </div>
-      <div className="support-fields">
-        <label>
-          Group by
-          <select
-            value={active.group}
-            onChange={(event) => {
-              setActive({
-                ...active,
-                group: event.target.value as typeof active.group,
-              });
-              edit(draft);
-            }}
-          >
-            <option value="team">Team</option>
-            <option value="channel">Channel</option>
-          </select>
-        </label>
-        <label>
-          Count
-          <select
-            value={active.metric}
-            onChange={(event) => {
-              setActive({
-                ...active,
-                metric: event.target.value as typeof active.metric,
-              });
-              edit(draft);
-            }}
-          >
-            <option value="late">Late replies</option>
-            <option value="tickets">All tickets</option>
-          </select>
-        </label>
-        <label>
-          Priority
-          <select
-            value={active.priority}
-            onChange={(event) => {
-              setActive({
-                ...active,
-                priority: event.target.value as typeof active.priority,
-              });
-              edit(draft);
-            }}
-          >
-            <option value="high">High</option>
-            <option value="normal">Normal</option>
-            <option value="all">All</option>
-          </select>
-        </label>
-      </div>
-      <div className="support-result">
-        <strong aria-live="polite">
-          {total}{' '}
-          {active.metric === 'tickets'
-            ? total === 1
-              ? 'ticket'
-              : 'tickets'
-            : total === 1
-              ? 'late reply'
-              : 'late replies'}
-        </strong>
+    <div className="support-builder" data-rv-color-scheme={theme}>
+      <header className="support-header">
+        <h3>First reply report</h3>
         {records === undefined && (
-          <label>
-            <input
-              type="checkbox"
-              checked={addTicket}
-              onChange={(event) => {
-                setAddTicket(event.target.checked);
-                setMessage('');
-              }}
-            />{' '}
-            Include new ticket T6
-          </label>
+          <div
+            className="support-examples"
+            role="group"
+            aria-labelledby={id + '-examples'}
+          >
+            <span id={id + '-examples'}>Load an example</span>
+            <div className="support-actions">
+              {examples.map((example) => (
+                <Button
+                  key={example.label}
+                  type="button"
+                  size="compact"
+                  variant="secondary"
+                  disabled={reading}
+                  onClick={() => loadExample(example)}
+                >
+                  {example.label}
+                </Button>
+              ))}
+            </div>
+          </div>
         )}
+      </header>
+
+      <div
+        className="support-fields"
+        role="group"
+        aria-label="Active report settings"
+      >
+        {fields.map(({ key, label, options }) => (
+          <div className="support-field" key={key}>
+            <span id={id + '-' + key}>{label}</span>
+            <Dropdown
+              className="rv-select"
+              config={{ ariaLabelledBy: id + '-' + key, theme, topLayer: true }}
+              source={[...options]}
+              value={active[key]}
+              onChange={(value) => {
+                if (options.some((option) => option.value === value)) {
+                  setActive({ ...active, [key]: value });
+                }
+              }}
+            />
+          </div>
+        ))}
       </div>
-      {rows.length === 0 && <p>No tickets match this priority.</p>}
-      <RevoGrid
-        readonly
-        hideAttribution
-        theme={dark ? 'darkCompact' : 'compact'}
-        columns={columns}
-        source={rows}
-        style={{
-          height: Math.min(320, Math.max(116, (rows.length + 1) * 36)),
-          minHeight: 0,
-          width: '100%',
-        }}
-      />
-      <details>
-        <summary>
-          Inspect all {source.length} source{' '}
-          {source.length === 1 ? 'ticket' : 'tickets'}
-        </summary>
-        <table>
-          <thead>
-            <tr>
-              <th>ID</th>
-              <th>Team</th>
-              <th>Channel</th>
-              <th>Priority</th>
-              <th>Late</th>
-            </tr>
-          </thead>
-          <tbody>
-            {source.map((ticket) => (
-              <tr key={ticket.id}>
-                <td>{ticket.id}</td>
-                <td>{ticket.team}</td>
-                <td>{ticket.channel}</td>
-                <td>{ticket.priority}</td>
-                <td>{ticket.late ? 'Yes' : 'No'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </details>
-      <label>
-        Report JSON · draft
-        <textarea
-          disabled={reading}
-          rows={6}
-          value={draft}
-          spellCheck={false}
-          onChange={(event) => edit(event.target.value)}
-        />
-      </label>
-      <fieldset className="support-actions" disabled={reading}>
+
+      <div className="support-workspace">
+        <section className="support-results" aria-labelledby={id + '-results'}>
+          <h4 id={id + '-results'}>Results</h4>
+          <div className="support-total" role="status">
+            {total} {total === 1 ? singular : plural}
+          </div>
+          {rows.length ? (
+            <RevoGrid
+              readonly
+              hideAttribution
+              stretch
+              theme={dark ? 'darkCompact' : 'compact'}
+              columns={columns}
+              source={rows}
+              style={{
+                height: Math.min(320, rows.length * 32 + 46),
+                minHeight: 0,
+                width: '100%',
+              }}
+            />
+          ) : (
+            <p className="support-empty">No tickets match this priority.</p>
+          )}
+          {records === undefined && (
+            <div className="support-incoming">
+              <Checkbox
+                label="Include new ticket T6"
+                checked={addTicket}
+                onChange={setAddTicket}
+              />
+            </div>
+          )}
+        </section>
+
+        <section className="support-draft" aria-labelledby={id + '-draft'}>
+          <h4 id={id + '-draft'}>
+            <label htmlFor={id + '-json'}>Report JSON draft</label>
+          </h4>
+          <Textarea
+            id={id + '-json'}
+            className="support-json"
+            disabled={reading}
+            rows={6}
+            value={draft}
+            spellcheck={false}
+            onValueChange={edit}
+          />
+          <div className="support-actions">
+            <Button
+              type="button"
+              variant="primary"
+              disabled={reading}
+              onClick={run}
+            >
+              Run JSON
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={reading}
+              onClick={() =>
+                edit(encode(active), 'Active settings copied to the draft.')
+              }
+            >
+              Save to JSON
+            </Button>
+          </div>
+          {error ? (
+            <Alert tone="danger" role="alert" description={error} />
+          ) : (
+            <div className="support-message" role="status">
+              {message}
+            </div>
+          )}
+        </section>
+      </div>
+
+      <div className="support-files">
         <input
           ref={input}
           hidden
@@ -237,33 +308,15 @@ export function ReportBuilder({
             if (file) void openFile(file);
           }}
         />
-        <button
+        <Button
           type="button"
-          onClick={() =>
-            edit(encode(active), 'Current settings saved to the JSON box.')
-          }
+          size="compact"
+          variant="secondary"
+          disabled={reading}
+          onClick={() => input.current?.click()}
         >
-          Save to JSON
-        </button>
-        <button className="support-run" type="button" onClick={run}>
-          Run JSON
-        </button>
-        <button
-          type="button"
-          onClick={() =>
-            edit(
-              JSON.stringify({ ...active, priority: 'vip' }, null, 2),
-              'Try running this retired priority.',
-            )
-          }
-        >
-          Load old example
-        </button>
-        <button type="button" onClick={() => input.current?.click()}>
           Open JSON file
-        </button>
-      </fieldset>
-      <div className="support-file">
+        </Button>
         <a
           href={
             'data:application/json;charset=utf-8,' +
@@ -273,13 +326,43 @@ export function ReportBuilder({
         >
           Download active report
         </a>
-        <span>Settings only · no ticket data</span>
       </div>
-      {error ? (
-        <div role="alert">{error}</div>
-      ) : (
-        <div role="status">{message}</div>
-      )}
+
+      <details className="support-source">
+        <summary>
+          Inspect all {source.length} source{' '}
+          {source.length === 1 ? 'ticket' : 'tickets'}
+        </summary>
+        <div
+          className="support-source-table"
+          tabIndex={0}
+          role="region"
+          aria-label="Source tickets"
+        >
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Team</th>
+                <th scope="col">Channel</th>
+                <th scope="col">Priority</th>
+                <th scope="col">Late</th>
+              </tr>
+            </thead>
+            <tbody>
+              {source.map((ticket) => (
+                <tr key={ticket.id}>
+                  <th scope="row">{ticket.id}</th>
+                  <td>{ticket.team}</td>
+                  <td>{ticket.channel}</td>
+                  <td>{ticket.priority}</td>
+                  <td>{ticket.late ? 'Yes' : 'No'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
     </div>
   );
 }

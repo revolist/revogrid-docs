@@ -1,9 +1,10 @@
 ---
 title: How to Build a Self-Service Report Builder in React
-description: Build a React report builder with RevoGrid Core. Save a support report as JSON, rerun it on new tickets and recover when a saved filter no longer exists.
+description: Build a self-service report builder in React with RevoGrid Core. Try three live examples, save reports as JSON and rerun them on fresh records.
 cardTitle: Build a self-service report builder in React
-excerpt: A support lead reruns yesterday’s report after a new ticket arrives. Try a retired filter and see why silently clearing it changes the answer.
+excerpt: Group support tickets, rerun a saved report when a new ticket arrives, and try recovering a report with a retired filter.
 date: 2026-12-27
+dateModified: 2026-12-30
 author: RevoGrid Team
 category: Data Grid
 image: /blog/react-self-service-report-builder.png
@@ -26,47 +27,100 @@ const sourceUrl = source => 'data:text/plain;charset=utf-8,' + encodeURIComponen
 
 # How to build a self-service report builder in React
 
-A support lead asks, “Which teams replied late to high-priority tickets?” Tomorrow she’ll ask the same question about a different set of tickets. Save the grouping, metric and priority as a small JSON document. When she opens it, validate those choices and calculate the answer from the current records.
+Yesterday, Billing and Returns each replied late to one high-priority support ticket. Today, a new Returns ticket came in through Chat and missed the first-reply target. A saved report should answer yesterday’s question using today’s tickets. Save the grouping, metric and filter as JSON, then rerun that definition against the current records.
 
-In React, keep two pieces of state for the report. The **active definition** drives the controls and totals. A separate **draft** lets the reader edit or import JSON without disturbing the current result. The application defines the available choices and calculates each count. [RevoGrid Core](/guide/react/) displays the results. The example uses the MIT grid and requires no Pro plugin.
+The example uses [Revo UI](https://ui.rv-grid.com/) for the controls and [RevoGrid Core](/guide/react/) for the read-only results grid. React owns the report definition and calculates the counts. The grid works with the MIT-licensed Core package.
 
-[Try the builder](#ticket-report) · [Copy or download the React source](#react-source) · [Test the calculations](#test-report)
+## Try the report builder {#ticket-report}
 
-## Run yesterday’s report on new tickets {#ticket-report}
-
-1. Click **Save to JSON** to capture the current settings. Billing and Returns each have one late reply to a high-priority ticket.
-2. Switch **Group by** to **Channel** and **Count** to **All tickets**. Check **Include new ticket T6**. You now have four high-priority tickets split between Chat and Email.
-3. Click **Run JSON**. The report returns to teams and late replies. Billing still has one. Returns now has two because T6 arrived through Chat and was late.
+Start with **Late replies by team** and turn on **Include new ticket T6**. Watch Returns go from one late reply to two.
 
 <ClientOnly>
   <ReportBuilderDemo />
 </ClientOnly>
 
-Choose **Load old example**, then **Run JSON**. The saved priority `vip` has disappeared from the product. The demo leaves the current result on screen and tells you which field needs attention. Replace `"vip"` with `"all"` and run it again. With T6 still included, the two normal-priority tickets, T4 and T5, bring the count to five late replies. That is what clearing an unknown filter silently would have done.
+- **Late replies by team.** Select **Save to JSON**, then change **Group by** to **Channel** and **Count** to **All tickets**. Include T6 and select **Run JSON**. The saved team report reopens on six tickets with one late reply for Billing and two for Returns.
+- **Volume by channel.** Load the example, then change **Priority** from **High** to **All**. Chat goes from one ticket to two. Email goes from two to three.
+- **Retired priority.** Load the example and select **Run JSON**. The invalid draft leaves the three late replies visible. Replace `"vip"` with `"all"` and run it again to see five.
 
-### Reopen a report after a reload
+Expand **Inspect all 6 source tickets** in the retired-priority example to see where the extra two came from. T4 and T5 are both normal-priority late replies.
 
-1. Set **Priority** to **Normal** and choose **Download active report**. The file contains the dropdown settings and version, even if the draft still contains an error.
-2. Reload the page. The demo starts on **High** again. Choose **Open JSON file** and select `first-reply-report.json`. Check that the draft says `"normal"` while the dropdown still says **High**.
-3. Choose **Run JSON**. Expand **Inspect all 5 source tickets**. Billing and Returns still show one late reply each, but this time the tickets are T5 and T4. Matching totals alone would have missed the change of filter.
+### Reopen a report from disk
 
-**Save to JSON** replaces the text in the draft. Only **Download active report** writes a file. The demo keeps the tickets and the T6 checkbox out of the file and sends no records to a server. It accepts files up to 16 KiB.
+1. Set **Priority** to **Normal** and choose **Download active report**. The file captures the active settings even if the draft contains an error.
+2. Reload the page. Choose **Open JSON file** and select `first-reply-report.json`. The draft shows `"normal"` while the active **Priority** still shows **High**.
+3. Choose **Run JSON**. The total is still two, but the normal-priority results come from T4 and T5. Expand the source tickets to check the difference.
+
+**Save to JSON** copies the current controls into the draft. **Download active report** writes a file with the definition only. The sample tickets and the T6 checkbox stay in the application. The demo reads files locally and accepts up to 16 KiB.
+
+## Define the report in JSON
+
+The opening question has four fields.
+
+```json
+{ "version": 1, "group": "team", "metric": "late", "priority": "high" }
+```
+
+| Field | Accepted values | What it controls |
+| --- | --- | --- |
+| `version` | Number `1` | Which definition format the application reads |
+| `group` | `team`, `channel` | Which ticket field supplies the result labels |
+| `metric` | `tickets`, `late` | Whether to count all matching tickets or only late replies |
+| `priority` | `high`, `normal`, `all` | Which tickets enter the calculation |
+
+The ID `team` can stay the same if the UI label becomes “Support team.” Give resolution time its own metric ID so a saved first-reply report keeps its meaning. Keep presentation settings such as column widths out of the definition so the same question can feed a grid, a chart or a weekly email.
+
+### Validate the draft before applying it
+
+The **active definition** drives the dropdowns and results. The **draft** holds anything the reader pastes or opens from disk, including invalid JSON. Changing a dropdown updates the active definition immediately. **Run JSON** validates the draft before applying it.
+
+```tsx
+// Excerpt from ReportBuilder.tsx
+function run() {
+  try {
+    setActive(readDefinition(draft));
+    setError('');
+    setMessage('Ran the definition on current tickets.');
+  } catch (reason) {
+    setMessage('');
+    setError((reason as Error).message + ' The current report is unchanged.');
+  }
+}
+```
+
+`readDefinition` checks the version, field values and number of keys at runtime. Rejecting extra keys matters. If an older reader ignored a new `team` restriction, it could show everyone’s totals. When an ID has been retired, ask the reader to choose a replacement unless you can migrate it without changing the report’s meaning.
+
+### Filter the tickets, then count
+
+Priority is a filter on individual tickets. A condition like “teams with at least two late replies” would apply after grouping. In `summarize`, each ticket that passes the priority filter creates or updates a group. A matching ticket with an on-time reply contributes zero to the late-reply count. This keeps a team with zero visible while omitting teams that have no matching tickets.
+
+| Team | High-priority tickets with T6 enabled | Late replies | Count |
+| --- | --- | --- | ---: |
+| Billing | T1, T2 | T1 | 1 |
+| Returns | T3, T6 | T3, T6 | 2 |
+
+React passes these rows to the grid’s `source` prop and derives the column headings from the active definition. When the ticket array changes, the same definition produces a fresh result.
 
 ## Add the builder to a React application {#react-source}
 
-These commands create a React 19 TypeScript app. We tested them with Node.js 24 and npm. In an existing React app, run just the install command at the project root.
+These commands create a React 19 TypeScript app. Use Node.js 24 and npm. In an existing React app, run the install command at the project root.
 
 ```sh
 npm create --yes vite@9.4.2 ticket-reports -- --template react-ts --no-interactive --no-install
 cd ticket-reports
-npm install @revolist/react-datagrid@4.35.0 @revolist/revogrid@4.35.0
+npm install @revolist/react-datagrid@4.35.0 @revolist/revogrid@4.35.0 @revolist/ui@4.13.4 pdfjs-dist@6.4.299
 ```
 
-Create `src/reports/`. Download these three files into it or copy the matching tabs below. The live demo imports the same source.
+This version of Revo UI uses `pdfjs-dist` as a peer dependency. The report builder uses no PDF viewer.
+
+Create `src/reports/`. Download these three files into it or copy them from **Full source**. The live demo imports these same files.
 
 - <a :href="sourceUrl(modelSource)" download="report.ts">report.ts</a> defines the tickets, validates saved reports and computes the rows.
 - <a :href="sourceUrl(componentSource)" download="ReportBuilder.tsx">ReportBuilder.tsx</a> renders the controls, file actions and grid.
 - <a :href="sourceUrl(cssSource)" download="builder.css">builder.css</a> styles the report and stacks the controls on narrow screens.
+
+<details class="report-source-code">
+<summary>Full source</summary>
 
 ::: code-group
 
@@ -77,6 +131,8 @@ Create `src/reports/`. Download these three files into it or copy the matching t
 <<< @/blog/react-self-service-report-builder/builder.css[builder.css]
 
 :::
+
+</details>
 
 Replace `src/App.tsx` with the following code and run `npm run dev`. In a fresh Vite project, remove the starter’s `import './index.css'` from `src/main.tsx` to avoid its default page layout and colors.
 
@@ -89,7 +145,7 @@ export default function App() {
 ```
 
 <figure class="builder-example">
-  <img src="/blog/react-report-builder/support.webp" width="750" height="677" loading="lazy" decoding="async" alt="React app with Team, Late replies and High selected. The grid shows Billing 1 and Returns 2 above the JSON draft." />
+  <img src="/blog/react-report-builder/support.webp" width="734" height="549" loading="lazy" decoding="async" alt="React app with Team, Late replies and High selected. The grid lists Billing with one late reply and Returns with two next to the saved definition." />
   <figcaption>Check your local app against this result after you include T6 and run the initial JSON.</figcaption>
 </figure>
 
@@ -124,44 +180,7 @@ export default function TicketReport() {
 }
 ```
 
-Choose **All** priorities to include C and bring Billing to two. For live data, validate unique IDs, priorities and reply times at the API boundary. Decide how to treat unanswered tickets before deriving `late`. Render a loading or error message until the request succeeds, then supply a fresh array on each update so React recalculates the active report.
-
-## Decide what a saved report means
-
-The definition for the opening question fits on one line.
-
-```json
-{ "version": 1, "group": "team", "metric": "late", "priority": "high" }
-```
-
-| Field | Accepted values | What it controls |
-| --- | --- | --- |
-| `version` | Number `1` | Which format the reader understands |
-| `group` | `team`, `channel` | One result row per distinct value |
-| `metric` | `tickets`, `late` | Count every matching ticket or only late first replies |
-| `priority` | `high`, `normal`, `all` | Which tickets enter the calculation |
-
-The short IDs let you change a label from “Team” to “Support team” without rewriting anyone's reports. A change from first reply time to resolution time changes the metric itself. Give it a new ID so an old report cannot quietly acquire a new meaning.
-
-[AG Grid's grid state](https://www.ag-grid.com/react-data-grid/grid-state/) restores presentation choices such as column order alongside filters. A support lead may also want to open this question in a chart or a weekly email. Keep the question independent of column widths and grid layout so each view can use it.
-
-In `report.ts`, check the version, every field value and the set of keys at runtime. A TypeScript type alone cannot validate text pasted into a form. Reject additional fields too. An older reader that ignores a new `team` restriction could return every team.
-
-## Filter the tickets before counting
-
-The order of operations changes the question. [Metabase's filter guide](https://www.metabase.com/docs/latest/questions/query-builder/filters) describes filtering individual records and filtering summarized results. “Only high-priority tickets” applies to records. “Only teams with two or more late replies” would apply after grouping.
-
-<figure class="builder-example">
-  <img src="/blog/react-report-builder/metabase-filter.webp" width="800" height="407" loading="lazy" decoding="async" alt="Metabase custom filter combining Created At and Subtotal conditions with OR." />
-  <figcaption><a href="https://www.metabase.com/docs/latest/questions/query-builder/filters">Metabase’s filter editor</a> lets readers combine conditions. Our ticket builder offers one priority selector, so a saved report only needs a single priority value.</figcaption>
-</figure>
-
-In `summarize`, the priority check runs first. The remaining tickets create a group even when they contribute zero to its count. Expand **Inspect all 6 source tickets** with T6 enabled to check the totals for the original question.
-
-| Team | High-priority tickets | Late replies | Count |
-| --- | --- | --- | ---: |
-| Billing | T1, T2 | T1 | 1 |
-| Returns | T3, T6 | T3, T6 | 2 |
+Choose **All** priorities to include C and bring Billing to two. The **Load an example** buttons and the T6 checkbox appear only with the sample records. For live data, validate unique IDs, priorities and reply times at the API boundary. Decide how to treat unanswered tickets before deriving `late`. Render a loading or error message until the request succeeds, then supply a fresh array on each update so React recalculates the active report.
 
 ## Test the calculations and saved reports {#test-report}
 
@@ -186,42 +205,18 @@ assert.throws(() => readDefinition('{'));
 console.log('Report checks passed');
 ```
 
-## Keep the draft separate from the active report
-
-In `ReportBuilder.tsx`, changing a dropdown updates the active report immediately. Editing JSON changes only the draft. Only **Run JSON** can apply a draft. It calls `readDefinition` before updating React state.
-
-```tsx
-function run() {
-  try {
-    setActive(readDefinition(draft));
-    setError('');
-    setMessage('Ran the definition on current tickets.');
-  } catch (reason) {
-    setMessage('');
-    setError((reason as Error).message + ' The current report is unchanged.');
-  }
-}
-```
-
-If a file is unreadable or too large, the previous draft stays in place. If the file opens but the JSON fails validation, the reader can correct the draft or use **Save to JSON** to restore the current settings. When a version changes, migrate only definitions whose meaning you can preserve. Ask the reader to choose a replacement for a retired priority.
-
-The component passes `rows` to the grid's `source` prop and derives the column headings from the active definition. When validation fails, React still has the last valid definition and the support lead can fix the draft without losing her place.
-
 ## When should the report run on a server?
 
 The browser can answer this question when it has every ticket the reader can access. If the grid has only loaded the latest 100 tickets, a local count answers a different question. Send the definition to a service that can aggregate the entire authorized dataset.
 
 For a shared report, store the definition under a report ID and check the reader's access each time they open it. Resolve allowed fields and metrics on the server, apply the reader's data scope and return the grouped rows. Test the same report with two accounts that can see different teams. A report saved by a manager must respect the second reader's narrower access.
 
-For a larger catalog of measures and dimensions, [Cube's React QueryBuilder](https://docs.cube.dev/reference/javascript-sdk/reference/cubejs-client-react) supplies field metadata, query update functions and dry-run validation. Your React application renders the controls. If users want to drag multiple fields onto rows and columns, try the [React Pivot tutorial](/blog/react-pivot-table-large-datasets) and its commercial Pivot plugin.
-
-<figure class="builder-example">
-  <img src="/img/react-pivot-table-large-datasets.webp" width="1440" height="900" loading="lazy" decoding="async" alt="RevoGrid Pivot showing sales by year with controls for row and column fields." />
-  <figcaption>In the <a href="/blog/react-pivot-table-large-datasets">React Pivot example</a>, users can put years across columns. A support lead who needs teams down the side and channels across the top would use this layout.</figcaption>
-</figure>
+For a larger catalog of measures and dimensions, your React application can populate its controls with Cube’s `useCubeMeta` hook and check queries with `useDryRun`. Both are described in the [Cube React SDK reference](https://docs.cube.dev/reference/javascript-sdk/reference/cubejs-client-react). If users want to drag multiple fields onto rows and columns, try the [React Pivot tutorial](/blog/react-pivot-table-large-datasets) and its commercial Pivot plugin.
 
 <style scoped>
 .builder-example { margin: 20px 0; }
 .builder-example img { width: 100%; height: auto; border: 1px solid var(--vp-c-divider); border-radius: 8px; }
 .builder-example figcaption { margin-top: 8px; color: var(--vp-c-text-2); font-size: .875rem; line-height: 1.5; }
+.report-source-code { margin: 20px 0; }
+.report-source-code summary { cursor: pointer; font-weight: 600; }
 </style>
