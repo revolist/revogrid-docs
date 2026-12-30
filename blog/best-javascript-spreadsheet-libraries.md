@@ -185,6 +185,12 @@ Open the updated 12-hour file from the [experiment](#workbook-check). Change the
 
 Supported formulas can reference another sheet in the same file, including a hidden rates sheet. A link to a separate `Rates.xlsx` falls outside the [supported formula syntax](https://pro.rv-grid.com/guides/formula/supported-functions/). Also try the [structural edits](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/structure/) estimators make. Inserting a row through a referenced range can be rejected even when changing a quantity works. If designing and restructuring complex templates is the main job, compare SpreadJS with that exact file.
 
+In a development-source regression, we inserted a row into a table with two amounts, 10 and 20, and entered 5. The exported SUM range expanded from `A2:A3` to `A2:A4`. Its cached total was 35 and a dependent formula on a second sheet saved 70. Reopening the original workbook still returned 30 and 60. A separate source regression rejected dimension changes with fixed arrays, including a fixed array on another worksheet. An isolated editor harness also verified undo of a row insertion and reopening the restored XLSX.
+
+We also tested a proposed package inventory that compares features before and after serialization. It detected missing chart and drawing parts and their relationships, and inspected defined names, tables, validation rules, conditional formatting and print areas. A comparison of package entries and counts cannot detect every semantic change to a chart, format or formula. The proposed downloader requires approval when it detects a possible loss. For application-managed uploads, inspect the exact exported Blob before saving it.
+
+For remote storage, a source example uses HTTP `If-Match` with a strong ETag. Its tests covered conflicting edits and changes made during upload. A conflict requires the application to review the newer server version before retrying. This is a storage pattern for the workbook editor, not a hosted collaboration service.
+
 ## Browser spreadsheet editors for custom workbooks
 
 ### SpreadJS {#spreadjs}
