@@ -1,7 +1,7 @@
 ---
-title: "SpreadJS Alternative: Editable Grid or Excel Workbook?"
+title: "SpreadJS vs RevoGrid: Editable Data Grids and Excel Workbooks"
 pageClass: compare-page spreadjs-alternative-page
-description: Compare SpreadJS and RevoGrid for editable records and Excel workbooks. Edit a room block, then test a named cell and formulas in a two-sheet XLSX file.
+description: Compare SpreadJS and RevoGrid for API-backed grids, XLSX editing, formula recalculation and licensing. Try the Vue demo and download a two-sheet workbook.
 image: /blog/spreadjs-alternative.png
 outline: deep
 aside: true
@@ -36,13 +36,43 @@ const { isDark } = useData()
 const sourceUrl = source => 'data:text/plain;charset=utf-8,' + encodeURIComponent(source)
 </script>
 
-# SpreadJS alternative: do you need a grid or a workbook?
+# SpreadJS vs RevoGrid: when to switch and what to keep
 
-**Look at what the Save button sends.** If it sends record IDs and quantities to an API, try RevoGrid Core. If users rearrange worksheets, write formulas and send a revised workbook back to a partner, keep SpreadJS on the shortlist. Generating a fresh report is a third option. A grid and an XLSX writer can handle that job together.
+**RevoGrid Core is a good SpreadJS alternative when people edit records and your application owns the rules.** A reservations desk can paste quantities into a grid, correct mistakes and send a batch to an API. If the team also needs a weekly spreadsheet, the same records can feed a report template.
 
-We make RevoGrid. We tested the grid and file writer below. The SpreadJS comparison uses MESCIUS documentation and its public demo. We haven’t put a customer workbook through both editors.
+Keep **SpreadJS** on the shortlist when planners build the template themselves, connect data sources or write formulas that other sheets depend on. For an existing XLSX that needs a few controlled edits inside your application, compare **RevoGrid Pro Workbook Editing** with SpreadJS using a real file.
 
-## Compare the JSON request with the Excel workbook {#workbook-check}
+[Try the editable grid](#workbook-check) · [Check the saved workbook](#when-the-original-xlsx-has-to-survive) · [Compare licensing](#compare-licensing-for-a-hosted-application)
+
+## SpreadJS vs RevoGrid by workflow
+
+| Requirement | RevoGrid | SpreadJS |
+| --- | --- | --- |
+| Edit records from an API | [Core editing](/guide/editing) binds columns to record fields. The application handles validation and persistence. | [Worksheet binding](https://developer.mescius.com/spreadjs/docs/features/binding) supports arrays and individual cells. [TableSheet](https://developer.mescius.com/spreadjs/docs/features/tablesheet) adds Data Manager views, relationships and synchronization. |
+| Calculate a result | Use application code for fixed rules. For user-authored formulas, check the [Pro function list](https://pro.rv-grid.com/guides/formula/supported-functions) and test the expressions in your file. | TableSheet supports calculated columns and worksheet references. Check whether users need to define those columns themselves. |
+| Generate a new XLSX | Use [Pro Excel export](/guide/data-grid-export-excel) for a grid layout, or Core with ExcelJS for a custom report like the one below. | [TableSheet export](https://developer.mescius.com/spreadjs/docs/features/tablesheet/tablesheet-io) writes a worksheet table. Export options affect which features survive. |
+| Edit an existing XLSX | [Pro Workbook Editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) uses ExcelJS. The documented limits are **25 MiB compressed and 200,000 projected cells**. | [Client-side Excel import and export](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient) covers named ranges, formulas, validation and protected sheets. Check each direction separately. |
+| Let users design the model | Developers configure the grid and decide which editing tools to expose. | [Designer and TableSheet](https://developer.mescius.com/spreadjs/docs/spreadjs-designer-component/spdesignerwork/tablesheet-designer) let users configure data sources, relationships and calculated columns. Check the Designer Ribbon add-on. |
+
+**How we compared them.** We develop RevoGrid. We ran the Vue example, inspected its XLSX files and tested a specific RevoGrid Trial build in Chromium. The SpreadJS column draws on MESCIUS documentation and the public TableSheet demo. We haven’t run these files through SpreadJS.
+
+### What changes if you already use TableSheet?
+
+<figure class="room-figure">
+  <img src="/blog/react-data-grid-spreadjs.webp" alt="SpreadJS TableSheet with supplier records, filter menus and a TableSheet1 worksheet tab." width="1035" height="583" loading="lazy" decoding="async" />
+  <figcaption>The <a href="https://developer.mescius.com/spreadjs/demos/features/table-sheet/overview/react">SpreadJS TableSheet demo</a> shows supplier records inside a workbook. Check how your application loads and saves those rows before replacing the sheet.</figcaption>
+</figure>
+
+A worksheet bound to an array may need only a field mapping. A TableSheet backed by Data Manager can also define how related records load, when changes are submitted and how edits reach the server. Trace one update from the edited cell to the network request before estimating migration work.
+
+There are two Excel export details worth checking before you replace a working screen.
+
+- **TableSheet formatting.** MESCIUS requires `includeBindingSource: true` for [TableSheet Excel export](https://developer.mescius.com/spreadjs/docs/features/tablesheet/tablesheet-io). With `saveAsView: true`, the exported table can include conditional formatting results while omitting icon sets, data bars and data validation.
+- **Pivot refresh.** A [PivotTable backed by Data Manager](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient) can retain its cached data in Excel. The connection to the original Data Manager source is lost. Ask the recipient to refresh the report with a new booking before signing off.
+
+## Try the same booking in a grid and a workbook {#workbook-check}
+
+The grid below uses **RevoGrid Core**. The app checks each release in JavaScript and uses **ExcelJS** to create a new workbook. The [test of the Pro workbook editor](#when-the-original-xlsx-has-to-survive) follows the demo.
 
 A hotel sets aside 30 rooms for a conference. Guests have booked 22. Holding two more rooms for late arrivals leaves **six** to sell to the public. The reservations desk needs to submit a quantity. The planner wants to try other reserve policies in Excel.
 
@@ -78,24 +108,34 @@ With a valid policy, clear `Blocks!B2` or enter −1 or 1.5 and expect **Review*
 
 We loaded the exported formula text and defined name into HyperFormula 3.3.0, using the workbook’s input values. The engine reproduced the table at reserves 2 and 3, rejected blank, negative and fractional reserves, and accepted numeric zero. Repeat the check on the whole workbook in your candidate editor.
 
-## SpreadJS vs RevoGrid by workflow
+## When the original XLSX has to survive {#when-the-original-xlsx-has-to-survive}
 
-| What users need | What to evaluate | Acceptance test |
-| --- | --- | --- |
-| Release rooms against current bookings | [RevoGrid Core editing](/guide/editing) plus your API, or [SpreadJS TableSheet](https://developer.mescius.com/spreadjs/docs/features/tablesheet) with Data Manager | A booking arrives while the desk edits. The service rejects a release that now exceeds the limit. |
-| Send the same two-sheet report every Friday | MIT Core with the ExcelJS writer above, or [SpreadJS TableSheet export](https://developer.mescius.com/spreadjs/docs/features/tablesheet/tablesheet-io) for an existing bound sheet | Change the reserve and check all three decisions. |
-| Download the current grid layout | [RevoGrid Pro Excel export](/guide/data-grid-export-excel) | Hide a column and move another. Check the exported column order and visibility. |
-| Revise an existing workbook in the browser | [RevoGrid Pro workbook editing](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) has [limits of 25 MiB compressed and 200,000 projected cells](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility). Compare [SpreadJS Excel import and export](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient) | Save a copy after one edit. Check the untouched sheets too. |
-| Let planners design sheets, add data sources and define calculated columns | [SpreadJS Designer and TableSheet](https://developer.mescius.com/spreadjs/docs/spreadjs-designer-component/spdesignerwork/tablesheet-designer) | Ask a planner to add a second hotel without changing the app code. |
+A new report starts from records your application already understands. Editing a customer workbook adds a second obligation. The next person opening the file must still be able to change the policy and trust the result.
 
-<figure class="room-figure">
-  <img src="/blog/react-data-grid-spreadjs.webp" alt="SpreadJS TableSheet with supplier records, filter menus and a TableSheet1 worksheet tab." width="1035" height="583" loading="lazy" decoding="async" />
-  <figcaption>The <a href="https://developer.mescius.com/spreadjs/demos/features/table-sheet/overview/react">SpreadJS TableSheet demo</a> shows supplier records inside a workbook. Check how your application loads and saves those rows before replacing the sheet.</figcaption>
-</figure>
+For RevoGrid, choose the [workbook editing plugin](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/) for this test. The values-only preview reads saved results and cannot write changes back. Hidden sheets remain available to supported cross-sheet formulas in the editor. Rich text cells and the non-leading cells in a merge are read-only.
 
-SpreadJS can [bind an array of objects to a sheet](https://developer.mescius.com/spreadjs/docs/features/binding). If you use TableSheet, inventory the jobs Data Manager performs. Your replacement may need to fetch records, track pending edits and handle rejected updates.
+### What we found in the room workbook
 
-Already using TableSheet? MESCIUS documents an [Excel export to a worksheet table](https://developer.mescius.com/spreadjs/docs/features/tablesheet/tablesheet-io) with `includeBindingSource: true`. With `saveAsView: true`, check the output for missing icon sets, data bars and validation. If the existing export meets the planner’s requirements, you can keep it.
+We used Core 4.35.0, RevoGrid Trial 4.13.4 and ExcelJS 4.4.0 in Chromium. We opened each file with `WorkbookEditingPlugin`, exported it with `exportBlob()` without editing and read the saved values independently with openpyxl. The table shows the limit and decision for B-14 with six rooms proposed for release.
+
+| File opened | Expected after calculation | Shown in the editor | Saved result |
+| --- | --- | --- | --- |
+| Downloaded example, reserve 2 | 6 · OK | Blank · Review | 6 · OK |
+| Same formulas, reserve changed to 3 by a file writer | 5 · Review | Blank · Review | 6 · OK |
+| Simplified limit, reserve 2 | 6 · OK | 6 · OK | 6 · OK |
+| Simplified limit, reserve changed to 3 by a file writer | 5 · Review | 5 · Review | 6 · OK |
+
+For the last two rows we replaced the limit formulas in E2 through E4 with `MAX(0,C2-D2-RoomReserve)`, adjusting the row references. This isolates the arithmetic and named reference. It removes the checks for invalid policies, so keep those checks in production. In both reserve-3 files, we deliberately left the old saved results in place before import. The [local script](#room-source) creates all four files in table order.
+
+**The last row matters if another service reads the file.** The person looking at the grid saw a warning. A service reading only the saved decision would have seen approval. These results apply to the tested Trial build. Repeat the check on the version you plan to deploy.
+
+### Acceptance checks for either editor
+
+1. **Save an untouched copy.** Check that `RoomReserve` still points to `Policy!$B$2` and that the limit formula still uses the name. Inspect saved results before opening the file in Excel, which may recalculate them.
+2. **Change one input in the editor.** Set the reserve to 3, commit the edit and save a second copy. Check for **5 · Review** on B-14 in the editor, in saved values and after recalculation in Excel. Clear the reserve and verify that all three rows require review.
+3. **Repeat with a customer template.** Use a copy with a hidden rate sheet, protected inputs and a printable summary. Confirm that a permitted input changes the total, a locked cell rejects the edit and the printed summary still fits. Include any charts or PivotTables the recipient refreshes.
+
+If the desk passes its API tests while the workbook fails these checks, move the desk first and keep the planner’s existing editor.
 
 ## Moving a bound sheet to RevoGrid Core
 
@@ -119,7 +159,21 @@ The preview shows the request body only. For a shared service, return a strong E
 
 Try opening revision 7 at two desks. Desk A raises B-14 to 6 and saves revision 8. Desk B edits only B-15, but its request still contains 4 for B-14. Reject that stale request with HTTP 412 even though every number is within its limit. Keep B’s draft, load revision 8 and let the user reapply the B-15 edit before retrying.
 
-### Run the Vue example locally {#room-source}
+## Compare licensing for a hosted application
+
+Consider a team of four front-end developers working on the same day. All four use the component. The product runs on `desk.example.com` and `planner.example.com`.
+
+| Option | What to include in the estimate |
+| --- | --- |
+| [RevoGrid Core](/guide/licensing) | MIT license. Keep the copyright and license notice. Budget for your own save logic and report maintenance. |
+| [RevoGrid Pro](/pricing) | Four developer seats in this example. The two production hostnames and their end users add no deployment fees. Count front-end contributors even when they work through a wrapper. |
+| [SpreadJS](https://developer.mescius.com/spreadjs/licensing) | Four developer licenses and deployment coverage for both production hostnames. Compare named hosts with the Single Domain option. Specify internal or commercial use and include any Designer Ribbon deployment fees. |
+
+For a fair estimate, price the same deliverable over the same period. Include the engineering work to replace Data Manager synchronization, recreate templates and retest them when a customer changes a workbook. Check the applicable agreements for your deployment model.
+
+<CompareCta inline primary-href="/guide/installation" primary-label="Set up RevoGrid Core" secondary-href="/trial" secondary-label="Try RevoGrid Pro" />
+
+## Run the Vue example locally {#room-source}
 
 We used Node.js 24 and Vue 3. The grid uses MIT Core. The application creates a **new** file with ExcelJS on demand. No Pro plugin or SpreadJS license is required for this example.
 
@@ -146,7 +200,7 @@ createApp(App).mount('#app')
 
 :::
 
-To check the API payload and the file separately, save this as `check.mjs` next to `package.json` and run `node check.mjs`. Reading the saved file checks the formula text and cached value. Use the policy change above to test recalculation.
+Save this as `check.mjs` next to `package.json` and run `node check.mjs` in the Vue project. It checks the API payload and creates two pairs of workbooks. In each pair, the `-stale` file has a reserve of 3 and the saved results from reserve 2. Open each file in your editor and use the [four expected results](#what-we-found-in-the-room-workbook) to check recalculation.
 
 ```js
 import assert from 'node:assert/strict';
@@ -174,26 +228,21 @@ await stale.xlsx.readFile('room-release-stale.xlsx');
 assert.equal(stale.getWorksheet('Policy').getCell('B2').value, 3);
 assert.equal(stale.getWorksheet('Blocks').getCell('E2').result, 6);
 assert.equal(stale.getWorksheet('Blocks').getCell('F2').result, 'OK');
-console.log('Saved workbook and stale-result checks passed');
+// Repeat with only the arithmetic and named reference in the limit column.
+const simple = createWorkbook(ExcelJS, blocks, 2);
+const sheet = simple.getWorksheet('Blocks');
+for (const row of [2, 3, 4]) {
+  const limit = sheet.getCell('E' + row);
+  limit.value = {
+    formula: `MAX(0,C${row}-D${row}-RoomReserve)`,
+    result: limit.result,
+  };
+}
+await simple.xlsx.writeFile('room-release-simple.xlsx');
+simple.getWorksheet('Policy').getCell('B2').value = 3;
+await simple.xlsx.writeFile('room-release-simple-stale.xlsx');
+console.log('Created four room-release workbooks');
 ```
-
-## When the original XLSX has to survive
-
-Use the downloaded file as a small test case for each candidate editor. First save an untouched copy. Then repeat with a single quantity change. Comparing the two copies helps distinguish changes introduced by the file converter from changes caused by an edit.
-
-1. In Excel's Name Manager, confirm that `RoomReserve` still points to `Policy!$B$2`. A hard-coded 2 would pass the first visual check.
-2. Change the reserve and verify all three decisions. Inspect the formula bar to confirm the limit still uses the named cell. Clear the reserve and confirm all three decisions read **Review** after calculation.
-3. Repeat with a customer workbook. Include the features the planner relies on, such as a hidden rate sheet, protected inputs or a printable summary. Have the planner complete the next task with the saved copy.
-
-MESCIUS lists custom names as supported in both directions in its [client-side Excel compatibility table](https://developer.mescius.com/spreadjs/docs/excelimpexp/excelclient). Check the import and export columns separately for each feature you need. The [RevoGrid Pro compatibility notes](https://pro.rv-grid.com/guides/grid-utilities/workbook-editing/#workbook-compatibility) also describe constraints, including read-only rich text cells. Its values-only preview cannot save changes back to the original workbook. Test the actual editing path before committing to a migration.
-
-If the desk and the planner need different tools, move the desk first. Keep workbook editing available to the planner until the saved file passes those checks.
-
-## Compare licensing for a hosted application
-
-As of December 2026, [SpreadJS licensing](https://developer.mescius.com/spreadjs/licensing) covers individual developers and production hostnames. Check internal versus commercial deployment terms and whether you need the Designer Ribbon add-on. For SaaS, compare named hostnames with the Single Domain option for subdomains or Unlimited Domain for multiple domains. [RevoGrid Core uses the MIT license](/guide/licensing). For RevoGrid Pro, count front-end contributors on the project. For hosted applications, additional production hostnames do not add Pro seat fees. Include the time to maintain any report templates you generate yourself.
-
-<CompareCta inline primary-href="/guide/installation" primary-label="Set up RevoGrid Core" secondary-href="/trial" secondary-label="Try RevoGrid Pro" />
 
 <style scoped>
 .room-figure { margin: 20px 0; }
