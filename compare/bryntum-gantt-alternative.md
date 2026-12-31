@@ -300,13 +300,23 @@ Choose Bryntum when:
 
 RevoGrid is more composable, but composability means the application may own more presentation and integration work. Bryntum can be the safer option when the requirement is “give us a mature project-planning product surface,” not “give us a scheduling layer we can shape around our product.”
 
-## Performance: compare workloads, not slogans
+## Which Gantt edition should you test?
 
-Both vendors position their products for large or complex project data. However, public evidence is not symmetrical.
+Use a Monday–Friday calendar with no holidays, whole working days and zero lag. Task A starts Monday and lasts two days. Task B takes one day and starts after A finishes. Save the original baseline if the edition supports it.
 
-RevoGrid publishes a reproducible grid benchmark using **100,000 rows and 100 columns**, including initial-render, scrolling, memory, and DOM measurements. This is useful evidence of the virtualized grid foundation beneath RevoGrid Gantt. Bryntum documents performance-oriented architecture and a scheduling engine designed for substantial projects, but the public pages reviewed did not provide an equivalent apples-to-apples Gantt benchmark with the same dataset and metrics.
+| Acceptance check | Expected result | Where to start |
+| --- | --- | --- |
+| Move A to Thursday with automatic scheduling enabled | A ends on Friday and B starts the following Monday. Saving and reopening preserves the dependency. | Try Bryntum Community and RevoGrid Pro Advanced. |
+| Assign B to an engineer whose calendar excludes Monday | With the resource calendar applied, B moves to Tuesday. | Compare Bryntum Core with RevoGrid Pro Advanced. |
+| Compare the revised plan with the original | The baseline still places B on Wednesday. The current finish moves to Tuesday of the next week. | Compare Bryntum Enterprise with RevoGrid Pro Advanced. |
 
-That does **not** prove RevoGrid Gantt is faster than Bryntum Gantt. A grid benchmark is not automatically a scheduling-engine benchmark. Scheduling performance depends on task hierarchy, dependency density, calendars, constraints, resources, custom renderers, and the number of recalculations triggered by an edit.
+These are proposed acceptance checks. Record the package version, license tier and any custom scheduling code you needed. Confirm [feature availability by edition](https://bryntum.com/products/gantt/features/) before pricing a deployment.
+
+## How to compare Gantt performance
+
+The [RevoGrid Gantt browser benchmark](/benchmarks/gantt) reports a median **60 FPS** for vertical scrolling through 10,000 tasks and 19,796 dependencies in December 2026. The test capped the result at 60 FPS and used five measured runs after warm-up in headless Chromium on an Apple M1 Pro. The report includes raw samples.
+
+That measures viewport rendering. It does not establish how quickly a dependency chain reschedules or rank Bryntum against RevoGrid. First run the small calendar check above, then use the same project, editors and scheduling rules for both libraries. Report the time from an edit to the final dependent task update separately from scrolling FPS.
 
 For a useful proof of concept, test:
 
