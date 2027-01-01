@@ -55,11 +55,8 @@
                 v-if="group.productIcon"
                 :view="group.productIcon"
               />
-              <FontAwesomeSvgIcon v-else :name="group.icon" />
-              <span>{{ group.label }}</span><span
-                aria-hidden="true"
-                class="demo-nav__chevron"
-              />
+              <span>{{ group.label }}</span
+              ><span aria-hidden="true" class="demo-nav__chevron" />
             </button>
           </h2>
           <div

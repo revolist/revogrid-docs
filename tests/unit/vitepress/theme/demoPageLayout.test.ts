@@ -536,17 +536,19 @@ test('groups demo navigation by plan and Pro Advanced product family', () => {
   assert.equal(proAdvanced.collapsed, false);
   assert.equal(proAdvanced.items?.[0]?.link, '/demo/');
   assert.match(String(proAdvanced.items?.[0]?.text), /All-in-One Planning/);
-  assert.match(String(proAdvanced.items?.[2]?.items?.[1]?.text), /10K tasks/);
-  assert.match(
-    String(proAdvanced.items?.[2]?.items?.[2]?.text),
-    /20-year timeline/,
+  const gantt = proAdvanced.items?.find(
+    (group) => group.text === 'Gantt Chart',
   );
+  assert.match(String(gantt?.items?.[1]?.text), /10K tasks/);
+  assert.match(String(gantt?.items?.[2]?.text), /20-year timeline/);
   assert.deepEqual(
-    proAdvanced.items?.slice(1, 5).map((group) => ({
-      text: group.text,
-      collapsed: group.collapsed,
-      links: group.items?.map((item) => item.link),
-    })),
+    proAdvanced.items
+      ?.filter((group) => group.items?.length)
+      .map((group) => ({
+        text: group.text,
+        collapsed: group.collapsed,
+        links: group.items?.map((item) => item.link),
+      })),
     [
       {
         text: 'Pivot table',

@@ -6,7 +6,7 @@ The [article](https://rv-grid.com/blog/react-gantt-microsoft-project-import) dem
 
 `@revolist/revogrid-gantt-msp` is an optional adapter in the licensed RevoGrid Pro source. It is not part of the public `@revolist/gantt-trial` package. This companion does not assume a separately published public adapter tarball.
 
-Use a licensed source checkout compatible with the example's pinned 4.12.2 product packages to build the adapter. The source manifest version can differ from the published product version because publication updates versions in CI.
+Use a licensed source checkout compatible with the example's pinned 4.13.0 product packages to build the adapter. The source manifest version can differ from the published product version because publication updates versions in CI.
 
 From a separate checkout with access to the licensed source and its dependencies:
 

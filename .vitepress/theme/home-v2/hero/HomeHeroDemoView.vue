@@ -45,7 +45,7 @@
       :columns="columns"
       :plugins="plugins"
       :column-types="columnTypes"
-      :filter.prop="view === 'grid' ? filterConfig : undefined"
+      :filter.prop="view === 'grid' ? gridFilterConfig : undefined"
       :row-size="46"
       :stretch.prop="
         view === 'kanban' || view === 'pivot' || view === 'grid' ? 'all' : false
@@ -102,6 +102,7 @@ import { useHeroProduct } from './useHeroProduct';
 import HomeHeroCharts from './HomeHeroCharts.vue';
 import HeroBudgetChart from './HeroBudgetChart.vue';
 import HeroPivotControls from './HeroPivotControls.vue';
+import { defineAdvancedFilterConfig } from '@revolist/revogrid-pro';
 import '@revolist/revogrid-pro/styles.css';
 
 const props = defineProps<{
@@ -117,6 +118,9 @@ const emit = defineEmits<{
   'visible-ids': [ids: string[]];
 }>();
 const { isDark } = useData();
+const gridFilterConfig = computed(() =>
+  defineAdvancedFilterConfig(props.filterConfig),
+);
 const columnTypes = createHeroColumnTypes();
 const {
   product,

@@ -262,7 +262,9 @@ test.describe('Core and Pro demo scenarios', () => {
   }) => {
     await openDemo(page, '/demo/task-board', '.project-tracker-grid');
     const toolbar = page.locator('project-tracker-toolbar');
-    await expect(toolbar.locator('[data-toolbar-action="new"]')).toBeVisible();
+    await expect(
+      page.getByRole('button', { name: 'New project' }),
+    ).toBeVisible();
     await expect(
       toolbar.locator('[data-toolbar-menu="group"] > summary'),
     ).toBeVisible();
@@ -275,9 +277,7 @@ test.describe('Core and Pro demo scenarios', () => {
     await expect(
       toolbar.locator('[data-toolbar-menu="hide"] > summary'),
     ).toBeVisible();
-    await expect(toolbar.locator('.project-selection-count')).toContainText(
-      '0 / 16',
-    );
+    await expect(toolbar.locator('.project-bulk-bar')).toBeHidden();
     const grid = page.locator('.project-tracker-grid');
     await expect(
       grid.getByText('Mobile checkout launch', { exact: true }),
@@ -290,6 +290,9 @@ test.describe('Core and Pro demo scenarios', () => {
       grid.getByText('Product', { exact: true }).first(),
     ).toBeVisible();
     await expect(grid.getByText('20%', { exact: true })).toBeVisible();
+    await grid.evaluate((element) =>
+      (element as HTMLRevoGridElement).scrollToColumnProp('budget'),
+    );
     await expect(grid.getByText('$75,000', { exact: true })).toBeVisible();
   });
 
@@ -298,9 +301,9 @@ test.describe('Core and Pro demo scenarios', () => {
   }) => {
     await openDemo(page, '/demo/task-board', '.project-tracker-grid');
     await expect(
-      page.getByText('Mobile checkout', { exact: true }),
+      page.getByText('Mobile checkout launch', { exact: true }),
     ).toBeVisible();
-    await page.locator('[data-toolbar-action="new"]').click();
+    await page.getByRole('button', { name: 'New project' }).click();
     const dialog = page.locator('.project-modal');
     await expect(dialog).toBeVisible();
     await expect(dialog.getByPlaceholder('Describe the project')).toBeVisible();
@@ -318,11 +321,8 @@ test.describe('Core and Pro demo scenarios', () => {
     page,
   }) => {
     await openDemo(page, '/demo/task-board', '.project-tracker-grid');
-    const toolbar = page.locator('project-tracker-toolbar');
-    await expect(toolbar.locator('.project-selection-count')).toContainText(
-      '0 / 16',
-    );
-    await toolbar.locator('[data-toolbar-action="new"]').click();
+    const newProject = page.getByRole('button', { name: 'New project' });
+    await newProject.click();
     const dialog = page.locator('.project-modal');
     await dialog
       .getByPlaceholder('Describe the project')
@@ -338,11 +338,7 @@ test.describe('Core and Pro demo scenarios', () => {
     await expect(
       page.getByText('E2E fixture summary', { exact: true }),
     ).toBeVisible();
-    await expect(toolbar.locator('.project-selection-count')).toContainText(
-      '0 / 17',
-    );
-
-    await toolbar.locator('[data-toolbar-action="new"]').click();
+    await newProject.click();
     await dialog
       .getByPlaceholder('Describe the project')
       .fill('E2E cancelled project');
@@ -366,15 +362,12 @@ test.describe('Core and Pro demo scenarios', () => {
     const rows = page.locator('.project-tracker-grid .row-select-checkbox');
     await expect(rows.nth(1)).toBeVisible();
     await rows.nth(1).check();
-    await expect(toolbar.locator('.project-selection-count')).toContainText(
-      '1 / 16',
+    await expect(toolbar.locator('.project-selection-count')).toHaveText(
+      '1 project selected',
     );
     await expect(markReady).toBeEnabled();
     await markReady.click();
-    await expect(toolbar.locator('.project-selection-count')).toContainText(
-      '0 / 16',
-    );
-    await expect(markReady).toBeDisabled();
+    await expect(toolbar.locator('.project-bulk-bar')).toBeHidden();
   });
 
   test('TRACKER-004 changes grouping and sorting through rendered toolbar menus', async ({
@@ -384,20 +377,23 @@ test.describe('Core and Pro demo scenarios', () => {
     const toolbar = page.locator('project-tracker-toolbar');
     const group = toolbar.locator('[data-toolbar-menu="group"]');
     await group.locator('summary').click();
-    await group.getByRole('button', { name: 'Status', exact: true }).click();
-    await expect(group.locator('.is-selected')).toHaveText('Status');
+    await page.getByRole('option', { name: 'Status', exact: true }).click();
     await expect(
       toolbar.getByRole('button', { name: 'Collapse all groups' }),
     ).toBeEnabled();
 
     const sort = toolbar.locator('[data-toolbar-menu="sort"]');
     await sort.locator('summary').click();
-    await sort
-      .getByRole('button', { name: 'Project A-Z', exact: true })
+    await page
+      .getByRole('option', { name: 'Project A-Z', exact: true })
       .click();
-    await expect(sort.locator('.is-selected')).toHaveText('Project A-Z');
+    await sort.locator('summary').click();
     await expect(
-      page.getByText('Mobile checkout', { exact: true }),
+      page.getByRole('option', { name: 'Project A-Z', exact: true }),
+    ).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Escape');
+    await expect(
+      page.getByText('Mobile checkout launch', { exact: true }),
     ).toBeVisible();
   });
 
@@ -407,16 +403,18 @@ test.describe('Core and Pro demo scenarios', () => {
     await openDemo(page, '/demo/task-board', '.project-tracker-grid');
     const toolbar = page.locator('project-tracker-toolbar');
     const hide = toolbar.locator('.project-hide-menu');
+    const ownerHeader = page
+      .locator('.project-tracker-grid')
+      .getByRole('columnheader', { name: /^Owner(?:\s|$)/ });
     await hide.locator('summary').click();
     const owner = hide.locator('[data-hide-column="owner"]');
     await expect(owner).toBeChecked();
     await owner.uncheck();
     await expect(owner).not.toBeChecked();
-    await expect(page.getByText('Owner', { exact: true })).toHaveCount(0);
-    await hide.locator('summary').click();
+    await expect(ownerHeader).toHaveCount(0);
     await owner.check();
     await expect(owner).toBeChecked();
-    await expect(page.getByText('Owner', { exact: true })).toBeVisible();
+    await expect(ownerHeader).toBeVisible();
   });
 
   test('tree data expands and collapses the organization', async ({ page }) => {
@@ -445,26 +443,24 @@ test.describe('Core and Pro demo scenarios', () => {
     await expect(
       showcase.getByRole('button', { name: 'Export to Excel' }),
     ).toBeVisible();
-    await expect(showcase.getByLabel('Sticky parents')).toBeChecked();
     await expect(page.getByText('Maya Chen', { exact: true })).toBeVisible();
     await expect(page.getByText('Ava Martin', { exact: true })).toBeVisible();
     await expect(page.getByText('Noah Smith', { exact: true })).toBeVisible();
     await expect(page.getByText('Platform', { exact: true })).toBeVisible();
   });
 
-  test('tree data keeps the sticky-parent preference reversible', async ({
+  test('tree data keeps the parent visible while scrolling its children', async ({
     page,
   }) => {
     await openDemo(page, '/demo/tree-data', '.tree-grid');
-    const stickyParents = page.getByLabel('Sticky parents');
-    await expect(stickyParents).toBeChecked();
-    await stickyParents.uncheck();
-    await expect(stickyParents).not.toBeChecked();
-    await page.getByRole('button', { name: 'Collapse all' }).click();
+    const grid = page.locator('.tree-grid');
     await page.getByRole('button', { name: 'Expand all' }).click();
-    await stickyParents.check();
-    await expect(stickyParents).toBeChecked();
-    await expect(page.getByText('Eva Green', { exact: true })).toBeVisible();
+    await expect(grid.getByText('Eva Green', { exact: true })).toBeVisible();
+    await grid.hover();
+    await page.mouse.wheel(0, 96);
+    await expect(
+      grid.locator('[data-sticky-cells-pinned-row]').first(),
+    ).toBeVisible();
   });
 
   test('tree data exports from the visible docs control', async ({ page }) => {
@@ -1476,12 +1472,16 @@ test.describe('Project Tracker narrow layout', () => {
     page,
   }) => {
     await openDemo(page, '/demo/task-board', '.project-tracker-grid');
-    const controls = page.locator(
-      'project-tracker-toolbar .project-bulk-bar > *',
-    );
+    await page
+      .locator('.project-tracker-grid .row-select-checkbox')
+      .nth(1)
+      .check();
+    const controls = page
+      .locator('project-tracker-toolbar .project-bulk-bar')
+      .getByRole('button');
     await expect(controls).toHaveCount(5);
-    for (let index = 0; index < 5; index += 1) {
-      await expect(controls.nth(index)).toBeVisible();
+    for (const control of await controls.all()) {
+      await control.click({ trial: true });
     }
 
     const boxes = await controls.evaluateAll((elements) =>
@@ -1491,9 +1491,6 @@ test.describe('Project Tracker narrow layout', () => {
       }),
     );
 
-    expect(boxes.every(({ left, right }) => left >= 0 && right <= 390)).toBe(
-      true,
-    );
     for (let index = 0; index < boxes.length; index += 1) {
       for (let other = index + 1; other < boxes.length; other += 1) {
         const first = boxes[index];

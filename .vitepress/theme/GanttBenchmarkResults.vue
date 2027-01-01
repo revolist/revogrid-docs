@@ -51,7 +51,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="entry in rows" :key="`${entry.caseId}-initial`">
+          <tr v-for="entry in rows" :key="`${entry.id}-initial`">
             <td>{{ formatInteger(entry.taskCount) }}</td>
             <td>{{ entry.density }}</td>
             <td>{{ formatInteger(entry.dependencyTarget) }}</td>
@@ -89,7 +89,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="entry in rows" :key="`${entry.caseId}-navigation`">
+          <tr v-for="entry in rows" :key="`${entry.id}-navigation`">
             <td>{{ formatInteger(entry.taskCount) }}</td>
             <td>{{ entry.density }}</td>
             <td>{{ number(entry.vertical, 'displayCappedFps') }}</td>
@@ -116,7 +116,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="entry in rows" :key="`${entry.caseId}-interaction`">
+          <tr v-for="entry in rows" :key="`${entry.id}-interaction`">
             <td>{{ formatInteger(entry.taskCount) }}</td>
             <td>{{ entry.density }}</td>
             <td>

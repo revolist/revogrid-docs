@@ -692,16 +692,25 @@ test('wires native filters, search and formatting in every Planning framework', 
   }
   assert.match(vue, /:filter\.prop="gridFilterConfig"/);
   assert.match(vue, /:column-types="gridColumnTypes"/);
-  assert.match(vue, /data-grid-formatting\.prop="planningDataGridFormatting"/);
+  assert.match(
+    vue,
+    /data-grid-context-menu\.prop="planningDataGridContextMenu"/,
+  );
   assert.match(ts, /grid\.filter = filterConfigs\.grid/);
   assert.match(ts, /grid\.columnTypes = gridColumnTypes/);
-  assert.match(ts, /grid\.dataGridFormatting = planningDataGridFormatting/);
+  assert.match(
+    ts,
+    /grid\.dataGridContextMenu = createPlanningDataGridContextMenu/,
+  );
   assert.match(react, /filter=\{filterConfigs\.grid\}/);
   assert.match(react, /columnTypes=\{gridColumnTypes\}/);
-  assert.match(react, /dataGridFormatting=\{dataGridFormatting\}/);
+  assert.match(react, /dataGridContextMenu=\{dataGridContextMenu\}/);
   assert.match(angular, /\[filter\]="gridFilterConfig"/);
   assert.match(angular, /\[columnTypes\]="gridColumnTypes"/);
-  assert.match(angular, /\[dataGridFormatting\]="planningDataGridFormatting"/);
+  assert.match(
+    angular,
+    /\[dataGridContextMenu\]="planningDataGridContextMenu"/,
+  );
 
   assert.match(columns, /gridColumnTypes = \{[\s\S]*dropdown: ColumnDropdown/);
   assert.match(columns, /structuredFilterTypes: planningStructuredFilterTypes/);

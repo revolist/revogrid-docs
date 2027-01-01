@@ -46,7 +46,12 @@ import HomeAssistantGrid from './HomeAssistantGrid.vue';
 import FontAwesomeSvgIcon from './FontAwesomeSvgIcon.vue';
 import HomeChevron from './HomeChevron.vue';
 import { type HomeV2Record, useHomeV2Links } from './homeV2Utils';
-defineProps<{ section: HomeV2Record }>();
+defineProps<{
+  section: HomeV2Record & {
+    chapters: { label: string }[];
+    artTitles: string[];
+  };
+}>();
 const { linkOf } = useHomeV2Links();
 const film = ref<InstanceType<typeof HomeAssistantGrid>>();
 const active = ref(0);

@@ -45,8 +45,15 @@ import {
   useHomeV2Links,
 } from './homeV2Utils';
 
+interface FaqItem {
+  q: string;
+  a?: string;
+  anchor?: string | null;
+  answerIsHtml?: boolean;
+}
+
 const props = defineProps<{
-  section?: HomeV2Record;
+  section?: HomeV2Record & { items?: FaqItem[] };
   answersAreHtml?: boolean;
   headingAnchor?: string;
 }>();
@@ -56,7 +63,7 @@ const headingId = computed(() => props.headingAnchor ?? `${faqId}-heading`);
 const openFaqs = ref<Record<number, boolean>>({ 0: true });
 const { linkOf } = useHomeV2Links();
 
-function answerHtml(item: { a?: string; answerIsHtml?: boolean }) {
+function answerHtml(item: FaqItem) {
   return props.answersAreHtml || item.answerIsHtml
     ? (item.a ?? '')
     : linkProductMentions(item.a, linkOf);
@@ -65,7 +72,7 @@ function answerHtml(item: { a?: string; answerIsHtml?: boolean }) {
 function openLinkedQuestion() {
   const index =
     props.section?.items?.findIndex(
-      (item: HomeV2Record) =>
+      (item) =>
         item.anchor &&
         `#${encodeURIComponent(item.anchor)}` === window.location.hash,
     ) ?? -1;

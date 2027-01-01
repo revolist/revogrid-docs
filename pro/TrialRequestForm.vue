@@ -9,7 +9,6 @@
       <p v-if="subtitle" class="trial-request-form-subtitle">{{ subtitle }}</p>
 
       <form
-        ref="formElement"
         @focusin="handleFormStart"
         @input.capture="handleFormStart"
         @invalid.capture="handleInvalid"
@@ -191,7 +190,6 @@ const emit = defineEmits<{
   (event: 'submit', formData: TrialRequestPayload): void;
 }>();
 
-const formElement = ref<HTMLFormElement | null>(null);
 const form = ref({
   fullName: '',
   companyName: '',
@@ -278,6 +276,10 @@ const handleSubmit = async () => {
   };
 
   try {
+    if (!API_URL) {
+      throw new Error('Trial request endpoint is not configured');
+    }
+
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: {
