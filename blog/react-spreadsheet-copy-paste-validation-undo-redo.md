@@ -486,4 +486,6 @@ For a production inventory workflow, add explicit tests for oversized pastes, pa
 
 ## Build the editing workflow your users actually need
 
+If you’re still choosing a component, [compare React spreadsheet components](/blog/best-react-spreadsheet-components) and check what happens to an edit when React remounts the grid.
+
 An Excel-like table in React does not have to recreate an entire workbook application. For an inventory screen, the useful part is often much smaller: edit familiar rows, paste several updates, understand a rejected value, undo a mistake, and save deliberately.
