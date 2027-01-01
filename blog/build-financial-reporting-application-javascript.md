@@ -119,3 +119,4 @@ Start with one quarter, one expense line, and a drill that reaches a complete jo
 - Render the statement hierarchy in your framework. [Vue grid starter](/guide/demos/vue/vue3-datagrid) · [React grid starter](/guide/demos/react/react-datagrid) · [Angular grid starter](/guide/demos/angular/angular-datagrid)
 - Give planners a way to test an assumption before committing it. [Editable forecasts and weighted margins](/blog/financial-forecasting-pivot-javascript)
 - Give reviewers the figures and supporting postings in one file. [Ledger and Excel export walkthrough](/blog/financial-ledger-excel-export-javascript)
+- [Build a profit and loss statement in React](/blog/react-profit-and-loss-statement) to check how account classification affects gross margin.
