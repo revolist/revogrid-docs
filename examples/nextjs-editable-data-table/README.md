@@ -55,7 +55,7 @@ serialize actual writes. No automatic retry changes the expected version.
 ## Scope
 
 Tested with Node 24.22.1, Next.js 16.4.6, React/DOM 19.2.7, Core/React wrapper
-4.31.4 and TypeScript 5.9.3 and Revo UI 4.0.6. Fixture rows were reconstructed from the retained
+4.31.4 and TypeScript 7.1.2 and Revo UI 4.0.6. Fixture rows were reconstructed from the retained
 draft after the original research JSON disappeared. The documented rows 1–3,
 zero-price example, and conflict sequence are preserved; other records are new
 synthetic examples. No byte-for-byte fixture restoration is claimed.

@@ -19,10 +19,11 @@
     "react-dom": "19.2.7",
     "@revolist/react-datagrid": "4.34.0",
     "@revolist/revogrid": "4.34.0",
-    "@revolist/ui": "4.13.0"
+    "@revolist/ui": "4.13.0",
+    "pdfjs-dist": "6.4.299"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "@types/node": "24.10.1",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",
