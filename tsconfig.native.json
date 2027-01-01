@@ -26,6 +26,7 @@
     "auto-imports.d.ts",
     "components.d.ts"
   ],
+  "exclude": ["node_modules", ".vitepress/dist"],
   "contentMappers": [
     {
       "package": "@vue/content-mapper",
