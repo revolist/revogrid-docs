@@ -14,6 +14,7 @@
         type="button"
         size="big"
         theme="brand"
+        :disabled="!ready"
         @click="emit('request-quote')"
       >
         Request a team quote
@@ -27,9 +28,15 @@
 
 <script lang="ts" setup>
 // The VitePress button renders its label on the server as well as after hydration.
+import { onMounted, ref } from 'vue';
 import { VPButton } from 'vitepress/theme';
 import ProDocButton from '../pro/ProDocButton.vue';
 import { TEAM_QUOTE_EMAIL_HREF } from '../pro/teamQuote';
+
+const ready = ref(false);
+onMounted(() => {
+  ready.value = true;
+});
 
 const emit = defineEmits<{ (event: 'request-quote'): void }>();
 </script>

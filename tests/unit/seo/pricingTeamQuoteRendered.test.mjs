@@ -17,6 +17,8 @@ test('built pricing page exposes the quote action and email fallback before hydr
     region[0],
     /<button\b[^>]*type="button"[^>]*>\s*Request a team quote\s*<\/button>/,
   );
+  // The dialog needs Vue; the mailto fallback works even without JavaScript.
+  assert.match(region[0], /<button\b[^>]*\sdisabled(?=[\s=>])/);
   assert.match(region[0], /href="mailto:contact@revolist\.eu\?subject=/);
   assert.ok(html.indexOf(region[0]) < html.indexOf('pricing-break-even-title'));
   assert.match(html, /href="https:\/\/buy\.stripe\.com\//);

@@ -27,8 +27,8 @@ test('pricing offers a direct team quote and an optional unsent email draft', as
       const calculator = document.querySelector('#pricing-break-even-title');
       return Boolean(
         calculator &&
-        section.compareDocumentPosition(calculator) &
-          Node.DOCUMENT_POSITION_FOLLOWING,
+          section.compareDocumentPosition(calculator) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
       );
     }),
   ).toBe(true);
@@ -51,6 +51,7 @@ test('pricing offers a direct team quote and an optional unsent email draft', as
     page.getByRole('link', { name: 'Team quote checklist' }),
   ).toHaveAttribute('href', /\/enterprise$/);
 
+  await expect(primary).toBeEnabled();
   await primary.focus();
   await primary.press('Enter');
   const dialog = page.getByRole('dialog', { name: 'Request a team quote' });
@@ -106,23 +107,15 @@ test('team quote works on mobile and retries locally mocked contact failures wit
   );
 
   const requests: Record<string, unknown>[] = [];
-  // Intercept every POST (including any CORS preflight) before navigation;
-  // no lead or email can leave the test.
+  // Allow only the local fixture. No request should reach a real sales inbox.
   const allowedOrigin = new URL(baseURL!).origin;
-  const corsHeaders = {
-    'access-control-allow-origin': allowedOrigin,
-    'access-control-allow-methods': 'POST, OPTIONS',
-    'access-control-allow-headers': 'content-type',
-  };
   await page.route('**/*', async (route) => {
+    const url = new URL(route.request().url());
+    if (url.origin !== allowedOrigin) return route.abort();
     const method = route.request().method();
-    if (method === 'OPTIONS') {
-      return route.fulfill({ status: 204, headers: corsHeaders });
-    }
-    if (method !== 'POST') {
-      return new URL(route.request().url()).origin === allowedOrigin
-        ? route.continue()
-        : route.abort();
+    if (method === 'GET') return route.continue();
+    if (url.pathname !== '/__e2e_contact__' || method !== 'POST') {
+      return route.abort();
     }
     const payload = route.request().postDataJSON();
     if (payload?.requestType !== 'contact') {
@@ -132,7 +125,6 @@ test('team quote works on mobile and retries locally mocked contact failures wit
     await route.fulfill({
       status: requests.length === 1 ? 503 : 200,
       contentType: 'application/json',
-      headers: corsHeaders,
       body: '{}',
     });
   });
@@ -193,10 +185,18 @@ test('team quote works on mobile and retries locally mocked contact failures wit
     consent: true,
   });
   const expectQuoteDetails = (payload: Record<string, unknown>) => {
+    expect(payload).toMatchObject({
+      name: 'Synthetic Tester',
+      email: 'test@example.invalid',
+      company: 'Example Fixture',
+    });
+    expect(payload.message).toBe(payload.applicationInfo);
     expect(payload.requestMessage).toBe(quote);
     expect(payload.applicationInfo).toEqual(expect.stringContaining(quote));
-    expect(payload.leadAttribution).toMatchObject({
+    expect(payload.leadAttribution).toEqual({
       inquiry_origin: 'pricing-team-quote',
+      inquiry_page: '/pricing',
+      attribution_status: 'not_consented',
     });
   };
   expectQuoteDetails(requests[0]);
@@ -228,7 +228,14 @@ test('quote purpose survives clearing or replacing the editable draft, without c
     }
     return request.method() === 'GET' ? route.continue() : route.abort();
   });
-  await page.goto('/pricing');
+  await page.context().addCookies([
+    {
+      name: 'cookieyes-consent',
+      value: 'consent:yes,analytics:yes,advertisement:no',
+      url: allowedOrigin,
+    },
+  ]);
+  await page.goto('/pricing?utm_source=google&utm_medium=organic');
   const quoteButton = page.getByRole('button', {
     name: 'Request a team quote',
   });
@@ -283,7 +290,13 @@ test('quote purpose survives clearing or replacing the editable draft, without c
     expect(payload.requestMessage).toBe(message);
     const origin =
       trigger === quoteButton ? 'pricing-team-quote' : 'contact-form';
-    expect(payload.leadAttribution).toMatchObject({ inquiry_origin: origin });
+    expect(payload.leadAttribution).toMatchObject({
+      inquiry_origin: origin,
+      inquiry_page: '/pricing',
+      attribution_status: 'captured',
+      acquisition_source: 'google',
+      acquisition_medium: 'organic',
+    });
     expect(payload.applicationInfo).toContain(`Form: ${origin}\n`);
     expect(payload.message).toBe(payload.applicationInfo);
     await page.keyboard.press('Escape');
