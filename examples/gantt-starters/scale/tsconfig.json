@@ -8,7 +8,10 @@
     "strict": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["vite/client"]
+    "types": ["vite/client"],
+    "paths": {
+      "@revolist/gantt": ["./node_modules/@revolist/gantt"]
+    }
   },
   "include": ["src"]
 }
