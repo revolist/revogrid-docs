@@ -1,5 +1,5 @@
 <script setup>
-import VPTeamMembers from 'vitepress/dist/client/theme-default/components/VPTeamMembers.vue'
+import { VPTeamMembers } from 'vitepress/theme'
 import { features } from './showoff-banner.features'
 </script>
 

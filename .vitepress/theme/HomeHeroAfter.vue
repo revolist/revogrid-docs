@@ -52,8 +52,7 @@
 </template>
 
 <script lang="ts" setup>
-import VPFeatures from 'vitepress/dist/client/theme-default/components/VPFeatures.vue'
-import { VPButton } from 'vitepress/theme'
+import { VPButton, VPFeatures } from 'vitepress/theme'
 import { useData } from 'vitepress'
 import { codeToHtml } from 'shiki'
 import { computed, ref, watch } from 'vue'

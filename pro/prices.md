@@ -22,7 +22,7 @@ import ContactForm from './ContactForm.vue'
 
 import type { DefaultTheme } from 'vitepress/theme'
 import { VPButton } from 'vitepress/theme'
-import VPTeamMembers from 'vitepress/dist/client/theme-default/components/VPTeamMembers.vue'
+import { VPTeamMembers } from 'vitepress/theme'
 
 
 import { ElSwitch, ElTooltip } from 'element-plus'

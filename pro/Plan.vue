@@ -46,7 +46,7 @@
 </template>
 <script setup lang="ts">
 // @ts-ignore
-import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue'
+import { VPButton } from 'vitepress/theme'
 
 import VPImage from '../.vitepress/theme/VPImage.vue'
 

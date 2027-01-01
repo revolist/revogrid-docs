@@ -58,7 +58,7 @@
                             <span class="expand-icon" v-else>▶</span>
                             <h5>{{ group.name }}</h5>
                         </td>
-                        <td v-for="plan in plans"></td>
+                        <td v-for="plan in plans" :key="plan.name"></td>
                     </tr>
                     <template v-if="expandedGroups[groupIndex]">
                         <tr
@@ -121,7 +121,7 @@
 <script lang="ts" setup>
 import { ref } from 'vue'
 import VPImage from '../.vitepress/theme/VPImage.vue'
-import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue'
+import { VPButton } from 'vitepress/theme'
 
 import { ElDialog } from 'element-plus'
 import 'element-plus/es/components/dialog/style/css'

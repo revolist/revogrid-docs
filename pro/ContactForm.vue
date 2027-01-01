@@ -87,7 +87,7 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'
 // @ts-ignore
-import VPButton from 'vitepress/dist/client/theme-default/components/VPButton.vue'
+import { VPButton } from 'vitepress/theme'
 
 const API_URL = import.meta.env.VITE_API_URL;
 defineProps<{

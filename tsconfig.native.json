@@ -1,0 +1,47 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "composite": false,
+        "noEmit": true,
+        "types": ["node", "vite/client"],
+        "paths": {
+            "@/*": ["./*"],
+            "vitepress/dist/client/theme-default/components/VPDoc.vue": [
+                "./.vitepress/types/VPDoc.d.ts"
+            ],
+            "vitepress/dist/client/theme-default/components/VPDocAsideCarbonAds.vue": [
+                "./.vitepress/types/VPDocAsideCarbonAds.d.ts"
+            ],
+            "markdown-it": ["./node_modules/@types/markdown-it"]
+        }
+    },
+    "include": [
+        ".vitepress/**/*.mts",
+        ".vitepress/**/*.ts",
+        ".vitepress/**/*.vue",
+        "auto-imports.d.ts",
+        "components.d.ts",
+        "demo/js/js.column.group.example.ts",
+        "demo/js/js.column.pin.example.ts",
+        "demo/js/js.overview.example.ts",
+        "demo/vue/DemoHR.vue",
+        "demo/vue/DemoPrompts.vue",
+        "demo/vue/DemoTanstack.vue",
+        "demo/vue/vue.cell.composition.example.vue",
+        "demo/vue/vue.editor.composition.example.vue",
+        "demo/vue/vue.row-grouping.vue",
+        "demo/vue/vue.sample.options.example.vue",
+        "demo/vue/vue.select.vue",
+        "demo/vue/vue3-datagrid.vue",
+        "guide/**/*.vue",
+        "pro/**/*.vue"
+    ],
+    "exclude": ["node_modules", ".vitepress/dist"],
+    "contentMappers": [
+        {
+            "package": "@vue/content-mapper",
+            "extensions": [".vue"],
+            "options": { "languageFeatures": false }
+        }
+    ]
+}

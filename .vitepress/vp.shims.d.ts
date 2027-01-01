@@ -13,3 +13,13 @@ declare module 'vitepress' {
         }
     }
 }
+
+declare module 'vue' {
+    interface GlobalComponents {
+        ClientOnly: import('vue').DefineComponent
+    }
+
+    interface GlobalDirectives {
+        vLoading: typeof import('element-plus')['ElLoadingDirective']
+    }
+}

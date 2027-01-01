@@ -1,5 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
-import { DefaultTheme, defineConfig, UserConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme, type UserConfig } from 'vitepress'
+import type MarkdownIt from 'markdown-it'
 import { withMermaid } from 'vitepress-plugin-mermaid'
 import svgLoader from 'vite-svg-loader'
 import { navbarEn } from './configs/navbar'
@@ -65,9 +66,11 @@ const config: UserConfig<DefaultTheme.Config> = {
             bun: 'js',
         },
         config(md) {
-            md.use(tabsMarkdownPlugin)
-            md.use(containerPreview)
-            md.use(markdownItAttrs, {
+            // VitePress 1 bundles MarkdownIt types separately from its plugins.
+            const markdown = md as unknown as MarkdownIt
+            markdown.use(tabsMarkdownPlugin)
+            markdown.use(containerPreview)
+            markdown.use(markdownItAttrs, {
                 // optional, these are default options
                 leftDelimiter: '{',
                 rightDelimiter: '}',
@@ -202,7 +205,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                 },
                 {
                     find: '@/',
-                    replacement: path.resolve(__dirname, '/'),
+                    replacement: path.resolve(__dirname, '../') + '/',
                 },
                 {
                     find: '@revolist/revogrid-pro',
