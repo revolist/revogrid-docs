@@ -1,5 +1,10 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef } from 'vue';
+import { computed, onMounted, ref, shallowRef } from 'vue';
+
+const ready = ref(false);
+onMounted(() => {
+  ready.value = true;
+});
 
 const hours = ref<number | ''>(12);
 const rate = 90;
@@ -120,13 +125,18 @@ function download(previous: boolean) {
           max="1000"
           required
           :aria-invalid="!valid"
+          :disabled="!ready"
           :readonly="busy"
           @input="
             report = undefined;
             error = false;
           "
       /></label>
-      <button type="submit" :disabled="!valid" :aria-disabled="busy || !valid">
+      <button
+        type="submit"
+        :disabled="!ready || !valid"
+        :aria-disabled="!ready || busy || !valid"
+      >
         {{ busy ? 'Reading files…' : 'Run XLSX check' }}
       </button>
     </form>

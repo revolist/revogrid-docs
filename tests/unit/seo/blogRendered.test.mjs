@@ -66,3 +66,13 @@ test('all built articles have one canonical, H1, article schema and visible meta
     assert.equal(meta(html, 'og:type'), 'article', file);
   }
 });
+
+test('workbook demo prevents edits and submission before hydration', () => {
+  const html = read('best-javascript-spreadsheet-libraries.html');
+  const form = html.match(
+    /<section\b[^>]*aria-label="Workbook cache experiment"[^>]*>[\s\S]*?<\/form>/,
+  )?.[0];
+  assert.ok(form, 'Expected the workbook form in the rendered article');
+  assert.match(form, /<input\b[^>]*\sdisabled(?=[\s=>])/);
+  assert.match(form, /<button\b[^>]*\sdisabled(?=[\s=>])/);
+});
