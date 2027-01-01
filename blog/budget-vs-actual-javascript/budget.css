@@ -1,0 +1,75 @@
+.shop-budget {
+  margin: 24px auto;
+  padding: clamp(12px, 3vw, 22px);
+  max-width: 35rem;
+  min-width: 0;
+  border: 1px solid var(--vp-c-divider, #d0d9e3);
+  border-radius: 12px;
+  color: var(--vp-c-text-1, #172b45);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.shop-budget :is(form, label) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.shop-budget :is(select, input, button) {
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 6px 10px;
+  font: inherit;
+  color: inherit;
+  background: var(--vp-c-bg, white);
+  border: 1px solid var(--vp-c-divider, #bdc9d5);
+  border-radius: 6px;
+}
+.shop-budget select {
+  appearance: auto;
+}
+.shop-budget input {
+  width: 7em;
+}
+.shop-budget button {
+  cursor: pointer;
+}
+.shop-budget button[type='submit'] {
+  color: var(--vp-button-brand-text, white);
+  background: var(--vp-button-brand-bg, #244aa1);
+}
+.shop-budget :focus-visible {
+  outline: 2px solid var(--vp-c-brand-1, #244aa1);
+}
+.shop-budget [role='status'] {
+  margin: 16px 0;
+  background: var(--vp-c-bg-soft, #edf3fa);
+  padding: 10px;
+  border-radius: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.shop-budget [role='alert'] {
+  color: var(--vp-c-danger-1, #ba2828);
+}
+.shop-budget small {
+  display: block;
+  margin: 8px 0 16px;
+}
+.shop-budget form {
+  justify-content: flex-start;
+}
+.shop-budget form label {
+  flex: 1 1 225px;
+}
+@media (max-width: 580px) {
+  .shop-budget form label {
+    flex-basis: 100%;
+  }
+  .shop-budget form button {
+    flex: 1;
+  }
+}
