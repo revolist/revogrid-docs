@@ -190,6 +190,14 @@ Compare the RevoGrid JavaScript Pivot Table component with pivot grids, reportin
     <span class="compare-index-title">Best JavaScript Pivot Table Components</span>
     <p>Compare RevoGrid Pivot with AG Grid Enterprise Pivot, Flexmonster, WebDataRocks, SpreadJS, Syncfusion PivotView, DHTMLX Pivot, and PivotTable.js.</p>
   </a>
+  <a class="compare-index-card" href="/compare/webdatarocks-alternative">
+    <div class="compare-index-preview">
+      <img src="/blog/webdatarocks-alternative.png" alt="Support tickets grouped for a Pivot report" loading="lazy">
+    </div>
+    <span class="compare-index-label">Pivot table data limits</span>
+    <span class="compare-index-title">WebDataRocks Alternative</span>
+    <p>Measure how much data a ticket report sends to the browser and what you lose when you group it on the server.</p>
+  </a>
 </div>
 
 ## What To Compare
