@@ -11,7 +11,7 @@ import { navbarEn } from './configs/navbar/index.ts';
 import { sidebarEn } from './configs/sidebar/index.ts';
 import dotenv from 'dotenv';
 import path from 'node:path';
-import { existsSync } from 'node:fs';
+import { existsSync, realpathSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import { tabsMarkdownPlugin } from 'vitepress-plugin-tabs';
 import { containerPreview } from './plugin.preview.ts';
@@ -32,13 +32,12 @@ import UnoCSS from 'unocss/vite';
 
 dotenv.config();
 
-const ssrGlobal = globalThis as typeof globalThis & {
-  Element?: typeof Element;
-  HTMLElement?: typeof HTMLElement;
-};
-
-ssrGlobal.Element ??= class Element {};
-ssrGlobal.HTMLElement ??= class HTMLElement extends ssrGlobal.Element {};
+if (typeof globalThis.Element === 'undefined') {
+  Reflect.set(globalThis, 'Element', class Element {});
+}
+if (typeof globalThis.HTMLElement === 'undefined') {
+  Reflect.set(globalThis, 'HTMLElement', class HTMLElement extends globalThis.Element {});
+}
 
 const rControl = /[\u0000-\u001f]/g;
 const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g;
@@ -98,6 +97,17 @@ const standaloneProductNames = [
   'pivot',
   'scheduler',
 ] as const;
+const demoSourceRoots = [
+  revogridDemosRoot,
+  ...standaloneProductNames.map((name) =>
+    path.join(revogridDemosRoot, `pro-advanced-${name}`),
+  ),
+].flatMap((root) => (existsSync(root) ? [root, realpathSync(root)] : [root]));
+
+function isDemoSourcePath(file: string) {
+  return demoSourceRoots.some((root) => file.startsWith(root + path.sep));
+}
+
 // Opt in when developing against an unreleased workspace; otherwise use the
 // installed package versions in both development and production.
 const useLocalProPackages = process.env.REVOGRID_USE_LOCAL_PACKAGES === '1';
@@ -318,11 +328,6 @@ const config: UserConfig<DefaultTheme.Config> = {
     theme: {
       dark: 'one-dark-pro',
       light: 'github-light',
-    },
-
-    attrs: {
-      leftDelimiter: '%{',
-      rightDelimiter: '}%',
     },
 
     anchor: {
@@ -664,9 +669,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
               revogridDemosRoot,
               source.slice('@revogrid-demos/'.length),
             );
-          } else if (source.startsWith(revogridDemosRoot)) {
+          } else if (isDemoSourcePath(source)) {
             resolvedSourcePath = source;
-          } else if (importer?.startsWith(revogridDemosRoot)) {
+          } else if (importer && isDemoSourcePath(importer)) {
             resolvedSourcePath = path.resolve(path.dirname(importer), source);
           }
 

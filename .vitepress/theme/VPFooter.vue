@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue';
-import { useData } from 'vitepress';
+import { useData, type DefaultTheme } from 'vitepress';
 import { useLayout } from 'vitepress/dist/client/theme-default/composables/layout.js';
 import ContactForm from '../../pro/ContactForm.vue';
 import FontAwesomeSvgIcon from './home-v2/FontAwesomeSvgIcon.vue';
@@ -8,7 +8,7 @@ import VPImage from './VPImage.vue';
 import { useHomeLink } from './useHomeLink';
 
 const showForm = ref(false);
-const { site, theme, frontmatter } = useData();
+const { site, theme, frontmatter } = useData<DefaultTheme.Config>();
 const { hasSidebar } = useLayout();
 const { homeLink } = useHomeLink();
 

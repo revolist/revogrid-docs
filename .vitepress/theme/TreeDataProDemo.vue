@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute } from 'vitepress';
+import ReactDocsDemo from '../../demo/react/ReactDocsDemo.vue';
+import DemoWidgetFrame from './DemoWidgetFrame.vue';
 
 const route = useRoute();
 

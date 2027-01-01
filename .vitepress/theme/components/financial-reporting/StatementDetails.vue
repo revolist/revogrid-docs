@@ -403,7 +403,7 @@ const mobilePostingColumns: ColumnRegular[] = [
 ];
 const compactPostingPlugins = [ColumnStretchPlugin];
 const compactVendorColumn = 1;
-const desktopPostingPlugins = [];
+const desktopPostingPlugins: typeof compactPostingPlugins = [];
 </script>
 
 <template>
@@ -616,7 +616,8 @@ const desktopPostingPlugins = [];
       <div v-if="details.rows.length" class="fr-posting-toolbar">
         <div class="fr-drill-controls">
           <UiTextInput
-            v-model="query"
+            :value="query"
+            :on-value-change="(value) => (query = value)"
             aria-label="Vendor, reference or journal"
             placeholder="Search transactions"
           />
@@ -754,7 +755,7 @@ const desktopPostingPlugins = [];
         :source="matches"
         :columns="compact ? mobilePostingColumns : journalColumns"
         :plugins="compact ? compactPostingPlugins : desktopPostingPlugins"
-        :stretch.prop="compact ? compactVendorColumn : false"
+        :additional-data="{ stretch: compact ? compactVendorColumn : false }"
         :theme="dark ? 'darkCompact' : 'compact'"
         :row-size="29"
         hide-attribution

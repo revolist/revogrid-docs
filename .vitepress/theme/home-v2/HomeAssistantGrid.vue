@@ -78,7 +78,7 @@ import type { HomeV2Record } from './homeV2Utils';
 import { useCampaignCursor } from './useCampaignCursor';
 import { filmFields, useCampaignFilm } from './useCampaignFilm';
 
-const props = defineProps<{ section: HomeV2Record }>();
+const props = defineProps<{ section: HomeV2Record & { artTitles: string[] } }>();
 const emit = defineEmits<{ chapter: [index: number] }>();
 const { isDark } = useData();
 const board = ref<HTMLElement>();
@@ -173,10 +173,12 @@ const columns = computed<ColumnRegular[]>(() => {
             h(
               'span',
               { ...attrs, class: 'art-cell', role: 'img', 'aria-label': value },
-              h('i', {
-                style: { backgroundPosition: (rowIndex % 3) * 50 + '% center' },
-              }),
-              h('span', {}, value),
+              [
+                h('i', {
+                  style: { backgroundPosition: (rowIndex % 3) * 50 + '% center' },
+                }),
+                h('span', {}, value),
+              ],
             ),
           );
         }

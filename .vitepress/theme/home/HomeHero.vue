@@ -123,9 +123,13 @@ const gridColumns: ColumnRegular[] = [
     },
   },
 ];
-const gridData = ref<any>([]);
+type StockRow = Omit<(typeof stocks)[number], 'price' | 'change'> & {
+  price: string | number;
+  change: string | number;
+};
+const gridData = ref<StockRow[]>([]);
 
-let interval;
+let interval: ReturnType<typeof setInterval> | undefined;
 
 onMounted(() => {
   gridData.value = stocks;

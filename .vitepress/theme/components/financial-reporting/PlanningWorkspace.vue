@@ -849,7 +849,8 @@ function keyboard(event: KeyboardEvent) {
           >
             <label class="fr-adjustment-input">
               <UiNumberInput
-                v-model="adjustmentPercent"
+                :value="adjustmentPercent"
+                :on-value-change="(value) => (adjustmentPercent = value)"
                 min="-100"
                 max="1000"
                 step="0.01"
@@ -896,8 +897,9 @@ function keyboard(event: KeyboardEvent) {
             <label class="fr-popover-field"
               >New scenario name
               <UiTextInput
-                v-model="customName"
-                maxlength="45"
+                :value="customName"
+                :on-value-change="(value) => (customName = value)"
+                :maxlength="45"
                 required
                 aria-label="New scenario name"
             /></label>

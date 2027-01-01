@@ -42,13 +42,13 @@ const integrations = computed(() => {
               <Icon
                 style="margin-top: 8px"
                 :alt="`${item.title.toLowerCase()} revogrid icon`"
-                :name="item.icon"
+                :src="item.icon"
                 :width="40"
                 :height="45"
               />
               <Icon
                 alt="arrow"
-                name="arrow-right-solid"
+                src="arrow-right-solid"
                 :width="18"
                 :height="16"
               />

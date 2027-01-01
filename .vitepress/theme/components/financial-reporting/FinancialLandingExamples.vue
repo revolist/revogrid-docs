@@ -232,6 +232,7 @@ const revised = computed(() => {
       entities: advertisingPlan,
       month: id,
       value: (amount / 100).toFixed(2),
+      inputs: { baseline: { [id]: original }, historical: {} },
     };
   });
   const result = changeConsolidatedPlan(model, {}, changes, 'USD');
