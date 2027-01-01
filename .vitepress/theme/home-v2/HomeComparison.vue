@@ -46,7 +46,7 @@ import { comparisonClass, comparisonText, type HomeV2Record, useHomeV2Links } fr
 const { linkOf } = useHomeV2Links()
 
 defineProps<{
-  section?: HomeV2Record
+  section?: HomeV2Record & { columns: string[]; rows: string[][] }
 }>()
 </script>
 <style lang="scss" scoped>

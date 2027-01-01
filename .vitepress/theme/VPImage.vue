@@ -1,16 +1,17 @@
 <script setup lang="ts">
 import type { DefaultTheme } from 'vitepress/theme'
 import { withBase } from 'vitepress'
-import { computed } from 'vue'
+import { computed, type AriaAttributes } from 'vue'
 import VPIcon from './VPIcon.vue'
 
 const props = defineProps<{
   image: DefaultTheme.ThemeableImage
   alt?: string
+  ariaHidden?: AriaAttributes['aria-hidden']
 }>()
 
 defineOptions({ inheritAttrs: false })
-function isSVGFilename(filename) {
+function isSVGFilename(filename: string) {
   const pattern = /\.svg$/i
   return pattern.test(filename)
 }
@@ -33,13 +34,14 @@ const svg = computed(() => isSVGFilename(src.value))
       v-if="typeof image === 'string' || 'src' in image"
       :is="!svg ? 'img' : VPIcon"
       class="VPImage"
+      :aria-hidden="ariaHidden"
       v-bind="typeof image === 'string' ? $attrs : { ...image, ...$attrs }"
       :src="withBase(src)"
       :alt="alt ?? (typeof image === 'string' ? '' : image.alt || '')"
     />
     <template v-else>
-      <VPImage class="dark" :image="image.dark" :alt="image.alt" v-bind="$attrs" />
-      <VPImage class="light" :image="image.light" :alt="image.alt" v-bind="$attrs" />
+      <VPImage class="dark" :image="image.dark" :alt="image.alt" :aria-hidden="ariaHidden" v-bind="$attrs" />
+      <VPImage class="light" :image="image.light" :alt="image.alt" :aria-hidden="ariaHidden" v-bind="$attrs" />
     </template>
   </template>
 </template>

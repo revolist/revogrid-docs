@@ -78,14 +78,14 @@ export const statusBadgeCellTemplate: ColumnRegular['cellTemplate'] = (
   )
 }
 
-export const ownerCellTemplate: ColumnRegular['cellTemplate'] = (h, props, additionalData) => {
+export const ownerCellTemplate: NonNullable<ColumnRegular['cellTemplate']> = (h, props, additionalData) => {
   const { column, model, value } = props
   const rawLabelValue = column.avatarLabelProp ? model[column.avatarLabelProp] : value
   const labelValue = titleCaseNormalizedLabel(rawLabelValue)
 
   if (!String(labelValue ?? '').trim()) return ''
 
-  return avatarWithTextRenderer(
+  return avatarWithTextRenderer?.(
     h,
     {
       ...props,

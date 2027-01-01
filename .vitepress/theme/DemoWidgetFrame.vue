@@ -11,7 +11,7 @@ type DemoWidgetResizeMessage = {
   demo?: string
   framework?: string
   view?: string
-  height?: number
+  height: number
 }
 
 const props = withDefaults(
@@ -107,7 +107,9 @@ function handleMessage(event: MessageEvent) {
 watch(
   () => props.initialHeight,
   height => {
-    iframeHeight.value = clampHeight(height)
+    if (height !== undefined) {
+      iframeHeight.value = clampHeight(height)
+    }
   },
 )
 

@@ -26,7 +26,7 @@ import HomeSectionHeader from './HomeSectionHeader.vue'
 import { linkProductMentions, type HomeV2Record, useHomeV2Links } from './homeV2Utils'
 
 defineProps<{
-  section?: HomeV2Record
+  section?: HomeV2Record & { items?: { q: string; a?: string }[] }
 }>()
 
 const openFaqs = ref<Record<number, boolean>>({ 0: true })

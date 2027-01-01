@@ -63,22 +63,17 @@ const props = defineProps<{
 }>()
 
 const { isDark } = useData()
-const gridRef = ref<{ $el?: HTMLRevoGridElement } | HTMLRevoGridElement | null>(null)
+const gridRef = ref<{ $el?: HTMLRevoGridElement } | null>(null)
 const gridTheme = computed(() => props.example.theme(isDark.value))
 const gridFilter = computed(() => (props.example.syncFilterColumns ? false : props.example.filter))
 const highlightedCode = ref('')
-
-function getGrid() {
-  const current = gridRef.value
-  return current && '$el' in current ? current.$el : (current ?? undefined)
-}
 
 watch(
   () => props.example,
   async example => {
     if (!example.syncFilterColumns) return
     await nextTick()
-    const grid = getGrid()
+    const grid = gridRef.value?.$el
     await grid?.componentOnReady?.()
     if (!grid || props.example !== example) return
     grid.filter = example.filter

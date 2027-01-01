@@ -69,6 +69,17 @@ export const DEMO_FEEDBACK_ROW_VOLUME_OPTIONS = [
   { code: 'not_sure', label: 'Not sure yet' },
 ] as const
 
+const pivotFeedback = {
+  docsUrl: '/pivot/',
+  verificationOptions: [
+    { code: 'own_data', label: 'Try Pivot with my own data' },
+    { code: 'custom_aggregations_totals', label: 'Check custom aggregations and totals' },
+    { code: 'app_integration', label: 'See an integration example' },
+    { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
+    { code: 'pricing_licensing', label: 'Review pricing and licensing' },
+  ],
+} as const
+
 export const DEMO_FEEDBACK_DEMO_CONFIG = {
   'grid-at-scale': {
     docsUrl: '/guide/',
@@ -190,16 +201,12 @@ export const DEMO_FEEDBACK_DEMO_CONFIG = {
       { code: 'pricing_licensing', label: 'Review pricing and licensing' },
     ],
   },
-  pivot: {
-    docsUrl: '/pivot/',
-    verificationOptions: [
-      { code: 'own_data', label: 'Try Pivot with my own data' },
-      { code: 'custom_aggregations_totals', label: 'Check custom aggregations and totals' },
-      { code: 'app_integration', label: 'See an integration example' },
-      { code: 'core_pro_differences', label: 'Understand open source vs Pro' },
-      { code: 'pricing_licensing', label: 'Review pricing and licensing' },
-    ],
-  },
+  pivot: pivotFeedback,
+  'pivot-charts': pivotFeedback,
+  'pivot-financial': pivotFeedback,
+  'pivot-import': pivotFeedback,
+  'pivot-operations': pivotFeedback,
+  'pivot-scale': pivotFeedback,
   gantt: {
     docsUrl: '/gantt',
     verificationOptions: [

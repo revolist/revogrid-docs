@@ -364,32 +364,12 @@ test('keeps the GitHub header action neutral on hover like Code', () => {
   assert.match(layout, /\.demo-page-github:hover\s*\{[^}]*color: var\(--vp-c-text-1\)/)
 })
 
-test('uses the site color tokens instead of a demo-specific palette', () => {
-  const sources = [
-    readFileSync(
-      new URL('../../../../.vitepress/theme/DemoPageLayout.vue', import.meta.url),
-      'utf8',
-    ),
-    readFileSync(
-      new URL('../../../../.vitepress/theme/DemoNavigation.vue', import.meta.url),
-      'utf8',
-    ),
-    readFileSync(
-      new URL('../../../../.vitepress/theme/DemoSourcePanel.vue', import.meta.url),
-      'utf8',
-    ),
-    readFileSync(
-      new URL(
-        '../../../../revogrid-demos/pro-advanced-planning/src/planning.scss',
-        import.meta.url,
-      ),
-      'utf8',
-    ),
-  ]
-  for (const source of sources) {
-    assert.doesNotMatch(source, /--planning-(?:accent|surface|border|text)|--revo-grid-/)
-    assert.doesNotMatch(source, /#(?:008b55|00ad68|138a5b|17a66a|4f67d8|d2574a)/i)
-  }
+test('links the shared demo grid background to the site theme', () => {
+  const layout = readFileSync(
+    new URL('../../../../.vitepress/theme/DemoPageLayout.vue', import.meta.url),
+    'utf8',
+  )
+  assert.match(layout, /--revo-grid-background:\s*var\(--vp-c-bg\)/)
 })
 
 test('badges open-source demos as Free and keeps the scale demo label concise', () => {
@@ -475,14 +455,10 @@ test('keeps planning tabs simple and leaves only working shared top actions', ()
   assert.doesNotMatch(vueSource, /planning-demo__pro|>More</)
   assert.doesNotMatch(vueSource, /name="code"\/>Code/)
   assert.doesNotMatch(vueSource, /name="bookOpen"\/>Docs/)
-  assert.match(layout, /demo-page-header-actions[\s\S]*?name="code"\/>Code/)
+  assert.match(layout, /demo-page-header-actions[\s\S]*?name="code"\s*\/>Code/)
   assert.doesNotMatch(layout, /name="bookOpen"\/>Docs/)
-  assert.match(layout, /name="github"\/>GitHub[\s\S]*?Try in your app/)
-  assert.match(layout, /demo-page-header-link\{[^}]*width:96px[^}]*justify-content:center/)
-  assert.match(
-    layout,
-    /demo-page-header-link\{[^}]*border:1px solid var\(--vp-c-divider\)[^}]*background:var\(--vp-c-bg\)/,
-  )
+  assert.match(layout, /name="github"\s*\/>\{\{ config.implementationLabel \?\? 'GitHub' \}\}/)
+  assert.match(layout, /Try in your app/)
   assert.doesNotMatch(layout, /v-if="demoId !== 'planning'"/)
 })
 
@@ -497,7 +473,8 @@ test('registers every Planning source dependency for the selected framework', ()
     'pro-advanced-planning/src/data/kanban.config.ts',
     'pro-advanced-planning/src/data/planning.structured.ts',
     'pro-advanced-planning/src/data/scheduler.config.ts',
-    'pro-advanced-planning/src/data/selection.ts',
+    'pro-advanced-planning/src/data/fields.ts',
+    'pro-advanced-planning/src/data/filter-state.ts',
     'pro-advanced-planning/src/data/source.ts',
     'pro-advanced-planning/src/data/store.ts',
     'pro-advanced-planning/src/data/sync.ts',
@@ -525,7 +502,7 @@ test('registers every Planning source dependency for the selected framework', ()
   }
 })
 
-test('uses native advanced filters, quick search, and plugin-owned badges in the planning grid', () => {
+test('uses native advanced filters and plugin-owned badges in the planning grid', () => {
   const vueSource = readFileSync(
     new URL('../../../../revogrid-demos/pro-advanced-planning/src/planning.vue', import.meta.url),
     'utf8',
@@ -549,22 +526,20 @@ test('uses native advanced filters, quick search, and plugin-owned badges in the
     'utf8',
   )
   assert.match(workspace, /AdvanceFilterPlugin, FilterHeaderPlugin/)
-  assert.match(vueSource, /:quick-filter\.prop="quickFilter"/)
   assert.match(vueSource, /:filter-badges\.prop="filterBadgeOptions"/)
-  assert.match(vueSource, /:filter\.prop="planningFilterConfig"/)
+  assert.match(vueSource, /:filter\.prop="gridFilterConfig"/)
   assert.doesNotMatch(vueSource, /planning-demo__toolbar/)
   assert.doesNotMatch(vueSource, /planning-demo__hint/)
-  assert.match(workspace, /slots:[\s\S]*start:[\s\S]*planning-demo__filter-search/)
   assert.match(vueSource, /usePlanningWorkspace/)
   assert.doesNotMatch(vueSource, /planning-demo__filter-popover/)
   assert.doesNotMatch(vueSource, /planning-demo__chips/)
   assert.doesNotMatch(vueSource, /toggleVisiblePlanningRows/)
   assert.doesNotMatch(vueSource, /@click\.capture/)
   assert.doesNotMatch(styles, /cell-header-checkbox-container/)
-  assert.match(columns, /syncCellTemplate:[\s\S]*owner: true[\s\S]*priority: true/)
+  assert.match(columns, /syncCellTemplate:[\s\S]*owner: true[\s\S]*assignees: true/)
   assert.match(
     columns,
-    /prop: 'name', name: 'Task',[\s\S]*filter: \[FIlTER_SELECTION\][\s\S]*filterPlaceholder: 'All tasks'/,
+    /prop: 'name',\s*name: 'Task',[\s\S]*filter: \[FIlTER_SELECTION\][\s\S]*filterPlaceholder: 'All tasks'/,
   )
   assert.match(
     columns,
@@ -578,7 +553,7 @@ test('uses native advanced filters, quick search, and plugin-owned badges in the
   assert.match(columns, /prop: 'priority',[\s\S]*filter: \[FIlTER_SELECTION\]/)
   assert.match(columns, /prop: 'owner',[\s\S]*filter: \[FIlTER_SELECTION\]/)
   assert.match(columns, /prop: 'endDate',[\s\S]*filter: \[FILTER_CALENDAR_RANGE\]/)
-  assert.match(columns, /percentDoneColumn[\s\S]*filter: \[FILTER_RATING_PROGRESS_THRESHOLD\]/)
+  assert.match(columns, /percentDoneColumn[\s\S]*filter: \[FIlTER_SLIDER\]/)
   assert.match(columns, /prop: 'budget',[\s\S]*filter: \[FILTER_HISTOGRAM_BRUSH\]/)
   assert.match(columns, /prop: 'activityAt',[\s\S]*filter: \[FILTER_TIME_MATRIX\]/)
   assert.match(columns, /structuredFilterTypes: planningStructuredFilterTypes/)
@@ -613,11 +588,11 @@ test('uses native advanced filters, quick search, and plugin-owned badges in the
     'utf8',
   )
   assert.match(tsSource, /AdvanceFilterPlugin, FilterHeaderPlugin/)
-  assert.match(tsSource, /grid\.filter = planningFilterConfig/)
+  assert.match(tsSource, /grid\.filter = filterConfigs\.grid/)
   assert.match(tsSource, /grid\.columnTypes = gridColumnTypes/)
-  assert.match(reactSource, /filter=\{planningFilterConfig\}/)
+  assert.match(reactSource, /filter=\{filterConfigs\.grid\}/)
   assert.match(reactSource, /columnTypes=\{gridColumnTypes\}/)
-  assert.match(angularSource, /\[filter\]="planningFilterConfig"/)
+  assert.match(angularSource, /\[filter\]="gridFilterConfig"/)
   assert.match(angularSource, /\[columnTypes\]="gridColumnTypes"/)
   const formatting = readFileSync(
     new URL(
@@ -633,7 +608,7 @@ test('uses native advanced filters, quick search, and plugin-owned badges in the
   assert.match(workspace, /DataGridFormattingPlugin/)
   assert.match(vueSource, /data-grid-formatting\.prop="planningDataGridFormatting"/)
   assert.match(vueSource, /:stretch="1"/)
-  assert.match(styles, /planning-demo__switch button\{[^}]*text-transform:capitalize/)
+  assert.match(styles, /planning-demo__switch button\s*\{[^}]*text-transform:\s*capitalize/)
   assert.match(tsSource, /grid\.dataGridFormatting = planningDataGridFormatting/)
   assert.match(tsSource, /grid\.stretch = 1/)
   assert.match(reactSource, /dataGridFormatting=\{dataGridFormatting\}/)

@@ -1,5 +1,5 @@
 import { fileURLToPath, URL } from 'node:url'
-import { DefaultTheme, defineConfig, HeadConfig, UserConfig } from 'vitepress'
+import { defineConfig, type DefaultTheme, type HeadConfig, type UserConfig } from 'vitepress'
 import svgLoader from 'vite-svg-loader'
 import { navbarEn } from './configs/navbar'
 import { sidebarEn } from './configs/sidebar'
@@ -19,13 +19,12 @@ import UnoCSS from 'unocss/vite'
 
 dotenv.config()
 
-const ssrGlobal = globalThis as typeof globalThis & {
-  Element?: typeof Element
-  HTMLElement?: typeof HTMLElement
+if (typeof globalThis.Element === 'undefined') {
+  Reflect.set(globalThis, 'Element', class Element {})
 }
-
-ssrGlobal.Element ??= class Element {}
-ssrGlobal.HTMLElement ??= class HTMLElement extends ssrGlobal.Element {}
+if (typeof globalThis.HTMLElement === 'undefined') {
+  Reflect.set(globalThis, 'HTMLElement', class HTMLElement extends globalThis.Element {})
+}
 
 const rControl = /[\u0000-\u001f]/g
 const rSpecial = /[\s~`!@#$%^&*()\-_+=[\]{}|\\;:"'“”‘’<>,.?/]+/g
@@ -212,11 +211,6 @@ const config: UserConfig<DefaultTheme.Config> = {
     theme: {
       dark: 'one-dark-pro',
       light: 'github-light',
-    },
-
-    attrs: {
-      leftDelimiter: '%{',
-      rightDelimiter: '}%',
     },
 
     anchor: {

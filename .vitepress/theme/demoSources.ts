@@ -47,6 +47,16 @@ const planningDataFiles = [
       module => module.default,
     ),
   ),
+  planningDataFile('fields.ts', () =>
+    import('../../revogrid-demos/pro-advanced-planning/src/data/fields.ts?raw').then(
+      module => module.default,
+    ),
+  ),
+  planningDataFile('filter-state.ts', () =>
+    import('../../revogrid-demos/pro-advanced-planning/src/data/filter-state.ts?raw').then(
+      module => module.default,
+    ),
+  ),
   planningDataFile('fixtures.ts', () =>
     import('../../revogrid-demos/pro-advanced-planning/src/data/fixtures.ts?raw').then(
       module => module.default,
@@ -428,13 +438,100 @@ const schedulerSupportingFiles = [
   'pro-advanced-scheduler/src/styles.scss',
 ] as const
 
-const demoSourceFile = (path: string) => sourceFile(path, () =>
-  import(`../../revogrid-demos/${path}?raw`).then(module => module.default),
-)
+let supportingSourceLoaders: Record<string, () => Promise<string>> | undefined
+
+const demoSourceFile = (path: string) =>
+  sourceFile(path, async () => {
+    supportingSourceLoaders ??= import.meta.glob<string>(
+      [
+        '../../revogrid-demos/composables/*.{ts,scss}',
+        '../../revogrid-demos/pro-project-table/src/**/*.{ts,scss}',
+        '../../revogrid-demos/pro-audit-history/src/**/*.ts',
+        '../../revogrid-demos/pro-excel/src/**/*.ts',
+        '../../revogrid-demos/pro-advanced-pivot/{demo-host.css,src/**/*.{ts,scss}}',
+        '../../revogrid-demos/pro-advanced-gantt/src/**/*.{ts,tsx,vue,scss}',
+        '../../revogrid-demos/pro-advanced-kanban/src/**/*.{ts,tsx,vue,scss}',
+        '../../revogrid-demos/pro-advanced-scheduler/src/**/*.{ts,tsx,vue,scss}',
+      ],
+      { query: '?raw', import: 'default' },
+    )
+    const load = supportingSourceLoaders[`../../revogrid-demos/${path}`]
+    if (!load) throw new Error(`Demo source is not registered: ${path}`)
+    return load()
+  })
 
 const supportFiles = (paths: readonly string[]) => paths.map(demoSourceFile)
 
+const productExampleSources = (
+  product: 'gantt' | 'kanban' | 'scheduler',
+  documentationUrl: string,
+  entry: string,
+  supportingFiles: readonly string[],
+): Record<DemoSourceFramework, DemoSourceEntry> => {
+  const directory = `pro-advanced-${product}`
+  const source = `${directory}/src/${entry}`
+  const files = supportFiles(supportingFiles)
+  const frameworkEntry = (
+    framework: DemoSourceFramework,
+    label: string,
+    extension: string,
+  ): DemoSourceEntry => ({
+    label,
+    command: `pnpm --dir revogrid-demos/${directory} dev:${framework}`,
+    documentationUrl,
+    files: [demoSourceFile(`${source}.${extension}`), ...files],
+  })
+
+  return {
+    vue: frameworkEntry('vue', 'Vue', 'vue'),
+    ts: frameworkEntry('ts', 'JavaScript', 'ts'),
+    react: frameworkEntry('react', 'React', 'react.tsx'),
+    angular: frameworkEntry('angular', 'Angular', 'angular.ts'),
+  }
+}
+
 export const DEMO_SOURCE_REGISTRY: Record<DemoId, Record<DemoSourceFramework, DemoSourceEntry>> = {
+  gantt: productExampleSources('gantt', '/gantt', 'examples/showcase/gantt', [
+    'pro-advanced-gantt/src/examples/showcase/gantt.scss',
+    ...ganttShowcaseSupportingFiles,
+  ]),
+  'gantt-big-data': productExampleSources('gantt', '/gantt', 'examples/big-data/gantt-big-data', [
+    'pro-advanced-gantt/src/examples/big-data/gantt-big-data.scss',
+    ...ganttBigDataSupportingFiles,
+  ]),
+  'gantt-horizontal-big-data': productExampleSources(
+    'gantt',
+    '/gantt',
+    'examples/horizontal-big-data/gantt-horizontal-big-data',
+    [
+      'pro-advanced-gantt/src/examples/horizontal-big-data/gantt-horizontal-big-data.scss',
+      'pro-advanced-gantt/src/examples/horizontal-big-data/gantt-horizontal-big-data-data.ts',
+      'pro-advanced-gantt/src/theme.ts',
+    ],
+  ),
+  kanban: productExampleSources('kanban', '/kanban/', 'examples/showcase/kanban', [
+    'pro-advanced-kanban/src/examples/showcase/kanban.scss',
+    ...kanbanShowcaseSupportingFiles,
+  ]),
+  'kanban-performance': productExampleSources(
+    'kanban',
+    '/kanban/',
+    'examples/performance/kanban-board',
+    [
+      'pro-advanced-kanban/src/examples/performance/kanban-board.scss',
+      ...kanbanPerformanceSupportingFiles,
+    ],
+  ),
+  'kanban-server-loading': productExampleSources(
+    'kanban',
+    '/kanban/',
+    'examples/server-loading/kanban-server-loading',
+    [
+      'pro-advanced-kanban/src/examples/server-loading/kanban-server-loading.scss',
+      ...kanbanServerLoadingSupportingFiles,
+    ],
+  ),
+  'event-scheduler': productExampleSources('scheduler', '/jsscheduler', 'scheduler', schedulerSupportingFiles),
   planning: {
     vue: {
       label: 'Vue',
