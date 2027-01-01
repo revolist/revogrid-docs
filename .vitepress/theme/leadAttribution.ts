@@ -1,13 +1,11 @@
 export type InquiryOrigin =
   | 'contact-form'
+  | 'pricing-team-quote'
   | 'trial-contact-form'
   | 'pricing-tailored-package';
 
 type LeadAttributionStatus =
-  | 'captured'
-  | 'direct_or_unknown'
-  | 'not_consented'
-  | 'unavailable';
+  'captured' | 'direct_or_unknown' | 'not_consented' | 'unavailable';
 
 export type LeadAttribution = {
   inquiry_origin: InquiryOrigin;

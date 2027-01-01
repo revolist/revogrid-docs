@@ -67,14 +67,23 @@
           </label>
           <label class="form-field form-field-wide" for="trialApplicationInfo">
             <span>
-              Tell us more about your application
+              {{
+                isTeamQuote
+                  ? 'Quote details'
+                  : 'Tell us more about your application'
+              }}
               <small v-if="isTrialRequest">(optional)</small>
             </span>
             <textarea
               id="trialApplicationInfo"
               v-model.trim="form.applicationInfo"
+              :rows="initialApplicationInfo ? 9 : undefined"
               :disabled="isSubmitting"
-              placeholder="Timeline, team size, frameworks, or modules you want to evaluate"
+              :placeholder="
+                isTeamQuote
+                  ? 'Plan, developer seats, billing country and purchase requirements'
+                  : 'Timeline, team size, frameworks, or modules you want to evaluate'
+              "
             ></textarea>
           </label>
         </div>
@@ -152,10 +161,7 @@ const { page } = useData();
 const formLifecycle = useId();
 type RequestType = 'contact' | 'trial';
 type AnalyticsAction =
-  | 'started'
-  | 'validation_error'
-  | 'submitted'
-  | 'submit_failed';
+  'started' | 'validation_error' | 'submitted' | 'submit_failed';
 
 const requestLabels: Record<RequestType, string> = {
   contact: 'Contact request',
@@ -169,6 +175,8 @@ const props = withDefaults(
     title?: string;
     subtitle?: string;
     submitLabel?: string;
+    initialApplicationInfo?: string;
+    contactPurpose?: 'team-quote';
     successTitle?: string;
     successMessage?: string;
     requestType?: RequestType;
@@ -181,6 +189,7 @@ const props = withDefaults(
     title: '',
     subtitle: '',
     submitLabel: 'Get Pro Trial',
+    initialApplicationInfo: '',
     successTitle: 'Thank you',
     successMessage: 'We will get back to you as soon as possible.',
     requestType: 'contact',
@@ -207,7 +216,7 @@ const form = ref({
   fullName: '',
   companyName: '',
   businessEmail: '',
-  applicationInfo: '',
+  applicationInfo: props.initialApplicationInfo,
   consent: false,
 });
 
@@ -217,15 +226,19 @@ const errorMessage = ref('');
 const hasStarted = ref(false);
 
 const isTrialRequest = computed(() => props.requestType === 'trial');
+const isTeamQuote = computed(
+  () =>
+    props.requestType === 'contact' && props.contactPurpose === 'team-quote',
+);
 const isFormValid = computed(() => {
   const hasRequiredName = isTrialRequest.value || Boolean(form.value.fullName);
   const hasRequiredCompany =
     isTrialRequest.value || Boolean(form.value.companyName);
   return Boolean(
     hasRequiredName &&
-      hasRequiredCompany &&
-      form.value.businessEmail &&
-      form.value.consent,
+    hasRequiredCompany &&
+    form.value.businessEmail &&
+    form.value.consent,
   );
 });
 
@@ -301,7 +314,9 @@ const handleSubmit = async () => {
   const payload: TrialRequestPayload = {
     ...form.value,
     requestType: props.requestType,
-    requestLabel: requestLabels[props.requestType],
+    requestLabel: isTeamQuote.value
+      ? 'Team quotation request'
+      : requestLabels[props.requestType],
   };
 
   try {
@@ -310,7 +325,11 @@ const handleSubmit = async () => {
       createContactRequestPayload(
         payload,
         currentLeadAttribution(
-          isTrialRequest.value ? 'trial-contact-form' : 'contact-form',
+          isTrialRequest.value
+            ? 'trial-contact-form'
+            : isTeamQuote.value
+              ? 'pricing-team-quote'
+              : 'contact-form',
           page.value.relativePath,
         ),
       ),
