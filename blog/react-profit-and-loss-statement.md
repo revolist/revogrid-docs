@@ -3,7 +3,7 @@ title: How to Build a Profit and Loss Statement in React
 cardTitle: Build a profit and loss statement in React
 description: Build a React profit and loss statement with downloadable TypeScript code. Calculate gross margin and net income, and catch missing balances or account mappings.
 excerpt: Reclassify an $8,000 expense in a live React P&L, then download the code and test how it handles missing balances and mappings.
-date: 2026-12-27
+date: 2027-01-01
 author: RevoGrid Team
 category: Data Grid
 demoUrl: "#april-margin"
