@@ -4,14 +4,10 @@ declare module 'vitepress' {
   namespace DefaultTheme {
     export interface Footer {
       message?: string
-      items?:
-        | {
-            links?: {
-              link?: string
-              text?: string
-            }[]
-          }[]
-        | undefined
+      items?: {
+        title: string
+        links: { text: string; link?: string }[]
+      }[]
     }
   }
 }

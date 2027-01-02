@@ -9,7 +9,6 @@
       <p v-if="subtitle" class="trial-request-form-subtitle">{{ subtitle }}</p>
 
       <form
-        ref="formElement"
         @focusin="handleFormStart"
         @input.capture="handleFormStart"
         @invalid.capture="handleInvalid"
@@ -142,10 +141,7 @@ import { trackSiteAnalytics } from '../.vitepress/theme/siteAnalytics';
 const API_URL = import.meta.env.VITE_API_URL;
 type RequestType = 'contact' | 'trial';
 type AnalyticsAction =
-  | 'started'
-  | 'validation_error'
-  | 'submitted'
-  | 'submit_failed';
+  'started' | 'validation_error' | 'submitted' | 'submit_failed';
 
 const requestLabels: Record<RequestType, string> = {
   contact: 'Contact request',
@@ -191,7 +187,6 @@ const emit = defineEmits<{
   (event: 'submit', formData: TrialRequestPayload): void;
 }>();
 
-const formElement = ref<HTMLFormElement | null>(null);
 const form = ref({
   fullName: '',
   companyName: '',
@@ -278,6 +273,7 @@ const handleSubmit = async () => {
   };
 
   try {
+    if (!API_URL) throw new Error('Trial request endpoint is not configured');
     const response = await fetch(API_URL, {
       method: 'POST',
       headers: {

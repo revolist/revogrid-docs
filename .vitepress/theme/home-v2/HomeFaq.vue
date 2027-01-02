@@ -7,9 +7,9 @@
           v-for="(item, index) in section?.items"
           :key="item.q"
           class="rg-faq-item"
-          :class="{ open: openFaqs[index] }"
+          :class="{ open: openFaqs[Number(index)] }"
         >
-          <button type="button" @click="toggleFaq(index)">
+          <button type="button" @click="toggleFaq(Number(index))">
             <span>{{ item.q }}</span>
             <span aria-hidden="true">+</span>
           </button>

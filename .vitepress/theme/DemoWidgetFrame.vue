@@ -11,7 +11,7 @@ type DemoWidgetResizeMessage = {
   demo?: string;
   framework?: string;
   view?: string;
-  height?: number;
+  height: number;
 };
 
 const props = withDefaults(

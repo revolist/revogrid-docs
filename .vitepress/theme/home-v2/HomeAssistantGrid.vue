@@ -53,7 +53,7 @@
                 v-for="(title, i) in section.artTitles"
                 :key="title"
                 class="poster"
-                :style="{ '--art-x': i * 50 + '%', '--order': i }"
+                :style="{ '--art-x': Number(i) * 50 + '%', '--order': i }"
               >
                 <strong>{{ title }}</strong>
               </div>
@@ -173,10 +173,14 @@ const columns = computed<ColumnRegular[]>(() => {
             h(
               'span',
               { ...attrs, class: 'art-cell', role: 'img', 'aria-label': value },
-              h('i', {
-                style: { backgroundPosition: (rowIndex % 3) * 50 + '% center' },
-              }),
-              h('span', {}, value),
+              [
+                h('i', {
+                  style: {
+                    backgroundPosition: (rowIndex % 3) * 50 + '% center',
+                  },
+                }),
+                h('span', {}, value),
+              ],
             ),
           );
         }

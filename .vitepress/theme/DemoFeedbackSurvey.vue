@@ -40,7 +40,10 @@
           :aria-label="DEMO_FEEDBACK_COPY.card.closeLabel"
           @click="dismissCard"
         >
-          <VPImage :image="{ src: 'plus.svg' }" aria-hidden="true" />
+          <VPImage
+            :image="{ src: 'plus.svg' }"
+            v-bind="{ 'aria-hidden': 'true' }"
+          />
         </button>
         <p class="demo-feedback-card-kicker">
           {{ DEMO_FEEDBACK_COPY.card.kicker }}

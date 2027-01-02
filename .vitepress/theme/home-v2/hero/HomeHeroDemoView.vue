@@ -76,10 +76,17 @@
   </div>
 </template>
 <script setup lang="ts">
-import { computed, onBeforeUnmount, shallowRef, toRaw, watch } from 'vue';
+import {
+  computed,
+  onBeforeUnmount,
+  shallowRef,
+  toRaw,
+  watch,
+  type DefineSetupFnComponent,
+} from 'vue';
 import { useData } from 'vitepress';
 import { vRvControl } from '@revolist/ui/vue-control';
-import RevoGrid from '@revolist/vue3-datagrid';
+import RevoGridComponent from '@revolist/vue3-datagrid';
 import {
   EventManagerPlugin,
   BEFORE_HIST_EDIT_EVENT,
@@ -103,6 +110,12 @@ import HomeHeroCharts from './HomeHeroCharts.vue';
 import HeroBudgetChart from './HeroBudgetChart.vue';
 import HeroPivotControls from './HeroPivotControls.vue';
 import '@revolist/revogrid-pro/styles.css';
+
+type GridProps = InstanceType<typeof RevoGridComponent>['$props'];
+type HeroGridProps = Omit<GridProps, 'filter'> & {
+  filter?: AdvancedFilterConfig;
+};
+const RevoGrid = RevoGridComponent as DefineSetupFnComponent<HeroGridProps>;
 
 const props = defineProps<{
   view: HeroView;

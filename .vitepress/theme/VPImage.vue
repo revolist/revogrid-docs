@@ -10,7 +10,7 @@ const props = defineProps<{
 }>();
 
 defineOptions({ inheritAttrs: false });
-function isSVGFilename(filename) {
+function isSVGFilename(filename: string) {
   const pattern = /\.svg$/i;
   return pattern.test(filename);
 }

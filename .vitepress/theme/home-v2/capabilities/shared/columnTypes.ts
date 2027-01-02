@@ -4,7 +4,13 @@ import SelectColumnType from '@revolist/revogrid-column-select';
 import { ownerCellTemplate } from './columns';
 
 const ownerSelectColumnType = new SelectColumnType();
-ownerSelectColumnType.cellTemplate = ownerCellTemplate;
+ownerSelectColumnType.cellTemplate = (h, schema, additionalData) => {
+  // The select column forwards the grid's cell context to its renderer.
+  const cell = schema as Parameters<typeof ownerCellTemplate>[1];
+  const content = ownerCellTemplate(h, cell, additionalData);
+  if (!content || typeof content === 'string') return [];
+  return Array.isArray(content) ? content : [content];
+};
 ownerSelectColumnType.syncCellTemplate = true;
 
 const selectColumnType = new SelectColumnType();

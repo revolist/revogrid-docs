@@ -626,11 +626,11 @@ test('keeps planning tabs simple and leaves only working shared top actions', ()
   assert.doesNotMatch(vueSource, /planning-demo__pro|>More</);
   assert.doesNotMatch(vueSource, /name="code"\/>Code/);
   assert.doesNotMatch(vueSource, /name="bookOpen"\/>Docs/);
-  assert.match(layout, /:aria-label="embeddedHeader \? \'Code\' : undefined"/);
+  assert.match(layout, /:aria-label="embeddedHeader \? 'Code' : undefined"/);
   assert.doesNotMatch(layout, /name="bookOpen"\/>Docs/);
   assert.match(
     layout,
-    /name="github"\s*\/>[\s\S]*?embeddedHeader \? \'Try it\' : \'Try in your app\'/,
+    /name="github"\s*\/>[\s\S]*?embeddedHeader \? 'Try it' : 'Try in your app'/,
   );
   assert.match(
     layout,

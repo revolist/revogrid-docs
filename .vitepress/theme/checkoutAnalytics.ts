@@ -22,7 +22,10 @@ const knownCheckout = (href: string) => {
   if (!href.startsWith('https://buy.stripe.com/')) return undefined;
   const url = new URL(href);
   const plan = Object.values(PRODUCT_CATALOG.plans).find(
-    (plan) => plan.buyUrl && new URL(plan.buyUrl).pathname === url.pathname,
+    (plan) =>
+      'buyUrl' in plan &&
+      plan.buyUrl &&
+      new URL(plan.buyUrl).pathname === url.pathname,
   );
   const promotion = PRODUCT_CATALOG.promotions.find(
     (promo) => promo.buyUrl && new URL(promo.buyUrl).pathname === url.pathname,

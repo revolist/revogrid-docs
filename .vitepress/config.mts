@@ -31,10 +31,10 @@ import UnoCSS from 'unocss/vite';
 
 dotenv.config();
 
-const ssrGlobal = globalThis as typeof globalThis & {
-  Element?: typeof Element;
-  HTMLElement?: typeof HTMLElement;
-};
+const ssrGlobal: {
+  Element?: new () => object;
+  HTMLElement?: new () => object;
+} = globalThis;
 
 ssrGlobal.Element ??= class Element {};
 ssrGlobal.HTMLElement ??= class HTMLElement extends ssrGlobal.Element {};
@@ -308,11 +308,6 @@ const config: UserConfig<DefaultTheme.Config> = {
       light: 'github-light',
     },
 
-    attrs: {
-      leftDelimiter: '%{',
-      rightDelimiter: '}%',
-    },
-
     anchor: {
       slugify,
     },
@@ -392,8 +387,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       | undefined;
     const nestedFaq = (
       frontmatter.ganttLanding as
-        | { faq?: { items?: Array<{ q?: string; a?: string }> } }
-        | undefined
+        { faq?: { items?: Array<{ q?: string; a?: string }> } } | undefined
     )?.faq;
     const generatedFaqs = resolveCommercialFaqs(commercialFaqKeys);
     const baseItems = authoredFaq?.items ?? nestedFaq?.items ?? [];
@@ -482,8 +476,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         relativePath: pageData.relativePath,
         title,
         faq: frontmatter.faq as
-          | { items?: Array<{ q?: string; a?: string }> }
-          | undefined,
+          { items?: Array<{ q?: string; a?: string }> } | undefined,
       }),
     );
 

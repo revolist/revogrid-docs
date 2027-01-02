@@ -27,7 +27,10 @@
           :aria-label="closeLabel"
           @click="emit('close', 'close')"
         >
-          <VPImage :image="{ src: 'plus.svg' }" aria-hidden="true" />
+          <VPImage
+            :image="{ src: 'plus.svg' }"
+            v-bind="{ 'aria-hidden': 'true' }"
+          />
         </button>
         <slot />
       </div>

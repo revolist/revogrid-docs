@@ -85,7 +85,7 @@ export const statusBadgeCellTemplate: ColumnRegular['cellTemplate'] = (
   );
 };
 
-export const ownerCellTemplate: ColumnRegular['cellTemplate'] = (
+export const ownerCellTemplate: NonNullable<ColumnRegular['cellTemplate']> = (
   h,
   props,
   additionalData,
@@ -96,9 +96,9 @@ export const ownerCellTemplate: ColumnRegular['cellTemplate'] = (
     : value;
   const labelValue = titleCaseNormalizedLabel(rawLabelValue);
 
-  if (!String(labelValue ?? '').trim()) return '';
+  if (!String(labelValue ?? '').trim()) return;
 
-  return avatarWithTextRenderer(
+  return avatarWithTextRenderer?.(
     h,
     {
       ...props,

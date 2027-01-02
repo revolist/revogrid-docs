@@ -73,7 +73,7 @@ let assistant: ReturnType<typeof mountAiAssistant> | undefined;
 
 function renderConversation() {
   const { prompt, answer, result } = example.value;
-  const phase = typing.value ? 'idle' : props.phase;
+  const phase = props.phase === 'typing' ? 'idle' : props.phase;
   assistant?.update({
     phase,
     request:

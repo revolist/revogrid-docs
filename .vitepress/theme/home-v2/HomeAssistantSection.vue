@@ -16,9 +16,11 @@
             type="button"
             :aria-pressed="active === i"
             aria-controls="assistant-grid"
-            @click="film?.playFrom(i)"
+            @click="film?.playFrom(Number(i))"
           >
-            <FontAwesomeSvgIcon :name="chapterIcons[i]" />{{ chapter.label }}
+            <FontAwesomeSvgIcon :name="chapterIcons[Number(i)]" />{{
+              chapter.label
+            }}
           </button>
         </div>
         <div class="rg-actions">

@@ -1,0 +1,38 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "composite": false,
+    "noEmit": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/*": ["./*"],
+      "@revolist/revogrid-pro/*": ["./pro-pages/*"],
+      "@revogrid-demos/*": ["./revogrid-demos/*"],
+      "@revolist/revogrid-pro": ["./node_modules/@revolist/revogrid-pro"],
+      "@revolist/vue3-datagrid": ["./node_modules/@revolist/vue3-datagrid"],
+      "@revolist/scheduler": ["./node_modules/@revolist/scheduler"],
+      "@revolist/ui": ["./node_modules/@revolist/ui"],
+      "markdown-it": ["./node_modules/@types/markdown-it"]
+    },
+    "allowImportingTsExtensions": true,
+    "jsx": "react-jsx"
+  },
+  "include": [
+    ".vitepress/**/*.mts",
+    ".vitepress/**/*.ts",
+    ".vitepress/**/*.tsx",
+    ".vitepress/**/*.vue",
+    "auto-imports.d.ts",
+    "components.d.ts"
+  ],
+  "exclude": ["node_modules", ".vitepress/dist"],
+  "contentMappers": [
+    {
+      "package": "@vue/content-mapper",
+      "extensions": [".vue"],
+      "options": {
+        "languageFeatures": false
+      }
+    }
+  ]
+}

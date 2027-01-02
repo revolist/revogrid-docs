@@ -50,7 +50,7 @@ const advancedGridContent = Object.fromEntries(
       },
     ],
   ),
-) as Record<AdvancedGridShowcaseId, DemoPageContent>;
+) as unknown as Record<AdvancedGridShowcaseId, DemoPageContent>;
 
 const DEMO_PAGE_CONTENT = {
   ...advancedGridContent,
@@ -605,11 +605,11 @@ const DEMO_PAGE_CONTENT = {
   },
 } as const satisfies Record<DemoId, DemoPageContent>;
 
-const PLAN_LABELS = {
+const PLAN_LABELS: Partial<Record<PlanId, DemoPageConfig['planLabel']>> = {
   'open-source': 'Free',
   'pro-lite': 'Pro Lite',
   'pro-advanced': 'Pro Advanced',
-} as const satisfies Partial<Record<PlanId, DemoPageConfig['planLabel']>>;
+};
 
 const PUBLIC_SITE_ORIGIN = 'https://rv-grid.com';
 

@@ -20,7 +20,7 @@
               <td
                 v-for="(cell, index) in row"
                 :key="`${row[0]}-${index}`"
-                :class="comparisonClass(cell, index)"
+                :class="comparisonClass(cell, Number(index))"
               >
                 {{ comparisonText(cell) }}
               </td>

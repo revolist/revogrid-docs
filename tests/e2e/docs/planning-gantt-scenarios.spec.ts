@@ -1097,15 +1097,16 @@ test.describe('docs planning, Gantt and scheduler scenarios', () => {
       },
     );
     await page.mouse.up();
-    await expect(locked).toEvaluate(
-      (element, expected) => ({
-        startDay: element.getAttribute('data-event-scheduler-start-day'),
-        startSlot: element.getAttribute('data-event-scheduler-start-slot'),
-        endDay: element.getAttribute('data-event-scheduler-end-day'),
-        endSlot: element.getAttribute('data-event-scheduler-end-slot'),
-      }),
-      lockedInterval,
-    );
+    await expect
+      .poll(() =>
+        locked.evaluate((element) => ({
+          startDay: element.getAttribute('data-event-scheduler-start-day'),
+          startSlot: element.getAttribute('data-event-scheduler-start-slot'),
+          endDay: element.getAttribute('data-event-scheduler-end-day'),
+          endSlot: element.getAttribute('data-event-scheduler-end-slot'),
+        })),
+      )
+      .toEqual(lockedInterval);
     expect(errors).toEqual([]);
   });
 

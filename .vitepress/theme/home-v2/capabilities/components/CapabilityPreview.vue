@@ -79,7 +79,7 @@ const highlightedCode = ref('');
 
 function getGrid() {
   const current = gridRef.value;
-  return current && '$el' in current ? current.$el : (current ?? undefined);
+  return current instanceof HTMLElement ? current : current?.$el;
 }
 
 watch(

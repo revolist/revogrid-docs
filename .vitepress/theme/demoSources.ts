@@ -2143,7 +2143,7 @@ const advancedGridSources = Object.fromEntries(
       },
     ];
   }),
-) as Record<
+) as unknown as Record<
   AdvancedGridShowcaseId,
   Record<DemoSourceFramework, DemoSourceEntry>
 >;

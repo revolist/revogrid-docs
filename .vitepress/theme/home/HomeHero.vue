@@ -30,7 +30,6 @@
 import { onMounted, onBeforeUnmount, ref } from 'vue';
 import { useData } from 'vitepress';
 import VGrid, { type ColumnRegular, type VNode } from '@revolist/vue3-datagrid';
-// @ts-ignore
 import { stocks } from '@/json/stock.json';
 
 const { isDark } = useData();
@@ -123,9 +122,17 @@ const gridColumns: ColumnRegular[] = [
     },
   },
 ];
-const gridData = ref<any>([]);
+type StockRow = (typeof stocks)[number];
+const gridData = ref<
+  Array<
+    Omit<StockRow, 'price' | 'change'> & {
+      price: string | number;
+      change: string | number;
+    }
+  >
+>([]);
 
-let interval;
+let interval: ReturnType<typeof setInterval> | undefined;
 
 onMounted(() => {
   gridData.value = stocks;
