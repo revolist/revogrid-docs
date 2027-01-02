@@ -22,7 +22,7 @@
     "@revolist/ui": "4.6.3"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "@types/node": "24.10.1",
     "@types/react": "19.2.14",
     "@types/react-dom": "19.2.3",

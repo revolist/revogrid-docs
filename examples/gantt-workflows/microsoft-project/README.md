@@ -6,19 +6,19 @@ The [article](https://rv-grid.com/blog/react-gantt-microsoft-project-import) dem
 
 `@revolist/revogrid-gantt-msp` is an optional adapter in the licensed RevoGrid Pro source. It is not part of the public `@revolist/gantt-trial` package. This companion does not assume a separately published public adapter tarball.
 
-Use licensed source access to build the adapter from the `v4.5.2` release tag. Keep the product packages in this example at their pinned 4.5.2 versions. The release source's manifest version can differ from its published product version because publication updates versions in CI.
+Use licensed source access to build the adapter from the `v4.6.3` release tag. Keep the product packages in this example at their pinned 4.6.3 versions. The release source's manifest version can differ from its published product version because publication updates versions in CI.
 
 From a separate checkout with access to the licensed source and its dependencies:
 
 ```sh
-git clone --branch v4.5.2 --recurse-submodules https://github.com/revolist/revogrid-pro.git
+git clone --branch v4.6.3 --recurse-submodules https://github.com/revolist/revogrid-pro.git
 cd revogrid-pro
 pnpm install --frozen-lockfile
 pnpm --filter @revolist/revogrid-gantt-msp... build
 pnpm --filter @revolist/revogrid-gantt-msp pack --pack-destination ./msp-package
 ```
 
-Copy the generated adapter `.tgz` into this example's `vendor` directory and name the copy `revolist-revogrid-gantt-msp.tgz`. The dependency in `package.json` intentionally points to that local artifact; the proprietary archive is not committed here. The exact source pin is the `v4.5.2` tag, not a guessed adapter registry version.
+Copy the generated adapter `.tgz` into this example's `vendor` directory and name the copy `revolist-revogrid-gantt-msp.tgz`. The dependency in `package.json` intentionally points to that local artifact; the proprietary archive is not committed here. The exact source pin is the `v4.6.3` tag, not a guessed adapter registry version.
 
 Configure your licensed registry access using the [installation guide](https://pro.rv-grid.com/guides/gantt/introduction/installation/), then run from this directory:
 
