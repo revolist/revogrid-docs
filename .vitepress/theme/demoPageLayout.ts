@@ -36,7 +36,7 @@ export interface DemoPageConfig extends DemoPageContent {
   pricingUrl: string;
 }
 
-const advancedGridContent = Object.fromEntries(
+const advancedGridContent = Object.fromEntries<DemoPageContent>(
   ADVANCED_GRID_SHOWCASES.map(
     ({ id, title, description, directory, source }) => [
       id,
@@ -684,11 +684,11 @@ const DEMO_PAGE_CONTENT = {
   },
 } as const satisfies Record<DemoId, DemoPageContent>;
 
-const PLAN_LABELS = {
+const PLAN_LABELS: Partial<Record<PlanId, DemoPageConfig['planLabel']>> = {
   'open-source': 'Free',
   'pro-lite': 'Pro Lite',
   'pro-advanced': 'Pro Advanced',
-} as const satisfies Partial<Record<PlanId, DemoPageConfig['planLabel']>>;
+};
 
 const PUBLIC_SITE_ORIGIN = 'https://rv-grid.com';
 

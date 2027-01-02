@@ -602,7 +602,8 @@ async function exportBook() {
             @submit.prevent="jumpToPosting"
           >
             <UiNumberInput
-              v-model="target"
+              :value="target"
+              :on-value-change="(value) => (target = value)"
               class="ledger-jump"
               min="1"
               :max="result"

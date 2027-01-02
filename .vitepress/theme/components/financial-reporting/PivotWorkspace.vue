@@ -103,7 +103,7 @@ const presets = (Object.keys(pivotPresets) as PivotPreset[]).map((value) => ({
   value,
   label: value,
 }));
-const layout = shallowRef<PivotLayout>(draft.value?.layout);
+const layout = shallowRef<PivotLayout | undefined>(draft.value?.layout);
 const activeLayout = shallowRef<PivotLayout>();
 const grid = ref<{ $el: HTMLRevoGridElement }>();
 const fieldsHost = ref<HTMLElement>();

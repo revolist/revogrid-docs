@@ -16,7 +16,7 @@
     "@revolist/ui": "4.13.4"
   },
   "devDependencies": {
-    "typescript": "5.9.3",
+    "typescript": "7.1.2",
     "vite": "8.3.5"
   }
 }

@@ -61,7 +61,7 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
       message: 'ownerControl' | 'statusControl',
     ): NonNullable<ColumnRegular['cellTemplate']> =>
     (h, cell, additionalData) =>
-      editorDropdown(
+      editorDropdown?.(
         h,
         {
           ...cell,
@@ -125,7 +125,7 @@ export function createHeroGridColumns(labels: HomeV2Record): ColumnRegular[] {
         config: { ariaLabel: labels.status },
         source: Object.entries(labels.statuses).map(([value, label]) => ({
           value,
-          label,
+          label: String(label),
         })),
         syncCellTemplate: true,
         cellTemplate: statusCell,

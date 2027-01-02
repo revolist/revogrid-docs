@@ -11,6 +11,10 @@ const props = defineProps<{
   borderless?: boolean;
 }>();
 const options = computed(() => [...props.source]);
+const triggerAttributes = computed(() => ({
+  'aria-label': props.label,
+  'data-value': String(model.value),
+}));
 
 function select(value: unknown) {
   const option = props.source.find((item) => item.value === value);
@@ -24,7 +28,7 @@ function select(value: unknown) {
     :class="{ 'fr-select--borderless': borderless }"
     :value="model"
     :source="options"
-    :trigger-attributes="{ 'data-value': String(model) }"
+    :trigger-attributes="triggerAttributes"
     :config="{
       ariaLabel: label,
       nativeTabNavigation: true,

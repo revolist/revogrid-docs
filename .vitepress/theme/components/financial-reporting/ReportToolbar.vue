@@ -278,7 +278,7 @@ function clearFilters() {
               "
               name="viewName"
               aria-label="Name this view"
-              maxlength="48"
+              :maxlength="48"
               placeholder="Name this view"
               required
             />

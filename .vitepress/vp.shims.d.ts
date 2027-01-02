@@ -6,9 +6,10 @@ declare module 'vitepress' {
       message?: string
       items?:
         | {
-            links?: {
+            title: string
+            links: {
               link?: string
-              text?: string
+              text: string
             }[]
           }[]
         | undefined

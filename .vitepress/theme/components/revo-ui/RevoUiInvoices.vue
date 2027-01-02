@@ -21,7 +21,7 @@
             v-bind="{
               ariaLabel: copy.selectInvoice.replace('{invoice}', invoice.id),
             }"
-            :on-change="(checked: boolean) => select(invoice.id, checked)"
+            @change="(checked: boolean) => select(invoice.id, checked)"
           />
           <span class="invoice-id">{{ invoice.id }}</span>
         </div>

@@ -742,7 +742,9 @@ const basicSchedulerSources: Record<DemoSourceFramework, DemoSourceEntry> = {
   },
 };
 
-const advancedGridSources = Object.fromEntries(
+const advancedGridSources = Object.fromEntries<
+  Record<DemoSourceFramework, DemoSourceEntry>
+>(
   ADVANCED_GRID_SHOWCASES.map(({ id, directory, source }) => {
     const base = 'pro-advanced-grids/src';
     const javascriptBase =
